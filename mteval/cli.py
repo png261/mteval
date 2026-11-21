@@ -151,6 +151,52 @@ if HAS_TYPER:
                 console.print(f"  [red]- {err}[/red]")
             raise typer.Exit(code=1)
 
+    @dataset_app.command("audit")
+    def audit_subject_cli(
+        target: str = typer.Argument(..., help="Subject ID or local subject directory path to audit"),
+        skip_exec: bool = typer.Option(False, "--skip-exec", help="Skip live execution test")
+    ):
+        """Run the comprehensive 5-Pillar Quality Certification Suite on a dataset."""
+        from mteval.data_loader.quality import audit_dataset
+        
+        target_path = Path(target)
+        if not target_path.exists():
+            target_path = get_subject_dir(target)
+        
+        if not target_path.exists():
+            console.print(f"[bold red]Subject '{target}' not found locally or in cache.[/bold red]")
+            raise typer.Exit(code=1)
+
+        console.print(f"\n[bold navy]======================================================================[/bold navy]")
+        console.print(f"[bold navy]MTEVAL DATASET QUALITY CERTIFICATION GATEWAY[/bold navy]")
+        console.print(f"[bold navy]======================================================================[/bold navy]")
+        console.print(f"[*] Target subject : [bold cyan]{target_path.resolve()}[/bold cyan]")
+        console.print(f"[*] Running 5-Pillar Rigorous Verification...\n")
+
+        report = audit_dataset(target_path, live_exec_test=not skip_exec)
+
+        table = Table(title=f"[bold]Quality Audit Results: {report.subject_id}[/bold]")
+        table.add_column("ID", style="cyan", width=6)
+        table.add_column("Pillar & Check Name", style="white", min_width=30)
+        table.add_column("Status", width=10, justify="center")
+        table.add_column("Audit Findings & Details", style="dim")
+
+        for r in report.results:
+            status_str = "[bold green]PASS[/bold green]" if r.passed else "[bold red]FAIL[/bold red]"
+            table.add_row(r.check_id, r.name, status_str, r.details)
+
+        console.print(table)
+
+        console.print(f"\n[bold]Summary:[/bold] {report.passed_checks}/{report.total_checks} checks passed in {report.duration_s:.2f}s.")
+        if report.passed:
+            console.print(f"\n[bold green]★ DATASET OFFICIALLY CERTIFIED: [{report.certified_level}] ★[/bold green]")
+            console.print(f"[green][✓] Dataset fully approved and recognized for official MTEval benchmark evaluation.[/green]")
+            console.print(f"[dim]Certificate stamped at: {target_path / 'CERTIFICATE.json'}[/dim]\n")
+        else:
+            console.print(f"\n[bold red]✗ DATASET CERTIFICATION FAILED: [{report.certified_level}] ✗[/bold red]")
+            console.print(f"[red]Dataset does NOT meet the rigorous ground-truth criteria. Fix failed checks above.[/red]\n")
+            raise typer.Exit(code=1)
+
     @app.command("metrics")
     def show_metrics():
         """List all registered Test Adequacy Criteria."""
