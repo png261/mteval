@@ -21,25 +21,27 @@
       "description": "Fast Fourier Transform C library from SciPy family (Noether symmetry evaluation)"
     },
     "sqlite": {
-      "name": "SQLite Relational Database Engine",
+      "name": "SQLite Database Engine",
       "tier": "large",
       "domain": "dbms",
       "language": "c",
       "loc": 150000,
       "tarball": "sqlite.tar.gz",
       "mr_types": [
+        "aggregate",
+        "distinct",
         "groupby",
         "having",
         "norec",
         "where"
       ],
-      "num_mutants": 2000,
-      "num_pairs": 4000,
-      "num_real_defects": 41,
+      "num_mutants": 19361,
+      "num_pairs": 6000,
+      "num_real_defects": 0,
       "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs and Mull mutants",
-      "size_bytes": 147322987,
-      "sha256": "1ba7c43b5934b1048bc36a1416bd8cc70658d64934910a0f24670fe74981a732",
-      "md5": "d5da802b4fb8806b6afb66e93302387f"
+      "size_bytes": 225681326,
+      "sha256": "9cb549cf670be95341e23ce55c917e2a43088c6ab193b9638dc1ce9b666cf57d",
+      "md5": "8219fcadce09576e6ba44ff307ef6d42"
     },
     "duckdb": {
       "name": "DuckDB Columnar DBMS",
@@ -49,14 +51,20 @@
       "loc": 250000,
       "tarball": "duckdb.tar.gz",
       "mr_types": [
-        "TLP",
-        "NoREC",
-        "Query_Equivalence"
+        "aggregate",
+        "distinct",
+        "groupby",
+        "having",
+        "norec",
+        "where"
       ],
-      "num_mutants": 1251,
-      "num_pairs": 4000,
-      "num_real_defects": 28,
-      "description": "In-process analytical database engine with relational metamorphic testing"
+      "num_mutants": 14363,
+      "num_pairs": 300,
+      "num_real_defects": 0,
+      "description": "In-process analytical database engine with relational metamorphic testing",
+      "size_bytes": 17130278,
+      "sha256": "4287e3612c4ad6b7708da0d7f6b7fde523e0d4a95d4c46915cfc627aa514497c",
+      "md5": "f989375b398124f02a301745198fb78f"
     },
     "z3": {
       "name": "Z3 SMT Solver",
@@ -70,10 +78,13 @@
         "fusion_unsat",
         "sae"
       ],
-      "num_mutants": 1800,
-      "num_pairs": 3500,
-      "num_real_defects": 22,
-      "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations"
+      "num_mutants": 6616,
+      "num_pairs": 150,
+      "num_real_defects": 0,
+      "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations",
+      "size_bytes": 16412835,
+      "sha256": "b98f334a0f4d03c35e614fc81e1df903f01a23485d32719592ea68f97abfdd87",
+      "md5": "ed711f242fbb73d7b6ca20a21584838e"
     },
     "cvc4": {
       "name": "CVC4 SMT Solver",
@@ -87,10 +98,13 @@
         "fusion_unsat",
         "sae"
       ],
-      "num_mutants": 1500,
-      "num_pairs": 3000,
-      "num_real_defects": 19,
-      "description": "Stanford / Iowa SMT solver with equivalence transformations"
+      "num_mutants": 109,
+      "num_pairs": 150,
+      "num_real_defects": 0,
+      "description": "Stanford / Iowa SMT solver with equivalence transformations",
+      "size_bytes": 16362188,
+      "sha256": "e7b08fb3b73f71473ff9d219e3761ed07106e19e8db5adae412af756539d145b",
+      "md5": "5ceb31b8efd70a078bae83c2966cf140"
     },
     "tvm": {
       "name": "Apache TVM Tensor Compiler",
@@ -103,10 +117,13 @@
         "mutation",
         "optimization"
       ],
-      "num_mutants": 1100,
-      "num_pairs": 2500,
-      "num_real_defects": 15,
-      "description": "Deep learning tensor compiler with graph rewrite and scheduling MRs"
+      "num_mutants": 10396,
+      "num_pairs": 100,
+      "num_real_defects": 0,
+      "description": "Deep learning tensor compiler with graph rewrite and scheduling MRs",
+      "size_bytes": 471678,
+      "sha256": "c516a622fcd2de342606fb7b772e1cb33739567e91a848e0c56dfe08e95ae4aa",
+      "md5": "0bffcc9f1e8cb706e9c27f1ffaae71b8"
     },
     "grep": {
       "name": "GNU Grep (CoREBench)",
