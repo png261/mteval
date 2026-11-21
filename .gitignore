@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Data & cache (Decoupled - stored in Zenodo)
+.cache/
+data/
+*.npz
+*.tar.gz
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db
