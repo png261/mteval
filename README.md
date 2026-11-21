@@ -81,6 +81,26 @@ MTEval packages five industrial-grade, mission-critical systems across relationa
 
 ---
 
+## 🔬 Defect4MR Scientific Computing & AI-for-Science Benchmark
+
+In addition to industrial large systems, MTEval integrates the **Defect4MR Benchmark** ([Zenodo DOI: 10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424)) comprising **49 verified real-world defects** across **20 HPC and AI-for-Science libraries**.
+
+Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions with public upstream fix commits) and is grounded in one of the **5 Noether Meta-Patterns**:
+
+| Noether Meta-Pattern | Physical / Algebraic Symmetry | Real Defects | Verified Full | Upstream HPC & AI Projects |
+|:---|:---|:---:|:---:|:---|
+| **$m_{\text{mono}}$** (Monotonicity & Order) | Order-cone & Energy Minimization | **10** | 7 | Reference-LAPACK, SUNDIALS, SuiteSparse, Boost.Math, DataInterpolations.jl |
+| **$m_{\text{conv}}$** (Convergence & Limits) | Asymptotic Rate & Limit Guarantees | **22** | 13 | PETSc, SUNDIALS, Trilinos, DeepXDE (PINNs), PocketFFT, CuPy, Castro |
+| **$m_{\text{inv}}$** (Invariance & Symmetry) | Lie Group Equivariance & Conservation | **5** | 5 | flame/blis, GraphBLAS, SciPy.sparse |
+| **$m_{\text{adj}}$** (Adjointness & Duality) | Spectral Duality & Self-Adjointness | **3** | 3 | OpenMathLib/OpenBLAS, Reference-LAPACK, icl-utk-edu/magma |
+| **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **9** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
+| **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Premier Scientific Computing Libraries** |
+
+> **Two-Arm Ground Truth**: For all 34 `verified_full` defects, the metamorphic relation oracle returns **PASS on the fixed arm** and **VIOLATED on the buggy arm**, with 0 false positives. For the complete per-defect ledger, commit links, and reproduction scripts, see [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
+
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -287,7 +307,8 @@ mteval/
 │   ├── DATASET_SPEC.md           # 16 mandatory artifacts & schema v1.2 specification
 │   ├── QUALITY_GATE.md           # The 5 Quality Pillars & 14 automated check protocols
 │   ├── LARGE_BENCHMARK.md        # Profiles of SQLite, DuckDB, Z3, CVC4, TVM with Defect4MR links
-│   ├── METRICS.md                # Mathematical formulations for all 10 adequacy criteria
+│   ├── DEFECT4MR_BENCHMARK.md    # Complete census of 49 Defect4MR scientific defects & Noether symmetries
+│   ├── METRICS.md                # Mathematical formulations for all adequacy criteria & baselines
 │   └── REPRODUCIBILITY.md        # Step-by-step reproduction guide
 ├── factory/                      # Dataset ingestion & certification factory scripts
 │   ├── 01_ingest_pairs.py        # Ingest pairs, write standalone inputs, extract MR specs
@@ -319,7 +340,8 @@ mteval/
 - 📋 [**Dataset Specification (`docs/DATASET_SPEC.md`)**](docs/DATASET_SPEC.md): Full schema definitions, binary layout, and BLAS distance formulas.
 - 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specifications for all 14 audit checks and certification levels.
 - 🏛️ [**Large Systems Benchmark (`docs/LARGE_BENCHMARK.md`)**](docs/LARGE_BENCHMARK.md): Detailed profiles of SQLite, DuckDB, Z3, CVC4, and TVM with Defect4MR commits.
-- 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for the 10 adequacy criteria.
+- 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
+- 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.
 - 🔬 [**Reproducibility Guide (`docs/REPRODUCIBILITY.md`)**](docs/REPRODUCIBILITY.md): Complete guide to replicate all experimental figures and tables.
 
 ---
