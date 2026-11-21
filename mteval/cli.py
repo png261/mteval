@@ -3,6 +3,7 @@ MTEval Command Line Interface.
 Supports Typer + Rich when installed, with standard argparse fallback.
 """
 
+import os
 import sys
 from pathlib import Path
 from typing import Optional, List
@@ -197,6 +198,60 @@ if HAS_TYPER:
             console.print(f"[red]Dataset does NOT meet the rigorous ground-truth criteria. Fix failed checks above.[/red]\n")
             raise typer.Exit(code=1)
 
+    @dataset_app.command("push-zenodo")
+    def push_zenodo_cli(
+        file: Optional[str] = typer.Option(None, "--file", "-f", help="Specific tarball file to upload (.tar.gz)"),
+        all_packages: bool = typer.Option(False, "--all", "-a", help="Upload all packages in dist/packages/"),
+        sandbox: bool = typer.Option(False, "--sandbox", help="Upload to Zenodo Sandbox"),
+        token: Optional[str] = typer.Option(None, "--token", help="Zenodo Personal Access Token"),
+        record_id: Optional[str] = typer.Option(None, "--record-id", "-r", help="Existing deposition ID to upload into"),
+        publish: bool = typer.Option(False, "--publish", help="Publish immediately (irreversible)")
+    ):
+        """Upload certified benchmark dataset tarball(s) to Zenodo."""
+        from mteval.data_loader.zenodo_uploader import ZenodoUploader
+        tok = token or os.environ.get("ZENODO_TOKEN")
+        if not tok:
+            console.print("[bold red][✗] ZENODO_TOKEN not found![/bold red]")
+            console.print("Please set your Zenodo Personal Access Token with:")
+            console.print("  [bold cyan]export ZENODO_TOKEN=\"your_token_here\"[/bold cyan]")
+            console.print("Or pass it via: [cyan]--token <your_token>[/cyan]\n")
+            url = "https://sandbox.zenodo.org/account/settings/applications/tokens/new/" if sandbox else "https://zenodo.org/account/settings/applications/tokens/new/"
+            console.print(f"Generate a token in 30s at: [underline blue]{url}[/underline blue]")
+            raise typer.Exit(code=1)
+
+        uploader = ZenodoUploader(token=tok, use_sandbox=sandbox)
+        files_to_upload = []
+        if file:
+            p = Path(file)
+            if not p.exists():
+                console.print(f"[bold red]File not found: {p}[/bold red]")
+                raise typer.Exit(code=1)
+            files_to_upload.append(p)
+        elif all_packages:
+            dist_dir = Path("dist/packages")
+            if dist_dir.exists():
+                files_to_upload.extend(list(dist_dir.glob("*.tar.gz")))
+        else:
+            default_pkg = Path("mteval_test_dataset.tar.gz")
+            if default_pkg.exists():
+                files_to_upload.append(default_pkg)
+            dist_dir = Path("dist/packages")
+            if dist_dir.exists():
+                for pkg in dist_dir.glob("*.tar.gz"):
+                    if pkg not in files_to_upload:
+                        files_to_upload.append(pkg)
+
+        if not files_to_upload:
+            console.print("[bold red]No .tar.gz dataset packages found to upload.[/bold red]")
+            raise typer.Exit(code=1)
+
+        try:
+            uploader.deposit_packages(files=files_to_upload, deposition_id=record_id, publish=publish)
+        except Exception as e:
+            console.print(f"[bold red][✗] Zenodo upload failed:[/bold red] {e}")
+            raise typer.Exit(code=1)
+
+
     @app.command("metrics")
     def show_metrics():
         """List all registered Test Adequacy Criteria."""
@@ -287,6 +342,15 @@ else:
         val_p = ds_sub.add_parser("validate", help="Validate subject against MTEval Common Template")
         val_p.add_argument("target", help="Subject ID or local path to subject directory")
 
+        # dataset push-zenodo
+        pz_p = ds_sub.add_parser("push-zenodo", help="Upload certified benchmark dataset tarball(s) to Zenodo")
+        pz_p.add_argument("--file", "-f", help="Specific tarball file to upload (.tar.gz)")
+        pz_p.add_argument("--all", "-a", action="store_true", help="Upload all packages in dist/packages/")
+        pz_p.add_argument("--sandbox", action="store_true", help="Upload to Zenodo Sandbox")
+        pz_p.add_argument("--token", help="Zenodo Personal Access Token")
+        pz_p.add_argument("--record-id", "-r", help="Existing deposition ID to upload into")
+        pz_p.add_argument("--publish", action="store_true", help="Publish immediately (irreversible)")
+
         # evaluate
         eval_parser = subparsers.add_parser("evaluate", help="Evaluate adequacy metric")
         eval_parser.add_argument("--subject", "-s", required=True, help="Subject ID")
@@ -347,6 +411,44 @@ else:
                     print(f"[✗] Target '{target_path}' failed template validation:")
                     for e in errors:
                         print(f"  - {e}")
+                    sys.exit(1)
+            elif args.ds_command == "push-zenodo":
+                from mteval.data_loader.zenodo_uploader import ZenodoUploader
+                tok = args.token or os.environ.get("ZENODO_TOKEN")
+                if not tok:
+                    print("Error: ZENODO_TOKEN is required to deposit files on Zenodo.")
+                    print("Please set your token with: export ZENODO_TOKEN=\"your_token\" or pass --token <token>.")
+                    url = "https://sandbox.zenodo.org/account/settings/applications/tokens/new/" if args.sandbox else "https://zenodo.org/account/settings/applications/tokens/new/"
+                    print(f"Generate a token at: {url}")
+                    sys.exit(1)
+                uploader = ZenodoUploader(token=tok, use_sandbox=args.sandbox)
+                files_to_upload = []
+                if args.file:
+                    p = Path(args.file)
+                    if not p.exists():
+                        print(f"Error: File '{p}' not found.")
+                        sys.exit(1)
+                    files_to_upload.append(p)
+                elif args.all:
+                    dist_dir = Path("dist/packages")
+                    if dist_dir.exists():
+                        files_to_upload.extend(list(dist_dir.glob("*.tar.gz")))
+                else:
+                    default_pkg = Path("mteval_test_dataset.tar.gz")
+                    if default_pkg.exists():
+                        files_to_upload.append(default_pkg)
+                    dist_dir = Path("dist/packages")
+                    if dist_dir.exists():
+                        for pkg in dist_dir.glob("*.tar.gz"):
+                            if pkg not in files_to_upload:
+                                files_to_upload.append(pkg)
+                if not files_to_upload:
+                    print("Error: No .tar.gz dataset packages found to upload.")
+                    sys.exit(1)
+                try:
+                    uploader.deposit_packages(files=files_to_upload, deposition_id=args.record_id, publish=args.publish)
+                except Exception as e:
+                    print(f"Zenodo upload error: {e}")
                     sys.exit(1)
             else:
                 ds_parser.print_help()

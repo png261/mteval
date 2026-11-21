@@ -32,9 +32,11 @@ class Subject:
 
         # Load metadata
         self.config = self._load_first_available(["config.json", "subject_meta.json"], default={})
+        self.name = self.config.get("name", self.subject_id)
         self.mrs = self._load_first_available(["mrs.json", "mr_spec.json"], default=self.config.get("mrs", []))
         self.mutants = self._load_first_available(["mutants.json", "mutants_all.json"], default=[])
         self.real_defects = self._load_first_available(["real_defects.json", "realbugs.json", "defect.json"], default=[])
+        self.pairs = self._load_first_available(["pairs.json"], default=[])
 
         # Load telemetry
         telemetry_dir = self.path / "telemetry" if (self.path / "telemetry").exists() else self.path
