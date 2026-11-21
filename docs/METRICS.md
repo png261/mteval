@@ -72,6 +72,33 @@ Standard structural coverage suffers from **Common Path Blindness**: test pairs 
 
 ---
 
+### 4. Classical & Literature Baseline Criteria
+
+To benchmark novel criteria against the full spectrum of prior art (Ba et al., ISSTA 2026; Chen et al.):
+
+- **Follow-up Code Coverage Gain ($C_{\text{gain}}$ / $\text{followup\_gain}$)**:
+  Measures the asymmetric code expansion unlocked specifically by the follow-up input:
+  $$C_{\text{gain}}(T) = \frac{|\bigcup_{p = (t_{\text{src}}, t_{\text{fol}}) \in T} \left(Cov(t_{\text{fol}}) \setminus Cov(t_{\text{src}})\right)|}{N_{\text{entities}}}$$
+
+- **Common Path Coverage ($C_{\text{common}}$ / $\text{cov\_common}$)**:
+  Measures intersection code executed simultaneously by both source and follow-up inputs:
+  $$C_{\text{common}}(T) = \frac{|\bigcup_{p = (t_{\text{src}}, t_{\text{fol}}) \in T} \left(Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}})\right)|}{N_{\text{entities}}}$$
+
+- **Hit-Count Weighted Metamorphic Coverage ($C_{\text{hit\_diff}}$ / $\text{mc\_hit}$)**:
+  Measures the proportion of program entities where execution frequencies differ across arms:
+  $$C_{\text{hit\_diff}}(T) = \frac{|\{e \mid \exists p=(t_{\text{src}}, t_{\text{fol}}) \in T, \text{hits}(t_{\text{src}}, e) \neq \text{hits}(t_{\text{fol}}, e)\}|}{N_{\text{entities}}}$$
+
+- **Random Sampling Control Baseline ($C_{\text{random}}$ / $\text{random\_baseline}$)**:
+  Empirical null-hypothesis baseline corresponding to uniform random test suite selection:
+  $$C_{\text{random}}(T) = \frac{|T|}{N_{\text{pool}}}$$
+
+- **Differential Entropy Coverage ($C_{\text{diff\_entropy}}$ [★ NOVEL METHOD])**:
+  Weights metamorphic differential coverage by the Shannon entropy of execution frequencies, penalizing trivial branch toggling while rewarding deep loop/recursion exploration:
+  $$C_{\text{diff\_entropy}}(T) = C_{\text{diff}}(T) \times \left(0.6 + 0.4 \times \frac{H(\text{Counts})}{\log_2(N_{\text{entities}})}\right)$$
+
+
+---
+
 ## 💻 Registering a Custom Metric
 
 You can implement any new metric with the `@register_metric` decorator:

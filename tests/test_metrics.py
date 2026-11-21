@@ -8,6 +8,12 @@ from mteval.metrics.coverage import StatementCoverage, BranchCoverage, FunctionC
 from mteval.metrics.differential import DifferentialCoverage, PairCoverage, SubsumptionCoverage
 from mteval.metrics.diversity import ExecutionDiversity, InformationDiversity, CompositeAdequacy
 from mteval.metrics.custom_divergence import DifferentialEntropyMetric
+from mteval.metrics.baselines import (
+    FollowupGainMetric,
+    CommonPathMetric,
+    HitCountDifferentialMetric,
+    RandomBaselineMetric,
+)
 
 class TestAdequacyMetrics(unittest.TestCase):
     def setUp(self):
@@ -73,6 +79,35 @@ class TestAdequacyMetrics(unittest.TestCase):
         # Suite [1, 2] has differential hits and positive entropy
         c_ent_1_2 = DifferentialEntropyMetric().compute(np.array([1, 2]), self.telemetry)
         self.assertTrue(0.0 < c_ent_1_2 <= 1.0)
+
+    def test_followup_gain_metric(self):
+        # Test 0: Identical paths -> 0 gain
+        gain_0 = FollowupGainMetric().compute(np.array([0]), self.telemetry)
+        self.assertTrue(np.isclose(gain_0, 0.0))
+
+        # Test 1: fol visits block 2 that src didn't -> 1/5 = 0.2
+        gain_1 = FollowupGainMetric().compute(np.array([1]), self.telemetry)
+        self.assertTrue(np.isclose(gain_1, 0.2))
+
+    def test_common_path_metric(self):
+        # Test 0: blocks 0 and 1 visited by both -> 2/5 = 0.4
+        comm_0 = CommonPathMetric().compute(np.array([0]), self.telemetry)
+        self.assertTrue(np.isclose(comm_0, 0.4))
+
+    def test_hit_count_differential_metric(self):
+        # Test 0: identical counts -> 0 diff
+        hit_0 = HitCountDifferentialMetric().compute(np.array([0]), self.telemetry)
+        self.assertTrue(np.isclose(hit_0, 0.0))
+
+        # Test 1: differs on block 2 -> 1/5 = 0.2
+        hit_1 = HitCountDifferentialMetric().compute(np.array([1]), self.telemetry)
+        self.assertTrue(np.isclose(hit_1, 0.2))
+
+    def test_random_baseline_metric(self):
+        # 1 test out of 4 -> 0.25
+        rand_1 = RandomBaselineMetric().compute(np.array([0]), self.telemetry)
+        self.assertTrue(np.isclose(rand_1, 0.25))
+
 
 if __name__ == "__main__":
     unittest.main()
