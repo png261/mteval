@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "zenodo_record": "24424157",
+  "subjects": {
+    "pocketfft": {
+      "name": "PocketFFT (Sub-package FFT C)",
+      "tier": "scientific",
+      "domain": "fft",
+      "language": "c",
+      "loc": 3200,
+      "tarball": "pocketfft.tar.gz",
+      "mr_types": [
+        "Shift",
+        "Scale",
+        "Linearity",
+        "Inversion"
+      ],
+      "num_mutants": 48,
+      "num_pairs": 200,
+      "num_real_defects": 3,
+      "description": "Fast Fourier Transform C library from SciPy family (Noether symmetry evaluation)"
+    },
+    "sqlite": {
+      "name": "SQLite Relational Database Engine",
+      "tier": "large",
+      "domain": "dbms",
+      "language": "c",
+      "loc": 150000,
+      "tarball": "sqlite.tar.gz",
+      "mr_types": [
+        "groupby",
+        "having",
+        "norec",
+        "where"
+      ],
+      "num_mutants": 2000,
+      "num_pairs": 4000,
+      "num_real_defects": 41,
+      "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs and Mull mutants",
+      "size_bytes": 147322987,
+      "sha256": "1ba7c43b5934b1048bc36a1416bd8cc70658d64934910a0f24670fe74981a732",
+      "md5": "d5da802b4fb8806b6afb66e93302387f"
+    },
+    "duckdb": {
+      "name": "DuckDB Columnar DBMS",
+      "tier": "large",
+      "domain": "dbms",
+      "language": "cpp",
+      "loc": 250000,
+      "tarball": "duckdb.tar.gz",
+      "mr_types": [
+        "TLP",
+        "NoREC",
+        "Query_Equivalence"
+      ],
+      "num_mutants": 1251,
+      "num_pairs": 4000,
+      "num_real_defects": 28,
+      "description": "In-process analytical database engine with relational metamorphic testing"
+    },
+    "z3": {
+      "name": "Z3 SMT Solver",
+      "tier": "large",
+      "domain": "solvers",
+      "language": "cpp",
+      "loc": 450000,
+      "tarball": "z3.tar.gz",
+      "mr_types": [
+        "fusion_sat",
+        "fusion_unsat",
+        "sae"
+      ],
+      "num_mutants": 1800,
+      "num_pairs": 3500,
+      "num_real_defects": 22,
+      "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations"
+    },
+    "cvc4": {
+      "name": "CVC4 SMT Solver",
+      "tier": "large",
+      "domain": "solvers",
+      "language": "cpp",
+      "loc": 380000,
+      "tarball": "cvc4.tar.gz",
+      "mr_types": [
+        "fusion_sat",
+        "fusion_unsat",
+        "sae"
+      ],
+      "num_mutants": 1500,
+      "num_pairs": 3000,
+      "num_real_defects": 19,
+      "description": "Stanford / Iowa SMT solver with equivalence transformations"
+    },
+    "tvm": {
+      "name": "Apache TVM Tensor Compiler",
+      "tier": "large",
+      "domain": "compilers",
+      "language": "cpp",
+      "loc": 200000,
+      "tarball": "tvm.tar.gz",
+      "mr_types": [
+        "mutation",
+        "optimization"
+      ],
+      "num_mutants": 1100,
+      "num_pairs": 2500,
+      "num_real_defects": 15,
+      "description": "Deep learning tensor compiler with graph rewrite and scheduling MRs"
+    },
+    "grep": {
+      "name": "GNU Grep (CoREBench)",
+      "tier": "medium",
+      "domain": "text_processing",
+      "language": "c",
+      "loc": 15400,
+      "tarball": "grep.tar.gz",
+      "mr_types": [
+        "Regex_Inversion",
+        "Case_Fold",
+        "Prefix_Append"
+      ],
+      "num_mutants": 450,
+      "num_pairs": 1200,
+      "num_real_defects": 12,
+      "description": "CoREBench real fault benchmark on POSIX regular expression search tool"
+    },
+    "tcas": {
+      "name": "TCAS (Siemens Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 173,
+      "tarball": "tcas.tar.gz",
+      "mr_types": [
+        "Siemens_Equivalence",
+        "Altitude_Shift"
+      ],
+      "num_mutants": 41,
+      "num_pairs": 1608,
+      "num_real_defects": 41,
+      "description": "Traffic Alert and Collision Avoidance System from Siemens benchmark suite"
+    },
+    "schedule": {
+      "name": "Schedule (Siemens Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 412,
+      "tarball": "schedule.tar.gz",
+      "mr_types": [
+        "Siemens_Equivalence",
+        "Job_Priority_Permutation"
+      ],
+      "num_mutants": 73,
+      "num_pairs": 2650,
+      "num_real_defects": 9,
+      "description": "Priority queue process scheduler from Siemens benchmark suite"
+    },
+    "print_tokens": {
+      "name": "Print Tokens (Siemens Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 726,
+      "tarball": "print_tokens.tar.gz",
+      "mr_types": [
+        "Siemens_Equivalence",
+        "Whitespace_Invariance"
+      ],
+      "num_mutants": 115,
+      "num_pairs": 4130,
+      "num_real_defects": 7,
+      "description": "Lexical analyzer tokenizer from Siemens benchmark suite"
+    }
+  }
+}

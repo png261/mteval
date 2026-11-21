@@ -9,7 +9,8 @@ from typing import Optional, List
 
 import mteval
 from mteval.metrics.base import list_metrics, get_metric
-from mteval.data_loader.cache import list_cached_subjects, get_cache_dir, get_subject_dir
+from mteval.data_loader.cache import list_cached_subjects, get_cache_dir, get_subject_dir, is_subject_cached
+from mteval.data_loader.catalog import Catalog
 from mteval.data_loader.zenodo import ZenodoClient, DEFAULT_ZENODO_RECORD
 from mteval.data_loader.integrity import verify_manifest
 from mteval.core.subject import Subject
@@ -31,7 +32,7 @@ if HAS_TYPER:
         help="MTEval: Benchmark & Evaluation Framework for Metamorphic Testing Adequacy Criteria.",
         add_completion=False
     )
-    dataset_app = typer.Typer(help="Manage and download Zenodo benchmark datasets.")
+    dataset_app = typer.Typer(help="Manage, explore, and download Zenodo benchmark datasets.")
     app.add_typer(dataset_app, name="dataset")
     console = Console()
 
@@ -40,37 +41,73 @@ if HAS_TYPER:
         """Print framework version."""
         console.print(f"[bold green]MTEval Framework[/bold green] version [bold cyan]{mteval.__version__}[/bold cyan]")
 
+    @dataset_app.command("list")
+    def list_subjects(
+        tier: Optional[str] = typer.Option(None, "--tier", "-t", help="Filter by scale tier (large, medium, small, scientific)"),
+        domain: Optional[str] = typer.Option(None, "--domain", "-d", help="Filter by domain (dbms, solvers, compilers, fft, algorithmic...)")
+    ):
+        """List all benchmark subjects from catalog with cache status."""
+        cat = Catalog.load()
+        subjects = cat.filter_subjects(tier=tier, domain=domain) if (tier or domain) else [
+            dict(meta, id=sid) for sid, meta in cat.subjects.items()
+        ]
+
+        table = Table(title="[bold navy]MTEval Benchmark Subjects Catalog[/bold navy]")
+        table.add_column("Subject ID", style="bold green")
+        table.add_column("Tier", style="magenta")
+        table.add_column("Domain", style="cyan")
+        table.add_column("LOC", style="white", justify="right")
+        table.add_column("Mutants", style="yellow", justify="right")
+        table.add_column("Real Bugs", style="red", justify="right")
+        table.add_column("Status", style="bold")
+
+        for s in subjects:
+            sid = s["id"]
+            cached = is_subject_cached(sid)
+            status_str = "[green]Cached [✓][/green]" if cached else "[dim]Remote [-][/dim]"
+            table.add_row(
+                sid,
+                s.get("tier", "unknown"),
+                s.get("domain", "unknown"),
+                f"{s.get('loc', 0):,}",
+                str(s.get("num_mutants", 0)),
+                str(s.get("num_real_defects", 0)),
+                status_str
+            )
+
+        console.print(table)
+        console.print(f"[dim]Total subjects listed: {len(subjects)} | Cache dir: {get_cache_dir()}[/dim]")
+
     @dataset_app.command("download")
     def download_dataset(
+        subject: Optional[str] = typer.Argument(None, help="Specific subject ID to download (e.g., sqlite, duckdb, pocketfft)"),
+        tier: Optional[str] = typer.Option(None, "--tier", "-t", help="Download all subjects in scale tier (large, medium, small, scientific)"),
+        domain: Optional[str] = typer.Option(None, "--domain", "-d", help="Download all subjects in domain (dbms, solvers, compilers, etc.)"),
+        all_subjects: bool = typer.Option(False, "--all", "-a", help="Download all benchmark subjects"),
+        force: bool = typer.Option(False, "--force", "-f", help="Force re-download even if already cached"),
         record_id: str = typer.Option(DEFAULT_ZENODO_RECORD, "--record-id", "-r", help="Zenodo Record ID or DOI"),
-        token: Optional[str] = typer.Option(None, "--token", "-t", help="Zenodo Personal Access Token"),
+        token: Optional[str] = typer.Option(None, "--token", help="Zenodo Personal Access Token"),
         sandbox: bool = typer.Option(False, "--sandbox", help="Use Zenodo Sandbox environment")
     ):
-        """Download and unpack benchmark dataset from Zenodo."""
-        console.print(f"[*] Connecting to Zenodo ({'SANDBOX' if sandbox else 'PRODUCTION'})...")
+        """Download atomic subject packages or groups from Zenodo."""
         client = ZenodoClient(token=token, use_sandbox=sandbox)
         try:
-            dest = client.download_dataset(record_id=record_id)
-            console.print(f"[bold green][✓] Dataset successfully downloaded & extracted to:[/bold green] {dest}")
+            if subject:
+                console.print(f"[*] Downloading atomic package for subject '[bold cyan]{subject}[/bold cyan]'...")
+                dest = client.download_subject(subject, record_id=record_id, force=force)
+                console.print(f"[bold green][✓] Download complete:[/bold green] {dest}")
+            elif tier or domain or all_subjects:
+                filter_desc = f"tier={tier}" if tier else (f"domain={domain}" if domain else "ALL")
+                console.print(f"[*] Downloading subject group ({filter_desc})...")
+                paths = client.download_filtered(tier=tier, domain=domain, all_subjects=all_subjects, record_id=record_id, force=force)
+                console.print(f"[bold green][✓] Downloaded {len(paths)} subjects successfully.[/bold green]")
+            else:
+                # Default prompt
+                console.print("[yellow]Please specify a subject (e.g. `mteval dataset download sqlite`), --tier, --domain, or --all.[/yellow]")
+                console.print("[dim]Run `mteval dataset list` to browse available subjects.[/dim]")
         except Exception as e:
             console.print(f"[bold red][✗] Download failed:[/bold red] {e}")
             raise typer.Exit(code=1)
-
-    @dataset_app.command("list")
-    def list_local_subjects():
-        """List all subjects currently available in local cache."""
-        subjects = list_cached_subjects()
-        table = Table(title="[bold navy]Cached Benchmark Subjects[/bold navy]")
-        table.add_column("Subject ID", style="bold green")
-        table.add_column("Cache Location", style="cyan")
-
-        if not subjects:
-            console.print("[yellow]No subjects cached yet. Run `mteval dataset download` to fetch datasets.[/yellow]")
-            return
-
-        for s in subjects:
-            table.add_row(s, str(get_subject_dir(s)))
-        console.print(table)
 
     @dataset_app.command("verify")
     def verify_subject_manifest(subject: str = typer.Argument(..., help="Subject ID to verify")):
@@ -105,7 +142,7 @@ if HAS_TYPER:
 
     @app.command("evaluate")
     def evaluate_subject(
-        subject: str = typer.Option(..., "--subject", "-s", help="Subject ID (e.g., pocketfft, lapack)"),
+        subject: str = typer.Option(..., "--subject", "-s", help="Subject ID (e.g., pocketfft, sqlite, lapack)"),
         metric: str = typer.Option("C_diff", "--metric", "-m", help="Metric to evaluate"),
         suite_size: int = typer.Option(50, "--suite-size", "-k", help="Test suite size")
     ):
@@ -152,6 +189,24 @@ else:
         # metrics
         subparsers.add_parser("metrics", help="List registered adequacy criteria")
 
+        # dataset
+        ds_parser = subparsers.add_parser("dataset", help="Dataset commands")
+        ds_sub = ds_parser.add_subparsers(dest="ds_command")
+        
+        # dataset list
+        list_p = ds_sub.add_parser("list", help="List benchmark subjects")
+        list_p.add_argument("--tier", "-t", help="Filter by tier")
+        list_p.add_argument("--domain", "-d", help="Filter by domain")
+
+        # dataset download
+        dl_p = ds_sub.add_parser("download", help="Download benchmark datasets")
+        dl_p.add_argument("subject", nargs="?", help="Subject to download")
+        dl_p.add_argument("--tier", "-t", help="Filter by tier")
+        dl_p.add_argument("--domain", "-d", help="Filter by domain")
+        dl_p.add_argument("--all", "-a", action="store_true", help="Download all")
+        dl_p.add_argument("--force", "-f", action="store_true", help="Force re-download")
+        dl_p.add_argument("--record-id", "-r", default=DEFAULT_ZENODO_RECORD, help="Zenodo record ID")
+
         # evaluate
         eval_parser = subparsers.add_parser("evaluate", help="Evaluate adequacy metric")
         eval_parser.add_argument("--subject", "-s", required=True, help="Subject ID")
@@ -165,6 +220,25 @@ else:
             print("Registered Adequacy Criteria:")
             for m in list_metrics():
                 print(f" - {m}")
+        elif args.command == "dataset":
+            if args.ds_command == "list":
+                cat = Catalog.load()
+                subjects = cat.filter_subjects(tier=args.tier, domain=args.domain) if (args.tier or args.domain) else [
+                    dict(meta, id=sid) for sid, meta in cat.subjects.items()
+                ]
+                print(f"{'Subject':<14} | {'Tier':<12} | {'Domain':<16} | {'LOC':>8} | {'Status'}")
+                print("-" * 65)
+                for s in subjects:
+                    status = "[Cached]" if is_subject_cached(s["id"]) else "[Remote]"
+                    print(f"{s['id']:<14} | {s.get('tier', ''):<12} | {s.get('domain', ''):<16} | {s.get('loc', 0):>8} | {status}")
+            elif args.ds_command == "download":
+                client = ZenodoClient()
+                if args.subject:
+                    client.download_subject(args.subject, record_id=args.record_id, force=args.force)
+                else:
+                    client.download_filtered(tier=args.tier, domain=args.domain, all_subjects=args.all, record_id=args.record_id, force=args.force)
+            else:
+                ds_parser.print_help()
         elif args.command == "evaluate":
             import numpy as np
             subj = Subject(args.subject)

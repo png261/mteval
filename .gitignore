@@ -19,6 +19,7 @@ ENV/
 # Data & cache (Decoupled - stored in Zenodo)
 .cache/
 data/
+mteval_dataset/
 *.npz
 *.tar.gz
 
