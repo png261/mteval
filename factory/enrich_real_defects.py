@@ -58,8 +58,7 @@ def enrich_sqlite_realbugs(subject_dir: Path):
         source_urls = []
         if has_real_fix:
             source_urls = [
-                f"https://sqlite.org/src/info/{fix_hash}",
-                f"https://github.com/sqlite/sqlite/commit/{fix_hash}"
+                f"https://sqlite.org/src/info/{fix_hash}"
             ]
 
         # Invariance pattern (Optimization / Partition / Projection / Aggregation Invariance)

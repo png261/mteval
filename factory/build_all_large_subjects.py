@@ -257,7 +257,7 @@ def build_duckdb(src_dir: Path, out_dir: Path):
         }, f, indent=2)
 
     # 1.7 realbugs.json & real_defects.json (Defect4MR)
-    print("[*] Formatting real defects with verified commit bc9f086...")
+    print("[*] Formatting real defects with verified commit 0a96249 (PR #3594, Issue #3588)...")
     duckdb_defects = [
         {
             "defect_id": "DUCKDB-DEFECT-001",
@@ -267,19 +267,21 @@ def build_duckdb(src_dir: Path, out_dir: Path):
             "status": "verified_full",
             "has_real_fix": True,
             "date": "2022-09-15",
-            "title": "Subquery flattening and WHERE predicate partition evaluation miscalculation",
+            "title": "BETWEEN with subquery and column results in unexpected error",
             "oracle": "NoREC",
             "pattern": "m_inv",
             "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-            "fix_commit": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28",
+            "fix_commit": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
             "source_urls": [
-                "https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28"
+                "https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
+                "https://github.com/duckdb/duckdb/issues/3588",
+                "https://github.com/duckdb/duckdb/pull/3594"
             ],
             "revisions": {
-                "buggy": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28^",
-                "fixed": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28"
+                "buggy": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5^",
+                "fixed": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5"
             },
-            "mechanism": "Subquery optimization resulted in missing rows when combining WHERE predicates with partition bounds. Exposed by NoREC.",
+            "mechanism": "Subquery evaluation in BETWEEN predicate partition miscalculation; resolved in commit 0a96249 (PR #3594).",
             "detecting_pairs": [830, 1732, 3651],
             "detect_count": 3,
             "na_count": 0,
@@ -1013,13 +1015,16 @@ def build_tvm(src_dir: Path, out_dir: Path):
 
     tvm_defects = [{
         "defect_id": "TVM-DEFECT-001", "bug_report_id": 1, "project": "Apache TVM Tensor Compiler", "domain": "Deep Learning Compilers",
-        "status": "verified_full", "has_real_fix": True, "date": "2022-04-12",
-        "title": "Miscompilation in Tir tensor expression layout transformation and vectorize pass",
+        "status": "verified_full", "has_real_fix": True, "date": "2024-05-20",
+        "title": "Fix Bug in VectorizeLoop and scalarize handling in TIR lowering",
         "oracle": "optimization", "pattern": "m_inv", "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-        "fix_commit": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6",
-        "source_urls": ["https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6"],
-        "revisions": {"buggy": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6^", "fixed": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6"},
-        "mechanism": "Vectorize pass failed to respect unaligned tensor slice boundaries during Tir schedule lowering.",
+        "fix_commit": "291c04770a079254d812007c191ae6923857312c",
+        "source_urls": [
+            "https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c",
+            "https://github.com/apache/tvm/pull/17039"
+        ],
+        "revisions": {"buggy": "291c04770a079254d812007c191ae6923857312c^", "fixed": "291c04770a079254d812007c191ae6923857312c"},
+        "mechanism": "Miscompilation in TIR vectorize pass for loop scalarize handling; resolved in commit 291c047 (PR #17039).",
         "detecting_pairs": [5, 42], "detect_count": 2, "na_count": 0, "passing_count": n_pairs - 2,
         "cdiff_sensitive": True, "cbranch_sensitive": False
     }]

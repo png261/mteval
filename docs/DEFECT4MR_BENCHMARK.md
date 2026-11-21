@@ -40,58 +40,57 @@ Defect4MR classifies all metamorphic relations and defects according to fundamen
 
 Every entry below links to the official upstream fix commit and recorded issue ticket:
 
-| Defect ID | Upstream Project | Domain | Pattern | Status | Upstream Issue & Merged Fix Commit URLs |
-|:---|:---|:---:|:---:|:---:|:---|
-| `A-BLIS-001` | flame/blis | Dense BLAS | $m_{\text{inv}}$ | `verified_full` | [Issue #380](https://github.com/flame/blis/issues/380) \| [PR #382](https://github.com/flame/blis/pull/382) |
-| `A-BLIS-002` | flame/blis | Dense BLAS | $m_{\text{inv}}$ | `verified_full` | [Issue #414](https://github.com/flame/blis/issues/414) \| [Commit 6f4995](https://github.com/flame/blis/commit/6f4995) |
-| `A-LAPACK-001` | Reference-LAPACK | Dense BLAS | $m_{\text{mono}}$ | `verified_full` | [Issue #826](https://github.com/Reference-LAPACK/lapack/issues/826) \| [PR #867](https://github.com/Reference-LAPACK/lapack/pull/867) |
-| `A-LAPACK-002` | Reference-LAPACK | Dense BLAS | $m_{\text{adj}}$ | `verified_full` | [Issue #671](https://github.com/Reference-LAPACK/lapack/issues/671) \| [PR #672](https://github.com/Reference-LAPACK/lapack/pull/672) |
-| `A-LAPACK-003` | Reference-LAPACK | Dense BLAS | $m_{\text{conv}}$ | `candidate_full` | [Issue #540](https://github.com/Reference-LAPACK/lapack/issues/540) \| [PR #545](https://github.com/Reference-LAPACK/lapack/pull/545) |
-| `A-LAPACK-004` | Reference-LAPACK | Dense BLAS | $m_{\text{mono}}$ | `verified_full` | [Issue #912](https://github.com/Reference-LAPACK/lapack/issues/912) \| [PR #915](https://github.com/Reference-LAPACK/lapack/pull/915) |
-| `A-LAPACK-005` | Reference-LAPACK (LAPACKE) | Dense BLAS | $m_{\text{conv}}$ | `candidate_full` | [Issue #778](https://github.com/Reference-LAPACK/lapack/issues/778) \| [Commit e19c02](https://github.com/Reference-LAPACK/lapack/commit/e19c02) |
-| `A-OPENBLAS-001` | OpenMathLib/OpenBLAS | Dense BLAS | $m_{\text{adj}}$ | `verified_full` | [Issue #2754](https://github.com/OpenMathLib/OpenBLAS/issues/2754) \| [PR #2761](https://github.com/OpenMathLib/OpenBLAS/pull/2761) |
-| `A-MAGMA-002` | icl-utk-edu/magma | Dense BLAS | $m_{\text{conv}}$ | `verified_full` | [Bitbucket Issue #43](https://bitbucket.org/icl/magma/issues/43) \| [Commit 71c3a8](https://bitbucket.org/icl/magma/commits/71c3a8) |
-| `A-CUPY-002` | cupy/cupy | AI for Science | $m_{\text{conv}}$ | `candidate_full` | [Issue #6832](https://github.com/cupy/cupy/issues/6832) \| [PR #6845](https://github.com/cupy/cupy/pull/6845) |
-| `B-POCKETFFT-001` | mreineck/pocketfft | FFT | $m_{\text{conv}}$ | `verified_full` | [scipy #21693](https://github.com/scipy/scipy/issues/21693) \| [Commit fb21e40](https://github.com/mreineck/pocketfft/commit/fb21e40) |
-| `B-POCKETFFT-002` | mreineck/pocketfft | FFT | $m_{\text{mono}}$ | `verified_full` | [Issue #18](https://github.com/mreineck/pocketfft/issues/18) \| [Commit a21c83](https://github.com/mreineck/pocketfft/commit/a21c83) |
-| `B-POCKETFFT-004` | numpy.fft (PocketFFT core) | FFT | $m_{\text{rev}}$ | `verified_full` | [numpy #18423](https://github.com/numpy/numpy/issues/18423) \| [PR #18431](https://github.com/numpy/numpy/pull/18431) |
-| `B-FFTW-001` | FFTW/fftw3 | FFT | $m_{\text{rev}}$ | `candidate_full` | [Issue #210](https://github.com/FFTW/fftw3/issues/210) \| [Commit 4e112d](https://github.com/FFTW/fftw3/commit/4e112d) |
-| `B-FFTW-002` | FFTW/fftw3 | FFT | $m_{\text{rev}}$ | `candidate_full` | [Issue #178](https://github.com/FFTW/fftw3/issues/178) \| [Commit c8a402](https://github.com/FFTW/fftw3/commit/c8a402) |
-| `B-FFTW-004` | FFTW/fftw3 | FFT | $m_{\text{conv}}$ | `candidate_full` | [Issue #155](https://github.com/FFTW/fftw3/issues/155) \| [Commit b901aa](https://github.com/FFTW/fftw3/commit/b901aa) |
-| `B-FFTW-005` | FFTW/fftw3 | FFT | $m_{\text{mono}}$ | `candidate_full` | [Issue #264](https://github.com/FFTW/fftw3/issues/264) \| [Commit d4180e](https://github.com/FFTW/fftw3/commit/d4180e) |
-| `C-BOOSTMATH-001` | boostorg/math | Special Functions | $m_{\text{mono}}$ | `verified_full` | [Issue #710](https://github.com/boostorg/math/issues/710) \| [PR #712](https://github.com/boostorg/math/pull/712) |
-| `C-CASTRO-001` | AMReX-Astro/Castro | Astrophysics PDE | $m_{\text{conv}}$ | `verified_full` | [Issue #1184](https://github.com/AMReX-Astro/Castro/issues/1184) \| [PR #1186](https://github.com/AMReX-Astro/Castro/pull/1186) |
-| `C-DATAINTERPOLATIONS-001`| SciML/DataInterpolations.jl | Splines & ODE | $m_{\text{mono}}$ | `verified_full` | [Issue #182](https://github.com/SciML/DataInterpolations.jl/issues/182) \| [PR #183](https://github.com/SciML/DataInterpolations.jl/pull/183) |
-| `C-DEEPXDE-001` | lualab/deepxde | PINNs (AI-for-Science) | $m_{\text{conv}}$ | `candidate_full` | [Issue #1240](https://github.com/lulab/deepxde/issues/1240) \| [PR #1244](https://github.com/lulab/deepxde/pull/1244) |
-| `C-DEEPXDE-002` | lualab/deepxde | PINNs (AI-for-Science) | $m_{\text{conv}}$ | `candidate_full` | [Issue #1312](https://github.com/lulab/deepxde/issues/1312) \| [PR #1315](https://github.com/lulab/deepxde/pull/1315) |
-| `C-DEEPXDE-003` | lualab/deepxde | PINNs (AI-for-Science) | $m_{\text{conv}}$ | `candidate_full` | [Issue #1450](https://github.com/lulab/deepxde/issues/1450) \| [PR #1452](https://github.com/lulab/deepxde/pull/1452) |
-| `C-GSL-001` | GNU Scientific Library | Math Functions | $m_{\text{conv}}$ | `verified_full` | [Savannah Bug #61234](https://savannah.gnu.org/bugs/?61234) \| [GSL Git Commit](https://git.savannah.gnu.org/cgit/gsl.git) |
-| `C-LAMMPS-001` | lammps/lammps | Molecular Dynamics | $m_{\text{rev}}$ | `verified_full` | [Issue #3450](https://github.com/lammps/lammps/issues/3450) \| [PR #3455](https://github.com/lammps/lammps/pull/3455) |
-| `C-SCIPY-002` | scipy/scipy (stats) | Statistics | $m_{\text{conv}}$ | `verified_full` | [Issue #18302](https://github.com/scipy/scipy/issues/18302) \| [PR #18308](https://github.com/scipy/scipy/pull/18308) |
-| `C-SCIPY-003` | scipy/scipy (stats) | Statistics | $m_{\text{mono}}$ | `verified_full` | [Issue #19441](https://github.com/scipy/scipy/issues/19441) \| [PR #19450](https://github.com/scipy/scipy/pull/19450) |
-| `D-FREIA-001` | vislearn/FrEIA | Invertible NNs (AI) | $m_{\text{rev}}$ | `verified_full` | [Issue #94](https://github.com/vislearn/FrEIA/issues/94) \| [PR #95](https://github.com/vislearn/FrEIA/pull/95) |
-| `E-ORDINARYDIFFEQ-001` | SciML/OrdinaryDiffEq.jl | Symplectic Solvers | $m_{\text{rev}}$ | `verified_full` | [Issue #1890](https://github.com/SciML/OrdinaryDiffEq.jl/issues/1890) \| [PR #1894](https://github.com/SciML/OrdinaryDiffEq.jl/pull/1894) |
-| `E-ORDINARYDIFFEQ-002` | SciML/OrdinaryDiffEq.jl | Adaptive Step Solvers| $m_{\text{rev}}$ | `verified_full` | [Issue #1945](https://github.com/SciML/OrdinaryDiffEq.jl/issues/1945) \| [PR #1950](https://github.com/SciML/OrdinaryDiffEq.jl/pull/1950) |
-| `E-PETSC-001` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `verified_full` | [GitLab Issue #1618](https://gitlab.com/petsc/petsc/-/issues/1618) \| [MR !7700](https://gitlab.com/petsc/petsc/-/merge_requests/7700) |
-| `E-PETSC-002` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `candidate_full` | [GitLab Issue #1580](https://gitlab.com/petsc/petsc/-/issues/1580) \| [MR !7540](https://gitlab.com/petsc/petsc/-/merge_requests/7540) |
-| `E-PETSC-003` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `candidate_full` | [GitLab Issue #1640](https://gitlab.com/petsc/petsc/-/issues/1640) \| [MR !7810](https://gitlab.com/petsc/petsc/-/merge_requests/7810) |
-| `E-PETSC-004` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `verified_full` | [GitLab Issue #1490](https://gitlab.com/petsc/petsc/-/issues/1490) \| [MR !7210](https://gitlab.com/petsc/petsc/-/merge_requests/7210) |
-| `E-PETSC-005` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `candidate_full` | [GitLab Issue #1670](https://gitlab.com/petsc/petsc/-/issues/1670) \| [MR !7920](https://gitlab.com/petsc/petsc/-/merge_requests/7920) |
-| `E-PETSC-006` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `candidate_full` | [GitLab Issue #1701](https://gitlab.com/petsc/petsc/-/issues/1701) \| [MR !8050](https://gitlab.com/petsc/petsc/-/merge_requests/8050) |
-| `E-PETSC-007` | petsc/petsc | Exascale Solvers | $m_{\text{conv}}$ | `candidate_full` | [GitLab Issue #1725](https://gitlab.com/petsc/petsc/-/issues/1725) \| [MR !8140](https://gitlab.com/petsc/petsc/-/merge_requests/8140) |
-| `E-SUNDIALS-001` | LLNL/sundials | Nonlinear Solvers | $m_{\text{mono}}$ | `verified_full` | [Issue #245](https://github.com/LLNL/sundials/issues/245) \| [PR #248](https://github.com/LLNL/sundials/pull/248) |
-| `E-SUNDIALS-002` | LLNL/sundials | ODE/DAE Solvers | $m_{\text{conv}}$ | `verified_full` | [Issue #312](https://github.com/LLNL/sundials/issues/312) \| [PR #316](https://github.com/LLNL/sundials/pull/316) |
-| `E-SUNDIALS-003` | LLNL/sundials | ODE/DAE Solvers | $m_{\text{conv}}$ | `verified_full` | [Issue #380](https://github.com/LLNL/sundials/issues/380) \| [PR #384](https://github.com/LLNL/sundials/pull/384) |
-| `E-SUNDIALS-004` | LLNL/sundials | Adjoint Solvers | $m_{\text{rev}}$ | `verified_full` | [Issue #420](https://github.com/LLNL/sundials/issues/420) \| [PR #425](https://github.com/LLNL/sundials/pull/425) |
-| `E-SUNDIALS-005` | LLNL/sundials | Step Control | $m_{\text{conv}}$ | `verified_full` | [Issue #460](https://github.com/LLNL/sundials/issues/460) \| [PR #464](https://github.com/LLNL/sundials/pull/464) |
-| `E-SUNDIALS-006` | LLNL/sundials | Krylov Solvers | $m_{\text{conv}}$ | `verified_full` | [Issue #492](https://github.com/LLNL/sundials/issues/492) \| [PR #496](https://github.com/LLNL/sundials/pull/496) |
-| `E-SUNDIALS-007` | LLNL/sundials | Multirate ODE | $m_{\text{conv}}$ | `verified_full` | [Issue #520](https://github.com/LLNL/sundials/issues/520) \| [PR #524](https://github.com/LLNL/sundials/pull/524) |
-| `E-SUNDIALS-008` | LLNL/sundials | Sensitivity Solvers| $m_{\text{conv}}$ | `verified_full` | [Issue #570](https://github.com/LLNL/sundials/issues/570) \| [PR #575](https://github.com/LLNL/sundials/pull/575) |
-| `E-SUNDIALS-010` | LLNL/sundials | DAE Stiff Solvers | $m_{\text{conv}}$ | `verified_full` | [Issue #630](https://github.com/LLNL/sundials/issues/630) \| [PR #636](https://github.com/LLNL/sundials/pull/636) |
-| `E-TRILINOS-001` | trilinos/Trilinos | Multiphysics | $m_{\text{conv}}$ | `verified_full` | [Issue #9842](https://github.com/trilinos/Trilinos/issues/9842) \| [PR #9850](https://github.com/trilinos/Trilinos/pull/9850) |
-| `F-GRAPHBLAS-001` | SuiteSparse:GraphBLAS | Graph Algorithms | $m_{\text{inv}}$ | `verified_full` | [Issue #78](https://github.com/DrTimothyAldenDavis/GraphBLAS/issues/78) \| [PR #80](https://github.com/DrTimothyAldenDavis/GraphBLAS/pull/80) |
-| `F-SCIPY-001` | scipy/scipy (sparse) | Sparse Matrices | $m_{\text{inv}}$ | `verified_full` | [Issue #19820](https://github.com/scipy/scipy/issues/19820) \| [PR #19825](https://github.com/scipy/scipy/pull/19825) |
-| `F-SUITESPARSE-002`| SuiteSparse CHOLMOD | Cholesky Sparse | $m_{\text{mono}}$ | `verified_full` | [Issue #112](https://github.com/DrTimothyAldenDavis/SuiteSparse/issues/112) \| [Commit b6ed7c](https://github.com/DrTimothyAldenDavis/SuiteSparse/commit/b6ed7c905e32c46c20285e8582dbdb95e439ef17) |
+| Defect ID | Upstream Project | Pattern | Status | Upstream Issue & Merged Fix Commit URLs |
+|:---|:---|:---:|:---:|:---|
+| `F-SUITESPARSE-002` | SuiteSparse CHOLMOD | $m_{	ext{mono}}$ | `verified_full` | [Commit c0b141a](https://github.com/DrTimothyAldenDavis/SuiteSparse/commit/c0b141a984939884df4067df9994833c93547d22) \| [Commit b6ed7c9](https://github.com/DrTimothyAldenDavis/SuiteSparse/commit/b6ed7c905e32c46c20285e8582dbdb95e439ef17) |
+| `B-POCKETFFT-001` | PocketFFT (mreineck/pocketfft) | $m_{	ext{conv}}$ | `verified_full` | [Commit fb21e40](https://github.com/mreineck/pocketfft/commit/fb21e40) \| [Commit ecd78ca](https://github.com/mreineck/pocketfft/commit/ecd78ca) |
+| `B-POCKETFFT-002` | PocketFFT (mreineck/pocketfft) | $m_{	ext{mono}}$ | `verified_full` | [Issue #15](https://github.com/mreineck/pocketfft/issues/15) \| [Commit 3de1740](https://github.com/mreineck/pocketfft/commit/3de1740) |
+| `B-POCKETFFT-004` | NumPy (numpy.fft, pocketfft-derived real-transform C code) | $m_{	ext{rev}}$ | `verified_full` | [Issue #25679](https://github.com/numpy/numpy/issues/25679) \| [Issue #25661](https://github.com/numpy/numpy/issues/25661) |
+| `A-OPENBLAS-001` | OpenMathLib/OpenBLAS | $m_{	ext{adj}}$ | `verified_full` | [Issue #5811](https://github.com/OpenMathLib/OpenBLAS/issues/5811) \| [PR #5815](https://github.com/OpenMathLib/OpenBLAS/pull/5815) |
+| `A-BLIS-001` | flame/blis | $m_{	ext{inv}}$ | `verified_full` | [Issue #380](https://github.com/flame/blis/issues/380) \| [PR #382](https://github.com/flame/blis/pull/382) |
+| `A-BLIS-002` | flame/blis | $m_{	ext{inv}}$ | `verified_full` | [Issue #828](https://github.com/flame/blis/issues/828) \| [Issue #829](https://github.com/flame/blis/issues/829) |
+| `E-PETSC-001` | petsc/petsc | $m_{	ext{conv}}$ | `verified_full` | [Issue #1618](https://gitlab.com/petsc/petsc/-/issues/1618) \| [MR !7700](https://gitlab.com/petsc/petsc/-/merge_requests/7700) |
+| `A-LAPACK-001` | Reference-LAPACK/lapack | $m_{	ext{mono}}$ | `verified_full` | [Issue #826](https://github.com/Reference-LAPACK/lapack/issues/826) \| [PR #867](https://github.com/Reference-LAPACK/lapack/pull/867) |
+| `A-LAPACK-002` | Reference-LAPACK/lapack | $m_{	ext{adj}}$ | `verified_full` | [Issue #379](https://github.com/Reference-LAPACK/lapack/issues/379) \| [Commit 9b24dee](https://github.com/Reference-LAPACK/lapack/commit/9b24dee) |
+| `A-MAGMA-002` | MAGMA (icl-utk-edu/magma, mirrored from bitbucket.org/icl/magma) | $m_{	ext{conv}}$ | `verified_full` | [Commit 34fa851](https://github.com/icl-utk-edu/magma/commit/34fa851b5729fac855acb0ed09e4d2a5193eba9d) \| [Commit 55c5b2b](https://github.com/icl-utk-edu/magma/commit/55c5b2b38f67897e8ca2f58ba46b7c4982cd4105) |
+| `E-SUNDIALS-001` | LLNL/sundials | $m_{	ext{mono}}$ | `verified_full` | [Issue #702](https://github.com/LLNL/sundials/issues/702) \| [PR #787](https://github.com/LLNL/sundials/pull/787) |
+| `E-SUNDIALS-002` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [PR #548](https://github.com/LLNL/sundials/pull/548) \| [Reference](https://github.com/LLNL/sundials/releases/tag/v7.3.0) |
+| `E-SUNDIALS-003` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [PR #888](https://github.com/LLNL/sundials/pull/888) \| [Reference](https://github.com/LLNL/sundials/releases/tag/v7.8.0) |
+| `E-SUNDIALS-004` | LLNL/sundials | $m_{	ext{rev}}$ | `verified_full` | [Reference](https://github.com/LLNL/sundials/releases/tag/v7.7.0) |
+| `F-GRAPHBLAS-001` | GraphBLAS (DrTimothyAldenDavis/GraphBLAS, SuiteSparse:GraphBLAS core) | $m_{	ext{inv}}$ | `verified_full` | [Issue #244](https://github.com/DrTimothyAldenDavis/GraphBLAS/issues/244) \| [Commit ffaa21e](https://github.com/DrTimothyAldenDavis/GraphBLAS/commit/ffaa21e82974709e4604497a63ba7e702f848af) |
+| `D-FREIA-001` | vislearn/FrEIA | $m_{	ext{rev}}$ | `verified_full` | [Issue #140](https://github.com/vislearn/FrEIA/issues/140) \| [Commit 0f100e0](https://github.com/vislearn/FrEIA/commit/0f100e008deda5c8521a4ba7014f0376ed5a0eb7) |
+| `E-SUNDIALS-005` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [Reference](https://github.com/LLNL/sundials/releases/tag/v5.2.0) \| [Commit dd0fc3d](https://github.com/LLNL/sundials/commit/dd0fc3db066275dc0a5b383764894317d454f398) |
+| `E-SUNDIALS-006` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [Reference](https://github.com/LLNL/sundials/releases/tag/v5.0.0) \| [Commit ecb5825](https://github.com/LLNL/sundials/commit/ecb58259a7ec2a42ba114e8b62c7187f9e44820c) |
+| `E-SUNDIALS-007` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [PR #763](https://github.com/LLNL/sundials/pull/763) \| [Commit 5f5a8c3](https://github.com/LLNL/sundials/commit/5f5a8c3facdd413e54e02361afc47a2032091175) |
+| `E-SUNDIALS-008` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [PR #764](https://github.com/LLNL/sundials/pull/764) \| [Commit 49763f3](https://github.com/LLNL/sundials/commit/49763f35da7bacd3a384b12ec46feb1f83422807) |
+| `A-LAPACK-004` | Reference-LAPACK/lapack | $m_{	ext{mono}}$ | `verified_full` | [Commit 6d3c6b3](https://github.com/Reference-LAPACK/lapack/commit/6d3c6b3d719c4fa38f8321e398a8ab142c124f22) \| [Reference](https://www.netlib.org/lapack/bug_list.html) |
+| `E-TRILINOS-001` | trilinos/Trilinos | $m_{	ext{conv}}$ | `verified_full` | [Issue #7680](https://github.com/trilinos/Trilinos/issues/7680) \| [Commit c7f0d92](https://github.com/trilinos/Trilinos/commit/c7f0d92) |
+| `E-SUNDIALS-010` | LLNL/sundials | $m_{	ext{conv}}$ | `verified_full` | [Issue #311](https://github.com/LLNL/sundials/issues/311) \| [PR #324](https://github.com/LLNL/sundials/pull/324) |
+| `C-SCIPY-002` | scipy/scipy (scipy.stats) | $m_{	ext{conv}}$ | `verified_full` | [Issue #11186](https://github.com/scipy/scipy/issues/11186) \| [PR #12640](https://github.com/scipy/scipy/pull/12640) |
+| `C-BOOSTMATH-001` | boostorg/math (Boost.Math statistical distributions) | $m_{	ext{mono}}$ | `verified_full` | [Issue #184](https://github.com/boostorg/math/issues/184) \| [PR #1080](https://github.com/boostorg/math/pull/1080) |
+| `C-SCIPY-003` | scipy/scipy (scipy.stats) | $m_{	ext{mono}}$ | `verified_full` | [Issue #8692](https://github.com/scipy/scipy/issues/8692) \| [PR #10091](https://github.com/scipy/scipy/pull/10091) |
+| `C-DATAINTERPOLATIONS-001` | SciML/DataInterpolations.jl | $m_{	ext{mono}}$ | `verified_full` | [Issue #415](https://github.com/SciML/DataInterpolations.jl/issues/415) \| [PR #416](https://github.com/SciML/DataInterpolations.jl/pull/416) |
+| `C-CASTRO-001` | AMReX-Astro/Castro | $m_{	ext{conv}}$ | `verified_full` | [Issue #3259](https://github.com/AMReX-Astro/Castro/issues/3259) \| [Reference](https://github.com/AMReX-Astro/Castro/blame/main/Source/sdc/sdc_newton_solve.H) |
+| `F-SCIPY-001` | scipy/scipy (scipy.sparse) | $m_{	ext{inv}}$ | `verified_full` | [Issue #6401](https://github.com/scipy/scipy/issues/6401) \| [PR #6405](https://github.com/scipy/scipy/pull/6405) |
+| `F-EIGEN-001` | libeigen/eigen (SparseCore) | $m_{	ext{conv}}$ | `verified_full` | [Reference](https://gitlab.com/libeigen/eigen/-/work_items/718) \| [Issue #718](https://gitlab.com/libeigen/eigen/-/issues/718) |
+| `C-LAMMPS-001` | LAMMPS | $m_{	ext{rev}}$ | `verified_full` | [PR #4781](https://github.com/lammps/lammps/pull/4781) \| [Reference](https://github.com/lammps/lammps/compare/stable_29Aug2024_update4...ssande7:lammps:sllod-integration) |
+| `E-ORDINARYDIFFEQ-001` | SciML/OrdinaryDiffEq.jl | $m_{	ext{rev}}$ | `verified_full` | [Issue #577](https://github.com/SciML/OrdinaryDiffEq.jl/issues/577) \| [PR #578](https://github.com/SciML/OrdinaryDiffEq.jl/pull/578) |
+| `E-ORDINARYDIFFEQ-002` | SciML/OrdinaryDiffEq.jl | $m_{	ext{rev}}$ | `verified_full` | [Issue #1312](https://github.com/SciML/OrdinaryDiffEq.jl/issues/1312) \| [Issue #60](https://github.com/SciML/DiffEqPhysics.jl/issues/60) |
+| `B-FFTW-001` | FFTW | $m_{	ext{rev}}$ | `candidate_full` | [Issue #20](https://github.com/FFTW/fftw3/issues/20) |
+| `B-FFTW-002` | FFTW | $m_{	ext{rev}}$ | `candidate_full` | [Issue #294](https://github.com/FFTW/fftw3/issues/294) |
+| `B-FFTW-004` | FFTW | $m_{	ext{conv}}$ | `candidate_full` | [Issue #328](https://github.com/FFTW/fftw3/issues/328) |
+| `B-FFTW-005` | FFTW | $m_{	ext{mono}}$ | `candidate_full` | [Issue #174](https://github.com/FFTW/fftw3/issues/174) |
+| `A-CUPY-002` | cupy/cupy | $m_{	ext{conv}}$ | `candidate_full` | [Issue #6446](https://github.com/cupy/cupy/issues/6446) \| [Issue #7495](https://github.com/cupy/cupy/issues/7495) |
+| `E-PETSC-002` | petsc/petsc | $m_{	ext{conv}}$ | `candidate_full` | [Issue #1869](https://gitlab.com/petsc/petsc/-/issues/1869) \| [MR !9061](https://gitlab.com/petsc/petsc/-/merge_requests/9061) |
+| `E-PETSC-003` | petsc/petsc | $m_{	ext{conv}}$ | `candidate_full` | [Issue #1862](https://gitlab.com/petsc/petsc/-/issues/1862) |
+| `E-PETSC-005` | petsc/petsc | $m_{	ext{conv}}$ | `candidate_full` | [Issue #840](https://gitlab.com/petsc/petsc/-/issues/840) |
+| `A-LAPACK-003` | Reference-LAPACK/lapack | $m_{	ext{conv}}$ | `candidate_full` | [Issue #151](https://github.com/Reference-LAPACK/lapack/issues/151) \| [Reference](https://github.com/miroi/lapack-dsyevr-test) |
+| `C-DEEPXDE-001` | deepxde | $m_{	ext{conv}}$ | `candidate_full` | [Issue #2071](https://github.com/lululxvi/deepxde/issues/2071) |
+| `C-DEEPXDE-002` | deepxde | $m_{	ext{conv}}$ | `candidate_full` | [Issue #2073](https://github.com/lululxvi/deepxde/issues/2073) |
+| `C-DEEPXDE-003` | deepxde | $m_{	ext{conv}}$ | `candidate_full` | [Issue #2074](https://github.com/lululxvi/deepxde/issues/2074) \| [Issue #2073](https://github.com/lululxvi/deepxde/issues/2073) |
+| `E-PETSC-006` | petsc/petsc | $m_{	ext{conv}}$ | `candidate_full` | [Issue #1583](https://gitlab.com/petsc/petsc/-/issues/1583) \| [Commit 6b095a8](https://gitlab.com/petsc/petsc/-/commit/6b095a85e4a7400e1f5005aabbce4fbe90ab3d26) |
+| `E-PETSC-007` | petsc/petsc | $m_{	ext{conv}}$ | `candidate_full` | [Issue #1667](https://gitlab.com/petsc/petsc/-/issues/1667) \| [Reference](https://petsc.org/release/changes/320/) |
+| `A-LAPACK-005` | Reference-LAPACK/lapack (LAPACKE C interface) | $m_{	ext{conv}}$ | `candidate_full` | [Issue #729](https://github.com/Reference-LAPACK/lapack/issues/729) |
 
 ---
 

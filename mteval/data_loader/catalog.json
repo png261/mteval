@@ -59,7 +59,7 @@
       "num_mutants": 2000,
       "num_pairs": 4000,
       "num_real_defects": 1,
-      "description": "In-process analytical database engine with relational metamorphic testing and verified commit bc9f086",
+      "description": "In-process analytical database engine with relational metamorphic testing and verified commit 0a96249 (PR #3594, Issue #3588)",
       "size_bytes": 145121153,
       "sha256": "da13e6647b2b378c9270ffe5413760fc8c64a950a3f913fafcbe8d096310c032",
       "md5": "a6cc04223c86fff94e2f19541875817e"
@@ -118,7 +118,7 @@
       "num_mutants": 200,
       "num_pairs": 100,
       "num_real_defects": 1,
-      "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 7b9d628",
+      "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
       "size_bytes": 3091786,
       "sha256": "8e806bf05055bf08fdd235c799661324846006b6afc1f853c79391e413dd9b51",
       "md5": "c0b5b3956a0cb664cc29c55570731918"
@@ -756,8 +756,7 @@
       "status": "verified_full",
       "source_commits": [
         "https://github.com/Reference-LAPACK/lapack/commit/6d3c6b3d719c4fa38f8321e398a8ab142c124f22",
-        "https://www.netlib.org/lapack/bug_list.html",
-        "http://icl.cs.utk.edu/lapack-forum/archives/lapack/msg01713.html"
+        "https://www.netlib.org/lapack/bug_list.html"
       ],
       "revisions": {
         "buggy": "Any Reference-LAPACK/lapack revision prior to commit 6d3c6b3d719c4fa38f8321e398a8ab142c124f22 (e.g. the 3.5.0/3.6.0 release lines; parent commit 2491c9367a9c5e827a935679a4755387b348e159)",
@@ -990,8 +989,7 @@
       "status": "verified_full",
       "source_commits": [
         "https://gitlab.com/libeigen/eigen/-/work_items/718",
-        "https://gitlab.com/libeigen/eigen/-/issues/718",
-        "https://eigen.tuxfamily.org/bz/show_bug.cgi?id=718"
+        "https://gitlab.com/libeigen/eigen/-/issues/718"
       ],
       "revisions": {
         "buggy": "Eigen 3.2 (as reported in Bugzilla #718, migrated to GitLab issue #718). SparseMatrix<T,RowMajor>::InnerIterator returns a garbage value where the equivalent ColMajor matrix returns the correct stored element. Reproducer: build a 5x5 SparseMatrix, insert value 1 at (0,0); iterating outerSize x InnerIterator prints '1' for ColMajor but 'an absurd number' for RowMajor.",
@@ -1018,7 +1016,7 @@
         "https://github.com/lammps/lammps/pull/4781",
         "https://github.com/lammps/lammps/pull/4781/files",
         "https://github.com/lammps/lammps/compare/stable_29Aug2024_update4...ssande7:lammps:sllod-integration",
-        "https://github.com/lammps/lammps/blob/main/doc/src/run_style.rst"
+        "https://github.com/lammps/lammps/blob/develop/doc/src/run_style.rst"
       ],
       "revisions": {
         "buggy": "596e439c2^ (parent of the true PR #4781 merge; initial scan pin f243373f corrected -- it was a PR-branch sync commit)",
@@ -1297,8 +1295,7 @@
       "status": "candidate_full",
       "source_commits": [
         "https://github.com/Reference-LAPACK/lapack/issues/151",
-        "https://github.com/miroi/lapack-dsyevr-test",
-        "http://icl.cs.utk.edu/lapack-forum/viewtopic.php?f=2&t=1820#p11388"
+        "https://github.com/miroi/lapack-dsyevr-test"
       ],
       "revisions": {
         "buggy": "LAPACK 3.7.0 through current master (issue remains open as of this scan; DSYEVR/SSYEVR still assigned open bug, tracked historically as netlib LAPACK bug_list.html #126)",
@@ -1470,6 +1467,9 @@
       "m_adj": "Adjointness, Spectral Duality & Self-adjointness",
       "m_rev": "Reversibility & Round-trip Reconstruction"
     },
-    "zenodo_doi": "10.5281/zenodo.21203424"
+    "zenodo_doi": "10.5281/zenodo.21203424",
+    "tarball": "defect4mr_scientific.tar.gz",
+    "sha256": "2e2e6319ace365c91f6b634ccd2caf896d9d06d5c876e63ca36b8ca1f36909f1",
+    "size_bytes": 248832
   }
 }

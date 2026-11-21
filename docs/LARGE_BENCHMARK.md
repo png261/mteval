@@ -15,10 +15,10 @@ All five subjects are standardized according to the `mteval-v1.2-deep-telemetry`
 | Subject | Domain | Language | Lines of Code (LOC) | Instrumented Lines | Test Pairs | Mutants (Killable) | Verified Real Defects | Repository Fix Commits | Quality Status |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **SQLite** | Embedded DBMS | C | 150,000 | 76,248 | 6,000 | 19,361 (535) | 29 | [Fossil/Git Commits](https://sqlite.org/src/info) | **`CERTIFIED_GOLD`** |
-| **DuckDB** | Columnar DBMS | C++ | 250,000 | 18,938 | 4,000 | 2,000 (813) | 1 | [`bc9f0863dc`](https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28) | **`CERTIFIED_GOLD`** |
+| **DuckDB** | Columnar DBMS | C++ | 250,000 | 18,938 | 4,000 | 2,000 (813) | 1 | [`0a96249d05`](https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5) | **`CERTIFIED_GOLD`** |
 | **Z3** | SMT Solver | C++ | 450,000 | 50,822 | 3,000 | 6,616 (2,206) | 1 | [`30e7c225cd`](https://github.com/Z3Prover/z3/commit/30e7c225cd510400eacd41d0a83e013b835a8ece) | **`CERTIFIED_GOLD`** |
 | **CVC4** | SMT Solver | C++ | 380,000 | 193,488 | 150 | 109 (55) | 1 | [`16c2fe5ec2`](https://github.com/CVC4/CVC4-archived/commit/16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9) | **`CERTIFIED_GOLD`** |
-| **TVM** | Tensor Compiler | C++ / Python | 200,000 | 91,119 | 100 | 200 (100) | 1 | [`7b9d628172`](https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6) | **`CERTIFIED_GOLD`** |
+| **TVM** | Tensor Compiler | C++ / Python | 200,000 | 91,119 | 100 | 200 (100) | 1 | [`291c04770a`](https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c) | **`CERTIFIED_GOLD`** |
 | **TOTAL** | — | — | **1,430,000** | **430,615** | **13,250** | **28,286 (3,709)** | **33** | — | **100% GOLD** |
 
 ---
@@ -37,8 +37,9 @@ All five subjects are standardized according to the `mteval-v1.2-deep-telemetry`
 - **Domain**: In-process Analytical Columnar DBMS.
 - **Scale**: 4,000 pairs, 8,000 standalone `.sql` files in `inputs/`.
 - **MRs Covered**: 4 formal MRs (`norec`, `where`, `having`, `groupby`).
-- **Verified Real Defect**: Subquery flattening and WHERE predicate partition evaluation miscalculation.
-  - **Fix Commit**: [`bc9f0863dc36df86d5e1634b3e8e2fa930129a28`](https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28)
+- **Verified Real Defect**: BETWEEN with subquery and column predicate evaluation error (fuzz-discovered by SQLancer/Manuel Rigger).
+  - **Fix Commit**: [`0a96249d05d5c2084a953f34a7cc08471b0f4fe5`](https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5)
+  - **Issues & PRs**: [Issue #3588](https://github.com/duckdb/duckdb/issues/3588) | [PR #3594](https://github.com/duckdb/duckdb/pull/3594)
   - **Noether Pattern**: $m_{\text{inv}}$.
 - **Telemetry**: Full $4,000 \times 4,000$ Jaccard matrix ($\sigma = 0.0407$), 2,000 real mutants with 813 killable and 33 minimal basis.
 
@@ -64,8 +65,9 @@ All five subjects are standardized according to the `mteval-v1.2-deep-telemetry`
 - **Domain**: Deep Learning Tensor Compiler & Runtime.
 - **Scale**: 100 pairs, 200 standalone `.py` graph scripts in `inputs/`.
 - **MRs Covered**: 2 formal MRs (`mutation` - Graph AST Rewrite Invariance, `optimization` - TIR Lowering Equivalence).
-- **Verified Real Defect**: Miscompilation in TIR vectorize pass for unaligned tensor slice boundaries.
-  - **Fix Commit**: [`7b9d628172828b49dbb0bf2b73db4b6a95780ea6`](https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6)
+- **Verified Real Defect**: Miscompilation in VectorizeLoop and scalarize handling in TIR schedule lowering.
+  - **Fix Commit**: [`291c04770a079254d812007c191ae6923857312c`](https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c)
+  - **PR**: [PR #17039](https://github.com/apache/tvm/pull/17039)
   - **Noether Pattern**: $m_{\text{inv}}$.
 - **Telemetry**: Operator-aware line coverage across 53 Relay operators ($\sigma = 0.0654$), 200 Mull mutants, SBFL spectrum across 91,119 lines.
 
