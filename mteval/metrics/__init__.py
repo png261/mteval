@@ -18,6 +18,7 @@ from mteval.metrics.diversity import (
     InformationDiversity,
     CompositeAdequacy
 )
+from mteval.metrics.custom_divergence import DifferentialEntropyMetric
 
 __all__ = [
     "BaseAdequacyMetric",
@@ -35,4 +36,5 @@ __all__ = [
     "DistanceDiversity",
     "InformationDiversity",
     "CompositeAdequacy",
+    "DifferentialEntropyMetric",
 ]
