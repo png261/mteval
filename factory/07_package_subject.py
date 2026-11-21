@@ -35,12 +35,14 @@ def package_subject(subject_dir: Path, output_dir: Path = DEFAULT_DIST_DIR):
     if not subject_dir.exists():
         raise FileNotFoundError(f"Subject directory not found: {subject_dir}")
 
-    config_file = subject_dir / "config.json"
+    config = {}
+    config_file = subject_dir / "subject_meta.json"
     if not config_file.exists():
-        raise FileNotFoundError(f"Subject config.json missing in {subject_dir}")
-
-    with open(config_file, "r", encoding="utf-8") as f:
-        config = json.load(f)
+        config_file = subject_dir / "config.json"
+    
+    if config_file.exists():
+        with open(config_file, "r", encoding="utf-8") as f:
+            config = json.load(f)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     tarball_name = f"{sid}.tar.gz"
@@ -69,7 +71,7 @@ def package_subject(subject_dir: Path, output_dir: Path = DEFAULT_DIST_DIR):
         subj_entry = cat_data.get("subjects", {}).get(sid, {})
         subj_entry.update({
             "name": config.get("name", sid.capitalize()),
-            "tier": config.get("tier", "unknown"),
+            "tier": config.get("tier", "large"),
             "domain": config.get("domain", "unknown"),
             "language": config.get("language", "c"),
             "loc": config.get("loc", 0),
@@ -77,10 +79,10 @@ def package_subject(subject_dir: Path, output_dir: Path = DEFAULT_DIST_DIR):
             "size_bytes": size_bytes,
             "sha256": sha256,
             "md5": md5,
-            "mr_types": config.get("mrs", []),
-            "num_mutants": config.get("num_mutants", 0),
-            "num_pairs": config.get("num_pairs", 0),
-            "num_real_defects": config.get("num_real_defects", 0)
+            "mr_types": config.get("mrs") or config.get("mr_types", []),
+            "num_mutants": config.get("num_mutants") or config.get("n_mutants_total") or config.get("n_mutants", 0),
+            "num_pairs": config.get("num_pairs") or config.get("n_pairs", 0),
+            "num_real_defects": config.get("num_real_defects") or config.get("n_realbugs") or config.get("n_real_defects", 0)
         })
         cat_data["subjects"][sid] = subj_entry
         with open(CATALOG_PATH, "w", encoding="utf-8") as f:

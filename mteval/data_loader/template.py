@@ -58,7 +58,7 @@ REQUIRED_META_FIELDS = [
 def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
     """
     Validates a subject directory against the MTEval Common Dataset Template.
-    Returns (is_valid, list_of_errors_or_warnings).
+    Returns (is_valid, list_of_error_messages).
     """
     subject_dir = Path(subject_dir)
     errors = []
@@ -163,3 +163,6 @@ def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
 
     is_valid = len(errors) == 0
     return is_valid, errors
+
+# Alias for API compatibility
+validate_template = validate_subject_dataset

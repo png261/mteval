@@ -278,6 +278,15 @@ else:
         dl_p.add_argument("--force", "-f", action="store_true", help="Force re-download")
         dl_p.add_argument("--record-id", "-r", default=DEFAULT_ZENODO_RECORD, help="Zenodo record ID")
 
+        # dataset audit
+        audit_p = ds_sub.add_parser("audit", help="Run 5-Pillar Quality Certification Gatekeeper")
+        audit_p.add_argument("target", help="Subject ID or local path to subject directory")
+        audit_p.add_argument("--skip-exec", action="store_true", help="Skip live execution test")
+
+        # dataset validate
+        val_p = ds_sub.add_parser("validate", help="Validate subject against MTEval Common Template")
+        val_p.add_argument("target", help="Subject ID or local path to subject directory")
+
         # evaluate
         eval_parser = subparsers.add_parser("evaluate", help="Evaluate adequacy metric")
         eval_parser.add_argument("--subject", "-s", required=True, help="Subject ID")
@@ -308,6 +317,37 @@ else:
                     client.download_subject(args.subject, record_id=args.record_id, force=args.force)
                 else:
                     client.download_filtered(tier=args.tier, domain=args.domain, all_subjects=args.all, record_id=args.record_id, force=args.force)
+            elif args.ds_command == "audit":
+                from mteval.data_loader.quality import audit_dataset
+                target_path = Path(args.target)
+                if not target_path.exists() or not target_path.is_dir():
+                    target_path = get_subject_dir(args.target)
+                if not target_path.exists():
+                    print(f"Error: Target subject path '{target_path}' not found.")
+                    sys.exit(1)
+                report = audit_dataset(target_path, live_exec_test=not args.skip_exec)
+                for r in report.results:
+                    status_str = "PASS" if r.passed else "FAIL"
+                    print(f"[{status_str}] {r.check_id:<5} {r.name}: {r.details}")
+                print(f"\nDecision: {report.certified_level} ({report.passed_checks}/{report.total_checks} passed in {report.duration_s:.2f}s)")
+                if not report.passed:
+                    sys.exit(1)
+            elif args.ds_command == "validate":
+                from mteval.data_loader.template import validate_template
+                target_path = Path(args.target)
+                if not target_path.exists() or not target_path.is_dir():
+                    target_path = get_subject_dir(args.target)
+                if not target_path.exists():
+                    print(f"Error: Target subject path '{target_path}' not found.")
+                    sys.exit(1)
+                valid, errors = validate_template(target_path)
+                if valid:
+                    print(f"[✓] Target '{target_path}' conforms to MTEval Common Template.")
+                else:
+                    print(f"[✗] Target '{target_path}' failed template validation:")
+                    for e in errors:
+                        print(f"  - {e}")
+                    sys.exit(1)
             else:
                 ds_parser.print_help()
         elif args.command == "evaluate":
