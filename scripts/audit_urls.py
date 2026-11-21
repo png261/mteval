@@ -5,8 +5,11 @@ import urllib.request
 import urllib.error
 import time
 import os
+from pathlib import Path
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 PATTERNS = [
     "mteval/**/*.json",
@@ -19,9 +22,8 @@ PATTERNS = [
 
 def find_urls():
     files = []
-    base = "/Users/png/01. Project/mteval/"
     for p in PATTERNS:
-        files.extend(glob.glob(base + p, recursive=True))
+        files.extend(glob.glob(str(BASE_DIR / p), recursive=True))
 
     url_to_files = defaultdict(set)
     for f in set(files):
@@ -33,7 +35,7 @@ def find_urls():
                 for u in raw_urls:
                     u = u.rstrip(".,;)\"\'`}]")
                     if "github.com" in u or "gitlab" in u or "sqlite.org" in u or "doi.org" in u or "zenodo.org" in u:
-                        url_to_files[u].add(f.replace(base, ""))
+                        url_to_files[u].add(f.replace(str(BASE_DIR) + "/", ""))
         except Exception as e:
             pass
     return url_to_files
@@ -82,7 +84,7 @@ def main():
     print("="*50)
 
     # Save detailed report
-    report_path = "/Users/png/01. Project/mteval/experiments/outputs/url_audit_report.json"
+    report_path = BASE_DIR / "experiments" / "outputs" / "url_audit_report.json"
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     with open(report_path, "w", encoding="utf-8") as fp:
         json.dump(results, fp, indent=2)
