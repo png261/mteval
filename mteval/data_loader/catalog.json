@@ -39,9 +39,9 @@
       "num_pairs": 6000,
       "num_real_defects": 0,
       "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs and Mull mutants",
-      "size_bytes": 258523340,
-      "sha256": "e00b03242fae1b4caabf64662274ef9b1853eb2307e2b8d4d63b845f58ab6afe",
-      "md5": "81c4eb4fe986568d83a9f77cc4f3aba2"
+      "size_bytes": 534200140,
+      "sha256": "22fc70a93d4a50bb5454ea062e08ff75258a40d024bd24ae726e68219638d0fa",
+      "md5": "5520e8752f2d3d820e76c2a45a07a3f2"
     },
     "duckdb": {
       "name": "DuckDB Columnar DBMS",

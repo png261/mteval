@@ -126,6 +126,31 @@ if HAS_TYPER:
                 console.print(f"  - {f}: {err}")
             raise typer.Exit(code=1)
 
+    @dataset_app.command("validate")
+    def validate_subject_cli(
+        target: str = typer.Argument(..., help="Subject ID or local subject directory path to validate")
+    ):
+        """Validate a subject against the MTEval Common Dataset Template (Schema v1.2)."""
+        from mteval.data_loader.template import validate_subject_dataset
+        
+        target_path = Path(target)
+        if not target_path.exists():
+            target_path = get_subject_dir(target)
+        
+        if not target_path.exists():
+            console.print(f"[bold red]Subject '{target}' not found locally or in cache.[/bold red]")
+            raise typer.Exit(code=1)
+
+        console.print(f"[*] Validating '{target_path.name}' against MTEval Common Template...")
+        is_valid, errors = validate_subject_dataset(target_path)
+        if is_valid:
+            console.print(f"[bold green][✓] Subject '{target_path.name}' fully conforms to MTEval Common Template (Schema v1.2 Deep-Telemetry).[/bold green]")
+        else:
+            console.print(f"[bold red][✗] Validation FAILED for '{target_path.name}':[/bold red]")
+            for err in errors:
+                console.print(f"  [red]- {err}[/red]")
+            raise typer.Exit(code=1)
+
     @app.command("metrics")
     def show_metrics():
         """List all registered Test Adequacy Criteria."""
