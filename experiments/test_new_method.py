@@ -59,12 +59,22 @@ def evaluate_subject(subject_id: str, n_suites: int = 150):
     min_k = min(10, max_k - 1)
     suite_sizes = rng.integers(min_k, max_k + 1, size=n_suites)
 
-    metrics = ["C_stmt", "C_branch", "C_diff", "C_diff_entropy", "A_comp"]
+    metrics = [
+        "C_stmt",
+        "C_branch",
+        "C_common",
+        "C_diff",
+        "C_gain",
+        "C_hit_diff",
+        "C_random",
+        "A_comp",
+        "C_diff_entropy",
+    ]
     scores = {m: [] for m in metrics}
     mutation_scores = []
     real_bug_detected = []
 
-    print(f"\n[*] Evaluating {n_suites} sampled test suites across 5 criteria...")
+    print(f"\n[*] Evaluating {n_suites} sampled test suites across {len(metrics)} criteria (Baselines vs Novel)...")
     for s_size in suite_sizes:
         suite = rng.choice(valid_pids, size=s_size, replace=False)
         suite_set = set(suite)

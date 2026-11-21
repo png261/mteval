@@ -19,6 +19,12 @@ from mteval.metrics.diversity import (
     CompositeAdequacy
 )
 from mteval.metrics.custom_divergence import DifferentialEntropyMetric
+from mteval.metrics.baselines import (
+    FollowupGainMetric,
+    CommonPathMetric,
+    HitCountDifferentialMetric,
+    RandomBaselineMetric,
+)
 
 __all__ = [
     "BaseAdequacyMetric",
@@ -37,4 +43,8 @@ __all__ = [
     "InformationDiversity",
     "CompositeAdequacy",
     "DifferentialEntropyMetric",
+    "FollowupGainMetric",
+    "CommonPathMetric",
+    "HitCountDifferentialMetric",
+    "RandomBaselineMetric",
 ]
