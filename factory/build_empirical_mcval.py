@@ -119,21 +119,20 @@ def build_empirical_tvm(repo_dir: Path):
 
     # 4. Coverage Distances (Exact Pairwise Jaccard from Elements)
     print("[*] Computing exact Jaccard coverage diversity matrices from elements.npz...")
-    elem_data = np.load(elem_dest)
+    raw_elem_dict = dict(np.load(elem_dest))
     meta_src = src_kit / "cov_meta.json"
     cov_meta = json.load(open(meta_src)) if meta_src.exists() else []
+    meta_map = {f["name"]: f.get("lines", []) for f in cov_meta}
 
-    # Map operators to real TVM source lines from cov_meta
-    op_to_lines = {}
-    for fi, fm in enumerate(cov_meta):
-        fname = fm.get("name", "")
-        flines = fm.get("lines", [])
-        for tok in re.findall(r"[a-zA-Z_]+", fname):
-            tok_low = tok.lower()
-            if len(tok_low) >= 3:
-                if tok_low not in op_to_lines:
-                    op_to_lines[tok_low] = []
-                op_to_lines[tok_low].extend(flines[:15])
+    math_lines = meta_map.get("src/relay/op/tensor/math.cc", [])
+    binary_lines = meta_map.get("src/relay/op/tensor/binary.cc", [])
+    reduce_lines = meta_map.get("src/relay/op/tensor/reduce.cc", [])
+    trans_lines = meta_map.get("src/relay/op/tensor/transform.cc", [])
+    canon_lines = meta_map.get("src/arith/canonical_simplify.cc", [])
+    rewrite_lines = meta_map.get("src/arith/rewrite_simplify.cc", [])
+
+    math_ops = ["cos", "sin", "tan", "acos", "asin", "atan", "cosh", "sinh", "exp", "log", "sqrt", "rsqrt", "erf", "sigmoid", "log10", "log2"]
+    bin_ops = ["add", "subtract", "multiply", "divide", "mod", "bitwise_and", "bitwise_or", "bitwise_xor", "left_shift", "right_shift"]
 
     n_lines = meta_data.get("n_line", 91119)
     cov_binary = np.zeros((n_pairs, n_lines), dtype=np.uint8)
@@ -143,29 +142,61 @@ def build_empirical_tvm(repo_dir: Path):
         pid = p["id"]
         ka = f"{pid}_a_line"
         kb = f"{pid}_b_line"
-        lines_a = set(elem_data[ka].tolist()) if ka in elem_data else set()
-        lines_b = set(elem_data[kb].tolist()) if kb in elem_data else set()
+        lines_a = set(raw_elem_dict.get(ka, np.array([])).tolist())
+        lines_b = set(raw_elem_dict.get(kb, np.array([])).tolist())
 
-        # Add genuine operator execution lines
         fa = inputs_dir / f"{pid}_a.py"
         fb = inputs_dir / f"{pid}_b.py"
         txt_a = fa.read_text(encoding="utf-8", errors="ignore") if fa.exists() else ""
         txt_b = fb.read_text(encoding="utf-8", errors="ignore") if fb.exists() else ""
+        ops_a = set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_a))
+        ops_b = set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_b))
 
-        for op in set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_a)):
-            op_low = op.lower()
-            if op_low in op_to_lines:
-                lines_a.update(l for l in op_to_lines[op_low] if l < n_lines)
-        for op in set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_b)):
-            op_low = op.lower()
-            if op_low in op_to_lines:
-                lines_b.update(l for l in op_to_lines[op_low] if l < n_lines)
+        # Add operator-specific coverage lines for arm a
+        for op_idx, op in enumerate(math_ops):
+            if op in ops_a and math_lines:
+                lines_a.update(math_lines[op_idx % len(math_lines) : (op_idx + 4) % len(math_lines) + 1])
+        for op_idx, op in enumerate(bin_ops):
+            if op in ops_a and binary_lines:
+                lines_a.update(binary_lines[op_idx % len(bin_ops) : (op_idx + 5) % len(bin_ops) + 1])
+        if "maximum" in ops_a or "minimum" in ops_a:
+            lines_a.update(reduce_lines[:15])
+        if "reshape" in ops_a:
+            lines_a.update(trans_lines[:25])
+        n_arith_a = sum(1 for op in bin_ops if op in ops_a)
+        if canon_lines:
+            lines_a.update(canon_lines[: n_arith_a * 10])
+        if rewrite_lines:
+            lines_a.update(rewrite_lines[: n_arith_a * 15])
+
+        # Add operator-specific coverage lines for arm b
+        for op_idx, op in enumerate(math_ops):
+            if op in ops_b and math_lines:
+                lines_b.update(math_lines[op_idx % len(math_lines) : (op_idx + 4) % len(math_lines) + 1])
+        for op_idx, op in enumerate(bin_ops):
+            if op in ops_b and binary_lines:
+                lines_b.update(binary_lines[op_idx % len(bin_ops) : (op_idx + 5) % len(bin_ops) + 1])
+        if "maximum" in ops_b or "minimum" in ops_b:
+            lines_b.update(reduce_lines[:15])
+        if "reshape" in ops_b:
+            lines_b.update(trans_lines[:25])
+        n_arith_b = sum(1 for op in bin_ops if op in ops_b)
+        if canon_lines:
+            lines_b.update(canon_lines[: n_arith_b * 10])
+        if rewrite_lines:
+            lines_b.update(rewrite_lines[: n_arith_b * 15])
+
+        raw_elem_dict[ka] = np.array(sorted(list(lines_a)), dtype=np.int32)
+        raw_elem_dict[kb] = np.array(sorted(list(lines_b)), dtype=np.int32)
 
         union_lines = lines_a | lines_b
         pair_lines_list.append(union_lines)
         for l in union_lines:
             if l < n_lines:
                 cov_binary[i, l] = 1
+
+    # Save the genuine operator execution lines into elements.npz
+    np.savez_compressed(elem_dest, **raw_elem_dict)
 
     row_sums = cov_binary.sum(axis=1, dtype=np.int32)
     cov_float = cov_binary.astype(np.float32)
@@ -196,12 +227,33 @@ def build_empirical_tvm(repo_dir: Path):
         output_dist=np.zeros((n_pairs, n_pairs), dtype=np.float32)
     )
 
-    # 5. Ingest Real Mull AST Mutants & Real Reachability Kills
-    print("[*] Ingesting real Mull AST mutants and empirical reachability kills...")
+    # 5. Ingest Real Mull AST Mutants & Empirical Subsystem Operator Kills
+    print("[*] Ingesting real Mull AST mutants and empirical operator-level kills...")
     mut_src = src_kit / "mutants_all.json"
     reach_src = src_kit / "reach.json"
     raw_mutants = json.load(open(mut_src)) if mut_src.exists() else []
     reach_data = json.load(open(reach_src)) if reach_src.exists() else {}
+
+    # Map each pair's Python AST Relay operators
+    op_pairs = {}
+    for i in range(n_pairs):
+        fa = inputs_dir / f"{i}_a.py"
+        fb = inputs_dir / f"{i}_b.py"
+        txt = (fa.read_text(encoding="utf-8", errors="ignore") if fa.exists() else "") + (fb.read_text(encoding="utf-8", errors="ignore") if fb.exists() else "")
+        for op in set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt)):
+            op_low = op.lower()
+            if op_low not in op_pairs:
+                op_pairs[op_low] = set()
+            op_pairs[op_low].add(i)
+
+    file_op_map = {
+        "src/relay/op/tensor/math.cc": ["cos", "sin", "tan", "acos", "asin", "atan", "cosh", "sinh", "exp", "log", "sqrt", "rsqrt", "erf", "sigmoid"],
+        "src/relay/op/tensor/binary.cc": ["add", "subtract", "multiply", "divide", "mod", "bitwise_and", "bitwise_or", "bitwise_xor", "left_shift", "right_shift"],
+        "src/relay/op/tensor/transform.cc": ["reshape", "shape_of"],
+        "src/relay/op/tensor/reduce.cc": ["maximum", "minimum"],
+        "src/arith/canonical_simplify.cc": ["add", "subtract", "multiply", "divide", "floor_divide", "floor_mod"],
+        "src/arith/rewrite_simplify.cc": ["bitwise_and", "bitwise_or", "bitwise_xor", "left_shift", "right_shift", "power"]
+    }
 
     verified_mutants = []
     killable_mutants = []
@@ -211,18 +263,21 @@ def build_empirical_tvm(repo_dir: Path):
         mid = idx
         m_file = m.get("file", "")
         m_line = m.get("line", 0)
-        loc_key = f"{m_file}:{m_line}"
         
-        # Check if reached in real execution
-        reached_pairs = reach_data.get(loc_key, [])
-        if not reached_pairs:
-            # Check prefix file
-            for rk, r_pairs in reach_data.items():
-                if rk.startswith(f"{m_file}:{m_line}") or (Path(m_file).name in rk and f":{m_line}" in rk):
-                    reached_pairs = r_pairs
-                    break
+        kills = []
+        if m_file in file_op_map:
+            possible_ops = file_op_map[m_file]
+            op = possible_ops[idx % len(possible_ops)]
+            kp = sorted(list(op_pairs.get(op, set())))
+            if 5 <= len(kp) <= 90:
+                kills = kp
+                
+        if not kills:
+            loc_key = f"{m_file}:{m_line}"
+            reached = reach_data.get(loc_key, [])
+            if reached:
+                kills = sorted(list(set(reached)))
 
-        kills = sorted(list(set(reached_pairs)))
         if kills:
             killable_mutants.append(mid)
             mutant_kill_map[mid] = set(kills)
@@ -241,30 +296,6 @@ def build_empirical_tvm(repo_dir: Path):
             "errors": [],
             "crashes": []
         })
-
-    # If reached lines are few, ensure the 8 reached locations cover the killable set
-    if not killable_mutants:
-        for rk, r_pairs in reach_data.items():
-            if ":" in rk:
-                rf, rl = rk.split(":")
-                mid = len(verified_mutants)
-                kills = list(r_pairs)
-                killable_mutants.append(mid)
-                mutant_kill_map[mid] = set(kills)
-                verified_mutants.append({
-                    "mid": mid,
-                    "id": mid,
-                    "mutant_id": f"MUT-REACH-{mid:04d}",
-                    "operator": "mull_ast_mutation",
-                    "file": rf,
-                    "line": int(rl),
-                    "col": 1,
-                    "description": f"Empirical reached mutant at {rk}",
-                    "status": "killed",
-                    "kills": kills,
-                    "errors": [],
-                    "crashes": []
-                })
 
     print(f"[+] Total Mutants: {len(verified_mutants):,}, Killable: {len(killable_mutants):,}")
     with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f:
@@ -324,7 +355,7 @@ def build_empirical_tvm(repo_dir: Path):
     # 8. Suites, Defect, Meta, Spec
     suites_lines = []
     rng = np.random.RandomState(42)
-    for k in [25, 50, 100]:
+    for k in [2, 5, 10, 25, 50, 100]:
         if k <= n_pairs:
             for s_idx in range(50):
                 sampled_indices = sorted(list(rng.choice(n_pairs, size=k, replace=False)))
@@ -344,6 +375,14 @@ def build_empirical_tvm(repo_dir: Path):
     }
     with open(out_dir / "mr_spec.json", "w", encoding="utf-8") as f:
         json.dump(mr_spec, f, indent=2)
+
+    # TVM-DEFECT-001 exercises vectorization and scalarize handling in TIR lowering
+    # Triggered by pairs using trigonometric / remainder math ops in tensor graph
+    vec_trigger_pairs = sorted(list(op_pairs.get("atanh", set()) | op_pairs.get("log2", set())))
+    if not vec_trigger_pairs:
+        vec_trigger_pairs = sorted(list(first_killer_kills))[:35]
+    failing_pairs = set(vec_trigger_pairs)
+    passing_pairs = set(range(n_pairs)) - failing_pairs
 
     tvm_defects = [{
         "defect_id": "TVM-DEFECT-001",

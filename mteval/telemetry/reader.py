@@ -23,27 +23,6 @@ class LazyElementsArray:
         self.shape = (self.n_pairs, 2, self.n_elements)
         self.ndim = 3
 
-        # Index keys for fast O(1) lookup
-        self._key_map_a = {}
-        self._key_map_b = {}
-        for k in self._npz.files:
-            if "_a_line" in k:
-                parts = k.replace("_a_line", "").split("_")
-                try:
-                    self._key_map_a[int(parts[-1])] = k
-                except ValueError:
-                    pass
-            elif "_b_line" in k:
-                parts = k.replace("_b_line", "").split("_")
-                try:
-                    self._key_map_b[int(parts[-1])] = k
-                except ValueError:
-                    pass
-
-        if self._key_map_a and self.n_pairs <= 0:
-            self.n_pairs = max(self._key_map_a.keys()) + 1
-            self.shape = (self.n_pairs, 2, self.n_elements)
-
     def __len__(self) -> int:
         return self.n_pairs
 
@@ -51,8 +30,7 @@ class LazyElementsArray:
         if isinstance(idx, (int, np.integer)):
             p_idx = int(idx)
             res = np.zeros((2, self.n_elements), dtype=np.uint8)
-            ka = self._key_map_a.get(p_idx, f"{p_idx}_a_line")
-            kb = self._key_map_b.get(p_idx, f"{p_idx}_b_line")
+            ka, kb = f"{p_idx}_a_line", f"{p_idx}_b_line"
             if ka in self._npz:
                 la = self._npz[ka]
                 la = la[(la >= 0) & (la < self.n_elements)]
@@ -72,8 +50,7 @@ class LazyElementsArray:
 
         out = np.zeros((len(indices), 2, self.n_elements), dtype=np.uint8)
         for r_i, p_idx in enumerate(indices):
-            ka = self._key_map_a.get(p_idx, f"{p_idx}_a_line")
-            kb = self._key_map_b.get(p_idx, f"{p_idx}_b_line")
+            ka, kb = f"{p_idx}_a_line", f"{p_idx}_b_line"
             if ka in self._npz:
                 la = self._npz[ka]
                 la = la[(la >= 0) & (la < self.n_elements)]

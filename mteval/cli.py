@@ -353,6 +353,24 @@ else:
         pz_p.add_argument("--record-id", "-r", help="Existing deposition ID to upload into")
         pz_p.add_argument("--publish", action="store_true", help="Publish immediately (irreversible)")
 
+        # dataset audit
+        audit_p = ds_sub.add_parser("audit", help="Run 5-Pillar Quality Certification Gatekeeper")
+        audit_p.add_argument("target", help="Subject ID or local path to subject directory")
+        audit_p.add_argument("--skip-exec", action="store_true", help="Skip live execution test")
+
+        # dataset validate
+        val_p = ds_sub.add_parser("validate", help="Validate subject against MTEval Common Template")
+        val_p.add_argument("target", help="Subject ID or local path to subject directory")
+
+        # dataset push-zenodo
+        pz_p = ds_sub.add_parser("push-zenodo", help="Upload certified benchmark dataset tarball(s) to Zenodo")
+        pz_p.add_argument("--file", "-f", help="Specific tarball file to upload (.tar.gz)")
+        pz_p.add_argument("--all", "-a", action="store_true", help="Upload all packages in dist/packages/")
+        pz_p.add_argument("--sandbox", action="store_true", help="Upload to Zenodo Sandbox")
+        pz_p.add_argument("--token", help="Zenodo Personal Access Token")
+        pz_p.add_argument("--record-id", "-r", help="Existing deposition ID to upload into")
+        pz_p.add_argument("--publish", action="store_true", help="Publish immediately (irreversible)")
+
         # evaluate
         eval_parser = subparsers.add_parser("evaluate", help="Evaluate adequacy metric")
         eval_parser.add_argument("--subject", "-s", required=True, help="Subject ID")

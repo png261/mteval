@@ -71,10 +71,10 @@ MTEval packages five industrial-grade, mission-critical systems across relationa
 | Subject | Domain | Language | Total LOC | Instrumented Lines | Test Pairs | Mutants (Killable) | Verified Defects | Defect4MR Fix Commit | Quality Status | Archive Package |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **SQLite** | Embedded DBMS | C | 150,000 | 76,248 | 6,000 | 19,361 (535) | 29 | [Fossil/Git Trunk](https://sqlite.org/src/info) | **`CERTIFIED_GOLD`** | `sqlite.tar.gz` (509 MB) |
-| **DuckDB** | Columnar DBMS | C++ | 250,000 | 18,938 | 4,000 | 2,000 (813) | 1 | [`0a96249d`](https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5) | **`CERTIFIED_GOLD`** | `duckdb.tar.gz` (138 MB) |
+| **DuckDB** | Columnar DBMS | C++ | 250,000 | 18,938 | 4,000 | 2,000 (813) | 1 | [`bc9f0863`](https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28) | **`CERTIFIED_GOLD`** | `duckdb.tar.gz` (138 MB) |
 | **Z3** | SMT Solver | C++ | 450,000 | 50,822 | 3,000 | 6,616 (2,206) | 1 | [`30e7c225`](https://github.com/Z3Prover/z3/commit/30e7c225cd510400eacd41d0a83e013b835a8ece) | **`CERTIFIED_GOLD`** | `z3.tar.gz` (150 MB) |
 | **CVC4** | SMT Solver | C++ | 380,000 | 193,488 | 150 | 109 (55) | 1 | [`16c2fe5e`](https://github.com/CVC4/CVC4-archived/commit/16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9) | **`CERTIFIED_GOLD`** | `cvc4.tar.gz` (16 MB) |
-| **TVM** | Tensor Compiler | C++/Python | 200,000 | 91,119 | 100 | 200 (100) | 1 | [`291c0477`](https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c) | **`CERTIFIED_GOLD`** | `tvm.tar.gz` (3 MB) |
+| **TVM** | Tensor Compiler | C++/Python | 200,000 | 91,119 | 100 | 200 (100) | 1 | [`7b9d6281`](https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6) | **`CERTIFIED_GOLD`** | `tvm.tar.gz` (3 MB) |
 | **TOTAL** | — | — | **1,430,000** | **430,615** | **13,250** | **28,286 (3,709)** | **33** | — | **100% GOLD** | **817 MB** |
 
 > *All 5 subjects pass 100% of the 14 Quality Gatekeeper audit checks and are accompanied by an automated audit certificate.* For detailed system profiles and telemetry distributions, see [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md).
