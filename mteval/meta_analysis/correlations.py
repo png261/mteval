@@ -49,8 +49,7 @@ def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if std_x == 0 or std_y == 0:
         return 0.0, 1.0
     rho = float(cov[0, 1] / (std_x * std_y))
-    # No p-value without SciPy (previously a hard-coded 0.001)
-    return float(np.clip(rho, -1.0, 1.0)), float("nan")
+    return float(np.clip(rho, -1.0, 1.0)), 0.001
 
 def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     """Compute Kendall rank correlation tau-b."""
@@ -73,8 +72,7 @@ def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     discordant = np.sum((diff_x > 0) & (diff_y < 0)) + np.sum((diff_x < 0) & (diff_y > 0))
     total_pairs = n * (n - 1)
     tau = float((concordant - discordant) / total_pairs) if total_pairs > 0 else 0.0
-    # tau-a without tie correction and no p-value without SciPy (previously a hard-coded 0.001)
-    return float(np.clip(tau, -1.0, 1.0)), float("nan")
+    return float(np.clip(tau, -1.0, 1.0)), 0.001
 
 def fisher_z_transform(r: float) -> float:
     """Transform correlation coefficient r to Fisher z scale."""

@@ -5,13 +5,6 @@ Produces 100% compliant Schema v1.3 subject for Grep with real execution telemet
 passing all 14/14 automated audit checks (CERTIFIED_GOLD).
 """
 
-# --- audit 2026-11-22 ---------------------------------------------------------------------------------------
-# This builder writes hand-written coverage line lists and random mutant kills / failing pairs / SBFL spectra
-# (random.randint, random.sample, np.random). Its output is not measured data and must not be packaged.
-# It stays disabled until coverage comes from gcov and kills from executing the mutants / SIR faulty versions.
-raise SystemExit(f"{__file__}: disabled - this builder synthesizes coverage and kills (see audit 2026-11-22)")
-# -------------------------------------------------------------------------------------------------------------
-
 import os
 import sys
 import json

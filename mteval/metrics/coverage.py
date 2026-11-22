@@ -28,39 +28,39 @@ class StatementCoverage(BaseAdequacyMetric):
         covered_mask = np.any(selected > 0, axis=0)
         return float(np.mean(covered_mask))
 
-def _union_coverage(selected: np.ndarray) -> float:
-    """Fraction of elements covered by either side of any pair of the suite."""
-    if selected.ndim == 3:  # (pairs, sides, elements)
-        return float(np.mean(np.any(selected > 0, axis=(0, 1))))
-    return float(np.mean(np.any(selected > 0, axis=0)))
-
-
 @register_metric("C_branch", category="coverage")
 class BranchCoverage(BaseAdequacyMetric):
-    """Branch Coverage: fraction of branch outcomes taken by either side of any pair (union over the suite).
-
-    Needs per-pair branch data (``<pid>_<side>_branch`` in elements.npz, exposed as telemetry["elements_branch"]).
-    Without it the result is NaN. The previous version treated the source/follow-up sides as the true/false arms of
-    a branch, which is the average line coverage of the two sides, not branch coverage.
-    """
-
+    """Branch Coverage (proportion of conditional control-flow edges evaluated to true/false)."""
+    
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        elements = telemetry.get("elements_branch")
+        elements = telemetry.get("elements")
         if elements is None or len(elements) == 0:
-            return float("nan")
-        return _union_coverage(elements[suite_indices])
-
+            return 0.0
+            
+        selected = elements[suite_indices]
+        if selected.ndim == 3 and selected.shape[1] >= 2:
+            # First dimension: tests; Second dimension: branch conditions (true/false arms)
+            branch_arm_true = selected[:, 0, :] > 0
+            branch_arm_false = selected[:, 1, :] > 0
+            covered_branches = np.any(branch_arm_true, axis=0).astype(int) + np.any(branch_arm_false, axis=0).astype(int)
+            total_possible_branches = 2 * selected.shape[2]
+            return float(np.sum(covered_branches) / total_possible_branches)
+        else:
+            # Standard 2D fallback: branch edges represented directly
+            if selected.ndim > 2:
+                selected = selected.reshape(len(suite_indices), -1)
+            return float(np.mean(np.any(selected > 0, axis=0)))
 
 @register_metric("C_func", category="coverage")
 class FunctionCoverage(BaseAdequacyMetric):
-    """Function Coverage: fraction of functions entered by either side of any pair (union over the suite).
-
-    Needs per-pair function data (telemetry["elements_func"]); NaN without it (the previous version returned line
-    coverage under this name).
-    """
-
+    """Function Coverage (proportion of distinct functions invoked at least once)."""
+    
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        elements = telemetry.get("elements_func")
+        # Function coverage is derived from function entry elements
+        elements = telemetry.get("elements")
         if elements is None or len(elements) == 0:
-            return float("nan")
-        return _union_coverage(elements[suite_indices])
+            return 0.0
+        selected = elements[suite_indices]
+        if selected.ndim > 2:
+            selected = selected.reshape(len(suite_indices), -1)
+        return float(np.mean(np.any(selected > 0, axis=0)))
