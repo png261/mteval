@@ -32,11 +32,10 @@ def make_kit(root: Path, ext: str, with_kills: bool = True) -> Path:
     pairs = []
     for i in range(N_PAIRS):
         for side in "ab":
-            (kit / "gen" / f"{i}_{side}.{ext}").write_text("(check-sat)\nrelay.nn.conv2d relay.add\n")
-        if ext == "sql":  # DBMS kits store the queries inline
-            pairs.append({"id": i, "mr": "norec", "suite": 0, "a": f"SELECT {i};", "b": f"SELECT {i} + 0;"})
-        else:
-            pairs.append({"id": i, "mr": "m1", "suite": 0, "a": f"gen/{i}_a.{ext}", "b": f"gen/{i}_b.{ext}"})
+            body = f"SELECT {i};\n" if ext == "sql" else "(check-sat)\nrelay.nn.conv2d relay.add\n"
+            (kit / "gen" / f"{i}_{side}.{ext}").write_text(body)
+        # released kits store a/b as paths relative to the kit (DuckDB: the artifact's sampled .sql files)
+        pairs.append({"id": i, "mr": "m1", "suite": 0, "a": f"gen/{i}_a.{ext}", "b": f"gen/{i}_b.{ext}"})
     (kit / "pairs.json").write_text(json.dumps(pairs))
     arrays = {}
     for i, (a, b) in COV.items():
@@ -95,6 +94,10 @@ class FactoryGroundTruthTest(unittest.TestCase):
             rd = json.loads((out / "real_defects.json").read_text())
             self.assertEqual(rd["defects"], [], builder.__name__)
             self.assertTrue(rd["excluded_candidates"])
+
+    def test_duckdb_inputs_are_the_sql_files_of_the_kit(self):
+        out = self.build(F.build_duckdb, "sql")
+        self.assertEqual((out / "inputs" / "3_a.sql").read_text().strip(), "SELECT 3;")
 
     def test_outputs_hold_only_the_baseline_verdict(self):
         out = self.build(F.build_z3, "smt2")
