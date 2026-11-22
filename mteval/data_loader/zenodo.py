@@ -25,9 +25,9 @@ class ZenodoClient:
     """Client for downloading benchmark datasets and atomic subject packages from Zenodo."""
     
     def __init__(self, token: Optional[str] = None, use_sandbox: bool = False):
-        self.token = token or os.environ.get("ZENODO_TOKEN")
+        self.token = token or os.environ.get("ZENODO_TOKEN") or os.environ.get("ZENODO_ACCESS_TOKEN")
         self.base_url = ZENODO_SANDBOX_API if use_sandbox else ZENODO_PROD_API
-        self.headers = {}
+        self.headers = {"User-Agent": "MTEval/1.0 (Mozilla/5.0; Academic Research Benchmark)"}
         if self.token:
             self.headers["Authorization"] = f"Bearer {self.token}"
 
