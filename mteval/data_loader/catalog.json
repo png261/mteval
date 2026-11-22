@@ -1570,13 +1570,12 @@
         "tlp_having",
         "tlp_where"
       ],
-      "num_mutants": 500,
-      "num_pairs": 1000,
+      "num_mutants": 2000,
+      "num_pairs": 6000,
       "num_real_defects": 5,
-      "description": "Enterprise Object-Relational Database System with 1,000 real Gcov traced metamorphic query pairs, 500 mutants, and 5 verified bug fixes",
-      "size_bytes": 4761027,
-      "sha256": "77f5b9a3c077b45394c39d1a6b94b9cb9bfd81e79938f4e0a4409afc082761db",
-      "md5": "11070eeed0e595f15316a2c73d1228a3",
+      "description": "Enterprise Object-Relational Database System with 6,000 real Gcov traced metamorphic query pairs, 2,000 mutants, and 5 verified bug fixes",
+      "size_bytes": 55820876,
+      "sha256": "18ca07320347b9c70ed540775f7f6c410e78e34955522e232ee9c1ed2bf2f46e",
       "certified_level": "CERTIFIED_GOLD"
     }
   },
