@@ -4,7 +4,7 @@ Supports both monolithic 3D matrices and streaming per-pair arrays via LazyEleme
 """
 
 from pathlib import Path
-from typing import Dict, Any, Optional, Union
+from typing import Dict, Any, Union
 import json
 import numpy as np
 
@@ -13,11 +13,18 @@ from mteval.exceptions import TelemetryCorruptedError
 class LazyElementsArray:
     """
     Virtual 3D array of shape (N_pairs, 2, N_elements) dynamically backed by
-    sparse per-pair index arrays in elements.npz.
-    Avoids multi-gigabyte memory allocations for large industrial subjects.
+    sparse per-pair index arrays in elements.npz (keys ``<pid>_<side>_<kind>``).
+
+    kind = "line" | "branch" | "func". For lines, if ``<pid>_<side>_hits`` exists (mc-validity kits store
+    floor(log2(hit count)) per covered line), the cell holds ``bucket + 1`` so that ``> 0`` still means
+    "covered" and ``src != fol`` compares hit-count buckets (as mc_hit in the original study). Otherwise cells are 0/1.
+    Previously only ``*_line`` was read, as 0/1, so hit counts, branches and functions were silently ignored.
     """
-    def __init__(self, npz_data: Any, n_pairs: int, n_elements: int):
+    def __init__(self, npz_data: Any, n_pairs: int, n_elements: int, kind: str = "line", use_hits: bool = True):
         self._npz = npz_data
+        self._files = set(npz_data.files) if hasattr(npz_data, "files") else set(npz_data)
+        self.kind = kind
+        self.use_hits = use_hits and kind == "line"
         self.n_pairs = int(n_pairs)
         self.n_elements = int(n_elements)
         self.shape = (self.n_pairs, 2, self.n_elements)
@@ -26,19 +33,26 @@ class LazyElementsArray:
     def __len__(self) -> int:
         return self.n_pairs
 
+    def _fill(self, row: np.ndarray, p_idx: int) -> None:
+        for s_i, side in enumerate("ab"):
+            key = f"{p_idx}_{side}_{self.kind}"
+            if key not in self._files:
+                continue
+            idx = np.asarray(self._npz[key])
+            hkey = f"{p_idx}_{side}_hits"
+            if self.use_hits and hkey in self._files:
+                vals = np.asarray(self._npz[hkey]).astype(np.int16) + 1
+                if len(vals) != len(idx):
+                    raise TelemetryCorruptedError(f"{hkey} has {len(vals)} entries but {key} has {len(idx)}")
+            else:
+                vals = np.ones(len(idx), dtype=np.int16)
+            ok = (idx >= 0) & (idx < self.n_elements)
+            row[s_i, idx[ok]] = vals[ok]
+
     def __getitem__(self, idx: Union[int, slice, list, np.ndarray]) -> np.ndarray:
         if isinstance(idx, (int, np.integer)):
-            p_idx = int(idx)
-            res = np.zeros((2, self.n_elements), dtype=np.uint8)
-            ka, kb = f"{p_idx}_a_line", f"{p_idx}_b_line"
-            if ka in self._npz:
-                la = self._npz[ka]
-                la = la[(la >= 0) & (la < self.n_elements)]
-                res[0, la] = 1
-            if kb in self._npz:
-                lb = self._npz[kb]
-                lb = lb[(lb >= 0) & (lb < self.n_elements)]
-                res[1, lb] = 1
+            res = np.zeros((2, self.n_elements), dtype=np.int16)
+            self._fill(res, int(idx))
             return res
 
         if isinstance(idx, slice):
@@ -48,17 +62,9 @@ class LazyElementsArray:
         else:
             raise IndexError(f"Unsupported indexing type: {type(idx)}")
 
-        out = np.zeros((len(indices), 2, self.n_elements), dtype=np.uint8)
+        out = np.zeros((len(indices), 2, self.n_elements), dtype=np.int16)
         for r_i, p_idx in enumerate(indices):
-            ka, kb = f"{p_idx}_a_line", f"{p_idx}_b_line"
-            if ka in self._npz:
-                la = self._npz[ka]
-                la = la[(la >= 0) & (la < self.n_elements)]
-                out[r_i, 0, la] = 1
-            if kb in self._npz:
-                lb = self._npz[kb]
-                lb = lb[(lb >= 0) & (lb < self.n_elements)]
-                out[r_i, 1, lb] = 1
+            self._fill(out[r_i], p_idx)
         return out
 
 
@@ -93,7 +99,12 @@ def load_telemetry(telemetry_dir: Path, mmap: bool = True) -> Dict[str, Any]:
                 telemetry["elements"] = data["elements"]
             else:
                 # Per-pair format: wrap in LazyElementsArray
-                n_elem = elements_meta.get("n_line") or elements_meta.get("n_covered_lines") or 1000
+                n_elem = elements_meta.get("n_line") or elements_meta.get("n_covered_lines")
+                if not n_elem:
+                    raise TelemetryCorruptedError(
+                        f"{telemetry_dir}: elements_meta.json has no n_line; refusing to guess the number of elements "
+                        "(a default of 1000 silently dropped every line id >= 1000)"
+                    )
                 n_pairs = elements_meta.get("n_pairs")
                 if not n_pairs:
                     # Estimate from keys
@@ -105,7 +116,12 @@ def load_telemetry(telemetry_dir: Path, mmap: bool = True) -> Dict[str, Any]:
                             except ValueError:
                                 pass
                     n_pairs = max(pids) + 1 if pids else len(data.files)
-                telemetry["elements"] = LazyElementsArray(data, n_pairs=n_pairs, n_elements=n_elem)
+                telemetry["elements"] = LazyElementsArray(data, n_pairs=n_pairs, n_elements=n_elem, kind="line")
+                files = set(data.files)
+                for kind in ("branch", "func"):
+                    n_k = elements_meta.get(f"n_{kind}")
+                    if n_k and any(k.endswith(f"_{kind}") for k in files):
+                        telemetry[f"elements_{kind}"] = LazyElementsArray(data, n_pairs=n_pairs, n_elements=n_k, kind=kind)
         except Exception as e:
             raise TelemetryCorruptedError(f"Failed to decode {elem_path}: {e}")
 
@@ -114,8 +130,8 @@ def load_telemetry(telemetry_dir: Path, mmap: bool = True) -> Dict[str, Any]:
     if out_path.exists():
         try:
             with np.load(out_path, mmap_mode=mmap_mode) as data:
-                key = "outputs" if "outputs" in data else data.files[0]
-                telemetry["outputs"] = data[key]
+                # single "outputs" tensor, or per-pair arrays (all kept; previously only data.files[0] was kept)
+                telemetry["outputs"] = data["outputs"] if "outputs" in data else {k: data[k] for k in data.files}
         except Exception as e:
             raise TelemetryCorruptedError(f"Failed to decode {out_path}: {e}")
 
