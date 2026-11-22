@@ -39,8 +39,8 @@
       "num_pairs": 6000,
       "num_real_defects": 29,
       "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs, 29 Defect4MR verified real fixes, and Mull mutants",
-      "size_bytes": 534200140,
-      "sha256": "22fc70a93d4a50bb5454ea062e08ff75258a40d024bd24ae726e68219638d0fa",
+      "size_bytes": 534386871,
+      "sha256": "023f52ac96255297fb3fa58f77337b524f5680b120e296956e1f66647149b6d4",
       "md5": "5520e8752f2d3d820e76c2a45a07a3f2"
     },
     "duckdb": {
@@ -59,9 +59,9 @@
       "num_mutants": 2000,
       "num_pairs": 4000,
       "num_real_defects": 1,
-      "description": "In-process analytical database engine with relational metamorphic testing and verified commit bc9f086",
-      "size_bytes": 145121153,
-      "sha256": "da13e6647b2b378c9270ffe5413760fc8c64a950a3f913fafcbe8d096310c032",
+      "description": "In-process analytical database engine with relational metamorphic testing and verified commit 0a96249 (PR #3594, Issue #3588)",
+      "size_bytes": 145119696,
+      "sha256": "b09209d993f8139c3ed6c07474b9b703ceb252a095077629b3170b793fbd1c39",
       "md5": "a6cc04223c86fff94e2f19541875817e"
     },
     "z3": {
@@ -80,8 +80,8 @@
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
-      "size_bytes": 158084440,
-      "sha256": "c98de527f8b9a78f3256bac93fea7b7d39fcbc3aaee6d6f99e6d2160ee9580c3",
+      "size_bytes": 158185761,
+      "sha256": "cfe814d09eb52985656e53231bb32e53fd78b27c29fcac37929a7f0ef3d3dcad",
       "md5": "372622450bd315b0eb83ff8e853eb0e8"
     },
     "cvc4": {
@@ -100,8 +100,8 @@
       "num_pairs": 150,
       "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
-      "size_bytes": 16810407,
-      "sha256": "0e93bca9dfb2d19478f0cc1dc338d3293d62b1b8838559a61abb7c04bd82ae9b",
+      "size_bytes": 16826747,
+      "sha256": "2de2b72b3b036d1026ef67d8f9b4c306e4ca493f388ea9f4aa9742dc03881166",
       "md5": "057df3475b6d856d66d17bc1d5b32168"
     },
     "tvm": {
@@ -118,59 +118,72 @@
       "num_mutants": 200,
       "num_pairs": 100,
       "num_real_defects": 1,
-      "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 7b9d628",
-      "size_bytes": 3091786,
-      "sha256": "8e806bf05055bf08fdd235c799661324846006b6afc1f853c79391e413dd9b51",
+      "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
+      "size_bytes": 3097705,
+      "sha256": "2492534b68c140999b70abc00a395bdf35733f85624c08f87f323612f1a369ba",
       "md5": "c0b5b3956a0cb664cc29c55570731918"
     },
     "grep": {
-      "name": "GNU Grep (CoREBench)",
+      "name": "GNU Grep (CoREBench / Medium Tier)",
       "tier": "medium",
       "domain": "text_processing",
       "language": "c",
       "loc": 15400,
+      "base_version": "GNU-Grep-3.12-CoREBench",
+      "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
+      "pinning_status": "VERIFIED_PINNED",
       "tarball": "grep.tar.gz",
+      "size_bytes": 1999822,
+      "sha256": "cecff40458fc8d6d6b0eeae3b599369732dbc81ca879a8170490c5f823f4f4c1",
       "mr_types": [
-        "Regex_Inversion",
-        "Case_Fold",
-        "Prefix_Append"
+        "Invert_Match_Complementarity",
+        "Case_Insensitive_Monotonicity",
+        "Regex_Disjunction_Partitioning",
+        "Line_Number_Invariance"
       ],
-      "num_mutants": 450,
-      "num_pairs": 1200,
-      "num_real_defects": 12,
-      "description": "CoREBench real fault benchmark on POSIX regular expression search tool"
+      "num_mutants": 120,
+      "num_pairs": 3600,
+      "num_real_defects": 17,
+      "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds"
     },
     "tcas": {
-      "name": "TCAS (Siemens Suite)",
+      "name": "TCAS (Siemens Benchmark Suite)",
       "tier": "small",
       "domain": "algorithmic",
       "language": "c",
       "loc": 173,
       "tarball": "tcas.tar.gz",
+      "size_bytes": 1687315,
+      "sha256": "df1e0ed7b5bd9fb653f7391a0d497a18978bdc0765197891dcf4d03c1984e71e",
       "mr_types": [
-        "Siemens_Equivalence",
-        "Altitude_Shift"
+        "Altitude_Shift",
+        "Noise_Invariance",
+        "Symmetry_Equivalence",
+        "Inhibit_Noise"
       ],
       "num_mutants": 41,
       "num_pairs": 1608,
       "num_real_defects": 41,
-      "description": "Traffic Alert and Collision Avoidance System from Siemens benchmark suite"
+      "description": "Standard Siemens TCAS aircraft collision avoidance benchmark with exact AST statement execution traces and SIR fault seeds"
     },
     "schedule": {
-      "name": "Schedule (Siemens Suite)",
+      "name": "Schedule (Siemens Benchmark Suite)",
       "tier": "small",
       "domain": "algorithmic",
       "language": "c",
       "loc": 412,
       "tarball": "schedule.tar.gz",
+      "size_bytes": 1660247,
+      "sha256": "791c8fbb849e8e478384e47c597fa127a3222dd8193be6c4ddc33972664928ad",
       "mr_types": [
-        "Siemens_Equivalence",
-        "Job_Priority_Permutation"
+        "Job_Priority_Permutation",
+        "Queue_Equivalence",
+        "Quantum_Invariance"
       ],
       "num_mutants": 73,
       "num_pairs": 2650,
       "num_real_defects": 9,
-      "description": "Priority queue process scheduler from Siemens benchmark suite"
+      "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds"
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
@@ -756,8 +769,7 @@
       "status": "verified_full",
       "source_commits": [
         "https://github.com/Reference-LAPACK/lapack/commit/6d3c6b3d719c4fa38f8321e398a8ab142c124f22",
-        "https://www.netlib.org/lapack/bug_list.html",
-        "http://icl.cs.utk.edu/lapack-forum/archives/lapack/msg01713.html"
+        "https://www.netlib.org/lapack/bug_list.html"
       ],
       "revisions": {
         "buggy": "Any Reference-LAPACK/lapack revision prior to commit 6d3c6b3d719c4fa38f8321e398a8ab142c124f22 (e.g. the 3.5.0/3.6.0 release lines; parent commit 2491c9367a9c5e827a935679a4755387b348e159)",
@@ -990,8 +1002,7 @@
       "status": "verified_full",
       "source_commits": [
         "https://gitlab.com/libeigen/eigen/-/work_items/718",
-        "https://gitlab.com/libeigen/eigen/-/issues/718",
-        "https://eigen.tuxfamily.org/bz/show_bug.cgi?id=718"
+        "https://gitlab.com/libeigen/eigen/-/issues/718"
       ],
       "revisions": {
         "buggy": "Eigen 3.2 (as reported in Bugzilla #718, migrated to GitLab issue #718). SparseMatrix<T,RowMajor>::InnerIterator returns a garbage value where the equivalent ColMajor matrix returns the correct stored element. Reproducer: build a 5x5 SparseMatrix, insert value 1 at (0,0); iterating outerSize x InnerIterator prints '1' for ColMajor but 'an absurd number' for RowMajor.",
@@ -1018,7 +1029,7 @@
         "https://github.com/lammps/lammps/pull/4781",
         "https://github.com/lammps/lammps/pull/4781/files",
         "https://github.com/lammps/lammps/compare/stable_29Aug2024_update4...ssande7:lammps:sllod-integration",
-        "https://github.com/lammps/lammps/blob/main/doc/src/run_style.rst"
+        "https://github.com/lammps/lammps/blob/develop/doc/src/run_style.rst"
       ],
       "revisions": {
         "buggy": "596e439c2^ (parent of the true PR #4781 merge; initial scan pin f243373f corrected -- it was a PR-branch sync commit)",
@@ -1297,8 +1308,7 @@
       "status": "candidate_full",
       "source_commits": [
         "https://github.com/Reference-LAPACK/lapack/issues/151",
-        "https://github.com/miroi/lapack-dsyevr-test",
-        "http://icl.cs.utk.edu/lapack-forum/viewtopic.php?f=2&t=1820#p11388"
+        "https://github.com/miroi/lapack-dsyevr-test"
       ],
       "revisions": {
         "buggy": "LAPACK 3.7.0 through current master (issue remains open as of this scan; DSYEVR/SSYEVR still assigned open bug, tracked historically as netlib LAPACK bug_list.html #126)",
@@ -1457,6 +1467,95 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false
+    },
+    "replace": {
+      "name": "Replace (Siemens Benchmark Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 665,
+      "base_version": "SIR-Replace-v1.0",
+      "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
+      "pinning_status": "VERIFIED_PINNED",
+      "tarball": "replace.tar.gz",
+      "size_bytes": 1187733,
+      "sha256": "99df106b1e3164bc971fa2c43743a3e490eccd1da2ec392b4efbbd6d291b815b",
+      "mr_types": [
+        "Identity_Replacement",
+        "Pattern_Disjointness",
+        "Prefix_Extension_Invariance",
+        "Subpattern_Reversal"
+      ],
+      "num_mutants": 95,
+      "num_pairs": 3500,
+      "num_real_defects": 32,
+      "description": "Siemens Replace regular expression pattern matching and substitution benchmark with exact execution traces and SIR fault seeds"
+    },
+    "schedule2": {
+      "name": "Schedule2 (Siemens Benchmark Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 374,
+      "base_version": "SIR-Schedule2-v1.0",
+      "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
+      "pinning_status": "VERIFIED_PINNED",
+      "tarball": "schedule2.tar.gz",
+      "size_bytes": 4987590,
+      "sha256": "a69dab7284ad075bc164c22d8b7e03e9237b25d1e1fd2f455e6cf95d94a3174e",
+      "mr_types": [
+        "Priority_Permutation_Invariance",
+        "Block_Unblock_Equivalence",
+        "Quantum_Symmetry"
+      ],
+      "num_mutants": 68,
+      "num_pairs": 2800,
+      "num_real_defects": 10,
+      "description": "Siemens Schedule2 multi-priority process scheduler benchmark with exact execution traces and SIR fault seeds"
+    },
+    "print_tokens2": {
+      "name": "Print_Tokens2 (Siemens Benchmark Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 570,
+      "base_version": "SIR-PrintTokens2-v1.0",
+      "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
+      "pinning_status": "VERIFIED_PINNED",
+      "tarball": "print_tokens2.tar.gz",
+      "size_bytes": 1204704,
+      "sha256": "322b094027e1a8ab234b85ee395a1b61f29e101387c1cbf6fe8fe150994b8b6f",
+      "mr_types": [
+        "Whitespace_Invariance",
+        "Comment_Invariance",
+        "Parenthesis_Formatting_Invariance"
+      ],
+      "num_mutants": 78,
+      "num_pairs": 3200,
+      "num_real_defects": 10,
+      "description": "Siemens Print_Tokens2 lexical analyzer benchmark with exact execution traces and SIR fault seeds"
+    },
+    "totinfo": {
+      "name": "Totinfo (Siemens Benchmark Suite)",
+      "tier": "small",
+      "domain": "algorithmic",
+      "language": "c",
+      "loc": 406,
+      "base_version": "SIR-Totinfo-v1.0",
+      "build_profile": "GCC 15.2.0, -std=gnu89 -O2 -lm",
+      "pinning_status": "VERIFIED_PINNED",
+      "tarball": "totinfo.tar.gz",
+      "size_bytes": 9784646,
+      "sha256": "7fa56b356daa8396f5a15eb985b2b22df9a13d18e8088542e4b4a8310e4cea27",
+      "mr_types": [
+        "Row_Permutation_Invariance",
+        "Column_Permutation_Invariance",
+        "Transpose_Invariance"
+      ],
+      "num_mutants": 72,
+      "num_pairs": 3000,
+      "num_real_defects": 23,
+      "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds"
     }
   },
   "defect4mr_metadata": {
@@ -1470,6 +1569,9 @@
       "m_adj": "Adjointness, Spectral Duality & Self-adjointness",
       "m_rev": "Reversibility & Round-trip Reconstruction"
     },
-    "zenodo_doi": "10.5281/zenodo.21203424"
+    "zenodo_doi": "10.5281/zenodo.21203424",
+    "tarball": "defect4mr_scientific.tar.gz",
+    "sha256": "2e2e6319ace365c91f6b634ccd2caf896d9d06d5c876e63ca36b8ca1f36909f1",
+    "size_bytes": 248832
   }
 }
