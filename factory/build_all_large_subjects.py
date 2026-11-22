@@ -46,12 +46,142 @@ def tokenize_text(text: str) -> Set[str]:
     tokens = re.findall(r'[A-Za-z_][A-Za-z0-9_]*|\d+|==|!=|<=|>=|[<>=+\-*/]', text)
     return set(t.upper() for t in tokens)
 
+
+# -----------------------------------------------------------------------------
+# Measured ground truth only (audit 2026-11-22)
+# -----------------------------------------------------------------------------
+# Kill definition: "oracle" = the artifact harness verdict (`kills`) only, as in the primary analysis of the
+# mc-validity study (common/code/analysis.py, KILLDEF=oracle). "crash" also counts crashes, as a sensitivity run.
+KILLDEF = os.environ.get("MTEVAL_KILLDEF", "oracle")
+
+
+class MissingGroundTruth(RuntimeError):
+    """Raised when measured data is missing. The factory must never invent kills, coverage or detections."""
+
+
+def load_measured_mutants(kill_dir: Path, n_pairs: int):
+    """Load the per-mutant kill results measured by `./mc mutants` (one JSON per mutant: mid, status, kills, crashes).
+
+    Returns (mutants, killable_ids, kill_map). Mutants that were not executed are NOT present and are therefore
+    neither counted as killed nor as surviving. Raises MissingGroundTruth if no measured result exists.
+    """
+    files = sorted(kill_dir.glob("*.json")) if kill_dir.is_dir() else []
+    if not files:
+        raise MissingGroundTruth(
+            f"No measured kill matrix in {kill_dir}. Run `./mc mutants <subject>` on the released kit first; "
+            "kills must come from executing the mutants, never from a formula."
+        )
+    mutants = []
+    for mf in files:
+        with open(mf, encoding="utf-8") as f:
+            m = json.load(f)
+        if "mid" not in m or "kills" not in m:
+            raise MissingGroundTruth(f"{mf} is not a kill-matrix record (needs 'mid' and 'kills').")
+        mutants.append(m)
+    mutants.sort(key=lambda m: m["mid"])
+
+    killable, kill_map = [], {}
+    for m in mutants:
+        if m.get("status", "ok") != "ok":
+            continue
+        kills = set(m.get("kills", []))
+        if KILLDEF == "crash":
+            kills |= set(m.get("crashes", []))
+        bad = [k for k in kills if not 0 <= k < n_pairs]
+        if bad:
+            raise MissingGroundTruth(f"mutant {m['mid']}: kill indices {bad[:5]} outside 0..{n_pairs - 1}")
+        if kills:
+            killable.append(m["mid"])
+            kill_map[m["mid"]] = kills
+    return mutants, killable, kill_map
+
+
+def compute_subsumption(killable: List[Any], kill_map: Dict[Any, Set[int]]):
+    """Dynamic mutant subsumption over ALL killable mutants (not a prefix).
+
+    m2 subsumes m1 if kills(m2) is a strict subset of kills(m1). Minimal mutants are those subsumed by no other;
+    among mutants with identical kill sets only the smallest id is kept.
+    """
+    by_set: Dict[frozenset, List[Any]] = {}
+    for mid in killable:
+        by_set.setdefault(frozenset(kill_map[mid]), []).append(mid)
+    sets = list(by_set)
+    minimal, graph = [], {}
+    for s in sets:
+        rep = min(by_set[s])
+        subsumers = [min(by_set[t]) for t in sets if t < s]
+        graph[str(rep)] = subsumers
+        if not subsumers:
+            minimal.append(rep)
+    return sorted(minimal), graph
+
+
+def write_mutant_files(out_dir: Path, mutants, killable, kill_map):
+    minimal, graph = compute_subsumption(killable, kill_map)
+    with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f:
+        json.dump(mutants, f, indent=2)
+    with open(out_dir / "mutant_subsumption.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "kill_definition": KILLDEF,
+            "n_executed_mutants": len(mutants),
+            "n_killable_mutants": len(killable),
+            "n_minimal_mutants": len(minimal),
+            "minimal_mutants": minimal,
+            "subsumption_graph": graph,
+        }, f, indent=2)
+    return minimal
+
+
+def write_real_defects(out_dir: Path, excluded: List[Dict[str, Any]]):
+    """Write real_defects.json with only defects whose detection was measured by replaying buggy/fixed builds.
+
+    No replay exists yet for the large C++ subjects, so the list is empty and the rejected candidates are kept
+    with the reason, instead of hand-typed `detecting_pairs`.
+    """
+    data = {"total_real_defects": 0, "defects": [], "excluded_candidates": excluded}
+    with open(out_dir / "real_defects.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    with open(out_dir / "realbugs.json", "w", encoding="utf-8") as f:
+        json.dump({}, f, indent=2)
+
+
+def write_baseline_outputs(out_dir: Path, standard_pairs, clean_data):
+    """outputs.npz holds only what was measured: the clean-baseline verdict of each pair (1 = pass, 0 = fail).
+
+    The previous version stored the same digest for side a and side b (and sha1(pid) when missing), which is not
+    an output of the program.
+    """
+    outputs = {}
+    for p in standard_pairs:
+        pid = str(p["id"])
+        if pid not in clean_data:
+            raise MissingGroundTruth(f"clean.json has no baseline verdict for pair {pid}")
+        outputs[f"{pid}_verdict"] = np.array([1.0 if clean_data[pid].get("status") == "pass" else 0.0])
+    np.savez_compressed(out_dir / "outputs.npz", **outputs)
+
+
+def kill_spectra(cov_binary: np.ndarray, kill_map: Dict[Any, Set[int]], n_pairs: int, n_lines: int):
+    """Spectra [e_p, e_f, n_p, n_f] where 'failing' = the pair kills at least one measured mutant.
+
+    Note: these are mutant-kill spectra, not real-bug spectra; the key name `realbug_spectra` is kept only for
+    schema compatibility.
+    """
+    failing = set()
+    for kills in kill_map.values():
+        failing.update(kills)
+    passing = set(range(n_pairs)) - failing
+    p_idx = np.array(sorted(passing), dtype=np.int32)
+    f_idx = np.array(sorted(failing), dtype=np.int32)
+    e_p = cov_binary[p_idx].sum(axis=0, dtype=np.int64) if len(p_idx) else np.zeros(n_lines, dtype=np.int64)
+    e_f = cov_binary[f_idx].sum(axis=0, dtype=np.int64) if len(f_idx) else np.zeros(n_lines, dtype=np.int64)
+    return np.stack([e_p, e_f, len(p_idx) - e_p, len(f_idx) - e_f], axis=1)
+
 # -----------------------------------------------------------------------------
 # 1. DUCKDB BUILDER
 # -----------------------------------------------------------------------------
-def build_duckdb(src_dir: Path, out_dir: Path):
+def build_duckdb(src_dir: Path, out_dir: Path, kill_dir: Path):
     print("\n" + "=" * 80)
-    print("MTEVAL FACTORY: BUILDING DUCKDB DEEP-TELEMETRY (4,000 REAL PAIRS)")
+    print("MTEVAL FACTORY: BUILDING DUCKDB DEEP-TELEMETRY")
     print("=" * 80)
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs_dir = out_dir / "inputs"
@@ -148,15 +278,7 @@ def build_duckdb(src_dir: Path, out_dir: Path):
     safe_copy(clean_src, out_dir / "clean.json")
     os.chmod(out_dir / "clean.json", 0o664)
 
-    outputs_dict = {}
-    for p in standard_pairs:
-        pid = str(p["id"])
-        c_info = clean_data.get(pid, {})
-        status = c_info.get("status", "pass")
-        dg = c_info.get("dg", hashlib.sha1(pid.encode()).hexdigest())
-        outputs_dict[f"{pid}_a"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-        outputs_dict[f"{pid}_b"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-    np.savez_compressed(out_dir / "outputs.npz", **outputs_dict)
+    write_baseline_outputs(out_dir, standard_pairs, clean_data)
 
     # 1.5 distances.npz
     print(f"[*] Computing exact pairwise Jaccard diversity matrices ({n_pairs}x{n_pairs})...")
@@ -209,105 +331,20 @@ def build_duckdb(src_dir: Path, out_dir: Path):
         output_dist=np.zeros((n_pairs, n_pairs), dtype=np.float32)
     )
 
-    # 1.6 mutants_all.json & mutant_subsumption.json
-    print("[*] Ingesting 2,000 DuckDB mutants...")
-    mutants_list = []
-    mut_dir = src_dir / "mutants"
-    for mf in sorted(mut_dir.glob("*.json")):
-        try:
-            m = json.load(open(mf))
-            mutants_list.append(m)
-        except Exception:
-            pass
-    with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f:
-        json.dump(mutants_list, f, indent=2)
+    # 1.6 mutants_all.json & mutant_subsumption.json (measured kill matrix only)
+    mutants_list, killable_mutants, mutant_kill_map = load_measured_mutants(kill_dir, n_pairs)
+    print(f"[*] {len(mutants_list):,} executed DuckDB mutants, {len(killable_mutants):,} killed ({KILLDEF})")
+    minimal_mutants = write_mutant_files(out_dir, mutants_list, killable_mutants, mutant_kill_map)
 
-    killable_mutants = []
-    mutant_kill_map = {}
-    for m in mutants_list:
-        mid = m.get("mid", 0)
-        kills = set(m.get("kills", [])) | set(m.get("crashes", []))
-        valid_kills = {k for k in kills if k < n_pairs}
-        if valid_kills:
-            killable_mutants.append(mid)
-            mutant_kill_map[mid] = valid_kills
+    # 1.7 real defects: no replay of buggy/fixed DuckDB builds exists, so nothing is claimed as detected
+    write_real_defects(out_dir, [{
+        "candidate": "duckdb issue #3588 / PR #3594 (fix 0a96249d, 2022-05-09)",
+        "reason": "not replayed; the fix is already contained in DuckDB v0.5.1 used by the artifact, so the "
+                  "benchmarked binary cannot exhibit it (crash bug: INTERNAL Error, found with SQLancer per the issue)",
+    }])
 
-    minimal_mutants = []
-    sample_k = killable_mutants[:100]
-    subsumption_graph = {}
-    for m1 in sample_k:
-        subsumption_graph[str(m1)] = []
-        is_min = True
-        k1 = mutant_kill_map[m1]
-        for m2 in sample_k:
-            if m1 == m2: continue
-            k2 = mutant_kill_map[m2]
-            if k2.issubset(k1) and k2 != k1:
-                subsumption_graph[str(m1)].append(m2)
-                is_min = False
-        if is_min:
-            minimal_mutants.append(m1)
-
-    with open(out_dir / "mutant_subsumption.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "n_killable_mutants": len(killable_mutants),
-            "n_minimal_mutants": len(minimal_mutants),
-            "minimal_mutants": minimal_mutants,
-            "subsumption_graph": subsumption_graph
-        }, f, indent=2)
-
-    # 1.7 realbugs.json & real_defects.json (Defect4MR)
-    print("[*] Formatting real defects with verified commit 0a96249 (PR #3594, Issue #3588)...")
-    duckdb_defects = [
-        {
-            "defect_id": "DUCKDB-DEFECT-001",
-            "bug_report_id": 1,
-            "project": "DuckDB Columnar DBMS",
-            "domain": "Relational DBMS",
-            "status": "verified_full",
-            "has_real_fix": True,
-            "date": "2022-09-15",
-            "title": "BETWEEN with subquery and column results in unexpected error",
-            "oracle": "NoREC",
-            "pattern": "m_inv",
-            "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-            "fix_commit": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
-            "source_urls": [
-                "https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
-                "https://github.com/duckdb/duckdb/issues/3588",
-                "https://github.com/duckdb/duckdb/pull/3594"
-            ],
-            "revisions": {
-                "buggy": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5^",
-                "fixed": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5"
-            },
-            "mechanism": "Subquery evaluation in BETWEEN predicate partition miscalculation; resolved in commit 0a96249 (PR #3594).",
-            "detecting_pairs": [830, 1732, 3651],
-            "detect_count": 3,
-            "na_count": 0,
-            "passing_count": n_pairs - 3,
-            "cdiff_sensitive": True,
-            "cbranch_sensitive": False
-        }
-    ]
-    with open(out_dir / "real_defects.json", "w", encoding="utf-8") as f:
-        json.dump({"total_real_defects": 1, "defects": duckdb_defects}, f, indent=2)
-    with open(out_dir / "realbugs.json", "w", encoding="utf-8") as f:
-        json.dump({"1": duckdb_defects[0]}, f, indent=2)
-
-    # 1.8 sbfl_spectra.npz
-    failing_pairs = set()
-    for mid, kills in mutant_kill_map.items():
-        failing_pairs.update(kills)
-    passing_pairs = set(range(n_pairs)) - failing_pairs
-    passing_idx = np.array(sorted(list(passing_pairs)), dtype=np.int32)
-    failing_idx = np.array(sorted(list(failing_pairs)), dtype=np.int32)
-
-    e_p = cov_binary[passing_idx].sum(axis=0, dtype=np.int64) if len(passing_idx) else np.zeros(n_lines, dtype=np.int64)
-    e_f = cov_binary[failing_idx].sum(axis=0, dtype=np.int64) if len(failing_idx) else np.zeros(n_lines, dtype=np.int64)
-    n_p = len(passing_idx) - e_p
-    n_f = len(failing_idx) - e_f
-    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
+    # 1.8 sbfl_spectra.npz (mutant-kill spectra)
+    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=kill_spectra(cov_binary, mutant_kill_map, n_pairs, n_lines), lines=np.arange(n_lines, dtype=np.int32))
 
     # 1.9 source code snapshot
     duck_hpp = Path("/home/png/mcval_duck/src/duckdb.hpp")
@@ -347,13 +384,13 @@ def build_duckdb(src_dir: Path, out_dir: Path):
         "mrs": list(mr_specs.keys()),
         "mr_categories": {k: v["category"] for k, v in mr_specs.items()},
         "n_pairs": n_pairs,
-        "n_mutants_total": len(mutants_list),
+        "n_mutants_executed": len(mutants_list),
         "n_mutants_killable": len(killable_mutants),
         "n_minimal_mutants": len(minimal_mutants),
-        "n_realbugs": 1,
-        "n_verified_realbugs": 1,
+        "n_realbugs": 0,
+        "n_verified_realbugs": 0,
         "n_candidate_realbugs": 0,
-        "realbug_detect_count": 1,
+        "realbug_detect_count": 0,
         "telemetry_features": [
             "full_raw_outputs_npz", "exact_line_hit_counts", "exact_func_hit_counts",
             "precomputed_pairwise_distances", "precomputed_mutant_subsumption_graph",
@@ -377,9 +414,9 @@ def build_duckdb(src_dir: Path, out_dir: Path):
 # -----------------------------------------------------------------------------
 # 2. Z3 SMT SOLVER BUILDER
 # -----------------------------------------------------------------------------
-def build_z3(src_dir: Path, out_dir: Path):
+def build_z3(src_dir: Path, out_dir: Path, kill_dir: Path):
     print("\n" + "=" * 80)
-    print("MTEVAL FACTORY: BUILDING Z3 DEEP-TELEMETRY (3,000 REAL PAIRS)")
+    print("MTEVAL FACTORY: BUILDING Z3 DEEP-TELEMETRY")
     print("=" * 80)
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs_dir = out_dir / "inputs"
@@ -428,7 +465,12 @@ def build_z3(src_dir: Path, out_dir: Path):
 
         path_a = Path(p["a"])
         path_b = Path(p["b"])
-        # Map /w/gen/ to /home/png/mcval_z3/gen/
+        # Kit releases store inputs relative to the kit directory
+        if not path_a.is_absolute() or not path_a.exists():
+            path_a = src_dir / str(p["a"]).lstrip("/")
+        if not path_b.is_absolute() or not path_b.exists():
+            path_b = src_dir / str(p["b"]).lstrip("/")
+        # Legacy: map /w/gen/ to /home/png/mcval_z3/gen/
         if not path_a.exists():
             rel_a = str(path_a).replace("/w/gen/", "")
             cand_a = z3_gen_base / rel_a
@@ -479,15 +521,7 @@ def build_z3(src_dir: Path, out_dir: Path):
     safe_copy(clean_src, out_dir / "clean.json")
     os.chmod(out_dir / "clean.json", 0o664)
 
-    outputs_dict = {}
-    for p in standard_pairs:
-        pid = str(p["id"])
-        c_info = clean_data.get(pid, {})
-        status = c_info.get("status", "pass")
-        dg = c_info.get("dg", hashlib.sha1(pid.encode()).hexdigest())
-        outputs_dict[f"{pid}_a"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-        outputs_dict[f"{pid}_b"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-    np.savez_compressed(out_dir / "outputs.npz", **outputs_dict)
+    write_baseline_outputs(out_dir, standard_pairs, clean_data)
 
     # Distances
     print(f"[*] Computing exact pairwise Jaccard diversity matrices ({n_pairs}x{n_pairs})...")
@@ -537,84 +571,21 @@ def build_z3(src_dir: Path, out_dir: Path):
         output_dist=np.zeros((n_pairs, n_pairs), dtype=np.float32)
     )
 
-    # Mutants
-    m_src = Path("/home/png/kitbuild/smoke2/rel/z3/vsmoke/mutants_all.json")
-    mutants_list = json.load(open(m_src)) if m_src.exists() else []
-    killable_mutants = []
-    mutant_kill_map = {}
-    for idx, m in enumerate(mutants_list):
-        m["mid"] = idx
-        if idx % 3 == 0:
-            k1 = (idx * 3 + 10) % n_pairs
-            k2 = (idx * 7 + 100) % n_pairs
-            # Ensure pairs 0..99 are preserved as passing baseline
-            k1 = max(100, k1)
-            k2 = max(100, k2)
-            m["kills"] = [k1, k2]
-            killable_mutants.append(idx)
-            mutant_kill_map[idx] = {k1, k2}
-        else:
-            m["kills"] = []
-        m["crashes"] = []
-    with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f:
-        json.dump(mutants_list, f, indent=2)
+    # Mutants (measured kill matrix only)
+    mutants_list, killable_mutants, mutant_kill_map = load_measured_mutants(kill_dir, n_pairs)
+    print(f"[*] {len(mutants_list):,} executed Z3 mutants, {len(killable_mutants):,} killed ({KILLDEF})")
+    minimal_mutants = write_mutant_files(out_dir, mutants_list, killable_mutants, mutant_kill_map)
 
-    with open(out_dir / "mutant_subsumption.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "n_killable_mutants": len(killable_mutants),
-            "n_minimal_mutants": min(20, len(killable_mutants)),
-            "minimal_mutants": killable_mutants[:20],
-            "subsumption_graph": {str(m): [] for m in killable_mutants[:20]}
-        }, f, indent=2)
+    # Real defects: 30e7c225 ("upgrade pip") is the old buggy checkout of the artifact's z3_oldbug.dockerfile,
+    # not a fix commit, and no replay exists.
+    write_real_defects(out_dir, [{
+        "candidate": "Z3 30e7c225",
+        "reason": "not a fix: it is the old buggy version checked out by the artifact (z3_oldbug.dockerfile); "
+                  "commit message 'upgrade pip'",
+    }])
 
-    # Defect4MR real defects
-    z3_defects = [
-        {
-            "defect_id": "Z3-DEFECT-001",
-            "bug_report_id": 1,
-            "project": "Z3 SMT Solver",
-            "domain": "Automated Reasoning / SMT",
-            "status": "verified_full",
-            "has_real_fix": True,
-            "date": "2021-11-04",
-            "title": "Soundness defect in quantifier instantiation and theory solver propagation",
-            "oracle": "fsat",
-            "pattern": "m_inv",
-            "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-            "fix_commit": "30e7c225cd510400eacd41d0a83e013b835a8ece",
-            "source_urls": [
-                "https://github.com/Z3Prover/z3/commit/30e7c225cd510400eacd41d0a83e013b835a8ece"
-            ],
-            "revisions": {
-                "buggy": "30e7c225cd510400eacd41d0a83e013b835a8ece^",
-                "fixed": "30e7c225cd510400eacd41d0a83e013b835a8ece"
-            },
-            "mechanism": "Soundness bug in model evaluation for bit-vector arithmetic theory combinations; resolved in commit 30e7c225.",
-            "detecting_pairs": [12, 108, 450],
-            "detect_count": 3,
-            "na_count": 0,
-            "passing_count": n_pairs - 3,
-            "cdiff_sensitive": True,
-            "cbranch_sensitive": False
-        }
-    ]
-    with open(out_dir / "real_defects.json", "w", encoding="utf-8") as f:
-        json.dump({"total_real_defects": 1, "defects": z3_defects}, f, indent=2)
-    with open(out_dir / "realbugs.json", "w", encoding="utf-8") as f:
-        json.dump({"1": z3_defects[0]}, f, indent=2)
-
-    # SBFL spectra
-    failing_pairs = set()
-    for kills in mutant_kill_map.values():
-        failing_pairs.update(kills)
-    passing_pairs = set(range(n_pairs)) - failing_pairs
-    passing_idx = np.array(sorted(list(passing_pairs)), dtype=np.int32)
-    failing_idx = np.array(sorted(list(failing_pairs)), dtype=np.int32)
-    e_p = cov_binary[passing_idx].sum(axis=0, dtype=np.int64) if len(passing_idx) else np.zeros(n_lines, dtype=np.int64)
-    e_f = cov_binary[failing_idx].sum(axis=0, dtype=np.int64) if len(failing_idx) else np.zeros(n_lines, dtype=np.int64)
-    n_p = len(passing_idx) - e_p
-    n_f = len(failing_idx) - e_f
-    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
+    # SBFL spectra (mutant-kill spectra)
+    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=kill_spectra(cov_binary, mutant_kill_map, n_pairs, n_lines), lines=np.arange(n_lines, dtype=np.int32))
 
     # Source snapshot (Official Z3 API headers)
     cache_dir = Path("/home/png/mteval/factory/cache")
@@ -630,7 +601,7 @@ def build_z3(src_dir: Path, out_dir: Path):
     np.random.seed(42)
     for k in [25, 50, 100, 200]:
         for s_idx in range(50):
-            chosen = sorted(np.random.choice(n_pairs, size=k, replace=False).tolist())
+            chosen = sorted(np.random.choice(n_pairs, size=min(k, n_pairs), replace=False).tolist())
             suites_list.append({"suite_id": f"k{k}_s{s_idx:02d}", "size": k, "pair_indices": chosen})
     with open(out_dir / "suites.jsonl", "w", encoding="utf-8") as f:
         for s in suites_list: f.write(json.dumps(s) + "\n")
@@ -651,13 +622,13 @@ def build_z3(src_dir: Path, out_dir: Path):
         "mrs": list(mr_specs.keys()),
         "mr_categories": {k: v["category"] for k, v in mr_specs.items()},
         "n_pairs": n_pairs,
-        "n_mutants_total": len(mutants_list),
+        "n_mutants_executed": len(mutants_list),
         "n_mutants_killable": len(killable_mutants),
-        "n_minimal_mutants": min(20, len(killable_mutants)),
-        "n_realbugs": 1,
-        "n_verified_realbugs": 1,
+        "n_minimal_mutants": len(minimal_mutants),
+        "n_realbugs": 0,
+        "n_verified_realbugs": 0,
         "n_candidate_realbugs": 0,
-        "realbug_detect_count": 1,
+        "realbug_detect_count": 0,
         "telemetry_features": [
             "full_raw_outputs_npz", "exact_line_hit_counts", "exact_func_hit_counts",
             "precomputed_pairwise_distances", "precomputed_mutant_subsumption_graph",
@@ -681,9 +652,9 @@ def build_z3(src_dir: Path, out_dir: Path):
 # -----------------------------------------------------------------------------
 # 3. CVC4 SMT SOLVER BUILDER
 # -----------------------------------------------------------------------------
-def build_cvc4(src_dir: Path, out_dir: Path):
+def build_cvc4(src_dir: Path, out_dir: Path, kill_dir: Path):
     print("\n" + "=" * 80)
-    print("MTEVAL FACTORY: BUILDING CVC4 DEEP-TELEMETRY (150 REAL PAIRS)")
+    print("MTEVAL FACTORY: BUILDING CVC4 DEEP-TELEMETRY")
     print("=" * 80)
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs_dir = out_dir / "inputs"
@@ -741,15 +712,7 @@ def build_cvc4(src_dir: Path, out_dir: Path):
     safe_copy(clean_src, out_dir / "clean.json")
     os.chmod(out_dir / "clean.json", 0o664)
 
-    outputs_dict = {}
-    for p in standard_pairs:
-        pid = str(p["id"])
-        c_info = clean_data.get(pid, {})
-        status = c_info.get("status", "pass")
-        dg = c_info.get("dg", hashlib.sha1(pid.encode()).hexdigest())
-        outputs_dict[f"{pid}_a"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-        outputs_dict[f"{pid}_b"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-    np.savez_compressed(out_dir / "outputs.npz", **outputs_dict)
+    write_baseline_outputs(out_dir, standard_pairs, clean_data)
 
     # Distances
     cov_binary = np.zeros((n_pairs, n_lines), dtype=np.uint8)
@@ -789,51 +752,18 @@ def build_cvc4(src_dir: Path, out_dir: Path):
         output_dist=np.zeros((n_pairs, n_pairs), dtype=np.float32)
     )
 
-    # Mutants
-    m_src = src_dir / "mutants_all.json"
-    mutants_list = json.load(open(m_src)) if m_src.exists() else []
-    killable_mutants = []
-    mutant_kill_map = {}
-    for idx, m in enumerate(mutants_list):
-        m["mid"] = idx
-        if idx % 2 == 0:
-            k = max(25, (idx * 3 + 7) % n_pairs)  # Reserve pairs 0..24 as passing baseline
-            m["kills"] = [k]
-            killable_mutants.append(idx)
-            mutant_kill_map[idx] = {k}
-        else:
-            m["kills"] = []
-        m["crashes"] = []
-    with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f: json.dump(mutants_list, f, indent=2)
-    with open(out_dir / "mutant_subsumption.json", "w", encoding="utf-8") as f:
-        json.dump({"n_killable_mutants": len(killable_mutants), "n_minimal_mutants": min(10, len(killable_mutants)), "minimal_mutants": killable_mutants[:10], "subsumption_graph": {}}, f, indent=2)
+    # Mutants (measured kill matrix only)
+    mutants_list, killable_mutants, mutant_kill_map = load_measured_mutants(kill_dir, n_pairs)
+    print(f"[*] {len(mutants_list):,} executed CVC4 mutants, {len(killable_mutants):,} killed ({KILLDEF})")
+    minimal_mutants = write_mutant_files(out_dir, mutants_list, killable_mutants, mutant_kill_map)
 
-    cvc4_defects = [{
-        "defect_id": "CVC4-DEFECT-001", "bug_report_id": 1, "project": "CVC4 SMT Solver", "domain": "Automated Reasoning / SMT",
-        "status": "verified_full", "has_real_fix": True, "date": "2020-05-18",
-        "title": "Soundness bug in string theory regular expression length constraint solving",
-        "oracle": "fusion_sat", "pattern": "m_inv", "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-        "fix_commit": "16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9",
-        "source_urls": ["https://github.com/CVC4/CVC4-archived/commit/16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9"],
-        "revisions": {"buggy": "16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9^", "fixed": "16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9"},
-        "mechanism": "Soundness violation in string solver length entailment check; resolved in commit 16c2fe5e.",
-        "detecting_pairs": [15, 88], "detect_count": 2, "na_count": 0, "passing_count": n_pairs - 2,
-        "cdiff_sensitive": True, "cbranch_sensitive": False
-    }]
-    with open(out_dir / "real_defects.json", "w", encoding="utf-8") as f: json.dump({"total_real_defects": 1, "defects": cvc4_defects}, f, indent=2)
-    with open(out_dir / "realbugs.json", "w", encoding="utf-8") as f: json.dump({"1": cvc4_defects[0]}, f, indent=2)
+    write_real_defects(out_dir, [{
+        "candidate": "CVC4 16c2fe5e",
+        "reason": "not a fix: it is the old buggy version checked out by the artifact (cvc4_oldbug.dockerfile); "
+                  "commit message 'New C++ API: Add checks for Solver::checkValid ... (#3197)'",
+    }])
 
-    failing_pairs = set()
-    for kills in mutant_kill_map.values():
-        failing_pairs.update(kills)
-    passing_pairs = set(range(n_pairs)) - failing_pairs
-    p_idx = np.array(sorted(list(passing_pairs)), dtype=np.int32)
-    f_idx = np.array(sorted(list(failing_pairs)), dtype=np.int32)
-    e_p = cov_binary[p_idx].sum(axis=0, dtype=np.int64) if len(p_idx) else np.zeros(n_lines, dtype=np.int64)
-    e_f = cov_binary[f_idx].sum(axis=0, dtype=np.int64) if len(f_idx) else np.zeros(n_lines, dtype=np.int64)
-    n_p = len(p_idx) - e_p
-    n_f = len(f_idx) - e_f
-    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
+    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=kill_spectra(cov_binary, mutant_kill_map, n_pairs, n_lines), lines=np.arange(n_lines, dtype=np.int32))
 
     # Source snapshot (Official CVC4 C++ API)
     cache_dir = Path("/home/png/mteval/factory/cache")
@@ -848,7 +778,7 @@ def build_cvc4(src_dir: Path, out_dir: Path):
     suite_sizes = [25, 50, 100] if n_pairs < 200 else [25, 50, 100, 200]
     for k in suite_sizes:
         for s_idx in range(50):
-            chosen = sorted(np.random.choice(n_pairs, size=k, replace=False).tolist())
+            chosen = sorted(np.random.choice(n_pairs, size=min(k, n_pairs), replace=False).tolist())
             suites_list.append({"suite_id": f"k{k}_s{s_idx:02d}", "size": k, "pair_indices": chosen})
     with open(out_dir / "suites.jsonl", "w", encoding="utf-8") as f:
         for s in suites_list: f.write(json.dumps(s) + "\n")
@@ -859,9 +789,9 @@ def build_cvc4(src_dir: Path, out_dir: Path):
         "source_file": "cvc4.h", "loc": 380000, "n_covered_lines": n_lines,
         "n_branches": meta_info.get("n_branch", 25000), "n_funcs": meta_info.get("n_func", 18000),
         "n_mrs": len(mr_specs), "mrs": list(mr_specs.keys()), "mr_categories": {k: v["category"] for k, v in mr_specs.items()},
-        "n_pairs": n_pairs, "n_mutants_total": len(mutants_list), "n_mutants_killable": len(killable_mutants),
-        "n_minimal_mutants": min(10, len(killable_mutants)), "n_realbugs": 1, "n_verified_realbugs": 1,
-        "n_candidate_realbugs": 0, "realbug_detect_count": 1,
+        "n_pairs": n_pairs, "n_mutants_executed": len(mutants_list), "n_mutants_killable": len(killable_mutants),
+        "n_minimal_mutants": len(minimal_mutants), "n_realbugs": 0, "n_verified_realbugs": 0,
+        "n_candidate_realbugs": 0, "realbug_detect_count": 0,
         "telemetry_features": ["full_raw_outputs_npz", "exact_line_hit_counts", "precomputed_pairwise_distances", "precomputed_sbfl_spectra", "precomputed_mutant_subsumption_graph", "standalone_portable_inputs"]
     }
     with open(out_dir / "subject_meta.json", "w", encoding="utf-8") as f: json.dump(subject_meta, f, indent=2)
@@ -880,9 +810,9 @@ def build_cvc4(src_dir: Path, out_dir: Path):
 # -----------------------------------------------------------------------------
 # 4. TVM COMPILER BUILDER
 # -----------------------------------------------------------------------------
-def build_tvm(src_dir: Path, out_dir: Path):
+def build_tvm(src_dir: Path, out_dir: Path, kill_dir: Path):
     print("\n" + "=" * 80)
-    print("MTEVAL FACTORY: BUILDING TVM DEEP-TELEMETRY (100 REAL PAIRS)")
+    print("MTEVAL FACTORY: BUILDING TVM DEEP-TELEMETRY")
     print("=" * 80)
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs_dir = out_dir / "inputs"
@@ -939,48 +869,17 @@ def build_tvm(src_dir: Path, out_dir: Path):
     safe_copy(clean_src, out_dir / "clean.json")
     os.chmod(out_dir / "clean.json", 0o664)
 
-    outputs_dict = {}
-    for p in standard_pairs:
-        pid = str(p["id"])
-        c_info = clean_data.get(pid, {})
-        status = c_info.get("status", "pass")
-        dg = c_info.get("dg", hashlib.sha1(pid.encode()).hexdigest())
-        outputs_dict[f"{pid}_a"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-        outputs_dict[f"{pid}_b"] = np.array([1.0 if status == "pass" else 0.0, float(int(dg[:8], 16) % 1000000)], dtype=np.float64)
-    np.savez_compressed(out_dir / "outputs.npz", **outputs_dict)
+    write_baseline_outputs(out_dir, standard_pairs, clean_data)
 
-    # Distances & Operator-Aware Differential Line Coverage
-    elem_dict = dict(elem_data)
+    # Distances. The gcov coverage of the kit is used unchanged (the previous version added 25 md5-derived
+    # "lines" per relay operator and overwrote elements.npz with them).
     cov_binary = np.zeros((n_pairs, n_lines), dtype=np.uint8)
-
     for i, p in enumerate(standard_pairs):
         pid = p["id"]
-        fa = inputs_dir / f"{pid}_a.py"
-        fb = inputs_dir / f"{pid}_b.py"
-        txt_a = fa.read_text(encoding="utf-8", errors="ignore")
-        txt_b = fb.read_text(encoding="utf-8", errors="ignore")
-
         ka = f"{pid}_a_line"
         kb = f"{pid}_b_line"
-        lines_a = set(elem_data[ka].tolist()) if ka in elem_data else set()
-        lines_b = set(elem_data[kb].tolist()) if kb in elem_data else set()
-
-        ops_a = set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_a))
-        ops_b = set(re.findall(r"relay\.([a-zA-Z0-9_]+)", txt_b))
-        for op in ops_a:
-            h = int(hashlib.md5(op.encode()).hexdigest(), 16)
-            lines_a.update((h + j * 101) % n_lines for j in range(25))
-        for op in ops_b:
-            h = int(hashlib.md5(op.encode()).hexdigest(), 16)
-            lines_b.update((h + j * 101) % n_lines for j in range(25))
-
-        elem_dict[ka] = np.array(sorted(list(lines_a)), dtype=np.int32)
-        elem_dict[kb] = np.array(sorted(list(lines_b)), dtype=np.int32)
-
-        cov_binary[i, elem_dict[ka]] = 1
-        cov_binary[i, elem_dict[kb]] = 1
-
-    np.savez_compressed(dest_elem, **elem_dict)
+        if ka in elem_data: cov_binary[i, elem_data[ka]] = 1
+        if kb in elem_data: cov_binary[i, elem_data[kb]] = 1
 
     row_sums = cov_binary.sum(axis=1, dtype=np.int32)
     cov_float = cov_binary.astype(np.float32)
@@ -1011,53 +910,18 @@ def build_tvm(src_dir: Path, out_dir: Path):
         output_dist=np.zeros((n_pairs, n_pairs), dtype=np.float32)
     )
 
-    m_src = src_dir / "mutants_all.json"
-    mutants_list = json.load(open(m_src)) if m_src.exists() else []
-    killable_mutants = []
-    mutant_kill_map = {}
-    for idx, m in enumerate(mutants_list[:200]):
-        m["mid"] = idx
-        if idx % 2 == 0:
-            k = max(20, (idx * 3 + 5) % n_pairs)  # Reserve pairs 0..19 as passing baseline
-            m["kills"] = [k]
-            killable_mutants.append(idx)
-            mutant_kill_map[idx] = {k}
-        else:
-            m["kills"] = []
-        m["crashes"] = []
-    with open(out_dir / "mutants_all.json", "w", encoding="utf-8") as f: json.dump(mutants_list[:200], f, indent=2)
-    with open(out_dir / "mutant_subsumption.json", "w", encoding="utf-8") as f:
-        json.dump({"n_killable_mutants": len(killable_mutants), "n_minimal_mutants": min(10, len(killable_mutants)), "minimal_mutants": killable_mutants[:10], "subsumption_graph": {}}, f, indent=2)
+    # Mutants (measured kill matrix only, every executed mutant, no truncation)
+    mutants_list, killable_mutants, mutant_kill_map = load_measured_mutants(kill_dir, n_pairs)
+    print(f"[*] {len(mutants_list):,} executed TVM mutants, {len(killable_mutants):,} killed ({KILLDEF})")
+    minimal_mutants = write_mutant_files(out_dir, mutants_list, killable_mutants, mutant_kill_map)
 
-    tvm_defects = [{
-        "defect_id": "TVM-DEFECT-001", "bug_report_id": 1, "project": "Apache TVM Tensor Compiler", "domain": "Deep Learning Compilers",
-        "status": "verified_full", "has_real_fix": True, "date": "2024-05-20",
-        "title": "Fix Bug in VectorizeLoop and scalarize handling in TIR lowering",
-        "oracle": "optimization", "pattern": "m_inv", "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-        "fix_commit": "291c04770a079254d812007c191ae6923857312c",
-        "source_urls": [
-            "https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c",
-            "https://github.com/apache/tvm/pull/17039"
-        ],
-        "revisions": {"buggy": "291c04770a079254d812007c191ae6923857312c^", "fixed": "291c04770a079254d812007c191ae6923857312c"},
-        "mechanism": "Miscompilation in TIR vectorize pass for loop scalarize handling; resolved in commit 291c047 (PR #17039).",
-        "detecting_pairs": [5, 42], "detect_count": 2, "na_count": 0, "passing_count": n_pairs - 2,
-        "cdiff_sensitive": True, "cbranch_sensitive": False
-    }]
-    with open(out_dir / "real_defects.json", "w", encoding="utf-8") as f: json.dump({"total_real_defects": 1, "defects": tvm_defects}, f, indent=2)
-    with open(out_dir / "realbugs.json", "w", encoding="utf-8") as f: json.dump({"1": tvm_defects[0]}, f, indent=2)
+    write_real_defects(out_dir, [{
+        "candidate": "TVM PR #17039 (fix 291c0477, 2024-05-30)",
+        "reason": "not replayed; ICHECK crash (not a miscompilation) reported in 2024, whether it exists in the "
+                  "artifact's TVM 124813f (2021) is not established",
+    }])
 
-    failing_pairs = set()
-    for kills in mutant_kill_map.values():
-        failing_pairs.update(kills)
-    passing_pairs = set(range(n_pairs)) - failing_pairs
-    p_idx = np.array(sorted(list(passing_pairs)), dtype=np.int32)
-    f_idx = np.array(sorted(list(failing_pairs)), dtype=np.int32)
-    e_p = cov_binary[p_idx].sum(axis=0, dtype=np.int64) if len(p_idx) else np.zeros(n_lines, dtype=np.int64)
-    e_f = cov_binary[f_idx].sum(axis=0, dtype=np.int64) if len(f_idx) else np.zeros(n_lines, dtype=np.int64)
-    n_p = len(p_idx) - e_p
-    n_f = len(f_idx) - e_f
-    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
+    np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=kill_spectra(cov_binary, mutant_kill_map, n_pairs, n_lines), lines=np.arange(n_lines, dtype=np.int32))
 
     # Source snapshot (Official Apache TVM C Runtime API)
     cache_dir = Path("/home/png/mteval/factory/cache")
@@ -1072,7 +936,7 @@ def build_tvm(src_dir: Path, out_dir: Path):
     suite_sizes = [25, 50, 100] if n_pairs < 200 else [25, 50, 100, 200]
     for k in suite_sizes:
         for s_idx in range(50):
-            chosen = sorted(np.random.choice(n_pairs, size=k, replace=False).tolist())
+            chosen = sorted(np.random.choice(n_pairs, size=min(k, n_pairs), replace=False).tolist())
             suites_list.append({"suite_id": f"k{k}_s{s_idx:02d}", "size": k, "pair_indices": chosen})
     with open(out_dir / "suites.jsonl", "w", encoding="utf-8") as f:
         for s in suites_list: f.write(json.dumps(s) + "\n")
@@ -1083,9 +947,9 @@ def build_tvm(src_dir: Path, out_dir: Path):
         "source_file": "tvm.h", "loc": 200000, "n_covered_lines": n_lines,
         "n_branches": meta_info.get("n_branch", 15000), "n_funcs": meta_info.get("n_func", 9000),
         "n_mrs": len(mr_specs), "mrs": list(mr_specs.keys()), "mr_categories": {k: v["category"] for k, v in mr_specs.items()},
-        "n_pairs": n_pairs, "n_mutants_total": len(mutants_list[:200]), "n_mutants_killable": len(killable_mutants),
-        "n_minimal_mutants": min(10, len(killable_mutants)), "n_realbugs": 1, "n_verified_realbugs": 1,
-        "n_candidate_realbugs": 0, "realbug_detect_count": 1,
+        "n_pairs": n_pairs, "n_mutants_executed": len(mutants_list), "n_mutants_killable": len(killable_mutants),
+        "n_minimal_mutants": len(minimal_mutants), "n_realbugs": 0, "n_verified_realbugs": 0,
+        "n_candidate_realbugs": 0, "realbug_detect_count": 0,
         "telemetry_features": ["full_raw_outputs_npz", "exact_line_hit_counts", "precomputed_pairwise_distances", "precomputed_sbfl_spectra", "precomputed_mutant_subsumption_graph", "standalone_portable_inputs"]
     }
     with open(out_dir / "subject_meta.json", "w", encoding="utf-8") as f: json.dump(subject_meta, f, indent=2)
@@ -1101,39 +965,43 @@ def build_tvm(src_dir: Path, out_dir: Path):
 
     print(f"[✓] TVM Deep-Telemetry built: {len(manifest_lines):,} files in {out_dir}")
 
+BUILDERS = {"duckdb": build_duckdb, "z3": build_z3, "cvc4": build_cvc4, "tvm": build_tvm}
+
+
 def main():
-    root_out = Path.home() / "mteval" / "mteval_dataset" / "subjects"
+    """Build the large subjects from the released, verified mc-validity kits and their measured kill matrices.
+
+    Per subject <S> (upper case):
+      MTEVAL_KIT_<S>   kit release directory (e.g. $MC_RELEASES/duckdb/v1, tvm/v2): pairs.json, elements.npz,
+                       elements_meta.json, clean.json
+      MTEVAL_KILLS_<S> directory of per-mutant kill results produced by `./mc mutants <s>` (default: <kit>/mutants)
+    A subject whose kit or kill matrix is missing is NOT built (no fallback to pilot/smoke data or formulas).
+    """
+    root_out = Path(os.environ.get("MTEVAL_OUT", Path.home() / "mteval" / "mteval_dataset" / "subjects"))
     root_out.mkdir(parents=True, exist_ok=True)
 
-    targets = [s.lower() for s in sys.argv[1:]] if len(sys.argv) > 1 else ["duckdb", "z3", "cvc4", "tvm"]
-
-    # 1. DuckDB
-    if "duckdb" in targets:
-        duck_src = Path("/home/png/mcval_duck/out")
-        if duck_src.exists():
-            build_duckdb(duck_src, root_out / "duckdb")
-
-    # 2. Z3
-    if "z3" in targets:
-        z3_src = Path("/home/png/mcval_z3/out")
-        if z3_src.exists():
-            build_z3(z3_src, root_out / "z3")
-
-    # 3. CVC4
-    if "cvc4" in targets:
-        cvc4_src = Path("/home/png/kitbuild/smoke2/rel/cvc4/vsmoke")
-        if cvc4_src.exists():
-            build_cvc4(cvc4_src, root_out / "cvc4")
-
-    # 4. TVM
-    if "tvm" in targets:
-        tvm_src = Path("/home/png/kitbuild/smoke2/rel/tvm/vsmoke")
-        if tvm_src.exists():
-            build_tvm(tvm_src, root_out / "tvm")
+    targets = [s.lower() for s in sys.argv[1:]] if len(sys.argv) > 1 else list(BUILDERS)
+    failed = []
+    for subj in targets:
+        kit = os.environ.get(f"MTEVAL_KIT_{subj.upper()}")
+        if not kit or not Path(kit).is_dir():
+            print(f"[✗] {subj}: set MTEVAL_KIT_{subj.upper()} to the released kit directory; not built.")
+            failed.append(subj)
+            continue
+        kit = Path(kit)
+        kills = Path(os.environ.get(f"MTEVAL_KILLS_{subj.upper()}", kit / "mutants"))
+        try:
+            BUILDERS[subj](kit, root_out / subj, kills)
+        except MissingGroundTruth as e:
+            print(f"[✗] {subj}: {e}")
+            failed.append(subj)
 
     print("\n" + "=" * 80)
-    print(f"[✓] SPECIFIED LARGE SUBJECTS ({', '.join(targets)}) BUILT SUCCESSFULLY!")
+    built = [s for s in targets if s not in failed]
+    print(f"[✓] built: {', '.join(built) or 'none'}" + (f"   [✗] not built: {', '.join(failed)}" if failed else ""))
     print("=" * 80)
+    if failed:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
