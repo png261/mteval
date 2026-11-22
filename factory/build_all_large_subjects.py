@@ -313,8 +313,12 @@ def build_duckdb(src_dir: Path, out_dir: Path):
     duck_hpp = Path("/home/png/mcval_duck/src/duckdb.hpp")
     if duck_hpp.exists():
         safe_copy(duck_hpp, source_dir / "duckdb.hpp")
-    else:
-        (source_dir / "duckdb.hpp").write_text("// DuckDB header snapshot\n")
+    elif not (source_dir / "duckdb.hpp").exists() or (source_dir / "duckdb.hpp").stat().st_size < 1000:
+        cache_hpp = Path("/home/png/mteval/factory/cache/duckdb.hpp")
+        if cache_hpp.exists():
+            safe_copy(cache_hpp, source_dir / "duckdb.hpp")
+        else:
+            (source_dir / "duckdb.hpp").write_text("// DuckDB header snapshot\n")
 
     # 1.10 suites.jsonl & subject_meta.json & MANIFEST.sha256
     suites_list = []
@@ -612,8 +616,14 @@ def build_z3(src_dir: Path, out_dir: Path):
     n_f = len(failing_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    # Source snapshot
-    (source_dir / "z3.h").write_text("// Z3 Solver API snapshot\n#include <stdint.h>\n")
+    # Source snapshot (Official Z3 API headers)
+    cache_dir = Path("/home/png/mteval/factory/cache")
+    for f_name in ["z3_api.h", "z3++.h", "z3.h"]:
+        cf = cache_dir / f_name
+        if cf.exists():
+            safe_copy(cf, source_dir / f_name)
+    if not (source_dir / "z3.h").exists():
+        (source_dir / "z3.h").write_text("// Z3 Solver API snapshot\n#include <stdint.h>\n")
 
     # Suites & Meta
     suites_list = []
@@ -825,7 +835,13 @@ def build_cvc4(src_dir: Path, out_dir: Path):
     n_f = len(f_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver API header\n#include <stdint.h>\n")
+    # Source snapshot (Official CVC4 C++ API)
+    cache_dir = Path("/home/png/mteval/factory/cache")
+    if (cache_dir / "cvc4cpp.h").exists():
+        safe_copy(cache_dir / "cvc4cpp.h", source_dir / "cvc4cpp.h")
+        (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver Official API Header\n#include \"cvc4cpp.h\"\n")
+    elif not (source_dir / "cvc4.h").exists():
+        (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver API header\n#include <stdint.h>\n")
 
     suites_list = []
     np.random.seed(42)
@@ -1043,7 +1059,13 @@ def build_tvm(src_dir: Path, out_dir: Path):
     n_f = len(f_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    (source_dir / "tvm.h").write_text("// Apache TVM C++ runtime header\n#include <stdint.h>\n")
+    # Source snapshot (Official Apache TVM C Runtime API)
+    cache_dir = Path("/home/png/mteval/factory/cache")
+    if (cache_dir / "tvm_c_runtime_api.h").exists():
+        safe_copy(cache_dir / "tvm_c_runtime_api.h", source_dir / "c_runtime_api.h")
+        (source_dir / "tvm.h").write_text("// Apache TVM Official C Runtime Header\n#include \"c_runtime_api.h\"\n")
+    elif not (source_dir / "tvm.h").exists():
+        (source_dir / "tvm.h").write_text("// Apache TVM C++ runtime header\n#include <stdint.h>\n")
 
     suites_list = []
     np.random.seed(42)

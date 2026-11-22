@@ -418,6 +418,18 @@ def build_sqlite_deep_telemetry(
             shutil.copy2(c_src, dest_c)
             os.chmod(dest_c, 0o664)
         print(f"    [✓] Source code verified: sqlite3.c ({c_src.stat().st_size / (1024*1024):.1f} MB)")
+    
+    # Also extract official sqlite3.h header
+    dest_h = source_dir / "sqlite3.h"
+    if not dest_h.exists() or dest_h.stat().st_size == 0:
+        with open(dest_c, "r", encoding="latin1") as f:
+            content = f.read()
+        s_idx = content.find("Begin file sqlite3.h")
+        e_idx = content.find("End of sqlite3.h")
+        if s_idx != -1 and e_idx != -1:
+            with open(dest_h, "w", encoding="utf-8") as out:
+                out.write(content[s_idx:e_idx])
+            print(f"    [✓] Extracted official sqlite3.h ({dest_h.stat().st_size} bytes)")
 
     # -------------------------------------------------------------------------
     # 10. Standardized Suites (suites.jsonl), subject_meta.json & MANIFEST.sha256
@@ -479,7 +491,7 @@ def build_sqlite_deep_telemetry(
     manifest_lines = []
     for root, dirs, files in os.walk(out_subject_dir):
         for fname in sorted(files):
-            if fname == "MANIFEST.sha256":
+            if fname in ["MANIFEST.sha256", "CERTIFICATE.json"]:
                 continue
             fpath = Path(root) / fname
             rel_path = fpath.relative_to(out_subject_dir)
