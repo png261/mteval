@@ -235,13 +235,25 @@ def build_duckdb(src_dir: Path, out_dir: Path, kill_dir: Path):
         mr = p.get("mr", "norec")
         fa = inputs_dir / f"{pid}_a.sql"
         fb = inputs_dir / f"{pid}_b.sql"
+        # Released kits store a/b as paths of the artifact's sampled .sql files (relative to the kit);
+        # older pilot data stored the SQL text inline.
+        sql = {}
+        for side in ("a", "b"):
+            ref = str(p[side])
+            path = src_dir / ref.lstrip("/")
+            if ref.endswith(".sql") or path.is_file():
+                if not path.is_file():
+                    raise MissingGroundTruth(f"pair {pid}: input file {path} not found in the kit")
+                sql[side] = path.read_text(encoding="utf-8", errors="ignore")
+            else:
+                sql[side] = ref
         if not fa.exists():
-            fa.write_text(p["a"] + "\n", encoding="utf-8")
+            fa.write_text(sql["a"].rstrip("\n") + "\n", encoding="utf-8")
         if not fb.exists():
-            fb.write_text(p["b"] + "\n", encoding="utf-8")
-        
-        tok_a = tokenize_text(p["a"])
-        tok_b = tokenize_text(p["b"])
+            fb.write_text(sql["b"].rstrip("\n") + "\n", encoding="utf-8")
+
+        tok_a = tokenize_text(sql["a"])
+        tok_b = tokenize_text(sql["b"])
         sql_tokens_list.append(tok_a | tok_b)
 
         standard_pairs.append({
