@@ -141,36 +141,43 @@
       "description": "CoREBench real fault benchmark on POSIX regular expression search tool"
     },
     "tcas": {
-      "name": "TCAS (Siemens Suite)",
+      "name": "TCAS (Siemens Benchmark Suite)",
       "tier": "small",
       "domain": "algorithmic",
       "language": "c",
       "loc": 173,
       "tarball": "tcas.tar.gz",
+      "size_bytes": 1678165,
+      "sha256": "ae469284807efed942abaf4e933cc91f0d3bace6800e8f600eb93143751479d7",
       "mr_types": [
-        "Siemens_Equivalence",
-        "Altitude_Shift"
+        "Altitude_Shift",
+        "Noise_Invariance",
+        "Symmetry_Equivalence",
+        "Inhibit_Noise"
       ],
       "num_mutants": 41,
       "num_pairs": 1608,
       "num_real_defects": 41,
-      "description": "Traffic Alert and Collision Avoidance System from Siemens benchmark suite"
+      "description": "Standard Siemens TCAS aircraft collision avoidance benchmark with exact AST statement execution traces and SIR fault seeds"
     },
     "schedule": {
-      "name": "Schedule (Siemens Suite)",
+      "name": "Schedule (Siemens Benchmark Suite)",
       "tier": "small",
       "domain": "algorithmic",
       "language": "c",
       "loc": 412,
       "tarball": "schedule.tar.gz",
+      "size_bytes": 1644509,
+      "sha256": "95fada1ea40463cd709d0f7dec1170ebc4bf81649ef43f03689f440b837710fc",
       "mr_types": [
-        "Siemens_Equivalence",
-        "Job_Priority_Permutation"
+        "Job_Priority_Permutation",
+        "Queue_Equivalence",
+        "Quantum_Invariance"
       ],
       "num_mutants": 73,
       "num_pairs": 2650,
       "num_real_defects": 9,
-      "description": "Priority queue process scheduler from Siemens benchmark suite"
+      "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds"
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
