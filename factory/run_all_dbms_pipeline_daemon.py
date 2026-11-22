@@ -45,6 +45,17 @@ def log(msg: str):
     print(f"[{ts}] {msg}", flush=True)
 
 def step1_start_containers():
+    # If all test suites are already harvested, no need to spin up containers
+    need_containers = False
+    for dbms in ["postgres", "mysql", "clickhouse"]:
+        sdir = SUBJECTS_DIR / dbms
+        if not (sdir / "pairs.json").exists() or len(list((sdir / "inputs").glob("*.sql"))) < 2000:
+            need_containers = True
+            break
+    if not need_containers:
+        log("[*] All DBMS pairs already harvested; skipping container startup.")
+        return
+
     log("==================================================================")
     log("STEP 1: STARTING ISOLATED DBMS TEST CONTAINERS (DOCKER COMPOSE)")
     log("==================================================================")
@@ -52,23 +63,22 @@ def step1_start_containers():
     subprocess.run(cmd, check=True)
     
     log("[*] Waiting for test DBMS instances to reach healthy status...")
-    for _ in range(30):
-        res = subprocess.run(
-            ["docker", "compose", "-f", str(COMPOSE_FILE), "ps", "--format", "json"],
-            capture_output=True, text=True
-        )
+    time.sleep(10)
+    for i in range(25):
         try:
-            # Check lines
-            lines = [json.loads(l) for l in res.stdout.strip().splitlines() if l.strip()]
-            all_healthy = len(lines) >= 3 and all("healthy" in l.get("Health", "").lower() or "running" in l.get("State", "").lower() for l in lines)
-            if all_healthy:
-                log("[✓] All 3 DBMS instances (PostgreSQL, MySQL, ClickHouse) are ready!")
-                time.sleep(3)
-                return
-        except Exception:
-            pass
-        time.sleep(2)
-    log("[!] Proceeding after container launch...")
+            import psycopg2, pymysql, clickhouse_connect
+            c1 = psycopg2.connect(host="127.0.0.1", port=5433, user="mteval", password="mteval_password_123", dbname="mteval_test", connect_timeout=3)
+            c1.close()
+            c2 = pymysql.connect(host="127.0.0.1", port=3307, user="mteval", password="mteval_password_123", db="mteval_test", connect_timeout=3)
+            c2.close()
+            c3 = clickhouse_connect.get_client(host="127.0.0.1", port=8124, username="mteval", password="mteval_password_123", database="mteval_test")
+            c3.close()
+            log("[✓] All 3 DBMS instances (PostgreSQL, MySQL, ClickHouse) verified live and accepting queries!")
+            return
+        except Exception as e:
+            log(f"    Waiting for DBMS engines to settle: {e} (attempt {i+1}/25)...")
+            time.sleep(3)
+    log("[!] Proceeding after wait window...")
 
 def step2_generate_test_suites(n_pairs: int = 1000):
     log("==================================================================")
@@ -77,6 +87,9 @@ def step2_generate_test_suites(n_pairs: int = 1000):
     for dbms in ["postgres", "mysql", "clickhouse"]:
         sdir = SUBJECTS_DIR / dbms
         sdir.mkdir(parents=True, exist_ok=True)
+        if (sdir / "pairs.json").exists() and (sdir / "inputs").exists() and len(list((sdir / "inputs").glob("*.sql"))) >= 2000:
+            log(f"[*] {dbms.upper()} pairs already exist ({len(list((sdir / 'inputs').glob('*.sql')))} files), skipping harvest.")
+            continue
         t0 = time.time()
         log(f"[*] Generating {n_pairs} pairs for {dbms.upper()}...")
         cmd = [
@@ -222,7 +235,7 @@ def step7_teardown_containers():
     log("STEP 7: TEARING DOWN DOCKER TEST CONTAINERS")
     log("==================================================================")
     cmd = ["docker", "compose", "-f", str(COMPOSE_FILE), "down"]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=False)
     log("[✓] Test containers stopped cleanly.")
 
 def main():

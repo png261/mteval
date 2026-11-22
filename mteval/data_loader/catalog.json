@@ -1556,6 +1556,33 @@
       "num_pairs": 3000,
       "num_real_defects": 23,
       "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds"
+    },
+    "postgres": {
+      "name": "PostgreSQL Relational Database Engine",
+      "tier": "large",
+      "domain": "Relational DBMS",
+      "language": "C",
+      "size_bytes": 14400095,
+      "sha256": "1fcd5e7df2128f4cf0671fbf9993158dec61aa13918f08c0418206d4abeb1095",
+      "zenodo_url": "https://zenodo.org/api/files/3a67ab95-fcb7-4c7e-917c-3e96767a673f/postgres.tar.gz"
+    },
+    "mysql": {
+      "name": "MySQL / MariaDB Relational Database Engine",
+      "tier": "large",
+      "domain": "Relational DBMS",
+      "language": "C/C++",
+      "size_bytes": 16360233,
+      "sha256": "b108aa916b634ecb163c8edbf162e50c5f26d2cc005b9476418e541021be663c",
+      "zenodo_url": "https://zenodo.org/api/files/3a67ab95-fcb7-4c7e-917c-3e96767a673f/mysql.tar.gz"
+    },
+    "clickhouse": {
+      "name": "ClickHouse Columnar OLAP Database Engine",
+      "tier": "large",
+      "domain": "Columnar OLAP DBMS",
+      "language": "C++",
+      "size_bytes": 18934470,
+      "sha256": "7d167ccc5292cc51e13fdf49bb2e1d5d9eeaee9ce0d6e3d97b13a60bdefe16d9",
+      "zenodo_url": "https://zenodo.org/api/files/3a67ab95-fcb7-4c7e-917c-3e96767a673f/clickhouse.tar.gz"
     }
   },
   "defect4mr_metadata": {
