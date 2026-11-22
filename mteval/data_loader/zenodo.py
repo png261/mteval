@@ -125,10 +125,22 @@ class ZenodoClient:
         if temp_tar.exists():
             temp_tar.unlink()
 
-        # Check if extracted directly or inside a subfolder
+        # Check if extracted directly or inside a nested 'subjects/<sid>' directory
+        nested_dir = subj_dir.parent / "subjects" / sid
+        if nested_dir.exists() and nested_dir != subj_dir:
+            import shutil
+            for item in nested_dir.iterdir():
+                dest = subj_dir / item.name
+                if dest.exists():
+                    if dest.is_dir():
+                        shutil.rmtree(dest)
+                    else:
+                        dest.unlink()
+                shutil.move(str(item), str(subj_dir))
+            shutil.rmtree(subj_dir.parent / "subjects", ignore_errors=True)
+
         extracted_dir = get_subject_dir(sid)
-        if not extracted_dir.exists():
-            # If unpacked flat into subj_dir
+        if not extracted_dir.exists() or not any(extracted_dir.iterdir()):
             extracted_dir = subj_dir
 
         # Verify integrity if manifest exists
