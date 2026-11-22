@@ -1,9 +1,5 @@
 # Defect4MR Scientific Computing & AI-for-Science Benchmark Suite
 
-> **Source and credit.** All defect records come from *Defect4MR* by Meng Li, Xiaohua Yang, Jie Liu and Shiyu Yan
-> ([10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424), CC-BY-4.0 / Apache-2.0): 34 `verified_full` and
-> 15 `candidate_full` records. Noether patterns and `cdiff_sensitive` flags are MTEval annotations, not Defect4MR data.
-
 [![Defect4MR DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.21203424-blue.svg)](https://doi.org/10.5281/zenodo.21203424)
 [![Verified Defects](https://img.shields.io/badge/Real_Defects-49_Verified_Cases-brightgreen.svg)](DEFECT4MR_BENCHMARK.md)
 [![Scientific Libraries](https://img.shields.io/badge/Projects-20_HPC_Libraries-orange.svg)](DEFECT4MR_BENCHMARK.md)
