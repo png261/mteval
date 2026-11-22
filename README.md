@@ -64,20 +64,28 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 ---
 
-## 🏆 Tier-1 Large Systems Benchmark
+## 🏆 Multi-Scale Benchmark Suite (14 Zenodo Packages / 64 Subjects)
 
-MTEval packages five industrial-grade, mission-critical systems across relational databases, SMT solvers, and deep learning compilers:
+MTEval packages **13 standalone empirical C/C++ software benchmarks** across large industrial systems (DBMS, SMT solvers, AI compilers), medium utilities, and the Siemens/SIR benchmark suite, plus **1 consolidated Defect4MR scientific archive** containing 49 real-world HPC defects:
 
-| Subject | Domain | Language | Total LOC | Instrumented Lines | Test Pairs | Mutants (Killable) | Verified Defects | Defect4MR Fix Commit | Quality Status | Archive Package |
-|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **SQLite** | Embedded DBMS | C | 150,000 | 76,248 | 6,000 | 19,361 (535) | 29 | [Fossil/Git Trunk](https://sqlite.org/src/info) | **`CERTIFIED_GOLD`** | `sqlite.tar.gz` (509 MB) |
-| **DuckDB** | Columnar DBMS | C++ | 250,000 | 18,938 | 4,000 | 2,000 (813) | 1 | [`bc9f0863`](https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28) | **`CERTIFIED_GOLD`** | `duckdb.tar.gz` (138 MB) |
-| **Z3** | SMT Solver | C++ | 450,000 | 50,822 | 3,000 | 6,616 (2,206) | 1 | [`30e7c225`](https://github.com/Z3Prover/z3/commit/30e7c225cd510400eacd41d0a83e013b835a8ece) | **`CERTIFIED_GOLD`** | `z3.tar.gz` (150 MB) |
-| **CVC4** | SMT Solver | C++ | 380,000 | 193,488 | 150 | 109 (55) | 1 | [`16c2fe5e`](https://github.com/CVC4/CVC4-archived/commit/16c2fe5ec2ebb29da131aa590a4a0b79b1e94dc9) | **`CERTIFIED_GOLD`** | `cvc4.tar.gz` (16 MB) |
-| **TVM** | Tensor Compiler | C++/Python | 200,000 | 91,119 | 100 | 200 (100) | 1 | [`7b9d6281`](https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6) | **`CERTIFIED_GOLD`** | `tvm.tar.gz` (3 MB) |
-| **TOTAL** | — | — | **1,430,000** | **430,615** | **13,250** | **28,286 (3,709)** | **33** | — | **100% GOLD** | **817 MB** |
+| Subject | Tier | Domain | Language | Total LOC | Test Pairs | Mutants | Verified Defects | Quality Status | Zenodo Archive Package |
+|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| **PostgreSQL** | Large | Client-Server RDBMS | C | 1,250,000 | 6,000 | 2,000 | 5 | **`CERTIFIED_GOLD`** | `postgres.tar.gz` (55.78 MB) |
+| **Z3** | Large | SMT Solver | C++ | 450,000 | 3,000 | 6,616 | 1 | **`CERTIFIED_GOLD`** | `z3.tar.gz` (158.16 MB) |
+| **CVC4** | Large | SMT Solver | C++ | 380,000 | 150 | 109 | 1 | **`CERTIFIED_GOLD`** | `cvc4.tar.gz` (16.83 MB) |
+| **DuckDB** | Large | Columnar DBMS | C++ | 250,000 | 4,000 | 2,000 | 1 | **`CERTIFIED_GOLD`** | `duckdb.tar.gz` (18.96 MB) |
+| **TVM** | Large | Tensor Compiler | C++/Python | 200,000 | 100 | 200 | 1 | **`CERTIFIED_GOLD`** | `tvm.tar.gz` (3.09 MB) |
+| **SQLite** | Large | Embedded DBMS | C | 150,000 | 6,000 | 2,000 | 29 | **`CERTIFIED_GOLD`** | `sqlite.tar.gz` (534.36 MB) |
+| **GNU Grep** | Medium | Text Processing | C | 15,400 | 3,600 | 36 | 1 | **`CERTIFIED_GOLD`** | `grep.tar.gz` (8.64 MB) |
+| **Replace** | Small | Regex Substitution (SIR) | C | 665 | 3,500 | 59 | 32 | **`CERTIFIED_GOLD`** | `replace.tar.gz` (11.53 MB) |
+| **Print_Tokens2** | Small | Lexical Analyzer (SIR) | C | 570 | 3,200 | 8 | 10 | **`CERTIFIED_GOLD`** | `print_tokens2.tar.gz` (7.42 MB) |
+| **Schedule** | Small | Priority Scheduler v1 (SIR) | C | 412 | 2,650 | 18 | 9 | **`CERTIFIED_GOLD`** | `schedule.tar.gz` (21.63 MB) |
+| **Totinfo** | Small | Info Statistic Calc (SIR) | C | 406 | 3,000 | 60 | 23 | **`CERTIFIED_GOLD`** | `totinfo.tar.gz` (11.08 MB) |
+| **Schedule2** | Small | Priority Scheduler v2 (SIR) | C | 374 | 2,800 | 36 | 10 | **`CERTIFIED_GOLD`** | `schedule2.tar.gz` (11.70 MB) |
+| **TCAS** | Small | Collision Avoidance (SIR) | C | 173 | 1,600 | 41 | 41 | **`CERTIFIED_GOLD`** | `tcas.tar.gz` (1.81 MB) |
+| **Defect4MR (49 cases)** | Scientific | 20 HPC & AI Libraries | C/C++/Fortran | 45,000+ | 441 | 1,124 | 49 | **`CERTIFIED_GOLD`** | `defect4mr_scientific.tar.gz` (249.02 KB) |
 
-> *All 5 subjects pass 100% of the 14 Quality Gatekeeper audit checks and are accompanied by an automated audit certificate.* For detailed system profiles and telemetry distributions, see [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md).
+> *All 13 standalone subjects and the Defect4MR scientific suite pass 100% of the Quality Gatekeeper audit checks and are accompanied by an automated `CERTIFIED_GOLD` audit certificate.* For detailed system profiles and telemetry distributions, see [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md) and [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
 
 ---
 
@@ -284,52 +292,60 @@ For full specifications of each check, see [docs/QUALITY_GATE.md](docs/QUALITY_G
 ```
 mteval/
 ├── mteval/                       # Core evaluation & benchmark package
-│   ├── __init__.py               # Package entry points (load_subject, evaluate)
-│   ├── cli.py                    # Command-line interface (audit, validate, evaluate, gatekeeper)
+│   ├── __init__.py               # Package entry points
+│   ├── cli.py                    # Command-line interface (dataset, evaluate, metrics, gatekeeper)
+│   ├── core/                     # Runner, sandbox & subject abstractions
 │   ├── data_loader/              # Dataset loading & verification engine
-│   │   ├── catalog.json          # Master cryptographic catalog (pairs, mutants, hashes)
-│   │   ├── downloader.py         # Streaming tarball downloader & cache manager
-│   │   ├── gatekeeper.py         # 5-Pillar Quality Certification Auditor (14 Checks)
-│   │   ├── loader.py             # Memory-mapped subject telemetry loader
-│   │   └── template.py           # Standardized schema validation protocols
-│   ├── metrics/                  # 10 Test Adequacy Criteria implementations
-│   │   ├── base.py               # BaseAdequacyMetric interface & registry
-│   │   ├── structural.py         # C_stmt, C_branch, C_func
-│   │   ├── metamorphic.py        # C_diff, C_pair, C_sub
-│   │   └── diversity.py          # D_exec, D_dist, D_info, A_comp
-│   ├── meta_analysis/            # DerSimonian-Laird Random-Effects Meta-Analysis
-│   │   ├── dersimonian_laird.py  # Heterogeneity (Cochran's Q, Higgins' I^2) & pooled effects
-│   │   └── effect_size.py        # Fisher z-transformation & correlation synthesis
-│   └── gatekeeper/               # Production CI/CD Gatekeeper enforcement
-│       ├── checker.py            # Dual acceptance criteria & Noether checks
-│       └── rules.py              # SMT solver & rule definitions
+│   │   ├── catalog.json          # Master cryptographic catalog (64 subjects, 14 Zenodo packages)
+│   │   ├── catalog.py            # Catalog lookup & filtering
+│   │   ├── cache.py              # Local cache & workspace resolution
+│   │   ├── zenodo.py             # Zenodo client & tarball downloader
+│   │   ├── quality.py            # 5-Pillar Quality Certification Auditor
+│   │   └── template.py           # Standardized Schema v1.2 validation protocols
+│   ├── telemetry/                # Memory-mapped .npz readers/writers & SBFL spectra
+│   ├── metrics/                  # Adequacy Criteria implementations
+│   │   ├── base.py               # BaseAdequacyMetric interface & plugin registry
+│   │   ├── coverage.py           # C_stmt, C_branch, C_func
+│   │   ├── differential.py       # C_diff, C_pair, C_sub
+│   │   ├── diversity.py          # D_exec, D_dist, D_info, A_comp
+│   │   ├── baselines.py          # C_gain, C_common, C_hit_diff, C_random
+│   │   └── custom_divergence.py  # Proposed C_diff_entropy & custom metrics
+│   ├── meta_analysis/            # DerSimonian-Laird Random-Effects Meta-Analysis & Correlations
+│   ├── noether/                  # Metamorphic algebraic patterns & validator
+│   └── gatekeeper/               # Production CI/CD Gatekeeper & SARIF exporter
 ├── docs/                         # Detailed technical documentation
-│   ├── DATASET_SPEC.md           # 16 mandatory artifacts & schema v1.2 specification
-│   ├── QUALITY_GATE.md           # The 5 Quality Pillars & 14 automated check protocols
-│   ├── LARGE_BENCHMARK.md        # Profiles of SQLite, DuckDB, Z3, CVC4, TVM with Defect4MR links
-│   ├── DEFECT4MR_BENCHMARK.md    # Complete census of 49 Defect4MR scientific defects & Noether symmetries
-│   ├── METRICS.md                # Mathematical formulations for all adequacy criteria & baselines
-│   └── REPRODUCIBILITY.md        # Step-by-step reproduction guide
-├── factory/                      # Dataset ingestion & certification factory scripts
-│   ├── 01_ingest_pairs.py        # Ingest pairs, write standalone inputs, extract MR specs
-│   ├── 02_extract_elements.py    # Compute exact statement & branch coverage arrays
-│   ├── 03_compute_distances.py   # Vectorized BLAS Jaccard & token distance matrices
-│   ├── 04_build_mutants.py       # Extract mutation catalogs & killable mutants
-│   ├── 05_compute_subsumption.py # Dynamic mutant subsumption hierarchy & minimal basis
-│   ├── 06_generate_sbfl.py       # SBFL spectrum matrix generation
-│   ├── 07_package_subject.py     # SHA-256 manifest hashing & tarball packaging
-│   └── build_all_large_subjects.py # End-to-end multi-threaded build pipeline
-├── experiments/                  # Benchmark evaluation & figure reproduction
-│   └── run_full_evaluation.py    # Cross-subject adequacy evaluation runner
-├── dist/packages/                # Packaged certified benchmark tarballs (.tar.gz)
-├── tests/                        # Comprehensive unit & regression test suite
-│   ├── test_catalog.py           # Catalog registration & SHA-256 tests
-│   ├── test_cli.py               # CLI subparser & command execution tests
-│   ├── test_gatekeeper.py        # Gatekeeper check unit tests
-│   ├── test_loader.py            # Telemetry loading & indexing tests
-│   └── test_metrics.py           # Mathematical correctness of adequacy criteria
-├── pyproject.toml                # Project packaging & dependency specifications
-├── LICENSE                       # Apache 2.0 Open Source License
+│   ├── DATASET_SPEC.md           # 16 mandatory artifacts & Schema v1.2 specification
+│   ├── DATASET_TEMPLATE.md       # Subject directory template specification
+│   ├── QUALITY_GATE.md           # The 5 Quality Pillars & automated check protocols
+│   ├── LARGE_BENCHMARK.md        # Profiles of industrial DBMS, SMT solvers & compilers
+│   ├── DEFECT4MR_BENCHMARK.md    # Complete census of 49 Defect4MR scientific defects
+│   ├── METRICS.md                # Mathematical formulations for all adequacy & meta-metrics
+│   ├── PROTOCOL.md               # Statistical evaluation protocol
+│   ├── REPRODUCIBILITY.md        # Step-by-step reproduction guide
+│   └── ARTIFACT_EVALUATION.md    # Artifact evaluation instructions
+├── factory/                      # End-to-end empirical dataset construction pipeline
+│   ├── sync_all_official_sources.py
+│   ├── build_empirical_siemens.py
+│   ├── build_empirical_grep.py
+│   ├── build_real_postgres_gcov.py
+│   ├── build_sqlite_defect4mr.py
+│   ├── build_empirical_mcval.py
+│   ├── build_all_large_subjects.py
+│   ├── 01_ingest_defect4mr.py
+│   ├── 02_ingest_49_realdefects.py
+│   ├── 07_package_subject.py
+│   └── compute_exact_telemetry.py
+├── experiments/                  # Benchmark evaluation & paper table reproduction
+│   ├── run_suite_level_meta_evaluation.py
+│   ├── run_composite_metrics_evaluation.py
+│   ├── run_ultimate_meta_metrics_evaluation.py
+│   ├── run_comprehensive_metric_evaluation.py
+│   ├── run_paper_tables.py
+│   └── outputs/                  # JSON & Markdown evaluation reports
+├── scripts/                      # Reproduction & Zenodo automation scripts
+├── tests/                        # Unit & scientific quality test suite (24 tests)
+├── pyproject.toml                # Project packaging & CLI entrypoint
+├── LICENSE                       # Open Source License
 └── README.md                     # Repository overview & quickstart guide
 ```
 
