@@ -39,8 +39,8 @@
       "num_pairs": 6000,
       "num_real_defects": 29,
       "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs, 29 Defect4MR verified real fixes, and Mull mutants",
-      "size_bytes": 534386871,
-      "sha256": "023f52ac96255297fb3fa58f77337b524f5680b120e296956e1f66647149b6d4",
+      "size_bytes": 534361670,
+      "sha256": "9d063aaac33ac3b86e5b0f8af6b09c876278c2771dfaedc6c0c5abded87042ff",
       "md5": "5520e8752f2d3d820e76c2a45a07a3f2"
     },
     "duckdb": {
@@ -60,8 +60,8 @@
       "num_pairs": 4000,
       "num_real_defects": 1,
       "description": "In-process analytical database engine with relational metamorphic testing and verified commit 0a96249 (PR #3594, Issue #3588)",
-      "size_bytes": 145119696,
-      "sha256": "b09209d993f8139c3ed6c07474b9b703ceb252a095077629b3170b793fbd1c39",
+      "size_bytes": 145121158,
+      "sha256": "8c1297538be4af9e6a2fa7be2c6a64eea2d3120f428fcd55c7c8d5139e37f2a5",
       "md5": "a6cc04223c86fff94e2f19541875817e"
     },
     "z3": {
@@ -80,8 +80,8 @@
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
-      "size_bytes": 158185761,
-      "sha256": "cfe814d09eb52985656e53231bb32e53fd78b27c29fcac37929a7f0ef3d3dcad",
+      "size_bytes": 158162529,
+      "sha256": "ccd80ca9cdd5c1566db692f0596bbcc6de54854f85169d7d0be3d5fcc29bf345",
       "md5": "372622450bd315b0eb83ff8e853eb0e8"
     },
     "cvc4": {
@@ -100,8 +100,8 @@
       "num_pairs": 150,
       "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
-      "size_bytes": 16826747,
-      "sha256": "2de2b72b3b036d1026ef67d8f9b4c306e4ca493f388ea9f4aa9742dc03881166",
+      "size_bytes": 16826465,
+      "sha256": "a5583961a0ba89e0be8cb76e72a7732f032f495f2c0045b10520a298bb5f5d78",
       "md5": "057df3475b6d856d66d17bc1d5b32168"
     },
     "tvm": {
@@ -119,8 +119,8 @@
       "num_pairs": 100,
       "num_real_defects": 1,
       "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
-      "size_bytes": 3097705,
-      "sha256": "2492534b68c140999b70abc00a395bdf35733f85624c08f87f323612f1a369ba",
+      "size_bytes": 3097667,
+      "sha256": "e1dbb0cf61d7d67695193e87480ae7d4597b9427c5d2af852c43cd53aae20e73",
       "md5": "c0b5b3956a0cb664cc29c55570731918"
     },
     "grep": {
