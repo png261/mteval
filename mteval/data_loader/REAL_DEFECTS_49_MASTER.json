@@ -467,7 +467,8 @@
       "pattern_name": "Monotonicity & Order-cone Bounds",
       "source_urls": [
         "https://github.com/Reference-LAPACK/lapack/commit/6d3c6b3d719c4fa38f8321e398a8ab142c124f22",
-        "https://www.netlib.org/lapack/bug_list.html"
+        "https://www.netlib.org/lapack/bug_list.html",
+        "http://icl.cs.utk.edu/lapack-forum/archives/lapack/msg01713.html"
       ],
       "revisions": {
         "buggy": "Any Reference-LAPACK/lapack revision prior to commit 6d3c6b3d719c4fa38f8321e398a8ab142c124f22 (e.g. the 3.5.0/3.6.0 release lines; parent commit 2491c9367a9c5e827a935679a4755387b348e159)",
@@ -655,7 +656,8 @@
       "pattern_name": "Convergence Limit & Rate Guarantees",
       "source_urls": [
         "https://gitlab.com/libeigen/eigen/-/work_items/718",
-        "https://gitlab.com/libeigen/eigen/-/issues/718"
+        "https://gitlab.com/libeigen/eigen/-/issues/718",
+        "https://eigen.tuxfamily.org/bz/show_bug.cgi?id=718"
       ],
       "revisions": {
         "buggy": "Eigen 3.2 (as reported in Bugzilla #718, migrated to GitLab issue #718). SparseMatrix<T,RowMajor>::InnerIterator returns a garbage value where the equivalent ColMajor matrix returns the correct stored element. Reproducer: build a 5x5 SparseMatrix, insert value 1 at (0,0); iterating outerSize x InnerIterator prints '1' for ColMajor but 'an absurd number' for RowMajor.",
@@ -677,7 +679,7 @@
         "https://github.com/lammps/lammps/pull/4781",
         "https://github.com/lammps/lammps/pull/4781/files",
         "https://github.com/lammps/lammps/compare/stable_29Aug2024_update4...ssande7:lammps:sllod-integration",
-        "https://github.com/lammps/lammps/blob/develop/doc/src/run_style.rst"
+        "https://github.com/lammps/lammps/blob/main/doc/src/run_style.rst"
       ],
       "revisions": {
         "buggy": "596e439c2^ (parent of the true PR #4781 merge; initial scan pin f243373f corrected -- it was a PR-branch sync commit)",
@@ -928,7 +930,8 @@
       "pattern_name": "Convergence Limit & Rate Guarantees",
       "source_urls": [
         "https://github.com/Reference-LAPACK/lapack/issues/151",
-        "https://github.com/miroi/lapack-dsyevr-test"
+        "https://github.com/miroi/lapack-dsyevr-test",
+        "http://icl.cs.utk.edu/lapack-forum/viewtopic.php?f=2&t=1820#p11388"
       ],
       "revisions": {
         "buggy": "LAPACK 3.7.0 through current master (issue remains open as of this scan; DSYEVR/SSYEVR still assigned open bug, tracked historically as netlib LAPACK bug_list.html #126)",

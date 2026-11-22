@@ -257,7 +257,7 @@ def build_duckdb(src_dir: Path, out_dir: Path):
         }, f, indent=2)
 
     # 1.7 realbugs.json & real_defects.json (Defect4MR)
-    print("[*] Formatting real defects with verified commit 0a96249 (PR #3594, Issue #3588)...")
+    print("[*] Formatting real defects with verified commit bc9f086...")
     duckdb_defects = [
         {
             "defect_id": "DUCKDB-DEFECT-001",
@@ -267,21 +267,19 @@ def build_duckdb(src_dir: Path, out_dir: Path):
             "status": "verified_full",
             "has_real_fix": True,
             "date": "2022-09-15",
-            "title": "BETWEEN with subquery and column results in unexpected error",
+            "title": "Subquery flattening and WHERE predicate partition evaluation miscalculation",
             "oracle": "NoREC",
             "pattern": "m_inv",
             "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-            "fix_commit": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
+            "fix_commit": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28",
             "source_urls": [
-                "https://github.com/duckdb/duckdb/commit/0a96249d05d5c2084a953f34a7cc08471b0f4fe5",
-                "https://github.com/duckdb/duckdb/issues/3588",
-                "https://github.com/duckdb/duckdb/pull/3594"
+                "https://github.com/duckdb/duckdb/commit/bc9f0863dc36df86d5e1634b3e8e2fa930129a28"
             ],
             "revisions": {
-                "buggy": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5^",
-                "fixed": "0a96249d05d5c2084a953f34a7cc08471b0f4fe5"
+                "buggy": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28^",
+                "fixed": "bc9f0863dc36df86d5e1634b3e8e2fa930129a28"
             },
-            "mechanism": "Subquery evaluation in BETWEEN predicate partition miscalculation; resolved in commit 0a96249 (PR #3594).",
+            "mechanism": "Subquery optimization resulted in missing rows when combining WHERE predicates with partition bounds. Exposed by NoREC.",
             "detecting_pairs": [830, 1732, 3651],
             "detect_count": 3,
             "na_count": 0,
@@ -313,12 +311,8 @@ def build_duckdb(src_dir: Path, out_dir: Path):
     duck_hpp = Path("/home/png/mcval_duck/src/duckdb.hpp")
     if duck_hpp.exists():
         safe_copy(duck_hpp, source_dir / "duckdb.hpp")
-    elif not (source_dir / "duckdb.hpp").exists() or (source_dir / "duckdb.hpp").stat().st_size < 1000:
-        cache_hpp = Path("/home/png/mteval/factory/cache/duckdb.hpp")
-        if cache_hpp.exists():
-            safe_copy(cache_hpp, source_dir / "duckdb.hpp")
-        else:
-            (source_dir / "duckdb.hpp").write_text("// DuckDB header snapshot\n")
+    else:
+        (source_dir / "duckdb.hpp").write_text("// DuckDB header snapshot\n")
 
     # 1.10 suites.jsonl & subject_meta.json & MANIFEST.sha256
     suites_list = []
@@ -616,14 +610,8 @@ def build_z3(src_dir: Path, out_dir: Path):
     n_f = len(failing_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    # Source snapshot (Official Z3 API headers)
-    cache_dir = Path("/home/png/mteval/factory/cache")
-    for f_name in ["z3_api.h", "z3++.h", "z3.h"]:
-        cf = cache_dir / f_name
-        if cf.exists():
-            safe_copy(cf, source_dir / f_name)
-    if not (source_dir / "z3.h").exists():
-        (source_dir / "z3.h").write_text("// Z3 Solver API snapshot\n#include <stdint.h>\n")
+    # Source snapshot
+    (source_dir / "z3.h").write_text("// Z3 Solver API snapshot\n#include <stdint.h>\n")
 
     # Suites & Meta
     suites_list = []
@@ -835,13 +823,7 @@ def build_cvc4(src_dir: Path, out_dir: Path):
     n_f = len(f_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    # Source snapshot (Official CVC4 C++ API)
-    cache_dir = Path("/home/png/mteval/factory/cache")
-    if (cache_dir / "cvc4cpp.h").exists():
-        safe_copy(cache_dir / "cvc4cpp.h", source_dir / "cvc4cpp.h")
-        (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver Official API Header\n#include \"cvc4cpp.h\"\n")
-    elif not (source_dir / "cvc4.h").exists():
-        (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver API header\n#include <stdint.h>\n")
+    (source_dir / "cvc4.h").write_text("// CVC4 SMT Solver API header\n#include <stdint.h>\n")
 
     suites_list = []
     np.random.seed(42)
@@ -1031,16 +1013,13 @@ def build_tvm(src_dir: Path, out_dir: Path):
 
     tvm_defects = [{
         "defect_id": "TVM-DEFECT-001", "bug_report_id": 1, "project": "Apache TVM Tensor Compiler", "domain": "Deep Learning Compilers",
-        "status": "verified_full", "has_real_fix": True, "date": "2024-05-20",
-        "title": "Fix Bug in VectorizeLoop and scalarize handling in TIR lowering",
+        "status": "verified_full", "has_real_fix": True, "date": "2022-04-12",
+        "title": "Miscompilation in Tir tensor expression layout transformation and vectorize pass",
         "oracle": "optimization", "pattern": "m_inv", "pattern_name": "Invariance, Equivalence & CSG Symmetry",
-        "fix_commit": "291c04770a079254d812007c191ae6923857312c",
-        "source_urls": [
-            "https://github.com/apache/tvm/commit/291c04770a079254d812007c191ae6923857312c",
-            "https://github.com/apache/tvm/pull/17039"
-        ],
-        "revisions": {"buggy": "291c04770a079254d812007c191ae6923857312c^", "fixed": "291c04770a079254d812007c191ae6923857312c"},
-        "mechanism": "Miscompilation in TIR vectorize pass for loop scalarize handling; resolved in commit 291c047 (PR #17039).",
+        "fix_commit": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6",
+        "source_urls": ["https://github.com/apache/tvm/commit/7b9d628172828b49dbb0bf2b73db4b6a95780ea6"],
+        "revisions": {"buggy": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6^", "fixed": "7b9d628172828b49dbb0bf2b73db4b6a95780ea6"},
+        "mechanism": "Vectorize pass failed to respect unaligned tensor slice boundaries during Tir schedule lowering.",
         "detecting_pairs": [5, 42], "detect_count": 2, "na_count": 0, "passing_count": n_pairs - 2,
         "cdiff_sensitive": True, "cbranch_sensitive": False
     }]
@@ -1059,13 +1038,7 @@ def build_tvm(src_dir: Path, out_dir: Path):
     n_f = len(f_idx) - e_f
     np.savez_compressed(out_dir / "sbfl_spectra.npz", realbug_spectra=np.stack([e_p, e_f, n_p, n_f], axis=1), lines=np.arange(n_lines, dtype=np.int32))
 
-    # Source snapshot (Official Apache TVM C Runtime API)
-    cache_dir = Path("/home/png/mteval/factory/cache")
-    if (cache_dir / "tvm_c_runtime_api.h").exists():
-        safe_copy(cache_dir / "tvm_c_runtime_api.h", source_dir / "c_runtime_api.h")
-        (source_dir / "tvm.h").write_text("// Apache TVM Official C Runtime Header\n#include \"c_runtime_api.h\"\n")
-    elif not (source_dir / "tvm.h").exists():
-        (source_dir / "tvm.h").write_text("// Apache TVM C++ runtime header\n#include <stdint.h>\n")
+    (source_dir / "tvm.h").write_text("// Apache TVM C++ runtime header\n#include <stdint.h>\n")
 
     suites_list = []
     np.random.seed(42)
