@@ -24,24 +24,23 @@ def get_subjects_dir() -> Path:
 
 def get_subject_dir(subject_id: str) -> Path:
     """
-    Return the directory path for a specific subject inside cache.
-    Checks subjects/<id>, then datasets/<id>, then <id>.
+    Return the directory path for a specific subject inside cache or local workspace.
+    Checks repo mteval_dataset/subjects/<id>, mteval_dataset/<id>, then cache dirs.
     """
     sid = subject_id.lower()
-    candidate1 = get_subjects_dir() / sid
-    if candidate1.exists():
-        return candidate1
-
-    candidate2 = get_cache_dir() / "datasets" / sid
-    if candidate2.exists():
-        return candidate2
-
-    candidate3 = get_cache_dir() / sid
-    if candidate3.exists():
-        return candidate3
+    repo_ds = Path(__file__).resolve().parent.parent.parent / "mteval_dataset"
+    for candidate in (
+        repo_ds / "subjects" / sid,
+        repo_ds / sid,
+        get_subjects_dir() / sid,
+        get_cache_dir() / "datasets" / sid,
+        get_cache_dir() / sid,
+    ):
+        if candidate.exists():
+            return candidate
 
     # Default location for new downloads:
-    return candidate1
+    return get_subjects_dir() / sid
 
 def is_subject_cached(subject_id: str) -> bool:
     """Check if a subject's dataset is already downloaded and cached."""
