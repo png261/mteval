@@ -1556,6 +1556,28 @@
       "num_pairs": 3000,
       "num_real_defects": 23,
       "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds"
+    },
+    "postgres": {
+      "name": "PostgreSQL Relational Database Management System",
+      "tier": "large",
+      "domain": "dbms",
+      "language": "c",
+      "loc": 1250000,
+      "tarball": "postgres.tar.gz",
+      "mr_types": [
+        "distinct",
+        "norec",
+        "tlp_having",
+        "tlp_where"
+      ],
+      "num_mutants": 2000,
+      "num_pairs": 6000,
+      "num_real_defects": 5,
+      "description": "Enterprise Object-Relational Database System with 6,000 real Gcov traced metamorphic query pairs, 2,000 mutants, and 5 verified bug fixes",
+      "size_bytes": 55778619,
+      "sha256": "4bccb2bffcd1ddb62ac4ae377a3b27d429025f46981415aefa7d231b3586392c",
+      "certified_level": "CERTIFIED_GOLD",
+      "md5": "9881829507c82fbab7a715289a8cea4e"
     }
   },
   "defect4mr_metadata": {
