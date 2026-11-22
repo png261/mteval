@@ -19,38 +19,45 @@ import argparse
 from pathlib import Path
 from typing import Dict, Any, List, Tuple
 
-def get_connection(dbms: str):
-    if dbms == "postgres":
-        import psycopg2
-        return psycopg2.connect(
-            host="127.0.0.1",
-            port=5433,
-            user="mteval",
-            password="mteval_password_123",
-            dbname="mteval_test",
-            connect_timeout=5
-        )
-    elif dbms == "mysql":
-        import pymysql
-        return pymysql.connect(
-            host="127.0.0.1",
-            port=3307,
-            user="mteval",
-            password="mteval_password_123",
-            db="mteval_test",
-            connect_timeout=5
-        )
-    elif dbms == "clickhouse":
-        import clickhouse_connect
-        return clickhouse_connect.get_client(
-            host="127.0.0.1",
-            port=8124,
-            username="mteval",
-            password="mteval_password_123",
-            database="mteval_test"
-        )
-    else:
-        raise ValueError(f"Unsupported DBMS: {dbms}")
+def get_connection(dbms: str, max_retries: int = 15, delay: float = 2.0):
+    for attempt in range(1, max_retries + 1):
+        try:
+            if dbms == "postgres":
+                import psycopg2
+                conn = psycopg2.connect(
+                    host="127.0.0.1",
+                    port=5433,
+                    user="mteval",
+                    password="mteval_password_123",
+                    dbname="mteval_test",
+                    connect_timeout=5
+                )
+                conn.autocommit = True
+                return conn
+            elif dbms == "mysql":
+                import pymysql
+                return pymysql.connect(
+                    host="127.0.0.1",
+                    port=3307,
+                    user="mteval",
+                    password="mteval_password_123",
+                    db="mteval_test",
+                    connect_timeout=5
+                )
+            elif dbms == "clickhouse":
+                import clickhouse_connect
+                return clickhouse_connect.get_client(
+                    host="127.0.0.1",
+                    port=8124,
+                    username="mteval",
+                    password="mteval_password_123",
+                    database="mteval_test"
+                )
+        except Exception as e:
+            if attempt == max_retries:
+                raise RuntimeError(f"Failed to connect to {dbms} after {max_retries} attempts: {e}")
+            print(f"[*] Waiting for {dbms} to accept connections (attempt {attempt}/{max_retries})...")
+            time.sleep(delay)
 
 def execute_query(conn, dbms: str, sql: str) -> Any:
     if dbms in ("postgres", "mysql"):
@@ -187,11 +194,11 @@ def generate_metamorphic_pairs(conn, dbms: str, n_pairs: int, out_inputs_dir: Pa
                 qb = f"SELECT COUNT(*) FROM t0 WHERE ({pred}) IS TRUE UNION ALL SELECT COUNT(*) FROM t0 WHERE ({pred}) IS FALSE UNION ALL SELECT COUNT(*) FROM t0 WHERE ({pred}) IS NULL;"
         elif mr == "tlp_having":
             if dbms == "clickhouse":
-                qa = f"SELECT count() FROM (SELECT c1 FROM t0 GROUP BY c1 HAVING {pred});"
-                qb = f"SELECT count() FROM (SELECT c1 FROM (SELECT c1 FROM t0 GROUP BY c1) sub WHERE {pred});"
+                qa = f"SELECT count() FROM (SELECT c1, c2, c3 FROM t0 GROUP BY c1, c2, c3 HAVING {pred});"
+                qb = f"SELECT count() FROM (SELECT c1, c2, c3 FROM (SELECT c1, c2, c3 FROM t0 GROUP BY c1, c2, c3) sub WHERE {pred});"
             else:
-                qa = f"SELECT COUNT(*) FROM (SELECT c1 FROM t0 GROUP BY c1 HAVING {pred}) sub;"
-                qb = f"SELECT COUNT(*) FROM (SELECT c1 FROM (SELECT c1 FROM t0 GROUP BY c1) sub0 WHERE {pred}) sub1;"
+                qa = f"SELECT COUNT(*) FROM (SELECT c1, c2, c3 FROM t0 GROUP BY c1, c2, c3 HAVING {pred}) sub;"
+                qb = f"SELECT COUNT(*) FROM (SELECT c1, c2, c3 FROM (SELECT c1, c2, c3 FROM t0 GROUP BY c1, c2, c3) sub0 WHERE {pred}) sub1;"
         elif mr == "distinct":
             if dbms == "clickhouse":
                 qa = f"SELECT uniqExact(c0) FROM t0;"
@@ -239,7 +246,11 @@ def generate_metamorphic_pairs(conn, dbms: str, n_pairs: int, out_inputs_dir: Pa
             if valid_count % 100 == 0 or valid_count == n_pairs:
                 print(f"    [{valid_count}/{n_pairs}] Verified {mr} pairs on {dbms}...")
         except Exception as e:
-            # Ignore unsupported edge predicate syntax per engine dialect
+            if dbms == "postgres":
+                try:
+                    conn.rollback()
+                except Exception:
+                    pass
             continue
 
     print(f"[✓] Successfully generated and verified {len(pairs_meta)} metamorphic pairs on {dbms}.")
