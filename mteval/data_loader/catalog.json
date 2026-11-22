@@ -39,8 +39,8 @@
       "num_pairs": 6000,
       "num_real_defects": 29,
       "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs, 29 Defect4MR verified real fixes, and Mull mutants",
-      "size_bytes": 534200140,
-      "sha256": "22fc70a93d4a50bb5454ea062e08ff75258a40d024bd24ae726e68219638d0fa",
+      "size_bytes": 534386871,
+      "sha256": "023f52ac96255297fb3fa58f77337b524f5680b120e296956e1f66647149b6d4",
       "md5": "5520e8752f2d3d820e76c2a45a07a3f2"
     },
     "duckdb": {
@@ -60,8 +60,8 @@
       "num_pairs": 4000,
       "num_real_defects": 1,
       "description": "In-process analytical database engine with relational metamorphic testing and verified commit 0a96249 (PR #3594, Issue #3588)",
-      "size_bytes": 145121153,
-      "sha256": "da13e6647b2b378c9270ffe5413760fc8c64a950a3f913fafcbe8d096310c032",
+      "size_bytes": 145119696,
+      "sha256": "b09209d993f8139c3ed6c07474b9b703ceb252a095077629b3170b793fbd1c39",
       "md5": "a6cc04223c86fff94e2f19541875817e"
     },
     "z3": {
@@ -80,8 +80,8 @@
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
-      "size_bytes": 158084440,
-      "sha256": "c98de527f8b9a78f3256bac93fea7b7d39fcbc3aaee6d6f99e6d2160ee9580c3",
+      "size_bytes": 158185761,
+      "sha256": "cfe814d09eb52985656e53231bb32e53fd78b27c29fcac37929a7f0ef3d3dcad",
       "md5": "372622450bd315b0eb83ff8e853eb0e8"
     },
     "cvc4": {
@@ -100,8 +100,8 @@
       "num_pairs": 150,
       "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
-      "size_bytes": 16810407,
-      "sha256": "0e93bca9dfb2d19478f0cc1dc338d3293d62b1b8838559a61abb7c04bd82ae9b",
+      "size_bytes": 16826747,
+      "sha256": "2de2b72b3b036d1026ef67d8f9b4c306e4ca493f388ea9f4aa9742dc03881166",
       "md5": "057df3475b6d856d66d17bc1d5b32168"
     },
     "tvm": {
@@ -119,8 +119,8 @@
       "num_pairs": 100,
       "num_real_defects": 1,
       "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
-      "size_bytes": 3091786,
-      "sha256": "8e806bf05055bf08fdd235c799661324846006b6afc1f853c79391e413dd9b51",
+      "size_bytes": 3097705,
+      "sha256": "2492534b68c140999b70abc00a395bdf35733f85624c08f87f323612f1a369ba",
       "md5": "c0b5b3956a0cb664cc29c55570731918"
     },
     "grep": {
@@ -133,8 +133,8 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "grep.tar.gz",
-      "size_bytes": 1784862,
-      "sha256": "2001ed2f63359682f11254a943aa1b32bba88ca14ae49db9df8061fb5c25cd9e",
+      "size_bytes": 1999822,
+      "sha256": "cecff40458fc8d6d6b0eeae3b599369732dbc81ca879a8170490c5f823f4f4c1",
       "mr_types": [
         "Invert_Match_Complementarity",
         "Case_Insensitive_Monotonicity",
@@ -153,8 +153,8 @@
       "language": "c",
       "loc": 173,
       "tarball": "tcas.tar.gz",
-      "size_bytes": 1678165,
-      "sha256": "ae469284807efed942abaf4e933cc91f0d3bace6800e8f600eb93143751479d7",
+      "size_bytes": 1687315,
+      "sha256": "df1e0ed7b5bd9fb653f7391a0d497a18978bdc0765197891dcf4d03c1984e71e",
       "mr_types": [
         "Altitude_Shift",
         "Noise_Invariance",
@@ -173,8 +173,8 @@
       "language": "c",
       "loc": 412,
       "tarball": "schedule.tar.gz",
-      "size_bytes": 1644509,
-      "sha256": "95fada1ea40463cd709d0f7dec1170ebc4bf81649ef43f03689f440b837710fc",
+      "size_bytes": 1660247,
+      "sha256": "791c8fbb849e8e478384e47c597fa127a3222dd8193be6c4ddc33972664928ad",
       "mr_types": [
         "Job_Priority_Permutation",
         "Queue_Equivalence",
@@ -1478,8 +1478,8 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "replace.tar.gz",
-      "size_bytes": 1169413,
-      "sha256": "23acfa8747c01d5299f6e33af2199cd3855b7d818ab03972e5323f4315705b24",
+      "size_bytes": 1187733,
+      "sha256": "99df106b1e3164bc971fa2c43743a3e490eccd1da2ec392b4efbbd6d291b815b",
       "mr_types": [
         "Identity_Replacement",
         "Pattern_Disjointness",
@@ -1501,8 +1501,8 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "schedule2.tar.gz",
-      "size_bytes": 4975234,
-      "sha256": "7314c997814ac27a088a2c1b30581b98f7b17fe3133ac41b6c8d62c961771041",
+      "size_bytes": 4987590,
+      "sha256": "a69dab7284ad075bc164c22d8b7e03e9237b25d1e1fd2f455e6cf95d94a3174e",
       "mr_types": [
         "Priority_Permutation_Invariance",
         "Block_Unblock_Equivalence",
@@ -1523,8 +1523,8 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "print_tokens2.tar.gz",
-      "size_bytes": 1189802,
-      "sha256": "14ea765334735908a3ca23c48016e17c1f6235c66a810a7f1da5065d8d227dff",
+      "size_bytes": 1204704,
+      "sha256": "322b094027e1a8ab234b85ee395a1b61f29e101387c1cbf6fe8fe150994b8b6f",
       "mr_types": [
         "Whitespace_Invariance",
         "Comment_Invariance",
@@ -1545,8 +1545,8 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2 -lm",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "totinfo.tar.gz",
-      "size_bytes": 9767684,
-      "sha256": "e701b8dc3bd90e96da3a1b535894f7ef78f1d7b0ef3c638330c74e72543bf424",
+      "size_bytes": 9784646,
+      "sha256": "7fa56b356daa8396f5a15eb985b2b22df9a13d18e8088542e4b4a8310e4cea27",
       "mr_types": [
         "Row_Permutation_Invariance",
         "Column_Permutation_Invariance",
