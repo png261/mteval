@@ -74,15 +74,33 @@ python3 -m unittest discover tests -v
 *Expected Result:* 24 passed in ~0.03s.
 
 ### Step 2: Download & Audit Benchmark Datasets (14/14 Passed, CERTIFIED_GOLD)
+
+Reviewers have two equivalent choices for dataset acquisition:
+
+#### Choice A: Via MTEval Built-in Zero-Dependency Downloader (Recommended)
+Automatically downloads, uncompresses, and places subjects into `~/.cache/mteval/subjects/`:
 ```bash
-# Download and audit specific subjects
 mteval dataset download grep
-mteval dataset audit ~/.cache/mteval/subjects/grep
-
 mteval dataset download schedule
-mteval dataset audit ~/.cache/mteval/subjects/schedule
-
 mteval dataset download replace
+```
+
+#### Choice B: Via Official / Community CLI (`zenodo-get`)
+For independent verification using standard Zenodo tools without relying on MTEval's downloader:
+```bash
+# Install and download all packages from Zenodo Record 24424157
+pip install zenodo-get
+zenodo_get 24424157 -o dist/packages/
+
+# Or via uv (zero-install):
+uvx zenodo_get 24424157 -o dist/packages/
+```
+
+#### Audit the Downloaded Subjects
+Once downloaded, run the 14-check certification gateway:
+```bash
+mteval dataset audit ~/.cache/mteval/subjects/grep
+mteval dataset audit ~/.cache/mteval/subjects/schedule
 mteval dataset audit ~/.cache/mteval/subjects/replace
 ```
 *Expected Result:* Every subject passes all 14 checks across the 5 pillars:
