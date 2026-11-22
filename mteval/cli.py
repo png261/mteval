@@ -332,6 +332,8 @@ else:
         dl_p.add_argument("--all", "-a", action="store_true", help="Download all")
         dl_p.add_argument("--force", "-f", action="store_true", help="Force re-download")
         dl_p.add_argument("--record-id", "-r", default=DEFAULT_ZENODO_RECORD, help="Zenodo record ID")
+        dl_p.add_argument("--token", help="Zenodo Personal Access Token")
+        dl_p.add_argument("--sandbox", action="store_true", help="Use Zenodo Sandbox environment")
 
         # dataset audit
         audit_p = ds_sub.add_parser("audit", help="Run 5-Pillar Quality Certification Gatekeeper")
@@ -376,7 +378,7 @@ else:
                     status = "[Cached]" if is_subject_cached(s["id"]) else "[Remote]"
                     print(f"{s['id']:<14} | {s.get('tier', ''):<12} | {s.get('domain', ''):<16} | {s.get('loc', 0):>8} | {status}")
             elif args.ds_command == "download":
-                client = ZenodoClient()
+                client = ZenodoClient(token=getattr(args, "token", None), use_sandbox=getattr(args, "sandbox", False))
                 if args.subject:
                     client.download_subject(args.subject, record_id=args.record_id, force=args.force)
                 else:

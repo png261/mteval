@@ -105,7 +105,13 @@ class ZenodoClient:
         if not matched_file:
             raise ZenodoDownloadError(f"Could not find package for subject '{sid}' on Zenodo record {record_id}.")
 
-        download_url = matched_file.get("links", {}).get("download") or f"{self.base_url}/deposit/depositions/{record_id}/files/{matched_file.get('id')}/content"
+        links = matched_file.get("links", {})
+        download_url = (
+            links.get("download")
+            or links.get("content")
+            or links.get("self")
+            or f"{self.base_url}/deposit/depositions/{record_id}/files/{matched_file.get('id')}/content"
+        )
         temp_tar = get_cache_dir() / f"tmp_{tarball_name}"
         
         print(f"[*] Downloading atomic package '{tarball_name}' for subject '{sid}'...")
