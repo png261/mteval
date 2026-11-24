@@ -1,11 +1,12 @@
 """
-Paired Bootstrap Confidence Intervals and Holm-Bonferroni correction (SciPy / statsmodels).
+Paired Bootstrap Confidence Intervals and Holm-Bonferroni correction (SciPy; Holm via statsmodels in meta_metrics).
 """
 
 from typing import Tuple, List
 import numpy as np
 from scipy import stats
-from statsmodels.stats.multitest import multipletests
+
+from mteval.meta_analysis.meta_metrics import holm_adjusted_pvalues
 
 
 def paired_bootstrap_ci(
@@ -35,9 +36,5 @@ def holm_bonferroni_correction(p_values: List[float], alpha: float = 0.05) -> Li
     Holm-Bonferroni step-down procedure (statsmodels.multipletests).
     Returns, for each hypothesis, whether it is rejected. NaN p-values are never rejected.
     """
-    p = np.asarray(p_values, dtype=float)
-    rejected = np.zeros(p.shape, dtype=bool)
-    ok = np.isfinite(p)
-    if ok.any():
-        rejected[ok] = multipletests(p[ok], alpha=alpha, method="holm")[0]
-    return [bool(v) for v in rejected]
+    adjusted = np.asarray(holm_adjusted_pvalues(p_values), dtype=float)
+    return [bool(v <= alpha) for v in adjusted]  # NaN <= alpha is False

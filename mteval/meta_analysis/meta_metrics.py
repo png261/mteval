@@ -475,13 +475,15 @@ def paired_delta_tau(
 
 def holm_adjusted_pvalues(p_values) -> List[float]:
     """Holm-Bonferroni *adjusted* p-values (step-down, monotone). Same order as input.
-    (``bootstrap.holm_bonferroni_correction`` returns accept/reject flags instead.)"""
+    (``bootstrap.holm_bonferroni_correction`` is built on this and returns reject flags.)"""
     from statsmodels.stats.multitest import multipletests
 
     p = np.asarray(p_values, dtype=float)
-    if p.size == 0:
-        return []
-    return [float(v) for v in multipletests(p, method="holm")[1]]
+    adjusted = np.full(p.shape, np.nan)  # NaN p-values stay NaN and do not count as tests
+    ok = np.isfinite(p)
+    if ok.any():
+        adjusted[ok] = multipletests(p[ok], method="holm")[1]
+    return [float(v) for v in adjusted]
 
 
 # ------------------------------------------------------------------------- registry
