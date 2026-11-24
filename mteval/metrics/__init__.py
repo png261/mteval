@@ -25,6 +25,15 @@ from mteval.metrics.baselines import (
     HitCountDifferentialMetric,
     RandomBaselineMetric,
 )
+# State-of-the-art criteria from the literature
+from mteval.metrics.metamorphic_coverage import (
+    MetamorphicCoverage,
+    ExecutionManhattanDistance,
+    ExecutionJaccardDistance,
+)
+from mteval.metrics.mr_coverage import KMRCoverage, MRCoverage
+from mteval.metrics.diagnosability import DDUMetric, DDUDensity, DDUDiversity, DDUUniqueness
+from mteval.metrics.diameter import SetDiameterMetric
 
 __all__ = [
     "BaseAdequacyMetric",
@@ -47,4 +56,14 @@ __all__ = [
     "CommonPathMetric",
     "HitCountDifferentialMetric",
     "RandomBaselineMetric",
+    "MetamorphicCoverage",
+    "ExecutionManhattanDistance",
+    "ExecutionJaccardDistance",
+    "KMRCoverage",
+    "MRCoverage",
+    "DDUMetric",
+    "DDUDensity",
+    "DDUDiversity",
+    "DDUUniqueness",
+    "SetDiameterMetric",
 ]
