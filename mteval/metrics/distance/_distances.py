@@ -32,12 +32,8 @@ are first run-length compressed, then truncated with a warning.
 """
 
 from typing import Any, Dict, Sequence
-
 import numpy as np
-
-from mteval.metrics._arms import _warn_once, cache, raw_array, split_arms, take_rows
-from mteval.metrics.base import BaseAdequacyMetric, register_metric
-
+from mteval.metrics._common import _warn_once, cache, raw_array, split_arms, take_rows
 from rapidfuzz.distance import Levenshtein as _rf_lev
 
 
@@ -150,44 +146,3 @@ def pool_pair_distances(telemetry: Dict[str, Any], kind: str, key: str = "lines"
         d = np.concatenate(parts) if parts else np.zeros(0)
     c[ck] = d
     return d
-
-
-class _EDBase(BaseAdequacyMetric):
-    kind = "jaccard"
-    key = "lines"
-    agg = "mean"
-
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        d = pool_pair_distances(telemetry, self.kind, self.key)
-        if d is None:
-            return float("nan")
-        sel = d[np.asarray(suite_indices)]
-        if sel.size == 0:
-            return 0.0
-        return float(np.max(sel) if self.agg == "max" else np.mean(sel))
-
-
-def _register_variants():
-    for kind in ("jaccard", "weighted", "cosine", "edit"):
-        for agg in ("mean", "max"):
-            name = f"ED_{kind}" + ("_max" if agg == "max" else "")
-            cls = type(name, (_EDBase,), {
-                "kind": kind, "agg": agg,
-                "__doc__": f"{agg} over MGs of the {kind} source/follow-up execution distance"})
-            globals()[name] = register_metric(name, category="exec_distance")(cls)
-
-
-_register_variants()
-
-
-def _register_cao():
-    for prefix, key in (("S", "lines"), ("B", "branches")):
-        for kind in ("cmd", "fmd", "fhd"):
-            name = f"{prefix}{kind.upper()}"
-            cls = type(name, (_EDBase,), {
-                "kind": kind, "key": key, "agg": "mean",
-                "__doc__": f"Cao et al. (QSIC 2013) {name}: mean over the suite's MGs"})
-            globals()[name] = register_metric(name, category="exec_distance_cao")(cls)
-
-
-_register_cao()

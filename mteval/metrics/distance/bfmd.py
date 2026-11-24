@@ -1,0 +1,12 @@
+"""BFMD (Cao, Zhou & Chen, QSIC 2013): sum_i |x_i - x'_i| on raw hit counts, branches; mean over the suite's MGs."""
+
+from mteval.metrics.base import register_metric
+from mteval.metrics.distance._base import EDBase
+
+
+@register_metric("BFMD", category="exec_distance_cao")
+class BFMD(EDBase):
+    """Cao et al. (QSIC 2013) BFMD: mean over the suite's MGs."""
+    kind = "fmd"
+    key = "branches"
+    agg = "mean"

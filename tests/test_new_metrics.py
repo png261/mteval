@@ -4,21 +4,17 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 sys.path.insert(0, os.path.dirname(__file__))
-import mteval.metrics.coverage as cov
-import mteval.metrics.metamorphic_coverage as mc
-import mteval.metrics.kmr as kmr
-import mteval.metrics.exec_distance as ed
-import mteval.metrics.differential as diff
-import mteval.metrics.diversity  # noqa: import still works
+import mteval.metrics as cov  # the public namespace exports every metric class
+import mteval.metrics as mc
+import mteval.metrics as kmr
+import mteval.metrics as diff
 import mteval.metrics.base as base
+import mteval.metrics.distance._distances as ed
 
 
 def M(name):
     """Metric class by registered name, without depending on base.py's registry name."""
-    for mod in (kmr, ed, mc, cov):
-        if hasattr(mod, name):
-            return getattr(mod, name)
-    raise KeyError(name)
+    return base.METRIC_REGISTRY[name]
 
 
 def registry():
@@ -44,7 +40,7 @@ def test_structural_coverage_union_of_arms():
 
 
 def test_missing_granularity_is_nan_not_reused():
-    import mteval.metrics._arms as arms
+    import mteval.metrics._common as arms
     arms._warned.clear()  # warnings are emitted once per process; reset for this test
     t = T(elements=np.ones((2, 2, 3)))
     assert cov.StatementCoverage().compute(np.array([0]), t) == 1.0  # legacy fallback
