@@ -1,36 +1,15 @@
 """
-Rank correlation coefficients and Fisher z-transformation (SciPy / NumPy).
+Fisher z-transformation, plus the rank correlations under their historical names.
+
+The correlation implementations live in :mod:`mteval.meta_analysis.meta_metrics`
+(``compute_spearman`` = ``spearman_rho``, ``compute_kendall`` = ``kendall_tau``), so there is a
+single copy of each.
 """
 
-from typing import Tuple
-
 import numpy as np
-from scipy import stats
 
-
-def _finite(v: float, default: float) -> float:
-    v = float(v)
-    return default if np.isnan(v) else v
-
-
-def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
-    """Spearman rank correlation rho and two-sided p-value. (0.0, 1.0) if degenerate."""
-    x = np.asarray(x, dtype=float)
-    y = np.asarray(y, dtype=float)
-    if len(x) < 2 or np.all(x == x[0]) or np.all(y == y[0]):
-        return 0.0, 1.0
-    res = stats.spearmanr(x, y)
-    return _finite(res.statistic, 0.0), _finite(res.pvalue, 1.0)
-
-
-def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
-    """Kendall tau-b (tie-corrected) and two-sided p-value. (0.0, 1.0) if degenerate."""
-    x = np.asarray(x, dtype=float)
-    y = np.asarray(y, dtype=float)
-    if len(x) < 2:
-        return 0.0, 1.0
-    res = stats.kendalltau(x, y)
-    return _finite(res.statistic, 0.0), _finite(res.pvalue, 1.0)
+from mteval.meta_analysis.meta_metrics import kendall_tau as compute_kendall  # noqa: F401
+from mteval.meta_analysis.meta_metrics import spearman_rho as compute_spearman  # noqa: F401
 
 
 def fisher_z_transform(r: float) -> float:
