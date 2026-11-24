@@ -5,7 +5,7 @@ import tempfile
 import shutil
 import numpy as np
 from pathlib import Path
-from mteval.data_loader.quality import audit_dataset, CertificationReport
+from mteval.dataset.quality import audit_dataset, CertificationReport
 
 class TestDatasetQualityAudit(unittest.TestCase):
     def setUp(self):

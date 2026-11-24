@@ -370,7 +370,7 @@ def test_download_refuses_invalid_ids_and_non_subject_targets(tmp_path, monkeypa
 
 
 def test_uploader_streams_the_file_with_content_length(tmp_path):
-    from mteval.data_loader.zenodo_uploader import ZenodoUploader
+    from mteval.dataset.zenodo_uploader import ZenodoUploader
     payload = b"x" * 3_000_000
     f = tmp_path / "my pkg.tar.gz"
     f.write_bytes(payload)
@@ -391,6 +391,6 @@ def test_uploader_streams_the_file_with_content_length(tmp_path):
 
 # ------------------------------------------------------------- template / audit
 def test_template_can_verify_manifest_hashes(tmp_path):
-    from mteval.data_loader.template import validate_subject_dataset
+    from mteval.dataset.template import validate_subject_dataset
     ok, errors = validate_subject_dataset(tmp_path, verify_hashes=True)
     assert not ok and any("Missing required" in e for e in errors)

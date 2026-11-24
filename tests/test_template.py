@@ -3,7 +3,7 @@ import json
 import tempfile
 import shutil
 from pathlib import Path
-from mteval.data_loader.template import validate_subject_dataset, REQUIRED_SUBJECT_FILES, REQUIRED_SUBJECT_DIRS
+from mteval.dataset.template import validate_subject_dataset, REQUIRED_SUBJECT_FILES, REQUIRED_SUBJECT_DIRS
 
 class TestDatasetTemplate(unittest.TestCase):
     def setUp(self):

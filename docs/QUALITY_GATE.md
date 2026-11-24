@@ -84,7 +84,7 @@ mteval dataset audit path/to/subject_dir
 
 ```python
 from pathlib import Path
-from mteval.data_loader.quality import audit_dataset
+from mteval.dataset.quality import audit_dataset
 
 report = audit_dataset(Path("mteval_dataset/subjects/sqlite"))
 print(f"Certification: {report.certified_level} ({report.passed_checks}/{report.total_checks} passed)")
