@@ -10,7 +10,14 @@ from mteval.metrics.base import (
     METRIC_REGISTRY
 )
 # Import all implementations so decorator registers them
+from mteval.metrics import coverage, metamorphic_coverage, kmr, exec_distance
 from mteval.metrics.coverage import StatementCoverage, BranchCoverage, FunctionCoverage
+from mteval.metrics.metamorphic_coverage import (
+    MetamorphicLineCoverage,
+    MetamorphicBranchCoverage,
+    MetamorphicFunctionCoverage,
+)
+from mteval.metrics.kmr import KMRAdequacy, KMRCoverage
 from mteval.metrics.differential import DifferentialCoverage, PairCoverage, SubsumptionCoverage
 from mteval.metrics.diversity import (
     ExecutionDiversity,
@@ -35,6 +42,11 @@ __all__ = [
     "StatementCoverage",
     "BranchCoverage",
     "FunctionCoverage",
+    "MetamorphicLineCoverage",
+    "MetamorphicBranchCoverage",
+    "MetamorphicFunctionCoverage",
+    "KMRAdequacy",
+    "KMRCoverage",
     "DifferentialCoverage",
     "PairCoverage",
     "SubsumptionCoverage",

@@ -1,66 +1,59 @@
 """
-Structural Code Coverage criteria (Statement, Branch, Function).
+Structural code coverage criteria: line (statement), branch, function.
+
+Suite-level coverage = fraction of program elements hit by at least one
+execution (source OR follow-up) of any MG in the suite, i.e. the cumulative
+coverage of running all pairs, as in standard MT evaluation.
+
+Each granularity reads its own telemetry key (see ``_arms.py``):
+    C_line / C_stmt -> telemetry["lines"]      (falls back to "elements")
+    C_branch        -> telemetry["branches"]   (one column per branch outcome)
+    C_func          -> telemetry["functions"]
+A missing key yields NaN instead of silently reusing another granularity.
 """
 
-from typing import Dict, Any
+from typing import Any, Dict
+
 import numpy as np
+
+from mteval.metrics._arms import get_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 
+
+def structural_coverage(suite_indices: np.ndarray, telemetry: Dict[str, Any], key: str) -> float:
+    arms = get_arms(telemetry, key, suite_indices)
+    if arms is None:
+        return float("nan")
+    src, fol = arms
+    if src.shape[1] == 0:
+        return float("nan")
+    hit = src > 0
+    if fol is not None:
+        hit = hit | (fol > 0)
+    return float(np.mean(np.any(hit, axis=0)))
+
+
+@register_metric("C_line", category="coverage")
 @register_metric("C_stmt", category="coverage")
 class StatementCoverage(BaseAdequacyMetric):
-    """Statement Coverage (proportion of executable lines covered by any test in the suite)."""
-    
+    """Line / statement coverage: |U_i Cov(t_src_i) ∪ Cov(t_fol_i)| / |Lines|."""
+
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0:
-            return 0.0
-        
-        # Shape: (N_tests, ...) or (N_tests, N_elements)
-        # Select rows corresponding to the suite
-        selected = elements[suite_indices]
-        if selected.ndim == 3:
-            # Code block is covered if EITHER test arm executes it
-            covered_mask = np.any(selected > 0, axis=(0, 1))
-            return float(np.mean(covered_mask))
-        elif selected.ndim > 2:
-            selected = selected.reshape(len(suite_indices), -1)
-            
-        covered_mask = np.any(selected > 0, axis=0)
-        return float(np.mean(covered_mask))
+        return structural_coverage(suite_indices, telemetry, "lines")
+
 
 @register_metric("C_branch", category="coverage")
 class BranchCoverage(BaseAdequacyMetric):
-    """Branch Coverage (proportion of conditional control-flow edges evaluated to true/false)."""
-    
+    """Branch coverage: fraction of branch outcomes (true/false arms, switch cases,
+    loop enter/exit) taken by any execution in the suite."""
+
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0:
-            return 0.0
-            
-        selected = elements[suite_indices]
-        if selected.ndim == 3 and selected.shape[1] >= 2:
-            # First dimension: tests; Second dimension: branch conditions (true/false arms)
-            branch_arm_true = selected[:, 0, :] > 0
-            branch_arm_false = selected[:, 1, :] > 0
-            covered_branches = np.any(branch_arm_true, axis=0).astype(int) + np.any(branch_arm_false, axis=0).astype(int)
-            total_possible_branches = 2 * selected.shape[2]
-            return float(np.sum(covered_branches) / total_possible_branches)
-        else:
-            # Standard 2D fallback: branch edges represented directly
-            if selected.ndim > 2:
-                selected = selected.reshape(len(suite_indices), -1)
-            return float(np.mean(np.any(selected > 0, axis=0)))
+        return structural_coverage(suite_indices, telemetry, "branches")
+
 
 @register_metric("C_func", category="coverage")
 class FunctionCoverage(BaseAdequacyMetric):
-    """Function Coverage (proportion of distinct functions invoked at least once)."""
-    
+    """Function coverage: fraction of functions invoked at least once."""
+
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        # Function coverage is derived from function entry elements
-        elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0:
-            return 0.0
-        selected = elements[suite_indices]
-        if selected.ndim > 2:
-            selected = selected.reshape(len(suite_indices), -1)
-        return float(np.mean(np.any(selected > 0, axis=0)))
+        return structural_coverage(suite_indices, telemetry, "functions")
