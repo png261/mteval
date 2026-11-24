@@ -17,8 +17,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 import mteval
-from mteval.meta_analysis.correlations import compute_spearman, compute_kendall
-from mteval.meta_analysis.reporter import print_meta_analysis_table
+from mteval.inference.correlations import compute_spearman, compute_kendall
+from mteval.inference.reporter import print_meta_analysis_table
 
 def evaluate_subject(subject_id: str, n_suites: int = 150):
     print("=" * 80)

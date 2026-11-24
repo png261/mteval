@@ -1,5 +1,5 @@
 """
-Unit tests for mteval.meta_analysis.meta_metrics.
+Unit tests for mteval.meta_metrics.
 
 Expected values are worked out by hand on tiny inputs, not copied from the code's output.
 """
@@ -7,7 +7,8 @@ Expected values are worked out by hand on tiny inputs, not copied from the code'
 import numpy as np
 import pytest
 
-from mteval.meta_analysis import meta_metrics as mm
+from mteval import meta_metrics as mm
+from mteval.inference.holm import holm_adjusted_pvalues
 
 
 # ----------------------------------------------------------------- association
@@ -187,11 +188,11 @@ def test_paired_delta_tau_detects_better_metric():
 
 
 def test_holm_adjusted_pvalues():
-    adj = mm.holm_adjusted_pvalues([0.01, 0.04, 0.03])
+    adj = holm_adjusted_pvalues([0.01, 0.04, 0.03])
     # sorted: .01*3=.03, .03*2=.06, .04*1=.04 -> monotone .03,.06,.06
     assert adj == pytest.approx([0.03, 0.06, 0.06])
     # .8*2=1.6 -> capped at 1; .9*1=.9 but monotone running max keeps 1.0
-    assert mm.holm_adjusted_pvalues([0.9, 0.8]) == pytest.approx([1.0, 1.0])
+    assert holm_adjusted_pvalues([0.9, 0.8]) == pytest.approx([1.0, 1.0])
 
 
 # ----------------------------------------------------------------------- registry

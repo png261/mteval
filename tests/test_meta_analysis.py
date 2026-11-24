@@ -3,9 +3,10 @@ Unit tests for Meta-Analysis and Statistical Inferences.
 """
 
 import numpy as np
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
-from mteval.meta_analysis.correlations import compute_spearman, compute_kendall, fisher_z_transform, inv_fisher_z
-from mteval.meta_analysis.bootstrap import paired_bootstrap_ci, holm_bonferroni_correction
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.correlations import compute_spearman, compute_kendall, fisher_z_transform, inv_fisher_z
+from mteval.inference.bootstrap import paired_bootstrap_ci
+from mteval.inference.holm import holm_bonferroni_correction
 
 def test_fisher_z_roundtrip():
     r = 0.85

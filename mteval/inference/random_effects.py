@@ -9,7 +9,7 @@ from typing import Dict, Any, List
 import numpy as np
 from scipy import stats
 
-from mteval.meta_analysis.correlations import fisher_z_transform, inv_fisher_z
+from mteval.inference.correlations import fisher_z_transform, inv_fisher_z
 
 def _chi2_pvalue(Q: float, df: int) -> float:
     """Chi-squared survival function (exact for tiny p-values, unlike 1 - cdf)."""

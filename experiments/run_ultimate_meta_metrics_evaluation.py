@@ -56,7 +56,8 @@ try:
 except ImportError:
     HAS_SCIPY = False
 
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.holm import holm_adjusted_pvalues as holm_bonferroni_correction
 
 METRICS = [
     ("C_stmt", "Statement Coverage (Structural Baseline)"),
@@ -259,18 +260,6 @@ def compute_coefficient_of_variation(metric_scores: np.ndarray) -> float:
     if abs(mean_val) < 1e-9:
         return 0.0
     return float(np.std(metric_scores) / mean_val)
-
-def holm_bonferroni_correction(p_values: List[float]) -> List[float]:
-    """Applies Holm-Bonferroni correction to a list of p-values to control FWER."""
-    m = len(p_values)
-    indexed = sorted(enumerate(p_values), key=lambda x: x[1])
-    adjusted = [0.0] * m
-    running_max = 0.0
-    for rank, (orig_idx, p) in enumerate(indexed):
-        adj_p = min(1.0, (m - rank) * p)
-        running_max = max(running_max, adj_p)
-        adjusted[orig_idx] = running_max
-    return adjusted
 
 # --- Main Evaluation Pipeline ---
 

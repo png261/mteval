@@ -24,8 +24,8 @@ if str(LOCAL_ROOT) not in sys.path:
     sys.path.insert(0, str(LOCAL_ROOT))
 
 import mteval
-from mteval.meta_analysis.correlations import compute_spearman, compute_kendall
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.correlations import compute_spearman, compute_kendall
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 
 SUBJECTS = [
     "tcas",
