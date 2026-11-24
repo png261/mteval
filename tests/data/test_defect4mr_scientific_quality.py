@@ -5,7 +5,7 @@ from pathlib import Path
 class TestDefect4MRScientificQuality(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.base_dir = Path(__file__).resolve().parent.parent
+        cls.base_dir = Path(__file__).resolve().parents[2]
         cls.master_file = cls.base_dir / "mteval" / "data" / "REAL_DEFECTS_49_MASTER.json"
         cls.catalog_file = cls.base_dir / "mteval" / "data" / "catalog.json"
         
