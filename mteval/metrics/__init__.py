@@ -25,15 +25,20 @@ from mteval.metrics.baselines import (
     HitCountDifferentialMetric,
     RandomBaselineMetric,
 )
-# State-of-the-art criteria from the literature
-from mteval.metrics.metamorphic_coverage import (
-    MetamorphicCoverage,
-    ExecutionManhattanDistance,
-    ExecutionJaccardDistance,
+# Mutation & fault-detection criteria (MT-aware mutation score, MR diversity, MR FDR)
+from mteval.metrics.mutation import (
+    MTMutationScore,
+    MTMutationScoreWithCrashes,
+    RelativeMTMutationScore,
+    MinimalMTMutationScore,
+    mutant_kill_report,
 )
-from mteval.metrics.mr_coverage import KMRCoverage, MRCoverage
-from mteval.metrics.diagnosability import DDUMetric, DDUDensity, DDUDiversity, DDUUniqueness
-from mteval.metrics.diameter import SetDiameterMetric
+from mteval.metrics.mr_diversity import MRDiversity, mut_model, mr_diversity_matrix, mr_diversity_scores
+from mteval.metrics.fault_detection import (
+    MRFaultDetectionRate,
+    PairFaultDetectionRate,
+    mr_fault_detection_rates,
+)
 
 __all__ = [
     "BaseAdequacyMetric",
@@ -56,14 +61,16 @@ __all__ = [
     "CommonPathMetric",
     "HitCountDifferentialMetric",
     "RandomBaselineMetric",
-    "MetamorphicCoverage",
-    "ExecutionManhattanDistance",
-    "ExecutionJaccardDistance",
-    "KMRCoverage",
-    "MRCoverage",
-    "DDUMetric",
-    "DDUDensity",
-    "DDUDiversity",
-    "DDUUniqueness",
-    "SetDiameterMetric",
+    "MTMutationScore",
+    "MTMutationScoreWithCrashes",
+    "RelativeMTMutationScore",
+    "MinimalMTMutationScore",
+    "mutant_kill_report",
+    "MRDiversity",
+    "mut_model",
+    "mr_diversity_matrix",
+    "mr_diversity_scores",
+    "MRFaultDetectionRate",
+    "PairFaultDetectionRate",
+    "mr_fault_detection_rates",
 ]
