@@ -48,8 +48,12 @@ def test_missing_granularity_is_nan_not_reused():
     arms._warned.clear()  # warnings are emitted once per process; reset for this test
     t = T(elements=np.ones((2, 2, 3)))
     assert cov.StatementCoverage().compute(np.array([0]), t) == 1.0  # legacy fallback
+    # C_branch / C_func keep the legacy MTEval formula on "elements" (reproducibility),
+    # but the new branch-level metrics never reuse line data:
     with pytest.warns(RuntimeWarning):
-        assert math.isnan(cov.BranchCoverage().compute(np.array([0]), t))
+        assert cov.BranchCoverage().compute(np.array([0]), t) == 1.0
+    with pytest.warns(RuntimeWarning):
+        assert math.isnan(mc.MetamorphicBranchCoverage().compute(np.array([0]), t))
 
 
 # ---------------------------------------------------------------------- MC

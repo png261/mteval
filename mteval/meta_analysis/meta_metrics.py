@@ -49,6 +49,12 @@ def _nan0(v: float) -> float:
     return 0.0 if (v is None or np.isnan(v)) else float(v)
 
 
+def _a12(x: np.ndarray, y: np.ndarray) -> float:
+    """Vargha-Delaney A12 = P(X > Y) + 0.5 P(X = Y) = U1 / (n_x n_y) (scipy Mann-Whitney U).
+    Also the ROC AUC when x are the positives' scores and y the negatives'."""
+    return float(stats.mannwhitneyu(x, y).statistic / (len(x) * len(y)))
+
+
 # ------------------------------------------------------ 1. association (score vs faults)
 def kendall_tau(x, y) -> Tuple[float, float]:
     """Kendall tau-b (tie-corrected) and two-sided p-value. (0.0, 1.0) if degenerate."""
@@ -108,12 +114,11 @@ def mutual_information(x, y, bins: int = 10) -> float:
     if _is_constant(x) or _is_constant(y):
         return 0.0
     c_xy, _, _ = np.histogram2d(x, y, bins=bins)
-    p_xy = c_xy / np.sum(c_xy)
-    p_x = p_xy.sum(axis=1)
-    p_y = p_xy.sum(axis=0)
-    prod = p_x[:, None] * p_y[None, :]
-    valid = (p_xy > 0) & (prod > 0)
-    return float(max(0.0, np.sum(p_xy[valid] * np.log2(p_xy[valid] / prod[valid]))))
+    p_xy = c_xy / c_xy.sum()
+    # I(X;Y) = H(X) + H(Y) - H(X,Y)
+    mi = (stats.entropy(p_xy.sum(axis=1), base=2) + stats.entropy(p_xy.sum(axis=0), base=2)
+          - stats.entropy(p_xy.ravel(), base=2))
+    return float(max(0.0, mi))
 
 
 # ---------------------------------------------------- 2. confounder (suite size) control
@@ -142,13 +147,31 @@ def partial_kendall(x, y, z) -> float:
     return _partial(kendall_tau(x, y)[0], kendall_tau(x, z)[0], kendall_tau(y, z)[0])
 
 
+def kendall_by_size(x, y, sizes, min_group: int = 5) -> Dict[float, float]:
+    """
+    Kendall tau per suite size, as reported by Inozemtseva & Holmes (ICSE 2014): one
+    correlation for each fixed suite size (they report these per size / as ranges, not
+    averaged). Groups smaller than ``min_group`` or with constant scores/faults are skipped.
+    """
+    x, y, s = _as_arrays(x, y, sizes)
+    out: Dict[float, float] = {}
+    for size in np.unique(s):
+        m = s == size
+        if m.sum() < min_group or _is_constant(x[m]) or _is_constant(y[m]):
+            continue
+        out[float(size)] = kendall_tau(x[m], y[m])[0]
+    return out
+
+
 def fixed_size_kendall(x, y, sizes, min_group: int = 5) -> float:
     """
-    Kendall tau computed *inside* groups of equal suite size and averaged, weighted by
-    group size. This is the "fixed-size suites" design used to neutralise the size
-    confounder: within a group size cannot explain any correlation.
-    Groups smaller than ``min_group`` or with constant scores/faults are skipped.
-    Returns 0.0 if no group qualifies.
+    Kendall tau computed *inside* groups of equal suite size, then averaged weighted by
+    group size. The per-size taus follow the fixed-size-suites design of Inozemtseva &
+    Holmes (ICSE 2014); the weighted *average* is this project's one-number summary (the
+    paper reports per-size values - see :func:`kendall_by_size`). Opposite-sign groups can
+    cancel out, so inspect :func:`kendall_by_size` before interpreting a value near 0.
+    Chen et al. (ASE 2020) call size stratification a crude approximation of partial
+    correlation. Returns 0.0 if no group qualifies.
     """
     x, y, s = _as_arrays(x, y, sizes)
     num = den = 0.0
@@ -165,8 +188,10 @@ def incremental_r2(scores, faults, sizes) -> float:
     """
     Extra variance in fault detection explained by the metric *beyond suite size*:
     R2(rank(faults) ~ rank(size) + rank(score)) - R2(rank(faults) ~ rank(size)).
-    This is the "added predictive power over size" analysis that Chen et al. (ASE 2020)
-    recommend instead of stratifying by size; ranks make it robust to non-linearity and ties.
+    This follows the regression option Chen et al. (ASE 2020, Sec. 5.1) suggest for measuring
+    the "additional predictive power" of adequacy beyond size (their own main analysis, Sec. 6,
+    compares against equal-size random baselines). Ranks are this project's choice, for
+    robustness to non-linearity and ties.
     0 = the metric adds nothing once size is known; it cannot be negative.
     """
     s, f, z = _as_arrays(scores, faults, sizes)
@@ -175,11 +200,11 @@ def incremental_r2(scores, faults, sizes) -> float:
     rf, rs = stats.rankdata(f), stats.rankdata(s)
     rz = stats.rankdata(z) if not _is_constant(z) else np.zeros_like(z)
 
+    import statsmodels.api as sm
+
     def r2(X):
-        X = np.column_stack([np.ones(len(rf))] + X)
-        beta, *_ = np.linalg.lstsq(X, rf, rcond=None)
-        resid = rf - X @ beta
-        return 1.0 - float(resid @ resid) / float(((rf - rf.mean()) ** 2).sum())
+        design = sm.add_constant(np.column_stack(X), has_constant="add")
+        return float(sm.OLS(rf, design).fit().rsquared)
 
     base = r2([rz]) if not _is_constant(z) else 0.0
     return float(max(0.0, r2([rz, rs]) - base)) if not _is_constant(z) else float(max(0.0, r2([rs])))
@@ -188,17 +213,16 @@ def incremental_r2(scores, faults, sizes) -> float:
 # ------------------------------------------------------------ 3. decision / selection
 def concordance_ratio(scores, faults) -> float:
     """
-    P(fault(A) >= fault(B) | score(A) > score(B)) over all ordered suite pairs.
-    0.5 means "no better than a coin"; 1.0 means a higher score never lowers fault detection.
-    Returns 0.5 if the metric never separates two suites.
+    P(fault(A) > fault(B)) + 0.5 * P(fault(A) = fault(B)), over ordered suite pairs with
+    score(A) > score(B). Ties in fault detection count half, so an uninformative metric
+    gets 0.5 even when fault scores are heavily tied; 1.0 means a higher score always means
+    strictly more fault detection. Returns 0.5 if the metric never separates two suites.
+    Equals (1 + Somers' D(faults | scores)) / 2, computed with scipy.stats.somersd.
     """
     s, f = _as_arrays(scores, faults)
-    better = (s[:, None] - s[None, :]) > _EPS
-    total = int(better.sum())
-    if total == 0:
+    if _is_constant(s) or _is_constant(f):
         return 0.5
-    ok = better & ((f[:, None] - f[None, :]) >= -_EPS)
-    return float(ok.sum() / total)
+    return float((1.0 + stats.somersd(s, f).statistic) / 2.0)
 
 
 def a12_median_split(scores, faults) -> float:
@@ -211,8 +235,7 @@ def a12_median_split(scores, faults) -> float:
     hi, lo = f[s >= med], f[s < med]
     if len(hi) == 0 or len(lo) == 0:
         return 0.5
-    diff = hi[:, None] - lo[None, :]
-    return float((np.sum(diff > 0) + 0.5 * np.sum(diff == 0)) / (len(hi) * len(lo)))
+    return _a12(hi, lo)
 
 
 def auc_roc(scores, faults) -> float:
@@ -229,8 +252,7 @@ def auc_roc(scores, faults) -> float:
     n_pos, n_neg = int(pos.sum()), int((~pos).sum())
     if n_pos == 0 or n_neg == 0 or _is_constant(s):
         return 0.5
-    ranks = stats.rankdata(s)
-    return float((ranks[pos].sum() - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
+    return _a12(s[pos], s[~pos])
 
 
 def top_k_precision(scores, faults, k_ratio: float = 0.10) -> float:
@@ -297,31 +319,38 @@ def false_alarm_rate(scores, faults) -> float:
 
 
 def coefficient_of_variation(scores) -> float:
-    """sigma/mu of the metric scores: pure dispersion, ignores faults entirely."""
+    """
+    CV = sigma/mu of the metric scores, with the *sample* standard deviation (ddof=1), which
+    is what reproduces Table 5 of Ba, Jiang & Rigger, "Metamorphic Coverage" (they use it as
+    a sensitivity measure). Pure dispersion: ignores faults entirely. 0.0 if n < 2 or mu ~ 0.
+    """
     (s,) = _as_arrays(scores)
-    mu = float(np.mean(s)) if len(s) else 0.0
-    return float(np.std(s) / mu) if abs(mu) > _EPS else 0.0
+    if len(s) < 2 or abs(float(np.mean(s))) <= _EPS:
+        return 0.0
+    return float(stats.variation(s, ddof=1))
 
 
 # ------------------------------------------- 3b. binary-outcome view (fault found / not found)
 def _detected_label(faults: np.ndarray) -> np.ndarray:
-    """Boolean 'suite detected something'. Uses fault > 0; if that leaves one class, falls back to
-    fault above the median; if still one class the label is constant (callers return neutral)."""
-    pos = faults > _EPS
-    if pos.all() or not pos.any():
-        pos = faults > np.median(faults)
-    return pos
+    """Boolean 'suite detected a fault' (fault > 0). As in Just et al. (FSE 2014), there is no
+    fallback: when every suite has the same outcome the label is constant and callers return
+    their neutral value (Just et al. exclude such faults). Note: on an aggregate fault score
+    this means 'detected at least one fault'; Just et al. compute it per individual fault."""
+    return faults > _EPS
 
 
 def point_biserial(scores, faults) -> float:
     """
     Point-biserial correlation between the score and the binary outcome "suite detected a fault"
     (Pearson on a 0/1 variable). Used by Just et al. (FSE 2014) because real-fault detection is
-    dichotomous. Bounded below 1 when the outcome is imbalanced (Chen et al. 2020).
+    dichotomous. Bounded well below 1 (about 0.8 even for a balanced outcome, lower as it
+    becomes imbalanced; Chen et al. 2020, Sec. 5.2). 0.0 if every suite has the same outcome.
     """
     s, f = _as_arrays(scores, faults)
-    lab = _detected_label(f).astype(float)
-    return pearson_r(s, lab)[0]
+    lab = _detected_label(f)
+    if _is_constant(s) or lab.all() or not lab.any():
+        return 0.0
+    return _nan0(stats.pointbiserialr(lab, s).statistic)
 
 
 def rank_biserial(scores, faults) -> float:
@@ -334,9 +363,7 @@ def rank_biserial(scores, faults) -> float:
     n_pos, n_neg = int(lab.sum()), int((~lab).sum())
     if n_pos == 0 or n_neg == 0 or _is_constant(s):
         return 0.0
-    ranks = stats.rankdata(s)
-    auc = (ranks[lab].sum() - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
-    return float(2.0 * auc - 1.0)
+    return float(2.0 * _a12(s[lab], s[~lab]) - 1.0)
 
 
 def logistic_gain(scores, faults, sizes) -> float:
@@ -345,30 +372,30 @@ def logistic_gain(scores, faults, sizes) -> float:
     "suite detected a fault" that already contains suite size. This is the logistic-regression
     analogue of :func:`incremental_r2` for binary outcomes. 0 = adds nothing.
     """
-    from scipy.optimize import minimize
+    import warnings
+    import statsmodels.api as sm
 
     s, f, z = _as_arrays(scores, faults, sizes)
     y = _detected_label(f).astype(float)
     if _is_constant(s) or y.min() == y.max():
         return 0.0
 
-    def std(a):
-        return (a - a.mean()) / a.std() if not _is_constant(a) else np.zeros_like(a)
+    def llf(cols) -> float:
+        """Log-likelihood of a statsmodels Logit fit; 0.0 (perfect fit) under complete separation."""
+        X = sm.add_constant(np.column_stack(cols), has_constant="add") if cols else np.ones((len(y), 1))
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return float(sm.Logit(y, X).fit(disp=0, maxiter=200).llf)
+        except Exception:  # PerfectSeparationError / singular matrix
+            return 0.0
 
-    def nll(X):
-        def fun(b):
-            eta = np.clip(X @ b, -30, 30)
-            return float(np.sum(np.logaddexp(0.0, eta) - y * eta)) + 1e-6 * float(b @ b)
-        res = minimize(fun, np.zeros(X.shape[1]), method="BFGS")
-        return float(res.fun)
-
-    ones = np.ones(len(y))
-    null = nll(np.column_stack([ones]))
-    base = nll(np.column_stack([ones, std(z)]))
-    full = nll(np.column_stack([ones, std(z), std(s)]))
-    if null <= _EPS:
+    size_cols = [] if _is_constant(z) else [z]
+    null, base, full = llf([]), llf(size_cols), llf(size_cols + [s])
+    if -null <= _EPS:
         return 0.0
-    return float(max(0.0, (base - full) / null))
+    # McFadden pseudo-R2 gain: (LL_full - LL_base) / -LL_null
+    return float(max(0.0, (full - base) / -null))
 
 
 # ---------------------------------------------------- 3c. data-quality / bounds diagnostics
@@ -383,10 +410,11 @@ def max_attainable_tau(faults) -> float:
     n = len(f)
     if n < 2:
         return 0.0
-    n0 = n * (n - 1) / 2.0
-    _, counts = np.unique(np.round(f, 12), return_counts=True)
-    n2 = float(np.sum(counts * (counts - 1) / 2.0))
-    return float(math.sqrt(max(0.0, (n0 - n2) / n0)))
+    f = np.round(f, 12)
+    if _is_constant(f):
+        return 0.0
+    # tau-b of the best possible untied score: one that orders suites exactly as f does
+    return float(stats.kendalltau(stats.rankdata(f, method="ordinal"), f).statistic)
 
 
 def fault_resolution(faults) -> Dict[str, float]:
@@ -431,14 +459,16 @@ def paired_delta_tau(
     pairing between the two metrics is preserved).
     """
     s, b, f = _as_arrays(scores, baseline_scores, faults)
-    delta = kendall_tau(s, f)[0] - kendall_tau(b, f)[0]
-    n = len(s)
-    rng = np.random.default_rng(seed)
-    deltas = np.empty(n_boot)
-    for i in range(n_boot):
-        idx = rng.integers(0, n, size=n)
-        deltas[i] = kendall_tau(s[idx], f[idx])[0] - kendall_tau(b[idx], f[idx])[0]
-    ci = (float(np.percentile(deltas, 2.5)), float(np.percentile(deltas, 97.5)))
+
+    def delta_tau(s_, b_, f_, axis=-1):
+        return kendall_tau(s_, f_)[0] - kendall_tau(b_, f_)[0]
+
+    delta = delta_tau(s, b, f)
+    res = stats.bootstrap((s, b, f), delta_tau, paired=True, vectorized=False,
+                          n_resamples=n_boot, confidence_level=0.95, method="percentile",
+                          random_state=np.random.default_rng(seed))
+    deltas = res.bootstrap_distribution
+    ci = (float(res.confidence_interval.low), float(res.confidence_interval.high))
     p = float(min(1.0, 2.0 * min(np.mean(deltas <= 0), np.mean(deltas >= 0))))
     return float(delta), ci, p
 
@@ -446,15 +476,12 @@ def paired_delta_tau(
 def holm_adjusted_pvalues(p_values) -> List[float]:
     """Holm-Bonferroni *adjusted* p-values (step-down, monotone). Same order as input.
     (``bootstrap.holm_bonferroni_correction`` returns accept/reject flags instead.)"""
+    from statsmodels.stats.multitest import multipletests
+
     p = np.asarray(p_values, dtype=float)
-    m = len(p)
-    order = np.argsort(p)
-    adj = np.empty(m)
-    running = 0.0
-    for rank, idx in enumerate(order):
-        running = max(running, min(1.0, (m - rank) * p[idx]))
-        adj[idx] = running
-    return [float(v) for v in adj]
+    if p.size == 0:
+        return []
+    return [float(v) for v in multipletests(p, method="holm")[1]]
 
 
 # ------------------------------------------------------------------------- registry

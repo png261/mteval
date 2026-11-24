@@ -92,7 +92,10 @@ class KMRAdequacy(BaseAdequacyMetric):
 
 
 class KMRCoverage(KMRAdequacy):
-    """Fraction of requirements for which the k-MR criterion holds (K_r = 1)."""
+    """Fraction of requirements for which the k-MR condition holds (K_r = 1).
+
+    Project extension: the paper's criterion (Def. 4) is all-or-nothing, i.e. it holds
+    exactly when this value (or A_kMR) equals 1.0."""
 
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         s = self._scores(suite_indices, telemetry)

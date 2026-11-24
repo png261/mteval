@@ -25,9 +25,10 @@ def test_point_biserial_matches_pearson_on_binary_label():
     assert mm.point_biserial(s, f) == pytest.approx(np.corrcoef(s, f)[0, 1])
 
 
-def test_binary_label_falls_back_to_median_when_everything_detects():
-    f = np.array([0.2, 0.4, 0.6, 0.8])  # all > 0 -> split at median instead
-    assert mm.rank_biserial(np.arange(4.0), f) == pytest.approx(1.0)
+def test_binary_label_has_no_median_fallback():
+    f = np.array([0.2, 0.4, 0.6, 0.8])  # every suite detects -> one class -> neutral (Just et al.)
+    assert mm.rank_biserial(np.arange(4.0), f) == 0.0
+    assert mm.point_biserial(np.arange(4.0), f) == 0.0
     assert mm.rank_biserial(np.arange(4.0), np.ones(4)) == 0.0  # genuinely constant -> neutral
 
 

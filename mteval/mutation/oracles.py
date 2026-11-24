@@ -2,6 +2,7 @@
 MR output oracles: decide whether a metamorphic relation holds between the outputs of the
 source and follow-up executions. Each oracle returns True when the relation holds.
 """
+import math
 import re
 from collections import Counter
 from typing import Callable, Dict
@@ -28,12 +29,9 @@ def make_numeric_close(rtol: float = 1e-6, atol: float = 1e-9) -> Oracle:
         b = [float(x) for x in _NUM.findall(out_fol)]
         if len(a) != len(b):
             return False
-        for x, y in zip(a, b):
-            if x != x and y != y:  # both NaN
-                continue
-            if abs(x - y) > atol + rtol * max(abs(x), abs(y)):
-                return False
-        return True
+        # math.isclose: |x-y| <= max(rtol*max(|x|,|y|), atol); inf only equals the same inf
+        return all((math.isnan(x) and math.isnan(y)) or math.isclose(x, y, rel_tol=rtol, abs_tol=atol)
+                   for x, y in zip(a, b))
     return oracle
 
 
