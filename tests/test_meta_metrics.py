@@ -200,3 +200,27 @@ def test_evaluate_all_rejects_length_mismatch():
 def test_all_meta_metrics_survive_constant_scores():
     out = mm.evaluate_all(np.full(40, 0.3), np.random.default_rng(8).random(40), np.repeat([1, 2], 20))
     assert all(np.isfinite(v) for v in out.values())
+
+
+# ------------------------------------------------------------ incremental R2 (regression view)
+def test_incremental_r2_zero_for_pure_size_proxy():
+    rng = np.random.default_rng(10)
+    size = np.repeat([10.0, 20.0, 30.0, 40.0], 50)
+    quality = rng.normal(size=size.shape)
+    faults = 0.1 * size + 2.0 * quality  # size and hidden quality both matter
+    proxy = size + rng.normal(0, 1, size.shape)  # tracks size only
+    real = quality + 0.3 * rng.normal(size=size.shape)  # tracks the hidden quality
+    assert mm.incremental_r2(proxy, faults, size) < 0.03
+    assert mm.incremental_r2(real, faults, size) > 0.3
+    # the raw correlation of the proxy looks respectable, which is exactly the trap
+    assert mm.kendall_tau(proxy, faults)[0] > 0.2
+
+
+def test_incremental_r2_bounds_and_degenerate():
+    rng = np.random.default_rng(11)
+    s, f, z = rng.random(50), rng.random(50), np.repeat([1.0, 2.0], 25)
+    assert 0.0 <= mm.incremental_r2(s, f, z) <= 1.0
+    assert mm.incremental_r2(np.ones(50), f, z) == 0.0
+    # constant size: reduces to plain R2 of rank regression (= spearman^2 for one predictor)
+    rho = mm.spearman_rho(s, f)[0]
+    assert mm.incremental_r2(s, f, np.ones(50)) == pytest.approx(rho ** 2, abs=1e-9)

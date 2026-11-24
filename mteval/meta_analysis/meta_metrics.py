@@ -161,6 +161,30 @@ def fixed_size_kendall(x, y, sizes, min_group: int = 5) -> float:
     return float(num / den) if den > 0 else 0.0
 
 
+def incremental_r2(scores, faults, sizes) -> float:
+    """
+    Extra variance in fault detection explained by the metric *beyond suite size*:
+    R2(rank(faults) ~ rank(size) + rank(score)) - R2(rank(faults) ~ rank(size)).
+    This is the "added predictive power over size" analysis that Chen et al. (ASE 2020)
+    recommend instead of stratifying by size; ranks make it robust to non-linearity and ties.
+    0 = the metric adds nothing once size is known; it cannot be negative.
+    """
+    s, f, z = _as_arrays(scores, faults, sizes)
+    if _is_constant(s) or _is_constant(f):
+        return 0.0
+    rf, rs = stats.rankdata(f), stats.rankdata(s)
+    rz = stats.rankdata(z) if not _is_constant(z) else np.zeros_like(z)
+
+    def r2(X):
+        X = np.column_stack([np.ones(len(rf))] + X)
+        beta, *_ = np.linalg.lstsq(X, rf, rcond=None)
+        resid = rf - X @ beta
+        return 1.0 - float(resid @ resid) / float(((rf - rf.mean()) ** 2).sum())
+
+    base = r2([rz]) if not _is_constant(z) else 0.0
+    return float(max(0.0, r2([rz, rs]) - base)) if not _is_constant(z) else float(max(0.0, r2([rs])))
+
+
 # ------------------------------------------------------------ 3. decision / selection
 def concordance_ratio(scores, faults) -> float:
     """
@@ -279,6 +303,124 @@ def coefficient_of_variation(scores) -> float:
     return float(np.std(s) / mu) if abs(mu) > _EPS else 0.0
 
 
+# ------------------------------------------- 3b. binary-outcome view (fault found / not found)
+def _detected_label(faults: np.ndarray) -> np.ndarray:
+    """Boolean 'suite detected something'. Uses fault > 0; if that leaves one class, falls back to
+    fault above the median; if still one class the label is constant (callers return neutral)."""
+    pos = faults > _EPS
+    if pos.all() or not pos.any():
+        pos = faults > np.median(faults)
+    return pos
+
+
+def point_biserial(scores, faults) -> float:
+    """
+    Point-biserial correlation between the score and the binary outcome "suite detected a fault"
+    (Pearson on a 0/1 variable). Used by Just et al. (FSE 2014) because real-fault detection is
+    dichotomous. Bounded below 1 when the outcome is imbalanced (Chen et al. 2020).
+    """
+    s, f = _as_arrays(scores, faults)
+    lab = _detected_label(f).astype(float)
+    return pearson_r(s, lab)[0]
+
+
+def rank_biserial(scores, faults) -> float:
+    """
+    Rank-biserial correlation, 2*AUC - 1, between the score and "suite detected a fault"
+    (Mann-Whitney based, so robust to non-normal scores). In [-1, 1]; 0 = no relation.
+    """
+    s, f = _as_arrays(scores, faults)
+    lab = _detected_label(f)
+    n_pos, n_neg = int(lab.sum()), int((~lab).sum())
+    if n_pos == 0 or n_neg == 0 or _is_constant(s):
+        return 0.0
+    ranks = stats.rankdata(s)
+    auc = (ranks[lab].sum() - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
+    return float(2.0 * auc - 1.0)
+
+
+def logistic_gain(scores, faults, sizes) -> float:
+    """
+    McFadden pseudo-R2 gain from adding the (standardised) score to a logistic model of
+    "suite detected a fault" that already contains suite size. This is the logistic-regression
+    analogue of :func:`incremental_r2` for binary outcomes. 0 = adds nothing.
+    """
+    from scipy.optimize import minimize
+
+    s, f, z = _as_arrays(scores, faults, sizes)
+    y = _detected_label(f).astype(float)
+    if _is_constant(s) or y.min() == y.max():
+        return 0.0
+
+    def std(a):
+        return (a - a.mean()) / a.std() if not _is_constant(a) else np.zeros_like(a)
+
+    def nll(X):
+        def fun(b):
+            eta = np.clip(X @ b, -30, 30)
+            return float(np.sum(np.logaddexp(0.0, eta) - y * eta)) + 1e-6 * float(b @ b)
+        res = minimize(fun, np.zeros(X.shape[1]), method="BFGS")
+        return float(res.fun)
+
+    ones = np.ones(len(y))
+    null = nll(np.column_stack([ones]))
+    base = nll(np.column_stack([ones, std(z)]))
+    full = nll(np.column_stack([ones, std(z), std(s)]))
+    if null <= _EPS:
+        return 0.0
+    return float(max(0.0, (base - full) / null))
+
+
+# ---------------------------------------------------- 3c. data-quality / bounds diagnostics
+def max_attainable_tau(faults) -> float:
+    """
+    Largest Kendall tau-b ANY untied score vector could reach against these fault values:
+    sqrt((n0 - n2) / n0) with n0 = n(n-1)/2 pairs and n2 = pairs tied in ``faults``.
+    When fault scores take few distinct values, every correlation is capped below 1 (Chen et al.
+    2020, "bounded correlation"), so compare metrics within a subject and read tau relative to this cap.
+    """
+    (f,) = _as_arrays(faults)
+    n = len(f)
+    if n < 2:
+        return 0.0
+    n0 = n * (n - 1) / 2.0
+    _, counts = np.unique(np.round(f, 12), return_counts=True)
+    n2 = float(np.sum(counts * (counts - 1) / 2.0))
+    return float(math.sqrt(max(0.0, (n0 - n2) / n0)))
+
+
+def fault_resolution(faults) -> Dict[str, float]:
+    """Summary of how informative the fault vector is: distinct values and the tau cap."""
+    (f,) = _as_arrays(faults)
+    return {"n_suites": float(len(f)),
+            "distinct_values": float(len(np.unique(np.round(f, 12)))),
+            "max_attainable_tau": max_attainable_tau(f)}
+
+
+# ---------------------------------------------- 3d. metamorphic-testing style measures
+def fix_location_overlap(covered_by_bug, fix_lines_by_bug) -> float:
+    """
+    Fraction of bugs whose fix location is touched by the metric's measured code - the main
+    validity check of *Metamorphic Coverage* (Ba, Jiang & Rigger; 50 of 64 bugs).
+    Both arguments map bug id -> collection of code locations (e.g. ``"file.c:123"``).
+    Bugs without a recorded fix location are ignored.
+    """
+    ids = [b for b, lines in fix_lines_by_bug.items() if len(lines) > 0]
+    if not ids:
+        return 0.0
+    hit = sum(1 for b in ids if set(covered_by_bug.get(b, ())) & set(fix_lines_by_bug[b]))
+    return float(hit / len(ids))
+
+
+def normalized_effectiveness(killed, covered) -> float:
+    """
+    Inozemtseva & Holmes (ICSE 2014) normalised effectiveness: mutants killed divided by mutants
+    the suite *covers* (depth rather than breadth). 0 if nothing is covered.
+    """
+    covered = float(covered)
+    return float(killed) / covered if covered > 0 else 0.0
+
+
 # ------------------------------------------- 5. comparing two metrics / many hypotheses
 def paired_delta_tau(
     scores, baseline_scores, faults, n_boot: int = 500, seed: int = 2026
@@ -355,6 +497,16 @@ META_METRICS: Dict[str, MetaMetric] = {
         MetaMetric("fixed_size_kendall", "size_control",
                    lambda s, f, z: fixed_size_kendall(s, f, _need_sizes(z)), True, needs_sizes=True,
                    description="Kendall tau inside equal-size groups, averaged"),
+        MetaMetric("incremental_r2", "size_control",
+                   lambda s, f, z: incremental_r2(s, f, _need_sizes(z)), True, needs_sizes=True,
+                   description="Extra R2 of the metric over suite size alone (regression view)"),
+        MetaMetric("logistic_gain", "size_control",
+                   lambda s, f, z: logistic_gain(s, f, _need_sizes(z)), True, needs_sizes=True,
+                   description="McFadden R2 gain of the score over size, for 'detected a fault'"),
+        MetaMetric("point_biserial", "binary_outcome", lambda s, f, z: point_biserial(s, f), True,
+                   description="Pearson between score and 'detected a fault' (Just et al. 2014)"),
+        MetaMetric("rank_biserial", "binary_outcome", lambda s, f, z: rank_biserial(s, f), True,
+                   description="2*AUC-1 between score and 'detected a fault' (Just et al. 2014)"),
         MetaMetric("concordance_ratio", "decision", lambda s, f, z: concordance_ratio(s, f), True,
                    description="P(better score -> not worse faults)"),
         MetaMetric("a12_median_split", "decision", lambda s, f, z: a12_median_split(s, f), True,

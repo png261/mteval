@@ -4,21 +4,21 @@ Source: `suite_level_meta_evaluation.json` (13 subjects, 1300 suites, 12 adequac
 
 ## 1. Data caveats (read first)
 
-| subject | suites | distinct sizes | distinct real-defect values | tau(size, real-defect) | tau(size, mutation) |
-|---|---:|---:|---:|---:|---:|
-| tcas | 100 | 2 | 12 | +0.43 | +0.43 |
-| replace | 100 | 2 | 2 | +0.27 | +0.27 |
-| schedule | 100 | 2 | 7 | +0.43 | +0.44 |
-| schedule2 | 100 | 2 | 11 | +0.33 | +0.30 |
-| totinfo | 100 | 2 | 24 | +0.34 | +0.36 |
-| print_tokens2 | 100 | 2 | 6 | +0.26 | +0.26 |
-| grep | 100 | 2 | 2 | +0.26 | +0.20 |
-| tvm | 100 | 2 | 2 | +0.42 | +0.71 |
-| duckdb | 100 | 2 | 1 | +0.00 | +0.55 |
-| z3 | 100 | 2 | 2 | +0.18 | +0.66 |
-| cvc4 | 100 | 2 | 2 | +0.35 | +0.55 |
-| postgres | 100 | 2 | 2 | +0.19 | +0.57 |
-| sqlite | 100 | 2 | 2 | -0.10 | +0.59 |
+| subject | suites | distinct sizes | distinct real-defect values | max attainable tau (real-defect) | max attainable tau (mutation) | tau(size, real-defect) | tau(size, mutation) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tcas | 100 | 2 | 12 | 0.94 | 0.94 | +0.43 | +0.43 |
+| replace | 100 | 2 | 2 | 0.69 | 0.69 | +0.27 | +0.27 |
+| schedule | 100 | 2 | 7 | 0.74 | 0.75 | +0.43 | +0.44 |
+| schedule2 | 100 | 2 | 11 | 0.95 | 0.96 | +0.33 | +0.30 |
+| totinfo | 100 | 2 | 24 | 0.97 | 0.99 | +0.34 | +0.36 |
+| print_tokens2 | 100 | 2 | 6 | 0.90 | 0.90 | +0.26 | +0.26 |
+| grep | 100 | 2 | 2 | 0.71 | 0.74 | +0.26 | +0.20 |
+| tvm | 100 | 2 | 2 | 0.51 | 0.98 | +0.42 | +0.71 |
+| duckdb | 100 | 2 | 1 | 0.00 | 0.99 | +0.00 | +0.55 |
+| z3 | 100 | 2 | 2 | 0.24 | 0.99 | +0.18 | +0.66 |
+| cvc4 | 100 | 2 | 2 | 0.69 | 0.98 | +0.35 | +0.55 |
+| postgres | 100 | 2 | 2 | 0.53 | 1.00 | +0.19 | +0.57 |
+| sqlite | 100 | 2 | 2 | 0.14 | 0.98 | -0.10 | +0.59 |
 
 ## 2. Sanity check: does the meta-metric push the junk baseline `C_random` down?
 
@@ -26,8 +26,10 @@ Over 26 (subject x target) cases, ranking 12 adequacy metrics. Want: mean rank h
 
 | meta-metric | mean rank of C_random | % in bottom 3 | % below C_stmt |
 |---|---:|---:|---:|
+| incremental_r2 | 11.3 | 92% | 73% |
 | saturation_rate | 11.0 | 100% | 0% |
 | false_security_rate | 10.6 | 96% | 0% |
+| logistic_gain | 9.2 | 62% | 65% |
 | fixed_size_kendall | 9.2 | 69% | 54% |
 | partial_spearman | 9.1 | 65% | 54% |
 | false_alarm_rate | 9.0 | 58% | 38% |
@@ -35,10 +37,12 @@ Over 26 (subject x target) cases, ranking 12 adequacy metrics. Want: mean rank h
 | mutual_info | 6.3 | 27% | 38% |
 | top10_precision | 5.3 | 27% | 38% |
 | selection_regret | 5.0 | 31% | 35% |
+| rank_biserial | 3.7 | 15% | 23% |
 | a12_median_split | 3.5 | 4% | 38% |
 | distance_corr | 3.4 | 8% | 31% |
 | auc_roc | 3.2 | 8% | 31% |
 | spearman_rho | 3.1 | 4% | 31% |
+| point_biserial | 2.9 | 12% | 12% |
 | concordance_ratio | 2.9 | 8% | 27% |
 | pearson_r | 2.8 | 4% | 19% |
 | kendall_tau | 2.6 | 4% | 27% |
@@ -49,22 +53,26 @@ Mean Kendall tau between the rankings of the 12 adequacy metrics induced by two 
 
 | meta-metric | mean agreement with others | agreement with partial_kendall | agreement with kendall_tau |
 |---|---:|---:|---:|
-| kendall_tau | 0.49 | 0.51 | 0.96 |
-| spearman_rho | 0.50 | 0.54 | 0.89 |
-| pearson_r | 0.43 | 0.39 | 0.74 |
-| distance_corr | 0.32 | 0.20 | 0.45 |
-| mutual_info | 0.24 | 0.18 | 0.26 |
-| partial_spearman | 0.37 | 0.84 | 0.49 |
-| partial_kendall | 0.37 | 0.96 | 0.51 |
-| fixed_size_kendall | 0.37 | 0.76 | 0.53 |
-| concordance_ratio | 0.42 | 0.38 | 0.78 |
-| a12_median_split | 0.45 | 0.47 | 0.75 |
-| auc_roc | 0.45 | 0.46 | 0.78 |
-| top10_precision | 0.33 | 0.34 | 0.50 |
-| selection_regret | 0.22 | 0.22 | 0.36 |
-| false_security_rate | 0.03 | 0.04 | 0.06 |
+| kendall_tau | 0.46 | 0.51 | 0.96 |
+| spearman_rho | 0.48 | 0.54 | 0.89 |
+| pearson_r | 0.42 | 0.39 | 0.74 |
+| distance_corr | 0.34 | 0.20 | 0.45 |
+| mutual_info | 0.26 | 0.18 | 0.26 |
+| partial_spearman | 0.36 | 0.84 | 0.49 |
+| partial_kendall | 0.35 | 0.96 | 0.51 |
+| fixed_size_kendall | 0.35 | 0.76 | 0.53 |
+| incremental_r2 | 0.15 | 0.24 | 0.09 |
+| logistic_gain | 0.13 | 0.09 | 0.04 |
+| point_biserial | 0.38 | 0.31 | 0.63 |
+| rank_biserial | 0.42 | 0.47 | 0.68 |
+| concordance_ratio | 0.41 | 0.38 | 0.78 |
+| a12_median_split | 0.42 | 0.47 | 0.75 |
+| auc_roc | 0.44 | 0.46 | 0.78 |
+| top10_precision | 0.31 | 0.34 | 0.50 |
+| selection_regret | 0.21 | 0.22 | 0.36 |
+| false_security_rate | 0.02 | 0.04 | 0.06 |
 | saturation_rate | 0.00 | 0.00 | 0.00 |
-| false_alarm_rate | 0.12 | 0.29 | 0.23 |
+| false_alarm_rate | 0.09 | 0.29 | 0.23 |
 
 ## 4. Pooled tau per adequacy metric (DerSimonian-Laird over 13 subjects, target = real defects)
 
@@ -82,6 +90,40 @@ Mean Kendall tau between the rankings of the 12 adequacy metrics induced by two 
 | C_random | +0.262 | -0.000 | +0.000 | 0% |
 | C_diff_entropy | +0.038 | -0.001 | -0.011 | 0% |
 | C_gain | +0.034 | -0.004 | -0.011 | 0% |
+
+## 4b. Same, target = mutation score (all 13 subjects; fault vector is well resolved)
+
+| adequacy metric | raw Kendall tau | size-controlled (partial) | fixed-size | I2 (partial) |
+|---|---:|---:|---:|---:|
+| C_branch | +0.383 | +0.249 | +0.258 | 93% |
+| C_stmt | +0.374 | +0.245 | +0.261 | 93% |
+| D_info | +0.230 | +0.203 | +0.229 | 88% |
+| C_common | +0.289 | +0.154 | +0.161 | 84% |
+| C_pair | +0.289 | +0.154 | +0.161 | 84% |
+| C_diff | +0.229 | +0.109 | +0.122 | 87% |
+| C_hit_diff | +0.229 | +0.109 | +0.122 | 87% |
+| A_comp | +0.223 | +0.106 | +0.118 | 88% |
+| D_dist | +0.077 | +0.103 | +0.120 | 59% |
+| C_gain | +0.219 | +0.102 | +0.108 | 81% |
+| C_diff_entropy | +0.218 | +0.102 | +0.111 | 88% |
+| C_random | +0.468 | -0.000 | +0.000 | 0% |
+
+## 4c. Target = real defects, only subjects whose max attainable tau >= 0.5 (10 of 13: tcas, replace, schedule, schedule2, totinfo, print_tokens2, grep, tvm, cvc4, postgres)
+
+| adequacy metric | raw Kendall tau | size-controlled (partial) | fixed-size | mean incremental R2 |
+|---|---:|---:|---:|---:|
+| C_stmt | +0.217 | +0.146 | +0.144 | 0.085 |
+| C_branch | +0.220 | +0.145 | +0.145 | 0.087 |
+| C_common | +0.213 | +0.137 | +0.139 | 0.084 |
+| C_pair | +0.213 | +0.137 | +0.139 | 0.084 |
+| D_info | +0.138 | +0.116 | +0.118 | 0.079 |
+| D_dist | +0.024 | +0.046 | +0.052 | 0.029 |
+| C_diff | +0.069 | +0.015 | +0.010 | 0.004 |
+| C_hit_diff | +0.069 | +0.015 | +0.010 | 0.004 |
+| A_comp | +0.061 | +0.010 | +0.004 | 0.006 |
+| C_diff_entropy | +0.053 | +0.005 | -0.005 | 0.007 |
+| C_random | +0.329 | -0.000 | +0.000 | 0.000 |
+| C_gain | +0.046 | -0.001 | -0.007 | 0.003 |
 
 ## 5. Delta-tau vs C_stmt on real defects (Holm-adjusted p < 0.05 counted over 13 subjects)
 
