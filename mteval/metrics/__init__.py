@@ -10,7 +10,14 @@ from mteval.metrics.base import (
     METRIC_REGISTRY
 )
 # Import all implementations so decorator registers them
+from mteval.metrics import coverage, metamorphic_coverage, kmr, exec_distance
 from mteval.metrics.coverage import StatementCoverage, BranchCoverage, FunctionCoverage
+from mteval.metrics.metamorphic_coverage import (
+    MetamorphicLineCoverage,
+    MetamorphicBranchCoverage,
+    MetamorphicFunctionCoverage,
+)
+from mteval.metrics.kmr import KMRAdequacy, KMRCoverage
 from mteval.metrics.differential import DifferentialCoverage, PairCoverage, SubsumptionCoverage
 from mteval.metrics.diversity import (
     ExecutionDiversity,
@@ -25,6 +32,20 @@ from mteval.metrics.baselines import (
     HitCountDifferentialMetric,
     RandomBaselineMetric,
 )
+# Mutation & fault-detection criteria (MT-aware mutation score, MR diversity, MR FDR)
+from mteval.metrics.mutation import (
+    MTMutationScore,
+    MTMutationScoreWithCrashes,
+    RelativeMTMutationScore,
+    MinimalMTMutationScore,
+    mutant_kill_report,
+)
+from mteval.metrics.mr_diversity import MRDiversity, mut_model, mr_diversity_matrix, mr_diversity_scores
+from mteval.metrics.fault_detection import (
+    MRFaultDetectionRate,
+    PairFaultDetectionRate,
+    mr_fault_detection_rates,
+)
 
 __all__ = [
     "BaseAdequacyMetric",
@@ -35,6 +56,11 @@ __all__ = [
     "StatementCoverage",
     "BranchCoverage",
     "FunctionCoverage",
+    "MetamorphicLineCoverage",
+    "MetamorphicBranchCoverage",
+    "MetamorphicFunctionCoverage",
+    "KMRAdequacy",
+    "KMRCoverage",
     "DifferentialCoverage",
     "PairCoverage",
     "SubsumptionCoverage",
@@ -47,4 +73,16 @@ __all__ = [
     "CommonPathMetric",
     "HitCountDifferentialMetric",
     "RandomBaselineMetric",
+    "MTMutationScore",
+    "MTMutationScoreWithCrashes",
+    "RelativeMTMutationScore",
+    "MinimalMTMutationScore",
+    "mutant_kill_report",
+    "MRDiversity",
+    "mut_model",
+    "mr_diversity_matrix",
+    "mr_diversity_scores",
+    "MRFaultDetectionRate",
+    "PairFaultDetectionRate",
+    "mr_fault_detection_rates",
 ]
