@@ -1,6 +1,17 @@
 """
 Distance-based execution-difference metrics.
 
+Cao, Zhou & Chen, "On the Correlation between the Effectiveness of Metamorphic Relations
+and Dissimilarities of Test Case Executions", QSIC 2013, Sec. II-B/C. Profiles are
+vectors of hit counts per statement (S*) or branch (B*); per-pair distances are not
+normalized; the suite value is the mean over the suite's pairs (the paper's per-MR mean):
+
+    SCMD / BCMD : sum_i |x_i - x'_i| with x_i in {0,1} (covered or not)
+    SFMD / BFMD : sum_i |x_i - x'_i| on raw hit counts
+    SFHD / BFHD : sum_i [x_i != x'_i] on raw hit counts
+
+The ED_* metrics below are this project's own normalized variants (NOT defined by Cao et al.):
+
 For every MG i, a distance d_i ∈ [0, 1] between the source execution and the
 follow-up execution is computed; the suite score is the mean (ED_*) or the
 max (ED_*_max) of d_i over the suite. Pool-level distances are computed once
@@ -16,8 +27,7 @@ and cached in the telemetry dict, so repeated suite sampling is cheap.
 Unlike ``D_dist`` (distance *between different tests* = suite diversity), these
 measure how differently the two executions of the *same* MR pair behave.
 
-Edit distance uses ``rapidfuzz`` if installed (fast C implementation), else a
-vectorized NumPy DP. Traces longer than ``telemetry.get("trace_max_len", 20000)``
+Edit distance uses ``rapidfuzz``. Traces longer than ``telemetry.get("trace_max_len", 20000)``
 are first run-length compressed, then truncated with a warning.
 """
 
@@ -28,10 +38,7 @@ import numpy as np
 from mteval.metrics._arms import _warn_once, cache, raw_array, split_arms, take_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 
-try:  # optional fast path
-    from rapidfuzz.distance import Levenshtein as _rf_lev
-except Exception:  # pragma: no cover
-    _rf_lev = None
+from rapidfuzz.distance import Levenshtein as _rf_lev
 
 
 # ----------------------------------------------------------------- pair distances
@@ -63,24 +70,24 @@ def cosine_distance(src: np.ndarray, fol: np.ndarray) -> np.ndarray:
 
 
 def levenshtein(s: Sequence[int], f: Sequence[int]) -> int:
-    """Edit distance between two int sequences (insert/delete/substitute cost 1)."""
-    s, f = np.asarray(s), np.asarray(f)
-    n, m = len(s), len(f)
-    if n == 0 or m == 0:
-        return int(max(n, m))
-    if _rf_lev is not None:
-        return int(_rf_lev.distance(s.tolist(), f.tolist()))
-    if n < m:  # keep the DP row as the shorter sequence
-        s, f, n, m = f, s, m, n
-    j = np.arange(m + 1)
-    prev = j.astype(np.int64)
-    for i in range(1, n + 1):
-        t = np.empty(m + 1, dtype=np.int64)
-        t[0] = i
-        t[1:] = np.minimum(prev[1:] + 1, prev[:-1] + (f != s[i - 1]))
-        # insertion chain: cur[j] = min_{l<=j} t[l] + (j - l)
-        prev = np.minimum.accumulate(t - j) + j
-    return int(prev[-1])
+    """Edit distance between two int sequences (insert/delete/substitute cost 1), via rapidfuzz."""
+    return int(_rf_lev.distance(list(s), list(f)))
+
+
+# ------------------------------------------------ Cao et al. (QSIC 2013) distances
+def cmd_distance(src: np.ndarray, fol: np.ndarray) -> np.ndarray:
+    """Coverage Manhattan distance: number of elements covered by exactly one execution."""
+    return np.sum((src > 0) != (fol > 0), axis=1).astype(float)
+
+
+def fmd_distance(src: np.ndarray, fol: np.ndarray) -> np.ndarray:
+    """Frequency Manhattan distance on raw hit counts."""
+    return np.abs(src.astype(np.int64) - fol.astype(np.int64)).sum(axis=1).astype(float)
+
+
+def fhd_distance(src: np.ndarray, fol: np.ndarray) -> np.ndarray:
+    """Frequency Hamming distance: number of elements whose hit counts differ."""
+    return np.sum(src != fol, axis=1).astype(float)
 
 
 def _rle(seq: np.ndarray) -> np.ndarray:
@@ -107,6 +114,9 @@ _VECTOR_DISTANCES = {
     "jaccard": jaccard_distance,
     "weighted": weighted_jaccard_distance,
     "cosine": cosine_distance,
+    "cmd": cmd_distance,
+    "fmd": fmd_distance,
+    "fhd": fhd_distance,
 }
 
 
@@ -168,3 +178,16 @@ def _register_variants():
 
 
 _register_variants()
+
+
+def _register_cao():
+    for prefix, key in (("S", "lines"), ("B", "branches")):
+        for kind in ("cmd", "fmd", "fhd"):
+            name = f"{prefix}{kind.upper()}"
+            cls = type(name, (_EDBase,), {
+                "kind": kind, "key": key, "agg": "mean",
+                "__doc__": f"Cao et al. (QSIC 2013) {name}: mean over the suite's MGs"})
+            globals()[name] = register_metric(name, category="exec_distance_cao")(cls)
+
+
+_register_cao()

@@ -94,6 +94,19 @@ def test_concordance_ratio_hand_computed():
     # strictly-better pairs (A,B): (2,1) f 3>=1 ok, (3,1) f 2>=1 ok, (3,2) f 2>=3 no -> 2/3
     assert mm.concordance_ratio(s, f) == pytest.approx(2 / 3)
     assert mm.concordance_ratio(np.ones(5), np.arange(5.0)) == 0.5
+    # tied faults count half: an uninformative metric stays at chance level
+    assert mm.concordance_ratio(np.arange(4.0), np.zeros(4)) == 0.5
+    rng = np.random.default_rng(0)
+    null = [mm.concordance_ratio(rng.random(60), rng.integers(0, 3, 60) / 2) for _ in range(200)]
+    assert abs(np.mean(null) - 0.5) < 0.02
+
+
+def test_kendall_by_size_reports_each_group():
+    s = np.r_[np.arange(5.0), np.arange(5.0)]
+    f = np.r_[np.arange(5.0), -np.arange(5.0)]
+    z = np.r_[np.ones(5), 2 * np.ones(5)]
+    assert mm.kendall_by_size(s, f, z) == {1.0: pytest.approx(1.0), 2.0: pytest.approx(-1.0)}
+    assert mm.fixed_size_kendall(s, f, z) == pytest.approx(0.0)
 
 
 def test_a12_hand_computed():
@@ -152,7 +165,10 @@ def test_false_alarm_rate():
 
 def test_coefficient_of_variation():
     assert mm.coefficient_of_variation(np.array([2.0, 2.0])) == 0.0
-    assert mm.coefficient_of_variation(np.array([1.0, 3.0])) == pytest.approx(0.5)
+    assert mm.coefficient_of_variation(np.array([1.0, 3.0])) == pytest.approx(np.sqrt(2) / 2)  # ddof=1
+    # Ba et al. Table 4 -> Table 5 (MC, TVM): CV 0.31
+    assert mm.coefficient_of_variation(np.array([3.27, 5.08])) == pytest.approx(0.31, abs=0.005)
+    assert mm.coefficient_of_variation(np.array([4.0])) == 0.0
     assert mm.coefficient_of_variation(np.zeros(3)) == 0.0
 
 

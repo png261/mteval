@@ -33,8 +33,11 @@ import numpy as np
 PathOrPaths = Union[str, Sequence[str]]
 
 
-def parse_gcovr_json(path: str) -> Dict[str, Dict[Tuple, int]]:
-    """One gcovr JSON report -> {'lines': {key: count}, 'branches': ..., 'functions': ...}."""
+def parse_gcovr_json(path: str, exclude_throw: bool = False) -> Dict[str, Dict[Tuple, int]]:
+    """One gcovr JSON report -> {'lines': {key: count}, 'branches': ..., 'functions': ...}.
+
+    Exception (throw) branches are kept by default, as in the Metamorphic Coverage artifact
+    (it never passes --exclude-throw-branches); set exclude_throw=True to drop them."""
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
     out = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
@@ -46,7 +49,7 @@ def parse_gcovr_json(path: str) -> Dict[str, Dict[Tuple, int]]:
             no = ln["line_number"]
             out["lines"][(fname, no)] += int(ln.get("count", 0))
             for bi, br in enumerate(ln.get("branches", [])):
-                if br.get("throw"):
+                if exclude_throw and br.get("throw"):
                     continue
                 bkey = (fname, no, br.get("blockno", 0), br.get("branchno", bi))
                 out["branches"][bkey] += int(br.get("count", 0))
@@ -57,23 +60,24 @@ def parse_gcovr_json(path: str) -> Dict[str, Dict[Tuple, int]]:
     return out
 
 
-def _merge(paths: PathOrPaths, cache: Dict[str, Dict]) -> Dict[str, Dict[Tuple, int]]:
+def _merge(paths: PathOrPaths, cache: Dict[str, Dict], exclude_throw: bool = False) -> Dict[str, Dict[Tuple, int]]:
     paths = [paths] if isinstance(paths, str) else list(paths)
     merged = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
     for p in paths:
         if p not in cache:
-            cache[p] = parse_gcovr_json(p)
+            cache[p] = parse_gcovr_json(p, exclude_throw)
         for g, d in cache[p].items():
             for k, v in d.items():
                 merged[g][k] += v
     return merged
 
 
-def build_telemetry(pairs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+def build_telemetry(pairs: Sequence[Dict[str, Any]], exclude_throw: bool = False) -> Dict[str, Any]:
     """pairs: dicts with 'source', 'followup' (path or list of paths), 'mr_id',
     optional 'source_id' and 'evaluated' (bool, default True)."""
     cache: Dict[str, Dict] = {}
-    sides: List[Tuple[Dict, Dict]] = [(_merge(p["source"], cache), _merge(p["followup"], cache))
+    sides: List[Tuple[Dict, Dict]] = [(_merge(p["source"], cache, exclude_throw),
+                                       _merge(p["followup"], cache, exclude_throw))
                                       for p in pairs]
     telemetry: Dict[str, Any] = {}
     for g in ("lines", "branches", "functions"):

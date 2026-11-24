@@ -2,14 +2,16 @@
 MR fault detection rate / effectiveness measured with mutants.
 
 Two standard views of MR effectiveness in the MT literature:
-  - Fault detection ratio of an MR: fraction of (valid) faulty versions it detects,
-    e.g. Liu, Kuo, Towey, Chen. "How Effectively Does Metamorphic Testing Alleviate the
-    Oracle Problem?". TSE 40(1), 2014.
+  - Fault-detection effectiveness of an MR: number of (valid) mutants it kills OR crashes,
+    Liu, Kuo, Towey, Chen. "How Effectively Does Metamorphic Testing Alleviate the Oracle
+    Problem?". TSE 40(1), 2014 ("Both crashing and killing implied the detection of faults",
+    Sec. V-B). Here it is divided by |M| to give a rate in [0, 1].
   - Failure-revealing rate of the MR's test cases: fraction of its test cases that reveal
     a given fault, the per-test-case effectiveness used by Chen et al. (JIISIC 2004) and
     Asrafi, Liu, Kuo (SSIRI 2011) when comparing MRs.
 
-Mutants act as the faulty versions; detection uses ``kill_matrix`` (MR violated).
+Mutants act as the faulty versions. MR_FDR follows Liu et al. and counts crashes /
+timeouts (``crash_matrix``) as detections; MR_FDR_mr counts MR violations only.
 """
 from typing import Any, Dict, Optional
 
@@ -58,16 +60,26 @@ def mr_fault_detection_rates(
 @register_metric("MR_FDR", category="fault_detection")
 class MRFaultDetectionRate(BaseAdequacyMetric):
     """
-    Mean per-MR fault detection ratio over the MRs used by the suite (each MR judged only on
-    its own pairs in the suite). Unlike MS_mt, which unions all pairs, this rewards suites
+    Mean per-MR fault detection rate over the MRs used by the suite (each MR judged only on
+    its own pairs in the suite). A mutant counts as detected when it is killed or crashed,
+    as in Liu et al. (TSE 2014). Unlike MS_mt, which unions all pairs, this rewards suites
     whose individual MRs are each effective.
     """
 
+    include_crashes = True
+
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        rates = mr_fault_detection_rates(telemetry, suite_indices)
+        rates = mr_fault_detection_rates(telemetry, suite_indices, self.include_crashes)
         if not rates:
             return 0.0
         return float(np.mean([v["fdr"] for v in rates.values()]))
+
+
+@register_metric("MR_FDR_mr", category="fault_detection")
+class MRFaultDetectionRateViolationsOnly(MRFaultDetectionRate):
+    """MR_FDR counting MR violations only (crashes / timeouts ignored)."""
+
+    include_crashes = False
 
 
 @register_metric("FDR_pair", category="fault_detection")

@@ -35,7 +35,8 @@ dependencies = [
     "numpy>=1.24.0",
     "scipy>=1.10.0",
     "statsmodels>=0.14.0",
-    "httpx>=0.25.0"
+    "httpx>=0.25.0",
+    "rapidfuzz>=3.0.0"
 ]
 
 [project.optional-dependencies]
