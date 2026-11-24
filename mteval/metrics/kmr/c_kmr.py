@@ -23,5 +23,5 @@ for _g in GRANULARITY_KEYS:
     for _k in (1, 2, 3):
         _name = f"C_kMR{_k}_{_g}"
         globals()[_name] = register_metric(_name, category="metamorphic_kmr")(
-            type(_name, (KMRCoverage,), {"k": _k, "granularity": _g,
+            type(_name, (KMRCoverage,), {"k": _k, "granularity": _g, "__module__": __name__,
                                          "__doc__": f"k-MR criterion satisfaction, k={_k}, base={_g}"}))

@@ -50,3 +50,6 @@ mteval = "mteval.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["mteval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
