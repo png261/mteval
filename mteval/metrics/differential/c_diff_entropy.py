@@ -1,12 +1,10 @@
-"""
-Sample New Adequacy Metric: Differential Entropy Coverage (C_diff_entropy).
-Demonstrating how third-party researchers plug in a new method into MTEval.
-"""
+"""Novel Proposed Metric: Differential Entropy Coverage (C_diff_entropy)."""
 
 from typing import Dict, Any
 import numpy as np
-from mteval.metrics._arms import flatten_rows
+from mteval.metrics._common import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+
 
 @register_metric("C_diff_entropy", category="novel_hybrid")
 class DifferentialEntropyMetric(BaseAdequacyMetric):

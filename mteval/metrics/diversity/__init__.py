@@ -1,0 +1,9 @@
+"""diversity metrics (one module per metric)."""
+
+from mteval.metrics.diversity.a_comp import CompositeAdequacy  # noqa: F401  (registers a_comp)
+from mteval.metrics.diversity.d_dist import DistanceDiversity  # noqa: F401  (registers d_dist)
+from mteval.metrics.diversity.d_exec import ExecutionDiversity  # noqa: F401  (registers d_exec)
+from mteval.metrics.diversity.d_info import InformationDiversity  # noqa: F401  (registers d_info)
+from mteval.metrics.diversity.mr_div import MRDiversity  # noqa: F401  (registers mr_div)
+
+__all__ = ["CompositeAdequacy", "DistanceDiversity", "ExecutionDiversity", "InformationDiversity", "MRDiversity"]

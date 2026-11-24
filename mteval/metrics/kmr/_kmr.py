@@ -25,11 +25,8 @@ source input) and "mr_evaluated" (rows whose MR check did not run are excluded f
 """
 
 from typing import Any, Dict
-
 import numpy as np
-
-from mteval.metrics._arms import GRANULARITY_KEYS, get_arms
-from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.metrics._common import get_arms
 
 
 def kmr_requirement_scores(suite_indices: np.ndarray, telemetry: Dict[str, Any],
@@ -68,49 +65,3 @@ def kmr_requirement_scores(suite_indices: np.ndarray, telemetry: Dict[str, Any],
 
     score_t = np.minimum(n_mr / float(k), 1.0)               # ε(|S_RO(t)| / k)
     return np.max(np.where(cov, score_t[:, None], 0.0), axis=0)
-
-
-class KMRAdequacy(BaseAdequacyMetric):
-    """Graded k-MR adequacy C^k_MT(C_c)."""
-    k = 3
-    granularity = "line"
-
-    def __init__(self, k: int = None, granularity: str = None, **kwargs):
-        super().__init__(**kwargs)
-        if k is not None:
-            self.k = int(k)
-        if granularity is not None:
-            self.granularity = granularity
-
-    def _scores(self, suite_indices, telemetry):
-        return kmr_requirement_scores(suite_indices, telemetry,
-                                      GRANULARITY_KEYS[self.granularity], self.k)
-
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        s = self._scores(suite_indices, telemetry)
-        return float("nan") if s is None or s.size == 0 else float(np.mean(s))
-
-
-class KMRCoverage(KMRAdequacy):
-    """Fraction of requirements for which the k-MR condition holds (K_r = 1).
-
-    Project extension: the paper's criterion (Def. 4) is all-or-nothing, i.e. it holds
-    exactly when this value (or A_kMR) equals 1.0."""
-
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        s = self._scores(suite_indices, telemetry)
-        return float("nan") if s is None or s.size == 0 else float(np.mean(s >= 1.0))
-
-
-def _register_variants():
-    for g in GRANULARITY_KEYS:
-        for k in (1, 2, 3):
-            for base, prefix, doc in ((KMRAdequacy, "A", "adequacy C^k_MT"),
-                                      (KMRCoverage, "C", "criterion satisfaction")):
-                name = f"{prefix}_kMR{k}_{g}"
-                cls = type(name, (base,), {"k": k, "granularity": g,
-                                           "__doc__": f"k-MR {doc}, k={k}, base={g}"})
-                globals()[name] = register_metric(name, category="metamorphic_kmr")(cls)
-
-
-_register_variants()

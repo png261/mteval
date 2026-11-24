@@ -13,12 +13,10 @@ Two standard views of MR effectiveness in the MT literature:
 Mutants act as the faulty versions. MR_FDR follows Liu et al. and counts crashes /
 timeouts (``crash_matrix``) as detections; MR_FDR_mr counts MR violations only.
 """
+
 from typing import Any, Dict, Optional
-
 import numpy as np
-
-from mteval.metrics.base import BaseAdequacyMetric, register_metric
-from mteval.metrics.mutation import detection_matrix, valid_mask
+from mteval.metrics.fault._mutation import detection_matrix, valid_mask
 
 
 def mr_fault_detection_rates(
@@ -55,49 +53,3 @@ def mr_fault_detection_rates(
             "revealing_rate": float(per_mut_rate[killed].mean()) if killed.any() else 0.0,
         }
     return report
-
-
-@register_metric("MR_FDR", category="fault_detection")
-class MRFaultDetectionRate(BaseAdequacyMetric):
-    """
-    Mean per-MR fault detection rate over the MRs used by the suite (each MR judged only on
-    its own pairs in the suite). A mutant counts as detected when it is killed or crashed,
-    as in Liu et al. (TSE 2014). Unlike MS_mt, which unions all pairs, this rewards suites
-    whose individual MRs are each effective.
-    """
-
-    include_crashes = True
-
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        rates = mr_fault_detection_rates(telemetry, suite_indices, self.include_crashes)
-        if not rates:
-            return 0.0
-        return float(np.mean([v["fdr"] for v in rates.values()]))
-
-
-@register_metric("MR_FDR_mr", category="fault_detection")
-class MRFaultDetectionRateViolationsOnly(MRFaultDetectionRate):
-    """MR_FDR counting MR violations only (crashes / timeouts ignored)."""
-
-    include_crashes = False
-
-
-@register_metric("FDR_pair", category="fault_detection")
-class PairFaultDetectionRate(BaseAdequacyMetric):
-    """
-    Pair-level fault detection rate: fraction of (pair, valid mutant) combinations in which
-    the pair reveals the mutant, i.e. the expected share of mutants a randomly chosen pair
-    of the suite detects.
-
-        FDR_pair(T) = (1 / (|T| · |M|)) · Σ_{t ∈ T} |{m ∈ M : t kills m}|
-    """
-
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        det = detection_matrix(telemetry)
-        suite = np.asarray(suite_indices, dtype=int)
-        if det is None or len(suite) == 0:
-            return 0.0
-        det = det[valid_mask(telemetry, det.shape[0])]
-        if det.shape[0] == 0:
-            return 0.0
-        return float(det[:, suite].mean())

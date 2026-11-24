@@ -4,9 +4,8 @@ import json
 import numpy as np
 import pytest
 
-import mteval.metrics._arms as arms
+import mteval.metrics._common as arms
 from mteval.metrics import get_metric
-from mteval.metrics import fault_detection as fd
 from mteval.mutation.oracles import make_numeric_close
 from mteval.telemetry.gcovr_adapter import build_telemetry
 

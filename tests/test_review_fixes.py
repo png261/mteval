@@ -11,7 +11,7 @@ import httpx
 import numpy as np
 import pytest
 
-import mteval.metrics._arms as arms
+import mteval.metrics._common as arms
 from mteval.metrics import get_metric
 
 

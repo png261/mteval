@@ -17,11 +17,9 @@ Note: the legacy ``C_diff`` metric computes the same quantity on
 """
 
 from typing import Any, Dict
-
 import numpy as np
-
-from mteval.metrics._arms import get_arms
-from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.metrics._common import get_arms
+from mteval.metrics.base import BaseAdequacyMetric
 
 
 def mc_mask(suite_indices: np.ndarray, telemetry: Dict[str, Any], key: str):
@@ -35,7 +33,7 @@ def mc_mask(suite_indices: np.ndarray, telemetry: Dict[str, Any], key: str):
     return np.any((src > 0) ^ (fol > 0), axis=0)
 
 
-class _MCBase(BaseAdequacyMetric):
+class MCBase(BaseAdequacyMetric):
     key = "lines"
 
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
@@ -48,22 +46,3 @@ class _MCBase(BaseAdequacyMetric):
         """|MC(T)| as an absolute count (the paper's set-valued form)."""
         mask = mc_mask(suite_indices, telemetry, self.key)
         return 0 if mask is None else int(mask.sum())
-
-
-@register_metric("MC", category="metamorphic")
-@register_metric("MC_line", category="metamorphic")
-class MetamorphicLineCoverage(_MCBase):
-    """MC over lines (paper default)."""
-    key = "lines"
-
-
-@register_metric("MC_branch", category="metamorphic")
-class MetamorphicBranchCoverage(_MCBase):
-    """MC over branch outcomes."""
-    key = "branches"
-
-
-@register_metric("MC_func", category="metamorphic")
-class MetamorphicFunctionCoverage(_MCBase):
-    """MC over functions."""
-    key = "functions"
