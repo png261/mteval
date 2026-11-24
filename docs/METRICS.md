@@ -99,32 +99,31 @@ To benchmark novel criteria against the full spectrum of prior art (Ba et al., I
 
 ---
 
-### 5. State-of-the-Art Criteria from the Literature
+### 5. Mutation & Fault-Detection Criteria (MT-aware)
 
-All criteria below are computed from the same `elements` telemetry (per-pair source / follow-up coverage). Here $A = Cov(t_{\text{src}})$ and $B = Cov(t_{\text{fol}})$ for a pair $t$, and $N$ is the number of instrumented entities.
+A mutant $m$ is **killed** by pair $t$ when running $t$ on $m$ violates the MR of $t$ (`kill_matrix`). Crashes and timeouts are kept separately (`crash_matrix`). `Subject` builds both matrices from `mutants_all.json` / `mutants.json` (fields `kills`, `crashes`, `timeouts`), plus `mutant_valid`, `minimal_mask` (from `mutant_subsumption.json`) and per-pair `mr_ids` (from `pairs.json`). $M$ denotes the valid mutants and $P_r$ the pairs of MR $r$.
 
-| Identifier | Source | Module |
+| Identifier | Module | Definition |
 |:---|:---|:---|
-| `MC` | Ba, Jiang, Rigger. *Metamorphic Coverage*. ISSTA 2026 ([arXiv:2508.16307](https://arxiv.org/abs/2508.16307)) | `metamorphic_coverage.py` |
-| `ED_manhattan`, `ED_jaccard` | Cao, Zhou, Chen. *On the Correlation between the Effectiveness of MRs and Dissimilarities of Test Case Executions*. QSIC 2013 | `metamorphic_coverage.py` |
-| `C_kmr`, `C_mr` | Fu, Sun, Zhang, Liu. *Test Adequacy for Metamorphic Testing: Criteria, Measurement, and Implication* ([arXiv:2412.20692](https://arxiv.org/abs/2412.20692)) | `mr_coverage.py` |
-| `DDU` (+ `DDU_density`, `DDU_diversity`, `DDU_uniqueness`) | Perez, Abreu, van Deursen. *A Test-suite Diagnosability Metric for Spectrum-based Fault Localization Approaches*. ICSE 2017 | `diagnosability.py` |
-| `TSD_exec` | Feldt, Poulding, Clark, Yoo. *Test Set Diameter: Quantifying the Diversity of Sets of Test Cases*. ICST 2016 | `diameter.py` |
+| `MS_mt` | `mutation.py` | $\lvert\{m \in M : \exists t \in T \text{ violating } MR(t) \text{ on } m\}\rvert / \lvert M\rvert$ |
+| `MS_mt_crash` | `mutation.py` | as `MS_mt`, crashes / timeouts also count as kills |
+| `MS_mt_rel` | `mutation.py` | denominator = mutants killed by the whole pool (excludes likely-equivalent mutants) |
+| `MS_mt_min` | `mutation.py` | over the minimal (subsumption) mutant set, Ammann et al. ICST 2014 |
+| `MR_div` | `mr_diversity.py` | mean MUT-model diversity over pairs of MRs used in $T$ (Xie et al., SQJ 2024) |
+| `MR_FDR` | `fault_detection.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills } m\}\rvert / \lvert M\rvert$ |
+| `FDR_pair` | `fault_detection.py` | $\frac{1}{\lvert T\rvert \lvert M\rvert}\sum_{t \in T} \lvert\{m : t \text{ kills } m\}\rvert$ |
 
-- **Metamorphic Coverage ($MC$)**: union of per-pair symmetric differences. Numerically equal to `C_diff`; registered under the paper's name.
-  $$MC(T) = \frac{|\bigcup_{t \in T} (A \,\triangle\, B)|}{N}$$
-- **Execution Manhattan Distance ($ED_{\text{manhattan}}$)**: mean per-pair coverage Manhattan distance. With branch coverage this is Cao et al.'s BCMD, which Ba et al. note equals $|MC(t)|$. It averages over pairs where MC takes the union.
-  $$ED_{\text{manhattan}}(T) = \frac{1}{|T|}\sum_{t \in T} \frac{|A \,\triangle\, B|}{N}$$
-- **Execution Jaccard Distance ($ED_{\text{jaccard}}$)**: mean per-pair Jaccard distance, independent of program size.
-  $$ED_{\text{jaccard}}(T) = \frac{1}{|T|}\sum_{t \in T} \left(1 - \frac{|A \cap B|}{|A \cup B|}\right)$$
-- **k-MR Coverage ($C_{\text{kmr}}$, default $k=2$)**: every entity $r$ is a test requirement; source input $s$ satisfies $r$ if its execution covers $r$; $SRO(s)$ is the set of distinct MRs used with $s$ in the suite.
-  $$C^k_{MT}(T) = \frac{1}{N}\sum_{r} \max_{s \text{ covers } r} \min\left(\frac{|SRO(s)|}{k}, 1\right)$$
-  Needs `telemetry["mr_ids"]` (filled by `Subject` from the `mr` field of `pairs.json`). Source inputs are identified by `telemetry["source_ids"]` (from a `source_id`/`source` field in `pairs.json`); without it every pair is its own source input, so the score is $\min(1/k, 1)$ times source-arm coverage. Use `KMRCoverage(k=...)` for other values of $k$.
-- **MR Coverage ($C_{\text{mr}}$)**: fraction of the subject's MRs used by the suite, $|\{MR(t)\}_{t \in T}| / |S_{MR}|$.
-- **DDU**: on the activity matrix (rows = pairs, entry = entity covered by either arm), $DDU = \rho' \cdot G \cdot U$ with $\rho' = 1 - |1 - 2\rho|$ (normalised density), $G = 1 - \sum_i n_i(n_i-1) / (|T|(|T|-1))$ (Gini-Simpson over identical rows) and $U = |\text{ambiguity groups}| / N$ (distinct columns).
-- **Test Set Diameter ($TSD_{\text{exec}}$)**: multiset NCD (NCD1 form) over packed per-pair execution profiles, $C$ = zlib length.
-  $$TSD(T) = \frac{C(T) - \min_{t} C(t)}{\max_{t} C(T \setminus \{t\})}$$
-  Requires $|T|+1$ compressions; about 10 s for 200 pairs × 100k entities at the default zlib level 1.
+**MUT model / MR diversity.** For every MR $r$ the kill-rate table is $R[r,m] = \lvert\{t \in P_r : t \text{ kills } m\}\rvert / \lvert P_r\rvert$ and the killed set is $K_r = \{m : R[r,m] > 0\}$. Diversity between two MRs is the Jaccard distance $1 - \lvert K_i \cap K_j\rvert / \lvert K_i \cup K_j\rvert$. The exact formula of the (paywalled) MUT Model paper could not be verified; `mut_model()` exposes the table for alternative distances.
+
+**Reports.** `mutant_kill_report()` (killed / crashed / survived per mutant), `mr_fault_detection_rates()` (per-MR `fdr` and `revealing_rate`) and `mr_diversity_scores()` (pairwise MR diversity). `experiments/run_mutation_fault_detection_report.py` writes all of them to JSON.
+
+**Generating kill data with Mull** (`mteval.mutation`):
+1. Build the program with Mull's plugin: `clang -fpass-plugin=<mull-ir-frontend> -g -grecord-command-line prog.c -o prog`.
+2. `discover_mutants(prog)` runs `mull-runner --dry-run --reporters SQLite` and returns the mutants; `read_mull_sqlite()` reads an existing report.
+3. `MRMutantKiller(oracles={...}).run(mutants, pairs)` enables each mutant through its environment variable, runs both inputs of every pair and applies the MR oracle (`equal`, `equal_unordered_lines`, `numeric_close` or a callable). Pairs whose MR already fails on the original program are reported as `invalid_pairs`.
+4. `write_mutation_outputs()` writes `mutants_all.json`, `mutant_subsumption.json` and `mutation_report.json` in the MTEval format.
+
+> These criteria use mutant kills, i.e. the same ground truth meta-metrics compare against. Treat them as the fault-based reference (and as targets for MR selection), not as independent predictors of mutation score.
 
 ---
 

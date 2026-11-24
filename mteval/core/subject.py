@@ -42,46 +42,92 @@ class Subject:
         telemetry_dir = self.path / "telemetry" if (self.path / "telemetry").exists() else self.path
         self.telemetry = load_telemetry(telemetry_dir)
         self._annotate_pairs()
+        self._annotate_mutants()
+
+    def _pool_size(self) -> int:
+        elements = self.telemetry.get("elements")
+        if elements is not None:
+            return len(elements)
+        return len(self.pairs) if isinstance(self.pairs, list) else 0
 
     def _annotate_pairs(self) -> None:
-        """
-        Expose per-pair MR labels (and source-input ids when pairs.json provides them) to
-        metrics as telemetry['mr_ids'] / telemetry['source_ids'], aligned with element indices.
-        """
-        elements = self.telemetry.get("elements")
-        if elements is None or not isinstance(self.pairs, list) or not self.pairs:
+        """Expose the MR label of every pair as telemetry['mr_ids'] (aligned with pair indices)."""
+        n_pool = self._pool_size()
+        if n_pool == 0 or not isinstance(self.pairs, list) or not self.pairs:
             return
-        n_pool = len(elements)
         mr_ids = [None] * n_pool
-        source_ids = [None] * n_pool
         for pos, pair in enumerate(self.pairs):
-            if not isinstance(pair, dict):
+            if not isinstance(pair, dict) or pair.get("mr") is None:
                 continue
             try:
                 idx = int(pair.get("id", pos))
             except (TypeError, ValueError):
                 idx = pos
-            if not 0 <= idx < n_pool:
-                continue
-            if pair.get("mr") is not None:
+            if 0 <= idx < n_pool:
                 mr_ids[idx] = str(pair["mr"])
-            src = pair.get("source_id", pair.get("source"))
-            if src is not None:
-                source_ids[idx] = str(src)
         if all(m is not None for m in mr_ids):
             self.telemetry["mr_ids"] = np.array(mr_ids)
-            n_spec = 0
-            if isinstance(self.mrs, list):
-                n_spec = len(self.mrs)
-            elif isinstance(self.mrs, dict):
-                listed = self.mrs.get("mrs", self.mrs.get("relations"))
-                if isinstance(listed, list):
-                    n_spec = len(listed)
-                else:
-                    n_spec = sum(1 for v in self.mrs.values() if isinstance(v, dict))
-            self.telemetry["n_mrs"] = max(n_spec, len(set(mr_ids)))
-        if all(s is not None for s in source_ids):
-            self.telemetry["source_ids"] = np.array(source_ids)
+
+    def _mutant_records(self) -> List[Dict[str, Any]]:
+        records = list(self.mutants.values()) if isinstance(self.mutants, dict) else list(self.mutants or [])
+        records = [r for r in records if isinstance(r, dict)]
+        # Some subjects keep only counts in mutants_all.json and the kill lists in mutants/NNNN.json.
+        if records and not any("kills" in r or "killing_tests" in r for r in records):
+            per_file = {}
+            mut_dir = self.path / "mutants"
+            if mut_dir.is_dir():
+                for f in sorted(mut_dir.glob("*.json")):
+                    try:
+                        with open(f, "r", encoding="utf-8") as fh:
+                            rec = json.load(fh)
+                    except Exception:
+                        continue
+                    if isinstance(rec, dict) and "kills" in rec:
+                        per_file[rec.get("mid", rec.get("id"))] = rec
+            if per_file:
+                records = [per_file.get(r.get("mid", r.get("id")), r) for r in records]
+        return records
+
+    def _annotate_mutants(self) -> None:
+        """
+        Expose mutation results to metrics:
+          telemetry['kill_matrix']   bool (n_mutants, n_pairs): pair violates its MR on the mutant
+          telemetry['crash_matrix']  bool (n_mutants, n_pairs): pair crashes / times out on the mutant
+          telemetry['mutant_valid']  bool (n_mutants,): mutant compiled and was executed
+          telemetry['mutant_ids']    array (n_mutants,) of mutant identifiers
+          telemetry['minimal_mask']  bool (n_mutants,): mutant is in the minimal (subsumption) set
+        """
+        n_pool = self._pool_size()
+        records = self._mutant_records()
+        if n_pool == 0 or not records:
+            return
+        n_mut = len(records)
+        kill = np.zeros((n_mut, n_pool), dtype=bool)
+        crash = np.zeros((n_mut, n_pool), dtype=bool)
+        valid = np.ones(n_mut, dtype=bool)
+        ids = []
+        for row, rec in enumerate(records):
+            ids.append(str(rec.get("id", rec.get("mid", rec.get("mutant_id", row)))))
+            if str(rec.get("status", "")).lower() in {"nocompile", "invalid", "error", "compile_error"}:
+                valid[row] = False
+            for key, target in (("kills", kill), ("killing_tests", kill), ("crashes", crash), ("timeouts", crash)):
+                for p in rec.get(key, []) or []:
+                    try:
+                        p = int(p)
+                    except (TypeError, ValueError):
+                        continue
+                    if 0 <= p < n_pool:
+                        target[row, p] = True
+        self.telemetry["kill_matrix"] = kill
+        self.telemetry["crash_matrix"] = crash
+        self.telemetry["mutant_valid"] = valid
+        self.telemetry["mutant_ids"] = np.array(ids)
+
+        subsumption = self._load_first_available(["mutant_subsumption.json"], default={})
+        minimal = subsumption.get("minimal_mutants") if isinstance(subsumption, dict) else None
+        if minimal:
+            minimal_ids = {str(m) for m in minimal}
+            self.telemetry["minimal_mask"] = np.array([i in minimal_ids for i in ids], dtype=bool)
 
     def _load_first_available(self, filenames: List[str], default: Any) -> Any:
         for fname in filenames:
