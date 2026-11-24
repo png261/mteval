@@ -52,7 +52,7 @@ def update_manifest_and_audit(subj_dir):
         f.write("\n".join(manifest_lines) + "\n")
     
     sys.path.insert(0, str(REPO_DIR))
-    from mteval.data_loader.quality import audit_dataset
+    from mteval.dataset.quality import audit_dataset
     report = audit_dataset(subj_dir, live_exec_test=True)
     print(f"[{report.certified_level}] {subj_dir.name}: {report.passed_checks}/{report.total_checks} checks passed in {report.duration_s:.2f}s")
     if report.certified_level != "CERTIFIED_GOLD":

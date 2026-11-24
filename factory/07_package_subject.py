@@ -15,7 +15,7 @@ import argparse
 BASE_DIR = Path(__file__).resolve().parent
 REPO_DIR = BASE_DIR.parent
 DEFAULT_DIST_DIR = REPO_DIR / "dist" / "packages"
-CATALOG_PATH = REPO_DIR / "mteval" / "data_loader" / "catalog.json"
+CATALOG_PATH = REPO_DIR / "mteval" / "data" / "catalog.json"
 
 def compute_hashes(file_path: Path):
     h_sha = hashlib.sha256()

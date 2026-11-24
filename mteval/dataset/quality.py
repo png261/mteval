@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import List, NamedTuple
 
 from mteval.data_loader.integrity import compute_sha256, read_manifest, verify_manifest
-from mteval.data_loader.template import REQUIRED_SUBJECT_FILES, REQUIRED_SUBJECT_DIRS
+from mteval.dataset.template import REQUIRED_SUBJECT_FILES, REQUIRED_SUBJECT_DIRS
 
 class AuditCheckResult(NamedTuple):
     check_id: str

@@ -26,7 +26,7 @@ REPO_DIR = Path("/home/png/mteval")
 FACTORY_DIR = REPO_DIR / "factory"
 SUBJECTS_DIR = REPO_DIR / "mteval_dataset" / "subjects"
 DIST_DIR = REPO_DIR / "dist" / "packages"
-CATALOG_PATH = REPO_DIR / "mteval" / "data_loader" / "catalog.json"
+CATALOG_PATH = REPO_DIR / "mteval" / "data" / "catalog.json"
 
 DIST_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -77,7 +77,7 @@ def step3_audit_and_package():
     log("STEP 3: AUDITING 14/14 CHECKS & PACKAGING ATOMIC TARBALLS")
     log("==================================================================")
     sys.path.insert(0, str(REPO_DIR))
-    from mteval.data_loader.quality import audit_dataset
+    from mteval.dataset.quality import audit_dataset
     from mteval.data_loader.integrity import verify_manifest
 
     targets = ["sqlite", "duckdb", "z3", "cvc4", "tvm"]

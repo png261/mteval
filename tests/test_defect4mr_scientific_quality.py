@@ -6,8 +6,8 @@ class TestDefect4MRScientificQuality(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.base_dir = Path(__file__).resolve().parent.parent
-        cls.master_file = cls.base_dir / "mteval" / "data_loader" / "REAL_DEFECTS_49_MASTER.json"
-        cls.catalog_file = cls.base_dir / "mteval" / "data_loader" / "catalog.json"
+        cls.master_file = cls.base_dir / "mteval" / "data" / "REAL_DEFECTS_49_MASTER.json"
+        cls.catalog_file = cls.base_dir / "mteval" / "data" / "catalog.json"
         
         with open(cls.master_file, "r", encoding="utf-8") as f:
             cls.master_data = json.load(f)

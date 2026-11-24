@@ -12,7 +12,7 @@ from mteval.data_loader.cache import get_cache_dir
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_CATALOG_FILE = Path(__file__).resolve().parent / "catalog.json"
+DEFAULT_CATALOG_FILE = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
 
 
 def _read_json(path: Path) -> Optional[Dict[str, Any]]:

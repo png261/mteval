@@ -69,7 +69,7 @@ Pipeline sẽ tự động:
 2. Chuẩn hóa thành định dạng MTEval tiêu chuẩn trong `mteval_dataset/subjects/sqlite/`.
 3. Sinh chữ ký kiểm tra tính toàn vẹn `MANIFEST.sha256`.
 4. Nén thành gói atomic: `dist/packages/sqlite.tar.gz`.
-5. Tự động cập nhật SHA-256, MD5 và kích thước vào `mteval/data_loader/catalog.json`.
+5. Tự động cập nhật SHA-256, MD5 và kích thước vào `mteval/data/catalog.json`.
 
 ### Bước 3: Đồng bộ lên Zenodo (Tùy chọn)
 Nếu muốn tải trực tiếp gói `sqlite.tar.gz` lên Zenodo Deposit:

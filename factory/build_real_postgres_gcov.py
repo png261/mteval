@@ -776,13 +776,13 @@ def generate_pairs_and_trace_gcov(
     dist_dir = repo_dir / "dist" / "packages"
     dist_dir.mkdir(parents=True, exist_ok=True)
     tar_path = dist_dir / "postgres.tar.gz"
-    catalog_path = repo_dir / "mteval" / "data_loader" / "catalog.json"
+    catalog_path = repo_dir / "mteval" / "data" / "catalog.json"
 
     print("\n" + "=" * 80)
     print("STEP 1: AUDITING POSTGRES DATASET QUALITY (14 CHECKS)")
     print("=" * 80)
     sys.path.insert(0, str(repo_dir))
-    from mteval.data_loader.quality import audit_dataset
+    from mteval.dataset.quality import audit_dataset
     rep = audit_dataset(out_dir, live_exec_test=True)
     print(f"[*] Audit Result: {rep.certified_level} ({rep.passed_checks}/{rep.total_checks} passed)")
     for r in rep.results:

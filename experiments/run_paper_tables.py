@@ -72,7 +72,7 @@ def generate_table1_benchmark_census():
 
 def generate_table2_defect4mr_patterns():
     """Generate Table 2: Defect4MR 5 Noether Meta-Patterns Census."""
-    master_file = REPO_ROOT / "mteval" / "data_loader" / "REAL_DEFECTS_49_MASTER.json"
+    master_file = REPO_ROOT / "mteval" / "data" / "REAL_DEFECTS_49_MASTER.json"
     if not master_file.exists():
         return "", ""
 

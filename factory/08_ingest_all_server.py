@@ -17,7 +17,7 @@ from typing import Dict, Any, List
 REPO_DIR = Path(__file__).resolve().parent.parent
 DIST_DIR = REPO_DIR / "dist" / "packages"
 SUBJECTS_OUT = REPO_DIR / "mteval_dataset" / "subjects"
-CATALOG_PATH = REPO_DIR / "mteval" / "data_loader" / "catalog.json"
+CATALOG_PATH = REPO_DIR / "mteval" / "data" / "catalog.json"
 
 SUBJECT_SPECS = {
     "sqlite": {

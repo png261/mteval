@@ -138,7 +138,7 @@ def validate_subject_cli(
     verify_hashes: bool = typer.Option(False, "--verify-hashes", help="Also hash every file listed in MANIFEST.sha256")
 ):
     """Validate a subject against the MTEval Common Dataset Template (Schema v1.2)."""
-    from mteval.data_loader.template import validate_subject_dataset
+    from mteval.dataset.template import validate_subject_dataset
     
     target_path = _resolve_target(target)
     if target_path is None:
@@ -161,7 +161,7 @@ def audit_subject_cli(
     skip_exec: bool = typer.Option(False, "--skip-exec", help="Skip live execution test")
 ):
     """Run the comprehensive 5-Pillar Quality Certification Suite on a dataset."""
-    from mteval.data_loader.quality import audit_dataset
+    from mteval.dataset.quality import audit_dataset
     
     target_path = _resolve_target(target)
     if target_path is None:
@@ -208,7 +208,7 @@ def push_zenodo_cli(
     publish: bool = typer.Option(False, "--publish", help="Publish immediately (irreversible)")
 ):
     """Upload certified benchmark dataset tarball(s) to Zenodo."""
-    from mteval.data_loader.zenodo_uploader import ZenodoUploader
+    from mteval.dataset.zenodo_uploader import ZenodoUploader
     tok = token or os.environ.get("ZENODO_TOKEN")
     if not tok:
         console.print("[bold red][✗] ZENODO_TOKEN not found![/bold red]")
