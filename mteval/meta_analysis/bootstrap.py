@@ -1,9 +1,12 @@
 """
-Paired Bootstrap Confidence Intervals and Holm-Bonferroni correction.
+Paired Bootstrap Confidence Intervals and Holm-Bonferroni correction (SciPy / statsmodels).
 """
 
 from typing import Tuple, List
 import numpy as np
+from scipy import stats
+from statsmodels.stats.multitest import multipletests
+
 
 def paired_bootstrap_ci(
     x: np.ndarray,
@@ -13,44 +16,28 @@ def paired_bootstrap_ci(
     seed: int = 42
 ) -> Tuple[float, float, float]:
     """
-    Compute Paired Bootstrap Confidence Interval for the difference in means (x - y).
-    Returns (observed_diff, ci_lower, ci_upper).
+    Paired percentile-bootstrap confidence interval for the mean difference (x - y)
+    (scipy.stats.bootstrap). Returns (observed_diff, ci_lower, ci_upper).
     """
-    rng = np.random.default_rng(seed)
-    diff = x - y
-    observed = float(np.mean(diff))
-    n = len(diff)
-    if n == 0:
+    diff = np.asarray(x, dtype=float) - np.asarray(y, dtype=float)
+    if diff.size == 0:
         return 0.0, 0.0, 0.0
+    observed = float(np.mean(diff))
+    if np.ptp(diff) == 0.0:  # constant differences: the bootstrap distribution is a point
+        return observed, observed, observed
+    res = stats.bootstrap((diff,), np.mean, n_resamples=n_resamples, confidence_level=ci,
+                          method="percentile", random_state=np.random.default_rng(seed))
+    return observed, float(res.confidence_interval.low), float(res.confidence_interval.high)
 
-    boot_diffs = np.empty(n_resamples)
-    for i in range(n_resamples):
-        sample = rng.choice(diff, size=n, replace=True)
-        boot_diffs[i] = np.mean(sample)
-
-    alpha = (1.0 - ci) / 2.0
-    low = float(np.percentile(boot_diffs, 100.0 * alpha))
-    high = float(np.percentile(boot_diffs, 100.0 * (1.0 - alpha)))
-    return observed, low, high
 
 def holm_bonferroni_correction(p_values: List[float], alpha: float = 0.05) -> List[bool]:
     """
-    Apply Holm-Bonferroni step-down procedure.
-    Returns list of booleans indicating whether each hypothesis is rejected.
+    Holm-Bonferroni step-down procedure (statsmodels.multipletests).
+    Returns, for each hypothesis, whether it is rejected. NaN p-values are never rejected.
     """
-    m = len(p_values)
-    if m == 0:
-        return []
-
-    sorted_indices = np.argsort(p_values)
-    rejected = [False] * m
-
-    for rank, idx in enumerate(sorted_indices):
-        p = p_values[idx]
-        threshold = alpha / (m - rank)
-        if p <= threshold:
-            rejected[idx] = True
-        else:
-            break # Once one fails, all subsequent hypotheses are not rejected
-
-    return rejected
+    p = np.asarray(p_values, dtype=float)
+    rejected = np.zeros(p.shape, dtype=bool)
+    ok = np.isfinite(p)
+    if ok.any():
+        rejected[ok] = multipletests(p[ok], alpha=alpha, method="holm")[0]
+    return [bool(v) for v in rejected]

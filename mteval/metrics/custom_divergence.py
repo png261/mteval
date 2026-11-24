@@ -5,6 +5,7 @@ Demonstrating how third-party researchers plug in a new method into MTEval.
 
 from typing import Dict, Any
 import numpy as np
+from mteval.metrics._arms import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 
 @register_metric("C_diff_entropy", category="novel_hybrid")
@@ -28,8 +29,12 @@ class DifferentialEntropyMetric(BaseAdequacyMetric):
             c_diff = float(np.mean(np.any(diff_hits, axis=0)))
             counts = np.sum(selected, axis=(0, 1))
         else:
-            flat = selected.reshape(len(suite_indices), -1)
-            c_diff = float(np.mean(np.any(flat > 0, axis=0)))
+            flat = flatten_rows(selected)
+            mid = flat.shape[1] // 2
+            if mid == 0:
+                c_diff = float(np.mean(np.any(flat > 0, axis=0)))
+            else:  # pair-split fallback (2 * N), consistent with C_diff
+                c_diff = float(np.mean(np.any(np.bitwise_xor(flat[:, :mid] > 0, flat[:, mid:2 * mid] > 0), axis=0)))
             counts = np.sum(flat, axis=0)
 
         total = float(np.sum(counts))

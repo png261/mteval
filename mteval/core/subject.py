@@ -4,6 +4,7 @@ Benchmark Subject abstraction loading metadata, mutants, real defects, and telem
 
 from pathlib import Path
 import json
+import warnings
 from typing import Dict, Any, List, Optional
 import numpy as np
 
@@ -22,7 +23,10 @@ class Subject:
             self.path = p
             self.subject_id = p.name.lower()
         else:
-            cached_dir = get_subject_dir(subject_path_or_id)
+            try:
+                cached_dir = get_subject_dir(subject_path_or_id)
+            except ValueError as e:  # not a directory and not a valid subject id
+                raise SubjectNotFoundError(f"Subject '{subject_path_or_id}' not found: {e}")
             if not cached_dir.exists():
                 raise SubjectNotFoundError(
                     f"Subject '{subject_path_or_id}' not found at {p} or in cache {cached_dir}."
@@ -37,6 +41,8 @@ class Subject:
         self.mutants = self._load_first_available(["mutants.json", "mutants_all.json"], default=[])
         self.real_defects = self._load_first_available(["real_defects.json", "realbugs.json", "defect.json"], default=[])
         self.pairs = self._load_first_available(["pairs.json"], default=[])
+        if not self.pairs:  # datasets may ship only the line-delimited stream
+            self.pairs = self._load_jsonl("pairs.jsonl")
 
         # Load telemetry
         telemetry_dir = self.path / "telemetry" if (self.path / "telemetry").exists() else self.path
@@ -129,6 +135,17 @@ class Subject:
             minimal_ids = {str(m) for m in minimal}
             self.telemetry["minimal_mask"] = np.array([i in minimal_ids for i in ids], dtype=bool)
 
+    def _load_jsonl(self, filename: str) -> List[Dict[str, Any]]:
+        fpath = self.path / filename
+        if not fpath.exists():
+            return []
+        try:
+            with open(fpath, "r", encoding="utf-8") as f:
+                return [json.loads(line) for line in f if line.strip()]
+        except Exception as e:
+            warnings.warn(f"Ignoring unreadable {fpath}: {e}", RuntimeWarning, stacklevel=2)
+            return []
+
     def _load_first_available(self, filenames: List[str], default: Any) -> Any:
         for fname in filenames:
             fpath = self.path / fname
@@ -136,8 +153,8 @@ class Subject:
                 try:
                     with open(fpath, "r", encoding="utf-8") as f:
                         return json.load(f)
-                except Exception:
-                    pass
+                except Exception as e:  # corrupt file: do not pretend the subject has no such data
+                    warnings.warn(f"Ignoring unreadable {fpath}: {e}", RuntimeWarning, stacklevel=2)
         return default
 
     @property

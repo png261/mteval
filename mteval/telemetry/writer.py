@@ -23,7 +23,8 @@ def save_all_telemetry(
     save_telemetry_array(telemetry_dir / "elements.npz", elements, "elements")
     if outputs is not None:
         save_telemetry_array(telemetry_dir / "outputs.npz", outputs, "outputs")
+    # Key names follow the dataset template (see data_loader/template.py); the reader accepts both.
     if distances is not None:
-        save_telemetry_array(telemetry_dir / "distances.npz", distances, "distances")
+        save_telemetry_array(telemetry_dir / "distances.npz", distances, "coverage_jaccard")
     if spectra is not None:
-        save_telemetry_array(telemetry_dir / "sbfl_spectra.npz", spectra, "spectra")
+        save_telemetry_array(telemetry_dir / "sbfl_spectra.npz", spectra, "realbug_spectra")

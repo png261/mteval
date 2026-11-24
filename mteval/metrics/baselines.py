@@ -6,6 +6,7 @@ and Random Sampling baseline.
 
 from typing import Dict, Any
 import numpy as np
+from mteval.metrics._arms import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 
 @register_metric("followup_gain", category="baseline_metamorphic")
@@ -31,7 +32,7 @@ class FollowupGainMetric(BaseAdequacyMetric):
             covered_gain = np.any(gain_mask, axis=0)
             return float(np.mean(covered_gain))
         else:
-            flat = selected.reshape(len(suite_indices), -1)
+            flat = flatten_rows(selected)
             mid = flat.shape[1] // 2
             if mid == 0:
                 return 0.0
@@ -64,7 +65,7 @@ class CommonPathMetric(BaseAdequacyMetric):
             covered_common = np.any(common_mask, axis=0)
             return float(np.mean(covered_common))
         else:
-            flat = selected.reshape(len(suite_indices), -1)
+            flat = flatten_rows(selected)
             mid = flat.shape[1] // 2
             if mid == 0:
                 return float(np.mean(np.any(flat > 0, axis=0)))
@@ -94,7 +95,7 @@ class HitCountDifferentialMetric(BaseAdequacyMetric):
             covered_freq_diff = np.any(freq_diff, axis=0)
             return float(np.mean(covered_freq_diff))
         else:
-            flat = selected.reshape(len(suite_indices), -1)
+            flat = flatten_rows(selected)
             mid = flat.shape[1] // 2
             if mid == 0:
                 return float(np.mean(np.any(flat > 0, axis=0)))
@@ -107,8 +108,8 @@ class HitCountDifferentialMetric(BaseAdequacyMetric):
 class RandomBaselineMetric(BaseAdequacyMetric):
     """
     Random Sampling Baseline (random_baseline / C_random):
-    Measures the baseline expected coverage under uniform random test selection.
-    Used as an empirical null-hypothesis baseline.
+    The suite size as a fraction of the pool (k / N). It carries no coverage information, so it
+    is a pure suite-size proxy: used as a null baseline to expose size confounding.
     """
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         elements = telemetry.get("elements")

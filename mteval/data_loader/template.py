@@ -3,12 +3,12 @@ MTEval Common Dataset Template Specification (v1.2 Deep-Telemetry).
 Defines the required files, schema contracts, and validation rules that EVERY subject dataset must satisfy.
 """
 
-import os
 import json
-import hashlib
 import numpy as np
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import List, Tuple
+
+from mteval.data_loader.integrity import verify_manifest
 
 SCHEMA_VERSION = "mteval-v1.2-deep-telemetry"
 
@@ -55,10 +55,11 @@ REQUIRED_META_FIELDS = [
     "telemetry_features"
 ]
 
-def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
+def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> Tuple[bool, List[str]]:
     """
     Validates a subject directory against the MTEval Common Dataset Template.
-    Returns (is_valid, list_of_error_messages).
+    Returns (is_valid, list_of_error_messages). With verify_hashes=True every file listed in
+    MANIFEST.sha256 is also hashed (otherwise the manifest is only checked to be non-empty).
     """
     subject_dir = Path(subject_dir)
     errors = []
@@ -98,7 +99,6 @@ def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
         if not isinstance(pairs, list) or len(pairs) == 0:
             errors.append("pairs.json must be a non-empty array of test pairs")
         else:
-            inputs_dir = subject_dir / "inputs"
             n_check = min(len(pairs), 50) # Check first 50 pairs for input file existence
             for p in pairs[:n_check]:
                 if "input_a" not in p or "input_b" not in p:
@@ -120,20 +120,20 @@ def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
             if field not in emeta:
                 errors.append(f"elements_meta.json missing field: '{field}'")
         
-        npz = np.load(subject_dir / "elements.npz")
-        if len(npz.files) == 0:
-            errors.append("elements.npz contains zero array records")
+        with np.load(subject_dir / "elements.npz") as npz:
+            if len(npz.files) == 0:
+                errors.append("elements.npz contains zero array records")
     except Exception as e:
         errors.append(f"Invalid elements.npz or elements_meta.json: {e}")
 
     # 6. Validate distances.npz
     try:
-        dist = np.load(subject_dir / "distances.npz")
-        for k in ["coverage_jaccard", "input_dist"]:
-            if k not in dist:
-                errors.append(f"distances.npz missing matrix: '{k}'")
-            elif dist[k].shape[0] != dist[k].shape[1]:
-                errors.append(f"distances.npz '{k}' is not square: shape {dist[k].shape}")
+        with np.load(subject_dir / "distances.npz") as dist:
+            for k in ["coverage_jaccard", "input_dist"]:
+                if k not in dist:
+                    errors.append(f"distances.npz missing matrix: '{k}'")
+                elif dist[k].shape[0] != dist[k].shape[1]:
+                    errors.append(f"distances.npz '{k}' is not square: shape {dist[k].shape}")
     except Exception as e:
         errors.append(f"Invalid distances.npz: {e}")
 
@@ -158,6 +158,10 @@ def validate_subject_dataset(subject_dir: Path) -> Tuple[bool, List[str]]:
             lines = [l.strip() for l in f if l.strip()]
         if len(lines) == 0:
             errors.append("MANIFEST.sha256 is empty")
+        elif verify_hashes:
+            ok, hash_errors = verify_manifest(subject_dir)
+            for rel, err in hash_errors.items():
+                errors.append(f"MANIFEST.sha256: {rel}: {err}")
     except Exception as e:
         errors.append(f"Invalid MANIFEST.sha256: {e}")
 
