@@ -64,7 +64,7 @@ Any dataset submitted to MTEval must pass **100% of the 14 automated audit check
 |:---|:---|:---|
 | **`CERTIFIED_GOLD`** | **14 / 14 Checks Passed (100%)** | Officially recognized and certified for benchmark research. Stamped with `CERTIFICATE.json`. |
 | **`CERTIFIED_SILVER`** | 13 / 14 Checks Passed (1 minor warning) | Conditionally usable for local experiments; barred from official packaging. |
-| **`REJECTED`** | $\ge 2$ Failed Checks | Rejected. Must be rebuilt using factory pipelines. |
+| **`REJECTED`** | $\ge 2$ Failed Checks | Rejected. Must be rebuilt using the pipelines in `tools/build/`. |
 
 ---
 

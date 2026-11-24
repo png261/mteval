@@ -47,7 +47,7 @@ COPY pyproject.toml README.md ./
 COPY mteval/ mteval/
 COPY docs/ docs/
 COPY tests/ tests/
-COPY scripts/ scripts/
+COPY tools/ tools/
 
 # Install mteval and test dependencies
 RUN pip install --no-cache-dir --upgrade pip && \
@@ -58,4 +58,4 @@ RUN pip install --no-cache-dir --upgrade pip && \
 ENV MTEVAL_CACHE_DIR=/workspace/.cache/mteval
 
 # Default command: run unit tests and display help
-CMD ["/bin/bash", "-c", "pytest tests/ -v && echo '' && mteval --help && echo '' && echo 'Container ready! Run: scripts/reproduce_all.sh' && /bin/bash"]
+CMD ["/bin/bash", "-c", "pytest tests/ -v && echo '' && mteval --help && echo '' && echo 'Container ready! Run: tools/repro/reproduce_all.sh' && /bin/bash"]

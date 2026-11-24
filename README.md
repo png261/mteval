@@ -211,15 +211,15 @@ for metric, val in scores.items():
 ### 2. Programmatic Quality Gate Certification
 
 ```python
-from mteval.data_loader.gatekeeper import DatasetQualityAuditor
+from mteval.dataset.quality import audit_dataset
 
-auditor = DatasetQualityAuditor("/path/to/subject")
-report = auditor.run_full_audit()
+report = audit_dataset("/path/to/subject", live_exec_test=False)
 
-if report["passed"]:
-    print(f"Certified: {report['status']} (Certificate stamped)")
+if report.passed:
+    print(f"Certified: {report.certified_level} ({report.passed_checks}/{report.total_checks} checks)")
 else:
-    print(f"Audit Failed: {report['failures']}")
+    failed = [r for r in report.results if not r.passed]
+    print(f"Audit failed: {[r.check_id for r in failed]}")
 ```
 
 ### 3. Real Defect Spectrum Analysis (SBFL)
@@ -293,58 +293,44 @@ For full specifications of each check, see [docs/QUALITY_GATE.md](docs/QUALITY_G
 mteval/
 ├── mteval/                       # Core evaluation & benchmark package
 │   ├── __init__.py               # Package entry points
-│   ├── cli.py                    # Command-line interface (dataset, evaluate, metrics, gatekeeper)
+│   ├── cli/                      # Command-line interface, one module per command group
 │   ├── core/                     # Runner, sandbox & subject abstractions
-│   ├── data_loader/              # Dataset loading & verification engine
-│   │   ├── catalog.json          # Master cryptographic catalog (64 subjects, 14 Zenodo packages)
-│   │   ├── catalog.py            # Catalog lookup & filtering
-│   │   ├── cache.py              # Local cache & workspace resolution
-│   │   ├── zenodo.py             # Zenodo client & tarball downloader
-│   │   ├── quality.py            # 5-Pillar Quality Certification Auditor
-│   │   └── template.py           # Standardized Schema v1.2 validation protocols
+│   ├── data/                     # Packaged data: catalog.json, REAL_DEFECTS_49_MASTER.json
+│   ├── data_loader/              # Download side: catalog, cache, Zenodo client, integrity
+│   ├── dataset/                  # Maintainer side: template validation, 5-Pillar quality audit, upload
 │   ├── telemetry/                # Memory-mapped .npz readers/writers & SBFL spectra
-│   ├── metrics/                  # Adequacy Criteria implementations
+│   ├── metrics/                  # Adequacy metrics, one module per metric (see docs/REGISTRY.md)
 │   │   ├── base.py               # BaseAdequacyMetric interface & plugin registry
-│   │   ├── coverage.py           # C_stmt, C_branch, C_func
-│   │   ├── differential.py       # C_diff, C_pair, C_sub
-│   │   ├── diversity.py          # D_exec, D_dist, D_info, A_comp
-│   │   ├── baselines.py          # C_gain, C_common, C_hit_diff, C_random
-│   │   └── custom_divergence.py  # Proposed C_diff_entropy & custom metrics
-│   ├── meta_analysis/            # DerSimonian-Laird Random-Effects Meta-Analysis & Correlations
+│   │   ├── coverage/             # C_stmt, C_branch, C_func
+│   │   ├── differential/         # C_diff, C_pair, C_sub, C_diff_entropy
+│   │   ├── metamorphic/          # MC_line, MC_branch, MC_func
+│   │   ├── kmr/                  # A_kMR*, C_kMR*
+│   │   ├── distance/             # SCMD ... BFHD, ED_*
+│   │   ├── fault/                # MR_FDR, MR_FDR_mr, FDR_pair, MS_mt*
+│   │   ├── diversity/            # D_exec, D_dist, D_info, A_comp, MR_div
+│   │   └── baselines/            # C_gain, C_common, C_hit_diff, C_random
+│   ├── meta_metrics/             # Meta-metrics, one module per meta-metric
+│   │   ├── association/          # kendall_tau, spearman_rho, pearson_r, distance_corr, mutual_info
+│   │   ├── size_control/         # partial_*, fixed_size_kendall, incremental_r2, logistic_gain
+│   │   ├── binary_outcome/       # point_biserial, rank_biserial
+│   │   ├── decision/             # concordance_ratio, a12_median_split, auc_roc, top10_precision, selection_regret
+│   │   ├── diagnostic/           # false_security_rate, saturation_rate, false_alarm_rate
+│   │   ├── dispersion/           # coeff_of_variation
+│   │   └── extras/               # helpers outside evaluate_all
+│   ├── inference/                # DerSimonian-Laird pooling, paired bootstrap, Holm, LaTeX/terminal reports
+│   ├── mutation/                 # Mutant killing, oracles
 │   ├── noether/                  # Metamorphic algebraic patterns & validator
 │   └── gatekeeper/               # Production CI/CD Gatekeeper & SARIF exporter
-├── docs/                         # Detailed technical documentation
-│   ├── DATASET_SPEC.md           # 16 mandatory artifacts & Schema v1.2 specification
-│   ├── DATASET_TEMPLATE.md       # Subject directory template specification
-│   ├── QUALITY_GATE.md           # The 5 Quality Pillars & automated check protocols
-│   ├── LARGE_BENCHMARK.md        # Profiles of industrial DBMS, SMT solvers & compilers
-│   ├── DEFECT4MR_BENCHMARK.md    # Complete census of 49 Defect4MR scientific defects
-│   ├── METRICS.md                # Mathematical formulations for all adequacy & meta-metrics
-│   ├── PROTOCOL.md               # Statistical evaluation protocol
-│   ├── REPRODUCIBILITY.md        # Step-by-step reproduction guide
-│   └── ARTIFACT_EVALUATION.md    # Artifact evaluation instructions
-├── factory/                      # End-to-end empirical dataset construction pipeline
-│   ├── sync_all_official_sources.py
-│   ├── build_empirical_siemens.py
-│   ├── build_empirical_grep.py
-│   ├── build_real_postgres_gcov.py
-│   ├── build_sqlite_defect4mr.py
-│   ├── build_empirical_mcval.py
-│   ├── build_all_large_subjects.py
-│   ├── 01_ingest_defect4mr.py
-│   ├── 02_ingest_49_realdefects.py
-│   ├── 07_package_subject.py
-│   └── compute_exact_telemetry.py
-├── experiments/                  # Benchmark evaluation & paper table reproduction
-│   ├── run_suite_level_meta_evaluation.py
-│   ├── run_composite_metrics_evaluation.py
-│   ├── run_ultimate_meta_metrics_evaluation.py
-│   ├── run_comprehensive_metric_evaluation.py
-│   ├── run_paper_tables.py
-│   └── outputs/                  # JSON & Markdown evaluation reports
-├── scripts/                      # Reproduction & Zenodo automation scripts
-├── tests/                        # Unit & scientific quality test suite (24 tests)
+├── docs/                         # Detailed technical documentation (REGISTRY.md is generated)
+├── experiments/                  # Evaluation scripts (results are written to the git-ignored outputs/)
+├── tools/                        # Maintainer tooling
+│   ├── build/                    # Ingest and telemetry builders, server pipeline
+│   ├── publish/                  # Packaging and Zenodo upload (needs ZENODO_TOKEN)
+│   ├── repro/                    # reproduce_all.sh, URL audit, environment files
+│   └── docs/                     # generate_registry_reference.py
+├── tests/                        # Mirrors the package layout (metrics/, meta_metrics/, data/, ...)
 ├── pyproject.toml                # Project packaging & CLI entrypoint
+├── CONTRIBUTING.md               # How to add a metric or meta-metric
 ├── LICENSE                       # Open Source License
 └── README.md                     # Repository overview & quickstart guide
 ```
