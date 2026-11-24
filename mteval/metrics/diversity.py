@@ -61,7 +61,7 @@ class InformationDiversity(BaseAdequacyMetric):
     
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0:
+        if elements is None or len(elements) == 0 or len(suite_indices) == 0:
             return 0.0
             
         selected = elements[suite_indices]
