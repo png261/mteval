@@ -4,6 +4,7 @@ Metamorphic-Specific Adequacy Criteria (Differential, Pair, Subsumption).
 
 from typing import Dict, Any
 import numpy as np
+from mteval.metrics._arms import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 
 @register_metric("C_diff", category="metamorphic")
@@ -32,7 +33,7 @@ class DifferentialCoverage(BaseAdequacyMetric):
             return float(np.mean(covered_diff))
         else:
             # Pair-split fallback if stored sequentially (2 * N)
-            flattened = selected.reshape(len(suite_indices), -1)
+            flattened = flatten_rows(selected)
             # Compare first half vs second half
             mid = flattened.shape[1] // 2
             if mid == 0:
@@ -54,15 +55,21 @@ class PairCoverage(BaseAdequacyMetric):
             both_hits = (selected[:, 0, :] > 0) & (selected[:, 1, :] > 0)
             return float(np.mean(np.any(both_hits, axis=0)))
         else:
-            flattened = selected.reshape(len(suite_indices), -1)
-            return float(np.mean(np.any(flattened > 0, axis=0)))
+            # Pair-split fallback if stored sequentially (2 * N), consistent with C_diff
+            flattened = flatten_rows(selected)
+            mid = flattened.shape[1] // 2
+            if mid == 0:
+                return float(np.mean(np.any(flattened > 0, axis=0)))
+            both = (flattened[:, :mid] > 0) & (flattened[:, mid:2 * mid] > 0)
+            return float(np.mean(np.any(both, axis=0)))
 
 @register_metric("C_sub", category="metamorphic")
 class SubsumptionCoverage(BaseAdequacyMetric):
-    """Subsumption-adjusted metamorphic coverage against minimal independent path basis."""
+    """Mean of differential coverage (C_diff) and pair coverage (C_pair).
+
+    (Despite the name no subsumption / path-basis analysis is performed.)"""
     
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        # Combination of statement and differential coverage
-        c_stmt = DifferentialCoverage().compute(suite_indices, telemetry)
+        c_diff = DifferentialCoverage().compute(suite_indices, telemetry)
         c_pair = PairCoverage().compute(suite_indices, telemetry)
-        return float(0.5 * (c_stmt + c_pair))
+        return float(0.5 * (c_diff + c_pair))

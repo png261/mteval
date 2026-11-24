@@ -4,8 +4,7 @@ MTEval: A Multi-Scale Benchmark and Empirical Evaluation Framework for Metamorph
 
 __version__ = "1.2.0"
 
-from pathlib import Path
-from typing import Optional, List
+from typing import Optional
 import numpy as np
 
 from mteval.core.subject import Subject

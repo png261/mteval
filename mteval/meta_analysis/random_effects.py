@@ -1,31 +1,21 @@
 """
 DerSimonian-Laird Random-Effects Meta-Analysis model.
-Includes native math fallback when SciPy is not installed.
+
+(Cross-checked against statsmodels.stats.meta_analysis.combine_effects: Q, tau^2 and the
+pooled effect agree; statsmodels does not clip I^2 at 0 and so is not a drop-in replacement.)
 """
 
 from typing import Dict, Any, List
-import math
 import numpy as np
-
-try:
-    from scipy import stats
-    HAS_SCIPY = True
-except ImportError:
-    HAS_SCIPY = False
+from scipy import stats
 
 from mteval.meta_analysis.correlations import fisher_z_transform, inv_fisher_z
 
 def _chi2_pvalue(Q: float, df: int) -> float:
-    """Compute chi-squared survival function (p-value)."""
+    """Chi-squared survival function (exact for tiny p-values, unlike 1 - cdf)."""
     if Q <= 0:
         return 1.0
-    if HAS_SCIPY:
-        return float(1.0 - stats.chi2.cdf(Q, df))
-    # Wilson-Hilferty normal approximation of chi-squared
-    z = ( (Q / df)**(1.0/3.0) - (1.0 - 2.0 / (9.0 * df)) ) / math.sqrt(2.0 / (9.0 * df))
-    # Standard normal CDF approximation
-    p = 0.5 * math.erfc(z / math.sqrt(2.0))
-    return float(np.clip(p, 0.0, 1.0))
+    return float(stats.chi2.sf(Q, df))
 
 def dersimonian_laird_meta_analysis(
     correlations: List[float],
@@ -36,11 +26,15 @@ def dersimonian_laird_meta_analysis(
     Random-Effects model with Fisher z-transformation.
     """
     k = len(correlations)
+    if len(sample_sizes) != k:
+        raise ValueError("correlations and sample_sizes must have the same length")
     if k == 0:
-        return {"pooled_rho": 0.0, "ci_95": [0.0, 0.0], "q_stat": 0.0, "p_value": 1.0, "i_squared": 0.0, "tau2": 0.0}
+        return {"pooled_rho": 0.0, "ci_95": [0.0, 0.0], "q_stat": 0.0, "p_value": 1.0,
+                "i_squared": 0.0, "tau2": 0.0, "num_subjects": 0}
     if k == 1:
         r = float(correlations[0])
-        return {"pooled_rho": r, "ci_95": [r, r], "q_stat": 0.0, "p_value": 1.0, "i_squared": 0.0, "tau2": 0.0}
+        return {"pooled_rho": r, "ci_95": [r, r], "q_stat": 0.0, "p_value": 1.0,
+                "i_squared": 0.0, "tau2": 0.0, "num_subjects": 1}
 
     r_arr = np.array(correlations, dtype=float)
     n_arr = np.array(sample_sizes, dtype=float)

@@ -1,66 +1,139 @@
 """
 Zenodo REST API integration for downloading and syncing MTEval benchmark datasets.
 Supports atomic per-subject downloads, tier/domain filters, and catalog syncing.
-Uses urllib.request (zero extra dependencies).
+
+Downloads are streamed with httpx (timeouts, redirects), checked against the checksums
+Zenodo and the catalog publish (MD5), extracted with the tarfile "data" filter and the
+MANIFEST.sha256 inside the package, and only then moved into the cache.
 """
 
 import os
-import json
+import shutil
 import tarfile
-import urllib.request
-import urllib.error
+import tempfile
 from pathlib import Path
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Set
+
+import httpx
 
 from mteval.exceptions import ZenodoDownloadError
-from mteval.data_loader.cache import get_cache_dir, get_subject_dir, is_subject_cached
+from mteval.data_loader.cache import (
+    get_cache_dir, get_download_dir, get_subject_dir, is_subject_cached, validate_subject_id,
+    _is_valid_subject_dir,
+)
 from mteval.data_loader.catalog import Catalog
-from mteval.data_loader.integrity import verify_manifest
+from mteval.data_loader.integrity import compute_md5, verify_manifest
 
 DEFAULT_ZENODO_RECORD = "24424157" # Official MTEval Zenodo Deposit
 ZENODO_PROD_API = "https://zenodo.org/api"
 ZENODO_SANDBOX_API = "https://sandbox.zenodo.org/api"
+DEFAULT_TIMEOUT = httpx.Timeout(30.0, read=120.0)
+
+
+def safe_extractall(tar: tarfile.TarFile, dest: Path) -> None:
+    """
+    Extract a tarball without trusting it: no absolute paths, no '..', no links or devices.
+    Uses the stdlib "data" filter when available (3.12+, security backports), else checks manually.
+    """
+    dest = Path(dest)
+    if hasattr(tarfile, "data_filter"):
+        try:
+            tar.extractall(dest, filter="data")
+        except tarfile.FilterError as e:
+            raise ZenodoDownloadError(f"Unsafe archive rejected: {e}")
+        return
+    root = dest.resolve()
+    for m in tar.getmembers():
+        target = (root / m.name).resolve()
+        if not target.is_relative_to(root) or m.issym() or m.islnk() or m.isdev():
+            raise ZenodoDownloadError(f"Unsafe archive member rejected: {m.name}")
+    tar.extractall(dest)
+
+
+def _md5_values(file_info: Optional[Dict[str, Any]], meta: Optional[Dict[str, Any]]) -> Set[str]:
+    """MD5 checksums published for a package (Zenodo record entry and catalog)."""
+    values = set()
+    if file_info:
+        chk = str(file_info.get("checksum") or "")
+        if chk.startswith("md5:"):
+            chk = chk[4:]
+        if chk and ":" not in chk:
+            values.add(chk.lower())
+    if meta and meta.get("md5"):
+        values.add(str(meta["md5"]).lower())
+    return values
+
+
+def _find_subject_root(extract_dir: Path, sid: str) -> Optional[Path]:
+    """Locate the subject folder in an extracted package (<sid>/, subjects/<sid>/ or the root itself)."""
+    for cand in (extract_dir / sid, extract_dir / "subjects" / sid, extract_dir):
+        if _is_valid_subject_dir(cand):
+            return cand
+    return None
+
 
 class ZenodoClient:
     """Client for downloading benchmark datasets and atomic subject packages from Zenodo."""
-    
-    def __init__(self, token: Optional[str] = None, use_sandbox: bool = False):
+
+    timeout = DEFAULT_TIMEOUT
+    _transport: Optional[httpx.BaseTransport] = None  # injectable for tests
+
+    def __init__(self, token: Optional[str] = None, use_sandbox: bool = False,
+                 timeout: Optional[httpx.Timeout] = None, transport: Optional[httpx.BaseTransport] = None):
         self.token = token or os.environ.get("ZENODO_TOKEN") or os.environ.get("ZENODO_ACCESS_TOKEN")
         self.base_url = ZENODO_SANDBOX_API if use_sandbox else ZENODO_PROD_API
         self.headers = {"User-Agent": "MTEval/1.0 (Mozilla/5.0; Academic Research Benchmark)"}
         if self.token:
             self.headers["Authorization"] = f"Bearer {self.token}"
+        if timeout is not None:
+            self.timeout = timeout
+        self._transport = transport
+
+    def _client(self) -> httpx.Client:
+        return httpx.Client(headers=self.headers, timeout=self.timeout, follow_redirects=True,
+                            transport=self._transport)
 
     def get_record_files(self, record_id: str = DEFAULT_ZENODO_RECORD) -> List[Dict[str, Any]]:
         """Fetch file metadata list from a Zenodo record/deposition."""
-        record_url = f"{self.base_url}/deposit/depositions/{record_id}"
-        req = urllib.request.Request(record_url, headers=self.headers)
+        urls = [f"{self.base_url}/deposit/depositions/{record_id}", f"{self.base_url}/records/{record_id}"]
         try:
-            with urllib.request.urlopen(req) as resp:
-                data = json.loads(resp.read().decode())
-                return data.get("files", [])
-        except urllib.error.HTTPError as e:
-            if e.code in (404, 403):
-                # Fallback to public records endpoint
-                pub_url = f"{self.base_url}/records/{record_id}"
-                pub_req = urllib.request.Request(pub_url, headers=self.headers)
-                try:
-                    with urllib.request.urlopen(pub_req) as pub_resp:
-                        data = json.loads(pub_resp.read().decode())
-                        return data.get("files", [])
-                except Exception as ex:
-                    raise ZenodoDownloadError(f"Failed to fetch record {record_id} from Zenodo: {ex}")
-            raise ZenodoDownloadError(f"HTTP {e.code} querying Zenodo record {record_id}: {e.read().decode()}")
-        except Exception as e:
+            with self._client() as client:
+                for i, url in enumerate(urls):
+                    resp = client.get(url)
+                    # The deposition endpoint needs a token; fall back to the public record.
+                    if i == 0 and resp.status_code in (401, 403, 404):
+                        continue
+                    if resp.status_code >= 400:
+                        raise ZenodoDownloadError(
+                            f"HTTP {resp.status_code} querying Zenodo record {record_id}: {resp.text[:300]}")
+                    return resp.json().get("files", [])
+        except httpx.HTTPError as e:
             raise ZenodoDownloadError(f"Connection error to Zenodo: {e}")
+        raise ZenodoDownloadError(f"Failed to fetch record {record_id} from Zenodo")
 
     def download_file_stream(self, download_url: str, dest_path: Path):
         """Download a file with streaming chunks."""
+        dest_path = Path(dest_path)
         dest_path.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(download_url, headers=self.headers)
-        with urllib.request.urlopen(req) as stream, open(dest_path, "wb") as f:
-            while chunk := stream.read(65536):
-                f.write(chunk)
+        try:
+            with self._client() as client, client.stream("GET", download_url) as resp:
+                if resp.status_code >= 400:
+                    raise ZenodoDownloadError(f"HTTP {resp.status_code} downloading {download_url}")
+                with open(dest_path, "wb") as f:
+                    for chunk in resp.iter_bytes(65536):
+                        f.write(chunk)
+        except httpx.HTTPError as e:
+            raise ZenodoDownloadError(f"Download failed for {download_url}: {e}")
+
+    def _verify_checksum(self, path: Path, file_info: Optional[Dict[str, Any]], meta: Optional[Dict[str, Any]]) -> None:
+        expected = _md5_values(file_info, meta)
+        if not expected:
+            print(f"[!] No published checksum for '{path.name}': integrity not verified")
+            return
+        actual = compute_md5(path)
+        if actual not in expected or len(expected) > 1:
+            raise ZenodoDownloadError(
+                f"Checksum mismatch for '{path.name}': got md5 {actual}, published {sorted(expected)}")
 
     def download_subject(
         self,
@@ -70,14 +143,17 @@ class ZenodoClient:
         force: bool = False
     ) -> Path:
         """
-        Download and unpack a single subject's atomic package from Zenodo.
+        Download, verify and unpack a single subject's atomic package from Zenodo.
+        Nothing reaches the final location unless checksum, archive and manifest checks pass.
         """
-        sid = subject_id.lower()
-        subj_dir = target_dir or get_subject_dir(sid)
-        
+        sid = validate_subject_id(subject_id)
         if is_subject_cached(sid) and not force:
-            print(f"[✓] Subject '{sid}' is already cached at {subj_dir}")
-            return subj_dir
+            existing = get_subject_dir(sid)
+            print(f"[✓] Subject '{sid}' is already cached at {existing}")
+            return existing
+
+        # Always write into the cache (or an explicit target), never the repo workspace.
+        subj_dir = Path(target_dir) if target_dir else get_download_dir(sid)
 
         catalog = Catalog.load()
         meta = catalog.get_subject(sid)
@@ -91,15 +167,15 @@ class ZenodoClient:
                 matched_file = f
                 break
 
-        # If not found directly, check if default multi-subject package exists
+        # Not found directly: look for a multi-subject bundle (verified below to contain this subject)
+        bundle = False
         if not matched_file:
             print(f"[!] Atomic package '{tarball_name}' not found on Zenodo deposit.")
-            print(f"[*] Checking for fallback bundle archive...")
+            print("[*] Checking for fallback bundle archive...")
             for f in files:
                 fname = f.get("filename") or f.get("key") or ""
                 if fname.endswith(".tar.gz") or fname.endswith(".tgz"):
-                    matched_file = f
-                    tarball_name = fname
+                    matched_file, tarball_name, bundle = f, fname, True
                     break
 
         if not matched_file:
@@ -112,44 +188,46 @@ class ZenodoClient:
             or links.get("self")
             or f"{self.base_url}/deposit/depositions/{record_id}/files/{matched_file.get('id')}/content"
         )
-        temp_tar = get_cache_dir() / f"tmp_{tarball_name}"
-        
-        print(f"[*] Downloading atomic package '{tarball_name}' for subject '{sid}'...")
-        self.download_file_stream(download_url, temp_tar)
 
-        print(f"[*] Extracting package into {subj_dir.parent}...")
-        subj_dir.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(temp_tar, "r:gz") as tar:
-            tar.extractall(path=subj_dir.parent)
-        
-        if temp_tar.exists():
-            temp_tar.unlink()
+        work = Path(tempfile.mkdtemp(prefix="mteval_dl_", dir=get_cache_dir()))
+        try:
+            tar_path = work / Path(tarball_name).name
+            print(f"[*] Downloading package '{tarball_name}' for subject '{sid}'...")
+            self.download_file_stream(download_url, tar_path)
+            # A bundle is not the subject's own package: only the record's checksum applies to it.
+            self._verify_checksum(tar_path, matched_file, None if bundle else meta)
 
-        # Check if extracted directly or inside a nested 'subjects/<sid>' directory
-        nested_dir = subj_dir.parent / "subjects" / sid
-        if nested_dir.exists() and nested_dir != subj_dir:
-            import shutil
-            for item in nested_dir.iterdir():
-                dest = subj_dir / item.name
-                if dest.exists():
-                    if dest.is_dir():
-                        shutil.rmtree(dest)
-                    else:
-                        dest.unlink()
-                shutil.move(str(item), str(subj_dir))
-            shutil.rmtree(subj_dir.parent / "subjects", ignore_errors=True)
+            extract_dir = work / "extract"
+            extract_dir.mkdir()
+            print("[*] Extracting package...")
+            try:
+                with tarfile.open(tar_path, "r:gz") as tar:
+                    safe_extractall(tar, extract_dir)
+            except (tarfile.TarError, OSError) as e:
+                raise ZenodoDownloadError(f"Cannot extract '{tarball_name}': {e}")
 
-        extracted_dir = get_subject_dir(sid)
-        if not extracted_dir.exists() or not any(extracted_dir.iterdir()):
-            extracted_dir = subj_dir
+            src = _find_subject_root(extract_dir, sid)
+            if src is None:
+                raise ZenodoDownloadError(
+                    f"Package '{tarball_name}' does not contain a valid subject '{sid}' "
+                    f"(no config.json / subject_meta.json found)")
 
-        # Verify integrity if manifest exists
-        is_valid, errors = verify_manifest(extracted_dir)
-        if not is_valid and (extracted_dir / "MANIFEST.sha256").exists():
-            print(f"[!] Warning: Integrity check had warnings for '{sid}': {errors}")
+            if (src / "MANIFEST.sha256").exists():
+                ok, errors = verify_manifest(src)
+                if not ok:
+                    raise ZenodoDownloadError(f"Integrity check failed for '{sid}': {errors}")
 
-        print(f"[✓] Successfully downloaded and cached '{sid}' at {extracted_dir}")
-        return extracted_dir
+            if subj_dir.exists():
+                if not _is_valid_subject_dir(subj_dir):
+                    raise ZenodoDownloadError(f"Refusing to replace existing non-subject directory {subj_dir}")
+                shutil.rmtree(subj_dir)
+            subj_dir.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), str(subj_dir))
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
+        print(f"[✓] Successfully downloaded and cached '{sid}' at {subj_dir}")
+        return subj_dir
 
     def download_filtered(
         self,
@@ -185,20 +263,24 @@ class ZenodoClient:
 
     def download_dataset(self, record_id: str = DEFAULT_ZENODO_RECORD, target_dir: Optional[Path] = None) -> Path:
         """Download and unpack legacy monolithic archive."""
-        dest_dir = target_dir or get_cache_dir()
+        dest_dir = Path(target_dir) if target_dir else get_cache_dir()
         dest_dir.mkdir(parents=True, exist_ok=True)
         files = self.get_record_files(record_id)
         if not files:
             raise ZenodoDownloadError(f"Record {record_id} has no attached files.")
         for file_info in files:
-            filename = file_info.get("filename") or file_info.get("key")
+            raw_name = file_info.get("filename") or file_info.get("key")
+            if not raw_name:
+                raise ZenodoDownloadError(f"Record {record_id} lists a file without a name")
+            filename = Path(raw_name).name  # never trust remote paths
             download_link = file_info.get("links", {}).get("download") or f"{self.base_url}/deposit/depositions/{record_id}/files/{file_info.get('id')}/content"
             out_path = dest_dir / filename
             print(f"[*] Downloading {filename}...")
             self.download_file_stream(download_link, out_path)
+            self._verify_checksum(out_path, file_info, None)
             if filename.endswith(".tar.gz") or filename.endswith(".tgz"):
                 with tarfile.open(out_path, "r:gz") as tar:
-                    tar.extractall(path=dest_dir)
+                    safe_extractall(tar, dest_dir)
                 out_path.unlink()
         return dest_dir
 

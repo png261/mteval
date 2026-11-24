@@ -12,13 +12,14 @@ Quality Pillars:
 """
 
 import os
-import re
 import json
-import hashlib
 import time
 import numpy as np
 from pathlib import Path
-from typing import Dict, Any, List, Tuple, NamedTuple
+from typing import List, NamedTuple
+
+from mteval.data_loader.integrity import compute_sha256, read_manifest, verify_manifest
+from mteval.data_loader.template import REQUIRED_SUBJECT_FILES, REQUIRED_SUBJECT_DIRS
 
 class AuditCheckResult(NamedTuple):
     check_id: str
@@ -36,36 +37,14 @@ class CertificationReport(NamedTuple):
     duration_s: float
     results: List[AuditCheckResult]
 
-REQUIRED_SUBJECT_FILES = [
-    "subject_meta.json",
-    "mr_spec.json",
-    "pairs.json",
-    "pairs.jsonl",
-    "elements.npz",
-    "elements_meta.json",
-    "outputs.npz",
-    "clean.json",
-    "distances.npz",
-    "mutants_all.json",
-    "mutant_subsumption.json",
-    "realbugs.json",
-    "real_defects.json",
-    "sbfl_spectra.npz",
-    "suites.jsonl",
-    "MANIFEST.sha256"
-]
-
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    return h.hexdigest()
+    return compute_sha256(path)
 
-def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> CertificationReport:
+def audit_dataset(subject_dir: Path, live_exec_test: bool = True, write_certificate: bool = True) -> CertificationReport:
     """
     Executes the comprehensive MTEval Dataset Quality Certification Suite.
-    Returns CertificationReport.
+    Returns CertificationReport. If every check passes and write_certificate is True,
+    CERTIFICATE.json is written into the dataset directory.
     """
     start_time = time.time()
     subject_dir = Path(subject_dir)
@@ -78,7 +57,7 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
     # PILLAR 1: Structural & Template Completeness
     # =========================================================================
     # Check 1.1: Required directories
-    missing_dirs = [d for d in ["inputs", "source"] if not (subject_dir / d).is_dir()]
+    missing_dirs = [d for d in REQUIRED_SUBJECT_DIRS if not (subject_dir / d).is_dir()]
     record(
         "P1.1", "Required Directories Exist",
         len(missing_dirs) == 0,
@@ -134,32 +113,15 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
     # PILLAR 2: Cryptographic & Byte Integrity
     # =========================================================================
     manifest_path = subject_dir / "MANIFEST.sha256"
-    manifest_ok = True
-    manifest_details = ""
     if manifest_path.exists():
         try:
-            with open(manifest_path, "r", encoding="utf-8") as f:
-                lines = [l.strip() for l in f if l.strip()]
-            
-            n_checked = 0
-            mismatches = []
-            for line in lines:
-                parts = line.split(maxsplit=1)
-                if len(parts) == 2:
-                    expected_sha, rel_path = parts
-                    fpath = subject_dir / rel_path
-                    if not fpath.exists():
-                        mismatches.append(f"{rel_path}: file missing")
-                    else:
-                        actual_sha = sha256_file(fpath)
-                        if actual_sha != expected_sha:
-                            mismatches.append(f"{rel_path}: sha mismatch")
-                    n_checked += 1
-            
-            manifest_ok = (len(mismatches) == 0 and n_checked > 0)
-            manifest_details = f"Verified {n_checked:,} files. Mismatches: {len(mismatches)}"
-            if mismatches:
-                manifest_details += f" (First: {mismatches[0]})"
+            n_entries = len(read_manifest(manifest_path))
+            ok, hash_errors = verify_manifest(subject_dir)
+            manifest_ok = ok and n_entries > 0
+            manifest_details = f"Verified {n_entries:,} files. Mismatches: {len(hash_errors)}"
+            if hash_errors:
+                first = next(iter(hash_errors.items()))
+                manifest_details += f" (First: {first[0]}: {first[1][:60]})"
         except Exception as e:
             manifest_ok = False
             manifest_details = f"Manifest check error: {e}"
@@ -196,7 +158,6 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
             with open(pairs_file, "r", encoding="utf-8") as f:
                 pairs = json.load(f)
             n_pairs = len(pairs)
-            inputs_dir = subject_dir / "inputs"
             missing_inputs = 0
             synthetic_fallback_count = 0
             
@@ -233,7 +194,7 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
             with open(emeta_file, "r", encoding="utf-8") as f:
                 emeta = json.load(f)
             n_lines_reported = emeta.get("n_line", 0)
-            elem_npz = np.load(elem_file)
+            elem_npz = np.load(elem_file)  # closed below
             
             # Check keys
             n_keys = len(elem_npz.files)
@@ -246,6 +207,7 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
                 max_line = max(elem_npz[sample_ka].max() if len(elem_npz[sample_ka]) else 0,
                                elem_npz[sample_kb].max() if len(elem_npz[sample_kb]) else 0)
             
+            elem_npz.close()
             elem_valid = (n_keys >= n_pairs * 2 and n_lines_reported > 0 and max_line <= n_lines_reported + 1000)
             elem_details = f"Loaded {n_keys:,} coverage arrays for {n_lines_reported:,} lines. Max sample line: {max_line}"
         except Exception as e:
@@ -302,9 +264,9 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
     dist_details = ""
     if dist_file.exists():
         try:
-            dist = np.load(dist_file)
-            cov_dist = dist["coverage_jaccard"]
-            inp_dist = dist["input_dist"]
+            with np.load(dist_file) as dist:
+                cov_dist = dist["coverage_jaccard"]
+                inp_dist = dist["input_dist"]
             
             # 1. Square check
             is_square = (cov_dist.shape == (n_pairs, n_pairs)) and (inp_dist.shape == (n_pairs, n_pairs))
@@ -341,8 +303,11 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
     sbfl_details = ""
     if sbfl_file.exists():
         try:
-            sbfl = np.load(sbfl_file)
-            spectra = sbfl["realbug_spectra"]
+            with np.load(sbfl_file) as sbfl:
+                key = next((k for k in ("realbug_spectra", "spectra") if k in sbfl), None)
+                if key is None:
+                    raise KeyError("expected 'realbug_spectra' (or legacy 'spectra') in sbfl_spectra.npz")
+                spectra = sbfl[key]
             # Format: [e_p, e_f, n_p, n_f]
             shape_ok = len(spectra.shape) == 2 and spectra.shape[1] == 4
             all_non_negative = (spectra.min() >= 0)
@@ -479,7 +444,7 @@ def audit_dataset(subject_dir: Path, live_exec_test: bool = True) -> Certificati
     )
 
     # Write CERTIFICATE.json to subject dir if passed
-    if all_passed:
+    if all_passed and write_certificate:
         cert_data = {
             "schema_version": "mteval-v1.2-deep-telemetry",
             "certification_status": "CERTIFIED_GOLD",

@@ -92,6 +92,12 @@ def get_arms(telemetry: Dict[str, Any], key: str, suite_indices: np.ndarray):
     return split_arms(take_rows(arr, suite_indices), telemetry)
 
 
+def flatten_rows(a: np.ndarray) -> np.ndarray:
+    """Reshape (k, ...) to (k, prod(...)); unlike reshape(k, -1) this also works for k == 0."""
+    a = np.asarray(a)
+    return a.reshape(a.shape[0], int(np.prod(a.shape[1:])))
+
+
 def pool_size(telemetry: Dict[str, Any]) -> int:
     for k in ("lines", "elements", "branches", "functions", "mr_ids", "traces"):
         v = telemetry.get(k)

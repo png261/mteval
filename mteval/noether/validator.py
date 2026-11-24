@@ -12,10 +12,14 @@ def check_relative_tolerance(
     rtol: float = 1e-5
 ) -> Tuple[bool, float]:
     """
-    Check if ||val_actual - val_expected|| <= atol + rtol * ||val_expected||.
-    Returns (passed, max_discrepancy).
+    Element-wise check |actual - expected| <= atol + rtol * |expected| (numpy.isclose).
+    Returns (passed, max_abs_discrepancy). Shapes must match; empty inputs trivially pass.
     """
-    diff = np.abs(np.array(val_actual) - np.array(val_expected))
-    max_diff = float(np.max(diff))
-    threshold = atol + rtol * float(np.max(np.abs(val_expected)))
-    return (max_diff <= threshold), max_diff
+    a = np.asarray(val_actual, dtype=float)
+    e = np.asarray(val_expected, dtype=float)
+    if a.shape != e.shape:
+        raise ValueError(f"shape mismatch: {a.shape} vs {e.shape}")
+    if a.size == 0:
+        return True, 0.0
+    passed = bool(np.all(np.isclose(a, e, rtol=rtol, atol=atol)))
+    return passed, float(np.max(np.abs(a - e)))

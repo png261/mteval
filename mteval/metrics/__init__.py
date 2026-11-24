@@ -10,7 +10,7 @@ from mteval.metrics.base import (
     METRIC_REGISTRY
 )
 # Import all implementations so decorator registers them
-from mteval.metrics import coverage, metamorphic_coverage, kmr, exec_distance
+from mteval.metrics import coverage, metamorphic_coverage, kmr, exec_distance  # noqa: F401  (register metrics)
 from mteval.metrics.coverage import StatementCoverage, BranchCoverage, FunctionCoverage
 from mteval.metrics.metamorphic_coverage import (
     MetamorphicLineCoverage,

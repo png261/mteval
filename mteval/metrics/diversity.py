@@ -4,8 +4,9 @@ Dynamic and Information-Theoretic Diversity criteria (D_exec, D_dist, D_info, A_
 
 from typing import Dict, Any
 import numpy as np
+from scipy.spatial.distance import pdist
+from mteval.metrics._arms import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
-from mteval.metrics.coverage import StatementCoverage
 from mteval.metrics.differential import DifferentialCoverage
 
 @register_metric("D_exec", category="diversity")
@@ -19,7 +20,7 @@ class ExecutionDiversity(BaseAdequacyMetric):
             
         selected = elements[suite_indices]
         if selected.ndim > 2:
-            selected = selected.reshape(len(suite_indices), -1)
+            selected = flatten_rows(selected)
             
         # Log2 hit-count transformation to dampen high-frequency loops
         log_counts = np.log2(selected.astype(float) + 1.0)
@@ -43,17 +44,14 @@ class DistanceDiversity(BaseAdequacyMetric):
             off_diag = sub_dist[~np.eye(n, dtype=bool)]
             return float(np.mean(off_diag)) if len(off_diag) > 0 else 0.0
 
-        # Fallback: compute directly from elements
+        # Fallback: compute directly from elements (pdist: O(n^2) memory, not O(n^2 * E))
         elements = telemetry.get("elements")
         if elements is None or len(suite_indices) <= 1:
             return 0.0
-        selected = elements[suite_indices].reshape(len(suite_indices), -1).astype(float)
-        # Mean cosine or normalized Euclidean distance
-        diffs = selected[:, None, :] - selected[None, :, :]
-        dist_matrix = np.linalg.norm(diffs, axis=-1)
-        n = len(suite_indices)
-        off_diag = dist_matrix[~np.eye(n, dtype=bool)]
-        return float(np.mean(off_diag) / (np.max(dist_matrix) + 1e-9))
+        selected = flatten_rows(elements[suite_indices]).astype(float)
+        pair_dist = pdist(selected)  # Euclidean distance between every pair of executions
+        # Mean pairwise distance, normalized by the largest one (as before)
+        return float(np.mean(pair_dist) / (np.max(pair_dist) + 1e-9))
 
 @register_metric("D_info", category="diversity")
 class InformationDiversity(BaseAdequacyMetric):
@@ -66,7 +64,7 @@ class InformationDiversity(BaseAdequacyMetric):
             
         selected = elements[suite_indices]
         if selected.ndim > 2:
-            selected = selected.reshape(len(suite_indices), -1)
+            selected = flatten_rows(selected)
             
         total_counts = np.sum(selected, axis=0).astype(float)
         total_sum = np.sum(total_counts)
