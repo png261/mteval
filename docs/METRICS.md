@@ -110,13 +110,13 @@ A mutant $m$ is **killed** by pair $t$ when running $t$ on $m$ violates the MR o
 | `MS_mt_rel` | `mutation.py` | denominator = mutants killed by the whole pool (excludes likely-equivalent mutants) |
 | `MS_mt_min` | `mutation.py` | over the minimal (subsumption) mutant set, Ammann et al. ICST 2014 |
 | `MR_div` | `mr_diversity.py` | mean MUT-model diversity over pairs of MRs used in $T$ (Xie et al., SQJ 2024) |
-| `MR_FDR` | `fault_detection.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills } m\}\rvert / \lvert M\rvert$ |
+| `MR_FDR` | `fault_detection.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills or crashes } m\}\rvert / \lvert M\rvert$ (crashes count as detection, Liu et al. TSE 2014) |
+| `MR_FDR_mr` | `fault_detection.py` | as `MR_FDR`, MR violations only |
 | `FDR_pair` | `fault_detection.py` | $\frac{1}{\lvert T\rvert \lvert M\rvert}\sum_{t \in T} \lvert\{m : t \text{ kills } m\}\rvert$ |
 
 **MUT model / MR diversity.** For every MR $r$ the kill-rate table is $R[r,m] = \lvert\{t \in P_r : t \text{ kills } m\}\rvert / \lvert P_r\rvert$ and the killed set is $K_r = \{m : R[r,m] > 0\}$. Diversity between two MRs is the Jaccard distance $1 - \lvert K_i \cap K_j\rvert / \lvert K_i \cup K_j\rvert$. The exact formula of the (paywalled) MUT Model paper could not be verified; `mut_model()` exposes the table for alternative distances.
 
-**Reports.** `mutant_kill_report()` (killed / crashed / survived per mutant), `mr_fault_detection_rates()` (per-MR `fdr` and `revealing_rate`) and `mr_diversity_scores()` (pairwise MR diversity). `experiments/run_mutation_fault_detection_report.py` writes all of them to JSON.
-
+**Reports.** `mutant_kill_report()` (killed / crashed / survived per mutant), `mr_fault_detection_rates()` (per-MR `fdr` and `revealing_rate`) and `mr_diversity_scores()` (pairwise MR diversity).
 **Generating kill data with Mull** (`mteval.mutation`):
 1. Build the program with Mull's plugin: `clang -fpass-plugin=<mull-ir-frontend> -g -grecord-command-line prog.c -o prog`.
 2. `discover_mutants(prog)` runs `mull-runner --dry-run --reporters SQLite` and returns the mutants; `read_mull_sqlite()` reads an existing report.
