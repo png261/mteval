@@ -16,4 +16,6 @@ class SubsumptionCoverage(BaseAdequacyMetric):
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         c_diff = DifferentialCoverage().compute(suite_indices, telemetry)
         c_pair = PairCoverage().compute(suite_indices, telemetry)
+        if np.isnan(c_diff) or np.isnan(c_pair):
+            return float("nan")
         return float(0.5 * (c_diff + c_pair))

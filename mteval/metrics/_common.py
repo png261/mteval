@@ -92,6 +92,21 @@ def get_arms(telemetry: Dict[str, Any], key: str, suite_indices: np.ndarray):
     return split_arms(take_rows(arr, suite_indices), telemetry)
 
 
+def paired_arms(telemetry: Dict[str, Any], suite_indices: np.ndarray, key: str = "lines"):
+    """(src, fol) boolean-ready arrays for the suite, or None (-> metric returns NaN) when the data
+    is missing or single-arm. A 2-D array is only split into arms with pair_layout == "concat"."""
+    arms = get_arms(telemetry, key, suite_indices)
+    if arms is None:
+        return None
+    src, fol = arms
+    if fol is None:
+        _warn_once(f"telemetry '{key}' is single-arm (no follow-up execution); paired metrics return NaN")
+        return None
+    if src.shape[1] == 0:
+        return None
+    return src, fol
+
+
 def flatten_rows(a: np.ndarray) -> np.ndarray:
     """Reshape (k, ...) to (k, prod(...)); unlike reshape(k, -1) this also works for k == 0."""
     a = np.asarray(a)

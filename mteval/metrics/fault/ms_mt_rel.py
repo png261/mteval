@@ -20,7 +20,7 @@ class RelativeMTMutationScore(BaseAdequacyMetric):
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         data = _suite_detection(suite_indices, telemetry, self.include_crashes)
         if data is None:
-            return 0.0
+            return float("nan")  # no mutation data: undefined, not zero
         det, killed, valid = data
         killable = det.any(axis=1) & valid
         n_killable = int(killable.sum())

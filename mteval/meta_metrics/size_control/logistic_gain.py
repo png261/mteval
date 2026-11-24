@@ -13,6 +13,7 @@ def logistic_gain(scores, faults, sizes) -> float:
     """
     import warnings
     import statsmodels.api as sm
+    from statsmodels.tools.sm_exceptions import PerfectSeparationError
 
     s, f, z = as_arrays(scores, faults, sizes)
     y = detected_label(f).astype(float)
@@ -20,17 +21,22 @@ def logistic_gain(scores, faults, sizes) -> float:
         return 0.0
 
     def llf(cols) -> float:
-        """Log-likelihood of a statsmodels Logit fit; 0.0 (perfect fit) under complete separation."""
+        """Log-likelihood of a statsmodels Logit fit; 0.0 (perfect fit) only under complete separation,
+        NaN for any other failure (e.g. singular design when the score is collinear with size)."""
         X = sm.add_constant(np.column_stack(cols), has_constant="add") if cols else np.ones((len(y), 1))
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 return float(sm.Logit(y, X).fit(disp=0, maxiter=200).llf)
-        except Exception:  # PerfectSeparationError / singular matrix
+        except PerfectSeparationError:
             return 0.0
+        except Exception:  # singular matrix etc.: the fit is undefined, not perfect
+            return float("nan")
 
     size_cols = [] if is_constant(z) else [z]
     null, base, full = llf([]), llf(size_cols), llf(size_cols + [s])
+    if np.isnan(null) or np.isnan(base) or np.isnan(full):
+        return float("nan")
     if -null <= EPS:
         return 0.0
     # McFadden pseudo-R2 gain: (LL_full - LL_base) / -LL_null

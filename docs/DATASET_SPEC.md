@@ -1,7 +1,7 @@
 # MTEval Common Dataset Specification (v1.2 Deep-Telemetry)
 
 [![Schema Version](https://img.shields.io/badge/Schema-v1.2--deep--telemetry-blue.svg)](DATASET_SPEC.md)
-[![Gatekeeper Status](https://img.shields.io/badge/Quality_Gate-CERTIFIED__GOLD-brightgreen.svg)](QUALITY_GATE.md)
+[![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20warnings-blue.svg)](QUALITY_GATE.md)
 [![Standard](https://img.shields.io/badge/Defect4MR-Traceable-orange.svg)](LARGE_BENCHMARK.md)
 
 This document specifies the mandatory directory structure, schema contracts, binary formats, and mathematical invariants for all benchmark subjects in the **MTEval** evaluation framework.
@@ -30,7 +30,6 @@ Every certified benchmark subject must be self-contained, cryptographically sign
 ├── sbfl_spectra.npz        # Spectrum-based fault localization matrix [e_p, e_f, n_p, n_f]
 ├── suites.jsonl            # Pre-sampled standardized evaluation test suites
 ├── MANIFEST.sha256         # Cryptographic SHA-256 integrity manifest (all files)
-├── CERTIFICATE.json        # Stamped audit certificate (CERTIFIED_GOLD)
 ├── inputs/                 # Standalone, portable test cases ({pid}_a.*, {pid}_b.*)
 └── source/                 # Standalone C/C++ header or source snapshot
 ```

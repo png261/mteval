@@ -20,5 +20,5 @@ class MRFaultDetectionRate(BaseAdequacyMetric):
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         rates = mr_fault_detection_rates(telemetry, suite_indices, self.include_crashes)
         if not rates:
-            return 0.0
+            return float("nan")  # no mutation data or no MR labels
         return float(np.mean([v["fdr"] for v in rates.values()]))

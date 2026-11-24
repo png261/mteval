@@ -25,12 +25,19 @@ def dersimonian_laird_meta_analysis(
     Synthesize cross-subject correlation coefficients using DerSimonian-Laird
     Random-Effects model with Fisher z-transformation.
     """
-    k = len(correlations)
-    if len(sample_sizes) != k:
+    if len(sample_sizes) != len(correlations):
         raise ValueError("correlations and sample_sizes must have the same length")
+    # Subjects with an undefined correlation (NaN: constant metric / constant ground truth) carry no
+    # information; they are excluded, never imputed.
+    keep = [i for i, (r, n) in enumerate(zip(correlations, sample_sizes))
+            if r is not None and np.isfinite(r) and n is not None and np.isfinite(n)]
+    correlations = [correlations[i] for i in keep]
+    sample_sizes = [sample_sizes[i] for i in keep]
+    k = len(correlations)
     if k == 0:
-        return {"pooled_rho": 0.0, "ci_95": [0.0, 0.0], "q_stat": 0.0, "p_value": 1.0,
-                "i_squared": 0.0, "tau2": 0.0, "num_subjects": 0}
+        nan = float("nan")
+        return {"pooled_rho": nan, "ci_95": [nan, nan], "q_stat": nan, "p_value": nan,
+                "i_squared": nan, "tau2": nan, "num_subjects": 0}
     if k == 1:
         r = float(correlations[0])
         return {"pooled_rho": r, "ci_95": [r, r], "q_stat": 0.0, "p_value": 1.0,

@@ -18,7 +18,6 @@ class TestDatasetTemplate(unittest.TestCase):
         is_valid, errors = validate_subject_dataset(self.sub_dir)
         self.assertFalse(is_valid)
         self.assertGreater(len(errors), 0)
-        self.assertTrue(any("inputs" in e for e in errors))
         self.assertTrue(any("subject_meta.json" in e for e in errors))
 
     def test_template_full_mock(self):
@@ -99,3 +98,15 @@ def test_template_can_verify_manifest_hashes(tmp_path):
     from mteval.dataset.template import validate_subject_dataset
     ok, errors = validate_subject_dataset(tmp_path, verify_hashes=True)
     assert not ok and any("Missing required" in e for e in errors)
+
+
+def test_published_v1_layout_validates_and_detects_tampering(tmp_path):
+    from dataset_fixtures import make_package
+    from mteval.dataset.template import validate_subject_dataset
+    pkg = make_package(tmp_path / "toy")
+    assert validate_subject_dataset(pkg, verify_hashes=True) == (True, [])
+    (pkg / "clean.json").write_text("{}")
+    ok, errors = validate_subject_dataset(pkg, verify_hashes=True)
+    assert not ok and any("MANIFEST.sha256" in e for e in errors)
+    (pkg / "mutants_all.json").unlink()
+    assert any("mutants_all.json" in e for e in validate_subject_dataset(pkg)[1])

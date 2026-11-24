@@ -13,6 +13,30 @@ from mteval.data_loader.cache import get_subject_dir
 from mteval.telemetry.reader import load_telemetry
 from mteval.metrics.base import get_metric
 
+# Mutant statuses that mean "never produced a usable result" (build failure, equivalent mutant).
+INVALID_MUTANT_STATUSES = {
+    "nocompile", "invalid", "error", "compile_error", "build_fail", "build_failed",
+    "tce_equivalent", "equivalent", "skipped",
+}
+# A mutant that crashes on (almost) every pair is detected by any test; it says nothing about MR quality.
+CRASH_DOMINATED_RATE = 0.9
+_SOURCE_KEYS = ("source_id", "src_test", "source", "src_id")
+
+
+def minimal_mask_from_kills(kill: np.ndarray, valid: np.ndarray) -> np.ndarray:
+    """Dynamic minimal mutant set (Ammann et al., ICST 2014) computed from the kill matrix:
+    among valid killed mutants keep one representative per kill set with no strict subset."""
+    first: Dict[frozenset, int] = {}
+    for row in np.flatnonzero(valid & kill.any(axis=1)):
+        first.setdefault(frozenset(np.flatnonzero(kill[row]).tolist()), int(row))
+    sets = list(first)
+    mask = np.zeros(kill.shape[0], dtype=bool)
+    for s in sets:
+        if not any(o < s for o in sets):
+            mask[first[s]] = True
+    return mask
+
+
 class Subject:
     """Represents a scientific software system under metamorphic evaluation."""
     
@@ -73,6 +97,20 @@ class Subject:
                 mr_ids[idx] = str(pair["mr"])
         if all(m is not None for m in mr_ids):
             self.telemetry["mr_ids"] = np.array(mr_ids)
+        # Source-input identity (needed by the k-MR metrics: |S_RO(t)| counts distinct sources per MR).
+        for key in _SOURCE_KEYS:
+            if all(isinstance(p, dict) and p.get(key) is not None for p in self.pairs):
+                src = [None] * n_pool
+                for pos, pair in enumerate(self.pairs):
+                    try:
+                        idx = int(pair.get("id", pos))
+                    except (TypeError, ValueError):
+                        idx = pos
+                    if 0 <= idx < n_pool:
+                        src[idx] = str(pair[key])
+                if all(s is not None for s in src):
+                    self.telemetry["source_ids"] = np.array(src)
+                break
 
     def _mutant_records(self) -> List[Dict[str, Any]]:
         records = list(self.mutants.values()) if isinstance(self.mutants, dict) else list(self.mutants or [])
@@ -114,9 +152,10 @@ class Subject:
         ids = []
         for row, rec in enumerate(records):
             ids.append(str(rec.get("id", rec.get("mid", rec.get("mutant_id", row)))))
-            if str(rec.get("status", "")).lower() in {"nocompile", "invalid", "error", "compile_error"}:
+            if str(rec.get("status", "")).lower() in INVALID_MUTANT_STATUSES:
                 valid[row] = False
-            for key, target in (("kills", kill), ("killing_tests", kill), ("crashes", crash), ("timeouts", crash)):
+            for key, target in (("kills", kill), ("killing_tests", kill), ("crashes", crash),
+                                ("timeouts", crash), ("timedout", crash)):
                 for p in rec.get(key, []) or []:
                     try:
                         p = int(p)
@@ -126,6 +165,12 @@ class Subject:
                         target[row, p] = True
         self.telemetry["kill_matrix"] = kill
         self.telemetry["crash_matrix"] = crash
+        # Cells that are both "MR violated" and "crashed" are crash-contaminated: a crash in one arm
+        # changes the output and looks like an MR violation. The strict view keeps genuine violations only.
+        self.telemetry["kill_matrix_strict"] = kill & ~crash
+        if records and all("reached" in r for r in records):
+            # mutants no pair of the pool ever executed cannot be killed by this pool
+            self.telemetry["mutant_reached"] = np.array([bool(r["reached"]) for r in records])
         self.telemetry["mutant_valid"] = valid
         self.telemetry["mutant_ids"] = np.array(ids)
 
@@ -134,6 +179,18 @@ class Subject:
         if minimal:
             minimal_ids = {str(m) for m in minimal}
             self.telemetry["minimal_mask"] = np.array([i in minimal_ids for i in ids], dtype=bool)
+        else:  # no shipped subsumption file: derive the minimal set from the kill matrix
+            self.telemetry["minimal_mask"] = minimal_mask_from_kills(kill, valid)
+
+        crash_rate = crash.mean(axis=1)
+        self.telemetry["mutant_crash_dominated"] = crash_rate >= CRASH_DOMINATED_RATE
+        n_dom = int((self.telemetry["mutant_crash_dominated"] & valid).sum())
+        if n_dom:
+            warnings.warn(
+                f"{self.subject_id}: {n_dom} valid mutants crash on >= {CRASH_DOMINATED_RATE:.0%} of the pairs "
+                f"(telemetry['mutant_crash_dominated']); they inflate MS_mt_crash / MR_FDR. "
+                f"{int((kill & crash).sum())} (mutant, pair) cells are both killed and crashed.",
+                RuntimeWarning, stacklevel=2)
 
     def _load_jsonl(self, filename: str) -> List[Dict[str, Any]]:
         fpath = self.path / filename

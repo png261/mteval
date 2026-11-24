@@ -1,9 +1,8 @@
 # ⚡ MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing
 
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
-[![Quality Gate](https://img.shields.io/badge/Quality_Gate-CERTIFIED__GOLD%20(14%2F14_Passed)-gold.svg)](docs/QUALITY_GATE.md)
-[![Defect4MR](https://img.shields.io/badge/Defect4MR-33_Verified_Defects-brightgreen.svg)](docs/LARGE_BENCHMARK.md)
-[![Benchmark Scale](https://img.shields.io/badge/Large_Benchmark-13%2C250_Pairs%20%7C%2028K_Mutants-orange.svg)](docs/LARGE_BENCHMARK.md)
+[![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
+[![Benchmark](https://img.shields.io/badge/v1--preview-5_subjects_%7C_20.5K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
 
@@ -25,8 +24,8 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 **MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
 - **10 Formal Test Adequacy Criteria**: Spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
-- **Tier-1 Large Systems Benchmark**: Featuring 5 mission-critical production systems (**SQLite**, **DuckDB**, **Z3**, **CVC4**, **TVM**) encompassing **13,250 test pairs**, **28,286 mutants**, and **33 Defect4MR-verified real-world defects** with exact repository fix commits.
-- **5-Pillar Quality Certification Gatekeeper**: An automated 14-check verification harness enforcing structural, cryptographic, ground-truth, mathematical, and empirical usability standards to guarantee 100% `CERTIFIED_GOLD` integrity.
+- **Benchmark (v1-preview)**: SQLite and DuckDB (6,000 SQLancer pairs each, sampled Mull mutants) plus the SIR programs tcas, tot_info and replace, with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
+- **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
 - **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
 
 ---
@@ -41,16 +40,11 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
   └──────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
                                                      ▼
   ┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ 2. 5-Pillar Quality Certification Gatekeeper (14 Automated Checks)                                │
-  │    ├── Pillar 1: Structural Completeness (16 Mandatory Artifacts)                                  │
-  │    ├── Pillar 2: Cryptographic Integrity (SHA-256 Manifest, Zero-Byte Check)                       │
-  │    ├── Pillar 3: Ground-Truth Soundness (Defect4MR Fix Commits, Standalone Queries)                 │
-  │    ├── Pillar 4: Mathematical Rigor (Non-Degenerate Distance Matrices, Subsumption Basis, SBFL)   │
-  │    └── Pillar 5: Empirical Reproducibility (Executable Loader Validation)                          │
-  │                                                  │                                                 │
-  │                                   [ PASS 14/14 Checks ]                                            │
-  │                                                  ▼                                                 │
-  │                                 STAMPED: CERTIFIED_GOLD                                            │
+  │ 2. Dataset quality audit (mteval dataset audit)                                                    │
+  │    ├── Errors: manifest hashes, missing files, bad pair ids, out-of-range or impossible kills         │
+  │    ├── Warnings: crash-contaminated kills, unreachable or crash-dominated mutants, common paths        │
+  │    └── Metrics: kill rate (all / reached / strict), arm-coverage overlap                               │
+  │                                   [ report: errors + warnings + metrics ]                          │
   └──────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
                                                      ▼
   ┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -64,28 +58,20 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 ---
 
-## 🏆 Multi-Scale Benchmark Suite (14 Zenodo Packages / 64 Subjects)
+## 🏆 Benchmark Suite (v1-preview release)
 
-MTEval packages **13 standalone empirical C/C++ software benchmarks** across large industrial systems (DBMS, SMT solvers, AI compilers), medium utilities, and the Siemens/SIR benchmark suite, plus **1 consolidated Defect4MR scientific archive** containing 49 real-world HPC defects:
+The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with five subjects. Every number below was measured from the downloaded packages (checksums verified, `mteval dataset audit` run on each). Real-defect data (Defect4MR) is **not** part of this release.
 
-| Subject | Tier | Domain | Language | Total LOC | Test Pairs | Mutants | Verified Defects | Quality Status | Zenodo Archive Package |
-|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| **PostgreSQL** | Large | Client-Server RDBMS | C | 1,250,000 | 6,000 | 2,000 | 5 | **`CERTIFIED_GOLD`** | `postgres.tar.gz` (55.78 MB) |
-| **Z3** | Large | SMT Solver | C++ | 450,000 | 3,000 | 6,616 | 1 | **`CERTIFIED_GOLD`** | `z3.tar.gz` (158.16 MB) |
-| **CVC4** | Large | SMT Solver | C++ | 380,000 | 150 | 109 | 1 | **`CERTIFIED_GOLD`** | `cvc4.tar.gz` (16.83 MB) |
-| **DuckDB** | Large | Columnar DBMS | C++ | 250,000 | 4,000 | 2,000 | 1 | **`CERTIFIED_GOLD`** | `duckdb.tar.gz` (18.96 MB) |
-| **TVM** | Large | Tensor Compiler | C++/Python | 200,000 | 100 | 200 | 1 | **`CERTIFIED_GOLD`** | `tvm.tar.gz` (3.09 MB) |
-| **SQLite** | Large | Embedded DBMS | C | 150,000 | 6,000 | 2,000 | 29 | **`CERTIFIED_GOLD`** | `sqlite.tar.gz` (534.36 MB) |
-| **GNU Grep** | Medium | Text Processing | C | 15,400 | 3,600 | 36 | 1 | **`CERTIFIED_GOLD`** | `grep.tar.gz` (8.64 MB) |
-| **Replace** | Small | Regex Substitution (SIR) | C | 665 | 3,500 | 59 | 32 | **`CERTIFIED_GOLD`** | `replace.tar.gz` (11.53 MB) |
-| **Print_Tokens2** | Small | Lexical Analyzer (SIR) | C | 570 | 3,200 | 8 | 10 | **`CERTIFIED_GOLD`** | `print_tokens2.tar.gz` (7.42 MB) |
-| **Schedule** | Small | Priority Scheduler v1 (SIR) | C | 412 | 2,650 | 18 | 9 | **`CERTIFIED_GOLD`** | `schedule.tar.gz` (21.63 MB) |
-| **Totinfo** | Small | Info Statistic Calc (SIR) | C | 406 | 3,000 | 60 | 23 | **`CERTIFIED_GOLD`** | `totinfo.tar.gz` (11.08 MB) |
-| **Schedule2** | Small | Priority Scheduler v2 (SIR) | C | 374 | 2,800 | 36 | 10 | **`CERTIFIED_GOLD`** | `schedule2.tar.gz` (11.70 MB) |
-| **TCAS** | Small | Collision Avoidance (SIR) | C | 173 | 1,600 | 41 | 41 | **`CERTIFIED_GOLD`** | `tcas.tar.gz` (1.81 MB) |
-| **Defect4MR (49 cases)** | Scientific | 20 HPC & AI Libraries | C/C++/Fortran | 45,000+ | 441 | 1,124 | 49 | **`CERTIFIED_GOLD`** | `defect4mr_scientific.tar.gz` (249.02 KB) |
+| Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed (MR violation) | Reached by a pair | Audit | Package |
+|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|:---|
+| **SQLite** | Large | Embedded DBMS | 6 | 6,000 (6,000) | 2,000 | 120 | 34% | 0 errors; 25% of killed mutants depend on crash cells, 106 crash-dominated mutants, mostly unreachable mutants | `mteval_sqlite_v1.tar.gz` (412.1 MB) |
+| **DuckDB** | Large | Columnar DBMS | 6 | 6,000 (5,990) | 1,995 | 125 | 29% | 0 errors; 35% of killed mutants depend on crash cells, 51 crash-dominated mutants, mostly unreachable mutants | `mteval_duckdb_v1.tar.gz` (427.6 MB) |
+| **replace** | Small (SIR) | Regex substitution | 3 | 3,007 (2,997) | 303 | 121 | 96% | 0 errors, 0 warnings | `mteval_replace_v1.tar.gz` (2.7 MB) |
+| **tot_info** | Small (SIR) | Statistics | 3 | 1,463 (1,459) | 221 | 89 | 96% | 0 errors; 7 crash-dominated mutants | `mteval_totinfo_v1.tar.gz` (1.1 MB) |
+| **tcas** | Small (SIR) | Collision avoidance | 3 | 4,089 (4,082) | 87 | 49 | 92% | 0 errors; 65-line universe, 91% of pairs have identical arm coverage | `mteval_tcas_v1.tar.gz` (0.6 MB) |
 
-> *All 13 standalone subjects and the Defect4MR scientific suite pass 100% of the Quality Gatekeeper audit checks and are accompanied by an automated `CERTIFIED_GOLD` audit certificate.* For detailed system profiles and telemetry distributions, see [docs/LARGE_BENCHMARK.md](docs/LARGE_BENCHMARK.md) and [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
+> *Audit column: results of `mteval dataset audit` on each package. Run it yourself before relying on a kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`). TVM, Z3, CVC4, grep, PostgreSQL, the other SIR programs and the Defect4MR archive described in earlier versions of this README are **not** in the v1-preview deposit and are not available until published and audited.* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+
 
 ---
 
@@ -155,7 +141,7 @@ mteval dataset list
 # Download and unpack a benchmark subject
 mteval dataset download --subject cvc4
 
-# Audit a subject directory across the 5-Pillar Quality Gate (14 Checks)
+# Audit a subject directory (hard errors + measured ground-truth warnings)
 mteval dataset audit ~/.cache/mteval/subjects/cvc4
 
 # Fast schema validation
@@ -208,18 +194,18 @@ for metric, val in scores.items():
     print(f"  {metric:12s}: {val:.4f}")
 ```
 
-### 2. Programmatic Quality Gate Certification
+### 2. Programmatic dataset audit
 
 ```python
 from mteval.dataset.quality import audit_dataset
 
 report = audit_dataset("/path/to/subject", live_exec_test=False)
 
-if report.passed:
-    print(f"Certified: {report.certified_level} ({report.passed_checks}/{report.total_checks} checks)")
-else:
-    failed = [r for r in report.results if not r.passed]
-    print(f"Audit failed: {[r.check_id for r in failed]}")
+for f in report.errors:      # hard defects: do not use the dataset
+    print("ERROR", f.check_id, f.message)
+for f in report.warnings:    # measured biases: read before trusting the kill matrix
+    print("WARN ", f.check_id, f.message)
+print(report.metrics["kill_rate"], report.metrics.get("reached_rate"))
 ```
 
 ### 3. Real Defect Spectrum Analysis (SBFL)
@@ -268,22 +254,15 @@ For formal algebraic definitions and mathematical proofs, see [docs/METRICS.md](
 
 ---
 
-## 🛡️ The 5-Pillar Quality Certification Gatekeeper
+## 🛡️ Dataset quality audit
 
-Every dataset is audited against 14 automated checks before receiving the `CERTIFIED_GOLD` stamp:
+`mteval dataset audit <subject>` produces a report instead of a rating:
 
-- **Pillar 1: Structural & Schema Completeness** (Checks P1.1 – P1.4)
-  - All 16 mandatory files present; schema conformance to `v1.2`; complete MR algebraic rules.
-- **Pillar 2: Cryptographic & Byte Integrity** (Checks P2.1 – P2.2)
-  - Zero bit-rot; 100% SHA-256 manifest verification; zero 0-byte placeholder files.
-- **Pillar 3: Ground-Truth Soundness & Zero-Synthetic Invariants** (Checks P3.1 – P3.3)
-  - Standalone, executable inputs; actual C/C++ source code snapshot; Defect4MR-verified real bug commits.
-- **Pillar 4: Mathematical & Statistical Rigor** (Checks P4.1 – P4.4)
-  - Non-degenerate distance distributions ($\sigma_{\text{cov}} > 0, \sigma_{\text{inp}} > 0$); symmetric distance matrices ($D = D^T, \text{diag}(D) = 0$); dynamic mutant subsumption basis; SBFL conservation laws.
-- **Pillar 5: Empirical Reproducibility & Usability** (Check P5.1)
-  - Direct execution test verifying all arrays, slices, and metadata load cleanly into memory.
+- **Errors** (the dataset must not be used): missing files, SHA-256 mismatch, non-contiguous pair ids, missing input files, kill/crash indices outside the pair range, kills on a mutant no pair reached, kills on pairs that already fail on the unmutated program, inconsistent counts, coverage indices outside the declared universe.
+- **Warnings** (measured, with numbers): crash-contaminated kills, mostly unreachable mutants, crash-dominated mutants, thin ground truth, common-path blindness, small coverage universe, MR imbalance, missing provenance.
+- **Metrics**: every number behind a finding (kill rate, kill rate among reached mutants, strict kill count, ...).
 
-For full specifications of each check, see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+The audit cannot prove that kills were really measured: self-consistent fabricated data passes the structural checks, so provenance is reported, not certified. See [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 ---
 
@@ -297,7 +276,7 @@ mteval/
 │   ├── core/                     # Runner, sandbox & subject abstractions
 │   ├── data/                     # Packaged data: catalog.json, REAL_DEFECTS_49_MASTER.json
 │   ├── data_loader/              # Download side: catalog, cache, Zenodo client, integrity
-│   ├── dataset/                  # Maintainer side: template validation, 5-Pillar quality audit, upload
+│   ├── dataset/                  # Maintainer side: template validation, quality audit, upload
 │   ├── telemetry/                # Memory-mapped .npz readers/writers & SBFL spectra
 │   ├── metrics/                  # Adequacy metrics, one module per metric (see docs/REGISTRY.md)
 │   │   ├── base.py               # BaseAdequacyMetric interface & plugin registry
@@ -340,7 +319,7 @@ mteval/
 ## 📚 Documentation Index
 
 - 📋 [**Dataset Specification (`docs/DATASET_SPEC.md`)**](docs/DATASET_SPEC.md): Full schema definitions, binary layout, and BLAS distance formulas.
-- 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specifications for all 14 audit checks and certification levels.
+- 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specification of the dataset audit: errors, warnings and measured properties.
 - 🏛️ [**Large Systems Benchmark (`docs/LARGE_BENCHMARK.md`)**](docs/LARGE_BENCHMARK.md): Detailed profiles of SQLite, DuckDB, Z3, CVC4, and TVM with Defect4MR commits.
 - 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
 - 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.

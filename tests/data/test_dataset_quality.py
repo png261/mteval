@@ -1,136 +1,102 @@
-import unittest
-import os
 import json
-import tempfile
-import shutil
-import numpy as np
-from pathlib import Path
-from mteval.dataset.quality import audit_dataset, CertificationReport
 
-class TestDatasetQualityAudit(unittest.TestCase):
-    def setUp(self):
-        self.test_dir = tempfile.mkdtemp()
-        self.sub_dir = Path(self.test_dir) / "test_subject"
-        self.sub_dir.mkdir()
+import pytest
+from typer.testing import CliRunner
 
-    def tearDown(self):
-        shutil.rmtree(self.test_dir, ignore_errors=True)
+from dataset_fixtures import default_mutants as _mutants, make_package, write_manifest
+from mteval.dataset.quality import ERROR, WARN, audit_dataset
 
-    def test_audit_fails_on_empty(self):
-        report = audit_dataset(self.sub_dir, live_exec_test=False)
-        self.assertFalse(report.passed)
-        self.assertEqual(report.certified_level, "REJECTED")
-        self.assertGreater(report.failed_checks, 0)
 
-    def test_audit_passes_on_complete_mock(self):
-        (self.sub_dir / "inputs").mkdir()
-        (self.sub_dir / "source").mkdir()
-        (self.sub_dir / "source" / "code.c").write_text("int f(){return 0;}")
+def ids(rep, level=None):
+    return {f.check_id for f in rep.findings if level is None or f.level == level}
 
-        meta = {
-            "schema_version": "mteval-v1.2-deep-telemetry",
-            "subject_id": "TEST_SUB",
-            "name": "Test Subject",
-            "language": "C",
-            "domain": "Unit Test",
-            "n_covered_lines": 50,
-            "n_branches": 20,
-            "n_funcs": 5,
-            "n_mrs": 1,
-            "mrs": ["mr1"],
-            "n_pairs": 2,
-            "n_mutants_total": 2,
-            "n_mutants_killable": 1,
-            "n_minimal_mutants": 1,
-            "n_realbugs": 1,
-            "telemetry_features": ["full_raw_outputs_npz"]
-        }
-        (self.sub_dir / "subject_meta.json").write_text(json.dumps(meta))
-        (self.sub_dir / "mr_spec.json").write_text(json.dumps({"mr1": {"name": "MR 1"}}))
 
-        (self.sub_dir / "inputs" / "0_a.txt").write_text("SELECT 1;")
-        (self.sub_dir / "inputs" / "0_b.txt").write_text("SELECT 1;")
-        (self.sub_dir / "inputs" / "1_a.txt").write_text("SELECT 2;")
-        (self.sub_dir / "inputs" / "1_b.txt").write_text("SELECT 2;")
+def test_valid_package_has_no_errors_and_reports_measured_properties(tmp_path):
+    rep = audit_dataset(make_package(tmp_path / "toy"))
+    assert rep.passed, rep.errors
+    assert rep.metrics["n_pairs"] == 3 and rep.metrics["n_mutants"] == 3
+    assert rep.metrics["kill_crash_overlap_cells"] == 1
+    assert rep.metrics["reached_rate"] == pytest.approx(2 / 3, abs=1e-3)
+    json.dumps(rep.to_dict())  # the report is serialisable
 
-        pairs = [
-            {"id": 0, "mr": "mr1", "suite": 1, "name": "p0", "input_a": "inputs/0_a.txt", "input_b": "inputs/0_b.txt"},
-            {"id": 1, "mr": "mr1", "suite": 1, "name": "p1", "input_a": "inputs/1_a.txt", "input_b": "inputs/1_b.txt"}
-        ]
-        (self.sub_dir / "pairs.json").write_text(json.dumps(pairs))
-        (self.sub_dir / "pairs.jsonl").write_text("\n".join(json.dumps(p) for p in pairs) + "\n")
 
-        (self.sub_dir / "elements_meta.json").write_text(json.dumps({"n_line": 50, "n_branch": 20, "n_func": 5}))
-        np.savez_compressed(self.sub_dir / "elements.npz", **{
-            "0_a_line": np.array([1, 2, 3]), "0_b_line": np.array([1, 2]),
-            "1_a_line": np.array([2, 3, 4]), "1_b_line": np.array([3, 4])
-        })
-        np.savez_compressed(self.sub_dir / "outputs.npz", **{
-            "0_a": np.array([1.0, 100.0]), "0_b": np.array([1.0, 100.0]),
-            "1_a": np.array([1.0, 200.0]), "1_b": np.array([1.0, 200.0])
-        })
-        (self.sub_dir / "clean.json").write_text(json.dumps({"0": {"status": "pass"}, "1": {"status": "pass"}}))
+def test_missing_required_files_are_errors(tmp_path):
+    pkg = make_package(tmp_path / "toy")
+    (pkg / "clean.json").unlink()
+    rep = audit_dataset(pkg, live_exec_test=False)
+    assert not rep.passed and "S1" in ids(rep, ERROR)
 
-        # 2x2 distance matrix
-        dist_mat = np.array([[0.0, 0.5], [0.5, 0.0]], dtype=np.float32)
-        np.savez_compressed(self.sub_dir / "distances.npz", coverage_jaccard=dist_mat, input_dist=dist_mat, output_dist=dist_mat)
 
-        # Mutants
-        mutants = [
-            {"mid": 0, "file": "code.c", "line": 10, "col": 5, "op": "test", "kills": [0], "crashes": []},
-            {"mid": 1, "file": "code.c", "line": 20, "col": 5, "op": "test", "kills": [], "crashes": []}
-        ]
-        (self.sub_dir / "mutants_all.json").write_text(json.dumps(mutants))
-        (self.sub_dir / "mutant_subsumption.json").write_text(json.dumps({"minimal_mutants": [0]}))
+def test_tampered_file_fails_the_manifest(tmp_path):
+    pkg = make_package(tmp_path / "toy")
+    (pkg / "pairs.json").write_text((pkg / "pairs.json").read_text() + " ")
+    rep = audit_dataset(pkg, live_exec_test=False)
+    assert "I1" in ids(rep, ERROR)
+    assert "I1" not in ids(audit_dataset(pkg, live_exec_test=False, verify_hashes=False))
 
-        # Real defects
-        rdef = {
-            "total_real_defects": 1,
-            "defects": [{
-                "defect_id": "TEST-001",
-                "status": "verified_full",
-                "has_real_fix": True,
-                "fix_commit": "abcdef123456",
-                "source_urls": ["https://github.com/example/repo/commit/abcdef123456"],
-                "revisions": {"buggy": "abcdef123456^", "fixed": "abcdef123456"},
-                "pattern": "m_inv"
-            }]
-        }
-        (self.sub_dir / "real_defects.json").write_text(json.dumps(rdef))
-        (self.sub_dir / "realbugs.json").write_text(json.dumps(rdef))
 
-        # Spectra: 50 lines, 4 cols. N_pass=1 (pair 1), N_fail=1 (pair 0)
-        spectra = np.zeros((50, 4), dtype=np.int64)
-        spectra[:, 0] = 1 # e_p
-        spectra[:, 2] = 0 # n_p (e_p + n_p = 1)
-        spectra[:, 1] = 1 # e_f
-        spectra[:, 3] = 0 # n_f (e_f + n_f = 1)
-        np.savez_compressed(self.sub_dir / "sbfl_spectra.npz", realbug_spectra=spectra, lines=np.arange(50))
+def test_kill_index_out_of_range_is_an_error(tmp_path):
+    muts = _mutants()
+    muts[0]["kills"] = [0, 99]
+    rep = audit_dataset(make_package(tmp_path / "toy", mutants=muts), live_exec_test=False)
+    assert "G3" in ids(rep, ERROR)
 
-        # Suites
-        suites = []
-        for k in [25, 50, 100]:
-            for i in range(40):
-                suites.append({"suite_id": f"k{k}_s{i}", "size": k, "pair_indices": [0, 1]})
-        (self.sub_dir / "suites.jsonl").write_text("\n".join(json.dumps(s) for s in suites) + "\n")
 
-        # Manifest
-        import hashlib
-        lines = []
-        for root, dirs, files in os.walk(self.sub_dir):
-            for fname in sorted(files):
-                if fname == "MANIFEST.sha256":
-                    continue
-                fp = Path(root) / fname
-                rel = fp.relative_to(self.sub_dir)
-                h = hashlib.sha256(fp.read_bytes()).hexdigest()
-                lines.append(f"{h}  {rel}")
-        (self.sub_dir / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
+def test_kill_on_an_unreached_mutant_is_an_error(tmp_path):
+    muts = _mutants()
+    muts[2]["kills"] = [0]          # mutant 2 is marked unreached
+    rep = audit_dataset(make_package(tmp_path / "toy", mutants=muts), live_exec_test=False)
+    assert "G8" in ids(rep, ERROR)
 
-        report = audit_dataset(self.sub_dir, live_exec_test=False)
-        self.assertTrue(report.passed, f"Failed checks: {[r for r in report.results if not r.passed]}")
-        self.assertEqual(report.certified_level, "CERTIFIED_GOLD")
-        self.assertTrue((self.sub_dir / "CERTIFICATE.json").exists())
 
-if __name__ == "__main__":
-    unittest.main()
+def test_kill_on_an_invalid_pair_is_an_error_when_restricted(tmp_path):
+    clean = {"0": {"status": "fail"}, "1": {"status": "pass"}, "2": {"status": "pass"}}
+    rep = audit_dataset(make_package(tmp_path / "toy", clean=clean), live_exec_test=False)
+    assert "G10" in ids(rep, ERROR)
+
+
+def test_crash_contaminated_kills_and_thin_ground_truth_are_warnings(tmp_path):
+    rep = audit_dataset(make_package(tmp_path / "toy"), live_exec_test=False)
+    assert {"G5", "G6"} <= ids(rep, WARN)
+    assert rep.metrics["killed_only_via_crash_cells"] == 1
+    assert rep.metrics["n_killed_mutants_strict"] == 1
+
+
+def test_timedout_cells_count_as_crashes(tmp_path):
+    muts = _mutants()
+    muts[1] = {"id": 1, "mid": 1, "status": "ok", "kills": [2], "timedout": [2], "reached": 1}
+    rep = audit_dataset(make_package(tmp_path / "toy", mutants=muts), live_exec_test=False)
+    assert rep.metrics["kill_crash_overlap_cells"] == 1
+
+
+def test_non_contiguous_pair_ids_and_trivial_pairs(tmp_path):
+    pairs = [{"id": 0, "mr": "m", "a": [1], "b": [1]}, {"id": 1, "mr": "m", "a": [2], "b": [2]},
+             {"id": 5, "mr": "m", "a": [3], "b": [4]}]
+    rep = audit_dataset(make_package(tmp_path / "toy", pairs=pairs), live_exec_test=False)
+    assert "P1" in ids(rep, ERROR)
+    assert "P7" in ids(rep, WARN)
+
+
+def test_missing_input_files_are_errors(tmp_path):
+    pairs = [{"id": i, "mr": "m", "a": f"inputs/{i}_a.sql", "b": f"inputs/{i}_b.sql"} for i in range(3)]
+    rep = audit_dataset(make_package(tmp_path / "toy", pairs=pairs), live_exec_test=False)
+    assert "P5" in ids(rep, ERROR)
+
+
+def test_missing_provenance_is_a_warning(tmp_path):
+    pkg = make_package(tmp_path / "toy")
+    meta = json.loads((pkg / "subject_meta.json").read_text())
+    meta.pop("toolchain")
+    (pkg / "subject_meta.json").write_text(json.dumps(meta))
+    write_manifest(pkg)
+    assert "V1" in ids(audit_dataset(pkg, live_exec_test=False), WARN)
+
+
+def test_cli_exits_nonzero_only_on_errors(tmp_path):
+    from mteval.cli import app
+    good = make_package(tmp_path / "good")
+    bad = make_package(tmp_path / "bad")
+    (bad / "clean.json").unlink()
+    r = CliRunner()
+    assert r.invoke(app, ["dataset", "audit", str(good), "--skip-exec"]).exit_code == 0
+    assert r.invoke(app, ["dataset", "audit", str(bad), "--skip-exec"]).exit_code == 1

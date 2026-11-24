@@ -25,7 +25,9 @@ class DistanceDiversity(BaseAdequacyMetric):
 
         # Fallback: compute directly from elements (pdist: O(n^2) memory, not O(n^2 * E))
         elements = telemetry.get("elements")
-        if elements is None or len(suite_indices) <= 1:
+        if elements is None:
+            return float("nan")
+        if len(suite_indices) <= 1:
             return 0.0
         selected = flatten_rows(elements[suite_indices]).astype(float)
         pair_dist = pdist(selected)  # Euclidean distance between every pair of executions

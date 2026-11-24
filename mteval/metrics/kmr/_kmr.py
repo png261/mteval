@@ -20,13 +20,13 @@ Registered metrics (g ∈ {line, branch, func}, k ∈ {1, 2, 3}):
     C_kMR{k}_{g} : fraction of requirements fully satisfying the criterion (K = 1)
 For other k use ``KMRAdequacy(k=..., granularity=...)`` directly.
 
-Required telemetry: "mr_ids"; optional "source_ids" (default: each row is its own
+Required telemetry: "mr_ids"; optional "source_ids" (required for k >= 2; for k = 1 each row is its own
 source input) and "mr_evaluated" (rows whose MR check did not run are excluded from Coop).
 """
 
 from typing import Any, Dict
 import numpy as np
-from mteval.metrics._common import get_arms
+from mteval.metrics._common import _warn_once, get_arms
 
 
 def kmr_requirement_scores(suite_indices: np.ndarray, telemetry: Dict[str, Any],
@@ -45,6 +45,11 @@ def kmr_requirement_scores(suite_indices: np.ndarray, telemetry: Dict[str, Any],
 
     mr = np.asarray(telemetry["mr_ids"])[suite_indices]
     sid = telemetry.get("source_ids")
+    if sid is None and k >= 2:
+        # With one source per row |S_RO(t)| is always 1, so k >= 2 would be a constant fraction of
+        # the k = 1 score (1/k) and carry no information: report it as undefined instead.
+        _warn_once(f"telemetry has no 'source_ids'; k-MR adequacy with k={k} is undefined (NaN)")
+        return None
     sid = suite_indices if sid is None else np.asarray(sid)[suite_indices]
     evaluated = telemetry.get("mr_evaluated")
     evaluated = (np.ones(len(suite_indices), bool) if evaluated is None

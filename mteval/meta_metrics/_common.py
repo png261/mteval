@@ -15,6 +15,9 @@ def as_arrays(*arrays) -> List[np.ndarray]:
     n = len(out[0])
     if any(len(a) != n for a in out):
         raise ValueError("all inputs must have the same length")
+    if any(not np.all(np.isfinite(a)) for a in out):
+        # NaN would silently become 0.0 / "best" in several meta-metrics; make the caller drop it.
+        raise ValueError("inputs contain NaN or inf; drop non-finite suites before computing meta-metrics")
     return out
 
 

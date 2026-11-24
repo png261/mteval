@@ -19,9 +19,11 @@ class PairFaultDetectionRate(BaseAdequacyMetric):
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         det = detection_matrix(telemetry)
         suite = np.asarray(suite_indices, dtype=int)
-        if det is None or len(suite) == 0:
+        if det is None:
+            return float("nan")
+        if len(suite) == 0:
             return 0.0
         det = det[valid_mask(telemetry, det.shape[0])]
         if det.shape[0] == 0:
-            return 0.0
+            return float("nan")
         return float(det[:, suite].mean())

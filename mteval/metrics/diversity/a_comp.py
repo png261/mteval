@@ -14,6 +14,8 @@ class CompositeAdequacy(BaseAdequacyMetric):
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         c_diff = DifferentialCoverage().compute(suite_indices, telemetry)
         d_info = InformationDiversity().compute(suite_indices, telemetry)
+        if np.isnan(c_diff) or np.isnan(d_info):
+            return float("nan")
         if (c_diff + d_info) == 0:
             return 0.0
         # Harmonic mean (F1-style)

@@ -18,7 +18,8 @@
       "num_mutants": 48,
       "num_pairs": 200,
       "num_real_defects": 3,
-      "description": "Fast Fourier Transform C library from SciPy family (Noether symmetry evaluation)"
+      "description": "Fast Fourier Transform C library from SciPy family (Noether symmetry evaluation)",
+      "availability": "not_in_v1_preview"
     },
     "sqlite": {
       "name": "SQLite Database Engine",
@@ -26,7 +27,7 @@
       "domain": "dbms",
       "language": "c",
       "loc": 150000,
-      "tarball": "sqlite.tar.gz",
+      "tarball": "mteval_sqlite_v1.tar.gz",
       "mr_types": [
         "aggregate",
         "distinct",
@@ -37,11 +38,13 @@
       ],
       "num_mutants": 2000,
       "num_pairs": 6000,
-      "num_real_defects": 29,
-      "description": "Embedded SQL Database Engine with SQLancer metamorphic test pairs, 29 Defect4MR verified real fixes, and Mull mutants",
-      "size_bytes": 534361670,
-      "sha256": "9d063aaac33ac3b86e5b0f8af6b09c876278c2771dfaedc6c0c5abded87042ff",
-      "md5": "02cba4cf94d8a27fc2fed2743919093c"
+      "num_real_defects": 0,
+      "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 2,000 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
+      "size_bytes": 412140866,
+      "sha256": "dc04c6e4b2b9f6c355df6cc5a055a1485081d41217691971f30307aa73eb322e",
+      "md5": "0bd0ff0edc193600e601aca360a4dad9",
+      "num_killed_mutants": 120,
+      "availability": "v1-preview"
     },
     "duckdb": {
       "name": "DuckDB Columnar DBMS",
@@ -49,20 +52,24 @@
       "domain": "dbms",
       "language": "C++",
       "loc": 250000,
-      "tarball": "duckdb.tar.gz",
+      "tarball": "mteval_duckdb_v1.tar.gz",
       "mr_types": [
-        "norec",
-        "where",
+        "aggregate",
+        "distinct",
+        "groupby",
         "having",
-        "groupby"
+        "norec",
+        "where"
       ],
-      "num_mutants": 3000,
-      "num_pairs": 300,
-      "num_real_defects": 1,
-      "description": "In-process analytical database engine with relational metamorphic testing and verified commit 0a96249 (PR #3594, Issue #3588)",
-      "size_bytes": 18958155,
-      "sha256": "99e4a2f88df77e777dde2889f8628f26603ba6a2f6a7283e0c5991dc82713c68",
-      "md5": "66d5b8dc6359ed5bf66e9f03c8580cca"
+      "num_mutants": 1995,
+      "num_pairs": 6000,
+      "num_real_defects": 0,
+      "description": "Columnar DBMS: 6,000 SQLancer metamorphic pairs (6 MRs), 1,995 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
+      "size_bytes": 427597173,
+      "sha256": "cedb6614c28c0a26468344456e47321fea4c55c73b886d5beeace087067ee0b8",
+      "md5": "0a1449bbba569c3ce39ef3f6dc242587",
+      "num_killed_mutants": 125,
+      "availability": "v1-preview"
     },
     "z3": {
       "name": "Z3 SMT Solver",
@@ -82,7 +89,8 @@
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
       "size_bytes": 158162529,
       "sha256": "ccd80ca9cdd5c1566db692f0596bbcc6de54854f85169d7d0be3d5fcc29bf345",
-      "md5": "a748a0238b8372794bb99b57134db2c7"
+      "md5": "a748a0238b8372794bb99b57134db2c7",
+      "availability": "not_in_v1_preview"
     },
     "cvc4": {
       "name": "CVC4 SMT Solver",
@@ -102,7 +110,8 @@
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
       "size_bytes": 16826465,
       "sha256": "a5583961a0ba89e0be8cb76e72a7732f032f495f2c0045b10520a298bb5f5d78",
-      "md5": "855bcc254dc28d17e0b65b3f4a7076c4"
+      "md5": "855bcc254dc28d17e0b65b3f4a7076c4",
+      "availability": "not_in_v1_preview"
     },
     "tvm": {
       "name": "Apache TVM Tensor Compiler",
@@ -121,7 +130,8 @@
       "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
       "size_bytes": 3090403,
       "sha256": "d404ec397f6f922afb1edef7a3a2f86d7b2092bd9dd9217c94e93235e22ee8ab",
-      "md5": "4061880a60ffd8b37ece83bc8e37351c"
+      "md5": "4061880a60ffd8b37ece83bc8e37351c",
+      "availability": "not_in_v1_preview"
     },
     "grep": {
       "name": "GNU Grep (CoREBench / Medium Tier)",
@@ -145,7 +155,8 @@
       "num_pairs": 3600,
       "num_real_defects": 1,
       "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds",
-      "md5": "483950d4a20dd53b966aa3913b1af984"
+      "md5": "483950d4a20dd53b966aa3913b1af984",
+      "availability": "not_in_v1_preview"
     },
     "tcas": {
       "name": "TCAS (Siemens Benchmark Suite)",
@@ -153,20 +164,21 @@
       "domain": "algorithmic",
       "language": "c",
       "loc": 173,
-      "tarball": "tcas.tar.gz",
-      "size_bytes": 1809252,
-      "sha256": "47037b4f7784d333ee95055ebce2c5e0466d575edb644b152def7e1846d39098",
+      "tarball": "mteval_tcas_v1.tar.gz",
+      "size_bytes": 577617,
+      "sha256": "fea9b6ed11c48798f3cd7248a2a5d70f3feac07a4af4c7b140c410ac0104a18e",
       "mr_types": [
-        "Altitude_Shift",
-        "Noise_Invariance",
-        "Symmetry_Equivalence",
-        "Inhibit_Noise"
+        "xie_mr1",
+        "xie_mr2",
+        "xie_mr3"
       ],
-      "num_mutants": 30,
-      "num_pairs": 1608,
-      "num_real_defects": 41,
+      "num_mutants": 87,
+      "num_pairs": 4089,
+      "num_real_defects": 0,
       "description": "Standard Siemens TCAS aircraft collision avoidance benchmark with exact AST statement execution traces and SIR fault seeds",
-      "md5": "613cd4b96c9d2f6f6f8656cd4f2a5b4f"
+      "md5": "d21a48fc3ff81de07a761f085f10afd7",
+      "num_killed_mutants": 49,
+      "availability": "v1-preview"
     },
     "schedule": {
       "name": "Schedule (Siemens Benchmark Suite)",
@@ -186,7 +198,8 @@
       "num_pairs": 2650,
       "num_real_defects": 9,
       "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds",
-      "md5": "48fd6b50bbf68cd8beb51cd9d8d9e1db"
+      "md5": "48fd6b50bbf68cd8beb51cd9d8d9e1db",
+      "availability": "not_in_v1_preview"
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
@@ -202,7 +215,8 @@
       "num_mutants": 115,
       "num_pairs": 4130,
       "num_real_defects": 7,
-      "description": "Lexical analyzer tokenizer from Siemens benchmark suite"
+      "description": "Lexical analyzer tokenizer from Siemens benchmark suite",
+      "availability": "not_in_v1_preview"
     },
     "f-suitesparse-002": {
       "name": "SuiteSparse CHOLMOD (F-SUITESPARSE-002)",
@@ -227,7 +241,8 @@
         "fixed": "b6ed7c905e32c46c20285e8582dbdb95e439ef17"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-pocketfft-001": {
       "name": "PocketFFT (mreineck/pocketfft) (B-POCKETFFT-001)",
@@ -253,7 +268,8 @@
         "fixed": "fb21e40 (merged as ecd78ca, 2023-06-15, 'fix_dcst23_ortho' branch, mtr/pocketfft!7) -- independently built and executed in cloud session commit fc3b898"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-pocketfft-002": {
       "name": "PocketFFT (mreineck/pocketfft) (B-POCKETFFT-002)",
@@ -278,7 +294,8 @@
         "fixed": "3de1740 (2024-06-30, 'Avoid overflow in good_size... functions, see #15', authored by crisluengo)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-pocketfft-004": {
       "name": "NumPy (numpy.fft, pocketfft-derived real-transform C code) (B-POCKETFFT-004)",
@@ -305,7 +322,8 @@
         "fixed": "f0322c83c8c6df44b05566b30fd0803a481e212d ('BUG: correct irfft with n not equal to the input size', merged via PR #25668)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "a-openblas-001": {
       "name": "OpenMathLib/OpenBLAS (A-OPENBLAS-001)",
@@ -331,7 +349,8 @@
         "fixed": "70a5a5374743ec985ccd38fe81a442951ba76e07 (PR #5815, merged into develop, 'Fix contiguous memory check for SGEMM and DGEMM')"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-blis-001": {
       "name": "flame/blis (A-BLIS-001)",
@@ -357,7 +376,8 @@
         "fixed": "flame/blis PR #382, merged 2020-03-24 by fgvanzee, 'Fix vectorized version of bli_amaxv'"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-blis-002": {
       "name": "flame/blis (A-BLIS-002)",
@@ -384,7 +404,8 @@
         "fixed": "flame/blis PR #830, merged 2025-02-27, merge commit a014a08189d05f45752f7ac23d8d42a24536fb93, 'Add new level-0 macro layer'"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-001": {
       "name": "petsc/petsc (E-PETSC-001)",
@@ -411,7 +432,8 @@
         "fixed": "commit b07ab1d94b3b556e52636876d50f19ae1cf0398a (MR !7700 'MatCreateSchurComplementPmat: fix Mat[Hermitian]Transpose case', merged 2024-07-24, released in v3.21.4/3.21.5)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-lapack-001": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-001)",
@@ -437,7 +459,8 @@
         "fixed": "PR #867 merge commit (merged into master 2023-07-04 by langou); underlying fix commits include 128b0a9b5f01e600d89d163d39ab4fc98af1980e, 3a7690c09429b81f581b12c7ec66f4164a7704f3, 6f039cb044c5ebaa85f5ad942631692da6e1ebb2"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-lapack-002": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-002)",
@@ -463,7 +486,8 @@
         "fixed": "commit 9b24dee ('Fixes from MKL team in LAPACKE interfaces', authored by sergey-v-kuznetsov, merged 2021-04-14) -- verified by directly reading current master source of lapacke_cheev_work.c, which now calls LAPACKE_cge_trans (general transpose) rather than LAPACKE_che_trans (Hermitian-aware transpose) in the JOBZ='V' branch"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "a-magma-002": {
       "name": "MAGMA (icl-utk-edu/magma, mirrored from bitbucket.org/icl/magma) (A-MAGMA-002)",
@@ -491,7 +515,8 @@
         "fixed": "55c5b2b38f67897e8ca2f58ba46b7c4982cd4105"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-001": {
       "name": "LLNL/sundials (E-SUNDIALS-001)",
@@ -518,7 +543,8 @@
         "fixed": "PR #787 (\"Bugfix: CVODE(S) Inequality Constraints\", closes #702), merged to develop and released in SUNDIALS v7.6.0"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-002": {
       "name": "LLNL/sundials (E-SUNDIALS-002)",
@@ -544,7 +570,8 @@
         "fixed": "PR #548 (\"Simplify/Fix Adaptivity for Small Errors or no CFL\"), merged to develop (branch feature/min-err), released in SUNDIALS v7.3.0: 'Removed error floors from the SUNAdaptController implementations which could unnecessarily limit the time step size growth, particularly after the first step.'"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-003": {
       "name": "LLNL/sundials (E-SUNDIALS-003)",
@@ -570,7 +597,8 @@
         "fixed": "PR #888 (\"Bugfix: Fix quadrature initialization in IDAS\"), merged to develop, released in SUNDIALS v7.8.0"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-004": {
       "name": "LLNL/sundials (E-SUNDIALS-004)",
@@ -595,7 +623,8 @@
         "fixed": "SUNDIALS v7.7.0, commit 3fe0bcddd (PR #897 'Feature: Various ARKODE updates'), located during verification via git log on the clone: changes step-start checkpoint insertion in arkode_erkstep.c/arkode_arkstep.c from (tcur, ycur) to (tn, yn) and adds ensure_ycur; matches the v7.7.0 changelog bullet verbatim."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "f-graphblas-001": {
       "name": "GraphBLAS (DrTimothyAldenDavis/GraphBLAS, SuiteSparse:GraphBLAS core) (F-GRAPHBLAS-001)",
@@ -620,7 +649,8 @@
         "fixed": "SuiteSparse:GraphBLAS v8.2.1 release tag (contains ffaa21e \"fix saxpy4/saxpy5\"; identical build options)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "d-freia-001": {
       "name": "vislearn/FrEIA (D-FREIA-001)",
@@ -648,7 +678,8 @@
         "fixed": "0f100e008deda5c8521a4ba7014f0376ed5a0eb7 (initial fix attempt, Mar 31 2023) finalized by fa7b45d91710f9113bc000298b4a8e6aecdbcb23 (Apr 3 2023, commit message: 'revert to leq for inside domain check (wasn't the problem). Using correct knots in reverse direction')"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-005": {
       "name": "LLNL/sundials (E-SUNDIALS-005)",
@@ -675,7 +706,8 @@
         "fixed": "SUNDIALS v5.2.0, commit dd0fc3db066275dc0a5b383764894317d454f398 (merges PR #325, branch bugfix/arkode-unscaled-ls, in src/arkode/arkode_ls.c)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-006": {
       "name": "LLNL/sundials (E-SUNDIALS-006)",
@@ -701,7 +733,8 @@
         "fixed": "SUNDIALS v5.0.0, commit ecb58259a7ec2a42ba114e8b62c7187f9e44820c (merges internal PR #254, branch feature/cvode-acornrm, adding the cv_acnrmcur tracking flag in src/cvode/{cvode.c,cvode_impl.h,cvode_nls.c})"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-007": {
       "name": "LLNL/sundials (E-SUNDIALS-007)",
@@ -727,7 +760,8 @@
         "fixed": "SUNDIALS v7.5.0, commit 5f5a8c3facdd413e54e02361afc47a2032091175 (PR #763, 'Fixes for MRI-HTol adaptivity -- added missing scaling to accumulated error, and allowed fuzz factor to also be used when assessing tstop criteria at the start of a step')"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-008": {
       "name": "LLNL/sundials (E-SUNDIALS-008)",
@@ -754,7 +788,8 @@
         "fixed": "SUNDIALS v7.5.0, commit 49763f35da7bacd3a384b12ec46feb1f83422807 (PR #764, 'Bugfix: KINSOL initialize Anderson acceleration depth', adds test/unit_tests/kinsol/C_serial/kin_test_reuse_fp.c; fixes mfem/mfem#5004)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-lapack-004": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-004)",
@@ -779,7 +814,8 @@
         "fixed": "6d3c6b3d719c4fa38f8321e398a8ab142c124f22 (\"Fix bug 139 submitted by Christoph Conrads on Oct 6th 2015\", authored/committed by Julie Langou, Oct 22 2015)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-trilinos-001": {
       "name": "trilinos/Trilinos (E-TRILINOS-001)",
@@ -804,7 +840,8 @@
         "fixed": "Trilinos commit c7f0d92 \"A residual bug fix in the Belos single CG solver\" (2020-07-16, author Kang Hyun) which changes both occurrences to `rHr_ = sHt(0,1);`."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-sundials-010": {
       "name": "LLNL/sundials (E-SUNDIALS-010)",
@@ -833,7 +870,8 @@
         "fixed": "PR #324 ('Feature: Update Full RHS Calls', merged 2023-11-08), which added ARKodeButcherTable_IsStifflyAccurate() (checking A[stages-1][i]==b[i], the correct FSAL/stiffly-accurate condition) in arkode_butcher.c/.h and used it to gate the FullRHS reuse in arkode_erkstep.c, arkode_arkstep.c, arkode_mristep.c, arkode_sprkstep.c; released in SUNDIALS v6.7.0"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-scipy-002": {
       "name": "scipy/scipy (scipy.stats) (C-SCIPY-002)",
@@ -858,7 +896,8 @@
         "fixed": "merge commit 1caf233 (PR #12640, merged 2020-10-17 by WarrenWeckesser, milestone scipy 1.6.0); negative-skew branch reworked to use gamma.sf instead of gamma._cdf on the transformed argument."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "c-boostmath-001": {
       "name": "boostorg/math (Boost.Math statistical distributions) (C-BOOSTMATH-001)",
@@ -884,7 +923,8 @@
         "fixed": "PR #1080 merged into develop 2024-02-06 (commits a57fb0a 'Reinstate root finding protection against huge jumps', 04c2c24); reinstated guard against unbounded steps in the root-finding client used by the quantile."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "c-scipy-003": {
       "name": "scipy/scipy (scipy.stats) (C-SCIPY-003)",
@@ -909,7 +949,8 @@
         "fixed": "merge commit 2ca8bfe (PR #10091 'improve logcdf and logsf of hypergeometric distribution', merged 2019-04-24, milestone scipy 1.3.0)."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-datainterpolations-001": {
       "name": "SciML/DataInterpolations.jl (C-DATAINTERPOLATIONS-001)",
@@ -936,7 +977,8 @@
         "fixed": "73ea895598a37c915baff1d66680f6dc298ca0f1 (PR #416 'fix pchip endpoints'; adds _edge_case: clamp endpoint derivative to 0 when sign(d)!=sign(delta1), and to 3*delta1 when sign(delta1)!=sign(delta2) and abs(d)>3*abs(delta1))"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": true
+      "cbranch_sensitive": true,
+      "availability": "not_in_v1_preview"
     },
     "c-castro-001": {
       "name": "AMReX-Astro/Castro (C-CASTRO-001)",
@@ -961,7 +1003,8 @@
         "fixed": "d9549c53 (\"fix small_x clamping for SDC on conserved state\", PR #3268, zingale, 2026-02-25; density-scaled floor max(rho*small_x, rhoX))"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "f-scipy-001": {
       "name": "scipy/scipy (scipy.sparse) (F-SCIPY-001)",
@@ -987,7 +1030,8 @@
         "fixed": "PR #6405 (merged 2016-08-01, backported to 0.18.1). Fix pre-fills the dense divide result and sets out[row,col]=0 at the denominator's stored-nonzero positions, so implicit-zero numerators divide to 0 as in the dense reference."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "f-eigen-001": {
       "name": "libeigen/eigen (SparseCore) (F-EIGEN-001)",
@@ -1012,7 +1056,8 @@
         "fixed": "Eigen 3.3.0: SparseCompressedBase::InnerIterator's converting constructor from SparseMatrixBase<OtherDerived> is private (guard machinery introduced with commit 7838fda82), making the issue's cross-storage-order iterator pattern ill-formed; verified by compile rejection on 3.3.0 and current master."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-lammps-001": {
       "name": "LAMMPS (C-LAMMPS-001)",
@@ -1039,7 +1084,8 @@
         "fixed": "596e439c2 (merge commit of PR #4781 \"sllod-integration\", ssande7)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-ordinarydiffeq-001": {
       "name": "SciML/OrdinaryDiffEq.jl (E-ORDINARYDIFFEQ-001)",
@@ -1066,7 +1112,8 @@
         "fixed": "OrdinaryDiffEq.jl commit fc76440e23ec634bed9b0686ad2111ba8d01ccc9 (PR #578 'Fix SymplecticEuler', merged 2018-12-22T19:54:31Z)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-ordinarydiffeq-002": {
       "name": "SciML/OrdinaryDiffEq.jl (E-ORDINARYDIFFEQ-002)",
@@ -1094,7 +1141,8 @@
         "fixed": "OrdinaryDiffEq.jl v5.47.1 (first release containing dc04bab \"fixed symplectic methods\", 2020-12-31; adjacent tag established via git tag --contains)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-fftw-001": {
       "name": "FFTW (B-FFTW-001)",
@@ -1118,7 +1166,8 @@
         "fixed": "unknown"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-fftw-002": {
       "name": "FFTW (B-FFTW-002)",
@@ -1142,7 +1191,8 @@
         "fixed": "unknown"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-fftw-004": {
       "name": "FFTW (B-FFTW-004)",
@@ -1166,7 +1216,8 @@
         "fixed": "unknown"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "b-fftw-005": {
       "name": "FFTW (B-FFTW-005)",
@@ -1190,7 +1241,8 @@
         "fixed": "unknown"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-cupy-002": {
       "name": "cupy/cupy (A-CUPY-002)",
@@ -1218,7 +1270,8 @@
         "fixed": "unknown -- all four issues (#5024, #6446, #7495, #8486) remain open as of the most recent check (July 2026); no linked merged fix PR was found for this defect"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-002": {
       "name": "petsc/petsc (E-PETSC-002)",
@@ -1244,7 +1297,8 @@
         "fixed": "unknown -- MR !9061 ('KSPGCR: set max-iteration reason to KSP_DIVERGED_ITS') was opened to fix this but was closed WITHOUT being merged; issue #1869 remains open as of 2026-07-03"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-003": {
       "name": "petsc/petsc (E-PETSC-003)",
@@ -1269,7 +1323,8 @@
         "fixed": "unknown -- no merge request has been opened yet as of 2026-07-03; issue #1862 is open with no assignee"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-005": {
       "name": "petsc/petsc (E-PETSC-005)",
@@ -1293,7 +1348,8 @@
         "fixed": "unknown -- no linked/merged fix found; issue remains open"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-lapack-003": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-003)",
@@ -1318,7 +1374,8 @@
         "fixed": "unknown - issue #151 is still OPEN, assigned to oamarques, no merged PR identified"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-deepxde-001": {
       "name": "deepxde (C-DEEPXDE-001)",
@@ -1343,7 +1400,8 @@
         "fixed": "unknown (issue #2071 is open, no PR/commit linked yet)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-deepxde-002": {
       "name": "deepxde (C-DEEPXDE-002)",
@@ -1368,7 +1426,8 @@
         "fixed": "unknown (issue #2073 is open, no PR/commit linked yet)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "c-deepxde-003": {
       "name": "deepxde (C-DEEPXDE-003)",
@@ -1394,7 +1453,8 @@
         "fixed": "unknown (issue #2074 is open, no PR/commit linked yet; user reports a private fork commit but no upstream fix)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-006": {
       "name": "petsc/petsc (E-PETSC-006)",
@@ -1420,7 +1480,8 @@
         "fixed": "unknown (issue #1583 is still open/unresolved on gitlab.com/petsc/petsc as of query date)"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "e-petsc-007": {
       "name": "petsc/petsc (E-PETSC-007)",
@@ -1445,7 +1506,8 @@
         "fixed": "unknown -- issue closed 2024-11-13 but no linked merge request/commit was found via the GitLab API (related_merge_requests returned empty), so it is unclear whether a code fix landed or the issue was closed as a documented/expected behavior change"
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "a-lapack-005": {
       "name": "Reference-LAPACK/lapack (LAPACKE C interface) (A-LAPACK-005)",
@@ -1469,7 +1531,8 @@
         "fixed": "unknown -- issue #729 reported open with no linked PR at time of research; reporter suggests replacing the transpose-based wrapper with a native C row-major implementation. Coordinator to check for a later fixing commit."
       },
       "cdiff_sensitive": true,
-      "cbranch_sensitive": false
+      "cbranch_sensitive": false,
+      "availability": "not_in_v1_preview"
     },
     "replace": {
       "name": "Replace (Siemens Benchmark Suite)",
@@ -1479,21 +1542,21 @@
       "loc": 665,
       "base_version": "SIR-Replace-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
-      "pinning_status": "VERIFIED_PINNED",
-      "tarball": "replace.tar.gz",
-      "size_bytes": 11526401,
-      "sha256": "217a5446506d5a2914d69b7fc885139c9370079fa2381d09273fc2e85937f99c",
+      "tarball": "mteval_replace_v1.tar.gz",
+      "size_bytes": 2703557,
+      "sha256": "af1b27155ffd4e844cce3a6ef9fc89d7d677c68d04cd2a5ee6ad88350cf0fa61",
       "mr_types": [
-        "Identity_Replacement",
-        "Pattern_Disjointness",
-        "Prefix_Extension_Invariance",
-        "Subpattern_Reversal"
+        "xie_mr1",
+        "xie_mr2",
+        "xie_mr3"
       ],
-      "num_mutants": 59,
-      "num_pairs": 3500,
-      "num_real_defects": 32,
+      "num_mutants": 303,
+      "num_pairs": 3007,
+      "num_real_defects": 0,
       "description": "Siemens Replace regular expression pattern matching and substitution benchmark with exact execution traces and SIR fault seeds",
-      "md5": "5998348bb340c0db31ec2945821e0480"
+      "md5": "3fd21a761f83d34ae086bed8033636d6",
+      "num_killed_mutants": 121,
+      "availability": "v1-preview"
     },
     "schedule2": {
       "name": "Schedule2 (Siemens Benchmark Suite)",
@@ -1516,7 +1579,8 @@
       "num_pairs": 2800,
       "num_real_defects": 10,
       "description": "Siemens Schedule2 multi-priority process scheduler benchmark with exact execution traces and SIR fault seeds",
-      "md5": "790930b794a16ea028c750ec0f24a495"
+      "md5": "790930b794a16ea028c750ec0f24a495",
+      "availability": "not_in_v1_preview"
     },
     "print_tokens2": {
       "name": "Print_Tokens2 (Siemens Benchmark Suite)",
@@ -1539,7 +1603,8 @@
       "num_pairs": 3200,
       "num_real_defects": 10,
       "description": "Siemens Print_Tokens2 lexical analyzer benchmark with exact execution traces and SIR fault seeds",
-      "md5": "c85f2ae12346821d8dc09f48f5ff5bcb"
+      "md5": "c85f2ae12346821d8dc09f48f5ff5bcb",
+      "availability": "not_in_v1_preview"
     },
     "totinfo": {
       "name": "Totinfo (Siemens Benchmark Suite)",
@@ -1549,20 +1614,21 @@
       "loc": 406,
       "base_version": "SIR-Totinfo-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2 -lm",
-      "pinning_status": "VERIFIED_PINNED",
-      "tarball": "totinfo.tar.gz",
-      "size_bytes": 11077374,
-      "sha256": "b44c4a30df5b64a0a3d7518c626765f2c59b92a7e98a525b53adf87e14f9ae6b",
+      "tarball": "mteval_totinfo_v1.tar.gz",
+      "size_bytes": 1117551,
+      "sha256": "6dee545b62667f7a7bfef77852d18b83c35e1330fb8397fb74c78e4c31030f65",
       "mr_types": [
-        "Row_Permutation_Invariance",
-        "Column_Permutation_Invariance",
-        "Transpose_Invariance"
+        "xie_mr1",
+        "xie_mr2",
+        "xie_mr3"
       ],
-      "num_mutants": 60,
-      "num_pairs": 3000,
-      "num_real_defects": 23,
+      "num_mutants": 221,
+      "num_pairs": 1463,
+      "num_real_defects": 0,
       "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds",
-      "md5": "01b47038c66c83899c16e45d99a3fff2"
+      "md5": "413c34eb3773e3d153dfb724a70dbade",
+      "num_killed_mutants": 89,
+      "availability": "v1-preview"
     },
     "postgres": {
       "name": "PostgreSQL Relational Database Management System",
@@ -1583,8 +1649,8 @@
       "description": "Enterprise Object-Relational Database System with 6,000 real Gcov traced metamorphic query pairs, 2,000 mutants, and 5 verified bug fixes",
       "size_bytes": 55778619,
       "sha256": "4bccb2bffcd1ddb62ac4ae377a3b27d429025f46981415aefa7d231b3586392c",
-      "certified_level": "CERTIFIED_GOLD",
-      "md5": "9881829507c82fbab7a715289a8cea4e"
+      "md5": "9881829507c82fbab7a715289a8cea4e",
+      "availability": "not_in_v1_preview"
     }
   },
   "defect4mr_metadata": {
@@ -1602,5 +1668,7 @@
     "tarball": "defect4mr_scientific.tar.gz",
     "sha256": "2e2e6319ace365c91f6b634ccd2caf896d9d06d5c876e63ca36b8ca1f36909f1",
     "size_bytes": 248832
-  }
+  },
+  "release": "v1-preview",
+  "zenodo_state": "unsubmitted draft (restricted); the record does not resolve publicly until published"
 }

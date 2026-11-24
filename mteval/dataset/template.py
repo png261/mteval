@@ -55,9 +55,87 @@ REQUIRED_META_FIELDS = [
     "telemetry_features"
 ]
 
+# Files of the published v1 package layout (what `mteval dataset audit` also requires).
+REQUIRED_V1_FILES = [
+    "subject_meta.json", "pairs.json", "clean.json", "mutants_all.json",
+    "elements.npz", "elements_meta.json", "MANIFEST.sha256",
+]
+
+
+def _is_legacy_schema(subject_dir: Path) -> bool:
+    try:
+        with open(subject_dir / "subject_meta.json", "r", encoding="utf-8") as f:
+            return json.load(f).get("schema_version") == SCHEMA_VERSION
+    except Exception:
+        return False
+
+
+def _validate_v1(subject_dir: Path, verify_hashes: bool) -> Tuple[bool, List[str]]:
+    """Structure check for the published v1 package layout (inputs are inline or referenced by path)."""
+    errors: List[str] = []
+    for req_file in REQUIRED_V1_FILES:
+        if not (subject_dir / req_file).is_file():
+            errors.append(f"Missing required file: {req_file}")
+    if errors:
+        return False, errors
+
+    def load(name):
+        try:
+            with open(subject_dir / name, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            errors.append(f"Invalid {name}: {e}")
+            return None
+
+    meta = load("subject_meta.json")
+    if isinstance(meta, dict) and "subject" not in meta:
+        errors.append("subject_meta.json missing required field: 'subject'")
+    pairs = load("pairs.json")
+    if pairs is not None:
+        if not isinstance(pairs, list) or not pairs:
+            errors.append("pairs.json must be a non-empty array of test pairs")
+        else:
+            for p in pairs[:50]:
+                a, b = p.get("a", p.get("input_a")), p.get("b", p.get("input_b"))
+                if a is None or b is None:
+                    errors.append(f"Pair {p.get('id')} has no source/follow-up input ('a'/'b')")
+                    break
+                if isinstance(a, str) and isinstance(b, str) and not ((subject_dir / a).exists() and (subject_dir / b).exists()):
+                    errors.append(f"Input file referenced by pair {p.get('id')} is missing")
+                    break
+    if not isinstance(load("clean.json"), dict):
+        errors.append("clean.json must map pair ids to baseline run status")
+    mutants = load("mutants_all.json")
+    if mutants is not None and not isinstance(mutants, (list, dict)):
+        errors.append("mutants_all.json must be a list of mutant records")
+    emeta = load("elements_meta.json")
+    if isinstance(emeta, dict):
+        for field in ("n_line", "n_branch", "n_func"):
+            if field not in emeta:
+                errors.append(f"elements_meta.json missing field: '{field}'")
+    try:
+        with np.load(subject_dir / "elements.npz") as npz:
+            if len(npz.files) == 0:
+                errors.append("elements.npz contains zero array records")
+    except Exception as e:
+        errors.append(f"Invalid elements.npz: {e}")
+    try:
+        manifest = (subject_dir / "MANIFEST.sha256").read_text(encoding="utf-8").strip()
+        if not manifest:
+            errors.append("MANIFEST.sha256 is empty")
+        elif verify_hashes:
+            _, hash_errors = verify_manifest(subject_dir)
+            errors.extend(f"MANIFEST.sha256: {rel}: {err}" for rel, err in hash_errors.items())
+    except Exception as e:
+        errors.append(f"Invalid MANIFEST.sha256: {e}")
+    return len(errors) == 0, errors
+
+
 def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> Tuple[bool, List[str]]:
     """
-    Validates a subject directory against the MTEval Common Dataset Template.
+    Validates a subject directory. Packages whose subject_meta.json declares the legacy
+    `mteval-v1.2-deep-telemetry` schema are checked against the full legacy template; every other
+    package is checked against the published v1 layout (REQUIRED_V1_FILES).
     Returns (is_valid, list_of_error_messages). With verify_hashes=True every file listed in
     MANIFEST.sha256 is also hashed (otherwise the manifest is only checked to be non-empty).
     """
@@ -66,6 +144,8 @@ def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> 
 
     if not subject_dir.exists():
         return False, [f"Subject directory does not exist: {subject_dir}"]
+    if not _is_legacy_schema(subject_dir):
+        return _validate_v1(subject_dir, verify_hashes)
 
     # 1. Check required directories
     for req_dir in REQUIRED_SUBJECT_DIRS:
