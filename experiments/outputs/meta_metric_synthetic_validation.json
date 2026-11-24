@@ -75,6 +75,42 @@
         "sat_power": 1.0,
         "null_mean": 0.004191371144059305
       },
+      "incremental_r2": {
+        "core_acc": 0.791111111111111,
+        "confound_acc": 0.9322222222222223,
+        "scale_acc": 0.8966666666666667,
+        "power": 1.0,
+        "size_fp": 0.05,
+        "sat_power": 1.0,
+        "null_mean": 0.007215861216537215
+      },
+      "logistic_gain": {
+        "core_acc": 0.6294444444444445,
+        "confound_acc": 0.7422222222222222,
+        "scale_acc": 0.7483333333333333,
+        "power": 0.7833333333333333,
+        "size_fp": 0.056666666666666664,
+        "sat_power": 0.7833333333333333,
+        "null_mean": 0.06508596419478024
+      },
+      "point_biserial": {
+        "core_acc": 0.8913888888888888,
+        "confound_acc": 0.7027777777777778,
+        "scale_acc": 0.8833333333333333,
+        "power": 0.9433333333333334,
+        "size_fp": 0.48333333333333334,
+        "sat_power": 0.9666666666666667,
+        "null_mean": 0.00030611460922036184
+      },
+      "rank_biserial": {
+        "core_acc": 0.8913888888888888,
+        "confound_acc": 0.7027777777777778,
+        "scale_acc": 0.8833333333333333,
+        "power": 0.9733333333333334,
+        "size_fp": 0.22666666666666666,
+        "sat_power": 0.9733333333333334,
+        "null_mean": 0.0035260480140586054
+      },
       "concordance_ratio": {
         "core_acc": 0.9988888888888888,
         "confound_acc": 0.6711111111111112,
@@ -230,6 +266,42 @@
         "sat_power": 1.0,
         "null_mean": 0.004796308161626861
       },
+      "incremental_r2": {
+        "core_acc": 0.75,
+        "confound_acc": 0.89,
+        "scale_acc": 0.845,
+        "power": 1.0,
+        "size_fp": 0.056666666666666664,
+        "sat_power": 1.0,
+        "null_mean": 0.012615789534229996
+      },
+      "logistic_gain": {
+        "core_acc": 0.6,
+        "confound_acc": 0.7166666666666667,
+        "scale_acc": 0.71,
+        "power": 0.51,
+        "size_fp": 0.06666666666666667,
+        "sat_power": 0.49333333333333335,
+        "null_mean": 0.09652836523045989
+      },
+      "point_biserial": {
+        "core_acc": 0.8702777777777778,
+        "confound_acc": 0.6855555555555556,
+        "scale_acc": 0.8733333333333333,
+        "power": 0.8766666666666667,
+        "size_fp": 0.4033333333333333,
+        "sat_power": 0.93,
+        "null_mean": 0.0026805605546446967
+      },
+      "rank_biserial": {
+        "core_acc": 0.8702777777777778,
+        "confound_acc": 0.6855555555555556,
+        "scale_acc": 0.8733333333333333,
+        "power": 0.7533333333333333,
+        "size_fp": 0.1,
+        "sat_power": 0.75,
+        "null_mean": 0.011257852714137246
+      },
       "concordance_ratio": {
         "core_acc": 0.9816666666666668,
         "confound_acc": 0.6744444444444445,
@@ -384,6 +456,42 @@
         "size_fp": 0.056666666666666664,
         "sat_power": 1.0,
         "null_mean": -0.0011310767460904281
+      },
+      "incremental_r2": {
+        "core_acc": 0.8288888888888889,
+        "confound_acc": 0.9888888888888889,
+        "scale_acc": 0.9883333333333333,
+        "power": 1.0,
+        "size_fp": 0.056666666666666664,
+        "sat_power": 1.0,
+        "null_mean": 0.0016016295060813006
+      },
+      "logistic_gain": {
+        "core_acc": 0.7027777777777778,
+        "confound_acc": 0.87,
+        "scale_acc": 0.8300000000000001,
+        "power": 1.0,
+        "size_fp": 0.05,
+        "sat_power": 1.0,
+        "null_mean": 0.009834516658325933
+      },
+      "point_biserial": {
+        "core_acc": 0.9730555555555555,
+        "confound_acc": 0.63,
+        "scale_acc": 0.9866666666666667,
+        "power": 1.0,
+        "size_fp": 0.98,
+        "sat_power": 1.0,
+        "null_mean": 0.00017891975824165426
+      },
+      "rank_biserial": {
+        "core_acc": 0.9730555555555555,
+        "confound_acc": 0.63,
+        "scale_acc": 0.9866666666666667,
+        "power": 1.0,
+        "size_fp": 0.9866666666666667,
+        "sat_power": 1.0,
+        "null_mean": 0.002356748301380298
       },
       "concordance_ratio": {
         "core_acc": 1.0,
