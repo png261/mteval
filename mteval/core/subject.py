@@ -41,6 +41,47 @@ class Subject:
         # Load telemetry
         telemetry_dir = self.path / "telemetry" if (self.path / "telemetry").exists() else self.path
         self.telemetry = load_telemetry(telemetry_dir)
+        self._annotate_pairs()
+
+    def _annotate_pairs(self) -> None:
+        """
+        Expose per-pair MR labels (and source-input ids when pairs.json provides them) to
+        metrics as telemetry['mr_ids'] / telemetry['source_ids'], aligned with element indices.
+        """
+        elements = self.telemetry.get("elements")
+        if elements is None or not isinstance(self.pairs, list) or not self.pairs:
+            return
+        n_pool = len(elements)
+        mr_ids = [None] * n_pool
+        source_ids = [None] * n_pool
+        for pos, pair in enumerate(self.pairs):
+            if not isinstance(pair, dict):
+                continue
+            try:
+                idx = int(pair.get("id", pos))
+            except (TypeError, ValueError):
+                idx = pos
+            if not 0 <= idx < n_pool:
+                continue
+            if pair.get("mr") is not None:
+                mr_ids[idx] = str(pair["mr"])
+            src = pair.get("source_id", pair.get("source"))
+            if src is not None:
+                source_ids[idx] = str(src)
+        if all(m is not None for m in mr_ids):
+            self.telemetry["mr_ids"] = np.array(mr_ids)
+            n_spec = 0
+            if isinstance(self.mrs, list):
+                n_spec = len(self.mrs)
+            elif isinstance(self.mrs, dict):
+                listed = self.mrs.get("mrs", self.mrs.get("relations"))
+                if isinstance(listed, list):
+                    n_spec = len(listed)
+                else:
+                    n_spec = sum(1 for v in self.mrs.values() if isinstance(v, dict))
+            self.telemetry["n_mrs"] = max(n_spec, len(set(mr_ids)))
+        if all(s is not None for s in source_ids):
+            self.telemetry["source_ids"] = np.array(source_ids)
 
     def _load_first_available(self, filenames: List[str], default: Any) -> Any:
         for fname in filenames:

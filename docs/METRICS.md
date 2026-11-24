@@ -99,6 +99,35 @@ To benchmark novel criteria against the full spectrum of prior art (Ba et al., I
 
 ---
 
+### 5. State-of-the-Art Criteria from the Literature
+
+All criteria below are computed from the same `elements` telemetry (per-pair source / follow-up coverage). Here $A = Cov(t_{\text{src}})$ and $B = Cov(t_{\text{fol}})$ for a pair $t$, and $N$ is the number of instrumented entities.
+
+| Identifier | Source | Module |
+|:---|:---|:---|
+| `MC` | Ba, Jiang, Rigger. *Metamorphic Coverage*. ISSTA 2026 ([arXiv:2508.16307](https://arxiv.org/abs/2508.16307)) | `metamorphic_coverage.py` |
+| `ED_manhattan`, `ED_jaccard` | Cao, Zhou, Chen. *On the Correlation between the Effectiveness of MRs and Dissimilarities of Test Case Executions*. QSIC 2013 | `metamorphic_coverage.py` |
+| `C_kmr`, `C_mr` | Fu, Sun, Zhang, Liu. *Test Adequacy for Metamorphic Testing: Criteria, Measurement, and Implication* ([arXiv:2412.20692](https://arxiv.org/abs/2412.20692)) | `mr_coverage.py` |
+| `DDU` (+ `DDU_density`, `DDU_diversity`, `DDU_uniqueness`) | Perez, Abreu, van Deursen. *A Test-suite Diagnosability Metric for Spectrum-based Fault Localization Approaches*. ICSE 2017 | `diagnosability.py` |
+| `TSD_exec` | Feldt, Poulding, Clark, Yoo. *Test Set Diameter: Quantifying the Diversity of Sets of Test Cases*. ICST 2016 | `diameter.py` |
+
+- **Metamorphic Coverage ($MC$)**: union of per-pair symmetric differences. Numerically equal to `C_diff`; registered under the paper's name.
+  $$MC(T) = \frac{|\bigcup_{t \in T} (A \,\triangle\, B)|}{N}$$
+- **Execution Manhattan Distance ($ED_{\text{manhattan}}$)**: mean per-pair coverage Manhattan distance. With branch coverage this is Cao et al.'s BCMD, which Ba et al. note equals $|MC(t)|$. It averages over pairs where MC takes the union.
+  $$ED_{\text{manhattan}}(T) = \frac{1}{|T|}\sum_{t \in T} \frac{|A \,\triangle\, B|}{N}$$
+- **Execution Jaccard Distance ($ED_{\text{jaccard}}$)**: mean per-pair Jaccard distance, independent of program size.
+  $$ED_{\text{jaccard}}(T) = \frac{1}{|T|}\sum_{t \in T} \left(1 - \frac{|A \cap B|}{|A \cup B|}\right)$$
+- **k-MR Coverage ($C_{\text{kmr}}$, default $k=2$)**: every entity $r$ is a test requirement; source input $s$ satisfies $r$ if its execution covers $r$; $SRO(s)$ is the set of distinct MRs used with $s$ in the suite.
+  $$C^k_{MT}(T) = \frac{1}{N}\sum_{r} \max_{s \text{ covers } r} \min\left(\frac{|SRO(s)|}{k}, 1\right)$$
+  Needs `telemetry["mr_ids"]` (filled by `Subject` from the `mr` field of `pairs.json`). Source inputs are identified by `telemetry["source_ids"]` (from a `source_id`/`source` field in `pairs.json`); without it every pair is its own source input, so the score is $\min(1/k, 1)$ times source-arm coverage. Use `KMRCoverage(k=...)` for other values of $k$.
+- **MR Coverage ($C_{\text{mr}}$)**: fraction of the subject's MRs used by the suite, $|\{MR(t)\}_{t \in T}| / |S_{MR}|$.
+- **DDU**: on the activity matrix (rows = pairs, entry = entity covered by either arm), $DDU = \rho' \cdot G \cdot U$ with $\rho' = 1 - |1 - 2\rho|$ (normalised density), $G = 1 - \sum_i n_i(n_i-1) / (|T|(|T|-1))$ (Gini-Simpson over identical rows) and $U = |\text{ambiguity groups}| / N$ (distinct columns).
+- **Test Set Diameter ($TSD_{\text{exec}}$)**: multiset NCD (NCD1 form) over packed per-pair execution profiles, $C$ = zlib length.
+  $$TSD(T) = \frac{C(T) - \min_{t} C(t)}{\max_{t} C(T \setminus \{t\})}$$
+  Requires $|T|+1$ compressions; about 10 s for 200 pairs × 100k entities at the default zlib level 1.
+
+---
+
 ## 💻 Registering a Custom Metric
 
 You can implement any new metric with the `@register_metric` decorator:
