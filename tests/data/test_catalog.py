@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from mteval.data_loader.catalog import Catalog
 from mteval.data_loader.cache import get_subject_dir, is_subject_cached
+import json
 
 class TestCatalog(unittest.TestCase):
     def setUp(self):
@@ -40,3 +41,16 @@ class TestCatalog(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --------------------------------------------------------------------- catalog
+def test_catalog_empty_dict_is_respected_and_packaged_wins(tmp_path, monkeypatch):
+    from mteval.data_loader.catalog import Catalog
+    assert Catalog({}).subjects == {}
+    stale = {"version": "0", "subjects": {"sqlite": {"md5": "stale", "tier": "x"}, "mine": {"tier": "custom"}}}
+    monkeypatch.setenv("MTEVAL_DATA_DIR", str(tmp_path))
+    (tmp_path / "catalog.json").write_text(json.dumps(stale))
+    cat = Catalog.load()
+    assert cat.get_subject("sqlite")["md5"] != "stale"      # packaged data is authoritative
+    assert cat.get_subject("mine") == {"tier": "custom"}    # user additions survive
+    assert Catalog({"subjects": {"a": {"tier": None}}}).filter_subjects(tier="large") == []

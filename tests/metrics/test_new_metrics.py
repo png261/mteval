@@ -1,9 +1,7 @@
-import json, math, os, sys
+import json, math
 import numpy as np
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-sys.path.insert(0, os.path.dirname(__file__))
 import mteval.metrics as cov  # the public namespace exports every metric class
 import mteval.metrics as mc
 import mteval.metrics as kmr

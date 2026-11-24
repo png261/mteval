@@ -23,13 +23,13 @@ input, so callers never have to special-case NaN. ``evaluate_all`` runs the regi
 
 from mteval.meta_metrics.base import META_METRICS, MetaMetric, register
 
-from mteval.meta_metrics.association import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.size_control import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.binary_outcome import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.decision import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.diagnostic import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.dispersion import *  # noqa: F401,F403  (registers the group)
-from mteval.meta_metrics.extras import *  # noqa: F401,F403  (registers the group)
+from mteval.meta_metrics.association import kendall_tau, spearman_rho, pearson_r, distance_correlation, mutual_information
+from mteval.meta_metrics.size_control import partial_spearman, partial_kendall, kendall_by_size, fixed_size_kendall, incremental_r2, logistic_gain
+from mteval.meta_metrics.binary_outcome import point_biserial, rank_biserial
+from mteval.meta_metrics.decision import concordance_ratio, a12_median_split, auc_roc, top_k_precision, selection_regret
+from mteval.meta_metrics.diagnostic import false_security_rate, saturation_rate, false_alarm_rate
+from mteval.meta_metrics.dispersion import coefficient_of_variation
+from mteval.meta_metrics.extras import max_attainable_tau, fault_resolution, fix_location_overlap, normalized_effectiveness, paired_delta_tau
 from mteval.meta_metrics.evaluate import evaluate_all
 
 __all__ = ["META_METRICS", "MetaMetric", "register", "evaluate_all", "kendall_tau", "spearman_rho", "pearson_r", "distance_correlation", "mutual_information", "partial_spearman", "partial_kendall", "kendall_by_size", "fixed_size_kendall", "incremental_r2", "logistic_gain", "point_biserial", "rank_biserial", "concordance_ratio", "a12_median_split", "auc_roc", "top_k_precision", "selection_regret", "false_security_rate", "saturation_rate", "false_alarm_rate", "coefficient_of_variation", "max_attainable_tau", "fault_resolution", "fix_location_overlap", "normalized_effectiveness", "paired_delta_tau"]

@@ -92,3 +92,10 @@ class TestDatasetTemplate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------- template / audit
+def test_template_can_verify_manifest_hashes(tmp_path):
+    from mteval.dataset.template import validate_subject_dataset
+    ok, errors = validate_subject_dataset(tmp_path, verify_hashes=True)
+    assert not ok and any("Missing required" in e for e in errors)

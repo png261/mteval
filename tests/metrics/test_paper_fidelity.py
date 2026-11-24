@@ -4,15 +4,9 @@ import json
 import numpy as np
 import pytest
 
-import mteval.metrics._common as arms
 from mteval.metrics import get_metric
 from mteval.mutation.oracles import make_numeric_close
 from mteval.telemetry.gcovr_adapter import build_telemetry
-
-
-@pytest.fixture(autouse=True)
-def _fresh_warnings():
-    arms._warned.clear()  # _warn_once is once-per-process; reset so pytest.warns is order-independent
 
 
 def _paired(src, fol):

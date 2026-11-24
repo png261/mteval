@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from mteval.data_loader import cache
+import pytest
 
 
 def _make_subject(path: Path, complete: bool = True) -> Path:
@@ -129,3 +130,20 @@ class TestDownloadTarget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_subject_ids_are_validated_and_lookups_do_not_create_dirs(tmp_path, monkeypatch):
+    from mteval.data_loader import cache
+    from mteval.core.subject import Subject
+    from mteval.exceptions import SubjectNotFoundError
+    monkeypatch.delenv("MTEVAL_DATA_DIR", raising=False)
+    monkeypatch.setattr(cache.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(cache, "_workspace_dir", lambda: None)
+    for bad in ("../x", "/etc", "a/b", ".hidden", ""):
+        with pytest.raises(ValueError):
+            cache.validate_subject_id(bad)
+    assert cache.get_subject_dir("sqlite") == tmp_path / ".cache" / "mteval" / "subjects" / "sqlite"
+    assert not cache.is_subject_cached("sqlite") and cache.list_cached_subjects() == []
+    assert not (tmp_path / ".cache").exists()                      # read-only lookups create nothing
+    with pytest.raises(SubjectNotFoundError):
+        Subject("../escape")
