@@ -35,7 +35,7 @@ if str(LOCAL_ROOT) not in sys.path:
 
 import mteval
 from scipy import stats
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 
 SUBJECTS = [
     "tcas",

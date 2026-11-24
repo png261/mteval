@@ -63,13 +63,13 @@ def test_relative_tolerance_is_elementwise():
 
 # ----------------------------------------------------------------------- stats
 def test_fisher_inverse_does_not_overflow():
-    from mteval.meta_analysis.correlations import inv_fisher_z, fisher_z_transform
+    from mteval.inference.correlations import inv_fisher_z, fisher_z_transform
     assert inv_fisher_z(400.0) == pytest.approx(1.0)
     assert inv_fisher_z(fisher_z_transform(0.5)) == pytest.approx(0.5)
 
 
 def test_dersimonian_laird_pvalue_and_keys():
-    from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis as dl
+    from mteval.inference.random_effects import dersimonian_laird_meta_analysis as dl
     res = dl([0.9, 0.1, 0.8, 0.0, 0.95], [60] * 5)
     assert 0 < res["p_value"] < 1e-15            # was exactly 0.0 with 1 - cdf
     assert dl([0.3], [50])["num_subjects"] == 1 and dl([], [])["num_subjects"] == 0
@@ -78,7 +78,8 @@ def test_dersimonian_laird_pvalue_and_keys():
 
 
 def test_holm_and_bootstrap_wrappers():
-    from mteval.meta_analysis.bootstrap import holm_bonferroni_correction, paired_bootstrap_ci
+    from mteval.inference.bootstrap import paired_bootstrap_ci
+    from mteval.inference.holm import holm_bonferroni_correction
     rej = holm_bonferroni_correction([0.0001, float("nan"), 0.04, 0.5])
     assert rej == [True, False, False, False] and all(type(v) is bool for v in rej)
     x = np.arange(30.0)
@@ -88,7 +89,7 @@ def test_holm_and_bootstrap_wrappers():
 
 
 def test_latex_export_escapes_metric_names(tmp_path):
-    from mteval.meta_analysis.reporter import export_latex_table, tex_escape
+    from mteval.inference.reporter import export_latex_table, tex_escape
     assert tex_escape("C_stmt & 100%") == r"C\_stmt \& 100\%"
     out = tmp_path / "t.tex"
     export_latex_table({"C_stmt": {"ci_95": [0, 1], "p_value": 0.01, "pooled_rho": .1, "q_stat": 1, "i_squared": 0}}, out)

@@ -6,7 +6,7 @@ Expected values are derived by hand.
 import numpy as np
 import pytest
 
-from mteval.meta_analysis import meta_metrics as mm
+from mteval import meta_metrics as mm
 
 
 def test_rank_biserial_extremes():

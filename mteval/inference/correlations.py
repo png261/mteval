@@ -1,15 +1,15 @@
 """
 Fisher z-transformation, plus the rank correlations under their historical names.
 
-The correlation implementations live in :mod:`mteval.meta_analysis.meta_metrics`
+The correlation implementations live in :mod:`mteval.meta_metrics`
 (``compute_spearman`` = ``spearman_rho``, ``compute_kendall`` = ``kendall_tau``), so there is a
 single copy of each.
 """
 
 import numpy as np
 
-from mteval.meta_analysis.meta_metrics import kendall_tau as compute_kendall  # noqa: F401
-from mteval.meta_analysis.meta_metrics import spearman_rho as compute_spearman  # noqa: F401
+from mteval.meta_metrics import kendall_tau as compute_kendall  # noqa: F401
+from mteval.meta_metrics import spearman_rho as compute_spearman  # noqa: F401
 
 
 def fisher_z_transform(r: float) -> float:

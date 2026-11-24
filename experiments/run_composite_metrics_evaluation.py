@@ -38,7 +38,7 @@ try:
 except ImportError:
     HAS_SCIPY = False
 
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 
 COMBINATION_SPECS = [
     ("C_stmt", "Single Baseline: Statement Coverage", lambda s: s["C_stmt"]),
