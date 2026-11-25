@@ -36,8 +36,12 @@ else
 fi
 echo -e "${GREEN}  [✓] All framework test cases passed.${NC}"
 
+# 2b. Real-defect catalog: internal consistency + docs agreement (add --online to resolve upstream URLs)
+echo -e "\n${YELLOW}[2b/4] Verifying the real-defect catalog...${NC}"
+python3 tools/repro/verify_real_defects.py
+
 # 3. Download & Audit Benchmark Subjects
-echo -e "\n${YELLOW}[3/4] Checking and Auditing Benchmark Subjects (5-Pillar Quality Gate)...${NC}"
+echo -e "\n${YELLOW}[3/4] Checking and Auditing Benchmark Subjects (mteval dataset audit)...${NC}"
 SUBJECTS=("grep" "schedule" "replace")
 
 for subj in "${SUBJECTS[@]}"; do
@@ -49,7 +53,7 @@ for subj in "${SUBJECTS[@]}"; do
     else
         echo "    Subject found in cache."
     fi
-    echo "    Executing 14/14 Quality Certification Checks..."
+    echo "    Running the dataset audit (errors fail the run; warnings are reported)..."
     python3 -m mteval.cli dataset audit "$CACHE_DIR"
 done
 
@@ -79,5 +83,5 @@ print('-' * 70)
 "
 
 echo -e "\n${GREEN}======================================================================${NC}"
-echo -e "${GREEN} [✓] REPRODUCTION COMPLETE: 100% AUDITS PASSED, METRICS EVALUATED!   ${NC}"
+echo -e "${GREEN} [✓] REPRODUCTION COMPLETE: AUDITS HAD NO ERRORS, METRICS EVALUATED     ${NC}"
 echo -e "${GREEN}======================================================================${NC}"

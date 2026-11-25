@@ -14,7 +14,7 @@ from typing import Dict, Any, List
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_DIR = BASE_DIR.parents[1]
-DEFAULT_SQLITE_SRC = Path("/Users/png/01. Project/Detai1.Chapter09/metamorphic/paper/common/data/sqlite")
+DEFAULT_SQLITE_SRC = Path(os.environ["MTEVAL_SQLITE_SRC"]) if os.environ.get("MTEVAL_SQLITE_SRC") else None
 OUTPUT_SUBJECT_DIR = REPO_DIR / "mteval_dataset" / "subjects" / "sqlite"
 
 def compute_sha256(file_path: Path) -> str:
@@ -157,7 +157,8 @@ def ingest_sqlite(source_dir: Path, out_dir: Path):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Ingest SQLite into MTEval canonical format")
-    parser.add_argument("--src", type=Path, default=DEFAULT_SQLITE_SRC, help="Path to raw sqlite kit")
+    parser.add_argument("--src", type=Path, default=DEFAULT_SQLITE_SRC, required=DEFAULT_SQLITE_SRC is None,
+                        help="Path to raw sqlite kit (or set MTEVAL_SQLITE_SRC)")
     parser.add_argument("--out", type=Path, default=OUTPUT_SUBJECT_DIR, help="Output subject directory")
     args = parser.parse_args()
     ingest_sqlite(args.src, args.out)

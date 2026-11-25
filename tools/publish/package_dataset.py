@@ -7,12 +7,13 @@ Verifies all checksums against MANIFEST.sha256 before packaging.
 
 import tarfile
 import hashlib
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 REPO_DIR = BASE_DIR.parents[1]
-DATASET_DIR = Path("/Users/png/01. Project/metamorphic-slide/mteval_dataset")
-SAMPLE_DIR = Path("/Users/png/01. Project/metamorphic-slide/mteval_sample")
+DATASET_DIR = Path(os.environ.get("MTEVAL_DATASET_DIR", REPO_DIR / "mteval_dataset"))
+SAMPLE_DIR = Path(os.environ.get("MTEVAL_SAMPLE_DIR", REPO_DIR / "mteval_sample"))
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()

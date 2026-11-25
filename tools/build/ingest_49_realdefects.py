@@ -14,12 +14,13 @@ import glob
 from collections import defaultdict
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SLIDE_DIR = "/Users/png/01. Project/metamorphic-slide"
-ROOT_DIR = SLIDE_DIR
-MUTATION_DIR = os.path.join(SLIDE_DIR, "defect4mr", "P12-Defect4MR-1.0.1", "data", "mutation")
-LEDGERS_DIR = os.path.join(SLIDE_DIR, "defect4mr", "P12-Defect4MR-1.0.1", "data", "ledgers")
-CLOUD_SCRIPTS = os.path.join(SLIDE_DIR, "defect4mr", "P12-Defect4MR-1.0.1", "scripts", "cloud")
-DATASET_OUT = os.path.join(SLIDE_DIR, "mteval_dataset")
+# Root of the Defect4MR working tree (contains defect4mr/P12-Defect4MR-1.0.1/...). Set MTEVAL_DEFECT4MR_DIR.
+DEFECT4MR_HOME = os.environ.get("MTEVAL_DEFECT4MR_DIR", "")
+ROOT_DIR = DEFECT4MR_HOME
+MUTATION_DIR = os.path.join(DEFECT4MR_HOME, "defect4mr", "P12-Defect4MR-1.0.1", "data", "mutation")
+LEDGERS_DIR = os.path.join(DEFECT4MR_HOME, "defect4mr", "P12-Defect4MR-1.0.1", "data", "ledgers")
+CLOUD_SCRIPTS = os.path.join(DEFECT4MR_HOME, "defect4mr", "P12-Defect4MR-1.0.1", "scripts", "cloud")
+DATASET_OUT = os.environ.get("MTEVAL_DATASET_OUT") or os.path.join(DEFECT4MR_HOME or BASE_DIR, "mteval_dataset")
 
 # 5 Noether Meta-Patterns
 # m_mono: Monotonicity / order bounds
@@ -55,6 +56,11 @@ def extract_meta_pattern(oracle_text, mech_text):
     return 'm_inv'
 
 def main():
+    if not DEFECT4MR_HOME or not os.path.isdir(LEDGERS_DIR):
+        raise SystemExit(
+            "Set MTEVAL_DEFECT4MR_DIR to the Defect4MR working tree (expected "
+            f"{LEDGERS_DIR!r} with candidates.json). This script cannot run without that external input."
+        )
     os.makedirs(DATASET_OUT, exist_ok=True)
     print("=" * 80)
     print("MTEval BENCHMARK: INGESTING FULL 49 REAL-DEFECT DATASET")

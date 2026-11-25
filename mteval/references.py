@@ -63,6 +63,48 @@ XIE_MUT = Source("Xie, Li, Chen, Zhang, Wang & Kudjo, MUT Model: a metric for ch
                  "UNVERIFIED: the paper is paywalled and the artifact does not ship its analysis module, so the diversity "
                  "formula (Jaccard distance between the killed-mutant sets of two MRs, averaged) is our reading of the paper")
 
+# ------------------------------------------------------------------ input-diversity / MR-coverage criteria
+_FELDT = ("Feldt, Poulding, Clark & Yoo, Test Set Diameter: Quantifying the Diversity of Sets of Test Cases, "
+          "ICST 2016, doi:10.1109/ICST.2016.33, arXiv:1506.03482")
+FELDT_TSDM = Source(_FELDT, "adapted", "Sec. II, Eq. 4-5: NCD for multisets (greedy O(n^2) approximation, Cohen & Vitanyi)",
+                    "original-code", "https://github.com/robertfeldt/InfoTheory.jl/blob/54510323/src/ncd.jl",
+                    "line-for-line port of ncdl() with LibzCompressor (zlib level 9, no header subtraction, strings joined "
+                    "without separator); adapted only in what one element is: one MT pair = source input + follow-up input "
+                    "concatenated (the paper evaluates single-input tests). Suites with fewer than 2 pairs score 0 "
+                    "(NCD of a singleton is 0 in the paper; the Julia code returns its -10 sentinel)")
+_GIRAMATA = ("Giramata, Srinivasan, Gudivada & Kanewala, Efficient Fairness Testing in Large Language Models: Prioritizing "
+             "Metamorphic Relations for Bias Detection, AITest 2025, doi:10.1109/AITest66680.2025.00031, arXiv:2505.07870")
+GIRAMATA_CS = Source(_GIRAMATA, "adapted", "Sec. IV-B, cosine similarity (CS) component: D = 1 - cos(TF-IDF(src), TF-IDF(fu))",
+                     "paper", "",
+                     "no original code; only the model-free CS component of the paper's six-part FDS score (the NER, "
+                     "embedding, sentiment and tone parts need LLM-oriented models and do not apply to program inputs). "
+                     "TF-IDF follows sklearn's TfidfVectorizer defaults, fitted on the two documents of each pair (the paper "
+                     "does not name the corpus). Suite score = mean over its pairs, as in the paper's sum_i D_i / n")
+GIRAMATA_LD = Source(_GIRAMATA, "adapted", "Sec. IV-B, lexical diversity (LD) component, step 3: |unique words| / |total words|",
+                     "paper", "",
+                     "no original code; the paper's step 3 (unique/total) and step 4 (1 - unique/total) contradict each other, "
+                     "we use step 3, which grows with diversity; words = sklearn's default token pattern, lower-cased")
+_LIU24 = "Liu, Li, Tao & Zheng, Test Adequacy Criteria for Metamorphic Testing, QRS-C 2024, doi:10.1109/QRS-C63300.2024.00072"
+LIU24_MTCOV = Source(_LIU24, "adapted", "MTcoverage (definition not seen)", "none", "",
+                     "UNVERIFIED and PROVISIONAL: the paper is paywalled and no code was found; only the abstract was read. "
+                     "Implemented as described in this project's slides: geometric mean over the pool's MRs of each MR's "
+                     "statement coverage (union of source and follow-up lines of that MR's pairs in the suite). An MR with no "
+                     "pair in the suite has coverage 0, so the score is 0. Replace once the paper's definition is checked")
+
+CHEKAM17 = Source("Chekam, Papadakis, Le Traon & Harman, An Empirical Study on Mutation, Statement and Branch Coverage Fault "
+                  "Revelation that Avoids the Unreliable Clean Program Assumption, ICSE 2017, doi:10.1109/ICSE.2017.61",
+                  "adapted", "fault revelation probability of suites at high adequacy", "none", "",
+                  "the paper compares P(fault revealed) of suites at a high adequacy level with random suites, per fault; here: "
+                  "P(revealed | suite in the metric's top q) - P(revealed | any suite), averaged over faults; paper text not re-read")
+CHEN20_STRAT = Source("Chen, Gopinath, Tadakamalla, Ernst, Holmes, Fraser, Ammann & Just, Revisiting the Relationship between "
+                      "Fault Detection, Test Adequacy Criteria, and Test Set Size, ASE 2020, doi:10.1145/3324884.3416667",
+                      "adapted", "compare criteria at equal adequacy rather than equal size", "none", "",
+                      "abstract-level reading only; implemented as Kendall tau inside quantile strata of a control variable "
+                      "(e.g. baseline coverage), weighted by stratum size")
+HUI15_LEV = Source(_GIRAMATA, "adapted", "Sec. V baseline: normalised Levenshtein distance between source and follow-up input",
+                   "paper", "", "input distance between source and follow-up is also the 'input distance' factor of Hui et al., "
+                   "COMPSAC 2015 (doi:10.1109/COMPSAC.2015.179); uses rapidfuzz Levenshtein.normalized_distance; suite = mean over pairs")
+
 # ------------------------------------------------------------------ textbook / standard
 ZHU97 = Source("Zhu, Hall & May, Software Unit Test Coverage and Adequacy, ACM Computing Surveys 29(4), 1997", "standard",
                "structural coverage criteria", "none", "", "textbook definition over the telemetry's elements")
