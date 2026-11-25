@@ -48,7 +48,7 @@ def _suite_detection(
     if det is None or det.shape[0] == 0:
         return None
     suite = np.asarray(suite_indices, dtype=int)
-    killed = det[:, suite].any(axis=1) if len(suite) else np.zeros(det.shape[0], dtype=bool)
+    killed = np.asarray(det[:, suite].any(axis=1)) if len(suite) else np.zeros(det.shape[0], dtype=bool)
     return det, killed, valid_mask(telemetry, det.shape[0])
 
 

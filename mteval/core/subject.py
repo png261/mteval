@@ -85,7 +85,7 @@ class Subject:
         n_pool = self._pool_size()
         if n_pool == 0 or not isinstance(self.pairs, list) or not self.pairs:
             return
-        mr_ids = [None] * n_pool
+        mr_ids: List[Optional[str]] = [None] * n_pool
         for pos, pair in enumerate(self.pairs):
             if not isinstance(pair, dict) or pair.get("mr") is None:
                 continue
@@ -100,7 +100,7 @@ class Subject:
         # Source-input identity (needed by the k-MR metrics: |S_RO(t)| counts distinct sources per MR).
         for key in _SOURCE_KEYS:
             if all(isinstance(p, dict) and p.get(key) is not None for p in self.pairs):
-                src = [None] * n_pool
+                src: List[Optional[str]] = [None] * n_pool
                 for pos, pair in enumerate(self.pairs):
                     try:
                         idx = int(pair.get("id", pos))

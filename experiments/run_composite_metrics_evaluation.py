@@ -16,13 +16,12 @@ Hybrid Combination Paradigms:
 """
 
 import sys
-import os
 import json
 import time
 import math
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Tuple
 
 REPO_ROOT = Path("/home/png/mteval")
 if str(REPO_ROOT) not in sys.path:
@@ -241,7 +240,6 @@ def main():
 
     for s_id in subject_ids:
         suites = subjects_data[s_id]["suites"]
-        n_suites = len(suites)
 
         sizes_np = np.array([s["size"] for s in suites], dtype=float)
         ms_np = np.array([s["mutation_score"] for s in suites], dtype=float)

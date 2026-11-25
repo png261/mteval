@@ -27,7 +27,7 @@ import json
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -278,7 +278,7 @@ def _audit_mutants(rep, add, meta, mutants, n, invalid, root) -> None:
     if bad_status:
         add("G4", INFO, "Mutant statuses", f"non-'ok' statuses present: {bad_status}")
 
-    killed = kill.any(1)
+    killed = np.asarray(kill.any(1))
     strict = kill & ~crash
     overlap = kill & crash
     m["n_killed_mutants"] = int(killed.sum())

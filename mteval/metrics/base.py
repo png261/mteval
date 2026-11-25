@@ -3,11 +3,32 @@ Base interface and plugin registry for Test Adequacy Criteria.
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, Any, Optional, Type, List
+from typing import Dict, Any, Optional, Type, List, TypedDict
 import numpy as np
 
 from mteval.exceptions import MetricNotFoundError
 from mteval.provenance import Source
+
+class Telemetry(TypedDict, total=False):
+    """The telemetry keys metrics read (see mteval/metrics/_common.py for the array layouts).
+
+    Documentation type: ``compute`` still accepts any mapping, so plugins can add keys. A metric
+    returns NaN (with a warning) when a key it needs is absent.
+    """
+    lines: Any          # (n_pairs, 2, n_lines) hit counts, arm 0 = source, arm 1 = follow-up
+    branches: Any       # same layout, branch outcomes
+    functions: Any      # same layout, functions
+    elements: Any       # legacy line-level data
+    distances: Any      # (n, n) pairwise distance matrix
+    traces: Any         # per-pair (source, follow-up) event sequences, for ED_edit
+    kill_matrix: Any    # bool (n_mutants, n_pairs): MR violated on the mutant
+    crash_matrix: Any   # bool (n_mutants, n_pairs): crash / timeout
+    mutant_valid: Any   # bool (n_mutants,)
+    minimal_mask: Any   # bool (n_mutants,): minimal (subsumption) mutants
+    mr_ids: Any         # (n_pairs,) MR label of each pair
+    source_ids: Any     # (n_pairs,) source-input id of each pair (k-MR metrics)
+    mr_evaluated: Any   # bool (n_pairs,): the MR check ran
+
 
 METRIC_REGISTRY: Dict[str, Type["BaseAdequacyMetric"]] = {}
 

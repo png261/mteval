@@ -225,9 +225,9 @@ def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> 
             errors.append("real_defects.json must contain a 'defects' array")
         else:
             for d in rdef["defects"][:10]:
-                for f in ["defect_id", "status", "has_real_fix", "pattern", "source_urls"]:
-                    if f not in d:
-                        errors.append(f"Defect {d.get('defect_id')} missing field '{f}' in real_defects.json")
+                for field in ["defect_id", "status", "has_real_fix", "pattern", "source_urls"]:
+                    if field not in d:
+                        errors.append(f"Defect {d.get('defect_id')} missing field '{field}' in real_defects.json")
                         break
     except Exception as e:
         errors.append(f"Invalid real_defects.json: {e}")

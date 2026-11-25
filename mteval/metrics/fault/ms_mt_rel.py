@@ -25,4 +25,4 @@ class RelativeMTMutationScore(BaseAdequacyMetric):
         det, killed, valid = data
         killable = det.any(axis=1) & valid
         n_killable = int(killable.sum())
-        return float(np.count_nonzero(killed & killable) / n_killable) if n_killable else 0.0
+        return float(np.count_nonzero(killed & killable) / n_killable) if n_killable else float("nan")  # nothing killable: undefined

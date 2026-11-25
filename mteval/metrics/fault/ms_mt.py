@@ -24,4 +24,4 @@ class MTMutationScore(BaseAdequacyMetric):
             return float("nan")  # no mutation data: undefined, not zero
         _, killed, valid = data
         n_valid = int(valid.sum())
-        return float(np.count_nonzero(killed & valid) / n_valid) if n_valid else 0.0
+        return float(np.count_nonzero(killed & valid) / n_valid) if n_valid else float("nan")  # no valid mutant: undefined

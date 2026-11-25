@@ -124,9 +124,10 @@ class MRMutantKiller:
         b = _run(pair.cmd_fol, pair.stdin_fol, env, self.timeout_sec, self.cwd)
         return a, b
 
-    def baseline(self, pairs: List[PairSpec]) -> Tuple[Dict[int, Tuple[int, int]], List[int]]:
+    def baseline(self, pairs: List[PairSpec]) -> Tuple[Dict[int, Tuple[Optional[int], Optional[int]]], List[int]]:
         """Run pairs on the original program. Returns (exit codes per valid pair, invalid pair ids)."""
-        codes, invalid = {}, []
+        codes: Dict[int, Tuple[Optional[int], Optional[int]]] = {}
+        invalid: List[int] = []
         for p in pairs:
             a, b = self._run_pair(p, self.base_env)
             if a.timed_out or b.timed_out or not self._oracle(p.mr)(a.stdout, b.stdout):
@@ -136,7 +137,7 @@ class MRMutantKiller:
         return codes, invalid
 
     def _kill_one(self, index: int, mutant: MullMutant, pairs: List[PairSpec],
-                  base_codes: Dict[int, Tuple[int, int]]) -> MutantResult:
+                  base_codes: Dict[int, Tuple[Optional[int], Optional[int]]]) -> MutantResult:
         env = dict(self.base_env)
         env[mutant.mutant_id] = "1"
         res = MutantResult(index=index, mutant=mutant)
@@ -172,7 +173,7 @@ class MRMutantKiller:
         else:
             with ThreadPoolExecutor(max_workers=self.workers) as ex:
                 list(ex.map(job, range(len(mutants))))
-        return {"mutants": [r.to_record() for r in results], "invalid_pairs": invalid,
+        return {"mutants": [r.to_record() for r in results if r is not None], "invalid_pairs": invalid,
                 "n_pairs": len(pairs)}
 
 

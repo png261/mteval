@@ -7,7 +7,7 @@ what the implementation was actually compared against; ``note`` records what cou
 Last audited: 2026-11-25 (see CHANGELOG.md).
 """
 
-from mteval.provenance import Source, novel
+from mteval.provenance import Source
 
 # ------------------------------------------------------------------ Ba, Jiang & Rigger
 _BA = "Ba, Jiang & Rigger, Metamorphic Coverage, ISSTA 2026 (PACMSE 3), arXiv:2508.16307"

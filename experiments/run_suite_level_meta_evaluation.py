@@ -16,13 +16,12 @@ Includes DerSimonian-Laird Random-Effects Meta-Analysis pooling across domains.
 """
 
 import sys
-import os
 import json
 import time
 import math
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, Any, Tuple
 from concurrent.futures import ProcessPoolExecutor
 
 REPO_ROOT = Path("/home/png/mteval")
@@ -284,7 +283,7 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
             fsr_ms = compute_false_security_rate(scores, ms_np, threshold=0.8)
             sat_ms = compute_saturation_rate(scores, ms_np, threshold=0.99)
         else:
-            rho_ms = p_rho_ms = tau_ms = p_tau_ms = r_ms = p_r_ms = nan
+            rho_ms = tau_ms = r_ms = nan
             part_rho_ms = cr_ms = a12_ms = fsr_ms = sat_ms = nan
 
         # Real Defect Detection Meta-Metrics
@@ -298,7 +297,7 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
             fsr_fd = compute_false_security_rate(scores, fd_np, threshold=0.8)
             sat_fd = compute_saturation_rate(scores, fd_np, threshold=0.99)
         else:
-            rho_fd = p_rho_fd = tau_fd = p_tau_fd = r_fd = p_r_fd = nan
+            rho_fd = tau_fd = r_fd = nan
             part_rho_fd = cr_fd = a12_fd = fsr_fd = sat_fd = nan
 
         cv = compute_coefficient_of_variation(scores)
@@ -382,7 +381,7 @@ def main():
     t0 = time.time()
     all_subject_results = {}
 
-    print(f"[*] Dispatching parallel evaluations across 4 workers...", flush=True)
+    print("[*] Dispatching parallel evaluations across 4 workers...", flush=True)
     tasks = [(base_dir, s) for s in SUBJECTS]
     with ProcessPoolExecutor(max_workers=4) as executor:
         for s_id, res in executor.map(worker_eval, tasks):

@@ -60,7 +60,7 @@ def kmr_requirement_scores(suite_indices: np.ndarray, telemetry: Dict[str, Any],
 
     _, s_inv = np.unique(sid, return_inverse=True)
     _, m_inv = np.unique(mr, return_inverse=True)
-    n_s = s_inv.max() + 1
+    n_s = int(np.max(s_inv)) + 1
 
     # Coverage of each distinct source input (union over its rows)
     order = np.argsort(s_inv, kind="stable")

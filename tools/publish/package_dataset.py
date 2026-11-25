@@ -5,7 +5,6 @@ Packages benchmark subjects and telemetry into standardized tarballs ready for Z
 Verifies all checksums against MANIFEST.sha256 before packaging.
 """
 
-import os
 import tarfile
 import hashlib
 from pathlib import Path

@@ -6,10 +6,8 @@ on both sample scientific computing benchmarks and Tier-1 large industrial syste
 """
 
 import sys
-import os
 import argparse
 from pathlib import Path
-import json
 import numpy as np
 
 # Ensure mteval is on path

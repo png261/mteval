@@ -44,7 +44,7 @@ import numpy as np
 try:
     from coverage.parser import PythonParser
 except Exception:  # pragma: no cover
-    PythonParser = None
+    PythonParser = None  # type: ignore[assignment,misc]
 
 Call = Callable[[], Any]
 
@@ -88,6 +88,8 @@ class PyTracer:
         files = []
         for t in targets:
             path = inspect.getsourcefile(t) if isinstance(t, ModuleType) else t
+            if path is None:
+                raise ValueError(f"cannot locate the source file of {t!r}")
             files.append(os.path.realpath(path))
         self.files = files
 
@@ -101,7 +103,7 @@ class PyTracer:
         self.func_idx = {k: i for i, k in enumerate(self.func_keys)}
         self.branch_idx = {k: i for i, k in enumerate(self.branch_keys)}
         self._fileset = set(files)
-        self._state = None
+        self._state: Optional[Profile] = None
 
     # ---------------------------------------------------------------- universe
     def _index_file(self, path: str) -> None:
