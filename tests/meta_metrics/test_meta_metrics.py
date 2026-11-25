@@ -220,7 +220,8 @@ def test_evaluate_all_rejects_length_mismatch():
 def test_all_meta_metrics_survive_constant_scores():
     out = mm.evaluate_all(np.full(40, 0.3), np.random.default_rng(8).random(40), np.repeat([1, 2], 20))
     # no crash; metrics undefined for constant scores report NaN instead of a fake best value
-    undefined = {"false_alarm_rate", "false_security_rate", "saturation_rate"}
+    undefined = {"false_alarm_rate", "false_security_rate", "saturation_rate",
+                 "fault_revelation_lift", "adequacy_stratified_kendall"}
     assert out and all(np.isfinite(v) or n in undefined for n, v in out.items())
 
 
