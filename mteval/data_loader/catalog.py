@@ -45,7 +45,7 @@ class Catalog:
         if packaged is None and cached is None:
             return {"version": "1.0.0", "subjects": {}}
         if packaged is None:
-            return cached
+            return cached or {"version": "1.0.0", "subjects": {}}
         merged = dict(packaged)
         merged["subjects"] = dict(packaged.get("subjects", {}))
         for sid, meta in (cached or {}).get("subjects", {}).items():

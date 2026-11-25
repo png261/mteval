@@ -1,6 +1,6 @@
 """Graded k-MR adequacy C^k_MT(C_c)."""
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 import numpy as np
 from mteval.metrics._common import GRANULARITY_KEYS
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
@@ -13,7 +13,7 @@ class KMRAdequacy(BaseAdequacyMetric):
     k = 3
     granularity = "line"
 
-    def __init__(self, k: int = None, granularity: str = None, **kwargs):
+    def __init__(self, k: Optional[int] = None, granularity: Optional[str] = None, **kwargs):
         super().__init__(**kwargs)
         if k is not None:
             self.k = int(k)

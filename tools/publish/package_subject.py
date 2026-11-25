@@ -5,7 +5,6 @@ Packages a standardized subject folder into an atomic <subject>.tar.gz archive,
 verifies cryptographic integrity, and automatically registers/updates catalog.json.
 """
 
-import os
 import json
 import tarfile
 import hashlib

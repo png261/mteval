@@ -3,7 +3,7 @@
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
 from mteval.provenance import novel
-from mteval.meta_metrics._common import EPS, as_arrays
+from mteval.meta_metrics._common import EPS, as_arrays, is_constant
 
 
 def top_k_precision(scores, faults, k_ratio: float = 0.10) -> float:
@@ -16,6 +16,8 @@ def top_k_precision(scores, faults, k_ratio: float = 0.10) -> float:
     n = len(s)
     if n == 0:
         return 0.0
+    if is_constant(f):
+        return float("nan")  # every suite is "top": precision would be 1.0 for any metric, so it is undefined
     k = max(1, int(n * k_ratio))
     f_cut = np.sort(f)[::-1][k - 1]
     good = (f >= f_cut - EPS).astype(float)  # in the fault top-k (ties included)

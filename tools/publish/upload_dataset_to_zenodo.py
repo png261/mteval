@@ -103,11 +103,11 @@ def create_private_deposit(token: str, tar_path: str, use_sandbox: bool = True):
         with urllib.request.urlopen(meta_req) as resp:
             final_resp = json.loads(resp.read().decode())
             print("[+] Metadata updated successfully!")
-            print(f"\n" + "="*70)
+            print("\n" + "="*70)
             print("SUCCESS: PRIVATE ZENODO DATASET DEPOSIT CREATED!")
             print("="*70)
             print(f"Deposit ID:       {dep_id}")
-            print(f"Status:           DRAFT & RESTRICTED (100% Private, not public)")
+            print("Status:           DRAFT & RESTRICTED (100% Private, not public)")
             print(f"Web Dashboard:    {html_url}")
             print(f"File Attached:    {filename}")
             print("="*70)

@@ -7,14 +7,20 @@ registers it here with :func:`register`.
 from dataclasses import dataclass
 from typing import Callable, Dict, Optional
 
+import numpy as np
+
 from mteval.provenance import Source
+
+
+# (scores, faults, sizes_or_None) -> value
+MetaMetricFunc = Callable[[np.ndarray, np.ndarray, Optional[np.ndarray]], float]
 
 
 @dataclass(frozen=True)
 class MetaMetric:
     name: str
     group: str
-    func: Callable  # (scores, faults, sizes_or_None) -> float
+    func: MetaMetricFunc
     higher_is_better: bool
     needs_sizes: bool = False
     uses_faults: bool = True

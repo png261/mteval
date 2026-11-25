@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
+      - run: ruff check mteval tests tools experiments
+      - run: mypy
       - run: pytest -q
       - name: Registry reference is up to date
         run: python tools/docs/generate_registry_reference.py --check

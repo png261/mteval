@@ -8,7 +8,6 @@ import sys
 import json
 import tarfile
 import hashlib
-import time
 import urllib.request
 import urllib.error
 from pathlib import Path

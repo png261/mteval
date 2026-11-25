@@ -23,7 +23,7 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 4. **Uncertified Ground-Truth Degradation**: Existing test collections frequently suffer from missing queries, unverified defect records, zero-variance telemetry, and corrupted manifests.
 
 **MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
-- **10 Formal Test Adequacy Criteria**: Spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
+- **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them 10 core criteria spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
 - **Benchmark (v1-preview)**: SQLite and DuckDB (6,000 SQLancer pairs each, sampled Mull mutants) plus the SIR programs tcas, tot_info and replace, with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
 - **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
 - **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
@@ -115,8 +115,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 3. Install MTEval in editable mode
-pip install -e .
-pip install pytest
+pip install -e ".[dev]"
 ```
 
 ### Run Tests
@@ -124,8 +123,10 @@ pip install pytest
 Verify installation with the regression test suite:
 
 ```bash
-python3 -m unittest discover tests
-# Output: Ran 8 tests in 0.15s (100% passing)
+pip install -e ".[dev]"
+pytest -q            # unit tests
+ruff check mteval tests tools experiments
+mypy
 ```
 
 ---
