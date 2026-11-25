@@ -7,12 +7,11 @@ across all 13 Empirical Benchmark Subjects (35,908 test pairs).
 """
 
 import sys
-import os
 import json
 import time
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, Any
 
 REPO_ROOT = Path("/home/png/mteval")
 if str(REPO_ROOT) not in sys.path:
@@ -168,7 +167,7 @@ def evaluate_single_subject(base_dir: Path, subject_id: str, n_suites: int = 100
             rho_ms, p_rho_ms = compute_spearman(scores_arr, ms_arr)
             tau_ms, p_tau_ms = compute_kendall(scores_arr, ms_arr)
         else:
-            rho_ms, p_rho_ms, tau_ms, p_tau_ms = nan, nan, nan, nan
+            rho_ms, p_rho_ms, tau_ms, _p_tau_ms = nan, nan, nan, nan
 
         # Defect detection correlation
         if usable and np.std(fd_arr) > 1e-9:

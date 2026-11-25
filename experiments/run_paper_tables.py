@@ -8,10 +8,8 @@ Generates verified LaTeX and Markdown summary tables for the research paper:
 """
 
 import sys
-import os
 import json
 from pathlib import Path
-import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -88,7 +86,6 @@ def generate_table2_defect4mr_patterns():
     with open(master_file) as f:
         master = json.load(f)
 
-    meta_patterns = master.get("meta_patterns", {})
     defects = master.get("defects", [])
 
     pattern_counts = {}

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Changed (consistency and tooling)
+* Undefined cases return NaN: `MS_mt` (no valid mutant), `MS_mt_rel` (nothing killable), `MR_div` (no mutation data) and
+  `top10_precision` (all fault scores tied). `MR_div` with a single MR stays 0.0.
+* `C_common` now subclasses `C_pair` (same quantity, previously a copy). `evaluate_all(..., include_bound=True)` adds
+  `max_attainable_tau`. `MetaMetric.func` is typed; `mteval.metrics.base.Telemetry` documents the telemetry keys.
+* Tooling: ruff (correctness rules) and mypy are configured and run in CI; all findings fixed (unused imports and
+  variables, missing `Optional`s, an unreachable-source guard in `PyTracer`).
+* Tests: golden values for the meta-metrics, an MC test that mirrors the authors' artifact rule, a scale test, and NaN cases.
+* README: pytest instructions and the real metric count; placeholder author removed from `pyproject.toml`.
+
 ### Added
 * **Provenance for every metric and meta-metric.** `register_metric(..., source=...)` and `MetaMetric(..., source=...)`
   take a `mteval.provenance.Source` (citation, definition, `fidelity`: faithful / adapted / standard / novel, and

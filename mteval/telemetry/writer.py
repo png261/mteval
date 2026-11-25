@@ -9,7 +9,7 @@ import numpy as np
 def save_telemetry_array(out_path: Path, array: np.ndarray, key_name: str = "data"):
     """Save an array to compressed .npz format."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(out_path, **{key_name: array})
+    np.savez_compressed(out_path, **{key_name: array})  # type: ignore[arg-type]  # numpy stubs read 'allow_pickle' as the 2nd arg
 
 def save_all_telemetry(
     telemetry_dir: Path,

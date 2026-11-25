@@ -40,7 +40,7 @@ def parse_gcovr_json(path: str, exclude_throw: bool = False) -> Dict[str, Dict[T
     (it never passes --exclude-throw-branches); set exclude_throw=True to drop them."""
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
-    out = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
+    out: Dict[str, Dict[Tuple, int]] = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
     for f in doc.get("files", []):
         fname = f.get("file") or f.get("filename")
         for ln in f.get("lines", []):
@@ -62,7 +62,7 @@ def parse_gcovr_json(path: str, exclude_throw: bool = False) -> Dict[str, Dict[T
 
 def _merge(paths: PathOrPaths, cache: Dict[str, Dict], exclude_throw: bool = False) -> Dict[str, Dict[Tuple, int]]:
     paths = [paths] if isinstance(paths, str) else list(paths)
-    merged = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
+    merged: Dict[str, Dict[Tuple, int]] = {"lines": defaultdict(int), "branches": defaultdict(int), "functions": defaultdict(int)}
     for p in paths:
         if p not in cache:
             cache[p] = parse_gcovr_json(p, exclude_throw)

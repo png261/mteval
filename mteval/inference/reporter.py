@@ -62,7 +62,7 @@ def export_latex_table(results: Dict[str, Dict[str, Any]], out_path: Path):
 
     for metric, data in results.items():
         ci_str = f"$[{data['ci_95'][0]:+.3f}, {data['ci_95'][1]:+.3f}]$"
-        p_str = f"$< 10^{{-15}}$" if data['p_value'] < 1e-15 else f"${data['p_value']:.2e}$"
+        p_str = "$< 10^{-15}$" if data['p_value'] < 1e-15 else f"${data['p_value']:.2e}$"
         lines.append(
             f"\\texttt{{{tex_escape(metric)}}} & ${data['pooled_rho']:+.4f}$ & {ci_str} & ${data['q_stat']:.1f}$ & {p_str} & ${data['i_squared']:.1f}\\%$ \\\\"
         )

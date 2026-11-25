@@ -4,9 +4,9 @@ Unit tests for the Test Adequacy Criteria, including C_diff_entropy.
 
 import unittest
 import numpy as np
-from mteval.metrics import StatementCoverage, BranchCoverage, FunctionCoverage
-from mteval.metrics import DifferentialCoverage, PairCoverage, SubsumptionCoverage
-from mteval.metrics import ExecutionDiversity, InformationDiversity, CompositeAdequacy
+from mteval.metrics import StatementCoverage
+from mteval.metrics import DifferentialCoverage
+from mteval.metrics import InformationDiversity, CompositeAdequacy
 from mteval.metrics import DifferentialEntropyMetric
 from mteval.metrics import (
     FollowupGainMetric,

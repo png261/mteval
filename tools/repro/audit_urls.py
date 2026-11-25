@@ -3,7 +3,6 @@ import glob
 import json
 import urllib.request
 import urllib.error
-import time
 import os
 from pathlib import Path
 from collections import defaultdict
@@ -36,7 +35,7 @@ def find_urls():
                     u = u.rstrip(".,;)\"\'`}]")
                     if "github.com" in u or "gitlab" in u or "sqlite.org" in u or "doi.org" in u or "zenodo.org" in u:
                         url_to_files[u].add(f.replace(str(BASE_DIR) + "/", ""))
-        except Exception as e:
+        except Exception:
             pass
     return url_to_files
 
