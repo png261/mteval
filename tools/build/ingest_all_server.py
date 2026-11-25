@@ -29,7 +29,6 @@ SUBJECT_SPECS = {
         "path_candidates": [
             Path("/home/png/mcval_release/sqlite/v1"),
             REPO_DIR / "mteval_dataset" / "subjects" / "sqlite",
-            Path("/Users/png/01. Project/Detai1.Chapter09/metamorphic/paper/common/data/sqlite")
         ]
     },
     "duckdb": {
@@ -41,7 +40,6 @@ SUBJECT_SPECS = {
         "path_candidates": [
             Path("/home/png/kitbuild/smoke2/rel/duckdb/vsmoke"),
             Path("/home/png/mcval_duck/out"),
-            Path("/Users/png/01. Project/Detai1.Chapter09/metamorphic/paper/common/data/duckdb")
         ]
     },
     "z3": {

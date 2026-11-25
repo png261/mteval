@@ -73,6 +73,7 @@ class Subject:
         self.telemetry = load_telemetry(telemetry_dir)
         self._annotate_pairs()
         self._annotate_mutants()
+        self._annotate_inputs()
 
     def _pool_size(self) -> int:
         elements = self.telemetry.get("elements")
@@ -111,6 +112,15 @@ class Subject:
                 if all(s is not None for s in src):
                     self.telemetry["source_ids"] = np.array(src)
                 break
+
+    def _annotate_inputs(self) -> None:
+        """Expose the raw (source, follow-up) input texts as telemetry['inputs'] when they can be resolved."""
+        from mteval.core.inputs import load_pair_inputs
+        n_pool = self._pool_size()
+        if isinstance(self.pairs, list) and self.pairs and n_pool:
+            inputs = load_pair_inputs(self.path, self.pairs, n_pool)
+            if inputs is not None:
+                self.telemetry["inputs"] = inputs
 
     def _mutant_records(self) -> List[Dict[str, Any]]:
         records = list(self.mutants.values()) if isinstance(self.mutants, dict) else list(self.mutants or [])

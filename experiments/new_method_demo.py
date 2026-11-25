@@ -5,6 +5,7 @@ Evaluates proposed methods against standard baselines (C_stmt, C_branch, C_diff,
 on both sample scientific computing benchmarks and Tier-1 large industrial systems.
 """
 
+import os
 import sys
 import argparse
 from pathlib import Path
@@ -24,8 +25,9 @@ def evaluate_subject(subject_id: str, n_suites: int = 150):
     print("=" * 80)
 
     # 1. Load subject via MTEval core loader or sample path
-    sample_dir = Path("/Users/png/01. Project/metamorphic-slide/mteval_sample") / subject_id
-    if sample_dir.exists():
+    sample_root = os.environ.get("MTEVAL_SAMPLE_DIR")
+    sample_dir = Path(sample_root) / subject_id if sample_root else None
+    if sample_dir is not None and sample_dir.exists():
         subj = mteval.Subject(str(sample_dir))
     else:
         subj = mteval.load_subject(subject_id)
