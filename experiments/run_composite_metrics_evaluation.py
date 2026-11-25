@@ -67,7 +67,7 @@ COMBINATION_SPECS = [
 
 def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.spearmanr(x, y)
         r = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -77,7 +77,7 @@ def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.kendalltau(x, y)
         t = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -93,7 +93,7 @@ def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_pearson(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     r = float(np.corrcoef(x, y)[0, 1])
     return (0.0 if np.isnan(r) else r), 0.001
 
@@ -256,9 +256,7 @@ def main():
 
         for c_key, c_desc, c_func in COMBINATION_SPECS:
             scores = c_func(base_dict)
-            rng = np.random.default_rng(2026)
-            if np.std(scores) < 1e-9:
-                scores = scores + rng.normal(0, 1e-6, size=len(scores))
+            # constant metric: correlations are undefined (NaN) -- no jitter, no imputation
 
             # MS Meta-Metrics
             rho_ms, _ = compute_spearman(scores, ms_np)

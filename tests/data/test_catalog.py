@@ -37,7 +37,7 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(sqlite_meta["tier"], "large")
         self.assertEqual(sqlite_meta["domain"], "dbms")
         self.assertIn("tarball", sqlite_meta)
-        self.assertEqual(sqlite_meta["tarball"], "sqlite.tar.gz")
+        self.assertEqual(sqlite_meta["tarball"], "mteval_sqlite_v1.tar.gz")  # published v1-preview file name
 
 if __name__ == "__main__":
     unittest.main()

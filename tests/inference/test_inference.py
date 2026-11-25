@@ -55,6 +55,9 @@ def test_dersimonian_laird_pvalue_and_keys():
     res = dl([0.9, 0.1, 0.8, 0.0, 0.95], [60] * 5)
     assert 0 < res["p_value"] < 1e-15            # was exactly 0.0 with 1 - cdf
     assert dl([0.3], [50])["num_subjects"] == 1 and dl([], [])["num_subjects"] == 0
+    assert np.isnan(dl([], [])["pooled_rho"])        # nothing to pool is undefined, not rho = 0
+    # undefined (NaN) subjects are excluded, not imputed
+    assert dl([0.5, float("nan"), 0.5], [50, 50, 50])["num_subjects"] == 2
     with pytest.raises(ValueError):
         dl([0.1, 0.2], [10])
 

@@ -27,5 +27,7 @@ def paired_delta_tau(
                           random_state=np.random.default_rng(seed))
     deltas = res.bootstrap_distribution
     ci = (float(res.confidence_interval.low), float(res.confidence_interval.high))
-    p = float(min(1.0, 2.0 * min(np.mean(deltas <= 0), np.mean(deltas >= 0))))
+    # add-one smoothing: a bootstrap p-value can never be exactly 0
+    n_b = len(deltas)
+    p = float(min(1.0, 2.0 * min((np.sum(deltas <= 0) + 1) / (n_b + 1), (np.sum(deltas >= 0) + 1) / (n_b + 1))))
     return float(delta), ci, p

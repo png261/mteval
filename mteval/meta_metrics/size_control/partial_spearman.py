@@ -1,6 +1,7 @@
 """Spearman correlation of x and y after removing the rank-linear effect of z (size)."""
 
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import PINGOUIN
 from mteval.meta_metrics._common import as_arrays, is_constant, need_sizes, partial_corr
 from mteval.meta_metrics.association.spearman_rho import spearman_rho
 
@@ -17,4 +18,4 @@ def partial_spearman(x, y, z) -> float:
 
 register(MetaMetric("partial_spearman", "size_control",
     lambda s, f, z: partial_spearman(s, f, need_sizes(z)), True, needs_sizes=True,
-    description="Spearman controlling for suite size"))
+    source=PINGOUIN, description="Spearman controlling for suite size"))

@@ -4,6 +4,7 @@ from typing import Tuple
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import KENDALL
 from mteval.meta_metrics._common import as_arrays, is_constant, nan0
 
 
@@ -18,4 +19,4 @@ def kendall_tau(x, y) -> Tuple[float, float]:
 
 
 register(MetaMetric("kendall_tau", "association", lambda s, f, z: kendall_tau(s, f)[0], True,
-    description="Kendall tau-b between score and fault detection"))
+    source=KENDALL, description="Kendall tau-b between score and fault detection"))

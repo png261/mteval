@@ -106,7 +106,7 @@ def validate_subject_cli(
     target: str = typer.Argument(..., help="Subject ID or local subject directory path to validate"),
     verify_hashes: bool = typer.Option(False, "--verify-hashes", help="Also hash every file listed in MANIFEST.sha256")
 ):
-    """Validate a subject against the MTEval Common Dataset Template (Schema v1.2)."""
+    """Validate a subject's package layout (published v1 layout, or the legacy v1.2 template)."""
     from mteval.dataset.template import validate_subject_dataset
     
     target_path = resolve_target(target)
@@ -117,7 +117,7 @@ def validate_subject_cli(
     console.print(f"[*] Validating '{target_path.name}' against MTEval Common Template...")
     is_valid, errors = validate_subject_dataset(target_path, verify_hashes=verify_hashes)
     if is_valid:
-        console.print(f"[bold green][✓] Subject '{target_path.name}' fully conforms to MTEval Common Template (Schema v1.2 Deep-Telemetry).[/bold green]")
+        console.print(f"[bold green][✓] Subject '{target_path.name}' has the required MTEval package layout.[/bold green]")
     else:
         console.print(f"[bold red][✗] Validation FAILED for '{target_path.name}':[/bold red]")
         for err in errors:
@@ -128,44 +128,51 @@ def validate_subject_cli(
 @dataset_app.command("audit")
 def audit_subject_cli(
     target: str = typer.Argument(..., help="Subject ID or local subject directory path to audit"),
-    skip_exec: bool = typer.Option(False, "--skip-exec", help="Skip live execution test")
+    skip_exec: bool = typer.Option(False, "--skip-exec", help="Skip loading the subject and evaluating sample metrics"),
+    skip_hashes: bool = typer.Option(False, "--skip-hashes", help="Do not hash every file against MANIFEST.sha256"),
+    json_out: Optional[str] = typer.Option(None, "--json", help="Also write the full report to this JSON file"),
 ):
-    """Run the comprehensive 5-Pillar Quality Certification Suite on a dataset."""
+    """Audit a dataset: hard errors (integrity, structure) and measured ground-truth warnings."""
+    import json
     from mteval.dataset.quality import audit_dataset
-    
+
     target_path = resolve_target(target)
     if target_path is None:
         console.print(f"[bold red]Subject '{target}' not found locally or in cache.[/bold red]")
         raise typer.Exit(code=1)
 
-    console.print(f"\n[bold navy]======================================================================[/bold navy]")
-    console.print(f"[bold navy]MTEVAL DATASET QUALITY CERTIFICATION GATEWAY[/bold navy]")
-    console.print(f"[bold navy]======================================================================[/bold navy]")
-    console.print(f"[*] Target subject : [bold cyan]{target_path.resolve()}[/bold cyan]")
-    console.print(f"[*] Running 5-Pillar Rigorous Verification...\n")
+    console.print(f"[*] Auditing [bold cyan]{target_path.resolve()}[/bold cyan] ...")
+    report = audit_dataset(target_path, live_exec_test=not skip_exec, verify_hashes=not skip_hashes)
 
-    report = audit_dataset(target_path, live_exec_test=not skip_exec)
+    colors = {"error": "bold red", "warn": "yellow", "info": "dim"}
+    table = Table(title=f"[bold]Dataset audit: {report.subject_id}[/bold]")
+    table.add_column("ID", style="cyan", width=5)
+    table.add_column("Level", width=7)
+    table.add_column("Check", style="white", min_width=22)
+    table.add_column("Finding", style="dim")
+    for f in report.findings:
+        table.add_row(f.check_id, f"[{colors[f.level]}]{f.level.upper()}[/{colors[f.level]}]", f.title, f.message)
+    if report.findings:
+        console.print(table)
 
-    table = Table(title=f"[bold]Quality Audit Results: {report.subject_id}[/bold]")
-    table.add_column("ID", style="cyan", width=6)
-    table.add_column("Pillar & Check Name", style="white", min_width=30)
-    table.add_column("Status", width=10, justify="center")
-    table.add_column("Audit Findings & Details", style="dim")
+    mt = Table(title="Measured properties")
+    mt.add_column("Metric", style="cyan")
+    mt.add_column("Value")
+    for k, v in report.metrics.items():
+        mt.add_row(k, str(v))
+    console.print(mt)
 
-    for r in report.results:
-        status_str = "[bold green]PASS[/bold green]" if r.passed else "[bold red]FAIL[/bold red]"
-        table.add_row(r.check_id, r.name, status_str, r.details)
+    if json_out:
+        with open(json_out, "w", encoding="utf-8") as fh:
+            json.dump(report.to_dict(), fh, indent=2, default=str)
+        console.print(f"[dim]Report written to {json_out}[/dim]")
 
-    console.print(table)
-
-    console.print(f"\n[bold]Summary:[/bold] {report.passed_checks}/{report.total_checks} checks passed in {report.duration_s:.2f}s.")
+    console.print(f"\n[bold]{len(report.errors)} error(s), {len(report.warnings)} warning(s)[/bold] in {report.duration_s:.2f}s.")
     if report.passed:
-        console.print(f"\n[bold green]★ DATASET OFFICIALLY CERTIFIED: [{report.certified_level}] ★[/bold green]")
-        console.print(f"[green][✓] Dataset fully approved and recognized for official MTEval benchmark evaluation.[/green]")
-        console.print(f"[dim]Certificate stamped at: {target_path / 'CERTIFICATE.json'}[/dim]\n")
+        note = " Review the warnings before using the kill matrix as ground truth." if report.warnings else ""
+        console.print(f"[bold green]No hard errors.[/bold green]{note}\n")
     else:
-        console.print(f"\n[bold red]✗ DATASET CERTIFICATION FAILED: [{report.certified_level}] ✗[/bold red]")
-        console.print(f"[red]Dataset does NOT meet the rigorous ground-truth criteria. Fix failed checks above.[/red]\n")
+        console.print("[bold red]Hard errors found: the dataset must not be used until they are fixed.[/bold red]\n")
         raise typer.Exit(code=1)
 
 

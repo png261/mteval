@@ -3,6 +3,7 @@
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import COVER_THOMAS
 from mteval.meta_metrics._common import as_arrays, is_constant
 
 
@@ -23,4 +24,4 @@ def mutual_information(x, y, bins: int = 10) -> float:
 
 
 register(MetaMetric("mutual_info", "association", lambda s, f, z: mutual_information(s, f), True,
-    description="Mutual information in bits (histogram estimate)"))
+    source=COVER_THOMAS, description="Mutual information in bits (histogram estimate)"))

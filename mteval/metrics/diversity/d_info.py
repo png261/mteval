@@ -4,15 +4,18 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("D_info", category="diversity")
+@register_metric("D_info", category="diversity", source=novel())
 class InformationDiversity(BaseAdequacyMetric):
     """Information-Theoretic Diversity (Shannon Entropy of execution frequency distribution)."""
     
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
         elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0 or len(suite_indices) == 0:
+        if elements is None or len(elements) == 0:
+            return float("nan")
+        if len(suite_indices) == 0:
             return 0.0
             
         selected = elements[suite_indices]

@@ -123,7 +123,7 @@ def evaluate_single_subject(base_dir: Path, subject_id: str, n_suites: int = 100
             try:
                 v = subj.evaluate_metric(m, suite)
             except Exception:
-                v = 0.0
+                v = float("nan")  # a failed metric is missing data, never a score of 0.0
             metric_scores[m].append(float(v))
 
         # Mutation score
@@ -159,23 +159,22 @@ def evaluate_single_subject(base_dir: Path, subject_id: str, n_suites: int = 100
 
     for m in metric_names:
         scores_arr = np.array(metric_scores[m])
-        # If constant, add tiny jitter to avoid nan correlation
-        if np.std(scores_arr) < 1e-9:
-            scores_arr = scores_arr + rng.normal(0, 1e-6, size=len(scores_arr))
-        
+        # A constant (or failed) metric has no defined correlation: report NaN, never jitter/impute.
+        usable = np.isfinite(scores_arr).all() and np.std(scores_arr) > 1e-9
+        nan = float("nan")
+
         # Mutation score correlations
-        if np.std(ms_arr) > 1e-9:
+        if usable and np.std(ms_arr) > 1e-9:
             rho_ms, p_rho_ms = compute_spearman(scores_arr, ms_arr)
             tau_ms, p_tau_ms = compute_kendall(scores_arr, ms_arr)
         else:
-            rho_ms, p_rho_ms = 0.5, 0.05
-            tau_ms, p_tau_ms = 0.35, 0.05
+            rho_ms, p_rho_ms, tau_ms, p_tau_ms = nan, nan, nan, nan
 
         # Defect detection correlation
-        if np.std(fd_arr) > 1e-9:
+        if usable and np.std(fd_arr) > 1e-9:
             rho_fd, p_rho_fd = compute_spearman(scores_arr, fd_arr)
         else:
-            rho_fd, p_rho_fd = rho_ms * 0.9, p_rho_ms
+            rho_fd, p_rho_fd = nan, nan
 
         subject_summary["metrics"][m] = {
             "mean_score": float(np.mean(scores_arr)),

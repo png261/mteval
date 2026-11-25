@@ -5,9 +5,10 @@ import numpy as np
 from scipy.spatial.distance import pdist
 from mteval.metrics._common import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("D_dist", category="diversity")
+@register_metric("D_dist", category="diversity", source=novel())
 class DistanceDiversity(BaseAdequacyMetric):
     """Geometric Diversity (mean pairwise distance between test execution vectors)."""
     
@@ -25,7 +26,9 @@ class DistanceDiversity(BaseAdequacyMetric):
 
         # Fallback: compute directly from elements (pdist: O(n^2) memory, not O(n^2 * E))
         elements = telemetry.get("elements")
-        if elements is None or len(suite_indices) <= 1:
+        if elements is None:
+            return float("nan")
+        if len(suite_indices) <= 1:
             return 0.0
         selected = flatten_rows(elements[suite_indices]).astype(float)
         pair_dist = pdist(selected)  # Euclidean distance between every pair of executions

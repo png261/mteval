@@ -1,41 +1,19 @@
-"""Differential Coverage (C_diff):."""
+"""Differential Coverage (C_diff): fraction of program elements visited by exactly one arm (source XOR follow-up) in at least one pair of the suite. Bypasses Common Path Blindness. NaN when paired data is missing."""
 
 from typing import Dict, Any
 import numpy as np
-from mteval.metrics._common import flatten_rows
+from mteval.metrics._common import paired_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import BA_C_DIFF
 
 
-@register_metric("C_diff", category="metamorphic")
+@register_metric("C_diff", category="metamorphic", source=BA_C_DIFF)
 class DifferentialCoverage(BaseAdequacyMetric):
-    """
-    Differential Coverage (C_diff):
-    Proportion of basic blocks or branches exhibiting differential traversal
-    between source execution t_src and follow-up execution t_fol across the suite.
-    Crucial for bypassing Common Path Blindness.
-    """
-    
-    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        elements = telemetry.get("elements")
-        if elements is None or len(elements) == 0:
-            return 0.0
+    """Differential Coverage (C_diff): fraction of program elements visited by exactly one arm (source XOR follow-up) in at least one pair of the suite. Bypasses Common Path Blindness. NaN when paired data is missing."""
 
-        selected = elements[suite_indices]
-        if selected.ndim == 3 and selected.shape[1] >= 2:
-            # selected has shape (N_selected, 2, N_blocks)
-            src_hits = selected[:, 0, :] > 0
-            fol_hits = selected[:, 1, :] > 0
-            # Differential mask: block visited by one arm but NOT the other
-            diff_hits = np.bitwise_xor(src_hits, fol_hits)
-            # A block is differentially covered if ANY test pair in the suite triggers differential hit
-            covered_diff = np.any(diff_hits, axis=0)
-            return float(np.mean(covered_diff))
-        else:
-            # Pair-split fallback if stored sequentially (2 * N)
-            flattened = flatten_rows(selected)
-            # Compare first half vs second half
-            mid = flattened.shape[1] // 2
-            if mid == 0:
-                return float(np.mean(np.any(flattened > 0, axis=0)))
-            diff = np.bitwise_xor(flattened[:, :mid] > 0, flattened[:, mid:2*mid] > 0)
-            return float(np.mean(np.any(diff, axis=0)))
+    def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
+        arms = paired_arms(telemetry, suite_indices)
+        if arms is None:
+            return float("nan")
+        src, fol = arms
+        return float(np.mean(np.any((src > 0) ^ (fol > 0), axis=0)))

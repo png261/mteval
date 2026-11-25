@@ -3,6 +3,7 @@
 import math
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import SZEKELY
 from mteval.meta_metrics._common import as_arrays, is_constant
 
 
@@ -29,4 +30,4 @@ def distance_correlation(x, y) -> float:
 
 
 register(MetaMetric("distance_corr", "association", lambda s, f, z: distance_correlation(s, f), True,
-    description="Distance correlation (non-linear dependence)"))
+    source=SZEKELY, description="Distance correlation (non-linear dependence)"))

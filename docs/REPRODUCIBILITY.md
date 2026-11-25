@@ -102,65 +102,38 @@ Expected output:
 ================================================================================
 MTEval Local Cached Subjects
 ================================================================================
-- sqlite   : 6000 pairs, 19361 mutants, 29 defects [CERTIFIED_GOLD]
-- duckdb   : 4000 pairs, 2000 mutants, 1 defects  [CERTIFIED_GOLD]
-- z3       : 3000 pairs, 6616 mutants, 1 defects  [CERTIFIED_GOLD]
-- cvc4     : 150 pairs,  109 mutants,  1 defects  [CERTIFIED_GOLD]
-- tvm      : 100 pairs,  200 mutants,  1 defects  [CERTIFIED_GOLD]
+- sqlite   : 6000 pairs, 2000 mutants, 0 defects
+- duckdb   : 6000 pairs, 1995 mutants, 0 defects
+- replace  : 3007 pairs, 303 mutants, 0 defects
+- totinfo  : 1463 pairs, 221 mutants, 0 defects
+- tcas     : 4089 pairs, 87 mutants, 0 defects
 ================================================================================
 ```
 
 ---
 
-## 🛡️ Reproducing the 5-Pillar Quality Certification Gatekeeper
+## 🛡️ Reproducing the dataset quality audit
 
-Every subject in MTEval must undergo the 14 automated audit checks defined in [docs/QUALITY_GATE.md](file:///Users/png/01.%20Project/mteval/docs/QUALITY_GATE.md).
+Every package can be audited with `mteval dataset audit` (specification: [QUALITY_GATE.md](QUALITY_GATE.md)). The audit reports hard errors, measured warnings and metrics; it does not issue a certificate.
 
-### 1. Run Complete Audit on a Subject
+### 1. Run the audit on a subject
 
 ```bash
 mteval dataset audit ~/.cache/mteval/subjects/sqlite
-mteval dataset audit ~/.cache/mteval/subjects/duckdb
-mteval dataset audit ~/.cache/mteval/subjects/z3
-mteval dataset audit ~/.cache/mteval/subjects/cvc4
-mteval dataset audit ~/.cache/mteval/subjects/tvm
+mteval dataset audit ~/.cache/mteval/subjects/duckdb --json duckdb_audit.json
 ```
 
-Sample audit console report:
+Condensed real output for the v1-preview DuckDB package:
+
 ```
-================================================================================
-MTEVAL DATASET QUALITY CERTIFICATION AUDIT REPORT
-Target Directory: ~/.cache/mteval/subjects/cvc4
-Timestamp: 2026-11-22T02:00:00Z
-================================================================================
+G5  WARN  Crash-contaminated kills   44 of 125 killed mutants (35%) are killed only through (mutant, pair)
+                                     cells that also crashed; 2804 cells are both kill and crash. ...
+G7  WARN  Crash-dominated mutants    51 mutants (2.6%) crash on >= 90% of the pairs ...
+G9  WARN  Mostly unreachable mutants only 29% of mutants are executed by any pair (kill rate among reached: 21.8%) ...
 
-[PILLAR 1: STRUCTURAL & SCHEMA COMPLETENESS]
-  [PASS] Check P1.1: Required directories (inputs/, source/)
-  [PASS] Check P1.2: All 16 mandatory artifact files present
-  [PASS] Check P1.3: subject_meta.json schema conformance (v1.2)
-  [PASS] Check P1.4: mr_spec.json formal properties & rules
-
-[PILLAR 2: CRYPTOGRAPHIC & BYTE INTEGRITY]
-  [PASS] Check P2.1: SHA-256 Manifest check: 16/16 files matched (0 errors)
-  [PASS] Check P2.2: Zero-byte audit: 0 empty files detected
-
-[PILLAR 3: GROUND-TRUTH SOUNDNESS & ZERO-SYNTHETIC INVARIANTS]
-  [PASS] Check P3.1: Standalone input queries: 300 real test cases verified
-  [PASS] Check P3.2: Standalone source snapshot: C/C++ header exists
-  [PASS] Check P3.3: Defect4MR ground truth: 1 real defect with fix commit
-
-[PILLAR 4: MATHEMATICAL & STATISTICAL RIGOR]
-  [PASS] Check P4.1: Non-degenerate matrices: σ_cov=0.0385, σ_inp=0.0892
-  [PASS] Check P4.2: Symmetry & diagonal zeroes: symm_err=0.00e+00, max_diag=0.00e+00
-  [PASS] Check P4.3: Mutation subsumption: 55 killable, 10 minimal mutants
-  [PASS] Check P4.4: SBFL conservation: N_fail=1 across all spectra
-
-[PILLAR 5: EMPIRICAL REPRODUCIBILITY & USABILITY]
-  [PASS] Check P5.1: Executable loader test: 150 pairs, 109 mutants, elements (150, 193488)
-
-================================================================================
-AUDIT SUMMARY: 14/14 CHECKS PASSED -> CERTIFIED_GOLD (GRADE A)
-================================================================================
+n_pairs 6000 | n_mutants 1995 | n_killed_mutants 125 (81 strict) | reached_rate 0.2877 | identical_arm_rate 0.0
+0 error(s), 3 warning(s)
+No hard errors. Review the warnings before using the kill matrix as ground truth.
 ```
 
 ### 2. Fast Schema Validation
@@ -270,13 +243,13 @@ print(f"Top suspicious line index: {top_faulty_line} (score: {ochiai[top_faulty_
 
 ## 📊 Summary of Benchmark Artifacts
 
-| Subject | Test Pairs | Ground-Truth Files | Checksum File | Audit Certificate |
+| Subject | Test Pairs | Ground-Truth Files | Checksum File | Audit |
 |:---|:---:|:---|:---|:---|
-| `sqlite` | 6,000 | `~/.cache/mteval/subjects/sqlite/` | `MANIFEST.sha256` | `CERTIFICATE.json` |
-| `duckdb` | 4,000 | `~/.cache/mteval/subjects/duckdb/` | `MANIFEST.sha256` | `CERTIFICATE.json` |
-| `z3` | 3,000 | `~/.cache/mteval/subjects/z3/` | `MANIFEST.sha256` | `CERTIFICATE.json` |
-| `cvc4` | 150 | `~/.cache/mteval/subjects/cvc4/` | `MANIFEST.sha256` | `CERTIFICATE.json` |
-| `tvm` | 100 | `~/.cache/mteval/subjects/tvm/` | `MANIFEST.sha256` | `CERTIFICATE.json` |
+| `sqlite` | 6,000 | `~/.cache/mteval/subjects/sqlite/` | `MANIFEST.sha256` | `mteval dataset audit` |
+| `duckdb` | 4,000 | `~/.cache/mteval/subjects/duckdb/` | `MANIFEST.sha256` | `mteval dataset audit` |
+| `z3` | 3,000 | `~/.cache/mteval/subjects/z3/` | `MANIFEST.sha256` | `mteval dataset audit` |
+| `cvc4` | 150 | `~/.cache/mteval/subjects/cvc4/` | `MANIFEST.sha256` | `mteval dataset audit` |
+| `tvm` | 100 | `~/.cache/mteval/subjects/tvm/` | `MANIFEST.sha256` | `mteval dataset audit` |
 
 ---
 
@@ -284,5 +257,5 @@ print(f"Top suspicious line index: {top_faulty_line} (score: {ochiai[top_faulty_
 
 - **Q: `MemoryError` when auditing `sqlite` distance matrices on machines with $< 16$ GB RAM.**  
   *Resolution:* The distance audit uses memory-mapped slices (`mmap_mode="r"`). Ensure swap space is configured if loading the full $6,000 \times 6,000$ float32 matrix simultaneously.
-- **Q: Why does `mteval dataset audit` report `Missing CERTIFICATE.json`?**  
-  *Resolution:* Run the audit tool directly on the unpacked directory. Once all checks pass, the audit tool automatically stamps the `CERTIFICATE.json` file in-place.
+- **Q: Does `mteval dataset audit` write a certificate?**  
+  *Resolution:* No. It prints errors, measured warnings and metrics (use `--json report.json` to keep them). A package is usable when it has no errors; read the warnings before trusting the kill matrix. See [QUALITY_GATE.md](QUALITY_GATE.md).

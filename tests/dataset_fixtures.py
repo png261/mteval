@@ -22,3 +22,39 @@ def write_dataset(path, n_line=10, extra_meta=None):
     meta.update(extra_meta or {})
     (path / "elements_meta.json").write_text(json.dumps(meta))
     return path
+
+
+# ------------------------------------------------------------- v1 package builder
+import hashlib  # noqa: E402
+
+
+def default_mutants():
+    return [
+        {"id": 0, "mid": 0, "status": "ok", "kills": [0, 1], "crashes": [], "reached": 1},
+        {"id": 1, "mid": 1, "status": "ok", "kills": [2], "crashes": [2], "reached": 1},
+        {"id": 2, "mid": 2, "status": "ok", "kills": [], "crashes": [], "reached": 0},
+    ]
+
+
+def make_package(root, mutants=None, pairs=None, clean=None, meta_extra=None, hashes=True):
+    """A minimal valid v1-style package (3 pairs) built on the telemetry fixture."""
+    write_dataset(root)
+    pairs = pairs or [{"id": i, "mr": "m1" if i < 2 else "m2", "a": [i, 1], "b": [i, 2]} for i in range(3)]
+    meta = {"subject": "toy", "pairs": len(pairs), "toolchain": "gcc + Mull (test)",
+            "ground_truth": {"mutants": len(mutants or default_mutants()), "restricted_to_valid_pairs": True}}
+    meta.update(meta_extra or {})
+    (root / "subject_meta.json").write_text(json.dumps(meta))
+    (root / "pairs.json").write_text(json.dumps(pairs))
+    (root / "clean.json").write_text(json.dumps(clean or {str(i): {"status": "pass"} for i in range(len(pairs))}))
+    (root / "mutants_all.json").write_text(json.dumps(mutants if mutants is not None else default_mutants()))
+    if hashes:
+        write_manifest(root)
+    return root
+
+
+def write_manifest(root):
+    lines = []
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and p.name != "MANIFEST.sha256":
+            lines.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}")
+    (root / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
