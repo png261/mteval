@@ -3,19 +3,30 @@ Base interface and plugin registry for Test Adequacy Criteria.
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, Any, Type, List
+from typing import Dict, Any, Optional, Type, List
 import numpy as np
 
 from mteval.exceptions import MetricNotFoundError
+from mteval.provenance import Source
 
 METRIC_REGISTRY: Dict[str, Type["BaseAdequacyMetric"]] = {}
 
-def register_metric(name: str, category: str = "custom"):
-    """Decorator to register a new adequacy metric into the MTEval engine."""
+def register_metric(name: str, category: str = "custom", source: Optional[Source] = None):
+    """Decorator to register a new adequacy metric into the MTEval engine.
+
+    ``source`` records which paper the metric implements (see :mod:`mteval.provenance`).
+    It is optional here so that user plugins can register freely, but every metric shipped
+    in this package must declare one (enforced by tests/test_registry.py).
+    A name can only be registered once; one class may carry several names (aliases).
+    """
     def decorator(cls: Type["BaseAdequacyMetric"]):
+        if name in METRIC_REGISTRY and METRIC_REGISTRY[name] is not cls:
+            raise ValueError(f"metric '{name}' is already registered by {METRIC_REGISTRY[name].__module__}")
         METRIC_REGISTRY[name] = cls
-        cls.name = name
+        cls.name = name  # with stacked aliases the outermost decorator wins (as before)
         cls.category = category
+        if source is not None:
+            cls.source = source
         return cls
     return decorator
 
@@ -33,6 +44,7 @@ class BaseAdequacyMetric(ABC):
     """Abstract Base Class for all Test Adequacy Criteria."""
     name: str = "base"
     category: str = "base"
+    source: Optional[Source] = None
 
     @abstractmethod
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:

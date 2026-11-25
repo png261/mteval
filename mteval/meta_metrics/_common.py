@@ -15,6 +15,9 @@ def as_arrays(*arrays) -> List[np.ndarray]:
     n = len(out[0])
     if any(len(a) != n for a in out):
         raise ValueError("all inputs must have the same length")
+    if any(not np.all(np.isfinite(a)) for a in out):
+        # NaN would silently become 0.0 / "best" in several meta-metrics; make the caller drop it.
+        raise ValueError("inputs contain NaN or inf; drop non-finite suites before computing meta-metrics")
     return out
 
 
@@ -34,7 +37,11 @@ def a12(x: np.ndarray, y: np.ndarray) -> float:
 
 # ---------------------------------------------------- 2. confounder (suite size) control
 def partial_corr(r_xy: float, r_xz: float, r_yz: float) -> float:
-    denom = math.sqrt(max(1e-12, (1.0 - r_xz ** 2) * (1.0 - r_yz ** 2)))
+    """Partial correlation r_xy.z = (r_xy - r_xz r_yz) / sqrt((1 - r_xz^2)(1 - r_yz^2)).
+    Undefined (returned as 0.0) when z is (numerically) collinear with x or y."""
+    if abs(r_xz) >= 1.0 - 1e-9 or abs(r_yz) >= 1.0 - 1e-9:
+        return 0.0
+    denom = math.sqrt((1.0 - r_xz ** 2) * (1.0 - r_yz ** 2))
     return float(np.clip((r_xy - r_xz * r_yz) / denom, -1.0, 1.0))
 
 

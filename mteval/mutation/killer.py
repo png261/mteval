@@ -83,7 +83,7 @@ class MutantResult:
 def _run(cmd: Sequence[str], stdin: Optional[str], env: Dict[str, str], timeout: float,
          cwd: Optional[Path]) -> RunResult:
     try:
-        proc = subprocess.run(list(cmd), input=stdin, capture_output=True, text=True,
+        proc = subprocess.run(list(cmd), input=stdin, capture_output=True, text=True, errors="replace",
                               timeout=timeout, env=env, cwd=str(cwd) if cwd else None)
         return RunResult(proc.returncode, proc.stdout)
     except subprocess.TimeoutExpired:

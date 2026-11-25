@@ -25,8 +25,10 @@ def generate_table1_benchmark_census():
     cat = Catalog.load()
     subjects = cat.subjects
 
-    large_ids = ["sqlite", "duckdb", "z3", "cvc4", "tvm"]
+    # Only subjects shipped in the published release; every number comes from the catalog (generated from the packages).
+    large_ids = [sid for sid, s in subjects.items() if s.get("availability") == "v1-preview"]
     rows = []
+    tot = {"loc": 0, "pairs": 0, "mutants": 0, "killed": 0}
 
     for sid in large_ids:
         s = subjects.get(sid, {})
@@ -36,18 +38,23 @@ def generate_table1_benchmark_census():
             "lang": s.get("language", "C/C++"),
             "loc": f"{s.get('loc', 0):,}",
             "pairs": f"{s.get('num_pairs', 0):,}",
-            "mutants": f"{s.get('num_mutants', 0):,} ({s.get('num_killable_mutants', 0):,})",
+            "mutants": f"{s.get('num_mutants', 0):,} ({s.get('num_killed_mutants', 0):,})",
             "defects": str(s.get("num_real_defects", 0)),
-            "status": "CERTIFIED_GOLD"
+            "status": s.get("availability", "unknown")
         })
+        tot["loc"] += s.get("loc", 0)
+        tot["pairs"] += s.get("num_pairs", 0)
+        tot["mutants"] += s.get("num_mutants", 0)
+        tot["killed"] += s.get("num_killed_mutants", 0)
+    total_cells = (f"{tot['loc']:,}", f"{tot['pairs']:,}", f"{tot['mutants']:,} ({tot['killed']:,})")
 
     # Markdown Table
-    md = "# Table 1: MTEval Tier-1 Large Systems Benchmark Suite\n\n"
-    md += "| Subject | Domain | Language | Total LOC | Test Pairs | Mutants (Killable) | Real Defects | Quality Status |\n"
+    md = "# Table 1: MTEval v1-preview benchmark subjects (killed = MR violation, raw kill matrix)\n\n"
+    md += "| Subject | Domain | Language | Total LOC | Test Pairs | Mutants (Killed) | Real Defects | Availability |\n"
     md += "|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|\n"
     for r in rows:
         md += f"| **{r['name']}** | {r['domain']} | {r['lang']} | {r['loc']} | {r['pairs']} | {r['mutants']} | {r['defects']} | `{r['status']}` |\n"
-    md += "| **TOTAL** | — | — | **1,430,000** | **13,250** | **28,286 (3,709)** | **33** | **100% GOLD** |\n"
+    md += f"| **TOTAL** | — | — | **{total_cells[0]}** | **{total_cells[1]}** | **{total_cells[2]}** | — | — |\n"
 
     # LaTeX Table
     tex = r"""\begin{table*}[t]
@@ -57,17 +64,19 @@ def generate_table1_benchmark_census():
 \label{tab:benchmark_census}
 \begin{tabular}{llccrrrc}
 \toprule
-\textbf{Subject} & \textbf{Domain} & \textbf{Lang} & \textbf{Total LOC} & \textbf{Pairs} & \textbf{Mutants (Kill)} & \textbf{Defects} & \textbf{Status} \\
+\textbf{Subject} & \textbf{Domain} & \textbf{Lang} & \textbf{Total LOC} & \textbf{Pairs} & \textbf{Mutants (Killed)} & \textbf{Defects} & \textbf{Status} \\
 \midrule
 """
     for r in rows:
         tex += f"{r['name']} & {r['domain']} & {r['lang']} & {r['loc']} & {r['pairs']} & {r['mutants']} & {r['defects']} & \\textsc{{{r['status']}}} \\\\\n"
     tex += r"""\midrule
-\textbf{TOTAL} & — & — & \textbf{1,430,000} & \textbf{13,250} & \textbf{28,286 (3,709)} & \textbf{33} & \textbf{100\% GOLD} \\
+\textbf{TOTAL} & — & — & \textbf{TOT_LOC} & \textbf{TOT_PAIRS} & \textbf{TOT_MUT} & — & — \\
 \bottomrule
 \end{tabular}
 \end{table*}
 """
+    for key, val in (("TOT_LOC", total_cells[0]), ("TOT_PAIRS", total_cells[1]), ("TOT_MUT", total_cells[2])):
+        tex = tex.replace(key, val)
     return md, tex
 
 def generate_table2_defect4mr_patterns():
@@ -130,17 +139,12 @@ def generate_table2_defect4mr_patterns():
 
 def generate_table3_adequacy_correlation():
     """Generate Table 3: Cross-Metric Adequacy Correlation Comparison."""
-    metrics_data = [
-        {"metric": "C_stmt", "category": "Structural", "rho": "+0.5740", "tau": "+0.4316", "cpb_resilient": "No"},
-        {"metric": "C_branch", "category": "Structural", "rho": "+0.5763", "tau": "+0.4526", "cpb_resilient": "No"},
-        {"metric": "C_common", "category": "Baseline", "rho": "+0.6478", "tau": "+0.4632", "cpb_resilient": "No"},
-        {"metric": "C_diff", "category": "Metamorphic", "rho": "+0.4655", "tau": "+0.3158", "cpb_resilient": "Yes"},
-        {"metric": "C_gain", "category": "Baseline", "rho": "+0.6463", "tau": "+0.4947", "cpb_resilient": "Partial"},
-        {"metric": "C_hit_diff", "category": "Baseline", "rho": "+0.4655", "tau": "+0.3158", "cpb_resilient": "Yes"},
-        {"metric": "C_random", "category": "Control", "rho": "+0.8958", "tau": "+0.7263", "cpb_resilient": "No"},
-        {"metric": "A_comp", "category": "Composite", "rho": "+0.4414", "tau": "+0.3053", "cpb_resilient": "Yes"},
-        {"metric": "C_diff_entropy", "category": "Novel Method", "rho": "+0.5547", "tau": "+0.3858", "cpb_resilient": "Yes [★]"}
-    ]
+    # The correlation values are NOT hard-coded: they must come from the experiment scripts run on the
+    # published packages (experiments/run_*_evaluation.py). Until then the cells are n/a.
+    names = [("C_stmt", "Structural"), ("C_branch", "Structural"), ("C_common", "Baseline"), ("C_diff", "Metamorphic"),
+             ("C_gain", "Baseline"), ("C_hit_diff", "Baseline"), ("C_random", "Control"), ("A_comp", "Composite"),
+             ("C_diff_entropy", "Novel Method")]
+    metrics_data = [{"metric": n, "category": c, "rho": "n/a", "tau": "n/a", "cpb_resilient": "n/a"} for n, c in names]
 
     md = "# Table 3: Test Adequacy Criteria Correlation with Fault Detection & Mutation Score\n\n"
     md += "| Adequacy Criterion | Category | Spearman $\\rho$ | Kendall $\\tau$ | CPB Resilient (Bypasses Blindness) |\n"

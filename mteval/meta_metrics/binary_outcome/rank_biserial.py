@@ -1,6 +1,7 @@
 """Rank-biserial correlation, 2*AUC - 1, between the score and"""
 
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import WENDT72
 from mteval.meta_metrics._common import a12, as_arrays, detected_label, is_constant
 
 
@@ -18,4 +19,4 @@ def rank_biserial(scores, faults) -> float:
 
 
 register(MetaMetric("rank_biserial", "binary_outcome", lambda s, f, z: rank_biserial(s, f), True,
-    description="2*AUC-1 between score and 'detected a fault' (Just et al. 2014)"))
+    source=WENDT72, description="2*AUC-1 between score and 'detected a fault'"))

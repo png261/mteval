@@ -74,7 +74,7 @@ for s in subjects:
         sample_suite = np.arange(min(50, n_pairs))
         c_val = subj.evaluate_metric('C_diff', sample_suite)
         d_val = subj.evaluate_metric('D_dist', sample_suite)
-        print(f'{s:<15} {\"CERTIFIED_GOLD\":<15} {c_val*100:>8.2f}%            {d_val*100:>8.2f}%')
+        print(f'{s:<15} {\"loaded\":<15} {c_val*100:>8.2f}%            {d_val*100:>8.2f}%')
 print('-' * 70)
 "
 

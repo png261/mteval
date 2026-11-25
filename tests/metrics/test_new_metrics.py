@@ -248,6 +248,7 @@ def test_lazy_elements_never_fully_materialized():
               M("ED_jaccard")(), M("ED_cosine")(), M("ED_weighted")()):
         assert m.compute(idx, lazy) == pytest.approx(m.compute(idx, ref))
     lazy["mr_ids"] = ref["mr_ids"] = rng.integers(0, 3, 40)
+    lazy["source_ids"] = ref["source_ids"] = rng.integers(0, 12, 40)
     assert kmr.KMRAdequacy(k=2).compute(idx, lazy) == pytest.approx(kmr.KMRAdequacy(k=2).compute(idx, ref))
     assert cov.StatementCoverage().compute(np.array([], int), lazy) == 0.0
 
@@ -257,3 +258,13 @@ def test_old_metrics_survive_empty_suite():
     t = T(elements=np.ones((3, 2, 4), np.uint8))
     assert InformationDiversity().compute(np.array([], int), t) == 0.0
     assert CompositeAdequacy().compute(np.array([], int), t) == 0.0
+
+
+def test_kmr_beyond_one_is_undefined_without_source_ids():
+    t = T(elements=np.ones((4, 2, 3), np.uint8))
+    t["mr_ids"] = np.array(["a", "b", "a", "b"])
+    idx = np.arange(4)
+    assert not np.isnan(kmr.KMRAdequacy(k=1).compute(idx, t))
+    assert np.isnan(kmr.KMRAdequacy(k=2).compute(idx, t))   # one source per row: constant 1/k of k=1
+    t["source_ids"] = np.array([0, 0, 1, 1])
+    assert kmr.KMRAdequacy(k=2).compute(idx, t) == pytest.approx(1.0)

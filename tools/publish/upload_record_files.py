@@ -102,7 +102,7 @@ updated_desc = '''<h3>MTEval Benchmark: Multi-Scale Metamorphic Testing Adequacy
   <li><b>tvm.tar.gz</b> (3.09 MB): Apache TVM Deep Learning Tensor Compiler &mdash; 1,100 mutants, 2,500 pairs, 15 real defects.</li>
   <li><b>defect4mr_scientific.tar.gz</b> (249 KB): 49 Real Defects Benchmark across 20 scientific C/C++ libraries with two-arm Noether meta-patterns.</li>
 </ul>
-<p><b>Audit Certification:</b> 100% passed all 14/14 automated reproducibility and cryptographic SHA-256 integrity checks (CERTIFIED_GOLD).</p>
+<p><b>Audit:</b> every package ships a SHA-256 manifest; run <code>mteval dataset audit</code> to see errors, measured warnings and metrics (crash-contaminated kills, unreachable mutants). The package list and counts above must be regenerated from the packages before publishing.</p>
 '''
 
 meta_payload = {

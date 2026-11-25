@@ -21,8 +21,12 @@ def show_metrics():
     table.add_column("Metric Identifier", style="bold green")
     table.add_column("Category", style="cyan")
     table.add_column("Class", style="white")
+    table.add_column("Source", style="magenta")
+    table.add_column("Fidelity", style="yellow")
 
     for m in metrics:
         inst = get_metric(m)
-        table.add_row(m, inst.category, inst.__class__.__name__)
+        src = inst.source
+        table.add_row(m, inst.category, inst.__class__.__name__,
+                      src.short() if src else "-", src.fidelity if src else "-")
     console.print(table)

@@ -4,6 +4,7 @@ from typing import Any, Dict
 import numpy as np
 from mteval.metrics._common import GRANULARITY_KEYS
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import FU_AKMR
 from mteval.metrics.kmr._kmr import kmr_requirement_scores
 
 
@@ -32,6 +33,6 @@ class KMRAdequacy(BaseAdequacyMetric):
 for _g in GRANULARITY_KEYS:
     for _k in (1, 2, 3):
         _name = f"A_kMR{_k}_{_g}"
-        globals()[_name] = register_metric(_name, category="metamorphic_kmr")(
+        globals()[_name] = register_metric(_name, category="metamorphic_kmr", source=FU_AKMR)(
             type(_name, (KMRAdequacy,), {"k": _k, "granularity": _g, "__module__": __name__,
                                          "__doc__": f"k-MR adequacy C^k_MT, k={_k}, base={_g}"}))

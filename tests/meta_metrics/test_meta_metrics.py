@@ -152,7 +152,9 @@ def test_false_security_and_saturation():
     s = np.array([0.9, 0.95, 0.5, 0.85])
     f = np.array([0.0, 0.7, 0.0, 0.4])
     assert mm.false_security_rate(s, f, 0.8) == pytest.approx(1 / 3)
-    assert mm.false_security_rate(np.array([0.1, 0.2]), np.array([0.0, 0.0]), 0.8) == 0.0
+    # no suite reaches the threshold: undefined, not a free "perfect" 0.0
+    assert np.isnan(mm.false_security_rate(np.array([0.1, 0.2]), np.array([0.0, 0.0]), 0.8))
+    assert np.isnan(mm.saturation_rate(np.array([0.1, 0.2]), np.array([0.0, 0.0])))
     s2 = np.array([1.0, 1.0, 0.5])
     assert mm.saturation_rate(s2, np.array([1.0, 0.5, 0.2])) == pytest.approx(0.5)
 
@@ -161,7 +163,8 @@ def test_false_alarm_rate():
     s = np.array([1.0, 2.0, 3.0, 4.0])  # median 2.5 -> low = first two
     f = np.array([1.0, 0.2, 0.3, 1.0])
     assert mm.false_alarm_rate(s, f) == pytest.approx(0.5)
-    assert mm.false_alarm_rate(s, np.zeros(4)) == 0.0
+    assert np.isnan(mm.false_alarm_rate(s, np.zeros(4)))
+    assert np.isnan(mm.false_alarm_rate(np.full(4, 0.3), f))  # constant scores: no below-median suites
 
 
 def test_coefficient_of_variation():
@@ -216,7 +219,9 @@ def test_evaluate_all_rejects_length_mismatch():
 
 def test_all_meta_metrics_survive_constant_scores():
     out = mm.evaluate_all(np.full(40, 0.3), np.random.default_rng(8).random(40), np.repeat([1, 2], 20))
-    assert all(np.isfinite(v) for v in out.values())
+    # no crash; metrics undefined for constant scores report NaN instead of a fake best value
+    undefined = {"false_alarm_rate", "false_security_rate", "saturation_rate"}
+    assert out and all(np.isfinite(v) or n in undefined for n, v in out.items())
 
 
 # ------------------------------------------------------------ incremental R2 (regression view)
@@ -323,4 +328,31 @@ def test_registry_now_includes_new_meta_metrics_and_stays_finite():
     rng = np.random.default_rng(22)
     out = mm.evaluate_all(rng.random(60), (rng.random(60) < 0.4).astype(float), np.repeat([25, 50], 30))
     assert set(out) == set(mm.META_METRICS)
-    assert all(np.isfinite(v) for v in out.values())
+    # saturation_rate is undefined (NaN) when no suite reaches the 0.99 threshold
+    assert all(np.isfinite(v) for n, v in out.items() if n != "saturation_rate")
+
+
+# ------------------------------------------------------------ audit regressions
+def test_non_finite_input_is_rejected_not_scored_as_best():
+    f = np.array([0.1, 0.5, 0.2, 0.4])
+    with pytest.raises(ValueError):
+        mm.selection_regret(np.array([np.nan, 1.0, 2.0, 3.0]), f)
+    with pytest.raises(ValueError):
+        mm.kendall_tau(np.array([np.nan, 1.0, 2.0, 3.0]), f)
+
+
+def test_logistic_gain_is_nan_not_perfect_when_score_is_collinear_with_size():
+    rng = np.random.default_rng(3)
+    size = np.repeat([10.0, 20.0, 30.0, 40.0], 25)
+    faults = (rng.random(100) < 0.5).astype(float)
+    g = mm.logistic_gain(size.copy(), faults, size)  # score == size: singular design
+    assert np.isnan(g) or g < 0.05                    # was 0.668 (a failed fit counted as a perfect one)
+
+
+def test_paired_delta_tau_pvalue_is_never_exactly_zero():
+    rng = np.random.default_rng(1)
+    faults = rng.random(60)
+    good = faults + 0.05 * rng.normal(size=60)
+    bad = rng.random(60)
+    _, _, p = mm.paired_delta_tau(good, bad, faults, n_boot=200)
+    assert p > 0.0

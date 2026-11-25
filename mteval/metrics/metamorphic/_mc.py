@@ -12,6 +12,11 @@ merge multi-input sides into one arm, so here each row has exactly two arms.
 Cov() can be any criterion; the paper uses line coverage by default and also
 evaluates branch and function coverage, so all three are registered.
 
+Denominator: the paper gives none; the authors' artifact divides by gcovr's totals for `src/`, so the
+telemetry must list never-executed (count-0) elements too, otherwise the fraction is overstated.
+
+Verified against the artifact https://github.com/nus-test/metamorphic_coverage (diff_cov()), see mteval/references.py.
+
 Note: the legacy ``C_diff`` metric computes the same quantity on
 ``telemetry["elements"]``; ``MC_line`` is the granularity-aware version.
 """

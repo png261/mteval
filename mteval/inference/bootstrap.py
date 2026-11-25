@@ -19,8 +19,8 @@ def paired_bootstrap_ci(
     (scipy.stats.bootstrap). Returns (observed_diff, ci_lower, ci_upper).
     """
     diff = np.asarray(x, dtype=float) - np.asarray(y, dtype=float)
-    if diff.size == 0:
-        return 0.0, 0.0, 0.0
+    if diff.size == 0 or not np.all(np.isfinite(diff)):
+        return float("nan"), float("nan"), float("nan")
     observed = float(np.mean(diff))
     if np.ptp(diff) == 0.0:  # constant differences: the bootstrap distribution is a point
         return observed, observed, observed

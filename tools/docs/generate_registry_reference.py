@@ -20,6 +20,17 @@ def _first_line(text):
     return ""
 
 
+def _source_cells(src) -> str:
+    """Source | Fidelity | Checked-against cells for the registry tables."""
+    if src is None:
+        return "? | ? | ?"
+    cite = src.short().replace("|", "\\|")
+    if src.code:
+        cite += f" ([code]({src.code}))"
+    note = f" — {src.note}".replace("|", "\\|") if src.note else ""
+    return f"{cite}{note} | {src.fidelity} | {src.verified}"
+
+
 def render() -> str:
     warnings.simplefilter("ignore")
     from mteval.metrics import METRIC_REGISTRY
@@ -32,24 +43,24 @@ def render() -> str:
         "",
         f"## Adequacy metrics ({len(METRIC_REGISTRY)})",
         "",
-        "| Name | Category | Module | Summary |",
-        "|---|---|---|---|",
+        "| Name | Category | Module | Summary | Source | Fidelity | Checked against |",
+        "|---|---|---|---|---|---|---|",
     ]
     for name in sorted(METRIC_REGISTRY):
         cls = METRIC_REGISTRY[name]
         module = cls.__module__.replace("mteval.metrics.", "")
-        lines.append(f"| `{name}` | {cls.category} | `{module}` | {_first_line(cls.__doc__)} |")
+        lines.append(f"| `{name}` | {cls.category} | `{module}` | {_first_line(cls.__doc__)} | {_source_cells(cls.source)} |")
     lines += [
         "",
         f"## Meta-metrics ({len(META_METRICS)})",
         "",
-        "| Name | Group | Better | Needs sizes | Module | Description |",
-        "|---|---|---|---|---|---|",
+        "| Name | Group | Better | Needs sizes | Module | Description | Source | Fidelity | Checked against |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name, mm in META_METRICS.items():
         module = mm.func.__module__.replace("mteval.meta_metrics.", "")
         better = "higher" if mm.higher_is_better else "lower"
-        lines.append(f"| `{name}` | {mm.group} | {better} | {'yes' if mm.needs_sizes else 'no'} | `{module}` | {mm.description} |")
+        lines.append(f"| `{name}` | {mm.group} | {better} | {'yes' if mm.needs_sizes else 'no'} | `{module}` | {mm.description} | {_source_cells(mm.source)} |")
     return "\n".join(lines) + "\n"
 
 

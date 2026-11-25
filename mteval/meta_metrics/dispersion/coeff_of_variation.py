@@ -3,6 +3,7 @@
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import BA_CV
 from mteval.meta_metrics._common import EPS, as_arrays
 
 
@@ -19,4 +20,4 @@ def coefficient_of_variation(scores) -> float:
 
 
 register(MetaMetric("coeff_of_variation", "dispersion", lambda s, f, z: coefficient_of_variation(s), True,
-    uses_faults=False, description="sigma/mu of the scores (ignores faults)"))
+    uses_faults=False, source=BA_CV, description="sigma/mu of the scores (ignores faults)"))

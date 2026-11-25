@@ -73,7 +73,7 @@ python3 -m unittest discover tests -v
 ```
 *Expected Result:* 24 passed in ~0.03s.
 
-### Step 2: Download & Audit Benchmark Datasets (14/14 Passed, CERTIFIED_GOLD)
+### Step 2: Download & Audit Benchmark Datasets (`mteval dataset audit`: 0 errors expected, warnings reported)
 
 Reviewers have two equivalent choices for dataset acquisition:
 
@@ -135,5 +135,5 @@ This script will:
 - Fetch the authentic, official source packages from SIR UNL and upstream repos.
 - Compile `<subj>_cov` with GCC `-std=gnu89 -w` and coverage flags.
 - Execute test cases to populate `.gcda` branch/line coverage counters.
-- Generate cryptographic `MANIFEST.sha256` and stamp `CERTIFICATE.json`.
+- Generate cryptographic `MANIFEST.sha256`.
 - Repackage atomic `.tar.gz` archives into `dist/packages/`.

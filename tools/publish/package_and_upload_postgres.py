@@ -32,18 +32,17 @@ def main():
     catalog_path = base_dir / "mteval" / "data" / "catalog.json"
 
     print("=" * 80)
-    print("STEP 1: AUDITING POSTGRES DATASET QUALITY (14 CHECKS)")
+    print("STEP 1: AUDITING POSTGRES DATASET QUALITY")
     print("=" * 80)
     sys.path.insert(0, str(base_dir))
     from mteval.dataset.quality import audit_dataset
     rep = audit_dataset(subject_dir, live_exec_test=True)
-    print(f"[*] Audit Result: {rep.certified_level} ({rep.passed_checks}/{rep.total_checks} passed)")
-    for r in rep.results:
-        status_str = "PASS" if r.passed else "FAIL"
-        print(f"    [{r.check_id}] {r.name}: {status_str} - {r.details}")
+    print(f"[*] Audit: {len(rep.errors)} error(s), {len(rep.warnings)} warning(s)")
+    for f in rep.findings:
+        print(f"    [{f.check_id}] {f.level.upper()} {f.title}: {f.message}")
 
-    if not rep.passed or rep.certified_level != "CERTIFIED_GOLD":
-        print(f"[-] Quality gate failed! Level: {rep.certified_level}. Aborting packaging.")
+    if not rep.passed:
+        print("[-] Audit found hard errors. Aborting packaging.")
         sys.exit(1)
 
     print("\n" + "=" * 80)
@@ -83,7 +82,7 @@ def main():
         "mrs_count": smeta.get("n_mrs", 4),
         "mutants_count": smeta.get("n_mutants_total", 500),
         "real_defects_count": smeta.get("n_real_defects", 5),
-        "certified_level": "CERTIFIED_GOLD"
+        "audit": {"errors": len(rep.errors), "warnings": len(rep.warnings)}
     }
 
     with open(catalog_path, "w", encoding="utf-8") as f:

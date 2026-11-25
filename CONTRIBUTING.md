@@ -23,7 +23,9 @@ pytest -q
 
 1. Create `mteval/metrics/<group>/<name>.py` with one class that subclasses `BaseAdequacyMetric`.
    Put shared helpers in a `_*.py` module of the group, never in another metric's file.
-2. Decorate it with `@register_metric("NAME", category="...")`. The docstring must state the
+2. Decorate it with `@register_metric("NAME", category="...", source=...)`. `source` says where the metric comes from:
+   a `Source` from `mteval/references.py` (cite the paper, say `faithful` / `adapted` and what you compared it with,
+   preferably the authors' code) or `novel()` if it is new. The test suite fails without it. The docstring must state the
    formula and the paper it comes from (or say that it is project-defined).
 3. Import the module in the group's `__init__.py`, and export the class in `mteval/metrics/__init__.py`.
 4. Add a test under `tests/metrics/`. Prefer hand-computed expected values over re-implementations.

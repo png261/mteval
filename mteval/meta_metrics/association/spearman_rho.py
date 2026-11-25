@@ -4,6 +4,7 @@ from typing import Tuple
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import SPEARMAN
 from mteval.meta_metrics._common import as_arrays, is_constant, nan0
 
 
@@ -17,4 +18,4 @@ def spearman_rho(x, y) -> Tuple[float, float]:
 
 
 register(MetaMetric("spearman_rho", "association", lambda s, f, z: spearman_rho(s, f)[0], True,
-    description="Spearman rank correlation"))
+    source=SPEARMAN, description="Spearman rank correlation"))

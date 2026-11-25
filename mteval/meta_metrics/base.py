@@ -5,7 +5,9 @@ registers it here with :func:`register`.
 """
 
 from dataclasses import dataclass
-from typing import Callable, Dict
+from typing import Callable, Dict, Optional
+
+from mteval.provenance import Source
 
 
 @dataclass(frozen=True)
@@ -17,6 +19,7 @@ class MetaMetric:
     needs_sizes: bool = False
     uses_faults: bool = True
     description: str = ""
+    source: Optional[Source] = None  # which paper this implements (see mteval.provenance)
 
 
 META_METRICS: Dict[str, MetaMetric] = {}
