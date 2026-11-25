@@ -69,6 +69,11 @@ def _find_subject_root(extract_dir: Path, sid: str) -> Optional[Path]:
     for cand in (extract_dir / sid, extract_dir / "subjects" / sid, extract_dir):
         if _is_valid_subject_dir(cand):
             return cand
+    # Published v1 packages wrap the subject in one folder (e.g. mteval_tcas_v1/).
+    children = [c for c in extract_dir.iterdir() if c.is_dir()]
+    norm = lambda s: "".join(ch for ch in s.lower() if ch.isalnum())  # noqa: E731
+    if len(children) == 1 and norm(sid) in norm(children[0].name) and _is_valid_subject_dir(children[0]):
+        return children[0]
     return None
 
 

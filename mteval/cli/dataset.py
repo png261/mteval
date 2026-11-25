@@ -36,7 +36,12 @@ def list_subjects(
     for s in subjects:
         sid = s["id"]
         cached = is_subject_cached(sid)
-        status_str = "[green]Cached [✓][/green]" if cached else "[dim]Remote [-][/dim]"
+        if cached:
+            status_str = "[green]Cached [✓][/green]"
+        elif s.get("availability", "v1-preview") != "v1-preview":
+            status_str = "[dim]Planned (not in v1-preview)[/dim]"
+        else:
+            status_str = "[dim]Remote [-][/dim]"
         table.add_row(
             sid,
             s.get("tier", "unknown"),
