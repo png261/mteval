@@ -4,9 +4,10 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import paired_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import BA_C_DIFF
 
 
-@register_metric("C_diff", category="metamorphic")
+@register_metric("C_diff", category="metamorphic", source=BA_C_DIFF)
 class DifferentialCoverage(BaseAdequacyMetric):
     """Differential Coverage (C_diff): fraction of program elements visited by exactly one arm (source XOR follow-up) in at least one pair of the suite. Bypasses Common Path Blindness. NaN when paired data is missing."""
 

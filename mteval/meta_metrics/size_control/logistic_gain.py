@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import MCFADDEN
 from mteval.meta_metrics._common import EPS, as_arrays, detected_label, is_constant, need_sizes
 
 
@@ -45,4 +46,4 @@ def logistic_gain(scores, faults, sizes) -> float:
 
 register(MetaMetric("logistic_gain", "size_control",
     lambda s, f, z: logistic_gain(s, f, need_sizes(z)), True, needs_sizes=True,
-    description="McFadden R2 gain of the score over size, for 'detected a fault'"))
+    source=MCFADDEN, description="McFadden R2 gain of the score over size, for 'detected a fault'"))

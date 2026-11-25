@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.provenance import novel
 from mteval.meta_metrics._common import EPS, as_arrays
 
 
@@ -18,4 +19,4 @@ def false_alarm_rate(scores, faults) -> float:
 
 
 register(MetaMetric("false_alarm_rate", "diagnostic", lambda s, f, z: false_alarm_rate(s, f), False,
-    description="Below-median-score suites that reach max faults"))
+    source=novel(), description="Below-median-score suites that reach max faults"))

@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.provenance import novel
 from mteval.meta_metrics._common import EPS, as_arrays
 
 
@@ -15,4 +16,4 @@ def false_security_rate(scores, faults, threshold: float = 0.8) -> float:
 
 
 register(MetaMetric("false_security_rate", "diagnostic", lambda s, f, z: false_security_rate(s, f), False,
-    description="Suites scoring >=0.8 that catch nothing"))
+    source=novel(), description="Suites scoring >=0.8 that catch nothing"))

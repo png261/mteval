@@ -3,6 +3,7 @@
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import CHEN20_R2
 from mteval.meta_metrics._common import as_arrays, is_constant, need_sizes
 
 
@@ -34,4 +35,4 @@ def incremental_r2(scores, faults, sizes) -> float:
 
 register(MetaMetric("incremental_r2", "size_control",
     lambda s, f, z: incremental_r2(s, f, need_sizes(z)), True, needs_sizes=True,
-    description="Extra R2 of the metric over suite size alone (regression view)"))
+    source=CHEN20_R2, description="Extra R2 of the metric over suite size alone (regression view)"))

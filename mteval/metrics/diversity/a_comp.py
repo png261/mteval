@@ -3,11 +3,12 @@
 from typing import Dict, Any
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 from mteval.metrics.differential.c_diff import DifferentialCoverage
 from mteval.metrics.diversity.d_info import InformationDiversity
 
 
-@register_metric("A_comp", category="diversity")
+@register_metric("A_comp", category="diversity", source=novel())
 class CompositeAdequacy(BaseAdequacyMetric):
     """Harmonic Composite Adequacy: Balances Structural Coverage (C_diff) and Information Entropy (D_info)."""
     

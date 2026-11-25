@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.provenance import novel
 from mteval.meta_metrics._common import as_arrays
 
 
@@ -14,4 +15,4 @@ def saturation_rate(scores, faults, threshold: float = 0.99) -> float:
 
 
 register(MetaMetric("saturation_rate", "diagnostic", lambda s, f, z: saturation_rate(s, f), False,
-    description="Suites scoring >=0.99 that still miss faults"))
+    source=novel(), description="Suites scoring >=0.99 that still miss faults"))

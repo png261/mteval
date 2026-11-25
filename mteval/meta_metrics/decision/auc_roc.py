@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import HANLEY_MCNEIL
 from mteval.meta_metrics._common import a12, as_arrays, is_constant
 
 
@@ -23,4 +24,4 @@ def auc_roc(scores, faults) -> float:
 
 
 register(MetaMetric("auc_roc", "decision", lambda s, f, z: auc_roc(s, f), True,
-    description="AUC of score for spotting above-median-fault suites"))
+    source=HANLEY_MCNEIL, description="AUC of score for spotting above-median-fault suites"))

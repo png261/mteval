@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Added
+* **Provenance for every metric and meta-metric.** `register_metric(..., source=...)` and `MetaMetric(..., source=...)`
+  take a `mteval.provenance.Source` (citation, definition, `fidelity`: faithful / adapted / standard / novel, and
+  `verified`: original-code / paper / library / none). Citations live in `mteval/references.py`; `docs/REGISTRY.md` and
+  `mteval metrics` show them, and `tests/test_registry.py` rejects a registration without one. Registering a metric
+  name twice now raises.
+* Audit against the papers and the authors' code (2026-11-25): MC (Ba et al.) matches the artifact's `diff_cov()` and
+  Table 5's CV; k-MR (Fu et al.) matches the paper's Defs. 4-5; distance correlation, partial Spearman, McFadden gain,
+  Somers' D, A12 and AUC match reference libraries. Not verifiable: Cao et al. 2013 distances and the Xie et al. MR
+  diversity formula (paper unreadable / artifact incomplete); their entries say so. `C_gain`, `C_common`, `C_pair`,
+  `C_sub`, `C_random`, `C_diff_entropy`, the `ED_*`, `D_*`, `A_comp` and the diagnostic rates are this project's own.
+
+### Fixed
+* `concordance_ratio` took seconds at n ~ 200 (`scipy.stats.somersd`); it now uses tau-b and runs in ms, same values.
+* `partial_corr` returns 0.0 instead of clipped noise when the control variable is collinear with x or y.
+* Docs no longer attribute `C_gain`/`C_common`/... to Ba et al.; `C_hit_diff` is described as hit-count *differential* MC.
+
 ### Changed
 * **Dataset quality audit replaces the 14-check "CERTIFIED_GOLD" gate.** `mteval dataset audit` /
   `audit_dataset` now return a report of hard errors, measured warnings and metrics (crash-contaminated

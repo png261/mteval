@@ -4,10 +4,11 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import paired_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("cov_common", category="baseline_coverage")
-@register_metric("C_common", category="baseline_coverage")
+@register_metric("cov_common", category="baseline_coverage", source=novel())
+@register_metric("C_common", category="baseline_coverage", source=novel())
 class CommonPathMetric(BaseAdequacyMetric):
     """Common Path Coverage (cov_common / C_common): |U (Cov(t_src) ∩ Cov(t_fol))| / N_entities. NaN when paired data is missing."""
 

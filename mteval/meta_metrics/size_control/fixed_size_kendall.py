@@ -3,6 +3,7 @@
 from typing import Dict
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import IH14
 from mteval.meta_metrics._common import as_arrays, is_constant, need_sizes
 from mteval.meta_metrics.association.kendall_tau import kendall_tau
 
@@ -46,4 +47,4 @@ def fixed_size_kendall(x, y, sizes, min_group: int = 5) -> float:
 
 register(MetaMetric("fixed_size_kendall", "size_control",
     lambda s, f, z: fixed_size_kendall(s, f, need_sizes(z)), True, needs_sizes=True,
-    description="Kendall tau inside equal-size groups, averaged"))
+    source=IH14, description="Kendall tau inside equal-size groups, averaged"))

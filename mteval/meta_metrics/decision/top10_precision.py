@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.provenance import novel
 from mteval.meta_metrics._common import EPS, as_arrays
 
 
@@ -28,4 +29,4 @@ def top_k_precision(scores, faults, k_ratio: float = 0.10) -> float:
 
 
 register(MetaMetric("top10_precision", "decision", lambda s, f, z: top_k_precision(s, f, 0.10), True,
-    description="Overlap of metric top-10% and fault top-10%"))
+    source=novel(), description="Overlap of metric top-10% and fault top-10%"))

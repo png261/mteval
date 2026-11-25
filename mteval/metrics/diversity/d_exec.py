@@ -4,9 +4,10 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("D_exec", category="diversity")
+@register_metric("D_exec", category="diversity", source=novel())
 class ExecutionDiversity(BaseAdequacyMetric):
     """Execution Profile Diversity (variance of frequency hit counts across tests)."""
     

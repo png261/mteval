@@ -74,7 +74,7 @@ Standard structural coverage suffers from **Common Path Blindness**: test pairs 
 
 ### 4. Classical & Literature Baseline Criteria
 
-To benchmark novel criteria against the full spectrum of prior art (Ba et al., ISSTA 2026; Chen et al.):
+Reference points and controls. Only `C_diff` (= MC of Ba et al., ISSTA 2026) and the hit-count variant `C_hit_diff` (an option of the authors' artifact, not described in the paper text) come from the literature. `C_gain`, `C_common`, `C_pair`, `C_sub`, `C_random` and `C_diff_entropy` are defined by this project. The registry reference ([REGISTRY.md](REGISTRY.md)) lists the source and how it was verified for every metric:
 
 - **Follow-up Code Coverage Gain ($C_{\text{gain}}$ / $\text{followup\_gain}$)**:
   Measures the asymmetric code expansion unlocked specifically by the follow-up input:
@@ -84,7 +84,7 @@ To benchmark novel criteria against the full spectrum of prior art (Ba et al., I
   Measures intersection code executed simultaneously by both source and follow-up inputs:
   $$C_{\text{common}}(T) = \frac{|\bigcup_{p = (t_{\text{src}}, t_{\text{fol}}) \in T} \left(Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}})\right)|}{N_{\text{entities}}}$$
 
-- **Hit-Count Weighted Metamorphic Coverage ($C_{\text{hit\_diff}}$ / $\text{mc\_hit}$)**:
+- **Hit-Count Differential Metamorphic Coverage ($C_{\text{hit\_diff}}$ / $\text{mc\_hit}$)**:
   Measures the proportion of program entities where execution frequencies differ across arms:
   $$C_{\text{hit\_diff}}(T) = \frac{|\{e \mid \exists p=(t_{\text{src}}, t_{\text{fol}}) \in T, \text{hits}(t_{\text{src}}, e) \neq \text{hits}(t_{\text{fol}}, e)\}|}{N_{\text{entities}}}$$
 

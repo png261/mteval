@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.provenance import novel
 from mteval.meta_metrics._common import EPS, as_arrays
 
 
@@ -18,4 +19,4 @@ def selection_regret(scores, faults) -> float:
 
 
 register(MetaMetric("selection_regret", "decision", lambda s, f, z: selection_regret(s, f), False,
-    description="Fault lost by picking the max-score suite"))
+    source=novel(), description="Fault lost by picking the max-score suite"))

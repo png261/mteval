@@ -3,10 +3,11 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 from mteval.metrics.fault._mutation import detection_matrix, valid_mask
 
 
-@register_metric("FDR_pair", category="fault_detection")
+@register_metric("FDR_pair", category="fault_detection", source=novel())
 class PairFaultDetectionRate(BaseAdequacyMetric):
     """
     Pair-level fault detection rate: fraction of (pair, valid mutant) combinations in which

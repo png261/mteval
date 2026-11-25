@@ -4,9 +4,10 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import paired_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("C_diff_entropy", category="novel_hybrid")
+@register_metric("C_diff_entropy", category="novel_hybrid", source=novel())
 class DifferentialEntropyMetric(BaseAdequacyMetric):
     """
     Novel Proposed Metric: Differential Entropy Coverage (C_diff_entropy).

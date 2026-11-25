@@ -4,9 +4,10 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import paired_arms
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("C_pair", category="metamorphic")
+@register_metric("C_pair", category="metamorphic", source=novel())
 class PairCoverage(BaseAdequacyMetric):
     """Pairwise Execution Coverage (C_pair): fraction of elements covered by BOTH arms of at least one pair. NaN when paired data is missing."""
 

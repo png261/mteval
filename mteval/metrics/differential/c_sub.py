@@ -3,11 +3,12 @@
 from typing import Dict, Any
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 from mteval.metrics.differential.c_diff import DifferentialCoverage
 from mteval.metrics.differential.c_pair import PairCoverage
 
 
-@register_metric("C_sub", category="metamorphic")
+@register_metric("C_sub", category="metamorphic", source=novel())
 class SubsumptionCoverage(BaseAdequacyMetric):
     """Mean of differential coverage (C_diff) and pair coverage (C_pair).
 

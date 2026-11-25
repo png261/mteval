@@ -5,9 +5,10 @@ import numpy as np
 from scipy.spatial.distance import pdist
 from mteval.metrics._common import flatten_rows
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("D_dist", category="diversity")
+@register_metric("D_dist", category="diversity", source=novel())
 class DistanceDiversity(BaseAdequacyMetric):
     """Geometric Diversity (mean pairwise distance between test execution vectors)."""
     

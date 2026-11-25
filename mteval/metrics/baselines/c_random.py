@@ -4,10 +4,11 @@ from typing import Dict, Any
 import numpy as np
 from mteval.metrics._common import pool_size
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.provenance import novel
 
 
-@register_metric("random_baseline", category="baseline_control")
-@register_metric("C_random", category="baseline_control")
+@register_metric("random_baseline", category="baseline_control", source=novel())
+@register_metric("C_random", category="baseline_control", source=novel())
 class RandomBaselineMetric(BaseAdequacyMetric):
     """
     Random Sampling Baseline (random_baseline / C_random):

@@ -3,10 +3,11 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import AMMANN_MIN
 from mteval.metrics.fault._mutation import _suite_detection
 
 
-@register_metric("MS_mt_min", category="mutation")
+@register_metric("MS_mt_min", category="mutation", source=AMMANN_MIN)
 class MinimalMTMutationScore(BaseAdequacyMetric):
     """
     Subsumption-aware MT mutation score over the minimal mutant set [Ammann14]. Redundant

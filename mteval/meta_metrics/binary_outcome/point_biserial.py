@@ -2,6 +2,7 @@
 
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import JUST14_PB
 from mteval.meta_metrics._common import as_arrays, detected_label, is_constant, nan0
 
 
@@ -20,4 +21,4 @@ def point_biserial(scores, faults) -> float:
 
 
 register(MetaMetric("point_biserial", "binary_outcome", lambda s, f, z: point_biserial(s, f), True,
-    description="Pearson between score and 'detected a fault' (Just et al. 2014)"))
+    source=JUST14_PB, description="Pearson between score and 'detected a fault' (Just et al. 2014)"))

@@ -3,10 +3,11 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import XIE_MUT
 from mteval.metrics.diversity._mr_div import mr_diversity_matrix, mut_model
 
 
-@register_metric("MR_div", category="mr_diversity")
+@register_metric("MR_div", category="mr_diversity", source=XIE_MUT)
 class MRDiversity(BaseAdequacyMetric):
     """
     Suite-level MR diversity: mean MUT-model diversity over all pairs of distinct MRs used

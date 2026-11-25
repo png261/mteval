@@ -4,6 +4,7 @@ from typing import Tuple
 import numpy as np
 from scipy import stats
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import PEARSON
 from mteval.meta_metrics._common import as_arrays, is_constant, nan0
 
 
@@ -17,4 +18,4 @@ def pearson_r(x, y) -> Tuple[float, float]:
 
 
 register(MetaMetric("pearson_r", "association", lambda s, f, z: pearson_r(s, f)[0], True,
-    description="Pearson linear correlation"))
+    source=PEARSON, description="Pearson linear correlation"))

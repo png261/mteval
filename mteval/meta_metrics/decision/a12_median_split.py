@@ -2,6 +2,7 @@
 
 import numpy as np
 from mteval.meta_metrics.base import MetaMetric, register
+from mteval.references import VARGHA_DELANEY
 from mteval.meta_metrics._common import a12, as_arrays
 
 
@@ -19,4 +20,4 @@ def a12_median_split(scores, faults) -> float:
 
 
 register(MetaMetric("a12_median_split", "decision", lambda s, f, z: a12_median_split(s, f), True,
-    description="Vargha-Delaney A12, upper vs lower half by score"))
+    source=VARGHA_DELANEY, description="Vargha-Delaney A12, upper vs lower half by score"))

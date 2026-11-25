@@ -20,6 +20,9 @@ Registered metrics (g ∈ {line, branch, func}, k ∈ {1, 2, 3}):
     C_kMR{k}_{g} : fraction of requirements fully satisfying the criterion (K = 1)
 For other k use ``KMRAdequacy(k=..., granularity=...)`` directly.
 
+Checked against the paper text only (no original code was published). The paper evaluates statement and
+branch coverage and black-box criteria; function coverage ("func") is an extra base criterion here.
+
 Required telemetry: "mr_ids"; optional "source_ids" (required for k >= 2; for k = 1 each row is its own
 source input) and "mr_evaluated" (rows whose MR check did not run are excluded from Coop).
 """

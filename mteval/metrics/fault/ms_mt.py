@@ -3,10 +3,11 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import LIU_MS
 from mteval.metrics.fault._mutation import _suite_detection
 
 
-@register_metric("MS_mt", category="mutation")
+@register_metric("MS_mt", category="mutation", source=LIU_MS)
 class MTMutationScore(BaseAdequacyMetric):
     """
     MT-aware mutation score: fraction of valid mutants for which at least one pair of the

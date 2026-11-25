@@ -3,10 +3,11 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.references import LIU_MR_FDR
 from mteval.metrics.fault._fdr import mr_fault_detection_rates
 
 
-@register_metric("MR_FDR", category="fault_detection")
+@register_metric("MR_FDR", category="fault_detection", source=LIU_MR_FDR)
 class MRFaultDetectionRate(BaseAdequacyMetric):
     """
     Mean per-MR fault detection rate over the MRs used by the suite (each MR judged only on
