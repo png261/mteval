@@ -67,6 +67,20 @@ line in the Limitations section with its effect on the claims.
 
 Add a single gate runner (`tools/repro/check_release.py --strict`) that runs every automated check above and prints the gate table.
 
+## Phase 1 result: what the current 34 cases can support
+Measured by `experiments/run_dataset_controls.py` (output: `experiments/outputs/dataset_controls.md`, seed 0).
+- The pipeline works: truth + small noise recovers tau close to 1; shuffled truth gives tau about 0; observed overall taus match the published table.
+- The overall tau (0.18 to 0.25) is group membership: the targeted relation (T1) scores and detects more than the baseline relations (B1, B2).
+  Inside size groups the taus are 0.01 to 0.09 for every kill-matrix metric (inside-group shuffle p from 0.24 to 0.92). Only MR_div is
+  nominally significant (p 0.01 to 0.04, not corrected for 8 metrics), and its sign flips between overall (negative) and inside groups
+  (positive).
+- Power is low: a planted within-group tau of about 0.1 is detected 27% of the time and about 0.2 about 74% of the time (optimistic, units
+  treated as independent). The data cannot tell a within-group tau of 0.1 from 0.
+- Construct issue: the published truth is the mean over a suite's relations, which falls mechanically as suites grow (tau of suite size
+  against truth is -0.75). The union truth (any relation detects) is the usual meaning of "the suite finds the defect" and gives the same conclusions.
+- Consequence for the plan: more cases or more variation in suite quality (Phase 3) will change the conclusions more than polishing
+  (Phase 2). Report within-group results as the headline and the overall tau only as a group-level effect.
+
 ## Doc drift found in the audit (T0-5)
 - `docs/ARTIFACT_EVALUATION.md` still advertises "14/14 Passed GOLD" and "24/24 tests"; the audit is now errors plus warnings
   (`docs/QUALITY_GATE.md`) and the suite has 289 tests.
