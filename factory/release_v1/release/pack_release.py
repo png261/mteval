@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Build one MTEval release package (v1, 24/11/2026) from verified server data. Reads the source dirs, never writes them.
+usage: pack_release.py SUBJECT OUT_ROOT
+Ground truth is restricted to valid pairs (clean.json status == pass): kills, crashes and timedout lists of every
+mutant are intersected with the valid set. Counts before/after go to subject_meta.json."""
+import hashlib, json, os, shutil, sys
+
+H = os.path.expanduser("~")
+D = f"{H}/mc-validity/rq2/data"
+SIR_MIRROR = "https://github.com/xuexuehan/Siemens-suite/raw/4c5c26a"
+SIR_SHA = {"tcas": ("tcas_2.0.tar.gz", "09bad34cb8f25951891a398728663677498552c1185089a4f211f26a70c2dc0a"),
+           "totinfo": ("totinfo_2.0.tar.gz", "5f67edc5a04396c1690321d56a70c642c1f764199787373067c0980046aee7bd"),
+           "replace": ("replace_2.1.tar.gz", "5660c7cb090684016c44dce4a848612863aaf87e821c3d933563aef22f693557"),
+           "schedule": ("schedule_2.0.tar.gz", "aea65b16810930f6016c29ed7cafdf31b92a48cd478fc0b872aec341dd0a8c95")}
+SMT_MRS = ("YinYang semantic fusion (fusion_sat, fusion_unsat) and SAE (smtfuzz e270740 mutation.py): 3 MRs, as in the "
+           "artifact of Ba et al. (ISSTA 2026, github.com/nus-test/metamorphic_coverage @5d52863). SAE follow-ups add random "
+           "check-sat-assuming cubes, so SAE kills are false alarms by design (Ba et al. report its mutation score as N/A): "
+           "use SAE pairs for coverage and MC only")
+SUBJ = {
+    "sqlite": dict(tier="large", src=f"{D}/analysis_sqlite", kit=f"{D}/sqlite",
+                   extras=["sql", "prefix.sql", "sqlite3.c", "sample.json", "cov_meta.json"],
+                   system="SQLite, commit 0450236c (amalgamation sqlite3.c included, public domain)",
+                   mrs="SQLancer TLP (where, groupby, having, distinct, aggregate) and NoREC: 6 MRs, as in the artifact of Ba et al. (ISSTA 2026, github.com/nus-test/metamorphic_coverage @5d52863)",
+                   mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 mutants (seed 2026) from the population in mull_population.json"),
+    "duckdb": dict(tier="large", src=f"{D}/analysis_duckdb", kit=f"{D}/duckdb",
+                   extras=["sql", "sample.json", "cov_meta.json"],
+                   system="DuckDB v0.5.1 (source not included; MIT, github.com/duckdb/duckdb/releases/tag/v0.5.1)",
+                   mrs="SQLancer TLP (where, groupby, having, distinct, aggregate) and NoREC: 6 MRs, as in the artifact of Ba et al. (ISSTA 2026, github.com/nus-test/metamorphic_coverage @5d52863)",
+                   mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 mutants (seed 2026); 1,995 run, 5 hang (k1089, k1228, k1293, k1713, k1892) and are not included"),
+    "z3": dict(tier="large", src=f"{D}/analysis_z3", kit=f"{D}/z3",
+               extras=["sql", "sample.json", "cov_meta.json"],
+               system="Z3 commit 3049f57 (source not included; MIT, github.com/Z3Prover/z3)",
+               mrs=SMT_MRS,
+               mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 of 6,628 mutants (seed 2026); 380 on covered lines"),
+    "cvc4": dict(tier="large", src=f"{D}/analysis_cvc4", kit=f"{D}/cvc4",
+                 extras=["sql", "sample.json", "cov_meta.json"],
+                 system="CVC4 commit 40eac7f (github.com/CVC4/CVC4-archived; source not included)",
+                 mrs=SMT_MRS,
+                 mutants="Mull 0.34 (cxx_default), whole population of 125 mutants. libcvc4 is a shared library (as in the "
+                         "artifact Dockerfile), so Mull mutates only the cvc4 executable: all mutants are in src/main (command-line "
+                         "driver), none in the solver core. Use CVC4 for coverage and MC; its kill data is a weak ground truth"),
+    "tcas": dict(tier="small", src=f"{H}/sir_build/release/tcas", extras=[]),
+    "totinfo": dict(tier="small", src=f"{H}/sir_build/release/totinfo", extras=[]),
+    "replace": dict(tier="small", src=f"{H}/chi/mteval_release/replace_build", extras=[]),
+    "schedule": dict(tier="small", src=f"{H}/chi/mteval_release/schedule_build", extras=[]),
+}
+for s in SIR_SHA:
+    SUBJ[s].update(system=f"SIR Siemens suite {SIR_SHA[s][0]} (source and SIR inputs NOT included; fetch_sir.sh downloads them from a public mirror and checks SHA-256)",
+                   mrs="Xie, Wong, Chen, Xu, Information and Software Technology 55(5), 2013, Sec. 4.1.3 (3 MRs)",
+                   mutants="Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present")
+SUBJ["schedule"]["mrs"] += (". Deviation: MR1 and MR2 use ratio 0.999 where the paper gives 1.00. SIR schedule picks the "
+                            "process at index (int)(count*ratio+1), so 1.00 points past the end of the queue and the "
+                            "follow-up command does nothing. 482 of 6,033 pairs still violate the relation on the original "
+                            "(MR1 131, MR2 172, MR3 179), e.g. MR1 when no process is running: QUANTUM_EXPIRE does nothing but "
+                            "BLOCK + UNBLOCK revives an earlier blocked process. They are invalid in clean.json")
+
+name, OUT_ROOT = sys.argv[1], sys.argv[2]
+cfg = SUBJ[name]
+src, out = cfg["src"], os.path.join(OUT_ROOT, f"mteval_{name}_v1")
+assert not os.path.exists(out), f"{out} exists"
+os.makedirs(f"{out}/mutants")
+jl = lambda p: json.load(open(p))
+
+for f in ("clean.json", "elements.npz", "elements_meta.json", "mull_population.json"):
+    if os.path.exists(f"{src}/{f}"):
+        shutil.copy2(f"{src}/{f}", f"{out}/{f}")
+if os.path.isdir(f"{src}/fu"):
+    shutil.copytree(f"{src}/fu", f"{out}/fu")
+
+pairs = jl(f"{src}/pairs.json")
+if "kit" in cfg:  # add input paths of both sides from the kit
+    kp = {p["id"]: p for p in jl(f"{cfg['kit']}/pairs.json")}
+    for p in pairs:
+        k = kp[p["id"]]
+        assert k["name"] == p["name"] and k["mr"] == p["mr"], p
+        p["a"], p["b"] = k["a"], k["b"]
+    for e in cfg["extras"]:
+        s = f"{cfg['kit']}/{e}"
+        (shutil.copytree if os.path.isdir(s) else shutil.copy2)(s, f"{out}/{e}")
+json.dump(pairs, open(f"{out}/pairs.json", "w"))
+
+clean = jl(f"{src}/clean.json")
+# A pass pair with an empty coverage side is a measurement failure (the gcov binary hit the artifact's 5 s timeout
+# and never wrote its counters; Z3 pairs 346, 862): MC would count the whole other side. Mark it invalid.
+import numpy as np
+z = np.load(f"{out}/elements.npz")
+cov_empty = sorted(int(k) for k, v in clean.items() if v["status"] == "pass"
+                   and any(z[f"{k}_{s}_line"].size == 0 for s in "ab"))
+for k in cov_empty:
+    clean[str(k)] = {**clean[str(k)], "status": "cov_empty", "harness_status": "pass"}
+json.dump(clean, open(f"{out}/clean.json", "w"))
+valid = {int(k) for k, v in clean.items() if v["status"] == "pass"}
+stat = dict(mutants=0, killed_before=0, killed_after=0, crashed_after=0, kill_cells_removed=0, mutants_changed=0)
+recs = []
+for fn in sorted(os.listdir(f"{src}/mutants")):
+    m = jl(f"{src}/mutants/{fn}")
+    stat["mutants"] += 1
+    stat["killed_before"] += bool(m.get("kills"))
+    changed = False
+    for key in ("kills", "crashes", "timedout"):
+        v = m.get(key)
+        if isinstance(v, list):
+            keep = sorted(x for x in v if x in valid)
+            if len(keep) != len(v):
+                changed = True
+                if key == "kills":
+                    stat["kill_cells_removed"] += len(v) - len(keep)
+            m[key] = keep
+    stat["mutants_changed"] += changed
+    stat["killed_after"] += bool(m.get("kills"))
+    stat["crashed_after"] += bool(m.get("crashes"))
+    json.dump(m, open(f"{out}/mutants/{fn}", "w"))
+    recs.append(m)
+json.dump(recs, open(f"{out}/mutants_all.json", "w"))
+
+mrs = sorted({p["mr"] for p in pairs})
+meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)", "system": cfg["system"],
+        "mrs": cfg["mrs"], "mr_labels": mrs, "mutants": cfg["mutants"],
+        "pairs": len(pairs), "valid_pairs": len(valid), "invalid_pairs": len(pairs) - len(valid),
+        "cov_empty_pairs": {"ids": cov_empty, "note": "harness pass, but one side has no coverage (gcov binary hit the "
+                            "5 s timeout); status cov_empty in clean.json, excluded from valid pairs"},
+        "fields": {"reached": "number of pairs (valid or not) whose a or b side executes the mutated line, as run by "
+                              "the mutant runner; kills, crashes and timedout list valid pairs only"},
+        "ground_truth": {"kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+                         "restricted_to_valid_pairs": True, **stat},
+        "toolchain": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"}
+json.dump(meta, open(f"{out}/subject_meta.json", "w"), indent=1)
+
+if name in SIR_SHA:
+    tar, sha = SIR_SHA[name]
+    open(f"{out}/fetch_sir.sh", "w").write(f"""#!/bin/sh
+# Downloads the SIR package for {name} from a public mirror and checks SHA-256. SIR objects are not redistributed here.
+# Pairs reference SIR inputs as "inputs:<path>" (relative to sir/<program>/inputs/ after this script runs) and our
+# follow-up inputs as "fu:<name>" (fu/ in this package). tcas pairs carry their arguments inline.
+set -e
+curl -fsSL -o {tar} {SIR_MIRROR}/{tar}
+echo "{sha}  {tar}" | sha256sum -c -
+mkdir -p sir && tar -xzf {tar} -C sir
+""")
+    os.chmod(f"{out}/fetch_sir.sh", 0o755)
+
+# MANIFEST last
+lines = []
+for dp, dn, fns in os.walk(out):
+    dn.sort()
+    for f in sorted(fns):
+        p = os.path.join(dp, f)
+        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        lines.append(f"{h}  {os.path.relpath(p, out)}")
+open(f"{out}/MANIFEST.sha256", "w").write("\n".join(lines) + "\n")
+print(json.dumps({"subject": name, "files": len(lines), **stat, "valid_pairs": len(valid), "pairs": len(pairs)}))
