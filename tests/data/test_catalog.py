@@ -3,9 +3,7 @@ Unit tests for Catalog registry and atomic package management.
 """
 
 import unittest
-from pathlib import Path
 from mteval.data_loader.catalog import Catalog
-from mteval.data_loader.cache import get_subject_dir, is_subject_cached
 import json
 
 class TestCatalog(unittest.TestCase):
