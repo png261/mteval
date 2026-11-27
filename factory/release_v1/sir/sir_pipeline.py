@@ -212,8 +212,8 @@ def faults():
     if seeds:
         vers = [(m, SRC, [f"-D{m}"]) for m in re.findall(r"#define\s+(\w+)", open(seeds).read())]
     else:
-        vers = [(v, os.path.join("/vers", v), []) for v in sorted(os.listdir("/vers"), key=lambda v: int(v[1:]))
-                if re.fullmatch(r"v\d+", v)]
+        vers = [(v, os.path.join("/vers", v), []) for v in sorted((v for v in os.listdir("/vers") if re.fullmatch(r"v\d+", v)),
+                                                                   key=lambda v: int(v[1:]))]  # versions.orig also holds CONTENTS=ORIG
     for name, src, defs in [("orig", SRC, [])] + vers:
         f = os.path.join(fd, f"{name}.json")
         if os.path.exists(f):
