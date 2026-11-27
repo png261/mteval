@@ -113,8 +113,10 @@ DEVIATIONS = {
              "MC differs from Table 4 of Ba et al.; their CVC4 test pool is not published"],
     "duckdb": ["the test pool was regenerated (one random SQLancer database, no fixed seed); line coverage is "
                "above Table 4 of Ba et al. for every suite. Two pools from new seeds (27/11/2026) gave 27.2 % and 24.3 % "
-               "line for suite 1 against 20.0-21.8 % in Ba et al., so the seed does not explain the gap; its cause is "
-               "not known"],
+               "line for suite 1 against 20.0-21.8 % in Ba et al., so the seed does not explain the gap. The pool is "
+               "generated with the artifact's SQLancer commit, patch and options, coverage counts src/ only as in the "
+               "artifact's gcovr.cfg, and an independent rebuild on another machine gives the same suite-1 line coverage "
+               "for all 6 MRs; the remaining difference is the test pool, which Ba et al. do not publish"],
 }
 LIMITATIONS = ["no equivalent-mutant filter has run (mutant field `equivalent` is null)",
                "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills "
