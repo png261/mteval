@@ -1,0 +1,3 @@
+host localhost.localdomain  finished 2026-11-27T21:28:04+07:00  cores 9 12  image sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3
+printtokens: rc=0 mutants 158/158 complete=yes
+printtokens2: rc=1 mutants 0/157 complete=no

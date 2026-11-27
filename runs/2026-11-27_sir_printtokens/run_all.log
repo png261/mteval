@@ -1,0 +1,22 @@
+2026-11-27 06:43:33 loading new dc_sqlite image
+Loaded image: dc_sqlite:latest
+2026-11-27 06:43:47 ERROR: image dc_sqlite is sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3, expected sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175: remove it (docker rmi dc_sqlite) and re-run
+EXIT=1
+2026-11-27 06:45:14 NOTE: Docker 29 (containerd store) reports manifest digest 04d2... for this image; its manifest points to config 113fd... (verified). Running run_all_docker29.sh = run_all.sh with only the ID check widened.
+2026-11-27 06:45:14 unpacking printtokens
+2026-11-27 06:45:15 unpacking printtokens2
+2026-11-27 06:45:15 start printtokens on core 9 (log: work/sir_build/logs/printtokens.txt)
+2026-11-27 06:45:15 start printtokens2 on core 11 (log: work/sir_build/logs/printtokens2.txt)
+2026-11-27 18:17:58 NOTE: previous run interrupted by Ctrl+C at 06:51:34 (cov ~50%); resuming in tmux session trang_sir_ptok
+2026-11-27 18:17:58 start printtokens on core 9 (log: work/sir_build/logs/printtokens.txt)
+2026-11-27 18:17:58 start printtokens2 on core 11 (log: work/sir_build/logs/printtokens2.txt)
+2026-11-27 18:18:25 NOTE: core 11 is used by chi-levelB-cvc4 (cpuset 10,11); restarting with CORES="9 12"
+2026-11-27 18:18:25 start printtokens on core 9 (log: work/sir_build/logs/printtokens.txt)
+2026-11-27 18:18:25 start printtokens2 on core 12 (log: work/sir_build/logs/printtokens2.txt)
+2026-11-27 21:28:04 end printtokens rc=0
+2026-11-27 21:28:04 end printtokens2 rc=1
+host localhost.localdomain  finished 2026-11-27T21:28:04+07:00  cores 9 12  image sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3
+printtokens: rc=0 mutants 158/158 complete=yes
+printtokens2: rc=1 mutants 0/157 complete=no
+2026-11-27 21:28:05 NOT COMPLETE: see output/SUMMARY.txt and the logs; re-run the same command to resume
+EXIT=1
