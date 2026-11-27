@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Convert an MTEval v1 preview package (output of pack_release.py) to package schema v1 (docs/PACKAGE_SCHEMA_v1.md).
+
+Reads SRC (never writes it) and writes OUT, a new directory. Data files are copied unchanged, except:
+  pairs.json        one input encoding for every subject: {"argv": [...], "stdin": path|null, "file": path|null},
+                    paths rooted at {pkg} (shipped), {inputs} or {files} (downloaded by fetch_inputs.sh)
+  subject_meta.json the old fields kept, the structured fields of the schema added
+  mutants           field "equivalent": null added (no equivalent-mutant filter has run)
+and adds mr_spec.json, population.json, expected_metrics.json, README.md and a new MANIFEST.sha256.
+Not done here (needs a rerun): outputs.jsonl, per-side times in clean.json.
+
+usage: to_schema_v1.py SRC OUT        (then: to_schema_v1.py --check OUT)"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+
+import numpy as np
+
+SCHEMA = "mteval-package/1"
+IMG = {"sqlite": "sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175",
+       "duckdb": "sha256:fd9dd35e8656f477bfb8d6a7745f4662fcd5f36fc534414bd42f1cc4b15803c0",
+       "z3": "sha256:1750525f96343c57547225b8fbf53d1a89671cb20ba23eb2ae4f5a17820ccb19",
+       "cvc4": "sha256:a40034c4f76981958868318f5b70a9aa4876c328d0f6554c485d6da45fbfbf99"}
+SIR_IMG = IMG["sqlite"]  # every SIR run used dc_sqlite
+BA = "Ba et al., ISSTA 2026, artifact github.com/nus-test/metamorphic_coverage @5d52863"
+TLP = "Rigger and Su, OOPSLA 2020 (TLP)"
+XIE = "Xie, Wong, Chen, Xu, IST 55(5) 2013, Sec. 4.1"
+DBMS_MRS = {
+    "where": (TLP, "WHERE partitioning: Q equals the union of Q WHERE p, Q WHERE NOT p, Q WHERE p IS NULL", "tlp_union"),
+    "groupby": (TLP, "GROUP BY partitioning of Q, compared as sets", "tlp_groupby"),
+    "having": (TLP, "HAVING partitioning of an aggregate query", "tlp_union"),
+    "distinct": (TLP, "DISTINCT partitioning, compared as sets", "tlp_distinct"),
+    "aggregate": (TLP, "aggregate partitioning: the aggregate of Q equals the combination of the partial aggregates",
+                  "tlp_aggregate"),
+    "norec": ("Rigger and Su, ESEC/FSE 2020 (NoREC)",
+              "SELECT COUNT(*) ... WHERE p equals SUM((p) IS TRUE) over the unoptimized query", "norec_count"),
+}
+SMT_MRS = {
+    "fusion_sat": ("Winterer, Zhang, Su, PLDI 2020 (YinYang)",
+                   "semantic fusion of two satisfiable seeds; side a runs the seeds, side b the fused formula",
+                   "sat_consistent"),
+    "fusion_unsat": ("Winterer, Zhang, Su, PLDI 2020 (YinYang)",
+                     "semantic fusion of two unsatisfiable seeds; side a runs the seeds, side b the fused formula",
+                     "sat_consistent"),
+    "sae": ("smtfuzz e270740 mutation.py (SAE)", "side b adds random check-sat-assuming cubes to side a; most pairs "
+            "violate the relation on the original solver, so SAE pairs are for coverage and MC only", "sat_consistent"),
+}
+SIR_MRS = {
+    "tcas": ["modify Own_Tracked_Alt and Other_Tracked_Alt keeping the advisory conditions",
+             "modify Up_Separation and Down_Separation keeping the advisory conditions",
+             "modify Alt_Layer_Value keeping the advisory conditions"],
+    "totinfo": ["duplicate the whole input file", "duplicate one table", "scale every value of one table by k"],
+    "replace": ["extend or permute a bracketed sub-expression", "bracket simple characters",
+                "replace an escape character by its bracketed form"],
+    "schedule": ["QUANTUM_EXPIRE (5) replaced by BLOCK (3) + UNBLOCK (4 r)",
+                 "NEW_JOB with priority i+1 replaced by NEW_JOB i + UPGRADE_PRIO (2 i r)",
+                 "in a segment of commands 1..5, drop every 3/4 and add k = m - n BLOCKs or -k UNBLOCKs"],
+    "printtokens": ["change lower case into upper case", "delete comments", "insert comments"],
+    "grep": None,  # from grep_gen.py: below
+}
+SIR_MRS["schedule2"] = SIR_MRS["schedule"]
+SIR_MRS["printtokens2"] = SIR_MRS["printtokens"]
+GREP_MRS = {
+    "xie_mr1": (XIE + ".1", "completely decompose a bracket: [a-c] -> (a|b|c)"),
+    "xie_mr2": (XIE + ".1", "split a bracket into two: [abcdef] -> ([ab]|[c-f])"),
+    "xie_mr3": (XIE + ".1", "bracket simple characters: abc -> [a][b][c]"),
+    "cao_mr1": ("Cao, Zhou, Chen, QSIC 2013, grep MR1", "range -> enumeration: [0-9] -> [0123456789]"),
+    "cao_mr3": ("Cao, Zhou, Chen, QSIC 2013, grep MR3", "range <-> predefined class: [0-9] -> [[:digit:]]"),
+    "cao_mr6": ("Cao, Zhou, Chen, QSIC 2013, grep MR6", "predefined class -> enumeration: [[:digit:]] -> [0123456789]"),
+}
+SIR_RUNTIME = {"side_timeout_s": 2, "max_timeouts_per_mutant": 50, "container_memory": "2g", "cores_per_run": 1,
+               "stdout_cap": "none (16 MB for runs started after 27/11/2026 06:15, see deviations)",
+               "pair_generation_seed": 20261124, "suite_split": "seeded shuffle 'suite:<subject>:<mr>'",
+               "server_cpu": "see README of the repo (factory/release_v1)"}
+LARGE_RUNTIME_SMT = {"solver_timeout_s": 5, "mutant_sample_seed": 2026, "mutant_sample_size": 2000,
+                     "suite_split": "artifact sampling_testcase.py (10 x 100)"}
+LARGE_RUNTIME_DBMS = {"side_timeout_s": 600, "mutant_sample_seed": 2026, "mutant_sample_size": 2000,
+                      "suite_split": "artifact sampling_testcase.py (10 x 100)",
+                      "pool": "SQLancer e3fbde0d, one generated database, 100,000 queries, no fixed seed"}
+SUBJ = {
+    "sqlite": dict(name="SQLite", version="0450236c6cb12447678f1f0442934aceae0d7421",
+                   url="https://github.com/sqlite/sqlite/tree/0450236c6cb12447678f1f0442934aceae0d7421",
+                   license="blessing (public domain)", runtime=LARGE_RUNTIME_DBMS),
+    "duckdb": dict(name="DuckDB", version="v0.5.1", url="https://github.com/duckdb/duckdb/releases/tag/v0.5.1",
+                   license="MIT", runtime=LARGE_RUNTIME_DBMS),
+    "z3": dict(name="Z3", version="3049f57", url="https://github.com/Z3Prover/z3/tree/3049f57", license="MIT",
+               runtime=LARGE_RUNTIME_SMT),
+    "cvc4": dict(name="CVC4", version="40eac7f", url="https://github.com/CVC4/CVC4-archived/tree/40eac7f",
+                 license="BSD-3-Clause (CVC4 modified BSD)", runtime=LARGE_RUNTIME_SMT),
+    "tcas": dict(name="tcas", version="SIR 2.0"), "totinfo": dict(name="tot_info", version="SIR 2.0"),
+    "replace": dict(name="replace", version="SIR 2.1"), "schedule": dict(name="schedule", version="SIR 2.0"),
+    "schedule2": dict(name="schedule2", version="SIR 2.0"), "printtokens": dict(name="print_tokens", version="SIR 2.0"),
+    "printtokens2": dict(name="print_tokens2", version="SIR 2.0"),
+    "grep": dict(name="grep", version="SIR grep v5 (GNU grep 2.4.2)",
+                 url="https://github.com/psuplus/CtChecker/tree/b4bcaea/ResearchTests/SIR/grep",
+                 license="GPL-2.0-or-later (not redistributed)"),
+}
+for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "printtokens", "printtokens2"):
+    SUBJ[s].update(url="https://github.com/xuexuehan/Siemens-suite/tree/4c5c26a",
+                   license="SIR terms of use (not redistributed)")
+DEVIATIONS = {
+    "schedule": ["MR1 and MR2 use ratio 0.999 where Xie et al. give 1.00 (1.00 points past the end of the queue in SIR "
+                 "schedule, so the follow-up command did nothing)"],
+    "grep": ["stdout of each run is capped at 16 MB (over the cap = crash) for the mutants run after 27/11/2026 06:15; "
+             "the first 1,564 mutants ran with stdout read into memory, which differs only for sides writing more "
+             "than 16 MB", "pairs use grep v5 (2.4.2), not the grep 1.2 of Xie et al."],
+    "z3": ["pairs whose gcov run hit the 5 s timeout have an empty coverage side and are marked cov_empty",
+           "line coverage, MC and mutation score differ from Table 4 of Ba et al.; their Z3 test pool is not published"],
+    "cvc4": ["libcvc4 is a shared library in the artifact Dockerfile, so Mull mutates only the cvc4 driver",
+             "MC differs from Table 4 of Ba et al.; their CVC4 test pool is not published"],
+    "duckdb": ["the test pool was regenerated (one random SQLancer database, no fixed seed); line coverage is "
+               "3-4.5 points above Table 4 of Ba et al."],
+}
+LIMITATIONS = ["no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+               "outputs.jsonl and per-side times are not included yet (need a rerun of the clean phase)"]
+
+
+def jl(p):
+    with open(p) as f:
+        return json.load(f)
+
+
+def jd(o, p, indent=None):
+    with open(p, "w") as f:
+        json.dump(o, f, indent=indent)
+
+
+def side_input(x, large):
+    """One encoding: {"argv", "stdin", "file"}."""
+    if large:  # "sql/..." path of the SQL / SMT / TVM file the harness runs
+        return {"argv": [], "stdin": None, "file": "{pkg}/" + x}
+    if isinstance(x, list):  # tcas: arguments only
+        return {"argv": [str(v) for v in x], "stdin": None, "file": None}
+    st = x.get("stdin")
+    if st:
+        kind, rel = st.split(":", 1)
+        st = ("{inputs}/" if kind == "inputs" else "{pkg}/fu/") + rel
+    argv = [a.replace("@F/", "{files}/") for a in x["args"]]
+    return {"argv": argv, "stdin": st, "file": None}
+
+
+def suite_metrics(pids, z, n):
+    cov = {k: set() for k in ("line", "branch", "func")}
+    mc = set()
+    for p in pids:
+        a, b = (set(z[f"{p}_{s}_line"].tolist()) for s in "ab")
+        mc |= a ^ b
+        for k in cov:
+            for s in "ab":
+                cov[k].update(z[f"{p}_{s}_{k}"].tolist())
+    return {"line": len(cov["line"]) / n["line"], "branch": len(cov["branch"]) / max(n["branch"], 1),
+            "func": len(cov["func"]) / max(n["func"], 1), "mc_line": len(mc) / n["line"]}
+
+
+def convert(src, out):
+    name = re.sub(r"^mteval_|_v1$", "", os.path.basename(src.rstrip("/")))
+    assert name in SUBJ, name
+    assert not os.path.exists(out), f"{out} exists"
+    large = name in IMG
+    shutil.copytree(src, out)
+    os.remove(f"{out}/MANIFEST.sha256")
+    # pairs: one input encoding
+    pairs = jl(f"{src}/pairs.json")
+    for p in pairs:
+        p["a"], p["b"] = side_input(p["a"], large), side_input(p["b"], large)
+    jd(pairs, f"{out}/pairs.json")
+    # mutants: equivalent = null
+    recs = jl(f"{src}/mutants_all.json")
+    for m in recs:
+        m["equivalent"] = None
+        jd(m, f"{out}/mutants/m{m['mid']}.json")
+    jd(recs, f"{out}/mutants_all.json")
+    # population.json
+    if os.path.exists(f"{src}/mull_population.json"):  # large tier: population count + sample
+        pop, smp = jl(f"{src}/mull_population.json"), jl(f"{src}/sample.json")
+        population = {"population": pop["population"], "run_set": {
+            "rule": "uniform sample" if pop["exported"] < pop["population"] else "all",
+            "seed": smp.get("seed"), "size": len(recs), "mids": sorted(m["mid"] for m in recs)}}
+        os.remove(f"{out}/mull_population.json")
+        os.remove(f"{out}/sample.json")
+    elif os.path.exists(f"{src}/sample.json"):  # grep: every mutant on a covered line
+        smp = jl(f"{src}/sample.json")
+        population = {"population": smp["population"], "run_set": {
+            "rule": "all mutants on lines the pairs cover", "seed": smp["seed"], "size": len(recs),
+            "mids": sorted(m["mid"] for m in recs)}}
+        os.remove(f"{out}/sample.json")
+    else:
+        population = {"population": len(recs), "run_set": {"rule": "all", "size": len(recs),
+                                                           "mids": sorted(m["mid"] for m in recs)}}
+    population["mull"] = "Mull 0.34.2 (LLVM 15)"
+    jd(population, f"{out}/population.json", 1)
+    # mr_spec.json
+    mrs = sorted({p["mr"] for p in pairs})
+    rel = {p["mr"]: p.get("rel") for p in pairs}
+    spec = []
+    for i, mr in enumerate(mrs):
+        if name in ("sqlite", "duckdb"):
+            src_paper, desc, relation = DBMS_MRS[mr]
+            checker = f"scripts/mull_harness_{name}.sh of {BA}"
+        elif name in ("z3", "cvc4"):
+            src_paper, desc, relation = SMT_MRS[mr]
+            checker = f"scripts/mull_harness_{name}.sh of {BA}"
+        elif name == "grep":
+            (src_paper, desc), relation, checker = GREP_MRS[mr], rel[mr], "sir_rel.check (factory/release_v1/sir)"
+        else:
+            src_paper, desc = XIE + ".3", SIR_MRS[name][int(mr[-1]) - 1]
+            relation, checker = rel[mr], "sir_rel.check (factory/release_v1/sir)"
+        spec.append({"id": mr, "source": src_paper, "description": desc, "relation": relation, "checker": checker})
+    jd(spec, f"{out}/mr_spec.json", 1)
+    # expected_metrics.json
+    z = np.load(f"{src}/elements.npz")
+    em = jl(f"{src}/elements_meta.json")
+    n = {"line": em["n_line"], "branch": em["n_branch"], "func": em["n_func"]}
+    valid = {int(k) for k, v in jl(f"{src}/clean.json").items() if v["status"] == "pass"}
+    rows = []
+    for mr in mrs:
+        for s in range(1, 11):
+            pids = [p["id"] for p in pairs if p["mr"] == mr and p.get("suite") == s and p["id"] in valid]
+            if not pids:
+                continue
+            ids = set(pids)
+            r = {"mr": mr, "suite": s, "valid_pairs": len(pids), **suite_metrics(pids, z, n),
+                 "killed": sum(1 for m in recs if ids & set(m.get("kills", []))),
+                 "crashed": sum(1 for m in recs if ids & set(m.get("crashes", [])))}
+            r["ms"] = r["killed"] / len(recs)
+            rows.append(r)
+    jd({"formulas": {"line": "|union of covered lines of both sides over the suite| / n_line",
+                     "branch": "same with branches / n_branch", "func": "same with functions / n_func",
+                     "mc_line": "|union over the suite of (lines of side a XOR lines of side b)| / n_line",
+                     "ms": "mutants of the run set killed by at least one valid pair of the suite / size of the run set",
+                     "pairs": "valid pairs only (clean.json status pass)"},
+        "n": n, "rows": rows}, f"{out}/expected_metrics.json", 1)
+    # subject_meta.json: old fields kept, schema fields added
+    meta = jl(f"{src}/subject_meta.json")
+    cfg = SUBJ[name]
+    meta.update({
+        "schema_version": SCHEMA,
+        "package_version": "1.1.0" if os.path.isdir(f"{src}/faults") else "1.0.1",
+        "requires": "mteval >= 0.6 (reader of mteval-package/1)",
+        "name": cfg["name"],
+        "system": {"name": cfg["name"], "version": cfg["version"], "source_url": cfg["url"], "license": cfg["license"],
+                   "text": meta.get("system")},
+        "mrs": mrs, "mrs_text": meta.get("mrs"),
+        "toolchain": {"image": IMG.get(name, SIR_IMG), "coverage": "gcc 11.4 -O0 --coverage + gcovr 6.0",
+                      "mutants": "clang-15 + Mull 0.34.2 mull-ir-frontend-15 / mull-runner-15",
+                      "seeded_faults": "clang-15 -O0" if os.path.isdir(f"{src}/faults") else None,
+                      "text": meta.get("toolchain")},
+        "runtime": cfg.get("runtime", SIR_RUNTIME),
+        "counts": {"pairs": meta["pairs"], "valid_pairs": meta["valid_pairs"], "invalid_pairs": meta["invalid_pairs"],
+                   "mutants_population": population["population"], "mutants_run": len(recs)},
+        "deviations": DEVIATIONS.get(name, []),
+        "limitations": LIMITATIONS,
+        "data_license": "proposed CC-BY-4.0 (pending team decision)",
+    })
+    if name == "grep":
+        meta["runtime"] = {**SIR_RUNTIME, "container_memory": "3g", "pair_generation_seed": 20261124}
+    if name == "tcas":
+        meta["runtime"] = {**SIR_RUNTIME, "side_timeout_s": 5}
+    jd(meta, f"{out}/subject_meta.json", 1)
+    # fetch script: one name
+    for old in ("fetch_sir.sh", "fetch_grep_inputs.sh"):
+        if os.path.exists(f"{out}/{old}"):
+            txt = open(f"{out}/{old}").read().replace("files.sha256", "inputs.sha256")
+            os.remove(f"{out}/{old}")
+            with open(f"{out}/fetch_inputs.sh", "w") as f:
+                f.write(txt)
+            os.chmod(f"{out}/fetch_inputs.sh", 0o755)
+    if os.path.exists(f"{out}/files.sha256"):
+        os.replace(f"{out}/files.sha256", f"{out}/inputs.sha256")
+    write_readme(out, name, meta, spec, large)
+    write_manifest(out)
+    return name
+
+
+def write_readme(out, name, meta, spec, large):
+    roots = ["`{pkg}`: this directory"]
+    if os.path.exists(f"{out}/fetch_inputs.sh"):
+        roots.append("`{inputs}`: `sir/<program>/inputs/` after `sh fetch_inputs.sh`" if name != "grep"
+                     else "`{files}`: `files/` after `sh fetch_inputs.sh`")
+    opt = [f for f in ("faults", "realbugs.json", "fetch_inputs.sh") if os.path.exists(f"{out}/{f}")]
+    lines = [
+        f"# MTEval {meta['name']} (package {meta['package_version']}, {SCHEMA})", "",
+        f"System: {meta['system']['name']} {meta['system']['version']} ({meta['system']['source_url']}), "
+        f"license {meta['system']['license']}. Data license: {meta['data_license']}.", "",
+        f"{meta['counts']['pairs']} metamorphic test pairs ({meta['counts']['valid_pairs']} valid), "
+        f"{meta['counts']['mutants_run']} mutants run out of {meta['counts']['mutants_population']}.", "",
+        "## Files", "",
+        "| File | Content |", "|---|---|",
+        "| `pairs.json` | pairs: `id`, `mr`, `suite` (1-10 original suites, 0 other), `a` / `b` inputs "
+        "(`argv`, `stdin`, `file`) |",
+        "| `clean.json` | `status` per pair on the original program; only `pass` pairs are valid |",
+        "| `elements.npz` | `<id>_<a|b>_line`, `_hits` (floor(log2 count)), `_branch`, `_func`: covered element indices |",
+        "| `elements_meta.json` | `n_line` (denominator), `lines` (`file:line` of each index) |",
+        "| `mutants_all.json`, `mutants/` | per mutant: `kills`, `crashes`, `timedout` (valid pair ids), `reached` |",
+        "| `population.json` | how the mutants that were run were chosen |",
+        "| `mr_spec.json` | the MRs and their output relations |",
+        "| `expected_metrics.json` | reference values per MR and suite; a reader must reproduce them |",
+        "| `subject_meta.json` | provenance, toolchain, runtime parameters, deviations |",
+        "| `MANIFEST.sha256` | `sha256sum -c MANIFEST.sha256` checks every file |", "",
+        "Optional here: " + (", ".join(f"`{f}`" for f in opt) if opt else "none") + ".", "",
+        "Input paths start with a root: " + "; ".join(roots) + ".", "",
+        "## MRs", "", *[f"* `{m['id']}` ({m['source']}): {m['description']}; relation `{m['relation']}`" for m in spec], "",
+        "## Load", "", "```python", "import json, numpy as np",
+        "pairs = json.load(open('pairs.json'))", "z = np.load('elements.npz')",
+        "valid = {int(k) for k, v in json.load(open('clean.json')).items() if v['status'] == 'pass'}",
+        "lines_a = z[f\"{pairs[0]['id']}_a_line\"]", "```", "",
+        "## Deviations and limitations", "", *[f"* {d}" for d in meta["deviations"] + meta["limitations"]], "",
+        "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in "
+        "`subject_meta.json` (`runtime`).", ""]
+    with open(f"{out}/README.md", "w") as f:
+        f.write("\n".join(lines))
+
+
+def write_manifest(out):
+    rows = []
+    for dp, dn, fns in os.walk(out):
+        dn.sort()
+        for fn in sorted(fns):
+            if fn == "MANIFEST.sha256" and dp == out:
+                continue
+            p = os.path.join(dp, fn)
+            with open(p, "rb") as f:
+                rows.append(f"{hashlib.sha256(f.read()).hexdigest()}  {os.path.relpath(p, out)}")
+    with open(f"{out}/MANIFEST.sha256", "w") as f:
+        f.write("\n".join(rows) + "\n")
+
+
+def check(out):
+    """Invariants of the schema; raises AssertionError on the first violation."""
+    req = ["README.md", "subject_meta.json", "mr_spec.json", "pairs.json", "clean.json", "elements.npz",
+           "elements_meta.json", "mutants_all.json", "population.json", "expected_metrics.json", "MANIFEST.sha256"]
+    for f in req:
+        assert os.path.exists(f"{out}/{f}"), f"missing {f}"
+    meta, pairs, clean = jl(f"{out}/subject_meta.json"), jl(f"{out}/pairs.json"), jl(f"{out}/clean.json")
+    assert meta["schema_version"] == SCHEMA
+    assert [p["id"] for p in pairs] == list(range(len(pairs))), "pair ids not 0..n-1"
+    assert set(clean) == {str(p["id"]) for p in pairs}, "clean.json keys differ from pair ids"
+    for p in pairs:
+        for s in "ab":
+            assert set(p[s]) == {"argv", "stdin", "file"}, p["id"]
+    valid = {int(k) for k, v in clean.items() if v["status"] == "pass"}
+    assert meta["counts"]["valid_pairs"] == len(valid)
+    ids = {m["id"] for m in jl(f"{out}/mr_spec.json")}
+    assert ids == {p["mr"] for p in pairs}, "mr_spec ids differ from pair MRs"
+    recs = jl(f"{out}/mutants_all.json")
+    assert len(recs) == meta["counts"]["mutants_run"] == jl(f"{out}/population.json")["run_set"]["size"]
+    for m in recs:
+        assert set(m["kills"]) | set(m["crashes"]) | set(m["timedout"]) <= valid, m["mid"]
+        assert "equivalent" in m
+    listed = {ln.split("  ", 1)[1] for ln in open(f"{out}/MANIFEST.sha256").read().splitlines()}
+    present = {os.path.relpath(os.path.join(dp, f), out) for dp, _, fs in os.walk(out) for f in fs} - {"MANIFEST.sha256"}
+    assert listed == present, f"MANIFEST differs: {sorted(listed ^ present)[:5]}"
+    return {"subject": meta["subject"], "pairs": len(pairs), "valid": len(valid), "mutants": len(recs),
+            "metric_rows": len(jl(f"{out}/expected_metrics.json")["rows"])}
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--check":
+        print(json.dumps(check(sys.argv[2])))
+    else:
+        convert(sys.argv[1], sys.argv[2])
+        print(json.dumps(check(sys.argv[2])))
