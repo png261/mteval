@@ -1,7 +1,9 @@
-# MTEval package schema v1 (DRAFT for team review, 27/11/2026)
+# MTEval package schema v1 (approved 27/11/2026)
 
-Status: draft. Nothing here is implemented yet except where the "Now" column says so. After review, a converter
-brings the 13 subject packages to this schema and the quality gate (`mteval/data_loader/quality.py`) checks it.
+Status: approved by the group lead (Chi) on 27/11/2026. Open points kept as defaults: one `pairs.json` file;
+suites 1..10 are the fixed evaluation design; the data license is still to be decided. Converter:
+`factory/release_v1/release/to_schema_v1.py` (10 packages converted and checked on 27/11). The quality gate
+(`mteval/data_loader/quality.py`) still checks the older v1.2 layout and must be updated.
 
 ## Goals
 
