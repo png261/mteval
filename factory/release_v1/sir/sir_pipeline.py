@@ -21,6 +21,7 @@ SRC, INP = "/src", "/inputs"
 B = os.path.join(DIR, "build")
 T_SIDE = float(os.environ.get("T_SIDE", "5"))  # seconds per run (small/medium tier: 2, programs run in ms)
 MAX_TO = int(os.environ.get("MAX_TO", "0"))     # stop a mutant after this many timed-out pairs (0 = never)
+COUNT_MAX = 10 ** 9  # see cov(): larger gcov counts come from overwritten counters
 OUT_CAP = 16 << 20  # stdout goes to a file capped here (largest SIR input 380 KB): grep k2947 (fwrite len lim+beg) dumped memory into a pipe -> OOM
 XFLAGS = os.environ.get("EXTRA_CFLAGS", "").split()
 MUTANT_ID = re.compile(r"^(\w+):(.+?):(\d+):(\d+):(\d+):(\d+)$")
@@ -90,7 +91,15 @@ def cov():
                 if g.endswith(".gcda"):
                     os.remove(os.path.join(d, g))
             run(exe, p[side])
-            j = json.loads(subprocess.run(["gcovr", "-r", d, "--json", "-o", "-"], cwd=d, capture_output=True, check=True).stdout)
+            g = subprocess.run(["gcovr", "-r", d, "--json", "-o", "-"], cwd=d, capture_output=True)
+            if g.returncode:
+                # print_tokens2 xie_mr3 follow-ups with long comment lines overwrite the gcov counters (same garbage on
+                # every run): gcovr stops on a negative count. The side is recorded empty and the pair made invalid.
+                assert meta is not None and b"NegativeHits" in g.stderr, g.stderr.decode()[-500:]
+                rec.setdefault("cov_corrupt", []).append(side)
+                rec[side] = [{"l": [0] * len(m["lines"]), "b": [0] * sum(m["nb"]), "f": [0] * len(m["flines"])} for m in meta]
+                continue
+            j = json.loads(g.stdout)
             files = sorted(j["files"], key=lambda x: x["file"])
             struct = [{"name": os.path.basename(x["file"]), "lines": [y["line_number"] for y in x["lines"]],
                        "nb": [len(y["branches"]) for y in x["lines"]], "flines": [y["lineno"] for y in x["functions"]]} for x in files]
@@ -100,6 +109,11 @@ def cov():
             assert struct == meta, "coverage structure changed"
             rec[side] = [{"l": [y["count"] for y in x["lines"]], "b": [b["count"] for y in x["lines"] for b in y["branches"]],
                           "f": [y["execution_count"] for y in x["functions"]]} for x in files]
+            # Overwritten counters that stay positive pass gcovr silently. The largest real count of any SIR program
+            # is ~3e5 (grep); a count above COUNT_MAX is garbage, so the side is treated like a gcovr failure.
+            if any(c > COUNT_MAX for fc in rec[side] for c in fc["l"] + fc["b"] + fc["f"]):
+                rec.setdefault("cov_corrupt", []).append(side)
+                rec[side] = [{k: [0] * len(v) for k, v in fc.items()} for fc in rec[side]]
         f.write(json.dumps(rec) + "\n")
         f.flush()
         if n % 1000 == 0:
@@ -128,7 +142,11 @@ def list_mutants():
 
 def clean():
     exe = os.path.join(B, "mull", "prog_mull"); res = {}
+    corrupt = {r["id"] for r in map(json.loads, open(os.path.join(DIR, "cov.jsonl"))) if r.get("cov_corrupt")}
     for p in pairs():
+        if p["id"] in corrupt:  # coverage of a side is garbage (see cov): not a valid pair
+            res[p["id"]] = {"status": "cov_corrupt"}
+            continue
         r1 = [run(exe, p["a"]), run(exe, p["b"])]
         r2 = [run(exe, p["a"]), run(exe, p["b"])]
         holds = sir_rel.check(p["rel"], p["info"], r1[0]["out"], r1[1]["out"])

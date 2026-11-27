@@ -107,6 +107,9 @@ DEVIATIONS = {
     "grep": ["stdout of each run is capped at 16 MB (over the cap = crash) for the mutants run after 27/11/2026 06:15; "
              "the first 1,564 mutants ran with stdout read into memory, which differs only for sides writing more "
              "than 16 MB", "pairs use grep v5 (2.4.2), not the grep 1.2 of Xie et al."],
+    "printtokens2": ["pairs where the program overwrote the gcov counters of a side (xie_mr3 follow-ups with long "
+                     "comment lines; gcovr stops on a negative count, or a count is above 10^9) are marked "
+                     "cov_corrupt and are not valid"],
     "z3": ["pairs whose gcov run hit the 5 s timeout have an empty coverage side and are marked cov_empty",
            "line coverage, MC and mutation score differ from Table 4 of Ba et al.; their Z3 test pool is not published"],
     "cvc4": ["libcvc4 is a shared library in the artifact Dockerfile, so Mull mutates only the cvc4 driver",

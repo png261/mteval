@@ -115,7 +115,8 @@ Large-tier pairs carry no relation today: the MR name implies it, and the check 
 `{"<id>": {"status": ..., "reason": ..., "t_a": s, "t_b": s}}`
 
 * `status`: `pass` (valid: the MR holds on the original program, deterministically), `fail` (the MR is violated on
-  the original), `nondet` (outputs differ between two runs), `cov_empty` (one side has no coverage), `error`.
+  the original), `nondet` (outputs differ between two runs), `cov_empty` (one side has no coverage), `cov_corrupt` (the program overwrote
+  the gcov counters of a side: gcovr failed or a count is above 10^9; print_tokens2), `error`.
 * Only `pass` pairs are valid; every kill list in the package is a subset of them.
 * Now: status only for SIR; large tier also has `t` (one time, not per side).
 
