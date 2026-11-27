@@ -7,7 +7,7 @@ Reads SRC (never writes it) and writes OUT, a new directory. Data files are copi
   subject_meta.json the old fields kept, the structured fields of the schema added
   mutants           field "equivalent": null added (no equivalent-mutant filter has run)
 and adds mr_spec.json, population.json, expected_metrics.json, README.md and a new MANIFEST.sha256.
-Not done here (needs a rerun): outputs.jsonl, per-side times in clean.json.
+outputs.jsonl (optional in the schema) is not produced.
 
 usage: to_schema_v1.py SRC OUT        (then: to_schema_v1.py --check OUT)"""
 import hashlib
@@ -115,7 +115,8 @@ DEVIATIONS = {
                "3-4.5 points above Table 4 of Ba et al."],
 }
 LIMITATIONS = ["no equivalent-mutant filter has run (mutant field `equivalent` is null)",
-               "outputs.jsonl and per-side times are not included yet (need a rerun of the clean phase)"]
+               "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills "
+               "again needs a rerun"]
 
 
 def jl(p):

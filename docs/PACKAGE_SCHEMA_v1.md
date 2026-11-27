@@ -22,7 +22,7 @@ mteval_<subject>_v1/
 ├── mr_spec.json            required  the MRs, machine-readable
 ├── pairs.json              required  test pairs and their inputs
 ├── clean.json              required  validity of each pair on the original program
-├── outputs.jsonl           required  per pair and side: exit status, output digest, time (NEW, needs a rerun)
+├── outputs.jsonl           optional  per pair and side: exit status, output digest, time (needs a rerun)
 ├── elements.npz            required  coverage arrays
 ├── elements_meta.json      required  index of coverage elements
 ├── mutants_all.json        required  mutant catalogue with results
@@ -116,9 +116,11 @@ Large-tier pairs carry no relation today: the MR name implies it, and the check 
 * Only `pass` pairs are valid; every kill list in the package is a subset of them.
 * Now: status only for SIR; large tier also has `t` (one time, not per side).
 
-## outputs.jsonl (new)
+## outputs.jsonl (optional)
 
-One line per pair and side, on the original program:
+Decided 27/11/2026: optional, not required (Ba et al.'s artifact and most MT benchmarks ship no outputs).
+Without it, users cannot re-check validity or kills without rerunning the programs, and output-based measures
+are not available. When present: one line per pair and side, on the original program:
 `{"id": 12, "side": "a", "exit": 0, "signal": null, "timeout": false, "stdout_sha256": "...", "stdout_bytes": 451, "t": 0.012}`
 
 Needed to re-check validity and kills without rerunning, and for output-based measures. Small programs may also store
@@ -208,8 +210,8 @@ So that studies using the dataset can be compared, the README of the release fix
 | `schema_version`, structured `system` / `toolchain` / `generation`, `deviations`, license | yes | yes | no |
 | `mr_spec.json` | write from the artifact harness | write from `sir_rel.py` | no |
 | One Input encoding in `pairs.json` | `file` | `argv` / `stdin` | no |
-| `clean.json` with `status` + per-side times | add per-side times (from outputs run) | add times | with outputs |
-| `outputs.jsonl` | yes | yes | **yes** |
+| `clean.json`: `status` (large tier also keeps its total time `t`) | as now | as now | no |
+| `outputs.jsonl` (optional, not planned for v1) | – | – | yes |
 | `population.json` | merge `mull_population.json` + `sample.json` | write from `mutants_all.json` (all) | no |
 | `equivalent`, `aborted_after_timeouts` in mutants | add (`null` / from run logs) | add | no |
 | `README.md` per package | yes | yes | no |
@@ -220,6 +222,6 @@ So that studies using the dataset can be compared, the README of the release fix
 ## Questions for the team
 
 1. Keep `pairs.json` as one JSON file, or switch to `pairs.jsonl` for large subjects?
-2. Store full stdout for small programs in `outputs.jsonl`, or only digests for every subject?
+2. (Decided 27/11: `outputs.jsonl` optional, not in v1.)
 3. Is `suite` 1..10 with 100 pairs per MR the fixed evaluation design, or should `suites.jsonl` define more designs?
 4. Which license field for SIR programs (SIR terms of use) and for test pools we generated (CC BY 4.0?)?
