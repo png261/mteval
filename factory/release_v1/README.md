@@ -35,7 +35,7 @@ large/     large tier (SQLite, DuckDB, Z3, CVC4): wrappers around mc-validity
 | `mull_all.yml` | Mull mutator set (`cxx_all`) |
 | `faultmatrix.py`, `grep_faultmatrix.py`, `run_fm_all.sh`, `grep_fm_all.sh` | Rebuild SIR's fault matrix (original vs each seeded faulty version) and compare it with `info/fault-matrix`. Checks the harness and build |
 | `paper_checks.py` | Cao et al. 2013 and Ba et al. 2026 claims on a packaged subject |
-| `sir_pack.py` | Converts a pipeline output directory into the large-tier format (`elements.npz`, `mutants/`, ...) |
+| `sir_pack.py` | Converts a pipeline output directory into the large-tier format (`elements.npz`, `mutants/`, ...). With `sample.json` (grep) it keeps only the mutants that were run |
 | `summ_kill.py` | Kill summary |
 | `run_schedule_r0999.sh` | The schedule rerun with ratio 0.999 (see Deviations) |
 | `run_all_teammate.sh` | The off-server runner given to a teammate for print_tokens and print_tokens2 |
@@ -49,6 +49,7 @@ timed-out pairs), `--memory 2g` (`3g` for grep), one core per program.
 |---|---|
 | `pack_release.py SUBJECT OUT_ROOT` | Builds `mteval_<subject>_v1/`. Keeps only valid pairs in the kill data, marks pairs with an empty coverage side as `cov_empty`, writes `subject_meta.json`, `fetch_sir.sh` (SIR) and `MANIFEST.sha256` |
 | `run_pack.sh` | Packs and tars a list of subjects |
+| (grep) | `pack_release.py grep` also writes `fetch_grep_inputs.sh` and `files.sha256`: the 10 files grep pairs read as `@F/<name>` are downloaded from the SIR mirror and CtChecker, not shipped |
 | `audit_bench.py NAME DIR` | Consistency audit of a package (JSON report) |
 | `zen_upload.py` | Zenodo draft helper (`info`, `put`, `replace`, `desc`, `subst`). Reads the token from stdin, never from argv or disk |
 

@@ -75,6 +75,10 @@ json.dump(pairs_out, open(os.path.join(OUT, "pairs.json"), "w"))
 json.dump({str(p["id"]): {"status": cl[p["name"]]["status"]} for p in pairs_out}, open(os.path.join(OUT, "clean.json"), "w"))
 
 M = jl("mutants_all.json")
+if os.path.exists(os.path.join(SRC, "sample.json")):  # grep: only mutants on lines the pairs cover were run
+    keep = set(jl("sample.json")["sample"])
+    M = [m for m in M if m["k"] in keep]
+    shutil.copy(os.path.join(SRC, "sample.json"), os.path.join(OUT, "sample.json"))
 dflt = set()
 if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
     dflt = {m["id"] for m in json.load(open(sys.argv[4]))}

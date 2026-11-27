@@ -12,6 +12,16 @@ SIR_SHA = {"tcas": ("tcas_2.0.tar.gz", "09bad34cb8f25951891a398728663677498552c1
            "totinfo": ("totinfo_2.0.tar.gz", "5f67edc5a04396c1690321d56a70c642c1f764199787373067c0980046aee7bd"),
            "replace": ("replace_2.1.tar.gz", "5660c7cb090684016c44dce4a848612863aaf87e821c3d933563aef22f693557"),
            "schedule": ("schedule_2.0.tar.gz", "aea65b16810930f6016c29ed7cafdf31b92a48cd478fc0b872aec341dd0a8c95")}
+# grep pairs read 10 files as @F/<name>: 7 Siemens program sources (tarball, path in it) and 3 files of SIR grep v5
+GREP_SIEMENS = {"tcas.c": ("tcas_2.0.tar.gz", "09bad34cb8f25951891a398728663677498552c1185089a4f211f26a70c2dc0a", "tcas"),
+                "tot_info.c": ("totinfo_2.0.tar.gz", "5f67edc5a04396c1690321d56a70c642c1f764199787373067c0980046aee7bd", "totinfo"),
+                "replace.c": ("replace_2.1.tar.gz", "5660c7cb090684016c44dce4a848612863aaf87e821c3d933563aef22f693557", "replace"),
+                "schedule.c": ("schedule_2.0.tar.gz", "aea65b16810930f6016c29ed7cafdf31b92a48cd478fc0b872aec341dd0a8c95", "schedule"),
+                "schedule2.c": ("schedule2_2.0.tar.gz", "108c7cd89f73be9a78eb8c67f176b7c0709c6236b0ee206ab277161bfdbd4513", "schedule2"),
+                "print_tokens.c": ("printtokens_2.0.tar.gz", "c8b2acc0c82443c2302e7cbb0c861db7ec0b76f0d9424a120e32b02419839eae", "printtokens"),
+                "print_tokens2.c": ("printtokens2_2.0.tar.gz", "818dbc817a4709a7b1d5964d2866d2395e195c5a414b90f33171a32999fba0a0", "printtokens2")}
+CTC = "https://raw.githubusercontent.com/psuplus/CtChecker/b4bcaead3e07f863ffc6414c538fef6c056d146c/ResearchTests/SIR/grep"
+GREP_CTC = {"grep0.dat": "inputs/grep0.dat", "grep1.dat": "inputs/grep1.dat", "grep.c": "versions.alt/versions.seeded/v5/grep.c"}
 SMT_MRS = ("YinYang semantic fusion (fusion_sat, fusion_unsat) and SAE (smtfuzz e270740 mutation.py): 3 MRs, as in the "
            "artifact of Ba et al. (ISSTA 2026, github.com/nus-test/metamorphic_coverage @5d52863). SAE follow-ups add random "
            "check-sat-assuming cubes, so SAE kills are false alarms by design (Ba et al. report its mutation score as N/A): "
@@ -43,6 +53,18 @@ SUBJ = {
     "totinfo": dict(tier="small", src=f"{H}/sir_build/release/totinfo", extras=[]),
     "replace": dict(tier="small", src=f"{H}/chi/mteval_release/replace_build", extras=[]),
     "schedule": dict(tier="small", src=f"{H}/chi/mteval_release/schedule_build", extras=[]),
+    "grep": dict(tier="medium", src=f"{H}/chi/mteval_release/grep_build", extras=[],
+                 system="SIR grep v5 (GNU grep 2.4.2, seeded faults off) from github.com/psuplus/CtChecker @b4bcaea, "
+                        "ResearchTests/SIR/grep (source and input files NOT included; fetch_grep_inputs.sh downloads the 10 "
+                        "input files into files/ and checks SHA-256)",
+                 mrs="Xie, Wong, Chen, Xu, IST 55(5) 2013, Sec. 4.1.1 (MR1-3) and Cao, Zhou, Chen, QSIC 2013 (grep MR1, MR3, "
+                     "MR6): 6 MRs, output equality, run with LC_ALL=C and -E. Cao MR2/5/8 are not equivalences in grep's syntax "
+                     "and MR4/7/9/10 need a three-run pipeline; they are left out. Source tests: regular expressions x 10 input "
+                     "files (2 SIR grep inputs, grep.c, 7 Siemens program sources), as in Cao et al.",
+                 mutants="Mull 0.34 (cxx_all): the 1,586 of 2,986 mutants that lie on lines the pairs cover (sample.json). "
+                         "From 27/11/2026 the stdout of each run is capped at 16 MB and a side over the cap counts as a crash; "
+                         "mutant k2947 (fwrite length lim+beg) wrote enough to run the old in-memory runner out of memory. "
+                         "The first 1,564 mutants ran before the cap, which only matters for sides writing more than 16 MB"),
 }
 for s in SIR_SHA:
     SUBJ[s].update(system=f"SIR Siemens suite {SIR_SHA[s][0]} (source and SIR inputs NOT included; fetch_sir.sh downloads them from a public mirror and checks SHA-256)",
@@ -61,7 +83,7 @@ assert not os.path.exists(out), f"{out} exists"
 os.makedirs(f"{out}/mutants")
 jl = lambda p: json.load(open(p))
 
-for f in ("clean.json", "elements.npz", "elements_meta.json", "mull_population.json"):
+for f in ("clean.json", "elements.npz", "elements_meta.json", "mull_population.json", "sample.json"):
     if os.path.exists(f"{src}/{f}"):
         shutil.copy2(f"{src}/{f}", f"{out}/{f}")
 if os.path.isdir(f"{src}/fu"):
@@ -138,6 +160,25 @@ echo "{sha}  {tar}" | sha256sum -c -
 mkdir -p sir && tar -xzf {tar} -C sir
 """)
     os.chmod(f"{out}/fetch_sir.sh", 0o755)
+if name == "grep":
+    files = f"{H}/sir_build/pairs/grep_xie/files"
+    sha = {f: hashlib.sha256(open(f"{files}/{f}", "rb").read()).hexdigest() for f in sorted(os.listdir(files))}
+    assert set(sha) == set(GREP_SIEMENS) | set(GREP_CTC), sorted(sha)
+    open(f"{out}/files.sha256", "w").write("".join(f"{h}  files/{f}\n" for f, h in sha.items()))
+    sh = ["#!/bin/sh",
+          "# Downloads the 10 input files that grep pairs reference as @F/<name> into files/ and checks SHA-256.",
+          "# SIR objects are not redistributed here. Run from this directory.",
+          "set -e", "mkdir -p files sir"]
+    for f, (tar, tsha, d) in GREP_SIEMENS.items():
+        sh += [f"[ -f sir/{tar} ] || curl -fsSL -o sir/{tar} {SIR_MIRROR}/{tar}",
+               f'echo "{tsha}  sir/{tar}" | sha256sum -c -',
+               f"tar -xzf sir/{tar} -C sir",  # whole tarball: replace_2.1 stores its paths as ./replace/...
+               f"cp sir/{d}/source.alt/source.orig/{f} files/{f}"]
+    for f, path in GREP_CTC.items():
+        sh += [f"curl -fsSL -o files/{f} {CTC}/{path}"]
+    sh += ["sha256sum -c files.sha256"]
+    open(f"{out}/fetch_grep_inputs.sh", "w").write("\n".join(sh) + "\n")
+    os.chmod(f"{out}/fetch_grep_inputs.sh", 0o755)
 
 # MANIFEST last
 lines = []
