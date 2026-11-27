@@ -3,7 +3,7 @@ Specification of the 5 Noether Meta-patterns for Metamorphic Testing.
 """
 
 from enum import Enum
-from typing import Dict, Any
+from typing import Dict
 
 class NoetherPattern(str, Enum):
     """The 5 Noether Meta-patterns grounded in mathematical symmetry."""

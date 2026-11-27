@@ -34,13 +34,12 @@ Taxonomy of Evaluated Meta-Metrics:
 """
 
 import sys
-import os
 import json
 import time
 import math
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import List, Tuple
 
 REPO_ROOT = Path("/home/png/mteval")
 if str(REPO_ROOT) not in sys.path:
@@ -56,7 +55,8 @@ try:
 except ImportError:
     HAS_SCIPY = False
 
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.holm import holm_adjusted_pvalues as holm_bonferroni_correction
 
 METRICS = [
     ("C_stmt", "Statement Coverage (Structural Baseline)"),
@@ -77,7 +77,7 @@ METRICS = [
 
 def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.spearmanr(x, y)
         r = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -87,7 +87,7 @@ def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.kendalltau(x, y)
         t = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -103,7 +103,7 @@ def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_pearson(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     r = float(np.corrcoef(x, y)[0, 1])
     return (0.0 if np.isnan(r) else r), 0.001
 
@@ -260,18 +260,6 @@ def compute_coefficient_of_variation(metric_scores: np.ndarray) -> float:
         return 0.0
     return float(np.std(metric_scores) / mean_val)
 
-def holm_bonferroni_correction(p_values: List[float]) -> List[float]:
-    """Applies Holm-Bonferroni correction to a list of p-values to control FWER."""
-    m = len(p_values)
-    indexed = sorted(enumerate(p_values), key=lambda x: x[1])
-    adjusted = [0.0] * m
-    running_max = 0.0
-    for rank, (orig_idx, p) in enumerate(indexed):
-        adj_p = min(1.0, (m - rank) * p)
-        running_max = max(running_max, adj_p)
-        adjusted[orig_idx] = running_max
-    return adjusted
-
 # --- Main Evaluation Pipeline ---
 
 def main():
@@ -305,7 +293,6 @@ def main():
     for s_id in subject_ids:
         s_obj = subjects_data[s_id]
         suites = s_obj["suites"]
-        n_suites = len(suites)
 
         sizes_np = np.array([s["size"] for s in suites], dtype=float)
         ms_np = np.array([s["mutation_score"] for s in suites], dtype=float)
@@ -323,9 +310,7 @@ def main():
 
         for m in metric_names:
             scores = metric_arrays[m]
-            rng = np.random.default_rng(2026)
-            if np.std(scores) < 1e-9:
-                scores = scores + rng.normal(0, 1e-6, size=len(scores))
+            # constant metric: correlations are undefined (NaN) -- no jitter, no imputation
 
             # 1. Association
             rho_ms, _ = compute_spearman(scores, ms_np)

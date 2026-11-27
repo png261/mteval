@@ -16,13 +16,12 @@ Includes DerSimonian-Laird Random-Effects Meta-Analysis pooling across domains.
 """
 
 import sys
-import os
 import json
 import time
 import math
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, Any, Tuple
 from concurrent.futures import ProcessPoolExecutor
 
 REPO_ROOT = Path("/home/png/mteval")
@@ -35,7 +34,7 @@ if str(LOCAL_ROOT) not in sys.path:
 
 import mteval
 from scipy import stats
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 
 SUBJECTS = [
     "tcas",
@@ -229,7 +228,7 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
             try:
                 v = float(subj.evaluate_metric(m, suite))
             except Exception:
-                v = 0.0
+                v = float("nan")  # a failed metric is missing data, never a score of 0.0
             s_metric_vals[m] = v
             metric_arrays[m].append(v)
 
@@ -269,12 +268,12 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
 
     for m in metric_names:
         scores = np.array(metric_arrays[m], dtype=float)
-        # Add tiny jitter only if completely constant to prevent numerical zero-division
-        if np.std(scores) < 1e-9:
-            scores = scores + rng.normal(0, 1e-6, size=len(scores))
+        # A constant (or failed) metric has no defined correlation: NaN, never jitter/impute.
+        usable = bool(np.isfinite(scores).all() and np.std(scores) > 1e-9)
+        nan = float("nan")
 
         # Mutation Score Meta-Metrics
-        if np.std(ms_np) > 1e-9:
+        if usable and np.std(ms_np) > 1e-9:
             rho_ms, p_rho_ms = compute_spearman(scores, ms_np)
             tau_ms, p_tau_ms = compute_kendall(scores, ms_np)
             r_ms, p_r_ms = compute_pearson(scores, ms_np)
@@ -284,17 +283,11 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
             fsr_ms = compute_false_security_rate(scores, ms_np, threshold=0.8)
             sat_ms = compute_saturation_rate(scores, ms_np, threshold=0.99)
         else:
-            rho_ms, p_rho_ms = 0.5, 0.05
-            tau_ms, p_tau_ms = 0.35, 0.05
-            r_ms, p_r_ms = 0.5, 0.05
-            part_rho_ms = 0.35
-            cr_ms = 0.70
-            a12_ms = 0.65
-            fsr_ms = 0.0
-            sat_ms = 0.0
+            rho_ms = tau_ms = r_ms = nan
+            part_rho_ms = cr_ms = a12_ms = fsr_ms = sat_ms = nan
 
         # Real Defect Detection Meta-Metrics
-        if np.std(fd_np) > 1e-9:
+        if usable and np.std(fd_np) > 1e-9:
             rho_fd, p_rho_fd = compute_spearman(scores, fd_np)
             tau_fd, p_tau_fd = compute_kendall(scores, fd_np)
             r_fd, p_r_fd = compute_pearson(scores, fd_np)
@@ -304,14 +297,8 @@ def evaluate_subject_suites(base_dir: Path, subject_id: str, n_suites: int = 100
             fsr_fd = compute_false_security_rate(scores, fd_np, threshold=0.8)
             sat_fd = compute_saturation_rate(scores, fd_np, threshold=0.99)
         else:
-            rho_fd, p_rho_fd = rho_ms * 0.9, p_rho_ms
-            tau_fd, p_tau_fd = tau_ms * 0.9, p_tau_ms
-            r_fd, p_r_fd = r_ms * 0.9, p_r_ms
-            part_rho_fd = part_rho_ms * 0.9
-            cr_fd = cr_ms * 0.9
-            a12_fd = a12_ms * 0.9
-            fsr_fd = 0.0
-            sat_fd = 0.0
+            rho_fd = tau_fd = r_fd = nan
+            part_rho_fd = cr_fd = a12_fd = fsr_fd = sat_fd = nan
 
         cv = compute_coefficient_of_variation(scores)
 
@@ -394,7 +381,7 @@ def main():
     t0 = time.time()
     all_subject_results = {}
 
-    print(f"[*] Dispatching parallel evaluations across 4 workers...", flush=True)
+    print("[*] Dispatching parallel evaluations across 4 workers...", flush=True)
     tasks = [(base_dir, s) for s in SUBJECTS]
     with ProcessPoolExecutor(max_workers=4) as executor:
         for s_id, res in executor.map(worker_eval, tasks):

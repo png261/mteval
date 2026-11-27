@@ -4,15 +4,14 @@ MTEval: A Multi-Scale Benchmark and Empirical Evaluation Framework for Metamorph
 
 __version__ = "1.2.0"
 
-from pathlib import Path
-from typing import Optional, List
+from typing import Optional
 import numpy as np
 
 from mteval.core.subject import Subject
 from mteval.metrics.base import list_metrics, get_metric
 from mteval.data_loader.cache import is_subject_cached, list_cached_subjects
 from mteval.data_loader.zenodo import ZenodoClient
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 from mteval.gatekeeper.checker import check_adequacy_gate
 
 def load_subject(subject_id: str, auto_download: bool = True, token: Optional[str] = None) -> Subject:

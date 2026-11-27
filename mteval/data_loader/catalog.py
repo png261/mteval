@@ -4,49 +4,63 @@ Manages metadata, scale tiers, domains, and atomic package definitions for all s
 """
 
 import json
-import os
+import logging
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 
 from mteval.data_loader.cache import get_cache_dir
 
-DEFAULT_CATALOG_FILE = Path(__file__).resolve().parent / "catalog.json"
+logger = logging.getLogger(__name__)
+
+DEFAULT_CATALOG_FILE = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
+
+
+def _read_json(path: Path) -> Optional[Dict[str, Any]]:
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else None
+    except FileNotFoundError:
+        return None
+    except Exception as e:
+        logger.warning("Ignoring unreadable catalog %s: %s", path, e)
+        return None
+
 
 class Catalog:
     """Manages benchmark subjects registry and query filters."""
 
     def __init__(self, catalog_dict: Optional[Dict[str, Any]] = None):
-        self.data = catalog_dict or self._load_default()
+        self.data = catalog_dict if catalog_dict is not None else self._load_default()
 
     @classmethod
     def _load_default(cls) -> Dict[str, Any]:
-        """Load catalog from local cache, package default, or empty."""
-        cache_cat = get_cache_dir() / "catalog.json"
-        if cache_cat.exists():
-            try:
-                with open(cache_cat, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        
-        if DEFAULT_CATALOG_FILE.exists():
-            try:
-                with open(DEFAULT_CATALOG_FILE, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-
-        return {"version": "1.0.0", "subjects": {}}
+        """
+        Packaged catalog + user catalog from the cache. The packaged catalog is authoritative
+        for the subjects it lists (so an old cached copy can never shadow updated hashes);
+        the cache catalog only adds subjects the package does not know.
+        """
+        packaged = _read_json(DEFAULT_CATALOG_FILE)
+        cached = _read_json(get_cache_dir(create=False) / "catalog.json")
+        if packaged is None and cached is None:
+            return {"version": "1.0.0", "subjects": {}}
+        if packaged is None:
+            return cached or {"version": "1.0.0", "subjects": {}}
+        merged = dict(packaged)
+        merged["subjects"] = dict(packaged.get("subjects", {}))
+        for sid, meta in (cached or {}).get("subjects", {}).items():
+            merged["subjects"].setdefault(sid, meta)
+        return merged
 
     @classmethod
     def load(cls, path: Optional[Path] = None) -> "Catalog":
-        target = path or (get_cache_dir() / "catalog.json")
-        if not target.exists():
-            target = DEFAULT_CATALOG_FILE
-        if target.exists():
-            with open(target, "r", encoding="utf-8") as f:
-                return cls(json.load(f))
-        return cls()
+        """Load the merged default catalog, or exactly the catalog at ``path``."""
+        if path is None:
+            return cls()
+        data = _read_json(Path(path))
+        if data is None:
+            raise FileNotFoundError(f"Catalog not found or unreadable: {path}")
+        return cls(data)
 
     def save(self, path: Optional[Path] = None):
         target = path or (get_cache_dir() / "catalog.json")
@@ -78,11 +92,11 @@ class Catalog:
         for sid, meta in self.subjects.items():
             entry = dict(meta)
             entry["id"] = sid
-            if tier and entry.get("tier", "").lower() != tier.lower():
+            if tier and (entry.get("tier") or "").lower() != tier.lower():
                 continue
-            if domain and entry.get("domain", "").lower() != domain.lower():
+            if domain and (entry.get("domain") or "").lower() != domain.lower():
                 continue
-            if language and entry.get("language", "").lower() != language.lower():
+            if language and (entry.get("language") or "").lower() != language.lower():
                 continue
             results.append(entry)
         return results

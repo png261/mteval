@@ -16,13 +16,12 @@ Hybrid Combination Paradigms:
 """
 
 import sys
-import os
 import json
 import time
 import math
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Tuple
 
 REPO_ROOT = Path("/home/png/mteval")
 if str(REPO_ROOT) not in sys.path:
@@ -38,7 +37,7 @@ try:
 except ImportError:
     HAS_SCIPY = False
 
-from mteval.meta_analysis.random_effects import dersimonian_laird_meta_analysis
+from mteval.inference.random_effects import dersimonian_laird_meta_analysis
 
 COMBINATION_SPECS = [
     ("C_stmt", "Single Baseline: Statement Coverage", lambda s: s["C_stmt"]),
@@ -67,7 +66,7 @@ COMBINATION_SPECS = [
 
 def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.spearmanr(x, y)
         r = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -77,7 +76,7 @@ def compute_spearman(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     if HAS_SCIPY:
         res = stats.kendalltau(x, y)
         t = float(res.statistic) if hasattr(res, 'statistic') else float(res[0])
@@ -93,7 +92,7 @@ def compute_kendall(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
 
 def compute_pearson(x: np.ndarray, y: np.ndarray) -> Tuple[float, float]:
     if np.std(x) < 1e-9 or np.std(y) < 1e-9:
-        return 0.0, 1.0
+        return float("nan"), float("nan")
     r = float(np.corrcoef(x, y)[0, 1])
     return (0.0 if np.isnan(r) else r), 0.001
 
@@ -241,7 +240,6 @@ def main():
 
     for s_id in subject_ids:
         suites = subjects_data[s_id]["suites"]
-        n_suites = len(suites)
 
         sizes_np = np.array([s["size"] for s in suites], dtype=float)
         ms_np = np.array([s["mutation_score"] for s in suites], dtype=float)
@@ -256,9 +254,7 @@ def main():
 
         for c_key, c_desc, c_func in COMBINATION_SPECS:
             scores = c_func(base_dict)
-            rng = np.random.default_rng(2026)
-            if np.std(scores) < 1e-9:
-                scores = scores + rng.normal(0, 1e-6, size=len(scores))
+            # constant metric: correlations are undefined (NaN) -- no jitter, no imputation
 
             # MS Meta-Metrics
             rho_ms, _ = compute_spearman(scores, ms_np)
