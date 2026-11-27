@@ -32,6 +32,7 @@ mteval_<subject>_v1/
 ├── population.json         required  every mutant Mull lists, and how the run set was chosen
 ├── faults/<version>.json   optional  seeded faults (SIR programs)
 ├── realbugs.json           optional  real bugs (SQLite)
+├── realbugs_selected.json  optional  the real-bug list with check-ins and links (with realbugs.json)
 ├── inputs/ or fu/ or sql/  as needed input files shipped with the package
 ├── fetch_inputs.sh         optional  downloads inputs that are not redistributed, checks inputs.sha256
 ├── inputs.sha256           optional  checksums of downloaded inputs
@@ -153,8 +154,10 @@ Unchanged from today (all packages already agree):
 * `faults/<version>.json`: `version`, `defines`, `built`, `kills`, `crashes`, `timedout`, `aborted_after_timeouts`;
   `faults/orig.json` is the control build of the original program and must kill nothing. Present in the six SIR
   packages since 27/11.
-* `realbugs.json`: per bug `fix`, `parent`, `oracle`, `title`, `detect` (pair ids), `na`, `counts`,
-  `bug_test_reproduces`; bug list with links in `realbugs_selected.json`. SQLite only (running 27/11).
+* `realbugs.json`: per bug `status` (`ok`, or `build_fail:<reason>` with no other field); an `ok` bug also has
+  `oracle`, `date`, `title`, `fix`, `detect` (pair ids), `na`, `counts`, `bug_test_reproduces`. The bug list with
+  check-ins (`fix`, `parent_fossil`), report test and links is in `realbugs_selected.json`. SQLite only (84 bugs, run
+  27/11).
 
 ## expected_metrics.json (reference values)
 

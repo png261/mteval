@@ -112,7 +112,9 @@ DEVIATIONS = {
     "cvc4": ["libcvc4 is a shared library in the artifact Dockerfile, so Mull mutates only the cvc4 driver",
              "MC differs from Table 4 of Ba et al.; their CVC4 test pool is not published"],
     "duckdb": ["the test pool was regenerated (one random SQLancer database, no fixed seed); line coverage is "
-               "3-4.5 points above Table 4 of Ba et al."],
+               "above Table 4 of Ba et al. for every suite. Two pools from new seeds (27/11/2026) gave 27.2 % and 24.3 % "
+               "line for suite 1 against 20.0-21.8 % in Ba et al., so the seed does not explain the gap; its cause is "
+               "not known"],
 }
 LIMITATIONS = ["no equivalent-mutant filter has run (mutant field `equivalent` is null)",
                "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills "
@@ -281,7 +283,8 @@ def write_readme(out, name, meta, spec, large):
     if os.path.exists(f"{out}/fetch_inputs.sh"):
         roots.append("`{inputs}`: `sir/<program>/inputs/` after `sh fetch_inputs.sh`" if name != "grep"
                      else "`{files}`: `files/` after `sh fetch_inputs.sh`")
-    opt = [f for f in ("faults", "realbugs.json", "fetch_inputs.sh") if os.path.exists(f"{out}/{f}")]
+    opt = [f for f in ("faults", "realbugs.json", "realbugs_selected.json", "fetch_inputs.sh")
+           if os.path.exists(f"{out}/{f}")]
     lines = [
         f"# MTEval {meta['name']} (package {meta['package_version']}, {SCHEMA})", "",
         f"System: {meta['system']['name']} {meta['system']['version']} ({meta['system']['source_url']}), "

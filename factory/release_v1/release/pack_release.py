@@ -165,6 +165,29 @@ if cfg["tier"] != "large" and os.path.isdir(fsrc):
         seeded["note"] = ("v5 has one seeded fault (FAULTY_F_DG_1, in the directory-reading code used by grep -r); "
                           "no pair executes those lines, so no pair can detect it")
 
+# SQLite real bugs (~/chi/sqlite_realbugs: SQLancer public bug list + mc-validity realbugs.py on the kit's pairs)
+RB = f"{H}/chi/sqlite_realbugs"
+real = None
+if name == "sqlite" and os.path.exists(f"{RB}/realbugs.json"):
+    rb, sel, rep = jl(f"{RB}/realbugs.json"), jl(f"{RB}/selected.json"), jl(f"{RB}/repro.json")
+    assert {p["id"] for p in pairs} == set(range(len(pairs)))
+    for k, v in rb.items():
+        if v.get("status") == "ok":
+            assert set(v["detect"]) <= valid, k
+            v["bug_test_reproduces"] = rep[k]["reproduces"]
+    json.dump(rb, open(f"{out}/realbugs.json", "w"))
+    json.dump(sel, open(f"{out}/realbugs_selected.json", "w"), indent=1)
+    okb = [v for v in rb.values() if v.get("status") == "ok"]
+    real = {"what": "historical SQLite logic bugs found by SQLancer (github.com/sqlancer/bugs, bugs.json: dbms SQLite, "
+                    "status fixed, oracle NoREC / PQS / TLP; 2019-2020). Per bug, the parent of the first fix check-in "
+                    "(buggy) and the last fix check-in (fixed) are built from sqlite.org and every valid pair runs on both "
+                    "(mc-validity realbugs.py @52e6642). A pair DETECTS the bug when its MR is violated on the buggy build "
+                    "and holds on the fixed one; 'na' = the pair errors or crashes on either build (these builds are from "
+                    "2019-2020, the pairs were generated for 0450236c). realbugs_selected.json: bug list with check-ins, "
+                    "report test and links",
+            "bugs": len(rb), "run": len(okb), "detected": sum(bool(v["detect"]) for v in okb),
+            "bug_test_reproduces": sum(v["bug_test_reproduces"] for v in okb)}
+
 mrs = sorted({p["mr"] for p in pairs})
 meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)", "system": cfg["system"],
         "mrs": cfg["mrs"], "mr_labels": mrs, "mutants": cfg["mutants"],
@@ -178,6 +201,8 @@ meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)
         "toolchain": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"}
 if seeded:
     meta["seeded_faults"] = seeded
+if real:
+    meta["real_bugs"] = real
 json.dump(meta, open(f"{out}/subject_meta.json", "w"), indent=1)
 
 if name in SIR_SHA:
