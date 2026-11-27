@@ -11,7 +11,8 @@ SIR_MIRROR = "https://github.com/xuexuehan/Siemens-suite/raw/4c5c26a"
 SIR_SHA = {"tcas": ("tcas_2.0.tar.gz", "09bad34cb8f25951891a398728663677498552c1185089a4f211f26a70c2dc0a"),
            "totinfo": ("totinfo_2.0.tar.gz", "5f67edc5a04396c1690321d56a70c642c1f764199787373067c0980046aee7bd"),
            "replace": ("replace_2.1.tar.gz", "5660c7cb090684016c44dce4a848612863aaf87e821c3d933563aef22f693557"),
-           "schedule": ("schedule_2.0.tar.gz", "aea65b16810930f6016c29ed7cafdf31b92a48cd478fc0b872aec341dd0a8c95")}
+           "schedule": ("schedule_2.0.tar.gz", "aea65b16810930f6016c29ed7cafdf31b92a48cd478fc0b872aec341dd0a8c95"),
+           "schedule2": ("schedule2_2.0.tar.gz", "108c7cd89f73be9a78eb8c67f176b7c0709c6236b0ee206ab277161bfdbd4513")}
 # grep pairs read 10 files as @F/<name>: 7 Siemens program sources (tarball, path in it) and 3 files of SIR grep v5
 GREP_SIEMENS = {"tcas.c": ("tcas_2.0.tar.gz", "09bad34cb8f25951891a398728663677498552c1185089a4f211f26a70c2dc0a", "tcas"),
                 "tot_info.c": ("totinfo_2.0.tar.gz", "5f67edc5a04396c1690321d56a70c642c1f764199787373067c0980046aee7bd", "totinfo"),
@@ -53,6 +54,7 @@ SUBJ = {
     "totinfo": dict(tier="small", src=f"{H}/sir_build/release/totinfo", extras=[]),
     "replace": dict(tier="small", src=f"{H}/chi/mteval_release/replace_build", extras=[]),
     "schedule": dict(tier="small", src=f"{H}/chi/mteval_release/schedule_build", extras=[]),
+    "schedule2": dict(tier="small", src=f"{H}/chi/mteval_release/schedule2_build", extras=[]),
     "grep": dict(tier="medium", src=f"{H}/chi/mteval_release/grep_build", extras=[],
                  system="SIR grep v5 (GNU grep 2.4.2, seeded faults off) from github.com/psuplus/CtChecker @b4bcaea, "
                         "ResearchTests/SIR/grep (source and input files NOT included; fetch_grep_inputs.sh downloads the 10 "

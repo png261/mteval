@@ -83,8 +83,8 @@ python3 audit_bench.py <prog> out/mteval_<prog>_v1 > audit_<prog>.json
   the index and is not affected.
 - **`sir_pipeline.py` `run()`, changed 27/11/2026:** stdout now goes to a file capped at 16 MB. Above the cap the side
   gets SIGXFSZ and counts as a crash. Before, stdout was read into memory, and grep mutant k2947 (`fwrite` length
-  `lim+beg`) got the 3 GB container OOM-killed. tcas, tot_info, replace, schedule, and the first 1,564 grep mutants
-  ran with the old code. The teammate bundles for schedule2, print_tokens and print_tokens2 also carry the old code.
+  `lim+beg`) got the 3 GB container OOM-killed. tcas, tot_info, replace, schedule, schedule2 (its kill phase
+  started at 05:50, before the change) and the first 1,564 grep mutants ran with the old code. The teammate bundles for schedule2, print_tokens and print_tokens2 also carry the old code.
   The two versions differ only when a side writes more than 16 MB.
 - **Z3:** pairs whose gcov run hit the 5 s timeout have an empty coverage side. They are marked `cov_empty` and are
   not valid (pairs 346 and 862).
