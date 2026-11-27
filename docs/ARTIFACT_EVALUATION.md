@@ -28,7 +28,7 @@ Run the full evaluation inside the official standardized Ubuntu 22.04 LTS contai
 docker build -t mteval-artifact .
 
 # Run the 1-click reproduction script inside the container
-docker run --rm mteval-artifact ./scripts/reproduce_all.sh
+docker run --rm mteval-artifact ./tools/repro/reproduce_all.sh
 ```
 
 ---
@@ -45,10 +45,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 2. Install reproducible pinned dependencies
-pip install -r requirements-frozen.txt
+pip install -r tools/repro/requirements-frozen.txt
 
 # 3. Execute 1-click automated reproduction
-./scripts/reproduce_all.sh
+./tools/repro/reproduce_all.sh
 ```
 
 ---
@@ -56,9 +56,9 @@ pip install -r requirements-frozen.txt
 ### Option 3: Conda / Mamba Environment
 
 ```bash
-conda env create -f environment.yml
+conda env create -f tools/repro/environment.yml
 conda activate mteval
-./scripts/reproduce_all.sh
+./tools/repro/reproduce_all.sh
 ```
 
 ---
@@ -73,7 +73,7 @@ python3 -m unittest discover tests -v
 ```
 *Expected Result:* 24 passed in ~0.03s.
 
-### Step 2: Download & Audit Benchmark Datasets (14/14 Passed, CERTIFIED_GOLD)
+### Step 2: Download & Audit Benchmark Datasets (`mteval dataset audit`: 0 errors expected, warnings reported)
 
 Reviewers have two equivalent choices for dataset acquisition:
 
@@ -129,11 +129,11 @@ If a reviewer wants to re-run the complete compiler pipeline directly on Linux:
 1. **Prerequisites:** `gcc`, `make`, `gcov`.
 2. **Execute master sync and certifier:**
 ```bash
-python3 factory/sync_all_official_sources.py
+python3 tools/build/sync_all_official_sources.py
 ```
 This script will:
 - Fetch the authentic, official source packages from SIR UNL and upstream repos.
 - Compile `<subj>_cov` with GCC `-std=gnu89 -w` and coverage flags.
 - Execute test cases to populate `.gcda` branch/line coverage counters.
-- Generate cryptographic `MANIFEST.sha256` and stamp `CERTIFICATE.json`.
+- Generate cryptographic `MANIFEST.sha256`.
 - Repackage atomic `.tar.gz` archives into `dist/packages/`.

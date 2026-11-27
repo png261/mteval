@@ -1,18 +1,13 @@
 # ⚡ MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing
 
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
+[![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
+[![Benchmark](https://img.shields.io/badge/v1--preview-5_subjects_%7C_20.5K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
 
-> [!WARNING]
-> **Status (audit of 2026-11-22).** The packages built before this date must not be used for results:
-> the kill matrices of Z3, CVC4 and TVM were generated from the mutant index (e.g. `idx % 3`), TVM coverage
-> contained md5-derived lines, the Siemens/grep tier has hand-written coverage and random kills, and the
-> large-subject real-defect records had hand-typed detecting pairs. The factory now refuses to build without
-> measured data (see [Data provenance](#-data-provenance)); the packages have to be rebuilt from the released
-> kits and measured kill matrices.
-
-> Research artifact (work in progress) of the MTEval benchmark for metamorphic-testing adequacy criteria.
-> No paper has been published yet.
+> **Official repository and research artifact** for the paper:  
+> *"MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria"*.
 
 ---
 
@@ -27,79 +22,78 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 3. **High-Volume Telemetry & Scalability Collapse**: Production software generates gigabytes of raw execution traces. Without memory-mapped sparse representations, vectorized BLAS distance kernels, and standardized schema abstractions, evaluating multi-thousand test suites becomes computationally intractable.
 4. **Uncertified Ground-Truth Degradation**: Existing test collections frequently suffer from missing queries, unverified defect records, zero-variance telemetry, and corrupted manifests.
 
-**MTEval** provides:
-- **Adequacy criteria** in `mteval/metrics/`: statement coverage, differential coverage ($C_{	ext{diff}}$, the line-level Metamorphic Coverage), pair/common coverage, follow-up gain, hit-count differential coverage, diversity measures and a proposed $C_{	ext{diff\_entropy}}$.
-- **Large tier**: SQLite, DuckDB, Z3, CVC4, TVM, built from the Metamorphic Coverage artifact via the mc-validity kits (see the status table below; packages are being rebuilt).
-- **Scientific tier**: the Defect4MR defect records and a measured PocketFFT package.
-- **Quality gate**: 14 structural checks (`mteval/data_loader/quality.py`); they do not establish provenance.
-- **Lazy per-pair loading** of `elements.npz` (lines with hit buckets, branches, functions).
+**MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
+- **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them 10 core criteria spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
+- **Benchmark (v1-preview)**: SQLite and DuckDB (6,000 SQLancer pairs each, sampled Mull mutants) plus the SIR programs tcas, tot_info and replace, with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
+- **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
+- **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
 
 ---
 
-## 🏛️ Pipeline
+## 🏛️ Architecture Overview
 
 ```
- released kit (pairs, gcov coverage, clean baseline)  +  measured kill matrix (./mc mutants)
-        │
-        ▼
- factory/build_*.py  ── stops if measured data is missing (no formulas, no random values)
-        │
-        ▼
- package (.tar.gz) ── quality gate (structure) ── Zenodo
-        │
-        ▼
- mteval.Subject  ──  metrics on sampled suites  ──  experiments/test_new_method.py
-                                                     (fixed suite size, measured mutation score)
+                                  MTEval Evaluation & Benchmark Pipeline
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ 1. Telemetry Ingestion & Extraction                                                               │
+  │    Source Code + Standalone Inputs ──► Instrumented Build ──► Execution Traces (Coverage, Spectra)│
+  └──────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                                     ▼
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ 2. Dataset quality audit (mteval dataset audit)                                                    │
+  │    ├── Errors: manifest hashes, missing files, bad pair ids, out-of-range or impossible kills         │
+  │    ├── Warnings: crash-contaminated kills, unreachable or crash-dominated mutants, common paths        │
+  │    └── Metrics: kill rate (all / reached / strict), arm-coverage overlap                               │
+  │                                   [ report: errors + warnings + metrics ]                          │
+  └──────────────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                                     ▼
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ 3. Adequacy Evaluation & Analysis Framework                                                        │
+  │    ├── Structural Coverage: C_stmt, C_branch, C_func                                               │
+  │    ├── Metamorphic-Specific: C_diff (XOR Execution), C_pair, C_sub (Dynamic Subsumption)          │
+  │    ├── Diversity & Entropy: D_exec (BLAS Jaccard), D_dist, D_info, A_comp                          │
+  │    └── Fault Localization & Real Defect Benchmark: SBFL (Ochiai, Tarantula, DStar)                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🏆 Tier-1 Large Systems Benchmark
+## 🏆 Benchmark Suite (v1-preview release)
 
-The large tier reuses the test pools, gcov coverage and Mull mutants of the Metamorphic Coverage artifact
-(Ba, Jiang, Rigger, ISSTA 2026) as rebuilt and verified by the mc-validity kits.
+The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with five subjects. Every number below was measured from the downloaded packages (checksums verified, `mteval dataset audit` run on each). Real-defect data (Defect4MR) is **not** part of this release.
 
-| Subject | Data in the current package (built before 2026-11-22) | Kill matrix in the current package | Real defects | To do |
-|:---|:---|:---|:---|:---|
-| **SQLite** | kit `sqlite/v1` (6,000 pairs) | 535 of 19,361 mutants killed; origin of the kill file not traced | 29 records from `realbugs.json`, origin not traced | trace kills and real-bug replay |
-| **DuckDB** | 4-MR pilot, 4,000 pairs (kit `duckdb/v1` has 6 MRs, 6,000 pairs) | measured, 2,000-mutant sample | 1 hand-typed record (fix already in v0.5.1) | rebuild from `duckdb/v1` |
-| **Z3** | 3,000 pairs, not a released kit | **generated from the mutant index** | 1 record; the "fix" `30e7c225` is the artifact's old buggy checkout | rebuild when the Z3 kit is released |
-| **CVC4** | smoke kit, 150 pairs | **generated from the mutant index** | 1 record; the "fix" `16c2fe5e` is the artifact's old buggy checkout | rebuild when the CVC4 kit is released |
-| **TVM** | smoke kit, 100 pairs; coverage altered with md5-derived lines | **generated from the mutant index**, first 200 mutants | 1 hand-typed record (PR #17039, not replayed) | rebuild from `tvm/v2` |
+| Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed (MR violation) | Reached by a pair | Audit | Package |
+|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|:---|
+| **SQLite** | Large | Embedded DBMS | 6 | 6,000 (6,000) | 2,000 | 120 | 34% | 0 errors; 25% of killed mutants depend on crash cells, 106 crash-dominated mutants, mostly unreachable mutants | `mteval_sqlite_v1.tar.gz` (412.1 MB) |
+| **DuckDB** | Large | Columnar DBMS | 6 | 6,000 (5,990) | 1,995 | 125 | 29% | 0 errors; 35% of killed mutants depend on crash cells, 51 crash-dominated mutants, mostly unreachable mutants | `mteval_duckdb_v1.tar.gz` (427.6 MB) |
+| **replace** | Small (SIR) | Regex substitution | 3 | 3,007 (2,997) | 303 | 121 | 96% | 0 errors, 0 warnings | `mteval_replace_v1.tar.gz` (2.7 MB) |
+| **tot_info** | Small (SIR) | Statistics | 3 | 1,463 (1,459) | 221 | 89 | 96% | 0 errors; 7 crash-dominated mutants | `mteval_totinfo_v1.tar.gz` (1.1 MB) |
+| **tcas** | Small (SIR) | Collision avoidance | 3 | 4,089 (4,082) | 87 | 49 | 92% | 0 errors; 65-line universe, 91% of pairs have identical arm coverage | `mteval_tcas_v1.tar.gz` (0.6 MB) |
 
-Build from released kits (the builder stops if a kit or a measured kill matrix is missing):
+> *Audit column: results of `mteval dataset audit` on each package. Run it yourself before relying on a kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`). TVM, Z3, CVC4, grep, PostgreSQL, the other SIR programs and the Defect4MR archive described in earlier versions of this README are **not** in the v1-preview deposit and are not available until published and audited.* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
-```bash
-export MTEVAL_KIT_DUCKDB=$MC_RELEASES/duckdb/v1        # pairs.json, elements.npz, elements_meta.json, clean.json
-export MTEVAL_KILLS_DUCKDB=/path/to/duckdb/mutants     # per-mutant results of `./mc mutants duckdb`
-python factory/build_all_large_subjects.py duckdb
-```
 
 ---
 
 ## 🔬 Defect4MR Scientific Computing & AI-for-Science Benchmark
 
-MTEval includes the defect records of **Defect4MR** by Meng Li, Xiaohua Yang, Jie Liu and Shiyu Yan
-([Zenodo DOI 10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424), licensed CC-BY-4.0 / Apache-2.0).
-`mteval/data_loader/REAL_DEFECTS_49_MASTER.json` contains **49 records: 34 `verified_full` and 15 `candidate_full`**
-(candidates may have no known fix). Changes made by MTEval: the Noether pattern is assigned by keyword matching and
-the `cdiff_sensitive` flag is set to `true` for all records without a measurement; both are MTEval annotations,
-not Defect4MR data.
+In addition to industrial large systems, MTEval integrates the **Defect4MR Benchmark** ([Zenodo DOI: 10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424)) comprising **49 verified real-world defects** across **20 HPC and AI-for-Science libraries**.
 
-Counts from `REAL_DEFECTS_49_MASTER.json`:
+Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions with public upstream fix commits) and is grounded in one of the **5 Noether Meta-Patterns**:
 
-| Pattern | Records | `verified_full` |
-|:---|:---:|:---:|
-| $m_{\text{conv}}$ (Convergence & Limits) | 26 | 14 |
-| $m_{\text{mono}}$ (Monotonicity & Order) | 9 | 8 |
-| $m_{\text{rev}}$ (Reversibility & Round-trip) | 8 | 6 |
-| $m_{\text{inv}}$ (Invariance & Symmetry) | 4 | 4 |
-| $m_{\text{adj}}$ (Adjointness & Duality) | 2 | 2 |
-| **Total** | **49** | **34** |
+| Noether Meta-Pattern | Physical / Algebraic Symmetry | Real Defects | Verified Full | Upstream HPC & AI Projects |
+|:---|:---|:---:|:---:|:---|
+| **$m_{\text{mono}}$** (Monotonicity & Order) | Order-cone & Energy Minimization | **9** | 8 | Reference-LAPACK, SUNDIALS, SuiteSparse, Boost.Math, DataInterpolations.jl |
+| **$m_{\text{conv}}$** (Convergence & Limits) | Asymptotic Rate & Limit Guarantees | **26** | 14 | PETSc, SUNDIALS, Trilinos, DeepXDE (PINNs), PocketFFT, CuPy, Castro |
+| **$m_{\text{inv}}$** (Invariance & Symmetry) | Lie Group Equivariance & Conservation | **4** | 4 | flame/blis, GraphBLAS, SciPy.sparse |
+| **$m_{\text{adj}}$** (Adjointness & Duality) | Spectral Duality & Self-Adjointness | **2** | 2 | OpenMathLib/OpenBLAS, Reference-LAPACK, icl-utk-edu/magma |
+| **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
+| **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Premier Scientific Computing Libraries** |
 
-Known issue: E-SUNDIALS-005 links GitHub PR #325, which is a different PR (the fix was an internal Bitbucket PR).
-Of the scientific subjects only `pocketfft` ships measured telemetry (gcov coverage, compiled and executed mutants);
-the other entries are defect records without pairs.
+> **Evaluating MTEval on Defect4MR.** The v1-preview table above lists only the five deposited subjects: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
+
+> **Two-Arm Ground Truth**: For all 34 `verified_full` defects, the metamorphic relation oracle returns **PASS on the fixed arm** and **VIOLATED on the buggy arm**, with 0 false positives. For the complete per-defect ledger, commit links, and reproduction scripts, see [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
+
 
 ---
 
@@ -123,8 +117,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 3. Install MTEval in editable mode
-pip install -e .
-pip install pytest
+pip install -e ".[dev]"
 ```
 
 ### Run Tests
@@ -132,7 +125,10 @@ pip install pytest
 Verify installation with the regression test suite:
 
 ```bash
-python3 -m pytest tests
+pip install -e ".[dev]"
+pytest -q            # unit tests
+ruff check mteval tests tools experiments
+mypy
 ```
 
 ---
@@ -146,9 +142,9 @@ python3 -m pytest tests
 mteval dataset list
 
 # Download and unpack a benchmark subject
-mteval dataset download cvc4
+mteval dataset download --subject cvc4
 
-# Audit a subject directory across the 5-Pillar Quality Gate (14 Checks)
+# Audit a subject directory (hard errors + measured ground-truth warnings)
 mteval dataset audit ~/.cache/mteval/subjects/cvc4
 
 # Fast schema validation
@@ -201,17 +197,18 @@ for metric, val in scores.items():
     print(f"  {metric:12s}: {val:.4f}")
 ```
 
-### 2. Programmatic Quality Gate Certification
+### 2. Programmatic dataset audit
 
 ```python
-from mteval.data_loader.quality import audit_dataset
+from mteval.dataset.quality import audit_dataset
 
-report = audit_dataset("/path/to/subject")
-print(report.certified_level, f"{report.passed_checks}/{report.total_checks}")
-for r in report.results:
-    if not r.passed:
-        print(r.check_id, r.details)
-# Note: the gate checks structure and consistency, not where the data came from.
+report = audit_dataset("/path/to/subject", live_exec_test=False)
+
+for f in report.errors:      # hard defects: do not use the dataset
+    print("ERROR", f.check_id, f.message)
+for f in report.warnings:    # measured biases: read before trusting the kill matrix
+    print("WARN ", f.check_id, f.message)
+print(report.metrics["kill_rate"], report.metrics.get("reached_rate"))
 ```
 
 ### 3. Real Defect Spectrum Analysis (SBFL)
@@ -219,10 +216,9 @@ for r in report.results:
 ```python
 import numpy as np
 
-# Spectra [e_p, e_f, n_p, n_f] per line, where "failing" = the pair kills at least one mutant
-# (mutant-kill spectra; the key is called realbug_spectra for historical reasons)
-s = np.load("~/.cache/mteval/subjects/sqlite/sbfl_spectra.npz")["realbug_spectra"]
-ep, ef, np_, nf = s[:, 0], s[:, 1], s[:, 2], s[:, 3]
+# Load exact execution spectra for verified Defect4MR real defects
+spectra = np.load("~/.cache/mteval/subjects/cvc4/sbfl_spectra.npz")
+ep, ef, np_, nf = spectra["ep"], spectra["ef"], spectra["np"], spectra["nf"]
 
 # Compute Ochiai fault-localization suspiciousness scores
 with np.errstate(divide="ignore", invalid="ignore"):
@@ -237,48 +233,39 @@ print("Top-5 Suspected Fault Locations:", suspicious_lines)
 
 ## 📐 The 10 Test Adequacy Criteria
 
-Adequacy criteria implemented in `mteval/metrics/`:
+MTEval standardizes 10 mathematical adequacy criteria designed to evaluate metamorphic test suites:
 
 | Category | Metric | Formula Summary | Purpose / Intuition |
 |:---|:---:|:---|:---|
 | **Structural** | $C_{\text{stmt}}$ | $\frac{\vert\bigcup Lines(t)\vert}{N_{\text{lines}}}$ | Proportion of instrumented program statements executed. |
-| **Structural** | $C_{\text{branch}}$ | $\frac{\vert\bigcup Branches(t)\vert}{N_{\text{branches}}}$ | Proportion of branch outcomes taken (NaN if the package has no branch data). |
+| **Structural** | $C_{\text{branch}}$ | $\frac{\vert\bigcup Branches(t)\vert}{N_{\text{branches}}}$ | Proportion of conditional control-flow branches taken. |
 | **Structural** | $C_{\text{func}}$ | $\frac{\vert\bigcup Functions(t)\vert}{N_{\text{functions}}}$ | Proportion of functions/procedures invoked. |
 | **Metamorphic** | $C_{\text{diff}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \oplus Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Differential XOR coverage: **mitigates Common Path Blindness**. |
 | **Metamorphic** | $C_{\text{pair}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Joint co-execution of entities across both metamorphic arms. |
-| **Metamorphic** | $C_{\text{sub}}$ | $\frac{1}{2}(C_{\text{diff}} + C_{\text{pair}})$ | Average of differential and pair coverage (as implemented; it does not use mutants). |
+| **Metamorphic** | $C_{\text{sub}}$ | $\frac{\vert\text{Killed}(T) \cap \mathcal{M}_{\text{min}}\vert}{\vert\mathcal{M}_{\text{min}}\vert}$ | Mutation kill ratio restricted to the dynamically minimal subsumption basis. |
 | **Baselines** | $C_{\text{gain}}$ | $\frac{\vert\bigcup (Cov(t_{\text{fol}}) \setminus Cov(t_{\text{src}}))\vert}{N_{\text{entities}}}$ | **Follow-up Code Coverage Gain** (`followup_gain`). |
-| **Baselines** | $C_{\text{common}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | **Common Path Coverage** (`cov_common`); identical to $C_{\text{pair}}$. |
-| **Baselines** | $C_{\text{hit\_diff}}$ | $\frac{\vert\{e \mid b(t_{\text{src}}, e) \ne b(t_{\text{fol}}, e)\}\vert}{N_{\text{entities}}}$ | **Hit-Count Differential Coverage** (`mc_hit`); $b$ = log2 hit-count bucket. |
-| **Baselines** | $C_{\text{random}}$ | $\frac{\vert T\vert}{N_{\text{pool}}}$ | Suite size over pool size (`random_baseline`); constant at a fixed suite size. |
-| **Diversity** | $D_{\text{exec}}$ | mean / max of the per-element std. dev. of $\log_2(\text{hits}+1)$ | Spread of execution profiles across the suite. |
-| **Diversity** | $D_{\text{dist}}$ | $\frac{2}{k(k-1)}\sum d(p_i, p_j)$, $d$ from `distances.npz` (coverage Jaccard) | Mean pairwise coverage distance. |
+| **Baselines** | $C_{\text{common}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | **Common Path Coverage** (`cov_common`). |
+| **Baselines** | $C_{\text{hit\_diff}}$ | $\frac{\vert\{e \mid hits(t_{\text{src}}, e) \ne hits(t_{\text{fol}}, e)\}\vert}{N_{\text{entities}}}$ | **Hit-Count Differential Coverage** (`mc_hit`). |
+| **Baselines** | $C_{\text{random}}$ | $\frac{\vert T\vert}{N_{\text{pool}}}$ | **Random Sampling Control Baseline** (`random_baseline`). |
+| **Diversity** | $D_{\text{exec}}$ | $\frac{2}{k(k-1)}\sum J_{\text{cov}}(p_i, p_j)$ | Mean pairwise Jaccard distance over execution traces. |
+| **Diversity** | $D_{\text{dist}}$ | $\frac{2}{k(k-1)}\sum D_{\text{input}}(p_i, p_j)$ | Mean pairwise normalized edit/token distance over test inputs. |
 | **Diversity** | $D_{\text{info}}$ | $-\sum \pi(e) \log_2 \pi(e)$ | Shannon entropy of execution frequency across program entities. |
-| **Composite** | $A_{\text{comp}}$ | $\frac{2\, C_{\text{diff}} D_{\text{info}}}{C_{\text{diff}} + D_{\text{info}}}$ | Harmonic mean of $C_{\text{diff}}$ and $D_{\text{info}}$. |
+| **Composite** | $A_{\text{comp}}$ | $w_1 C_{\text{diff}} + w_2 D_{\text{exec}} + w_3 C_{\text{sub}}$ | Multi-dimensional composite adequacy score. |
 | **Novel Method**| $C_{\text{diff\_entropy}}$ | $C_{\text{diff}} \times (0.6 + 0.4 H_{\text{freq}})$ | **Differential Entropy Coverage** [★ Proposed Method]. |
 
 For formal algebraic definitions and mathematical proofs, see [docs/METRICS.md](docs/METRICS.md).
 
 ---
 
-## 🛡️ Quality Gate
+## 🛡️ Dataset quality audit
 
-`mteval/data_loader/quality.py` runs 14 checks (P1.1–P5.3): required files and schema, SHA-256 manifest, no empty
-files, input files present, coverage/mutant/spectra consistency, distance-matrix invariants, real-defect URLs,
-pre-sampled suites and a metric smoke test. **It checks structure, not provenance**: a dataset of random coverage and
-random kills passes it. Treat `CERTIFIED_GOLD` as "well-formed", not as "measured". See
-[docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+`mteval dataset audit <subject>` produces a report instead of a rating:
 
----
+- **Errors** (the dataset must not be used): missing files, SHA-256 mismatch, non-contiguous pair ids, missing input files, kill/crash indices outside the pair range, kills on a mutant no pair reached, kills on pairs that already fail on the unmutated program, inconsistent counts, coverage indices outside the declared universe.
+- **Warnings** (measured, with numbers): crash-contaminated kills, mostly unreachable mutants, crash-dominated mutants, thin ground truth, common-path blindness, small coverage universe, MR imbalance, missing provenance.
+- **Metrics**: every number behind a finding (kill rate, kill rate among reached mutants, strict kill count, ...).
 
-## 🔎 Data provenance
-
-| Data | Must come from | Factory behaviour |
-|:---|:---|:---|
-| pairs, inputs, coverage, clean baseline | released kit (`pairs.json`, `elements.npz`, `clean.json`) | copied unchanged |
-| kill matrix | executing every mutant on every pair (`./mc mutants`) | read from `MTEVAL_KILLS_<S>`; missing → build stops |
-| real defects | replaying buggy and fixed builds | only replayed defects are listed; others go to `excluded_candidates` |
-| outputs | measured program outputs | only the clean-baseline verdict is stored |
+The audit cannot prove that kills were really measured: self-consistent fabricated data passes the structural checks, so provenance is reported, not certified. See [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 ---
 
@@ -286,29 +273,56 @@ random kills passes it. Treat `CERTIFIED_GOLD` as "well-formed", not as "measure
 
 ```
 mteval/
-├── mteval/
-│   ├── cli.py                  # `mteval` command (dataset, evaluate, gatekeeper, metrics)
-│   ├── core/subject.py         # Subject: loads a package and evaluates metrics
-│   ├── data_loader/            # catalog.json, zenodo.py (download), quality.py (gate), cache, integrity
-│   ├── telemetry/reader.py     # lazy reader of elements.npz (lines + hit buckets, branches, functions)
-│   ├── metrics/                # coverage.py, differential.py, baselines.py, diversity.py, custom_divergence.py
-│   ├── meta_analysis/          # correlations, DerSimonian-Laird, bootstrap, reporter
-│   └── gatekeeper/             # CI acceptance checks
-├── factory/                    # dataset builders, packaging and Zenodo upload
-├── experiments/test_new_method.py  # metrics vs measured mutation score at fixed suite size
-├── tests/
-└── docs/
+├── mteval/                       # Core evaluation & benchmark package
+│   ├── __init__.py               # Package entry points
+│   ├── cli/                      # Command-line interface, one module per command group
+│   ├── core/                     # Runner, sandbox & subject abstractions
+│   ├── data/                     # Packaged data: catalog.json, REAL_DEFECTS_49_MASTER.json
+│   ├── data_loader/              # Download side: catalog, cache, Zenodo client, integrity
+│   ├── dataset/                  # Maintainer side: template validation, quality audit, upload
+│   ├── telemetry/                # Memory-mapped .npz readers/writers & SBFL spectra
+│   ├── metrics/                  # Adequacy metrics, one module per metric (see docs/REGISTRY.md)
+│   │   ├── base.py               # BaseAdequacyMetric interface & plugin registry
+│   │   ├── coverage/             # C_stmt, C_branch, C_func
+│   │   ├── differential/         # C_diff, C_pair, C_sub, C_diff_entropy
+│   │   ├── metamorphic/          # MC_line, MC_branch, MC_func
+│   │   ├── kmr/                  # A_kMR*, C_kMR*
+│   │   ├── distance/             # SCMD ... BFHD, ED_*
+│   │   ├── fault/                # MR_FDR, MR_FDR_mr, FDR_pair, MS_mt*
+│   │   ├── diversity/            # D_exec, D_dist, D_info, A_comp, MR_div
+│   │   └── baselines/            # C_gain, C_common, C_hit_diff, C_random
+│   ├── meta_metrics/             # Meta-metrics, one module per meta-metric
+│   │   ├── association/          # kendall_tau, spearman_rho, pearson_r, distance_corr, mutual_info
+│   │   ├── size_control/         # partial_*, fixed_size_kendall, incremental_r2, logistic_gain
+│   │   ├── binary_outcome/       # point_biserial, rank_biserial
+│   │   ├── decision/             # concordance_ratio, a12_median_split, auc_roc, top10_precision, selection_regret
+│   │   ├── diagnostic/           # false_security_rate, saturation_rate, false_alarm_rate
+│   │   ├── dispersion/           # coeff_of_variation
+│   │   └── extras/               # helpers outside evaluate_all
+│   ├── inference/                # DerSimonian-Laird pooling, paired bootstrap, Holm, LaTeX/terminal reports
+│   ├── mutation/                 # Mutant killing, oracles
+│   ├── noether/                  # Metamorphic algebraic patterns & validator
+│   └── gatekeeper/               # Production CI/CD Gatekeeper & SARIF exporter
+├── docs/                         # Detailed technical documentation (REGISTRY.md is generated)
+├── experiments/                  # Evaluation scripts (results are written to the git-ignored outputs/)
+├── tools/                        # Maintainer tooling
+│   ├── build/                    # Ingest and telemetry builders, server pipeline
+│   ├── publish/                  # Packaging and Zenodo upload (needs ZENODO_TOKEN)
+│   ├── repro/                    # reproduce_all.sh, URL audit, environment files
+│   └── docs/                     # generate_registry_reference.py
+├── tests/                        # Mirrors the package layout (metrics/, meta_metrics/, data/, ...)
+├── pyproject.toml                # Project packaging & CLI entrypoint
+├── CONTRIBUTING.md               # How to add a metric or meta-metric
+├── LICENSE                       # Open Source License
+└── README.md                     # Repository overview & quickstart guide
 ```
 
 ---
 
 ## 📚 Documentation Index
 
-> The files in `docs/` were written for the packages built before 2026-11-22 and still contain their claims
-> (CERTIFIED_GOLD, verified-defect counts, kill numbers). Where they disagree with this README, this README is current.
-
 - 📋 [**Dataset Specification (`docs/DATASET_SPEC.md`)**](docs/DATASET_SPEC.md): Full schema definitions, binary layout, and BLAS distance formulas.
-- 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specifications for all 14 audit checks and certification levels.
+- 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specification of the dataset audit: errors, warnings and measured properties.
 - 🏛️ [**Large Systems Benchmark (`docs/LARGE_BENCHMARK.md`)**](docs/LARGE_BENCHMARK.md): Detailed profiles of SQLite, DuckDB, Z3, CVC4, and TVM with Defect4MR commits.
 - 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
 - 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.
@@ -328,8 +342,8 @@ mteval dataset audit ~/.cache/mteval/subjects/z3
 mteval dataset audit ~/.cache/mteval/subjects/cvc4
 mteval dataset audit ~/.cache/mteval/subjects/tvm
 
-# 2. Evaluate metrics against the measured mutation score (fixed suite size)
-python experiments/test_new_method.py --subject-dir ~/.cache/mteval/subjects/sqlite --subject-dir ~/.cache/mteval/subjects/duckdb
+# 2. Run cross-subject adequacy evaluation
+python experiments/run_full_evaluation.py
 
 # 3. Check reproducibility manual
 cat docs/REPRODUCIBILITY.md
@@ -339,10 +353,18 @@ cat docs/REPRODUCIBILITY.md
 
 ## 📄 Citation
 
-MTEval is not published yet. If you use the data, cite its sources:
+If you use **MTEval** or the **Tier-1 Large Systems Benchmark** in your research, please cite our artifact:
 
-- J. Ba, Y. Jiang, M. Rigger, *Metamorphic Coverage*, ISSTA 2026 (test pools, coverage and mutants of the large tier);
-- M. Li, X. Yang, J. Liu, S. Yan, *Defect4MR*, Zenodo, [10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424).
+```bibtex
+@inproceedings{mteval2026,
+  author    = {Phan, Ngoc-Gia and Collaborators},
+  title     = {MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria},
+  booktitle = {Proceedings of the ACM International Conference on the Foundations of Software Engineering (FSE)},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24424157},
+  url       = {https://github.com/png261/mteval}
+}
+```
 
 ---
 

@@ -74,7 +74,7 @@ Standard structural coverage suffers from **Common Path Blindness**: test pairs 
 
 ### 4. Classical & Literature Baseline Criteria
 
-To benchmark novel criteria against the full spectrum of prior art (Ba et al., ISSTA 2026; Chen et al.):
+Reference points and controls. Only `C_diff` (= MC of Ba et al., ISSTA 2026) and the hit-count variant `C_hit_diff` (an option of the authors' artifact, not described in the paper text) come from the literature. `C_gain`, `C_common`, `C_pair`, `C_sub`, `C_random` and `C_diff_entropy` are defined by this project. The registry reference ([REGISTRY.md](REGISTRY.md)) lists the source and how it was verified for every metric:
 
 - **Follow-up Code Coverage Gain ($C_{\text{gain}}$ / $\text{followup\_gain}$)**:
   Measures the asymmetric code expansion unlocked specifically by the follow-up input:
@@ -84,7 +84,7 @@ To benchmark novel criteria against the full spectrum of prior art (Ba et al., I
   Measures intersection code executed simultaneously by both source and follow-up inputs:
   $$C_{\text{common}}(T) = \frac{|\bigcup_{p = (t_{\text{src}}, t_{\text{fol}}) \in T} \left(Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}})\right)|}{N_{\text{entities}}}$$
 
-- **Hit-Count Weighted Metamorphic Coverage ($C_{\text{hit\_diff}}$ / $\text{mc\_hit}$)**:
+- **Hit-Count Differential Metamorphic Coverage ($C_{\text{hit\_diff}}$ / $\text{mc\_hit}$)**:
   Measures the proportion of program entities where execution frequencies differ across arms:
   $$C_{\text{hit\_diff}}(T) = \frac{|\{e \mid \exists p=(t_{\text{src}}, t_{\text{fol}}) \in T, \text{hits}(t_{\text{src}}, e) \neq \text{hits}(t_{\text{fol}}, e)\}|}{N_{\text{entities}}}$$
 
@@ -96,6 +96,34 @@ To benchmark novel criteria against the full spectrum of prior art (Ba et al., I
   Weights metamorphic differential coverage by the Shannon entropy of execution frequencies, penalizing trivial branch toggling while rewarding deep loop/recursion exploration:
   $$C_{\text{diff\_entropy}}(T) = C_{\text{diff}}(T) \times \left(0.6 + 0.4 \times \frac{H(\text{Counts})}{\log_2(N_{\text{entities}})}\right)$$
 
+
+---
+
+### 5. Mutation & Fault-Detection Criteria (MT-aware)
+
+A mutant $m$ is **killed** by pair $t$ when running $t$ on $m$ violates the MR of $t$ (`kill_matrix`). Crashes and timeouts are kept separately (`crash_matrix`). `Subject` builds both matrices from `mutants_all.json` / `mutants.json` (fields `kills`, `crashes`, `timeouts`), plus `mutant_valid`, `minimal_mask` (from `mutant_subsumption.json`) and per-pair `mr_ids` (from `pairs.json`). $M$ denotes the valid mutants and $P_r$ the pairs of MR $r$.
+
+| Identifier | Module | Definition |
+|:---|:---|:---|
+| `MS_mt` | `mutation.py` | $\lvert\{m \in M : \exists t \in T \text{ violating } MR(t) \text{ on } m\}\rvert / \lvert M\rvert$ |
+| `MS_mt_crash` | `mutation.py` | as `MS_mt`, crashes / timeouts also count as kills |
+| `MS_mt_rel` | `mutation.py` | denominator = mutants killed by the whole pool (excludes likely-equivalent mutants) |
+| `MS_mt_min` | `mutation.py` | over the minimal (subsumption) mutant set, Ammann et al. ICST 2014 |
+| `MR_div` | `mr_diversity.py` | mean MUT-model diversity over pairs of MRs used in $T$ (Xie et al., SQJ 2024) |
+| `MR_FDR` | `fault_detection.py` | mean over MRs in $T$ of $\lvert\{m : \exists t \in P_r \cap T \text{ kills or crashes } m\}\rvert / \lvert M\rvert$ (crashes count as detection, Liu et al. TSE 2014) |
+| `MR_FDR_mr` | `fault_detection.py` | as `MR_FDR`, MR violations only |
+| `FDR_pair` | `fault_detection.py` | $\frac{1}{\lvert T\rvert \lvert M\rvert}\sum_{t \in T} \lvert\{m : t \text{ kills } m\}\rvert$ |
+
+**MUT model / MR diversity.** For every MR $r$ the kill-rate table is $R[r,m] = \lvert\{t \in P_r : t \text{ kills } m\}\rvert / \lvert P_r\rvert$ and the killed set is $K_r = \{m : R[r,m] > 0\}$. Diversity between two MRs is the Jaccard distance $1 - \lvert K_i \cap K_j\rvert / \lvert K_i \cup K_j\rvert$. The exact formula of the (paywalled) MUT Model paper could not be verified; `mut_model()` exposes the table for alternative distances.
+
+**Reports.** `mutant_kill_report()` (killed / crashed / survived per mutant), `mr_fault_detection_rates()` (per-MR `fdr` and `revealing_rate`) and `mr_diversity_scores()` (pairwise MR diversity).
+**Generating kill data with Mull** (`mteval.mutation`):
+1. Build the program with Mull's plugin: `clang -fpass-plugin=<mull-ir-frontend> -g -grecord-command-line prog.c -o prog`.
+2. `discover_mutants(prog)` runs `mull-runner --dry-run --reporters SQLite` and returns the mutants; `read_mull_sqlite()` reads an existing report.
+3. `MRMutantKiller(oracles={...}).run(mutants, pairs)` enables each mutant through its environment variable, runs both inputs of every pair and applies the MR oracle (`equal`, `equal_unordered_lines`, `numeric_close` or a callable). Pairs whose MR already fails on the original program are reported as `invalid_pairs`.
+4. `write_mutation_outputs()` writes `mutants_all.json`, `mutant_subsumption.json` and `mutation_report.json` in the MTEval format.
+
+> These criteria use mutant kills, i.e. the same ground truth meta-metrics compare against. Treat them as the fault-based reference (and as targets for MR selection), not as independent predictors of mutation score.
 
 ---
 
