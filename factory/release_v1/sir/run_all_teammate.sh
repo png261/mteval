@@ -9,6 +9,8 @@ BASE=$(cd "$(dirname "$0")" && pwd)
 W=$BASE/work
 PROGS=(printtokens printtokens2)
 IMG_ID=sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175
+# Docker 29 with the containerd image store reports the manifest digest instead; this manifest points to IMG_ID
+IMG_MANIFEST=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3
 LOG=$BASE/run_all.log
 say() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 die() { say "ERROR: $*"; exit 1; }
@@ -30,7 +32,7 @@ if ! docker image inspect dc_sqlite > /dev/null 2>&1; then
   zstd -dc "$BASE/dc_sqlite.tar.zst" | docker load >> "$LOG" 2>&1 || die "docker load failed"
 fi
 id=$(docker image inspect -f '{{.Id}}' dc_sqlite)
-[ "$id" = "$IMG_ID" ] || die "image dc_sqlite is $id, expected $IMG_ID: remove it (docker rmi dc_sqlite) and re-run"
+[ "$id" = "$IMG_ID" ] || [ "$id" = "$IMG_MANIFEST" ] || die "image dc_sqlite is $id, expected $IMG_ID: remove it (docker rmi dc_sqlite) and re-run"
 
 # 2. Bundles: check, then unpack once into work/ (never re-unpacked, so progress is kept)
 (cd "$BASE" && sha256sum -c --quiet SHA256SUMS) || die "a bundle is corrupted: download it again"
