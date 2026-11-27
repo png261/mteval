@@ -128,4 +128,32 @@ def kill():
     log("kill done")
 
 
-{"build": build, "cov": cov, "list": list_mutants, "clean": clean, "kill": kill}[PHASE]()
+def faults():
+    """SIR seeded faults (/vers/v<N>/tcas.c): each faulty version built like the clean baseline (clang-15 -O0, no Mull
+    plugin), every valid pair run on it; killed = O_b != O_a. "orig" (built the same way from SRC) is the control."""
+    cl = jl(os.path.join(OUT, "clean.json"))
+    P = [p for p in pairs() if cl[p["id"]]["status"] == "pass"]
+    fd = os.path.join(OUT, "faults"); os.makedirs(fd, exist_ok=True)
+    vers = sorted((v for v in os.listdir("/vers") if re.fullmatch(r"v\d+", v)), key=lambda v: int(v[1:]))
+    for name, src in [("orig", SRC)] + [(v, os.path.join("/vers", v)) for v in vers]:
+        f = os.path.join(fd, f"{name}.json")
+        if os.path.exists(f): continue
+        bd = os.path.join(B, "faults", name); shutil.rmtree(bd, ignore_errors=True); os.makedirs(bd)
+        shutil.copy(os.path.join(src, "tcas.c"), os.path.join(bd, "tcas.c"))
+        r = subprocess.run(["clang-15", "-O0", "-w", "tcas.c", "-o", "prog"], cwd=bd, capture_output=True)
+        rec = {"version": name, "built": r.returncode == 0, "pairs": len(P), "killed": [], "crashed": [], "timedout": []}
+        exe = os.path.join(bd, "prog")
+        for p in P if rec["built"] else []:
+            a, b = run(exe, p["a"]), run(exe, p["b"])
+            if "timeout" in (a["st"], b["st"]): rec["timedout"].append(p["id"])
+            elif "signal" in (a["st"], b["st"]): rec["crashed"].append(p["id"])
+            elif a["out"] != b["out"]: rec["killed"].append(p["id"])
+        jd(rec, f)
+        log("fault", name, "built", rec["built"], "killed", len(rec["killed"]), "crashed", len(rec["crashed"]),
+            "timedout", len(rec["timedout"]), "of", len(P))
+        if name == "orig":
+            assert not (rec["killed"] or rec["crashed"] or rec["timedout"]), "control build disagrees with the clean baseline"
+    log("faults done")
+
+
+{"build": build, "cov": cov, "list": list_mutants, "clean": clean, "kill": kill, "faults": faults}[PHASE]()

@@ -199,4 +199,53 @@ def kill():
     log("kill done")
 
 
-{"build": build, "cov": cov, "list": list_mutants, "clean": clean, "kill": kill}[PHASE]()
+def faults():
+    """SIR seeded faults: build every faulty version with the compiler of the clean baseline (clang-15 -O0, no Mull
+    plugin) and run every valid pair on it; killed = the MR relation is violated. Versions: /vers/v<N>/ (SIR
+    versions.alt/versions.orig), or, with FAULT_SEEDS=<FaultSeeds.h> (grep), one build of /src per macro it lists.
+    "orig" (built the same way from /src) is the control: it must kill no valid pair."""
+    cl = jl(os.path.join(DIR, "clean.json"))
+    P = [p for p in pairs() if cl[p["id"]]["status"] == "pass"]
+    fd = os.path.join(DIR, "faults")
+    os.makedirs(fd, exist_ok=True)
+    seeds = os.environ.get("FAULT_SEEDS")
+    if seeds:
+        vers = [(m, SRC, [f"-D{m}"]) for m in re.findall(r"#define\s+(\w+)", open(seeds).read())]
+    else:
+        vers = [(v, os.path.join("/vers", v), []) for v in sorted(os.listdir("/vers"), key=lambda v: int(v[1:]))
+                if re.fullmatch(r"v\d+", v)]
+    for name, src, defs in [("orig", SRC, [])] + vers:
+        f = os.path.join(fd, f"{name}.json")
+        if os.path.exists(f):
+            continue
+        bd = os.path.join(B, "faults", name)
+        shutil.rmtree(bd, ignore_errors=True)
+        os.makedirs(bd)
+        for x in os.listdir(src):
+            if x.endswith((".c", ".h")):
+                shutil.copy(os.path.join(src, x), os.path.join(bd, x))
+        r = subprocess.run(["clang-15", "-O0", "-std=gnu89", "-w", "-Wno-error=return-type", *XFLAGS, *defs, *csrcs(bd),
+                            "-o", "prog", "-lm"], cwd=bd, capture_output=True)
+        rec = {"version": name, "defines": defs, "built": r.returncode == 0, "pairs": len(P),
+               "killed": [], "crashed": [], "timedout": []}
+        exe = os.path.join(bd, "prog")
+        for p in P if rec["built"] else []:
+            a, b = run(exe, p["a"]), run(exe, p["b"])
+            if "timeout" in (a["st"], b["st"]):
+                rec["timedout"].append(p["id"])
+                if MAX_TO and len(rec["timedout"]) >= MAX_TO:  # hanging version: stop, as for mutants
+                    rec["aborted_after_timeouts"] = True
+                    break
+            elif "signal" in (a["st"], b["st"]):
+                rec["crashed"].append(p["id"])
+            elif not sir_rel.check(p["rel"], p["info"], a["out"], b["out"]):
+                rec["killed"].append(p["id"])
+        jd(rec, f)
+        log("fault", name, "built", rec["built"], "killed", len(rec["killed"]), "crashed", len(rec["crashed"]),
+            "timedout", len(rec["timedout"]), "of", len(P))
+        if name == "orig":
+            assert not (rec["killed"] or rec["crashed"] or rec["timedout"]), "control build disagrees with the clean baseline"
+    log("faults done")
+
+
+{"build": build, "cov": cov, "list": list_mutants, "clean": clean, "kill": kill, "faults": faults}[PHASE]()
