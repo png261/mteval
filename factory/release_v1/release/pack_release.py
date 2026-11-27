@@ -137,6 +137,34 @@ for fn in sorted(os.listdir(f"{src}/mutants")):
     recs.append(m)
 json.dump(recs, open(f"{out}/mutants_all.json", "w"))
 
+# SIR seeded faults (phase "faults" of sir_pipeline.py / sir_tcas_pipeline.py): pair names -> package ids
+fsrc = f"{H}/sir_build/out/tcas_xie/faults" if name == "tcas" else f"{H}/sir_build/pairs/{name}_xie/faults"
+seeded = None
+if cfg["tier"] != "large" and os.path.isdir(fsrc):
+    ids = {p["name"]: p["id"] for p in pairs}
+    os.makedirs(f"{out}/faults")
+    frecs = []
+    for fn in sorted(os.listdir(fsrc)):
+        r = jl(f"{fsrc}/{fn}")
+        rec = {"version": r["version"], "defines": r.get("defines", []), "built": r["built"],
+               "kills": sorted(ids[x] for x in r["killed"]), "crashes": sorted(ids[x] for x in r["crashed"]),
+               "timedout": sorted(ids[x] for x in r["timedout"]),
+               "aborted_after_timeouts": r.get("aborted_after_timeouts", False)}
+        assert set(rec["kills"] + rec["crashes"] + rec["timedout"]) <= valid, fn
+        json.dump(rec, open(f"{out}/faults/{fn}", "w"))
+        frecs.append(rec)
+    ctrl = [r for r in frecs if r["version"] == "orig"]
+    assert len(ctrl) == 1 and not (ctrl[0]["kills"] or ctrl[0]["crashes"] or ctrl[0]["timedout"]), "control build"
+    fv = [r for r in frecs if r["version"] != "orig"]
+    seeded = {"what": "SIR seeded (hand-written) faults: each faulty version (SIR versions.alt/versions.orig/vN; grep: the "
+                      "FaultSeeds.h macro of v5) built with clang-15 -O0 and run on every valid pair; kills = the MR is "
+                      "violated. faults/orig.json is the control: the original program built the same way, no kills",
+              "versions": len(fv), "detected": sum(bool(r["kills"]) for r in fv),
+              "undetected": [r["version"] for r in fv if not r["kills"]], "not_built": [r["version"] for r in fv if not r["built"]]}
+    if name == "grep":
+        seeded["note"] = ("v5 has one seeded fault (FAULTY_F_DG_1, in the directory-reading code used by grep -r); "
+                          "no pair executes those lines, so no pair can detect it")
+
 mrs = sorted({p["mr"] for p in pairs})
 meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)", "system": cfg["system"],
         "mrs": cfg["mrs"], "mr_labels": mrs, "mutants": cfg["mutants"],
@@ -148,6 +176,8 @@ meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)
         "ground_truth": {"kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
                          "restricted_to_valid_pairs": True, **stat},
         "toolchain": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"}
+if seeded:
+    meta["seeded_faults"] = seeded
 json.dump(meta, open(f"{out}/subject_meta.json", "w"), indent=1)
 
 if name in SIR_SHA:
