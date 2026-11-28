@@ -1,0 +1,7 @@
+2026-11-28 20:12:58 start L3 schedule2 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14 code=17054f6
+2026-11-28 20:12:59 build done
+2026-11-28 20:13:00 list done
+2026-11-28 20:32:37 cov done
+2026-11-28 20:33:47 clean done
+2026-11-28 22:06:44 kill done
+2026-11-28 22:14:12 DONE L3 schedule2

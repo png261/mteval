@@ -1,0 +1,49 @@
+[*] Auditing 
+/home/intekcom/IT5440/mteval_repro/pkg/L3_17054f6/printtokens/final/mteval_print
+tokens_v1 ...
+                              Measured properties                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                          ┃ Value                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ manifest_files                  │ 6850                                       │
+│ n_pairs                         │ 6673                                       │
+│ pairs_per_mr                    │ {'xie_mr1': 2550, 'xie_mr2': 1212,         │
+│                                 │ 'xie_mr3': 2911}                           │
+│ input_pairs_checked             │ 1113                                       │
+│ identical_input_pair_rate       │ 0.0                                        │
+│ n_invalid_pairs                 │ 289                                        │
+│ n_mutants                       │ 158                                        │
+│ mutant_statuses                 │ {'ok': 158}                                │
+│ n_killed_mutants                │ 72                                         │
+│ kill_cells                      │ 59893                                      │
+│ kill_crash_overlap_cells        │ 0                                          │
+│ mutants_with_kill_crash_overlap │ 0                                          │
+│ n_killed_mutants_strict         │ 72                                         │
+│ killed_only_via_crash_cells     │ 0                                          │
+│ kill_rate                       │ 0.4557                                     │
+│ crash_dominated_mutants         │ 0                                          │
+│ reached_rate                    │ 0.943                                      │
+│ kill_rate_among_reached         │ 0.4832                                     │
+│ kill_cells_on_invalid_pairs     │ 0                                          │
+│ n_lines                         │ 199                                        │
+│ n_branches                      │ 109                                        │
+│ n_funcs                         │ 18                                         │
+│ identical_arm_rate              │ 0.1743                                     │
+│ toolchain                       │ {'image':                                  │
+│                                 │ 'sha256:113fd8ddc673abf59ec34b93f63c9cb8f… │
+│                                 │ 'coverage': 'gcc 11.4 -O0 --coverage +     │
+│                                 │ gcovr 6.0', 'mutants': 'clang-15 + Mull    │
+│                                 │ 0.34.2 mull-ir-frontend-15 /               │
+│                                 │ mull-runner-15', 'seeded_faults':          │
+│                                 │ 'clang-15 -O0', 'text': 'gcc 11.4 + gcovr  │
+│                                 │ 6.0 (coverage), clang-15 + Mull 0.34       │
+│                                 │ (mutants), Docker images of the artifact'} │
+│ sample_metrics                  │ {'C_stmt': 0.9146, 'C_diff': 0.5879,       │
+│                                 │ 'MS_mt': 0.2658}                           │
+└─────────────────────────────────┴────────────────────────────────────────────┘
+Report written to 
+/home/intekcom/IT5440/mteval_repro/logs/mteval_audit_printtokens_new.json
+
+0 error(s), 0 warning(s) in 1.96s.
+No hard errors.
+

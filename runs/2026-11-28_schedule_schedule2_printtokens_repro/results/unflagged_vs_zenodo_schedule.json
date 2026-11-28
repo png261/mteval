@@ -1,0 +1,11 @@
+{
+ "differing_cells": 0,
+ "not_flagged_cells": 0,
+ "transitions_flagged": {},
+ "transitions_not_flagged": {},
+ "mutants_differing": 0,
+ "mutants_with_not_flagged_cells": 0,
+ "not_flagged_cells_in_mutants_with_unstable_cells": 0,
+ "mutants_differing_without_any_unstable_cell": [],
+ "per_mutant": {}
+}

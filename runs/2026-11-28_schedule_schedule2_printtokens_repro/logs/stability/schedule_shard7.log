@@ -1,0 +1,12 @@
+16:54:59 shard 7/8 1/11 m7 cells 3968 unstable 0 elapsed 87s
+16:56:55 shard 7/8 2/11 m15 cells 5501 unstable 0 elapsed 203s
+16:58:43 shard 7/8 3/11 m23 cells 4753 unstable 0 elapsed 311s
+17:03:39 shard 7/8 4/11 m31 cells 5399 unstable 0 elapsed 608s
+17:05:31 shard 7/8 5/11 m39 cells 4939 unstable 0 elapsed 719s
+17:07:37 shard 7/8 6/11 m47 cells 5501 unstable 0 elapsed 845s
+17:09:44 shard 7/8 7/11 m55 cells 5495 unstable 0 elapsed 972s
+17:11:24 shard 7/8 8/11 m63 cells 4192 unstable 0 elapsed 1072s
+17:13:27 shard 7/8 9/11 m71 cells 5085 unstable 0 elapsed 1195s
+17:15:16 shard 7/8 10/11 m79 cells 4774 unstable 0 elapsed 1304s
+17:17:46 shard 7/8 11/11 fv4 cells 5551 unstable 0 elapsed 1454s
+SHARD DONE

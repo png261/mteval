@@ -1,0 +1,441 @@
+{
+ "a": "/home/intekcom/goi_chay_sir_2prog_27-11/work/sir_build/pairs/printtokens_xie",
+ "b": "L3/sir_build/pairs/printtokens_xie",
+ "files": {
+  "pairs.json": "same",
+  "gen_stats.json": "same",
+  "cov_meta.json": "same",
+  "cov.jsonl": "same",
+  "clean.json": "same",
+  "mutants_all.json": "same",
+  "fu/": "same"
+ },
+ "mutants": {
+  "a": 158,
+  "b": 158,
+  "common": 158,
+  "same": 135,
+  "differ": 23,
+  "killed_a": 72,
+  "killed_b": 72,
+  "aborted_a": 28,
+  "aborted_b": 28
+ },
+ "cell_transitions_not_aborted": {
+  "S->C": 1215,
+  "C->S": 1212,
+  "K->S": 283,
+  "S->K": 278
+ },
+ "differ": {
+  "2": {
+   "aborted": [
+    true,
+    true
+   ],
+   "reached": [
+    391,
+    351
+   ],
+   "killed": [
+    91,
+    82
+   ],
+   "transitions": {
+    "C->T": 21,
+    "T->C": 12,
+    "K->C": 8,
+    "C->K": 4,
+    "S->C": 1
+   }
+  },
+  "6": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    6384,
+    6384
+   ],
+   "killed": [
+    1480,
+    1487
+   ],
+   "transitions": {
+    "S->K": 56,
+    "K->S": 49
+   }
+  },
+  "18": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5097,
+    5097
+   ],
+   "killed": [
+    346,
+    344
+   ],
+   "transitions": {
+    "K->S": 2
+   }
+  },
+  "31": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5699,
+    5699
+   ],
+   "killed": [
+    1438,
+    1428
+   ],
+   "transitions": {
+    "K->S": 65,
+    "S->K": 55
+   }
+  },
+  "32": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5699,
+    5699
+   ],
+   "killed": [
+    1004,
+    999
+   ],
+   "transitions": {
+    "K->S": 30,
+    "S->K": 25
+   }
+  },
+  "35": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5699,
+    5699
+   ],
+   "killed": [
+    563,
+    562
+   ],
+   "transitions": {
+    "K->S": 2,
+    "S->K": 1
+   }
+  },
+  "36": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5699,
+    5699
+   ],
+   "killed": [
+    541,
+    531
+   ],
+   "transitions": {
+    "K->S": 38,
+    "S->K": 28
+   }
+  },
+  "45": {
+   "aborted": [
+    true,
+    true
+   ],
+   "reached": [
+    50,
+    2034
+   ],
+   "killed": [
+    0,
+    0
+   ],
+   "transitions": {
+    "T->C": 50
+   }
+  },
+  "69": {
+   "aborted": [
+    true,
+    true
+   ],
+   "reached": [
+    192,
+    984
+   ],
+   "killed": [
+    0,
+    0
+   ],
+   "transitions": {
+    "T->C": 17
+   }
+  },
+  "74": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    4544,
+    4544
+   ],
+   "killed": [
+    792,
+    788
+   ],
+   "transitions": {
+    "K->S": 25,
+    "S->K": 21
+   }
+  },
+  "75": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    413,
+    413
+   ],
+   "killed": [
+    29,
+    31
+   ],
+   "transitions": {
+    "S->K": 2
+   }
+  },
+  "76": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    1586,
+    1586
+   ],
+   "killed": [
+    251,
+    251
+   ],
+   "transitions": {
+    "S->K": 2,
+    "K->S": 2
+   }
+  },
+  "77": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    633,
+    633
+   ],
+   "killed": [
+    96,
+    105
+   ],
+   "transitions": {
+    "S->K": 11,
+    "K->S": 2
+   }
+  },
+  "79": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    413,
+    413
+   ],
+   "killed": [
+    21,
+    21
+   ],
+   "transitions": {
+    "S->K": 1,
+    "K->S": 1
+   }
+  },
+  "82": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    5699,
+    5699
+   ],
+   "killed": [
+    5,
+    6
+   ],
+   "transitions": {
+    "S->K": 1
+   }
+  },
+  "89": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    6384,
+    6384
+   ],
+   "killed": [
+    0,
+    0
+   ],
+   "transitions": {
+    "S->C": 1215,
+    "C->S": 1212
+   }
+  },
+  "92": {
+   "aborted": [
+    true,
+    true
+   ],
+   "reached": [
+    2289,
+    6261
+   ],
+   "killed": [
+    1004,
+    3161
+   ],
+   "transitions": {
+    "T->C": 50
+   }
+  },
+  "94": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    4544,
+    4544
+   ],
+   "killed": [
+    1064,
+    1076
+   ],
+   "transitions": {
+    "S->K": 30,
+    "K->S": 18
+   }
+  },
+  "98": {
+   "aborted": [
+    true,
+    true
+   ],
+   "reached": [
+    80,
+    86
+   ],
+   "killed": [
+    8,
+    8
+   ],
+   "transitions": {
+    "T->C": 4
+   }
+  },
+  "102": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    2159,
+    2159
+   ],
+   "killed": [
+    552,
+    556
+   ],
+   "transitions": {
+    "S->K": 36,
+    "K->S": 32
+   }
+  },
+  "109": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    413,
+    413
+   ],
+   "killed": [
+    53,
+    50
+   ],
+   "transitions": {
+    "K->S": 3
+   }
+  },
+  "111": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    1586,
+    1586
+   ],
+   "killed": [
+    350,
+    345
+   ],
+   "transitions": {
+    "K->S": 8,
+    "S->K": 3
+   }
+  },
+  "114": {
+   "aborted": [
+    false,
+    false
+   ],
+   "reached": [
+    2105,
+    2105
+   ],
+   "killed": [
+    244,
+    244
+   ],
+   "transitions": {
+    "K->S": 6,
+    "S->K": 6
+   }
+  }
+ }
+}

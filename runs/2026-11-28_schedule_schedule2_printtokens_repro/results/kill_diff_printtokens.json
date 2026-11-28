@@ -1,0 +1,681 @@
+{
+ "mutants": 158,
+ "same_kill_data": 135,
+ "differ": {
+  "2": {
+   "op": "cxx_add_to_sub",
+   "line": 463,
+   "aborted_ref": true,
+   "aborted_new": true,
+   "kills": {
+    "ref": 91,
+    "new": 82,
+    "only_ref": [
+     4,
+     57,
+     231,
+     285,
+     293
+    ],
+    "only_new": [
+     80,
+     104,
+     276,
+     336
+    ]
+   },
+   "crashes": {
+    "ref": 245,
+    "new": 215,
+    "only_ref": [
+     11,
+     16,
+     19,
+     40,
+     63
+    ],
+    "only_new": [
+     4,
+     10,
+     18,
+     41,
+     57
+    ]
+   },
+   "timedout": {
+    "ref": 50,
+    "new": 50,
+    "only_ref": [
+     10,
+     18,
+     41,
+     74,
+     75
+    ],
+    "only_new": [
+     11,
+     16,
+     19,
+     40,
+     63
+    ]
+   },
+   "reached": {
+    "ref": 391,
+    "new": 351,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "6": {
+   "op": "cxx_assign_const",
+   "line": 190,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 1480,
+    "new": 1487,
+    "only_ref": [
+     111,
+     153,
+     414,
+     439,
+     507
+    ],
+    "only_new": [
+     0,
+     30,
+     200,
+     219,
+     282
+    ]
+   }
+  },
+  "18": {
+   "op": "cxx_assign_const",
+   "line": 251,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 346,
+    "new": 344,
+    "only_ref": [
+     3879,
+     4646
+    ],
+    "only_new": []
+   }
+  },
+  "31": {
+   "op": "cxx_assign_const",
+   "line": 553,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 1438,
+    "new": 1428,
+    "only_ref": [
+     266,
+     335,
+     479,
+     494,
+     679
+    ],
+    "only_new": [
+     80,
+     312,
+     824,
+     870,
+     1079
+    ]
+   }
+  },
+  "32": {
+   "op": "cxx_assign_const",
+   "line": 555,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 1004,
+    "new": 999,
+    "only_ref": [
+     62,
+     80,
+     284,
+     959,
+     1080
+    ],
+    "only_new": [
+     127,
+     812,
+     1509,
+     1553,
+     1703
+    ]
+   }
+  },
+  "35": {
+   "op": "cxx_assign_const",
+   "line": 559,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 563,
+    "new": 562,
+    "only_ref": [
+     6315,
+     6531
+    ],
+    "only_new": [
+     5044
+    ]
+   }
+  },
+  "36": {
+   "op": "cxx_assign_const",
+   "line": 561,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 541,
+    "new": 531,
+    "only_ref": [
+     45,
+     159,
+     273,
+     286,
+     305
+    ],
+    "only_new": [
+     95,
+     104,
+     244,
+     279,
+     335
+    ]
+   }
+  },
+  "45": {
+   "op": "cxx_eq_to_ne",
+   "line": 208,
+   "aborted_ref": true,
+   "aborted_new": true,
+   "crashes": {
+    "ref": 0,
+    "new": 1984,
+    "only_ref": [],
+    "only_new": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "timedout": {
+    "ref": 50,
+    "new": 50,
+    "only_ref": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "only_new": [
+     474,
+     475,
+     476,
+     477,
+     478
+    ]
+   },
+   "reached": {
+    "ref": 50,
+    "new": 2034,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "69": {
+   "op": "cxx_lt_to_le",
+   "line": 458,
+   "aborted_ref": true,
+   "aborted_new": true,
+   "crashes": {
+    "ref": 0,
+    "new": 268,
+    "only_ref": [],
+    "only_new": [
+     131,
+     135,
+     136,
+     137,
+     140
+    ]
+   },
+   "timedout": {
+    "ref": 50,
+    "new": 50,
+    "only_ref": [
+     131,
+     135,
+     136,
+     137,
+     140
+    ],
+    "only_new": [
+     432,
+     957,
+     958,
+     959,
+     960
+    ]
+   },
+   "reached": {
+    "ref": 192,
+    "new": 984,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "74": {
+   "op": "cxx_post_dec_to_post_inc",
+   "line": 211,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 792,
+    "new": 788,
+    "only_ref": [
+     1320,
+     1907,
+     1967,
+     2260,
+     2641
+    ],
+    "only_new": [
+     1326,
+     1374,
+     1377,
+     1665,
+     1841
+    ]
+   }
+  },
+  "75": {
+   "op": "cxx_post_dec_to_post_inc",
+   "line": 283,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 29,
+    "new": 31,
+    "only_ref": [],
+    "only_new": [
+     5483,
+     6480
+    ]
+   }
+  },
+  "76": {
+   "op": "cxx_post_dec_to_post_inc",
+   "line": 290,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 251,
+    "new": 251,
+    "only_ref": [
+     4494,
+     6049
+    ],
+    "only_new": [
+     1269,
+     3209
+    ]
+   }
+  },
+  "77": {
+   "op": "cxx_post_dec_to_post_inc",
+   "line": 321,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 96,
+    "new": 105,
+    "only_ref": [
+     2315,
+     2829
+    ],
+    "only_new": [
+     2301,
+     2373,
+     2411,
+     2419,
+     2435
+    ]
+   }
+  },
+  "79": {
+   "op": "cxx_post_inc_to_post_dec",
+   "line": 280,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 21,
+    "new": 21,
+    "only_ref": [
+     342
+    ],
+    "only_new": [
+     4999
+    ]
+   }
+  },
+  "82": {
+   "op": "cxx_pre_dec_to_pre_inc",
+   "line": 553,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 5,
+    "new": 6,
+    "only_ref": [],
+    "only_new": [
+     6177
+    ]
+   }
+  },
+  "89": {
+   "op": "cxx_remove_void_call",
+   "line": 42,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "crashes": {
+    "ref": 4771,
+    "new": 4774,
+    "only_ref": [
+     2,
+     7,
+     9,
+     14,
+     17
+    ],
+    "only_new": [
+     4,
+     8,
+     10,
+     15,
+     16
+    ]
+   }
+  },
+  "92": {
+   "op": "cxx_replace_scalar_call",
+   "line": 196,
+   "aborted_ref": true,
+   "aborted_new": true,
+   "kills": {
+    "ref": 1004,
+    "new": 3161,
+    "only_ref": [],
+    "only_new": [
+     2362,
+     2365,
+     2366,
+     2367,
+     2373
+    ]
+   },
+   "crashes": {
+    "ref": 0,
+    "new": 832,
+    "only_ref": [],
+    "only_new": [
+     1075,
+     1136,
+     1137,
+     1138,
+     1172
+    ]
+   },
+   "timedout": {
+    "ref": 50,
+    "new": 50,
+    "only_ref": [
+     1075,
+     1136,
+     1137,
+     1138,
+     1172
+    ],
+    "only_new": [
+     3021,
+     3026,
+     3130,
+     3217,
+     3222
+    ]
+   },
+   "reached": {
+    "ref": 2289,
+    "new": 6261,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "94": {
+   "op": "cxx_replace_scalar_call",
+   "line": 212,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 1064,
+    "new": 1076,
+    "only_ref": [
+     874,
+     961,
+     989,
+     1080,
+     1118
+    ],
+    "only_new": [
+     36,
+     254,
+     386,
+     434,
+     441
+    ]
+   }
+  },
+  "98": {
+   "op": "cxx_replace_scalar_call",
+   "line": 228,
+   "aborted_ref": true,
+   "aborted_new": true,
+   "crashes": {
+    "ref": 0,
+    "new": 4,
+    "only_ref": [],
+    "only_new": [
+     163,
+     164,
+     630,
+     631
+    ]
+   },
+   "timedout": {
+    "ref": 50,
+    "new": 50,
+    "only_ref": [
+     163,
+     164,
+     630,
+     631
+    ],
+    "only_new": [
+     850,
+     851,
+     859,
+     860
+    ]
+   },
+   "reached": {
+    "ref": 80,
+    "new": 86,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "102": {
+   "op": "cxx_replace_scalar_call",
+   "line": 246,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 552,
+    "new": 556,
+    "only_ref": [
+     709,
+     872,
+     1293,
+     1308,
+     1395
+    ],
+    "only_new": [
+     52,
+     54,
+     417,
+     1086,
+     1299
+    ]
+   }
+  },
+  "109": {
+   "op": "cxx_replace_scalar_call",
+   "line": 284,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 53,
+    "new": 50,
+    "only_ref": [
+     848,
+     5483,
+     5918
+    ],
+    "only_new": []
+   }
+  },
+  "111": {
+   "op": "cxx_replace_scalar_call",
+   "line": 291,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 350,
+    "new": 345,
+    "only_ref": [
+     2187,
+     3207,
+     4496,
+     5557,
+     5722
+    ],
+    "only_new": [
+     4494,
+     5670,
+     6252
+    ]
+   }
+  },
+  "114": {
+   "op": "cxx_replace_scalar_call",
+   "line": 324,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 244,
+    "new": 244,
+    "only_ref": [
+     2324,
+     2411,
+     2662,
+     2682,
+     2948
+    ],
+    "only_new": [
+     2301,
+     2315,
+     2508,
+     2927,
+     2963
+    ]
+   }
+  }
+ },
+ "aborted_ref": [
+  2,
+  3,
+  5,
+  7,
+  9,
+  12,
+  21,
+  26,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  49,
+  50,
+  66,
+  69,
+  72,
+  80,
+  91,
+  92,
+  93,
+  98,
+  120,
+  125,
+  156
+ ],
+ "aborted_new": [
+  2,
+  3,
+  5,
+  7,
+  9,
+  12,
+  21,
+  26,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  49,
+  50,
+  66,
+  69,
+  72,
+  80,
+  91,
+  92,
+  93,
+  98,
+  120,
+  125,
+  156
+ ],
+ "aborted_same": true,
+ "killed_ref": 72,
+ "killed_new": 72
+}

@@ -1,0 +1,244 @@
+{
+ "ref": "/home/intekcom/IT5440/mteval_repro/pkg/L1b/final/mteval_tcas_v1",
+ "new": "/home/intekcom/IT5440/mteval_repro/pkg/L1_17054f6/tcas/final/mteval_tcas_v1",
+ "files": {
+  "ref": 141,
+  "new": 141,
+  "common": 141,
+  "only_ref": [],
+  "only_new": [],
+  "byte_identical": 50,
+  "byte_different": [
+   "MANIFEST.sha256",
+   "README.md",
+   "mutants/m0.json",
+   "mutants/m1.json",
+   "mutants/m10.json",
+   "mutants/m11.json",
+   "mutants/m12.json",
+   "mutants/m13.json",
+   "mutants/m14.json",
+   "mutants/m15.json",
+   "mutants/m16.json",
+   "mutants/m17.json",
+   "mutants/m18.json",
+   "mutants/m19.json",
+   "mutants/m2.json",
+   "mutants/m20.json",
+   "mutants/m21.json",
+   "mutants/m22.json",
+   "mutants/m23.json",
+   "mutants/m24.json",
+   "mutants/m25.json",
+   "mutants/m26.json",
+   "mutants/m27.json",
+   "mutants/m28.json",
+   "mutants/m29.json",
+   "mutants/m3.json",
+   "mutants/m30.json",
+   "mutants/m31.json",
+   "mutants/m32.json",
+   "mutants/m33.json",
+   "mutants/m34.json",
+   "mutants/m35.json",
+   "mutants/m36.json",
+   "mutants/m37.json",
+   "mutants/m38.json",
+   "mutants/m39.json",
+   "mutants/m4.json",
+   "mutants/m40.json",
+   "mutants/m41.json",
+   "mutants/m42.json",
+   "mutants/m43.json",
+   "mutants/m44.json",
+   "mutants/m45.json",
+   "mutants/m46.json",
+   "mutants/m47.json",
+   "mutants/m48.json",
+   "mutants/m49.json",
+   "mutants/m5.json",
+   "mutants/m50.json",
+   "mutants/m51.json",
+   "mutants/m52.json",
+   "mutants/m53.json",
+   "mutants/m54.json",
+   "mutants/m55.json",
+   "mutants/m56.json",
+   "mutants/m57.json",
+   "mutants/m58.json",
+   "mutants/m59.json",
+   "mutants/m6.json",
+   "mutants/m60.json",
+   "mutants/m61.json",
+   "mutants/m62.json",
+   "mutants/m63.json",
+   "mutants/m64.json",
+   "mutants/m65.json",
+   "mutants/m66.json",
+   "mutants/m67.json",
+   "mutants/m68.json",
+   "mutants/m69.json",
+   "mutants/m7.json",
+   "mutants/m70.json",
+   "mutants/m71.json",
+   "mutants/m72.json",
+   "mutants/m73.json",
+   "mutants/m74.json",
+   "mutants/m75.json",
+   "mutants/m76.json",
+   "mutants/m77.json",
+   "mutants/m78.json",
+   "mutants/m79.json",
+   "mutants/m8.json",
+   "mutants/m80.json",
+   "mutants/m81.json",
+   "mutants/m82.json",
+   "mutants/m83.json",
+   "mutants/m84.json",
+   "mutants/m85.json",
+   "mutants/m86.json",
+   "mutants/m9.json",
+   "mutants_all.json",
+   "subject_meta.json"
+  ]
+ },
+ "content": {
+  "mutants_all.json": {
+   "n_ref": 87,
+   "n_new": 87,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 87,
+     "examples": [
+      0,
+      1,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants_all.json (id without path)": {
+   "n_ref": 87,
+   "n_new": 87,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 87,
+     "examples": [
+      0,
+      1,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants/*.json": {
+   "byte_different": 87,
+   "content_different": [
+    "mutants/m0.json",
+    "mutants/m1.json",
+    "mutants/m10.json",
+    "mutants/m11.json",
+    "mutants/m12.json",
+    "mutants/m13.json",
+    "mutants/m14.json",
+    "mutants/m15.json",
+    "mutants/m16.json",
+    "mutants/m17.json"
+   ]
+  },
+  "subject_meta.json": [
+   {
+    "path": "/ground_truth/aborted_after_timeouts",
+    "ref": "<missing>",
+    "new": 0
+   },
+   {
+    "path": "/package_version",
+    "ref": "1.1.0",
+    "new": "1.1.1"
+   }
+  ],
+  "elements.npz": {
+   "keys_ref": 32712,
+   "keys_new": 32712,
+   "only_ref": [],
+   "only_new": [],
+   "arrays_different": 0,
+   "examples": [],
+   "bytes_identical": true
+  },
+  "MANIFEST.sha256": {
+   "lines_ref": 140,
+   "lines_new": 140,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "978c5a8f5abf41b436ca5ec2edb6cad4415de9dad2eb0bea38d7460cecc6383e  README.md",
+     "new": "c173db5b310802e60390ae51da7d0a8da31622f2890218126f2c349cdbf2c3cf  README.md"
+    },
+    {
+     "line": 8,
+     "ref": "4f8e6b407d6b481a3e694c55d71e4abbff5337e07adbed8de11b512c56625a5a  mutants_all.json",
+     "new": "cb3213f9146a44ec1578c9995941221fdc2fd22e9aae3864c15088e0ced4140d  mutants_all.json"
+    },
+    {
+     "line": 11,
+     "ref": "3b59e1ee12c5df787b1261ad9277f618616074da59d08419b1b06f3d895b27f0  subject_meta.json",
+     "new": "fb9fa704198c4282d6feb50f6b20d1dd018147a32a1afe648ec0dd9019e25ed8  subject_meta.json"
+    },
+    {
+     "line": 54,
+     "ref": "f4af3888afffa19dbe64ff61c6f5a12b566a65d9b70c44ea9ee9389e0720efb6  mutants/m0.json",
+     "new": "bb6578cb6b78e707a98213a82d724d10484458924b0981db4f109300b9b83cf8  mutants/m0.json"
+    },
+    {
+     "line": 55,
+     "ref": "1e2375a417c72c8aa6b74c1230e55004cc5b0ddb59288d1041de5b7ad2b4b63b  mutants/m1.json",
+     "new": "54e615f11caa5bde919f8db7f4716f13b0f4fa7a5c905a37b1a80d2af1960cd0  mutants/m1.json"
+    },
+    {
+     "line": 56,
+     "ref": "682d76acfd3a9b4b9c3e6fc80797d89932f425535a7dcbd671a35f5f489b3f98  mutants/m10.json",
+     "new": "d3987305d560ccd3a4cec16d0fb5c5533d2a0e3eaadced6a253654e526e4a634  mutants/m10.json"
+    },
+    {
+     "line": 57,
+     "ref": "c8f8aeb33c5b2858d164f329e3c05a11e037a1da2e336cb94b643e04203e6280  mutants/m11.json",
+     "new": "ffe21ceb5756df7443fec1596deead24ce45dbd31ccfb9c936d0a13d3351e7d7  mutants/m11.json"
+    },
+    {
+     "line": 58,
+     "ref": "a77502beecbb9404980e0012b9f7f0bb1d985cedbc2cc4dc5fce01059a078740  mutants/m12.json",
+     "new": "54d73504c233e23ea6dc0a21a4fcc95ff83433b7dc1d4d7110ed83ad8d948d14  mutants/m12.json"
+    }
+   ]
+  },
+  "README.md": {
+   "lines_ref": 47,
+   "lines_new": 47,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "# MTEval tcas (package 1.1.0, mteval-package/1)",
+     "new": "# MTEval tcas (package 1.1.1, mteval-package/1)"
+    },
+    {
+     "line": 15,
+     "ref": "| `mutants_all.json`, `mutants/` | per mutant: `kills`, `crashes`, `timedout` (valid pair ids), `reached` |",
+     "new": "| `mutants_all.json`, `mutants/` | per mutant: `kills`, `crashes`, `timedout` (valid pair ids; a pair can be in both `kills` and `crashes`), `reached`, `aborted_after_timeouts` |"
+    }
+   ]
+  }
+ },
+ "verdict": "differences found (see content)"
+}

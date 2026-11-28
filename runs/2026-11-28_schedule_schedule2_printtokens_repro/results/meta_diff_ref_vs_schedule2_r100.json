@@ -1,0 +1,17 @@
+[
+ {
+  "field": "kill_stability",
+  "only_in": "reference",
+  "reference": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 199,
+   "outcomes": {
+    "killed->killed": 99,
+    "killed->survived": 1,
+    "survived->survived": 100
+   },
+   "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+  }
+ }
+]

@@ -1,0 +1,2 @@
+2026-11-28 20:35:16 start L3b schedule2 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=12 code=17054f6 note=sir_gen.py schedule ratio patched back to 1.00
+2026-11-28 20:35:34 pairs: 6176

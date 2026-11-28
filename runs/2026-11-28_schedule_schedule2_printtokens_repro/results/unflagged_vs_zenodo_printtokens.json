@@ -1,0 +1,132 @@
+{
+ "differing_cells": 2988,
+ "not_flagged_cells": 557,
+ "transitions_flagged": {
+  "C->S": 1208,
+  "S->C": 822,
+  "S->K": 264,
+  "K->S": 137
+ },
+ "transitions_not_flagged": {
+  "S->C": 393,
+  "K->S": 146,
+  "S->K": 14,
+  "C->S": 4
+ },
+ "mutants_differing": 18,
+ "mutants_with_not_flagged_cells": 15,
+ "not_flagged_cells_in_mutants_with_unstable_cells": 556,
+ "mutants_differing_without_any_unstable_cell": [
+  82
+ ],
+ "per_mutant": {
+  "89": {
+   "differing": 2427,
+   "flagged_unstable": 2030,
+   "not_flagged": 397,
+   "has_unstable_cells": true
+  },
+  "31": {
+   "differing": 120,
+   "flagged_unstable": 90,
+   "not_flagged": 30,
+   "has_unstable_cells": true
+  },
+  "6": {
+   "differing": 105,
+   "flagged_unstable": 62,
+   "not_flagged": 43,
+   "has_unstable_cells": true
+  },
+  "102": {
+   "differing": 68,
+   "flagged_unstable": 60,
+   "not_flagged": 8,
+   "has_unstable_cells": true
+  },
+  "36": {
+   "differing": 66,
+   "flagged_unstable": 41,
+   "not_flagged": 25,
+   "has_unstable_cells": true
+  },
+  "32": {
+   "differing": 55,
+   "flagged_unstable": 31,
+   "not_flagged": 24,
+   "has_unstable_cells": true
+  },
+  "94": {
+   "differing": 48,
+   "flagged_unstable": 38,
+   "not_flagged": 10,
+   "has_unstable_cells": true
+  },
+  "74": {
+   "differing": 46,
+   "flagged_unstable": 42,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "77": {
+   "differing": 13,
+   "flagged_unstable": 13,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "114": {
+   "differing": 12,
+   "flagged_unstable": 9,
+   "not_flagged": 3,
+   "has_unstable_cells": true
+  },
+  "111": {
+   "differing": 11,
+   "flagged_unstable": 7,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "76": {
+   "differing": 4,
+   "flagged_unstable": 2,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "109": {
+   "differing": 3,
+   "flagged_unstable": 0,
+   "not_flagged": 3,
+   "has_unstable_cells": true
+  },
+  "35": {
+   "differing": 3,
+   "flagged_unstable": 3,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "18": {
+   "differing": 2,
+   "flagged_unstable": 0,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "75": {
+   "differing": 2,
+   "flagged_unstable": 2,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "79": {
+   "differing": 2,
+   "flagged_unstable": 1,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "82": {
+   "differing": 1,
+   "flagged_unstable": 0,
+   "not_flagged": 1,
+   "has_unstable_cells": false
+  }
+ }
+}

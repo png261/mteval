@@ -1,0 +1,71 @@
+{
+ "mutants": 124,
+ "same_kill_data": 122,
+ "differ": {
+  "120": {
+   "op": "cxx_replace_scalar_call",
+   "line": 92,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 59,
+    "new": 49,
+    "only_ref": [
+     57,
+     115,
+     241,
+     390,
+     408
+    ],
+    "only_new": [
+     10,
+     124,
+     428,
+     456,
+     504
+    ]
+   }
+  },
+  "123": {
+   "op": "cxx_sub_to_add",
+   "line": 92,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 898,
+    "new": 903,
+    "only_ref": [
+     1122,
+     1596,
+     1888,
+     2067,
+     2159
+    ],
+    "only_new": [
+     25,
+     132,
+     326,
+     639,
+     870
+    ]
+   }
+  }
+ },
+ "aborted_ref": [
+  40,
+  49,
+  74,
+  78,
+  112
+ ],
+ "aborted_new": [
+  40,
+  49,
+  74,
+  78,
+  112
+ ],
+ "aborted_same": true,
+ "killed_ref": 42,
+ "killed_new": 42
+}

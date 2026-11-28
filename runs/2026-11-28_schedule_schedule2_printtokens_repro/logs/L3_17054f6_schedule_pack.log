@@ -1,0 +1,14 @@
+== 1 sir_pack.py
+schedule pairs 6033 lines 159 mutants 83 killed 49
+== 2 pack_release.py
+{"subject": "schedule", "files": 6133, "mutants": 83, "killed_before": 49, "killed_after": 49, "crashed_after": 20, "kill_cells_removed": 0, "mutants_changed": 0, "aborted_after_timeouts": 6, "valid_pairs": 5551, "pairs": 6033}
+== 3 to_schema_v1.py
+{"subject": "schedule", "pairs": 6033, "valid": 5551, "mutants": 83, "metric_rows": 30}
+== 3b to_schema_v1.py --check
+{"subject": "schedule", "pairs": 6033, "valid": 5551, "mutants": 83, "metric_rows": 30}
+== 4 tar
+total 3036
+drwxr-xr-x. 3 intekcom intekcom      65 Nov 28 21:58 .
+drwxr-xr-x. 4 intekcom intekcom      34 Nov 28 21:57 ..
+drwxr-xr-x. 5 intekcom intekcom    4096 Nov 28 21:58 mteval_schedule_v1
+-rw-r--r--. 1 intekcom intekcom 3103537 Nov 28 21:58 mteval_schedule_v1.tar.gz

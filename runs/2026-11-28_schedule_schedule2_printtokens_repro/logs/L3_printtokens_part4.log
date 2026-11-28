@@ -1,0 +1,9 @@
+2026-11-28 22:24:40 part 4/5 cpu 6 mutants 50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155
+{"view": "/home/intekcom/IT5440/mteval_repro/L3/sir_build/pairs/printtokens_part4", "mode": "kill", "mutants": 22, "faults": false, "entries": ["build", "clean.json", "cov.jsonl", "cov_meta.json", "fu", "gen_stats.json", "mutants", "mutants_all.json", "pairs.json"]}
+17:26:21 kill 50 / 22 reached 85 killed 0
+17:28:01 kill 75 / 22 reached 413 killed 31
+17:33:16 kill 100 / 22 reached 3675 killed 0
+17:39:04 kill 125 / 22 reached 54 killed 0
+17:39:52 kill 150 / 22 reached 1469 killed 228
+17:39:52 kill done
+2026-11-28T22:39:52+07:00 part 4 exit 0

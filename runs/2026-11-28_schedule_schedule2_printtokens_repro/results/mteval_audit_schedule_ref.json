@@ -1,0 +1,66 @@
+{
+  "subject_id": "schedule",
+  "passed": true,
+  "n_errors": 0,
+  "n_warnings": 2,
+  "duration_s": 1.437,
+  "metrics": {
+    "manifest_files": 6137,
+    "n_pairs": 6033,
+    "pairs_per_mr": {
+      "xie_mr1": 2050,
+      "xie_mr2": 1923,
+      "xie_mr3": 2060
+    },
+    "input_pairs_checked": 1006,
+    "identical_input_pair_rate": 0.0,
+    "n_invalid_pairs": 482,
+    "n_mutants": 83,
+    "mutant_statuses": {
+      "ok": 83
+    },
+    "n_killed_mutants": 49,
+    "kill_cells": 18083,
+    "kill_crash_overlap_cells": 0,
+    "mutants_with_kill_crash_overlap": 0,
+    "n_killed_mutants_strict": 49,
+    "killed_only_via_crash_cells": 0,
+    "kill_rate": 0.5904,
+    "crash_dominated_mutants": 2,
+    "reached_rate": 1.0,
+    "kill_rate_among_reached": 0.5904,
+    "kill_cells_on_invalid_pairs": 0,
+    "n_lines": 159,
+    "n_branches": 66,
+    "n_funcs": 18,
+    "identical_arm_rate": 0.3013,
+    "toolchain": {
+      "image": "sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175",
+      "coverage": "gcc 11.4 -O0 --coverage + gcovr 6.0",
+      "mutants": "clang-15 + Mull 0.34.2 mull-ir-frontend-15 / mull-runner-15",
+      "seeded_faults": "clang-15 -O0",
+      "text": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"
+    },
+    "sample_metrics": {
+      "C_stmt": 0.9686,
+      "C_diff": 0.283,
+      "MS_mt": 0.3494
+    }
+  },
+  "findings": [
+    {
+      "check_id": "B2",
+      "level": "warn",
+      "title": "Invalid pairs",
+      "message": "482 pairs (8.0%) fail on the unmutated program",
+      "value": 482
+    },
+    {
+      "check_id": "G7",
+      "level": "warn",
+      "title": "Crash-dominated mutants",
+      "message": "2 mutants (2.4%) crash on >= 90% of the pairs; they are detected by any test and inflate crash-counting scores",
+      "value": 2
+    }
+  ]
+}

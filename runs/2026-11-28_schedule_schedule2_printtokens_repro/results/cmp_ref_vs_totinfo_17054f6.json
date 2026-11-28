@@ -1,0 +1,245 @@
+{
+ "ref": "/home/intekcom/IT5440/mteval_repro/ref/checkA_totinfo/mteval_totinfo_v1",
+ "new": "/home/intekcom/IT5440/mteval_repro/pkg/L1_17054f6/totinfo/final/mteval_totinfo_v1",
+ "files": {
+  "ref": 1720,
+  "new": 1720,
+  "common": 1720,
+  "only_ref": [],
+  "only_new": [],
+  "byte_identical": 1712,
+  "byte_different": [
+   "MANIFEST.sha256",
+   "README.md",
+   "expected_metrics.json",
+   "mutants/m118.json",
+   "mutants/m177.json",
+   "mutants/m211.json",
+   "mutants_all.json",
+   "subject_meta.json"
+  ]
+ },
+ "content": {
+  "mutants_all.json": {
+   "n_ref": 221,
+   "n_new": 221,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    },
+    "crashes": {
+     "n": 1,
+     "examples": [
+      177
+     ]
+    },
+    "kills": {
+     "n": 3,
+     "examples": [
+      118,
+      177,
+      211
+     ]
+    },
+    "reached": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    },
+    "timedout": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants_all.json (id without path)": {
+   "n_ref": 221,
+   "n_new": 221,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    },
+    "crashes": {
+     "n": 1,
+     "examples": [
+      177
+     ]
+    },
+    "kills": {
+     "n": 3,
+     "examples": [
+      118,
+      177,
+      211
+     ]
+    },
+    "reached": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    },
+    "timedout": {
+     "n": 2,
+     "examples": [
+      118,
+      177
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants/*.json": {
+   "byte_different": 3,
+   "content_different": [
+    "mutants/m118.json",
+    "mutants/m177.json",
+    "mutants/m211.json"
+   ]
+  },
+  "expected_metrics.json": {
+   "rows_ref": 30,
+   "rows_new": 30,
+   "max_abs_diff": 1,
+   "other_diffs": []
+  },
+  "subject_meta.json": [
+   {
+    "path": "/ground_truth/aborted_after_timeouts",
+    "ref": 0,
+    "new": 2
+   },
+   {
+    "path": "/ground_truth/crashed_after",
+    "ref": 20,
+    "new": 19
+   },
+   {
+    "path": "/ground_truth/killed_after",
+    "ref": 89,
+    "new": 88
+   },
+   {
+    "path": "/ground_truth/killed_before",
+    "ref": 89,
+    "new": 88
+   },
+   {
+    "path": "/kill_stability",
+    "ref": {
+     "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+     "cells": 200,
+     "agree": 200,
+     "outcomes": {
+      "killed->killed": 100,
+      "survived->survived": 100
+     }
+    },
+    "new": "<missing>"
+   },
+   {
+    "path": "/limitations",
+    "ref": [
+     "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+     "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun"
+    ],
+    "new": [
+     "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+     "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+     "2 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+    ]
+   }
+  ],
+  "elements.npz": {
+   "keys_ref": 11704,
+   "keys_new": 11704,
+   "only_ref": [],
+   "only_new": [],
+   "arrays_different": 0,
+   "examples": [],
+   "bytes_identical": true
+  },
+  "MANIFEST.sha256": {
+   "lines_ref": 1719,
+   "lines_new": 1719,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "a0f3c8e3c74dbb73288683b9c4c4b34cd2025446ebdb5407c7ba231a6f2d2e2f  README.md",
+     "new": "c6bc9e4121ac44a8946f6c74640d614181034e51f39a55174ffb0142356596ae  README.md"
+    },
+    {
+     "line": 5,
+     "ref": "ba07761c8ec294a6f982d3df42454010cecd969191699abfa33c0dd0d6c5fa6b  expected_metrics.json",
+     "new": "cee27cb0c86b5566ccb9fdf1fa1a8d08aaafc1212b6d656d1eecac16f4e0d1e5  expected_metrics.json"
+    },
+    {
+     "line": 8,
+     "ref": "7fa8fbe2f3963f80303f5fb5242480c70984400536706693791b901a86a7575a  mutants_all.json",
+     "new": "8d6b5517aa79d9b804f965174d877fea4344010837fbeb8a98cbbafd792a7ce7  mutants_all.json"
+    },
+    {
+     "line": 11,
+     "ref": "3de6c61e4e02dc86a7899ac204f00c3c8247b829974a8302da28737cae7de0eb  subject_meta.json",
+     "new": "29ab8e8da985c82af82c2673c4d39b389b8787b7250e7fa2098365b86c491d91  subject_meta.json"
+    },
+    {
+     "line": 1521,
+     "ref": "dc3bffe7b0551c43537b15004c7c681519f32f3f40d27527fa431b652cf6b8fa  mutants/m118.json",
+     "new": "a0fa1ee216c528543e8efeea6a42dcb46b6708ea33fbb340ae75b4e799d889da  mutants/m118.json"
+    },
+    {
+     "line": 1586,
+     "ref": "74ae7cb2a0a3f3305cab7556f635709536d0476a34fffa3e7763809932135e51  mutants/m177.json",
+     "new": "bd6aa7ac0b67ffff3b1ac352f479dbaf7a947b1506b219cf0ca5415d02f5181f  mutants/m177.json"
+    },
+    {
+     "line": 1625,
+     "ref": "1ba0e79866cf22945acbe301401a47de0be3dabd286ca9dca68a1978f4175f61  mutants/m211.json",
+     "new": "0d4ab7f34049621edec86b9fefc5386af5b097a2c38f214874af557482c6eb3c  mutants/m211.json"
+    }
+   ]
+  },
+  "README.md": {
+   "lines_ref": 49,
+   "lines_new": 48,
+   "differing_lines": [
+    {
+     "line": 46,
+     "ref": "",
+     "new": "* 2 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+    },
+    {
+     "line": 47,
+     "ref": "Kill stability: 200 of 200 re-run cells agree with the stored outcome (`kill_stability` in `subject_meta.json`).",
+     "new": ""
+    },
+    {
+     "line": 48,
+     "ref": "",
+     "new": "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in `subject_meta.json` (`runtime`)."
+    }
+   ]
+  }
+ },
+ "verdict": "differences found (see content)"
+}

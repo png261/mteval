@@ -1,0 +1,30 @@
+{
+ "differing_cells": 127,
+ "not_flagged_cells": 65,
+ "transitions_flagged": {
+  "S->K": 60,
+  "K->S": 2
+ },
+ "transitions_not_flagged": {
+  "K->S": 64,
+  "S->K": 1
+ },
+ "mutants_differing": 2,
+ "mutants_with_not_flagged_cells": 2,
+ "not_flagged_cells_in_mutants_with_unstable_cells": 65,
+ "mutants_differing_without_any_unstable_cell": [],
+ "per_mutant": {
+  "120": {
+   "differing": 96,
+   "flagged_unstable": 44,
+   "not_flagged": 52,
+   "has_unstable_cells": true
+  },
+  "123": {
+   "differing": 31,
+   "flagged_unstable": 18,
+   "not_flagged": 13,
+   "has_unstable_cells": true
+  }
+ }
+}

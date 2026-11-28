@@ -1,0 +1,4 @@
+2026-11-28 22:15:24 part 1/5 cpu 14 mutants 47,52,57,62,67,72,77,82,87,92,97,102,107,112,117,122,127,132,137,142,147,152,157
+{"view": "/home/intekcom/IT5440/mteval_repro/L3/sir_build/pairs/printtokens_part1", "mode": "kill", "mutants": 23, "faults": false, "entries": ["build", "clean.json", "cov.jsonl", "cov_meta.json", "fu", "gen_stats.json", "mutants", "mutants_all.json", "pairs.json"]}
+18:07:20 kill done
+2026-11-28T23:07:20+07:00 part 1 exit 0

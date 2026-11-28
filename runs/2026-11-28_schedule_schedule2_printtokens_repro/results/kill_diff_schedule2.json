@@ -1,0 +1,151 @@
+{
+ "mutants": 124,
+ "same_kill_data": 118,
+ "differ": {
+  "29": {
+   "op": "cxx_ge_to_gt",
+   "line": 295,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 361,
+    "new": 9,
+    "only_ref": [
+     46,
+     49,
+     51,
+     84,
+     92
+    ],
+    "only_new": [
+     5900
+    ]
+   }
+  },
+  "30": {
+   "op": "cxx_ge_to_lt",
+   "line": 295,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 360,
+    "new": 9,
+    "only_ref": [
+     46,
+     49,
+     51,
+     84,
+     92
+    ],
+    "only_new": [
+     5900
+    ]
+   }
+  },
+  "37": {
+   "op": "cxx_gt_to_ge",
+   "line": 292,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 361,
+    "new": 9,
+    "only_ref": [
+     46,
+     49,
+     51,
+     84,
+     92
+    ],
+    "only_new": [
+     5900
+    ]
+   }
+  },
+  "120": {
+   "op": "cxx_replace_scalar_call",
+   "line": 92,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 59,
+    "new": 51,
+    "only_ref": [
+     57,
+     115,
+     241,
+     390,
+     408
+    ],
+    "only_new": [
+     34,
+     118,
+     205,
+     209,
+     651
+    ]
+   }
+  },
+  "121": {
+   "op": "cxx_sub_to_add",
+   "line": 295,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 361,
+    "new": 9,
+    "only_ref": [
+     46,
+     49,
+     51,
+     84,
+     92
+    ],
+    "only_new": [
+     5900
+    ]
+   }
+  },
+  "123": {
+   "op": "cxx_sub_to_add",
+   "line": 92,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 898,
+    "new": 914,
+    "only_ref": [
+     4,
+     16,
+     114,
+     125,
+     154
+    ],
+    "only_new": [
+     108,
+     339,
+     373,
+     477,
+     601
+    ]
+   }
+  }
+ },
+ "aborted_ref": [
+  40,
+  49,
+  74,
+  78,
+  112
+ ],
+ "aborted_new": [
+  40,
+  49,
+  74,
+  78,
+  112
+ ],
+ "aborted_same": true,
+ "killed_ref": 42,
+ "killed_new": 42
+}

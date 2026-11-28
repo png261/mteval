@@ -1,0 +1,39 @@
+2026-11-28 20:12:20 start L3 schedule2 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14 code=17054f6
+schedule2 {"xie_mr1": {"eligible": 2106, "ineligible": 604, "same_input": 0, "violated_on_orig": 76}, "xie_mr2": {"eligible": 1972, "ineligible": 738, "same_input": 0, "violated_on_orig": 0}, "xie_mr3": {"eligible": 2098, "ineligible": 435, "same_input": 177, "violated_on_orig": 164}}
+2026-11-28 20:12:38 pairs: 6176
+2026-11-28 20:12:58 start L3 schedule2 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14 code=17054f6
+15:12:59 built ['prog_cov', 'prog_cov-schedule2.gcno', 'schedule2.c', 'schedule2.h'] ['prog_mull', 'schedule2.c', 'schedule2.h']
+2026-11-28 20:12:59 build done
+15:13:00 mutants 124 [('cxx_replace_scalar_call', 37), ('cxx_assign_const', 27), ('cxx_gt_to_ge', 10), ('cxx_gt_to_le', 10), ('cxx_lt_to_ge', 6), ('cxx_lt_to_le', 6)]
+2026-11-28 20:13:00 list done
+15:13:01 cov 0
+15:16:13 cov 1000
+15:19:22 cov 2000
+15:22:34 cov 3000
+15:25:44 cov 4000
+15:28:53 cov 5000
+15:32:03 cov 6000
+15:32:36 cov done
+2026-11-28 20:32:37 cov done
+15:33:47 clean Counter({'pass': 5936, 'fail': 240})
+2026-11-28 20:33:47 clean done
+15:34:09 kill 0 / 124 reached 3458 killed 161
+15:48:46 kill 25 / 124 reached 5806 killed 0
+16:10:02 kill 50 / 124 reached 5806 killed 0
+16:30:53 kill 75 / 124 reached 5851 killed 330
+16:48:56 kill 100 / 124 reached 5112 killed 0
+17:06:44 kill done
+2026-11-28 22:06:44 kill done
+17:07:25 fault orig built True killed 0 crashed 0 timedout 0 of 5936
+17:08:05 fault v1 built True killed 3 crashed 0 timedout 0 of 5936
+17:08:45 fault v2 built True killed 9 crashed 0 timedout 0 of 5936
+17:09:26 fault v3 built True killed 2 crashed 0 timedout 0 of 5936
+17:10:07 fault v4 built True killed 0 crashed 0 timedout 0 of 5936
+17:10:48 fault v5 built True killed 3 crashed 0 timedout 0 of 5936
+17:11:30 fault v6 built True killed 0 crashed 0 timedout 0 of 5936
+17:12:11 fault v7 built True killed 9 crashed 0 timedout 0 of 5936
+17:12:52 fault v8 built True killed 0 crashed 3 timedout 0 of 5936
+17:13:32 fault v9 built True killed 0 crashed 0 timedout 0 of 5936
+17:14:12 fault v10 built True killed 0 crashed 0 timedout 0 of 5936
+17:14:12 faults done
+2026-11-28 22:14:12 DONE L3 schedule2

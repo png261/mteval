@@ -1,0 +1,75 @@
+{
+ "units": {
+  "mutants": 83,
+  "mutants_expected": 83,
+  "skipped_mutants": [],
+  "fault_versions": 9,
+  "orig_control": 1
+ },
+ "mutants": {
+  "cells": 378980,
+  "cells_rerun": 378677,
+  "timeout_cells_not_rerun": 303,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {}
+ },
+ "faults": {
+  "cells": 49959,
+  "cells_rerun": 49959,
+  "timeout_cells_not_rerun": 0,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {},
+  "detected_pipeline": [
+   "v2",
+   "v3",
+   "v4",
+   "v7",
+   "v8"
+  ]
+ },
+ "orig_control": {
+  "cells": 5551,
+  "cells_rerun": 5551,
+  "timeout_cells_not_rerun": 0,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {},
+  "kills_pipeline": 0
+ },
+ "checks": {
+  "mutants_raw_equals_package": 83,
+  "mutants_aborted_after_timeouts": [
+   18,
+   40,
+   41,
+   53,
+   56,
+   76
+  ]
+ },
+ "mutant_status": {
+  "killed_pipeline": 49,
+  "killed_stable": 49,
+  "killed_in_some_run": 49,
+  "status_depends_on_unstable_cells": []
+ },
+ "vs_zenodo": {
+  "differing_cells": 0,
+  "flagged_unstable": 0,
+  "share_flagged": null
+ },
+ "suite_ms": {
+  "suites": 30,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "kendall_tau_b_all_vs_stable": 1.0
+ },
+ "fault_detection_depends_on_unstable": [],
+ "per_mutant_unstable": {},
+ "per_fault_unstable": {}
+}

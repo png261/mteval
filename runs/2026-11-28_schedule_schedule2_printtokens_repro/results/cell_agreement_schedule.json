@@ -1,0 +1,17 @@
+{
+ "mutants": 83,
+ "killed_status_same": 83,
+ "aborted_in_either": 6,
+ "aborted_list": [
+  18,
+  40,
+  41,
+  53,
+  56,
+  76
+ ],
+ "cells": 375570,
+ "cells_agree": 375570,
+ "agreement": 1.0,
+ "transitions_ref_to_new": {}
+}

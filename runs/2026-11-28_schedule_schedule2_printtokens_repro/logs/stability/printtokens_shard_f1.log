@@ -1,0 +1,5 @@
+19:45:52 shard 1/2 1/4 fv1 cells 6384 unstable 0 elapsed 203s
+19:49:20 shard 1/2 2/4 fv3 cells 6384 unstable 0 elapsed 411s
+19:52:29 shard 1/2 3/4 fv5 cells 6384 unstable 0 elapsed 600s
+19:55:34 shard 1/2 4/4 fv7 cells 6384 unstable 0 elapsed 784s
+SHARD DONE

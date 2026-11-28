@@ -1,0 +1,1 @@
+{"package": "mteval_schedule_v1", "manifest": "6137 files OK", "schema": "OK", "expected_metrics": "30 rows, max diff 0.0e+00 OK"}

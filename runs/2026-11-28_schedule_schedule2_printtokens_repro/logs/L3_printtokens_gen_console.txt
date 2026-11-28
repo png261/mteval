@@ -1,0 +1,2 @@
+2026-11-28 20:12:20 start L3 printtokens image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15 code=17054f6
+2026-11-28 20:12:42 pairs: 6673

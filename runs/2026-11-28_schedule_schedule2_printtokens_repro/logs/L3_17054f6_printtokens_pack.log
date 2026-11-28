@@ -1,0 +1,14 @@
+== 1 sir_pack.py
+printtokens pairs 6673 lines 199 mutants 158 killed 72
+== 2 pack_release.py
+{"subject": "printtokens", "files": 6846, "mutants": 158, "killed_before": 72, "killed_after": 72, "crashed_after": 12, "kill_cells_removed": 0, "mutants_changed": 0, "aborted_after_timeouts": 28, "valid_pairs": 6384, "pairs": 6673}
+== 3 to_schema_v1.py
+{"subject": "printtokens", "pairs": 6673, "valid": 6384, "mutants": 158, "metric_rows": 30}
+== 3b to_schema_v1.py --check
+{"subject": "printtokens", "pairs": 6673, "valid": 6384, "mutants": 158, "metric_rows": 30}
+== 4 tar
+total 3896
+drwxr-xr-x. 3 intekcom intekcom      71 Nov 29 00:43 .
+drwxr-xr-x. 4 intekcom intekcom      34 Nov 29 00:42 ..
+drwxr-xr-x. 5 intekcom intekcom    4096 Nov 29 00:43 mteval_printtokens_v1
+-rw-r--r--. 1 intekcom intekcom 3981805 Nov 29 00:43 mteval_printtokens_v1.tar.gz

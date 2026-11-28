@@ -1,0 +1,116 @@
+{
+ "mutant": 45,
+ "shards": 11,
+ "n": [
+  11
+ ],
+ "todo": 6384,
+ "positions_run": 6384,
+ "cpu_seconds": 24284,
+ "wall": [
+  "2026-11-28 22:54:01",
+  "2026-11-29 00:01:20"
+ ],
+ "verdicts_all_positions": {
+  "C": 2627,
+  "T": 3757
+ },
+ "per_shard": [
+  {
+   "shard": 0,
+   "core": 5,
+   "start": "2026-11-28 22:54:01",
+   "end": "2026-11-28 23:28:00",
+   "seconds": 2040,
+   "positions": 581
+  },
+  {
+   "shard": 1,
+   "core": 14,
+   "start": "2026-11-28 23:07:33",
+   "end": "2026-11-28 23:43:35",
+   "seconds": 2163,
+   "positions": 581
+  },
+  {
+   "shard": 2,
+   "core": 4,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-28 23:52:42",
+   "seconds": 1813,
+   "positions": 581
+  },
+  {
+   "shard": 3,
+   "core": 6,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:19",
+   "seconds": 2331,
+   "positions": 581
+  },
+  {
+   "shard": 4,
+   "core": 7,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:13",
+   "seconds": 2324,
+   "positions": 580
+  },
+  {
+   "shard": 5,
+   "core": 8,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:19",
+   "seconds": 2330,
+   "positions": 580
+  },
+  {
+   "shard": 6,
+   "core": 9,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:20",
+   "seconds": 2332,
+   "positions": 580
+  },
+  {
+   "shard": 7,
+   "core": 10,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:17",
+   "seconds": 2328,
+   "positions": 580
+  },
+  {
+   "shard": 8,
+   "core": 11,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-29 00:01:18",
+   "seconds": 2330,
+   "positions": 580
+  },
+  {
+   "shard": 9,
+   "core": 12,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-28 23:58:17",
+   "seconds": 2148,
+   "positions": 580
+  },
+  {
+   "shard": 10,
+   "core": 13,
+   "start": "2026-11-28 23:22:29",
+   "end": "2026-11-28 23:58:14",
+   "seconds": 2145,
+   "positions": 580
+  }
+ ],
+ "record": {
+  "reached": 80,
+  "killed": 0,
+  "crashed": 30,
+  "timedout": 50,
+  "aborted_after_timeouts": true,
+  "not_run": 6304
+ }
+}

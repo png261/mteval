@@ -1,0 +1,24 @@
+{
+ "mutants": 83,
+ "same_kill_data": 83,
+ "differ": {},
+ "aborted_ref": [
+  18,
+  40,
+  41,
+  53,
+  56,
+  76
+ ],
+ "aborted_new": [
+  18,
+  40,
+  41,
+  53,
+  56,
+  76
+ ],
+ "aborted_same": true,
+ "killed_ref": 49,
+ "killed_new": 49
+}

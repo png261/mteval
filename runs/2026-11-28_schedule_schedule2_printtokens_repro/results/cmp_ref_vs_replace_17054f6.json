@@ -1,0 +1,465 @@
+{
+ "ref": "/home/intekcom/IT5440/mteval_repro/ref/checkA_replace/mteval_replace_v1",
+ "new": "/home/intekcom/IT5440/mteval_repro/pkg/L1_17054f6/replace/final/mteval_replace_v1",
+ "files": {
+  "ref": 351,
+  "new": 351,
+  "common": 351,
+  "only_ref": [],
+  "only_new": [],
+  "byte_identical": 288,
+  "byte_different": [
+   "MANIFEST.sha256",
+   "README.md",
+   "expected_metrics.json",
+   "faults/v13.json",
+   "faults/v26.json",
+   "mutants/m10.json",
+   "mutants/m100.json",
+   "mutants/m101.json",
+   "mutants/m104.json",
+   "mutants/m105.json",
+   "mutants/m109.json",
+   "mutants/m111.json",
+   "mutants/m112.json",
+   "mutants/m117.json",
+   "mutants/m120.json",
+   "mutants/m122.json",
+   "mutants/m126.json",
+   "mutants/m16.json",
+   "mutants/m17.json",
+   "mutants/m177.json",
+   "mutants/m184.json",
+   "mutants/m19.json",
+   "mutants/m20.json",
+   "mutants/m21.json",
+   "mutants/m22.json",
+   "mutants/m223.json",
+   "mutants/m23.json",
+   "mutants/m253.json",
+   "mutants/m254.json",
+   "mutants/m260.json",
+   "mutants/m262.json",
+   "mutants/m263.json",
+   "mutants/m264.json",
+   "mutants/m268.json",
+   "mutants/m276.json",
+   "mutants/m278.json",
+   "mutants/m279.json",
+   "mutants/m281.json",
+   "mutants/m284.json",
+   "mutants/m289.json",
+   "mutants/m298.json",
+   "mutants/m299.json",
+   "mutants/m301.json",
+   "mutants/m302.json",
+   "mutants/m44.json",
+   "mutants/m48.json",
+   "mutants/m50.json",
+   "mutants/m54.json",
+   "mutants/m60.json",
+   "mutants/m65.json",
+   "mutants/m84.json",
+   "mutants/m88.json",
+   "mutants/m9.json",
+   "mutants/m90.json",
+   "mutants/m91.json",
+   "mutants/m92.json",
+   "mutants/m93.json",
+   "mutants/m94.json",
+   "mutants/m95.json",
+   "mutants/m96.json",
+   "mutants/m99.json",
+   "mutants_all.json",
+   "subject_meta.json"
+  ]
+ },
+ "content": {
+  "mutants_all.json": {
+   "n_ref": 303,
+   "n_new": 303,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 2,
+     "examples": [
+      120,
+      284
+     ]
+    },
+    "crashes": {
+     "n": 38,
+     "examples": [
+      10,
+      100,
+      101,
+      104,
+      105
+     ]
+    },
+    "kills": {
+     "n": 46,
+     "examples": [
+      10,
+      100,
+      101,
+      104,
+      105
+     ]
+    },
+    "reached": {
+     "n": 9,
+     "examples": [
+      105,
+      109,
+      111,
+      112,
+      120
+     ]
+    },
+    "timedout": {
+     "n": 12,
+     "examples": [
+      104,
+      105,
+      109,
+      111,
+      112
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants_all.json (id without path)": {
+   "n_ref": 303,
+   "n_new": 303,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "aborted_after_timeouts": {
+     "n": 2,
+     "examples": [
+      120,
+      284
+     ]
+    },
+    "crashes": {
+     "n": 38,
+     "examples": [
+      10,
+      100,
+      101,
+      104,
+      105
+     ]
+    },
+    "kills": {
+     "n": 46,
+     "examples": [
+      10,
+      100,
+      101,
+      104,
+      105
+     ]
+    },
+    "reached": {
+     "n": 9,
+     "examples": [
+      105,
+      109,
+      111,
+      112,
+      120
+     ]
+    },
+    "timedout": {
+     "n": 12,
+     "examples": [
+      104,
+      105,
+      109,
+      111,
+      112
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants/*.json": {
+   "byte_different": 56,
+   "content_different": [
+    "mutants/m10.json",
+    "mutants/m100.json",
+    "mutants/m101.json",
+    "mutants/m104.json",
+    "mutants/m105.json",
+    "mutants/m109.json",
+    "mutants/m111.json",
+    "mutants/m112.json",
+    "mutants/m117.json",
+    "mutants/m120.json"
+   ]
+  },
+  "faults/": {
+   "faults/v13.json": [
+    {
+     "path": "/kills",
+     "ref": [
+      807,
+      808,
+      816,
+      842,
+      1318,
+      1682,
+      1684,
+      1811,
+      1812,
+      2008,
+      2015,
+      2027,
+      2045,
+      2046,
+      2148,
+      2847,
+      2848,
+      2849,
+      2850,
+      2851,
+      2944,
+      2954,
+      2986,
+      2987,
+      2988,
+      2989,
+      2990,
+      2991,
+      2992,
+      2993,
+      2994,
+      2995,
+      2996,
+      2997,
+      2998,
+      2999,
+      3002,
+      3003
+     ],
+     "new": [
+      807,
+      808,
+      816,
+      842,
+      1318,
+      1682,
+      1684,
+      1811,
+      1812,
+      2008,
+      2015,
+      2027,
+      2045,
+      2046,
+      2847,
+      2848,
+      2849,
+      2850,
+      2851,
+      2944,
+      2954,
+      2986,
+      2987,
+      2988,
+      2989,
+      2990,
+      2991,
+      2992,
+      2993,
+      2994,
+      2995,
+      2996,
+      2997,
+      2998,
+      2999,
+      3002,
+      3003
+     ]
+    }
+   ],
+   "faults/v26.json": [
+    {
+     "path": "/kills",
+     "ref": [
+      2546,
+      2646,
+      2661,
+      2662
+     ],
+     "new": [
+      99,
+      129,
+      271,
+      293,
+      315,
+      358,
+      405,
+      495,
+      956,
+      960,
+      1064,
+      1498,
+      1510,
+      1528,
+      1529,
+      1574,
+      1714,
+      1842,
+      1897,
+      1898,
+      1927,
+      1959,
+      2429,
+      2432,
+      2440,
+      2444,
+      2546,
+      2553,
+      2585,
+      2642,
+      2646,
+      2654,
+      2661,
+      2662,
+      2731,
+      2765,
+      2768,
+      2924
+     ]
+    }
+   ]
+  },
+  "expected_metrics.json": {
+   "rows_ref": 30,
+   "rows_new": 30,
+   "max_abs_diff": 10,
+   "other_diffs": []
+  },
+  "subject_meta.json": [
+   {
+    "path": "/ground_truth/aborted_after_timeouts",
+    "ref": 43,
+    "new": 41
+   },
+   {
+    "path": "/ground_truth/crashed_after",
+    "ref": 56,
+    "new": 64
+   },
+   {
+    "path": "/ground_truth/killed_after",
+    "ref": 121,
+    "new": 124
+   },
+   {
+    "path": "/ground_truth/killed_before",
+    "ref": 121,
+    "new": 124
+   },
+   {
+    "path": "/kill_stability",
+    "ref": {
+     "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+     "cells": 200,
+     "agree": 196,
+     "outcomes": {
+      "killed->crash": 2,
+      "killed->killed": 96,
+      "killed->survived": 1,
+      "killed->timeout": 1,
+      "survived->survived": 100
+     },
+     "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+    },
+    "new": "<missing>"
+   },
+   {
+    "path": "/limitations[2]",
+    "ref": "43 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds",
+    "new": "41 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+   }
+  ],
+  "elements.npz": {
+   "keys_ref": 24056,
+   "keys_new": 24056,
+   "only_ref": [],
+   "only_new": [],
+   "arrays_different": 0,
+   "examples": [],
+   "bytes_identical": true
+  },
+  "MANIFEST.sha256": {
+   "lines_ref": 350,
+   "lines_new": 350,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "fcdf21eb7e09305c4a87af5d99daac71eea4cb86edd45ede4c96a02edbcf5410  README.md",
+     "new": "96a56d9720e86502ab3ea131800048c470f89e9818912cd9cffd302ae33f263f  README.md"
+    },
+    {
+     "line": 5,
+     "ref": "219ec26f01317f8ec1029b155bde24f280122806eaa171f2cf58a1120260d035  expected_metrics.json",
+     "new": "8dfc30efaed5f07bb518388cb0a57180032ca091e4374d26b695018e71ca40c2  expected_metrics.json"
+    },
+    {
+     "line": 8,
+     "ref": "3d35ea3b5b69de01420d1f5ea007c27933cad73f6050f245cb66fc6b667bf953  mutants_all.json",
+     "new": "e515fbea765513468968b67c804de52a821cfe98a0a43d454337e42b0f9c71ec  mutants_all.json"
+    },
+    {
+     "line": 11,
+     "ref": "1261f18bec00a8ef9bbe817b2f982a3eadfc51b9549b644dab29863cf13d9a01  subject_meta.json",
+     "new": "d1119d3ad07d42d62ae9e5809d8d57ac6ba1664362a00efd972e25fefb67efd6  subject_meta.json"
+    },
+    {
+     "line": 17,
+     "ref": "9897115ce6dc5cee81166d42523dec086d69b984eabef8bda1b85613f1da993a  faults/v13.json",
+     "new": "72b39987a862c8fbac17a8718c242e9226a96355c85ec4f2d6101af7489709eb  faults/v13.json"
+    },
+    {
+     "line": 31,
+     "ref": "de3fa76e951836467e5f27e87467454b2245c2dbe2b233e0c46360b17b6fb9d0  faults/v26.json",
+     "new": "216f904e510a637ead18dec89365f37c6aa4edc05be2005336ed27226da288e2  faults/v26.json"
+    },
+    {
+     "line": 50,
+     "ref": "ae051afedb9ac83e87adcb98ef6843bfdd5aeb01307d63052b78a0c5e58284c0  mutants/m10.json",
+     "new": "efa3755d96916713455c333d5084a351e5f5f56e7030e3c17a5aab29305e8508  mutants/m10.json"
+    },
+    {
+     "line": 51,
+     "ref": "be921d93cef8e0c38521f1d0ba8dd60aeae20b9ba3f29736a547fdfe4942717f  mutants/m100.json",
+     "new": "56ffa23fe851fce3f700fe503e5baadc4e77f40e939c9fffd29d5932f5498fa6  mutants/m100.json"
+    }
+   ]
+  },
+  "README.md": {
+   "lines_ref": 50,
+   "lines_new": 48,
+   "differing_lines": [
+    {
+     "line": 46,
+     "ref": "* 43 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds",
+     "new": "* 41 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+    },
+    {
+     "line": 48,
+     "ref": "Kill stability: 196 of 200 re-run cells agree with the stored outcome (`kill_stability` in `subject_meta.json`).",
+     "new": "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in `subject_meta.json` (`runtime`)."
+    }
+   ]
+  }
+ },
+ "verdict": "differences found (see content)"
+}

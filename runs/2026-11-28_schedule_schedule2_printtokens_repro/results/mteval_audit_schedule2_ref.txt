@@ -1,0 +1,58 @@
+[*] Auditing 
+/home/intekcom/IT5440/mteval_repro/ref/checkA_schedule2/mteval_schedule2_v1 ...
+                            Dataset audit: schedule2                            
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ID    ┃ Level   ┃ Check                   ┃ Finding                          ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ G7    │ WARN    │ Crash-dominated mutants │ 3 mutants (2.4%) crash on >= 90% │
+│       │         │                         │ of the pairs; they are detected  │
+│       │         │                         │ by any test and inflate          │
+│       │         │                         │ crash-counting scores            │
+└───────┴─────────┴─────────────────────────┴──────────────────────────────────┘
+                              Measured properties                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                          ┃ Value                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ manifest_files                  │ 6322                                       │
+│ n_pairs                         │ 6176                                       │
+│ pairs_per_mr                    │ {'xie_mr1': 2106, 'xie_mr2': 1972,         │
+│                                 │ 'xie_mr3': 2098}                           │
+│ input_pairs_checked             │ 1030                                       │
+│ identical_input_pair_rate       │ 0.0                                        │
+│ n_invalid_pairs                 │ 240                                        │
+│ n_mutants                       │ 124                                        │
+│ mutant_statuses                 │ {'ok': 124}                                │
+│ n_killed_mutants                │ 42                                         │
+│ kill_cells                      │ 13876                                      │
+│ kill_crash_overlap_cells        │ 0                                          │
+│ mutants_with_kill_crash_overlap │ 0                                          │
+│ n_killed_mutants_strict         │ 42                                         │
+│ killed_only_via_crash_cells     │ 0                                          │
+│ kill_rate                       │ 0.3387                                     │
+│ crash_dominated_mutants         │ 3                                          │
+│ reached_rate                    │ 1.0                                        │
+│ kill_rate_among_reached         │ 0.3387                                     │
+│ kill_cells_on_invalid_pairs     │ 0                                          │
+│ n_lines                         │ 140                                        │
+│ n_branches                      │ 88                                         │
+│ n_funcs                         │ 16                                         │
+│ identical_arm_rate              │ 0.3074                                     │
+│ toolchain                       │ {'image':                                  │
+│                                 │ 'sha256:113fd8ddc673abf59ec34b93f63c9cb8f… │
+│                                 │ 'coverage': 'gcc 11.4 -O0 --coverage +     │
+│                                 │ gcovr 6.0', 'mutants': 'clang-15 + Mull    │
+│                                 │ 0.34.2 mull-ir-frontend-15 /               │
+│                                 │ mull-runner-15', 'seeded_faults':          │
+│                                 │ 'clang-15 -O0', 'text': 'gcc 11.4 + gcovr  │
+│                                 │ 6.0 (coverage), clang-15 + Mull 0.34       │
+│                                 │ (mutants), Docker images of the artifact'} │
+│ sample_metrics                  │ {'C_stmt': 0.9929, 'C_diff': 0.2786,       │
+│                                 │ 'MS_mt': 0.2339}                           │
+└─────────────────────────────────┴────────────────────────────────────────────┘
+Report written to 
+/home/intekcom/IT5440/mteval_repro/logs/mteval_audit_schedule2_ref.json
+
+0 error(s), 1 warning(s) in 3.46s.
+No hard errors. Review the warnings before using the kill matrix as ground 
+truth.
+

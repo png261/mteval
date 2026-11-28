@@ -1,0 +1,33 @@
+2026-11-28 20:12:20 start L3 printtokens image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15 code=17054f6
+printtokens {"xie_mr1": {"eligible": 2550, "ineligible": 1580, "same_input": 0, "violated_on_orig": 259}, "xie_mr2": {"eligible": 1212, "ineligible": 2918, "same_input": 0, "violated_on_orig": 30}, "xie_mr3": {"eligible": 2911, "ineligible": 1219, "same_input": 0, "violated_on_orig": 0}}
+2026-11-28 20:12:42 pairs: 6673
+2026-11-28 20:12:58 start L3 printtokens image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15 code=17054f6
+15:12:59 built ['print_tokens.c', 'prog_cov', 'prog_cov-print_tokens.gcno', 'stream.h', 'tokens.h'] ['print_tokens.c', 'prog_mull', 'stream.h', 'tokens.h']
+2026-11-28 20:12:59 build done
+15:13:00 mutants 158 [('cxx_replace_scalar_call', 65), ('cxx_assign_const', 38), ('cxx_eq_to_ne', 14), ('cxx_remove_void_call', 5), ('cxx_post_dec_to_post_inc', 4), ('cxx_add_to_sub', 3)]
+2026-11-28 20:13:00 list done
+15:13:01 cov 0
+15:16:17 cov 1000
+15:19:31 cov 2000
+15:22:47 cov 3000
+15:26:01 cov 4000
+15:29:15 cov 5000
+15:32:30 cov 6000
+15:34:39 cov done
+2026-11-28 20:34:40 cov done
+15:35:53 clean Counter({'pass': 6384, 'fail': 289})
+2026-11-28 20:35:53 clean done
+15:36:33 kill 0 / 158 reached 6384 killed 4093
+15:59:53 kill 25 / 158 reached 1586 killed 0
+18:34:00 kill done
+2026-11-28 23:34:01 kill done
+18:34:37 fault orig built True killed 0 crashed 0 timedout 0 of 6384
+18:35:14 fault v1 built True killed 0 crashed 0 timedout 0 of 6384
+18:35:49 fault v2 built True killed 35 crashed 0 timedout 0 of 6384
+18:36:26 fault v3 built True killed 0 crashed 0 timedout 0 of 6384
+18:37:01 fault v4 built True killed 0 crashed 0 timedout 0 of 6384
+18:37:37 fault v5 built True killed 322 crashed 0 timedout 0 of 6384
+18:38:13 fault v6 built True killed 227 crashed 0 timedout 0 of 6384
+18:38:49 fault v7 built True killed 0 crashed 0 timedout 0 of 6384
+18:38:49 faults done
+2026-11-28 23:38:50 DONE L3 printtokens

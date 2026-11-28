@@ -1,0 +1,1499 @@
+{
+ "T_SIDE": 2.0,
+ "OUT_CAP": 16777216,
+ "K": 3,
+ "mutants": {
+  "39": {
+   "op": "cxx_assign_const",
+   "line": 95,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6334
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.008
+      },
+      {
+       "st": "timeout",
+       "s": 2.008
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.01,
+       "out_bytes_at_timeout": 8044544
+      },
+      {
+       "st": "timeout",
+       "s": 2.01,
+       "out_bytes_at_timeout": 8323072
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.007
+      },
+      {
+       "st": "timeout",
+       "s": 2.003
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 8110080
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.008
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8167424
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    }
+   ]
+  },
+  "45": {
+   "op": "cxx_eq_to_ne",
+   "line": 208,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6334
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "signal",
+       "rc": -25,
+       "s": 1.822,
+       "out_bytes": 16777216
+      },
+      {
+       "st": "signal",
+       "rc": -25,
+       "s": 1.872,
+       "out_bytes": 16777216
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.018,
+       "out_bytes_at_timeout": 18190336
+      },
+      {
+       "st": "timeout",
+       "s": 2.018,
+       "out_bytes_at_timeout": 18239488
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "signal",
+       "rc": -25,
+       "s": 1.821,
+       "out_bytes": 16777216
+      },
+      {
+       "st": "signal",
+       "rc": -25,
+       "s": 1.822,
+       "out_bytes": 16777216
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.02,
+       "out_bytes_at_timeout": 18288640
+      },
+      {
+       "st": "timeout",
+       "s": 2.017,
+       "out_bytes_at_timeout": 18276352
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 16
+      },
+      {
+       "st": "signal",
+       "rc": -25,
+       "s": 1.871,
+       "out_bytes": 16777216
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "timeout",
+       "s": 2.018,
+       "out_bytes_at_timeout": 17956864
+      }
+     ]
+    }
+   ]
+  },
+  "49": {
+   "op": "cxx_eq_to_ne",
+   "line": 462,
+   "zenodo_run": {
+    "reached": 585,
+    "killed": 0,
+    "crashed": 534,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 5799
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.015,
+       "out_bytes": 0
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.013,
+       "out_bytes": 0
+      }
+     ],
+     "old": [
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.007,
+       "out_bytes": 0
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.006,
+       "out_bytes": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.012,
+       "out_bytes": 0
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.012,
+       "out_bytes": 0
+      }
+     ],
+     "old": [
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.008,
+       "out_bytes": 0
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.006,
+       "out_bytes": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.011,
+       "out_bytes": 0
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.003,
+       "out_bytes": 5
+      },
+      {
+       "st": "signal",
+       "rc": -11,
+       "s": 0.007,
+       "out_bytes": 0
+      }
+     ]
+    }
+   ]
+  },
+  "50": {
+   "op": "cxx_eq_to_ne",
+   "line": 484,
+   "zenodo_run": {
+    "reached": 85,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6299
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 11
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 11
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 11
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 11
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 11
+      },
+      {
+       "st": "timeout",
+       "s": 2.011
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.003,
+       "out_bytes": 11
+      },
+      {
+       "st": "timeout",
+       "s": 2.008,
+       "out_bytes_at_timeout": 4440064
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 11
+      },
+      {
+       "st": "timeout",
+       "s": 2.01
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 11
+      },
+      {
+       "st": "timeout",
+       "s": 2.008,
+       "out_bytes_at_timeout": 4337664
+      }
+     ]
+    }
+   ]
+  },
+  "66": {
+   "op": "cxx_lt_to_ge",
+   "line": 458,
+   "zenodo_run": {
+    "reached": 192,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6192
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    }
+   ]
+  },
+  "69": {
+   "op": "cxx_lt_to_le",
+   "line": 458,
+   "zenodo_run": {
+    "reached": 192,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6192
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 16
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.009,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    }
+   ]
+  },
+  "72": {
+   "op": "cxx_ne_to_eq",
+   "line": 318,
+   "zenodo_run": {
+    "reached": 1291,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 814
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.003,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    }
+   ]
+  },
+  "80": {
+   "op": "cxx_post_inc_to_post_dec",
+   "line": 98,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6334
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.011
+      },
+      {
+       "st": "timeout",
+       "s": 2.01
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.012,
+       "out_bytes_at_timeout": 10801152
+      },
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 10919936
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.011
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.012,
+       "out_bytes_at_timeout": 10878976
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.012
+      },
+      {
+       "st": "timeout",
+       "s": 2.005
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.016,
+       "out_bytes_at_timeout": 10940416
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    }
+   ]
+  },
+  "91": {
+   "op": "cxx_replace_scalar_call",
+   "line": 189,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6334
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.009
+      },
+      {
+       "st": "timeout",
+       "s": 2.009
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8175616
+      },
+      {
+       "st": "timeout",
+       "s": 2.008,
+       "out_bytes_at_timeout": 8228864
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.009
+      },
+      {
+       "st": "timeout",
+       "s": 2.009
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8232960
+      },
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8253440
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.009
+      },
+      {
+       "st": "timeout",
+       "s": 2.009
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 8204288
+      },
+      {
+       "st": "timeout",
+       "s": 2.008,
+       "out_bytes_at_timeout": 8261632
+      }
+     ]
+    }
+   ]
+  },
+  "92": {
+   "op": "cxx_replace_scalar_call",
+   "line": 196,
+   "zenodo_run": {
+    "reached": 2289,
+    "killed": 1004,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 4095
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 466
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 466
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 466
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 466
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 466
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 466
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    }
+   ]
+  },
+  "93": {
+   "op": "cxx_replace_scalar_call",
+   "line": 210,
+   "zenodo_run": {
+    "reached": 79,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 4465
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 37
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 37
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 37
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 37
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 37
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 37
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr1_t4",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.01
+      },
+      {
+       "st": "timeout",
+       "s": 2.01
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.01,
+       "out_bytes_at_timeout": 9641984
+      },
+      {
+       "st": "timeout",
+       "s": 2.008,
+       "out_bytes_at_timeout": 9621504
+      }
+     ]
+    }
+   ]
+  },
+  "98": {
+   "op": "cxx_replace_scalar_call",
+   "line": 228,
+   "zenodo_run": {
+    "reached": 80,
+    "killed": 8,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 2718
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t24",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.01
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 58
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.012,
+       "out_bytes_at_timeout": 11194368
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 58
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t24",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.011
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 11067392
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr1_t32",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 51
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 69
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.003,
+       "out_bytes": 51
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 69
+      }
+     ]
+    }
+   ]
+  },
+  "120": {
+   "op": "cxx_replace_scalar_call",
+   "line": 415,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 5047
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 44
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 44
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 16
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 16
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t4",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 58
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 58
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    }
+   ]
+  },
+  "125": {
+   "op": "cxx_replace_scalar_call",
+   "line": 468,
+   "zenodo_run": {
+    "reached": 54,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6322
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.009
+      },
+      {
+       "st": "timeout",
+       "s": 2.011
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8339456
+      },
+      {
+       "st": "timeout",
+       "s": 2.007,
+       "out_bytes_at_timeout": 8437760
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.009
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.006,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.009,
+       "out_bytes_at_timeout": 8056832
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.005,
+       "out_bytes": 5
+      }
+     ],
+     "old": [
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      },
+      {
+       "st": "ok",
+       "rc": 0,
+       "s": 0.002,
+       "out_bytes": 5
+      }
+     ]
+    }
+   ]
+  },
+  "156": {
+   "op": "cxx_sub_to_add",
+   "line": 115,
+   "zenodo_run": {
+    "reached": 50,
+    "killed": 0,
+    "crashed": 0,
+    "timedout": 50,
+    "aborted_after_timeouts": true,
+    "not_run": 6334
+   },
+   "pairs": [
+    {
+     "pair": "xie_mr1_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.01
+      },
+      {
+       "st": "timeout",
+       "s": 2.01
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 10305536
+      },
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 10887168
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t1",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.01
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.011,
+       "out_bytes_at_timeout": 10096640
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    },
+    {
+     "pair": "xie_mr3_t2",
+     "new": [
+      {
+       "st": "timeout",
+       "s": 2.012
+      },
+      {
+       "st": "timeout",
+       "s": 2.004
+      }
+     ],
+     "old": [
+      {
+       "st": "timeout",
+       "s": 2.013,
+       "out_bytes_at_timeout": 10952704
+      },
+      {
+       "st": "timeout",
+       "s": 2.002,
+       "out_bytes_at_timeout": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

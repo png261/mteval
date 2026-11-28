@@ -1,0 +1,7 @@
+2026-11-28 20:35:50 start L3b schedule2 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=12 code=17054f6 note=sir_gen.py schedule ratio patched back to 1.00
+2026-11-28 20:35:50 build done
+2026-11-28 20:35:51 list done
+2026-11-28 20:55:09 cov done
+2026-11-28 20:56:16 clean done
+2026-11-28 22:32:00 kill done
+2026-11-28 22:37:53 DONE L3b schedule2

@@ -1,0 +1,13 @@
+{
+ "a": "/home/intekcom/chi_levelB_sir/sir_build/pairs/schedule_xie",
+ "b": "/home/intekcom/IT5440/mteval_repro/L3/sir_build/pairs/schedule_xie",
+ "files": {
+  "pairs.json": "same",
+  "gen_stats.json": "missing",
+  "cov_meta.json": "same",
+  "cov.jsonl": "same",
+  "clean.json": "missing",
+  "mutants_all.json": "missing",
+  "fu/": "same"
+ }
+}

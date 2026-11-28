@@ -1,0 +1,11 @@
+2026-11-28 22:54:01 m45 full shard 0/11 core 5
+2026-11-28 23:07:33 m45 full shard 1/11 core 14
+2026-11-28 23:22:29 m45 full shard 2/11 core 4
+2026-11-28 23:22:29 m45 full shard 3/11 core 6
+2026-11-28 23:22:29 m45 full shard 4/11 core 7
+2026-11-28 23:22:29 m45 full shard 5/11 core 8
+2026-11-28 23:22:29 m45 full shard 6/11 core 9
+2026-11-28 23:22:29 m45 full shard 7/11 core 10
+2026-11-28 23:22:29 m45 full shard 8/11 core 11
+2026-11-28 23:22:29 m45 full shard 9/11 core 12
+2026-11-28 23:22:29 m45 full shard 10/11 core 13

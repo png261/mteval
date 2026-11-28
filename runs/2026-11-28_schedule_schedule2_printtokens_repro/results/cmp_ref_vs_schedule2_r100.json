@@ -1,0 +1,142 @@
+{
+ "ref": "/home/intekcom/IT5440/mteval_repro/ref/checkA_schedule2/mteval_schedule2_v1",
+ "new": "/home/intekcom/IT5440/mteval_repro/pkg/L3b_17054f6/schedule2/final/mteval_schedule2_v1",
+ "files": {
+  "ref": 6323,
+  "new": 6323,
+  "common": 6323,
+  "only_ref": [],
+  "only_new": [],
+  "byte_identical": 6316,
+  "byte_different": [
+   "MANIFEST.sha256",
+   "README.md",
+   "expected_metrics.json",
+   "mutants/m120.json",
+   "mutants/m123.json",
+   "mutants_all.json",
+   "subject_meta.json"
+  ]
+ },
+ "content": {
+  "mutants_all.json": {
+   "n_ref": 124,
+   "n_new": 124,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "kills": {
+     "n": 2,
+     "examples": [
+      120,
+      123
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants_all.json (id without path)": {
+   "n_ref": 124,
+   "n_new": 124,
+   "only_ref": [],
+   "only_new": [],
+   "differing_fields": {
+    "kills": {
+     "n": 2,
+     "examples": [
+      120,
+      123
+     ]
+    }
+   },
+   "equal": false
+  },
+  "mutants/*.json": {
+   "byte_different": 2,
+   "content_different": [
+    "mutants/m120.json",
+    "mutants/m123.json"
+   ]
+  },
+  "expected_metrics.json": {
+   "rows_ref": 30,
+   "rows_new": 30,
+   "max_abs_diff": 1,
+   "other_diffs": []
+  },
+  "subject_meta.json": [
+   {
+    "path": "/kill_stability",
+    "ref": {
+     "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+     "cells": 200,
+     "agree": 199,
+     "outcomes": {
+      "killed->killed": 99,
+      "killed->survived": 1,
+      "survived->survived": 100
+     },
+     "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+    },
+    "new": "<missing>"
+   }
+  ],
+  "elements.npz": {
+   "keys_ref": 49408,
+   "keys_new": 49408,
+   "only_ref": [],
+   "only_new": [],
+   "arrays_different": 0,
+   "examples": [],
+   "bytes_identical": true
+  },
+  "MANIFEST.sha256": {
+   "lines_ref": 6322,
+   "lines_new": 6322,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "7e72c3ff7c3fe189f4b8b243dac9a61b851c13ac13094b1134396505e5fa9473  README.md",
+     "new": "4546c21756ad1c98014dfb7e56ca758fed80ad98aaf46298d8d1cd6defb63e74  README.md"
+    },
+    {
+     "line": 5,
+     "ref": "6d855d59e55338f662b3c16ec56b1c89ad65bb94bb615df0395edd9eaa1634ce  expected_metrics.json",
+     "new": "5bf560a616d46da625f76e905eca685e695cd5bca61eec18076b28a018c121d4  expected_metrics.json"
+    },
+    {
+     "line": 8,
+     "ref": "332334f6e2fe6736ffe5a757e9d9a798355a334d10de5625592b9afb16d3444c  mutants_all.json",
+     "new": "91b740ff49401f32af026cfb6648475373473e945b16126c39a52db59d3f6759  mutants_all.json"
+    },
+    {
+     "line": 11,
+     "ref": "513b887554eeb0c5ae5d03315e877900a90433c999ee113c24b02e425ee929a1  subject_meta.json",
+     "new": "bbe57d5e97b1aae63289cf5c89b4b0686e68cf2ccdb096e8890bdbab4010f7e9  subject_meta.json"
+    },
+    {
+     "line": 6224,
+     "ref": "084c81865d781b74f52a31555378bf9a370f91c2497685df613a1ca804e922f7  mutants/m120.json",
+     "new": "b9da464c2840f720d3f1778e0e5bb48a8b6d4a02864e82cbcee80a5e84591c1e  mutants/m120.json"
+    },
+    {
+     "line": 6227,
+     "ref": "600a116ae2d1fee14f3c99bf58365b5f8911955b576b18d5bc8eadfb8c24e5ec  mutants/m123.json",
+     "new": "ffef6f669407cb78f499899bc0224a0eb6db04343135ae77d462a27b21ca9552  mutants/m123.json"
+    }
+   ]
+  },
+  "README.md": {
+   "lines_ref": 50,
+   "lines_new": 48,
+   "differing_lines": [
+    {
+     "line": 48,
+     "ref": "Kill stability: 199 of 200 re-run cells agree with the stored outcome (`kill_stability` in `subject_meta.json`).",
+     "new": "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in `subject_meta.json` (`runtime`)."
+    }
+   ]
+  }
+ },
+ "verdict": "differences found (see content)"
+}

@@ -1,0 +1,71 @@
+{
+ "ref": "/home/intekcom/IT5440/mteval_repro/ref/checkA_schedule/mteval_schedule_v1",
+ "new": "/home/intekcom/IT5440/mteval_repro/pkg/L3_17054f6/schedule/final/mteval_schedule_v1",
+ "files": {
+  "ref": 6138,
+  "new": 6138,
+  "common": 6138,
+  "only_ref": [],
+  "only_new": [],
+  "byte_identical": 6135,
+  "byte_different": [
+   "MANIFEST.sha256",
+   "README.md",
+   "subject_meta.json"
+  ]
+ },
+ "content": {
+  "subject_meta.json": [
+   {
+    "path": "/kill_stability",
+    "ref": {
+     "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+     "cells": 200,
+     "agree": 200,
+     "outcomes": {
+      "killed->killed": 100,
+      "survived->survived": 100
+     }
+    },
+    "new": "<missing>"
+   }
+  ],
+  "elements.npz": {
+   "keys_ref": 48264,
+   "keys_new": 48264,
+   "only_ref": [],
+   "only_new": [],
+   "arrays_different": 0,
+   "examples": [],
+   "bytes_identical": true
+  },
+  "MANIFEST.sha256": {
+   "lines_ref": 6137,
+   "lines_new": 6137,
+   "differing_lines": [
+    {
+     "line": 1,
+     "ref": "ca028fdef309db1fd3324a0b6df81d2f8f051fcc58610a91321a840f4075a94a  README.md",
+     "new": "b11cbb976cce08c981734f81eb4bfeeba62ab2b26fb2e7f1073219761f6e2feb  README.md"
+    },
+    {
+     "line": 11,
+     "ref": "2f9a21ef864da855d0f778821450e7287ffc0e8bb223e788c18001e8c8a27858  subject_meta.json",
+     "new": "79821132d3bfa8a6396c9416ca52fca772efc2ac934b86ce31cc1f8a47651c8e  subject_meta.json"
+    }
+   ]
+  },
+  "README.md": {
+   "lines_ref": 51,
+   "lines_new": 49,
+   "differing_lines": [
+    {
+     "line": 49,
+     "ref": "Kill stability: 200 of 200 re-run cells agree with the stored outcome (`kill_stability` in `subject_meta.json`).",
+     "new": "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in `subject_meta.json` (`runtime`)."
+    }
+   ]
+  }
+ },
+ "verdict": "same data"
+}

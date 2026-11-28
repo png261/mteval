@@ -1,0 +1,1 @@
+{"verdict": "same data", "files": {"ref": 6138, "new": 6138, "common": 6138, "only_ref": [], "only_new": [], "byte_identical": 6135, "byte_different": ["MANIFEST.sha256", "README.md", "subject_meta.json"]}, "content_keys_with_differences": ["MANIFEST.sha256", "README.md", "elements.npz", "subject_meta.json"]}

@@ -1,0 +1,7 @@
+2026-11-28 20:12:58 start L3 printtokens image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15 code=17054f6
+2026-11-28 20:12:59 build done
+2026-11-28 20:13:00 list done
+2026-11-28 20:34:40 cov done
+2026-11-28 20:35:53 clean done
+2026-11-28 23:34:01 kill done
+2026-11-28 23:38:50 DONE L3 printtokens
