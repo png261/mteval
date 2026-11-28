@@ -25,7 +25,8 @@ SCHEMA = "mteval-package/1"
 IMG = {"sqlite": "sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175",
        "duckdb": "sha256:fd9dd35e8656f477bfb8d6a7745f4662fcd5f36fc534414bd42f1cc4b15803c0",
        "z3": "sha256:1750525f96343c57547225b8fbf53d1a89671cb20ba23eb2ae4f5a17820ccb19",
-       "cvc4": "sha256:a40034c4f76981958868318f5b70a9aa4876c328d0f6554c485d6da45fbfbf99"}
+       "cvc4": "sha256:a40034c4f76981958868318f5b70a9aa4876c328d0f6554c485d6da45fbfbf99",
+       "tvm": "sha256:8b3d3d3da3f5cd1d05f7398e3abb97d06ebcd446531f12a4e48ec4e05751720f"}
 SIR_IMG = IMG["sqlite"]  # every SIR run used dc_sqlite
 BA = "Ba et al., ISSTA 2026, artifact github.com/nus-test/metamorphic_coverage @5d52863"
 TLP = "Rigger and Su, OOPSLA 2020 (TLP)"
@@ -49,6 +50,14 @@ SMT_MRS = {
                      "sat_consistent"),
     "sae": ("smtfuzz e270740 mutation.py (SAE)", "side b adds random check-sat-assuming cubes to side a; most pairs "
             "violate the relation on the original solver, so SAE pairs are for coverage and MC only", "sat_consistent"),
+}
+HIRGEN = "Ma et al., ISSTA 2023 (HirGen 322f22f)"
+TVM_MRS = {  # artifact scripts/mull_harness_tvm.sh: python3 a; python3 b; the exit statuses must be equal
+    "mutation": (HIRGEN, "side b builds and runs a mutated, semantically equivalent version of the Relay graph of side a",
+                 "exit_status_equal"),
+    "optimization": (HIRGEN, "side b applies a sequence of Relay optimization passes to the graph of side a before "
+                     "building; Ba et al. report its mutation score as N/A (high false alarms), so optimization pairs "
+                     "are for coverage and MC only", "exit_status_equal"),
 }
 SIR_MRS = {
     "tcas": ["modify Own_Tracked_Alt and Other_Tracked_Alt keeping the advisory conditions",
@@ -92,6 +101,10 @@ SUBJ = {
                runtime=LARGE_RUNTIME_SMT),
     "cvc4": dict(name="CVC4", version="40eac7f", url="https://github.com/CVC4/CVC4-archived/tree/40eac7f",
                  license="BSD-3-Clause (CVC4 modified BSD)", runtime=LARGE_RUNTIME_SMT),
+    "tvm": dict(name="TVM", version="124813f", url="https://github.com/apache/tvm/tree/124813f", license="Apache-2.0",
+                runtime={"side_timeout_s": 600, "mutant_sample_seed": 2026, "mutant_sample_size": 2000,
+                         "suite_split": "artifact sampling_testcase.py (10 x 100)",
+                         "pool": "HirGen 322f22f with the artifact patch"}),
     "tcas": dict(name="tcas", version="SIR 2.0"), "totinfo": dict(name="tot_info", version="SIR 2.0"),
     "replace": dict(name="replace", version="SIR 2.1"), "schedule": dict(name="schedule", version="SIR 2.0"),
     "schedule2": dict(name="schedule2", version="SIR 2.0"), "printtokens": dict(name="print_tokens", version="SIR 2.0"),
@@ -134,6 +147,21 @@ DEVIATIONS = {
                "mutants ran with 6 CPU cores visible to DuckDB, and some kills depend on it: re-running 200 stored cells "
                "(seed 2026) on 6 cores agreed on 196, on 1 core on 183 (k1582, expression_binder.cpp:184, kills only "
                "with 6 cores). Re-runs need the same core count (runtime.cores_per_run)"],
+    "tvm": ["the baseline of kit tvm/v1 ran with HOME=/, so 'import tvm' failed at once and every pair passed; this "
+            "package uses the baseline re-run with HOME=/tmp (kit tvm/v2): 396 of the 1,000 optimization pairs fail on the "
+            "original and are invalid. Mutants always ran with HOME=/tmp",
+            "line coverage and MC are above Table 4 of Ba et al. (mutation: line 19.0 % against 15.3 %, MC 14.7 % against "
+            "3.27 %; optimization: line 20.9 % against 17.5 %, MC 12.9 % against 5.08 %). Not run-to-run noise: re-running "
+            "10 pairs (28/11/2026) changes 0-1,149 lines per side, against 1,872-9,891 lines in a XOR b. For mutation the "
+            "cause is HirGen: 301 of 1,000 pairs are ill-formed (side b stops at once with 'Cannot find global var', side a "
+            "runs on, both exit non-zero, so the exit-code oracle passes); without them suite MC is 4.70 %. For optimization "
+            "498 of the 604 valid pairs have both sides exit non-zero; its gap is not explained further. The pool is "
+            "regenerated and Ba et al. do not publish theirs. Classes per pair: clean.json program_class, "
+            "subject_meta.program_classes",
+            "5 of the 402 sampled mutants on covered lines (k399, k574, k611, k1489, k1706) were stopped unfinished after "
+            "about 10 h and are not included",
+            "the oracle compares exit codes, so a side killed for running out of the 8 GB container memory (exit 137) next "
+            "to a normal side counts as a kill; crash signals are not stored, so such kills cannot be told apart"],
     "printtokens": ["xie_mr1 (upper-case the input) is implemented as Xie et al. state it; it does not hold for "
                     "keywords without letters such as '=>', so 258 of the 259 invalid xie_mr1 pairs fail on the original "
                     "program for this reason and are excluded from the valid pairs"],
@@ -261,6 +289,9 @@ def convert(src, out):
         elif name in ("z3", "cvc4"):
             src_paper, desc, relation = SMT_MRS[mr]
             checker = f"scripts/mull_harness_{name}.sh of {BA}"
+        elif name == "tvm":
+            src_paper, desc, relation = TVM_MRS[mr]
+            checker = f"scripts/mull_harness_tvm.sh of {BA}"
         elif name == "grep":
             (src_paper, desc), relation, checker = GREP_MRS[mr], rel[mr], "sir_rel.check (factory/release_v1/sir)"
         else:

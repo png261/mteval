@@ -52,6 +52,18 @@ SUBJ = {
                  mutants="Mull 0.34 (cxx_default), whole population of 125 mutants. libcvc4 is a shared library (as in the "
                          "artifact Dockerfile), so Mull mutates only the cvc4 executable: all mutants are in src/main (command-line "
                          "driver), none in the solver core. Use CVC4 for coverage and MC; its kill data is a weak ground truth"),
+    # clean: baseline of kit tvm/v2 (HOME=/tmp; kit v1 ran with HOME=/ and every pair passed trivially, rq2/LOG.md 20/11)
+    # scan: per-pair class of rq2/code/tvm_illformed.py on kit tvm/v2 (ok, illformed, bothfail, onefail)
+    "tvm": dict(tier="large", src=f"{D}/analysis_tvm", kit=f"{D}/tvm",
+                clean=f"{H}/mc_build/tvm_v2_clean/clean.json", scan=f"{H}/mc_build/tvm_illformed/scan.json",
+                extras=["sql", "sample.json", "cov_meta.json"],
+                system="Apache TVM commit 124813f (source not included; Apache-2.0, github.com/apache/tvm)",
+                mrs="HirGen 322f22f (Ma et al., ISSTA 2023) mutation and optimization: 2 MRs, as in the artifact of Ba et al. "
+                    "(ISSTA 2026, github.com/nus-test/metamorphic_coverage @5d52863). Ba et al. report the mutation score of "
+                    "optimization as N/A (high false alarms): use optimization pairs for coverage and MC only",
+                mutants="Mull 0.34 (cxx_default) on libtvm.so, seeded sample of 2,000 of 10,396 mutants (seed 2026); 402 on "
+                        "covered lines, 397 run; 5 (k399, k574, k611, k1489, k1706) were stopped unfinished after ~10 h and are "
+                        "not included"),
     "tcas": dict(tier="small", src=f"{H}/sir_build/release/tcas", extras=[]),
     "totinfo": dict(tier="small", src=f"{H}/sir_build/release/totinfo", extras=[]),
     "replace": dict(tier="small", src=f"{H}/chi/mteval_release/replace_build", extras=[]),
@@ -107,7 +119,8 @@ if "kit" in cfg:  # add input paths of both sides from the kit
         (shutil.copytree if os.path.isdir(s) else shutil.copy2)(s, f"{out}/{e}")
 json.dump(pairs, open(f"{out}/pairs.json", "w"))
 
-clean = jl(f"{src}/clean.json")
+clean = jl(cfg.get("clean", f"{src}/clean.json"))
+assert set(clean) == {str(p["id"]) for p in pairs}, "clean.json keys differ from pair ids"
 # A pass pair with an empty coverage side is a measurement failure (the gcov binary hit the artifact's 5 s timeout
 # and never wrote its counters; Z3 pairs 346, 862): MC would count the whole other side. Mark it invalid.
 import numpy as np
@@ -116,6 +129,16 @@ cov_empty = sorted(int(k) for k, v in clean.items() if v["status"] == "pass"
                    and any(z[f"{k}_{s}_line"].size == 0 for s in "ab"))
 for k in cov_empty:
     clean[str(k)] = {**clean[str(k)], "status": "cov_empty", "harness_status": "pass"}
+ill = None
+if "scan" in cfg:  # TVM: exit codes and class of both sides on the original (one run); valid pairs stay as the artifact defines them
+    sc = jl(cfg["scan"])
+    assert set(sc) == set(clean)
+    for k, r in sc.items():
+        assert (r["cls"] == "onefail") == (clean[k]["status"] == "fail"), k  # scan agrees with the baseline
+        clean[k]["side_exit"] = [r["a"]["code"], r["b"]["code"]]
+        clean[k]["program_class"] = r["cls"]
+    ill = {c: sorted(int(k) for k, r in sc.items() if r["cls"] == c and clean[k]["status"] == "pass")
+           for c in ("illformed", "bothfail")}
 json.dump(clean, open(f"{out}/clean.json", "w"))
 valid = {int(k) for k, v in clean.items() if v["status"] == "pass"}
 stat = dict(mutants=0, killed_before=0, killed_after=0, crashed_after=0, kill_cells_removed=0, mutants_changed=0)
@@ -235,6 +258,14 @@ if not_repro is not None:
         "re-run with the plain Mull binary and the artifact harness (verify_kills.py, side timeout 60 s); kills not reproduced "
         "are removed from kills and listed in kills_not_reproduced (count: ground_truth.kill_cells_not_reproduced). "
         "k754 (cxx_mul_to_div shell.c:690, local_getline) hangs on the plain binary, so all its 2,391 fork-server kills are dropped")
+if ill is not None:
+    meta["program_classes"] = {
+        "what": "both sides of every pair run once on the original TVM (rq2/code/tvm_illformed.py, kit tvm/v2); "
+                "clean.json has side_exit and program_class per pair. illformed: a side exits non-zero with 'Cannot find "
+                "global var' (HirGen mutation: the follow-up calls a function added to mod but not to mutated_mod, so it "
+                "stops at once while side a runs on); bothfail: both sides exit non-zero for another reason. Both pass "
+                "the exit-code oracle of the artifact and are valid here; drop them for a stricter pair set",
+        "illformed_valid_pairs": ill["illformed"], "bothfail_valid_pairs": ill["bothfail"]}
 if seeded:
     meta["seeded_faults"] = seeded
 if real:
