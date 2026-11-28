@@ -1,0 +1,310 @@
+{
+ "differing_cells": 10655,
+ "not_flagged_cells": 2032,
+ "transitions_flagged": {
+  "S->C": 7322,
+  "K->C": 599,
+  "S->K": 425,
+  "C->S": 130,
+  "K->S": 94,
+  "C->K": 53
+ },
+ "transitions_not_flagged": {
+  "S->C": 1777,
+  "K->C": 138,
+  "K->S": 96,
+  "S->K": 8,
+  "C->K": 5,
+  "C->T": 3,
+  "C->S": 3,
+  "S->T": 2
+ },
+ "mutants_differing": 47,
+ "mutants_with_not_flagged_cells": 37,
+ "not_flagged_cells_in_mutants_with_unstable_cells": 2032,
+ "mutants_differing_without_any_unstable_cell": [],
+ "per_mutant": {
+  "281": {
+   "differing": 1342,
+   "flagged_unstable": 928,
+   "not_flagged": 414,
+   "has_unstable_cells": true
+  },
+  "117": {
+   "differing": 1294,
+   "flagged_unstable": 960,
+   "not_flagged": 334,
+   "has_unstable_cells": true
+  },
+  "264": {
+   "differing": 1067,
+   "flagged_unstable": 1027,
+   "not_flagged": 40,
+   "has_unstable_cells": true
+  },
+  "101": {
+   "differing": 1066,
+   "flagged_unstable": 812,
+   "not_flagged": 254,
+   "has_unstable_cells": true
+  },
+  "289": {
+   "differing": 1022,
+   "flagged_unstable": 987,
+   "not_flagged": 35,
+   "has_unstable_cells": true
+  },
+  "44": {
+   "differing": 962,
+   "flagged_unstable": 744,
+   "not_flagged": 218,
+   "has_unstable_cells": true
+  },
+  "50": {
+   "differing": 932,
+   "flagged_unstable": 894,
+   "not_flagged": 38,
+   "has_unstable_cells": true
+  },
+  "99": {
+   "differing": 677,
+   "flagged_unstable": 507,
+   "not_flagged": 170,
+   "has_unstable_cells": true
+  },
+  "100": {
+   "differing": 413,
+   "flagged_unstable": 255,
+   "not_flagged": 158,
+   "has_unstable_cells": true
+  },
+  "278": {
+   "differing": 276,
+   "flagged_unstable": 158,
+   "not_flagged": 118,
+   "has_unstable_cells": true
+  },
+  "19": {
+   "differing": 221,
+   "flagged_unstable": 199,
+   "not_flagged": 22,
+   "has_unstable_cells": true
+  },
+  "23": {
+   "differing": 205,
+   "flagged_unstable": 198,
+   "not_flagged": 7,
+   "has_unstable_cells": true
+  },
+  "88": {
+   "differing": 155,
+   "flagged_unstable": 106,
+   "not_flagged": 49,
+   "has_unstable_cells": true
+  },
+  "301": {
+   "differing": 150,
+   "flagged_unstable": 82,
+   "not_flagged": 68,
+   "has_unstable_cells": true
+  },
+  "268": {
+   "differing": 107,
+   "flagged_unstable": 107,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "20": {
+   "differing": 93,
+   "flagged_unstable": 93,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "263": {
+   "differing": 84,
+   "flagged_unstable": 73,
+   "not_flagged": 11,
+   "has_unstable_cells": true
+  },
+  "22": {
+   "differing": 63,
+   "flagged_unstable": 61,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "298": {
+   "differing": 49,
+   "flagged_unstable": 37,
+   "not_flagged": 12,
+   "has_unstable_cells": true
+  },
+  "95": {
+   "differing": 45,
+   "flagged_unstable": 33,
+   "not_flagged": 12,
+   "has_unstable_cells": true
+  },
+  "48": {
+   "differing": 36,
+   "flagged_unstable": 34,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "299": {
+   "differing": 32,
+   "flagged_unstable": 29,
+   "not_flagged": 3,
+   "has_unstable_cells": true
+  },
+  "92": {
+   "differing": 32,
+   "flagged_unstable": 20,
+   "not_flagged": 12,
+   "has_unstable_cells": true
+  },
+  "84": {
+   "differing": 30,
+   "flagged_unstable": 30,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "17": {
+   "differing": 29,
+   "flagged_unstable": 26,
+   "not_flagged": 3,
+   "has_unstable_cells": true
+  },
+  "122": {
+   "differing": 27,
+   "flagged_unstable": 18,
+   "not_flagged": 9,
+   "has_unstable_cells": true
+  },
+  "65": {
+   "differing": 24,
+   "flagged_unstable": 24,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "223": {
+   "differing": 23,
+   "flagged_unstable": 23,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "16": {
+   "differing": 22,
+   "flagged_unstable": 18,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "54": {
+   "differing": 22,
+   "flagged_unstable": 21,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "90": {
+   "differing": 22,
+   "flagged_unstable": 18,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "94": {
+   "differing": 21,
+   "flagged_unstable": 17,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "260": {
+   "differing": 18,
+   "flagged_unstable": 14,
+   "not_flagged": 4,
+   "has_unstable_cells": true
+  },
+  "302": {
+   "differing": 18,
+   "flagged_unstable": 11,
+   "not_flagged": 7,
+   "has_unstable_cells": true
+  },
+  "9": {
+   "differing": 14,
+   "flagged_unstable": 7,
+   "not_flagged": 7,
+   "has_unstable_cells": true
+  },
+  "10": {
+   "differing": 13,
+   "flagged_unstable": 11,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "60": {
+   "differing": 10,
+   "flagged_unstable": 9,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "262": {
+   "differing": 8,
+   "flagged_unstable": 8,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "177": {
+   "differing": 6,
+   "flagged_unstable": 4,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "21": {
+   "differing": 6,
+   "flagged_unstable": 6,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "91": {
+   "differing": 5,
+   "flagged_unstable": 5,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "253": {
+   "differing": 4,
+   "flagged_unstable": 3,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "104": {
+   "differing": 3,
+   "flagged_unstable": 2,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "93": {
+   "differing": 3,
+   "flagged_unstable": 2,
+   "not_flagged": 1,
+   "has_unstable_cells": true
+  },
+  "276": {
+   "differing": 2,
+   "flagged_unstable": 0,
+   "not_flagged": 2,
+   "has_unstable_cells": true
+  },
+  "184": {
+   "differing": 1,
+   "flagged_unstable": 1,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  },
+  "254": {
+   "differing": 1,
+   "flagged_unstable": 1,
+   "not_flagged": 0,
+   "has_unstable_cells": true
+  }
+ }
+}

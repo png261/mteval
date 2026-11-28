@@ -1,0 +1,100 @@
+{
+ "units": {
+  "mutants": 87,
+  "mutants_expected": 87,
+  "fault_versions": 41,
+  "orig_control": 1
+ },
+ "mutants": {
+  "cells": 201947,
+  "cells_rerun": 201947,
+  "timeout_cells_not_rerun": 0,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {}
+ },
+ "faults": {
+  "cells": 167362,
+  "cells_rerun": 167362,
+  "timeout_cells_not_rerun": 0,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {},
+  "detected_pipeline": [
+   "v1",
+   "v10",
+   "v11",
+   "v12",
+   "v13",
+   "v15",
+   "v16",
+   "v17",
+   "v18",
+   "v19",
+   "v2",
+   "v20",
+   "v21",
+   "v22",
+   "v23",
+   "v24",
+   "v25",
+   "v26",
+   "v27",
+   "v28",
+   "v29",
+   "v3",
+   "v30",
+   "v31",
+   "v32",
+   "v33",
+   "v34",
+   "v35",
+   "v37",
+   "v38",
+   "v39",
+   "v4",
+   "v41",
+   "v5",
+   "v6",
+   "v7",
+   "v8",
+   "v9"
+  ]
+ },
+ "orig_control": {
+  "cells": 4082,
+  "cells_rerun": 4082,
+  "timeout_cells_not_rerun": 0,
+  "unstable_cells": 0,
+  "unstable_share": 0.0,
+  "units_with_unstable": 0,
+  "letters_in_unstable_cells": {},
+  "kills_pipeline": 0
+ },
+ "checks": {
+  "mutants_raw_equals_package": 87,
+  "mutants_aborted_after_timeouts": []
+ },
+ "mutant_status": {
+  "killed_pipeline": 49,
+  "killed_stable": 49,
+  "killed_in_some_run": 49,
+  "status_depends_on_unstable_cells": []
+ },
+ "vs_zenodo": {
+  "differing_cells": 0,
+  "flagged_unstable": 0,
+  "share_flagged": null
+ },
+ "suite_ms": {
+  "suites": 30,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "kendall_tau_b_all_vs_stable": 1.0
+ },
+ "fault_detection_depends_on_unstable": [],
+ "per_mutant_unstable": {},
+ "per_fault_unstable": {}
+}
