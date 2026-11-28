@@ -13,6 +13,7 @@ are unchanged (checked against the previous MANIFEST).
 * DuckDB: some kills depend on the number of cores (deviation added, `runtime.cores_per_run` = 6). The deviation text
   about the test pool is now in the package too.
 * print_tokens, print_tokens2: deviation added for xie_mr1, which does not hold for keywords without letters ('=>').
+* SQLite: deviation for MC of MR distinct (seed experiment: new pools give 1.25-1.90 %, ours 1.05 %, Ba et al. 2.14 %).
 * SQLite (28/11, before this entry): every fork-server kill was re-run with the plain binary, and the 2,869 kill cells
   that did not reproduce were removed (`kill_verification`).
 

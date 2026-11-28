@@ -108,7 +108,11 @@ DEVIATIONS = {
                "the artifact harness, and the 2,869 of 43,739 kill cells it does not reproduce are removed (listed per mutant "
                "in kills_not_reproduced). Most are mutants that hang the plain binary (k754 shell.c:690 drops all 2,391 "
                "kills; k1886 drops 124); k754 and k1830 lose all kills, so 118 of the 120 killed mutants remain killed. "
-               "Re-run side timeout: 60 s for 74 mutants, 10 s for the other 45 (k754 not re-run)"],
+               "Re-run side timeout: 60 s for 74 mutants, 10 s for the other 45 (k754 not re-run)",
+               "MC of MR distinct is below Table 4 of Ba et al. (mean of 10 suites 1.05 % against 2.14 %). The pool is one "
+               "random SQLancer database without a fixed seed, as in the artifact; three pools from new seeds (28/11/2026, "
+               "same generator, all 10 suites) gave 1.90 %, 1.59 % and 1.25 % (single suites up to 2.25 %), so the pool "
+               "alone moves MC by this much and this package's pool is at the low end. Ba et al. do not publish their pool"],
     "schedule": ["MR1 and MR2 use ratio 0.999 where Xie et al. give 1.00 (1.00 points past the end of the queue in SIR "
                  "schedule, so the follow-up command did nothing)"],
     "grep": ["stdout of each run is capped at 16 MB (over the cap = crash) for the mutants run after 27/11/2026 06:15; "
