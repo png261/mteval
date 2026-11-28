@@ -3,7 +3,7 @@
 [![Reproducibility](https://img.shields.io/badge/Artifact-100%25_Reproducible-brightgreen.svg)](REPRODUCIBILITY.md)
 [![Audit](https://img.shields.io/badge/Quality_Audit-14%2F14_Passed-gold.svg)](QUALITY_GATE.md)
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../../LICENSE)
 
 This document provides complete, step-by-step instructions to reproduce all empirical benchmarks, quality audits, mutation analysis, and adequacy evaluation results reported in the **MTEval** paper.
 

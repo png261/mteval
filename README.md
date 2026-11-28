@@ -33,19 +33,10 @@ mteval/
 ├── references/      # Reference: PDFs of papers (Author_Venue_Year)
 ├── code/            # Code: mteval package, experiments, tests, docs
 ├── paper/           # Paper: report and paper drafts
-└── presentations/   # Presentation: weekly slides (PDF)
+├── presentations/   # Presentation: weekly slides (PDF)
+├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
+└── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
-
-## Git hooks (secret scanning)
-
-A native `pre-commit` hook in [`.githooks/`](.githooks/) runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and blocks the commit if a secret is found. Enable it once per clone:
-
-```bash
-brew install gitleaks            # or see the gitleaks install docs
-git config core.hooksPath .githooks
-```
-
-Config lives in [`.gitleaks.toml`](.gitleaks.toml). Never commit tokens such as `ZENODO_TOKEN`; keep them in the environment.
 
 ## Quick start
 
