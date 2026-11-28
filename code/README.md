@@ -3,7 +3,7 @@
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
 [![Benchmark](https://img.shields.io/badge/v1--preview-5_subjects_%7C_20.5K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../LICENSE)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
 
 > **Official repository and research artifact** for the paper:  
@@ -326,10 +326,10 @@ mteval/
 │   └── docs/                     # generate_registry_reference.py
 ├── tests/                        # Mirrors the package layout (metrics/, meta_metrics/, data/, ...)
 ├── pyproject.toml                # Project packaging & CLI entrypoint
-├── CONTRIBUTING.md               # How to add a metric or meta-metric
-├── LICENSE                       # Open Source License
 └── README.md                     # Repository overview & quickstart guide
 ```
+
+> `LICENSE`, `CONTRIBUTING.md` and `CHANGELOG.md` live at the [repository root](../).
 
 ---
 
@@ -384,4 +384,4 @@ If you use **MTEval** or the **Tier-1 Large Systems Benchmark** in your research
 
 ## 📜 License
 
-This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache 2.0 License - see the [LICENSE](../LICENSE) file for details.

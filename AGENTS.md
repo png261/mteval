@@ -1,0 +1,19 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05, topic KH-01).
+
+## Layout
+
+- `references/` – PDFs of papers (Reference)
+- `code/` – the `mteval` Python project (Code); see [code/AGENTS.md](code/AGENTS.md)
+- `paper/` – term-paper report and drafts (Paper)
+- `presentations/` – weekly slides as PDF (Presentation)
+- Root files: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md`
+
+## Rules
+
+- Each folder has its own `AGENTS.md`; read the nearest one before editing there. `CLAUDE.md` files only import `AGENTS.md`: edit `AGENTS.md`, not `CLAUDE.md`.
+- Run Python commands from `code/` (CI does the same).
+- Never commit secrets. The `.githooks/pre-commit` hook runs gitleaks; enable it with `git config core.hooksPath .githooks`.
+- Do not work on `main` directly: use a branch and a pull request. Keep commits focused.
+- Binary files (PDF) are added, not edited; keep file names `FirstAuthor_ShortTitle_VenueYear.pdf`.

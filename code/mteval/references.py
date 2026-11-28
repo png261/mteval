@@ -4,7 +4,7 @@ Metrics and meta-metrics import what they need from here (``source=BA_MC``), so 
 written once and the registry reference (docs/REGISTRY.md) stays consistent.  ``verified`` records
 what the implementation was actually compared against; ``note`` records what could NOT be checked.
 
-Last audited: 2026-11-25 (see CHANGELOG.md).
+Last audited: 2026-11-25 (see the repo-root CHANGELOG.md).
 """
 
 from mteval.provenance import Source
