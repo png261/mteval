@@ -1,0 +1,12 @@
+# Extends gitleaks' built-in ruleset.
+title = "mteval gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Non-secret paths"
+paths = [
+  '''references/.*\.pdf''',
+  '''presentations/.*\.pdf''',
+]
