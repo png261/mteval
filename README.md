@@ -11,6 +11,20 @@
 
 ---
 
+## 🗂️ Code Folder Layout
+
+This folder (`code/`) holds all source code the team implemented. Papers, report and slides live in the sibling folders of the [repository root](../README.md).
+
+| Path | Contents |
+|:---|:---|
+| `mteval/` | Python package: metrics, meta-metrics, inference, dataset audit/loader, runner, CLI |
+| `experiments/` | Scripts that produce the paper's evaluation results and tables |
+| `tests/` | Test suite (`pytest`) |
+| `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility |
+| `tools/` | Maintainer scripts (build, publish, repro, docs generation) |
+
+---
+
 ## 📌 Executive Summary
 
 Metamorphic Testing (MT) is a premier methodology for testing systems suffering from the *Oracle Problem* (scientific computing, relational databases, SMT solvers, deep learning compilers). Instead of asserting absolute ground truth, MT checks whether the software satisfies algebraic or domain-specific **Metamorphic Relations (MRs)** across source and follow-up test inputs ($f(x') \approx g(f(x))$).
