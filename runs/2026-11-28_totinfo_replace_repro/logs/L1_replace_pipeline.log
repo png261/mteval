@@ -1,0 +1,49 @@
+2026-11-28 10:57:04 start L1 replace image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15
+replace {"xie_mr1": {"eligible": 1308, "ineligible": 4234, "same_input": 0, "violated_on_orig": 0}, "xie_mr2": {"eligible": 1149, "ineligible": 4393, "same_input": 0, "violated_on_orig": 9}, "xie_mr3": {"eligible": 550, "ineligible": 4992, "same_input": 0, "violated_on_orig": 1}}
+2026-11-28 10:57:19 pairs: 3007
+2026-11-28 10:57:34 start L1 replace image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=15
+05:57:35 built ['prog_cov', 'prog_cov-replace.gcno', 'replace.c'] ['prog_mull', 'replace.c']
+2026-11-28 10:57:35 build done
+05:57:36 mutants 303 [('cxx_assign_const', 113), ('cxx_replace_scalar_call', 51), ('cxx_eq_to_ne', 35), ('cxx_add_to_sub', 29), ('cxx_ne_to_eq', 18), ('cxx_remove_void_call', 13)]
+2026-11-28 10:57:36 list done
+06:06:55 cov done
+2026-11-28 11:06:56 cov done
+06:07:28 clean Counter({'pass': 2997, 'fail': 10})
+2026-11-28 11:07:28 clean done
+09:33:09 kill done
+2026-11-28 14:33:09 kill done
+09:33:26 fault orig built True killed 0 crashed 0 timedout 0 of 2997
+09:33:42 fault v1 built True killed 0 crashed 0 timedout 0 of 2997
+09:33:59 fault v2 built True killed 0 crashed 0 timedout 0 of 2997
+09:34:15 fault v3 built True killed 0 crashed 0 timedout 0 of 2997
+09:34:32 fault v4 built True killed 0 crashed 0 timedout 0 of 2997
+09:34:48 fault v5 built True killed 150 crashed 0 timedout 0 of 2997
+09:35:05 fault v6 built True killed 0 crashed 0 timedout 0 of 2997
+09:35:21 fault v7 built True killed 0 crashed 0 timedout 0 of 2997
+09:35:37 fault v8 built True killed 0 crashed 0 timedout 0 of 2997
+09:35:54 fault v9 built True killed 0 crashed 0 timedout 0 of 2997
+09:36:10 fault v10 built True killed 0 crashed 0 timedout 0 of 2997
+09:36:27 fault v11 built True killed 0 crashed 0 timedout 0 of 2997
+09:36:43 fault v12 built True killed 22 crashed 0 timedout 0 of 2997
+09:36:59 fault v13 built True killed 37 crashed 0 timedout 0 of 2997
+09:37:16 fault v14 built True killed 0 crashed 0 timedout 0 of 2997
+09:37:32 fault v15 built True killed 0 crashed 0 timedout 0 of 2997
+09:37:48 fault v16 built True killed 0 crashed 0 timedout 0 of 2997
+09:38:05 fault v17 built True killed 0 crashed 0 timedout 0 of 2997
+09:38:21 fault v18 built True killed 0 crashed 0 timedout 0 of 2997
+09:38:38 fault v19 built True killed 0 crashed 0 timedout 0 of 2997
+09:38:54 fault v20 built True killed 0 crashed 0 timedout 0 of 2997
+09:39:11 fault v21 built True killed 0 crashed 0 timedout 0 of 2997
+09:39:27 fault v22 built True killed 0 crashed 0 timedout 0 of 2997
+09:39:43 fault v23 built True killed 0 crashed 0 timedout 0 of 2997
+09:40:00 fault v24 built True killed 0 crashed 0 timedout 0 of 2997
+09:40:16 fault v25 built True killed 0 crashed 0 timedout 0 of 2997
+09:40:33 fault v26 built True killed 38 crashed 0 timedout 0 of 2997
+09:40:51 fault v27 built True killed 0 crashed 144 timedout 0 of 2997
+09:41:07 fault v28 built True killed 404 crashed 0 timedout 0 of 2997
+09:41:24 fault v29 built True killed 2 crashed 0 timedout 0 of 2997
+09:41:40 fault v30 built True killed 404 crashed 0 timedout 0 of 2997
+09:41:56 fault v31 built True killed 0 crashed 0 timedout 0 of 2997
+09:42:13 fault v32 built True killed 0 crashed 0 timedout 0 of 2997
+09:42:13 faults done
+2026-11-28 14:42:13 DONE L1 replace

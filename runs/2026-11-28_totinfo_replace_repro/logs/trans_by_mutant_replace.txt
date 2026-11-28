@@ -1,0 +1,11 @@
+{"mutants_with_diff": 47, "diff_cells": 10655}
+281 1342 {"survived->crash": 1316, "survived->killed": 11, "killed->crash": 15}
+117 1294 {"survived->crash": 1266, "survived->killed": 22, "killed->crash": 4, "survived->timeout": 2}
+264 1067 {"survived->crash": 1067}
+101 1066 {"killed->crash": 196, "survived->crash": 861, "survived->killed": 9}
+289 1022 {"survived->crash": 1022}
+44 962 {"survived->crash": 743, "killed->crash": 209, "survived->killed": 9, "killed->survived": 1}
+50 932 {"survived->crash": 928, "killed->crash": 4}
+99 677 {"survived->crash": 502, "killed->crash": 169, "killed->survived": 2, "survived->killed": 4}
+100 413 {"survived->crash": 407, "survived->killed": 1, "killed->crash": 5}
+278 276 {"survived->crash": 275, "survived->killed": 1}

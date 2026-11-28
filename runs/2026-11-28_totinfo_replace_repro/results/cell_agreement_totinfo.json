@@ -1,0 +1,15 @@
+{
+ "mutants": 221,
+ "killed_status_same": 220,
+ "aborted_in_either": 2,
+ "aborted_list": [
+  118,
+  177
+ ],
+ "cells": 247295,
+ "cells_agree": 247292,
+ "agreement": 1.0,
+ "transitions_ref_to_new": {
+  "killed->survived": 3
+ }
+}

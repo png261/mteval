@@ -1,0 +1,12 @@
+== 1 sir_pack.py
+replace pairs 3007 lines 255 mutants 303 killed 124
+== 2 pack_release.py
+{"subject": "replace", "files": 346, "mutants": 303, "killed_before": 124, "killed_after": 124, "crashed_after": 64, "kill_cells_removed": 0, "mutants_changed": 0, "valid_pairs": 2997, "pairs": 3007}
+== 3 to_schema_v1.py
+{"subject": "replace", "pairs": 3007, "valid": 2997, "mutants": 303, "metric_rows": 30}
+== 4 tar
+total 2680
+drwxr-xr-x. 3 intekcom intekcom      63 Nov 28 14:43 .
+drwxr-xr-x. 4 intekcom intekcom      34 Nov 28 14:43 ..
+drwxr-xr-x. 5 intekcom intekcom    4096 Nov 28 14:43 mteval_replace_v1
+-rw-r--r--. 1 intekcom intekcom 2739655 Nov 28 14:43 mteval_replace_v1.tar.gz

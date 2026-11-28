@@ -1,0 +1,12 @@
+mutant 281 cxx_replace_scalar_call line 452 cells survived->crash: 3 shown
+  pair 10: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB
+  pair 12: a 0.00s rc=0 0.0MB | b 0.01s rc=-6 0.0MB
+  pair 13: a 0.00s rc=0 0.0MB | b 0.01s rc=-6 0.0MB
+mutant 117 cxx_assign_const line 452 cells survived->crash: 3 shown
+  pair 12: a 0.01s rc=-6 0.0MB | b 0.00s rc=0 0.0MB
+  pair 13: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB
+  pair 14: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB
+mutant 264 cxx_replace_scalar_call line 252 cells survived->crash: 3 shown
+  pair 6: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB
+  pair 7: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB
+  pair 8: a 0.00s rc=0 0.0MB | b 0.00s rc=0 0.0MB

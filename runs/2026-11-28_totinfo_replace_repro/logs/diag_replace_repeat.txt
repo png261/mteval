@@ -1,0 +1,20 @@
+281 pair 10 file: {'crash': 18, 'survived': 2}
+281 pair 10 pipe: {'crash': 16, 'survived': 4}
+281 pair 12 file: {'crash': 16, 'survived': 4}
+281 pair 12 pipe: {'crash': 15, 'survived': 5}
+281 pair 13 file: {'crash': 13, 'survived': 6, 'killed': 1}
+281 pair 13 pipe: {'crash': 18, 'survived': 2}
+264 pair 6 file: {'crash': 13, 'survived': 7}
+264 pair 6 pipe: {'survived': 11, 'crash': 9}
+264 pair 7 file: {'crash': 11, 'survived': 9}
+264 pair 7 pipe: {'survived': 12, 'crash': 8}
+117 pair 13 file: {'survived': 7, 'crash': 13}
+117 pair 13 pipe: {'crash': 14, 'survived': 6}
+117 pair 14 file: {'survived': 2, 'crash': 17, 'killed': 1}
+117 pair 14 pipe: {'crash': 14, 'survived': 6}
+v26 pair 99 file: {'survived': 16, 'killed': 4}
+v26 pair 99 pipe: {'survived': 16, 'killed': 4}
+v26 pair 129 file: {'survived': 17, 'killed': 3}
+v26 pair 129 pipe: {'survived': 19, 'killed': 1}
+v26 pair 271 file: {'survived': 18, 'killed': 2}
+v26 pair 271 pipe: {'survived': 14, 'killed': 6}

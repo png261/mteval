@@ -1,0 +1,7 @@
+mutant 177 cxx_pre_inc_to_pre_dec:/w/pairs/totinfo_xie/build/mull/tot_info.c:83:23:83:25 mode file timeout 30.0
+pair 0 (xie_mr1_t3) run 0: a t=4.57s rc=1 bytes=44 | b t=4.22s rc=1 bytes=44 -> killed
+pair 0 (xie_mr1_t3) run 1: a t=4.02s rc=1 bytes=44 | b t=4.42s rc=1 bytes=44 -> killed
+pair 1 (xie_mr2_t3) run 0: a t=4.42s rc=1 bytes=44 | b t=4.57s rc=1 bytes=44 -> killed
+pair 1 (xie_mr2_t3) run 1: a t=3.87s rc=1 bytes=44 | b t=4.27s rc=1 bytes=44 -> killed
+pair 2 (xie_mr3_t3) run 0: a t=4.37s rc=1 bytes=44 | b t=4.27s rc=1 bytes=44 -> killed
+pair 2 (xie_mr3_t3) run 1: a t=4.32s rc=1 bytes=44 | b t=4.02s rc=1 bytes=44 -> killed

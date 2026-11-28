@@ -1,0 +1,178 @@
+{
+ "program": "totinfo",
+ "gen_stats": {
+  "xie_mr1": {
+   "eligible": 517,
+   "ineligible": 535,
+   "same_input": 0,
+   "violated_on_orig": 0
+  },
+  "xie_mr2": {
+   "eligible": 432,
+   "ineligible": 620,
+   "same_input": 0,
+   "violated_on_orig": 2
+  },
+  "xie_mr3": {
+   "eligible": 514,
+   "ineligible": 538,
+   "same_input": 0,
+   "violated_on_orig": 2
+  }
+ },
+ "clean": {
+  "fail": 4,
+  "pass": 1459
+ },
+ "mutants": {
+  "n": 221,
+  "killed": 88,
+  "reached": 212,
+  "crashed_any": 19,
+  "timedout_any": 2,
+  "aborted_after_timeouts": 2,
+  "kill_cells": 81157
+ },
+ "faults": {
+  "versions": 23,
+  "built": 23,
+  "detected": 11,
+  "undetected": [
+   "v1",
+   "v2",
+   "v4",
+   "v8",
+   "v11",
+   "v12",
+   "v15",
+   "v17",
+   "v18",
+   "v20",
+   "v21",
+   "v23"
+  ],
+  "orig_control_kills": 0
+ },
+ "ref": {
+  "package_version": "1.1.1",
+  "counts": {
+   "pairs": 1463,
+   "valid_pairs": 1459,
+   "invalid_pairs": 4,
+   "mutants_population": 221,
+   "mutants_run": 221
+  },
+  "kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "seeded_faults": {
+   "versions": 23,
+   "detected": 11,
+   "undetected": [
+    "v1",
+    "v11",
+    "v12",
+    "v15",
+    "v17",
+    "v18",
+    "v2",
+    "v20",
+    "v21",
+    "v23",
+    "v4",
+    "v8"
+   ],
+   "not_built": []
+  }
+ },
+ "cmp_ref_vs_totinfo": {
+  "files": {
+   "ref": 1720,
+   "new": 1720,
+   "common": 1720,
+   "only_ref": 0,
+   "only_new": 0,
+   "byte_identical": 1494,
+   "byte_different": 226
+  },
+  "verdict": "differences found (see content)",
+  "content_keys": [
+   "MANIFEST.sha256",
+   "README.md",
+   "elements.npz",
+   "expected_metrics.json",
+   "mutants/*.json",
+   "mutants_all.json",
+   "mutants_all.json (id without path)",
+   "subject_meta.json"
+  ]
+ },
+ "kill_diff_totinfo": {
+  "mutants": 221,
+  "same_kill_data": 218,
+  "aborted_same": false,
+  "killed_ref": 89,
+  "killed_new": 88,
+  "n_differ": 3
+ },
+ "log_marks": [
+  [
+   "2026-11-28 10:57:04",
+   "start L1 totinfo image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14"
+  ],
+  [
+   "2026-11-28 10:57:10",
+   "pairs: 1463"
+  ],
+  [
+   "2026-11-28 10:57:34",
+   "start L1 totinfo image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14"
+  ],
+  [
+   "2026-11-28 10:57:35",
+   "build done"
+  ],
+  [
+   "2026-11-28 10:57:36",
+   "list done"
+  ],
+  [
+   "06:02:00",
+   "cov done"
+  ],
+  [
+   "2026-11-28 11:02:00",
+   "cov done"
+  ],
+  [
+   "06:02:16",
+   "clean Counter({'pass': 1459, 'fail': 4})"
+  ],
+  [
+   "2026-11-28 11:02:16",
+   "clean done"
+  ],
+  [
+   "06:32:47",
+   "kill done"
+  ],
+  [
+   "2026-11-28 11:32:47",
+   "kill done"
+  ],
+  [
+   "06:35:46",
+   "faults done"
+  ],
+  [
+   "2026-11-28 11:35:46",
+   "DONE L1 totinfo"
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+pair 98 (xie_mr1_t146) run 0: a t=0.0s rc=0 bytes=143 | b t=0.0s rc=0 bytes=242 -> killed
+pair 98 (xie_mr1_t146) run 1: a t=0.0s rc=0 bytes=143 | b t=0.0s rc=0 bytes=242 -> killed
+pair 838 (xie_mr1_t581) run 0: a t=0.0s rc=0 bytes=86 | b t=0.0s rc=0 bytes=128 -> killed
+pair 838 (xie_mr1_t581) run 1: a t=0.0s rc=0 bytes=86 | b t=0.0s rc=0 bytes=128 -> killed
+pair 931 (xie_mr1_t634) run 0: a t=0.0s rc=0 bytes=87 | b t=0.0s rc=0 bytes=130 -> killed
+pair 931 (xie_mr1_t634) run 1: a t=0.0s rc=0 bytes=87 | b t=0.0s rc=0 bytes=130 -> killed

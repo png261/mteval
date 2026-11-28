@@ -1,0 +1,126 @@
+{
+ "mutants": 221,
+ "same_kill_data": 218,
+ "differ": {
+  "118": {
+   "op": "cxx_lt_to_ge",
+   "line": 83,
+   "aborted_ref": false,
+   "aborted_new": true,
+   "kills": {
+    "ref": 1392,
+    "new": 1071,
+    "only_ref": [
+     80,
+     81,
+     82,
+     710,
+     738
+    ],
+    "only_new": []
+   },
+   "timedout": {
+    "ref": 53,
+    "new": 50,
+    "only_ref": [
+     1158,
+     1387,
+     1409,
+     1410,
+     1416
+    ],
+    "only_new": [
+     80,
+     81,
+     82,
+     710,
+     738
+    ]
+   },
+   "reached": {
+    "ref": 1459,
+    "new": 1135,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "177": {
+   "op": "cxx_pre_inc_to_pre_dec",
+   "line": 83,
+   "aborted_ref": false,
+   "aborted_new": true,
+   "kills": {
+    "ref": 1288,
+    "new": 0,
+    "only_ref": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "only_new": []
+   },
+   "crashes": {
+    "ref": 92,
+    "new": 0,
+    "only_ref": [
+     267,
+     268,
+     269,
+     270,
+     271
+    ],
+    "only_new": []
+   },
+   "timedout": {
+    "ref": 79,
+    "new": 50,
+    "only_ref": [
+     83,
+     84,
+     85,
+     86,
+     87
+    ],
+    "only_new": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "reached": {
+    "ref": 1459,
+    "new": 50,
+    "only_ref": null,
+    "only_new": null
+   }
+  },
+  "211": {
+   "op": "cxx_replace_scalar_call",
+   "line": 95,
+   "aborted_ref": false,
+   "aborted_new": false,
+   "kills": {
+    "ref": 1459,
+    "new": 1456,
+    "only_ref": [
+     98,
+     838,
+     931
+    ],
+    "only_new": []
+   }
+  }
+ },
+ "aborted_ref": [],
+ "aborted_new": [
+  118,
+  177
+ ],
+ "aborted_same": false,
+ "killed_ref": 89,
+ "killed_new": 88
+}

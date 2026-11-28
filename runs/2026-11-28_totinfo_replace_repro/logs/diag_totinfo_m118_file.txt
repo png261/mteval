@@ -1,0 +1,5 @@
+mutant 118 cxx_lt_to_ge:/w/pairs/totinfo_xie/build/mull/tot_info.c:83:18:83:19 mode file timeout 30.0
+pair 80 (xie_mr1_t118) run 0: a t=4.67s rc=1 bytes=100 | b t=4.62s rc=1 bytes=100 -> killed
+pair 80 (xie_mr1_t118) run 1: a t=4.77s rc=1 bytes=100 | b t=4.72s rc=1 bytes=100 -> killed
+pair 710 (xie_mr3_t436) run 0: a t=4.47s rc=1 bytes=244 | b t=0.0s rc=1 bytes=52 -> killed
+pair 710 (xie_mr3_t436) run 1: a t=4.72s rc=1 bytes=244 | b t=0.0s rc=1 bytes=52 -> killed

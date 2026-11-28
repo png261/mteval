@@ -1,0 +1,40 @@
+2026-11-28 10:57:04 start L1 totinfo image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14
+totinfo {"xie_mr1": {"eligible": 517, "ineligible": 535, "same_input": 0, "violated_on_orig": 0}, "xie_mr2": {"eligible": 432, "ineligible": 620, "same_input": 0, "violated_on_orig": 2}, "xie_mr3": {"eligible": 514, "ineligible": 538, "same_input": 0, "violated_on_orig": 2}}
+2026-11-28 10:57:10 pairs: 1463
+2026-11-28 10:57:34 start L1 totinfo image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14
+05:57:35 built ['chisq.h', 'gamma.h', 'prog_cov', 'prog_cov-tot_info.gcno', 'std.h', 'tot_info.c'] ['chisq.h', 'gamma.h', 'prog_mull', 'std.h', 'tot_info.c']
+2026-11-28 10:57:35 build done
+05:57:36 mutants 221 [('cxx_assign_const', 37), ('cxx_replace_scalar_call', 31), ('cxx_init_const', 19), ('cxx_lt_to_ge', 18), ('cxx_lt_to_le', 18), ('cxx_mul_to_div', 17)]
+2026-11-28 10:57:36 list done
+06:02:00 cov done
+2026-11-28 11:02:00 cov done
+06:02:16 clean Counter({'pass': 1459, 'fail': 4})
+2026-11-28 11:02:16 clean done
+06:32:47 kill done
+2026-11-28 11:32:47 kill done
+06:32:55 fault orig built True killed 0 crashed 0 timedout 0 of 1459
+06:33:02 fault v1 built True killed 0 crashed 0 timedout 0 of 1459
+06:33:09 fault v2 built True killed 0 crashed 0 timedout 0 of 1459
+06:33:17 fault v3 built True killed 7 crashed 0 timedout 0 of 1459
+06:33:24 fault v4 built True killed 0 crashed 0 timedout 0 of 1459
+06:33:31 fault v5 built True killed 482 crashed 0 timedout 0 of 1459
+06:33:39 fault v6 built True killed 37 crashed 0 timedout 0 of 1459
+06:33:46 fault v7 built True killed 61 crashed 0 timedout 0 of 1459
+06:33:54 fault v8 built True killed 0 crashed 0 timedout 0 of 1459
+06:34:01 fault v9 built True killed 517 crashed 0 timedout 0 of 1459
+06:34:08 fault v10 built True killed 9 crashed 0 timedout 0 of 1459
+06:34:16 fault v11 built True killed 0 crashed 0 timedout 0 of 1459
+06:34:23 fault v12 built True killed 0 crashed 0 timedout 0 of 1459
+06:34:31 fault v13 built True killed 72 crashed 0 timedout 0 of 1459
+06:34:38 fault v14 built True killed 5 crashed 0 timedout 0 of 1459
+06:34:45 fault v15 built True killed 0 crashed 0 timedout 0 of 1459
+06:34:53 fault v16 built True killed 92 crashed 0 timedout 0 of 1459
+06:35:00 fault v17 built True killed 0 crashed 0 timedout 0 of 1459
+06:35:08 fault v18 built True killed 0 crashed 0 timedout 0 of 1459
+06:35:15 fault v19 built True killed 87 crashed 0 timedout 0 of 1459
+06:35:23 fault v20 built True killed 0 crashed 0 timedout 0 of 1459
+06:35:30 fault v21 built True killed 0 crashed 0 timedout 0 of 1459
+06:35:38 fault v22 built True killed 32 crashed 0 timedout 0 of 1459
+06:35:46 fault v23 built True killed 0 crashed 0 timedout 0 of 1459
+06:35:46 faults done
+2026-11-28 11:35:46 DONE L1 totinfo
