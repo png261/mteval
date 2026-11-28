@@ -1,0 +1,19 @@
+name: mteval
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - typer>=0.9.0
+      - rich>=13.0.0
+      - numpy>=1.24.0,<2.0.0
+      - scipy>=1.10.0
+      - statsmodels>=0.14.0
+      - httpx>=0.25.0
+      - pytest>=7.0.0
+      - pytest-cov>=4.0.0
+      - tabulate>=0.9.0
+      - tqdm>=4.66.0
+      - -e .
