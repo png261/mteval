@@ -33,7 +33,9 @@ mteval/
 ├── references/      # Reference: PDFs of papers (Author_Venue_Year)
 ├── code/            # Code: mteval package, experiments, tests, docs
 ├── paper/           # Paper: report and paper drafts
-└── presentations/   # Presentation: weekly slides (PDF)
+├── presentations/   # Presentation: weekly slides (PDF)
+├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
+└── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
 
 ## Git hooks (secret scanning)

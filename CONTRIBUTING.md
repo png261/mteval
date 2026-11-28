@@ -2,7 +2,10 @@
 
 ## Setup
 
+The Python project lives in `code/`; run everything from there.
+
 ```bash
+cd code
 pip install -e ".[dev]"
 pytest -q
 ```
