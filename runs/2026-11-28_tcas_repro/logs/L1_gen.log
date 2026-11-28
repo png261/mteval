@@ -1,0 +1,6 @@
+== s23_gcc exe=/w/gen/orig_gcc seed=default
+{"xie_mr1": {"eligible": 1559, "ineligible": 30, "same_input": 19, "violated_on_orig": 0}, "xie_mr2": {"eligible": 1474, "ineligible": 134, "same_input": 0, "violated_on_orig": 1}, "xie_mr3": {"eligible": 1056, "ineligible": 552, "same_input": 0, "violated_on_orig": 0}}
+== s24_gcc exe=/w/gen/orig_gcc seed=20261124
+{"xie_mr1": {"eligible": 1559, "ineligible": 30, "same_input": 19, "violated_on_orig": 0}, "xie_mr2": {"eligible": 1474, "ineligible": 134, "same_input": 0, "violated_on_orig": 0}, "xie_mr3": {"eligible": 1056, "ineligible": 552, "same_input": 0, "violated_on_orig": 0}}
+== s23_clang exe=/w/gen/orig_clang seed=default
+{"xie_mr1": {"eligible": 1559, "ineligible": 30, "same_input": 19, "violated_on_orig": 0}, "xie_mr2": {"eligible": 1474, "ineligible": 134, "same_input": 0, "violated_on_orig": 1}, "xie_mr3": {"eligible": 1056, "ineligible": 552, "same_input": 0, "violated_on_orig": 0}}

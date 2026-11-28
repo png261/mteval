@@ -1,0 +1,226 @@
+{
+ "subject": "tcas",
+ "dir": "/home/intekcom/IT5440/mteval_repro/pkg/L1/final/mteval_tcas_v1",
+ "pairs": {
+  "n_pairs": 4089,
+  "ids_contiguous": true,
+  "fields": [
+   "a",
+   "b",
+   "id",
+   "info",
+   "mr",
+   "name",
+   "rel",
+   "src_test",
+   "suite"
+  ],
+  "missing_mr_or_suite": 0,
+  "per_mr": {
+   "xie_mr1": 1559,
+   "xie_mr2": 1474,
+   "xie_mr3": 1056
+  },
+  "clean_keys_match": true,
+  "clean_status": {
+   "pass": 4082,
+   "fail": 7
+  },
+  "clean_has_time": false,
+  "suite_sizes_valid": {
+   "xie_mr1": {
+    "0": 555,
+    "1": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "7": 100,
+    "8": 100,
+    "9": 100,
+    "10": 100
+   },
+   "xie_mr2": {
+    "0": 471,
+    "1": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "7": 100,
+    "8": 100,
+    "9": 100,
+    "10": 100
+   },
+   "xie_mr3": {
+    "0": 56,
+    "1": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "7": 100,
+    "8": 100,
+    "9": 100,
+    "10": 100
+   }
+  }
+ },
+ "coverage": {
+  "violations": {},
+  "n_line": 65,
+  "n_branch": 66,
+  "n_func": 9,
+  "has_hits": true,
+  "pairs_with_identical_line_cov": 3788,
+  "frac_identical": 0.928,
+  "median_xor_lines": 0.0,
+  "median_union_lines": 50.0
+ },
+ "mutants": {
+  "n_files": 87,
+  "status": {
+   "ok": 87
+  },
+  "dup_ids": 0,
+  "killed": 49,
+  "kill_cells": 5234,
+  "crash_only_mutants": 1,
+  "timeout_mutants": 0,
+  "distinct_killsets": 42,
+  "killset_size_min_med_max": [
+   6,
+   88.0,
+   334
+  ],
+  "killed_mutants_per_mr": {
+   "xie_mr1": 45,
+   "xie_mr2": 44,
+   "xie_mr3": 30
+  },
+  "population": null
+ },
+ "inputs": {
+  "args_only": 8178
+ },
+ "manifest": "absent in /home/intekcom/IT5440/mteval_repro/pkg/L1/final/mteval_tcas_v1",
+ "asrafi_style": {
+  "line_suite_level": {
+   "bins": [
+    89.31
+   ],
+   "n_per_bin": [
+    2610
+   ],
+   "FDPR": [
+    0.291
+   ],
+   "pearson_FDP": null,
+   "pearson_FDPR": null,
+   "cov_range": [
+    89.23,
+    89.23
+   ]
+  },
+  "line_mr_level_cov": [
+   89.23
+  ],
+  "line_pair_level": {
+   "bins": [
+    49.49,
+    76.15,
+    82.82
+   ],
+   "n_per_bin": [
+    59682,
+    38367,
+    32451
+   ],
+   "FDPR": [
+    0.002,
+    0.019,
+    0.03
+   ],
+   "pearson_FDP": 0.997,
+   "pearson_FDPR": 0.98
+  },
+  "branch_suite_level": {
+   "bins": [
+    90.99
+   ],
+   "n_per_bin": [
+    2610
+   ],
+   "FDPR": [
+    0.291
+   ],
+   "pearson_FDP": null,
+   "pearson_FDPR": null,
+   "cov_range": [
+    90.91,
+    90.91
+   ]
+  },
+  "branch_mr_level_cov": [
+   90.91
+  ],
+  "branch_pair_level": {
+   "bins": [
+    9.22,
+    15.53,
+    28.16,
+    34.47,
+    40.78
+   ],
+   "n_per_bin": [
+    46458,
+    13224,
+    25839,
+    31755,
+    13224
+   ],
+   "FDPR": [
+    0.002,
+    0.003,
+    0.024,
+    0.008,
+    0.063
+   ],
+   "pearson_FDP": 0.804,
+   "pearson_FDPR": 0.763
+  },
+  "mc_line_suite_level": {
+   "bins": [
+    1.28,
+    6.41,
+    11.54,
+    14.1
+   ],
+   "n_per_bin": [
+    1566,
+    870,
+    87,
+    87
+   ],
+   "FDPR": [
+    0.208,
+    0.441,
+    0.264,
+    0.322
+   ],
+   "pearson_FDP": -0.856,
+   "pearson_FDPR": 0.23,
+   "cov_range": [
+    0.0,
+    15.38
+   ]
+  },
+  "paper_tcas": {
+   "line_vs_FDP": 0.69,
+   "branch_vs_FDP": 0.56
+  }
+ }
+}

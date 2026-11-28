@@ -1,0 +1,13 @@
+== 1 sir_pack.py
+tcas pairs 4089 lines 65 mutants 87 killed 49
+== 2 pack_release.py
+{"subject": "tcas", "files": 136, "mutants": 87, "killed_before": 49, "killed_after": 49, "crashed_after": 1, "kill_cells_removed": 0, "mutants_changed": 0, "valid_pairs": 4082, "pairs": 4089}
+== 3 to_schema_v1.py
+{"subject": "tcas", "pairs": 4089, "valid": 4082, "mutants": 87, "metric_rows": 30}
+== 4 tar
+total 588
+drwxr-xr-x. 3 intekcom intekcom     57 Nov 28 09:16 .
+drwxr-xr-x. 4 intekcom intekcom     34 Nov 28 09:16 ..
+drwxr-xr-x. 4 intekcom intekcom   4096 Nov 28 09:16 mteval_tcas_v1
+-rw-r--r--. 1 intekcom intekcom 597308 Nov 28 09:16 mteval_tcas_v1.tar.gz
+44a4f0194a0d5bf464bd1a290038dfb9  /home/intekcom/IT5440/mteval_repro/pkg/L1/final/mteval_tcas_v1.tar.gz

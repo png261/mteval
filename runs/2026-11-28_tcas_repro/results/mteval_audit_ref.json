@@ -1,0 +1,73 @@
+{
+  "subject_id": "tcas",
+  "passed": true,
+  "n_errors": 0,
+  "n_warnings": 3,
+  "duration_s": 0.415,
+  "metrics": {
+    "manifest_files": 140,
+    "n_pairs": 4089,
+    "pairs_per_mr": {
+      "xie_mr1": 1559,
+      "xie_mr2": 1474,
+      "xie_mr3": 1056
+    },
+    "input_pairs_checked": 1023,
+    "identical_input_pair_rate": 0.0,
+    "n_invalid_pairs": 7,
+    "n_mutants": 87,
+    "mutant_statuses": {
+      "ok": 87
+    },
+    "n_killed_mutants": 49,
+    "kill_cells": 5234,
+    "kill_crash_overlap_cells": 0,
+    "mutants_with_kill_crash_overlap": 0,
+    "n_killed_mutants_strict": 49,
+    "killed_only_via_crash_cells": 0,
+    "kill_rate": 0.5632,
+    "crash_dominated_mutants": 1,
+    "reached_rate": 0.9195,
+    "kill_rate_among_reached": 0.6125,
+    "kill_cells_on_invalid_pairs": 0,
+    "n_lines": 65,
+    "n_branches": 66,
+    "n_funcs": 9,
+    "identical_arm_rate": 0.9111,
+    "toolchain": {
+      "image": "sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175",
+      "coverage": "gcc 11.4 -O0 --coverage + gcovr 6.0",
+      "mutants": "clang-15 + Mull 0.34.2 mull-ir-frontend-15 / mull-runner-15",
+      "seeded_faults": "clang-15 -O0",
+      "text": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"
+    },
+    "sample_metrics": {
+      "C_stmt": 0.8923,
+      "C_diff": 0.0615,
+      "MS_mt": 0.3448
+    }
+  },
+  "findings": [
+    {
+      "check_id": "G7",
+      "level": "warn",
+      "title": "Crash-dominated mutants",
+      "message": "1 mutants (1.1%) crash on >= 90% of the pairs; they are detected by any test and inflate crash-counting scores",
+      "value": 1
+    },
+    {
+      "check_id": "C1",
+      "level": "warn",
+      "title": "Small coverage universe",
+      "message": "only 65 lines: coverage metrics are coarse (many ties)",
+      "value": 65
+    },
+    {
+      "check_id": "C5",
+      "level": "warn",
+      "title": "Common-path blindness",
+      "message": "91% of sampled pairs cover exactly the same lines and hit counts in both arms; C_diff-style metrics have little to work with",
+      "value": 0.9111111111111111
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "oob_pairs": 60,
+ "oob_valid_pairs": 54,
+ "oob_invalid_pairs": [
+  1357,
+  1519,
+  1855,
+  3779,
+  3780,
+  3781
+ ],
+ "kill_cells": 5234,
+ "kill_cells_on_oob_valid": 51,
+ "mutants_killed": 49,
+ "mutants_killed_by_some_oob": [
+  0,
+  17,
+  18,
+  29,
+  31,
+  52,
+  55,
+  56,
+  59,
+  64,
+  66,
+  79,
+  81,
+  82
+ ],
+ "mutants_killed_only_by_oob": [],
+ "faults_detected_only_by_oob": [],
+ "faults_with_some_oob_kills": 12,
+ "oob_valid_per_mr": {
+  "xie_mr1": 29,
+  "xie_mr2": 25
+ },
+ "oob_valid_in_suites_1_10": 41
+}

@@ -1,0 +1,53 @@
+2026-11-28 08:09:45 start L1 image=dc_sqlite:latest id=sha256:04d2d345775130595ffebbac654bc9c893eca1fc94770817d29a53b45ca54ec3 cpu=14
+{"xie_mr1": {"eligible": 1559, "ineligible": 30, "same_input": 19, "violated_on_orig": 0}, "xie_mr2": {"eligible": 1474, "ineligible": 134, "same_input": 0, "violated_on_orig": 1}, "xie_mr3": {"eligible": 1056, "ineligible": 552, "same_input": 0, "violated_on_orig": 0}}
+2026-11-28 08:09:56 pairs: 4089
+03:09:56 built ['tcas.c', 'tcas_cov-tcas.gcno', 'tcas_cov'] ['tcas.c', 'tcas_mull']
+03:09:56 mutants 87
+03:22:00 cov done
+03:22:28 clean Counter({'pass': 4082, 'fail': 7})
+03:34:13 kill done
+2026-11-28 08:34:14 run_tcas.sh done (build list cov clean kill)
+03:34:27 fault orig built True killed 0 crashed 0 timedout 0 of 4082
+03:34:41 fault v1 built True killed 319 crashed 0 timedout 0 of 4082
+03:34:55 fault v2 built True killed 40 crashed 0 timedout 0 of 4082
+03:35:08 fault v3 built True killed 31 crashed 0 timedout 0 of 4082
+03:35:22 fault v4 built True killed 49 crashed 0 timedout 0 of 4082
+03:35:35 fault v5 built True killed 13 crashed 0 timedout 0 of 4082
+03:35:49 fault v6 built True killed 72 crashed 0 timedout 0 of 4082
+03:36:03 fault v7 built True killed 84 crashed 0 timedout 0 of 4082
+03:36:16 fault v8 built True killed 1 crashed 0 timedout 0 of 4082
+03:36:30 fault v9 built True killed 17 crashed 0 timedout 0 of 4082
+03:36:44 fault v10 built True killed 319 crashed 0 timedout 0 of 4082
+03:36:57 fault v11 built True killed 345 crashed 0 timedout 0 of 4082
+03:37:11 fault v12 built True killed 105 crashed 0 timedout 0 of 4082
+03:37:24 fault v13 built True killed 5 crashed 0 timedout 0 of 4082
+03:37:38 fault v14 built True killed 0 crashed 0 timedout 0 of 4082
+03:37:52 fault v15 built True killed 13 crashed 0 timedout 0 of 4082
+03:38:05 fault v16 built True killed 138 crashed 0 timedout 0 of 4082
+03:38:19 fault v17 built True killed 101 crashed 0 timedout 0 of 4082
+03:38:33 fault v18 built True killed 51 crashed 0 timedout 0 of 4082
+03:38:46 fault v19 built True killed 47 crashed 0 timedout 0 of 4082
+03:39:00 fault v20 built True killed 22 crashed 0 timedout 0 of 4082
+03:39:13 fault v21 built True killed 25 crashed 0 timedout 0 of 4082
+03:39:27 fault v22 built True killed 12 crashed 0 timedout 0 of 4082
+03:39:41 fault v23 built True killed 28 crashed 0 timedout 0 of 4082
+03:39:54 fault v24 built True killed 32 crashed 0 timedout 0 of 4082
+03:40:08 fault v25 built True killed 6 crashed 0 timedout 0 of 4082
+03:40:21 fault v26 built True killed 18 crashed 0 timedout 0 of 4082
+03:40:35 fault v27 built True killed 13 crashed 0 timedout 0 of 4082
+03:40:49 fault v28 built True killed 97 crashed 0 timedout 0 of 4082
+03:41:02 fault v29 built True killed 44 crashed 0 timedout 0 of 4082
+03:41:16 fault v30 built True killed 53 crashed 0 timedout 0 of 4082
+03:41:30 fault v31 built True killed 318 crashed 0 timedout 0 of 4082
+03:41:43 fault v32 built True killed 280 crashed 0 timedout 0 of 4082
+03:41:57 fault v33 built True killed 149 crashed 0 timedout 0 of 4082
+03:42:11 fault v34 built True killed 119 crashed 0 timedout 0 of 4082
+03:42:24 fault v35 built True killed 97 crashed 0 timedout 0 of 4082
+03:42:38 fault v36 built True killed 0 crashed 0 timedout 0 of 4082
+03:42:51 fault v37 built True killed 104 crashed 0 timedout 0 of 4082
+03:43:05 fault v38 built True killed 110 crashed 0 timedout 0 of 4082
+03:43:19 fault v39 built True killed 6 crashed 0 timedout 0 of 4082
+03:43:32 fault v40 built True killed 0 crashed 0 timedout 0 of 4082
+03:43:46 fault v41 built True killed 49 crashed 0 timedout 0 of 4082
+03:43:46 faults done
+2026-11-28 08:43:46 DONE L1
