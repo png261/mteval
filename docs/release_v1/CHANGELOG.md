@@ -1,5 +1,21 @@
 # Changelog: MTEval v1 packages
 
+## 28/11/2026: SIR 1.1.1, SQLite / DuckDB / Z3 1.0.2 (CVC4 unchanged)
+
+Only `README.md`, `subject_meta.json` and the mutant records change. Pairs, coverage, kills and `expected_metrics.json`
+are unchanged (checked against the previous MANIFEST).
+
+* SIR programs: each mutant record has `aborted_after_timeouts` again (the SIR packer had dropped it). Flagged mutants
+  stopped after 50 timeouts, so their kill lists are lower bounds: replace 43, grep 79, print_tokens 28, schedule 6,
+  schedule2 5, print_tokens2 4.
+* `kill_stability` in `subject_meta.json`: the result of re-running a seeded sample of 200 stored cells.
+* A limitation now says when a kill cell is also a crash cell: SQLite 8,244 of 40,870, DuckDB 2,801 of 11,756, Z3 6.
+* DuckDB: some kills depend on the number of cores (deviation added, `runtime.cores_per_run` = 6). The deviation text
+  about the test pool is now in the package too.
+* print_tokens, print_tokens2: deviation added for xie_mr1, which does not hold for keywords without letters ('=>').
+* SQLite (28/11, before this entry): every fork-server kill was re-run with the plain binary, and the 2,869 kill cells
+  that did not reproduce were removed (`kill_verification`).
+
 ## 27/11/2026: schema v1 (not yet released)
 
 * All packages converted to `mteval-package/1` (`docs/PACKAGE_SCHEMA_v1.md`): one input encoding in `pairs.json`;

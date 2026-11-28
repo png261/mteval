@@ -119,12 +119,38 @@ for k in cov_empty:
 json.dump(clean, open(f"{out}/clean.json", "w"))
 valid = {int(k) for k, v in clean.items() if v["status"] == "pass"}
 stat = dict(mutants=0, killed_before=0, killed_after=0, crashed_after=0, kill_cells_removed=0, mutants_changed=0)
+# SQLite kills were run with a fork-server; verify_kills.py (28/11/2026) re-ran every stored kill with the plain Mull
+# binary and the artifact harness. Kills it does not reproduce are dropped (k754 shell.c:690 hangs on the plain binary).
+VER = f"{H}/chi/mteval_release/verify_sqlite_2811/verify.jsonl"
+not_repro = None
+if name == "sqlite":
+    vr = [json.loads(line) for line in open(VER)]
+    not_repro = {r["k"]: set(r["dropped"]) for r in vr}
+    assert len(not_repro) == len(vr), "duplicate mutant in verify.jsonl"
+    stat["kill_cells_not_reproduced"] = 0
+# SIR: sir_pack.py drops the kill phase's aborted_after_timeouts flag (mutant stopped after max_timeouts_per_mutant
+# timeouts, later pairs not run, so its kills are a lower bound); read it back from the kill phase record.
+raw_mut = None
+if cfg["tier"] != "large":
+    raw_mut = f"{H}/sir_build/out/tcas_xie/mutants" if name == "tcas" else f"{H}/sir_build/pairs/{name}_xie/mutants"
+    stat["aborted_after_timeouts"] = 0
 recs = []
 for fn in sorted(os.listdir(f"{src}/mutants")):
     m = jl(f"{src}/mutants/{fn}")
+    if raw_mut:
+        m["aborted_after_timeouts"] = bool(jl(f"{raw_mut}/{m['mid']}.json").get("aborted_after_timeouts", False))
+        stat["aborted_after_timeouts"] += m["aborted_after_timeouts"]
     stat["mutants"] += 1
     stat["killed_before"] += bool(m.get("kills"))
     changed = False
+    if not_repro is not None and m.get("kills"):
+        assert m["mid"] in not_repro, f"mutant {m['mid']} has kills but was not verified"
+        drop = not_repro[m["mid"]]
+        if drop:
+            m["kills"] = [x for x in m["kills"] if x not in drop]
+            m["kills_not_reproduced"] = sorted(drop)
+            stat["kill_cells_not_reproduced"] += len(drop)
+            changed = True
     for key in ("kills", "crashes", "timedout"):
         v = m.get(key)
         if isinstance(v, list):
@@ -203,6 +229,12 @@ meta = {"subject": name, "tier": cfg["tier"], "release": "MTEval v1 (2026-11-24)
         "ground_truth": {"kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
                          "restricted_to_valid_pairs": True, **stat},
         "toolchain": "gcc 11.4 + gcovr 6.0 (coverage), clang-15 + Mull 0.34 (mutants), Docker images of the artifact"}
+if not_repro is not None:
+    meta["kill_verification"] = (
+        "kills were first run with a fork-server (prefix executed once, sides forked). On 28/11/2026 every stored kill was "
+        "re-run with the plain Mull binary and the artifact harness (verify_kills.py, side timeout 60 s); kills not reproduced "
+        "are removed from kills and listed in kills_not_reproduced (count: ground_truth.kill_cells_not_reproduced). "
+        "k754 (cxx_mul_to_div shell.c:690, local_getline) hangs on the plain binary, so all its 2,391 fork-server kills are dropped")
 if seeded:
     meta["seeded_faults"] = seeded
 if real:

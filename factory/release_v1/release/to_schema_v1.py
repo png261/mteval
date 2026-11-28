@@ -10,6 +10,8 @@ and adds mr_spec.json, population.json, expected_metrics.json, README.md and a n
 outputs.jsonl (optional in the schema) is not produced.
 
 usage: to_schema_v1.py SRC OUT        (then: to_schema_v1.py --check OUT)"""
+import collections
+import glob
 import hashlib
 import json
 import os
@@ -85,7 +87,7 @@ SUBJ = {
                    url="https://github.com/sqlite/sqlite/tree/0450236c6cb12447678f1f0442934aceae0d7421",
                    license="blessing (public domain)", runtime=LARGE_RUNTIME_DBMS),
     "duckdb": dict(name="DuckDB", version="v0.5.1", url="https://github.com/duckdb/duckdb/releases/tag/v0.5.1",
-                   license="MIT", runtime=LARGE_RUNTIME_DBMS),
+                   license="MIT", runtime={**LARGE_RUNTIME_DBMS, "cores_per_run": 6}),
     "z3": dict(name="Z3", version="3049f57", url="https://github.com/Z3Prover/z3/tree/3049f57", license="MIT",
                runtime=LARGE_RUNTIME_SMT),
     "cvc4": dict(name="CVC4", version="40eac7f", url="https://github.com/CVC4/CVC4-archived/tree/40eac7f",
@@ -102,6 +104,11 @@ for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "printtokens", 
     SUBJ[s].update(url="https://github.com/xuexuehan/Siemens-suite/tree/4c5c26a",
                    license="SIR terms of use (not redistributed)")
 DEVIATIONS = {
+    "sqlite": ["kills were run with a fork-server; every stored kill was re-run on 28/11/2026 with the plain Mull binary and "
+               "the artifact harness, and the 2,869 of 43,739 kill cells it does not reproduce are removed (listed per mutant "
+               "in kills_not_reproduced). Most are mutants that hang the plain binary (k754 shell.c:690 drops all 2,391 "
+               "kills; k1886 drops 124); k754 and k1830 lose all kills, so 118 of the 120 killed mutants remain killed. "
+               "Re-run side timeout: 60 s for 74 mutants, 10 s for the other 45 (k754 not re-run)"],
     "schedule": ["MR1 and MR2 use ratio 0.999 where Xie et al. give 1.00 (1.00 points past the end of the queue in SIR "
                  "schedule, so the follow-up command did nothing)"],
     "grep": ["stdout of each run is capped at 16 MB (over the cap = crash) for the mutants run after 27/11/2026 06:15; "
@@ -119,8 +126,47 @@ DEVIATIONS = {
                "line for suite 1 against 20.0-21.8 % in Ba et al., so the seed does not explain the gap. The pool is "
                "generated with the artifact's SQLancer commit, patch and options, coverage counts src/ only as in the "
                "artifact's gcovr.cfg, and an independent rebuild on another machine gives the same suite-1 line coverage "
-               "for all 6 MRs; the remaining difference is the test pool, which Ba et al. do not publish"],
+               "for all 6 MRs; the remaining difference is the test pool, which Ba et al. do not publish",
+               "mutants ran with 6 CPU cores visible to DuckDB, and some kills depend on it: re-running 200 stored cells "
+               "(seed 2026) on 6 cores agreed on 196, on 1 core on 183 (k1582, expression_binder.cpp:184, kills only "
+               "with 6 cores). Re-runs need the same core count (runtime.cores_per_run)"],
+    "printtokens": ["xie_mr1 (upper-case the input) is implemented as Xie et al. state it; it does not hold for "
+                    "keywords without letters such as '=>', so 258 of the 259 invalid xie_mr1 pairs fail on the original "
+                    "program for this reason and are excluded from the valid pairs"],
+    "printtokens2": ["xie_mr1 (upper-case the input) is implemented as Xie et al. state it; it does not hold for "
+                     "keywords without letters such as '=>', so all 227 invalid xie_mr1 pairs fail on the original "
+                     "program for this reason and are excluded from the valid pairs"],
 }
+# Re-run of a seeded sample of stored cells (28/11/2026, kill_stability.py / stab_large.py): same binary, harness, timeout.
+STAB = os.path.expanduser("~/chi/mteval_release/stability_2711")
+STAB_NOTE = {
+    "sqlite": "re-run with the plain Mull binary (the stored kills used a fork-server), before kill_verification; the 5 "
+              "disagreeing cells (k754 x4, k1003 pair 5679) are no longer in kills",
+    "duckdb": "6 cores, as the original run; k181 and k1292 also differ between the 3 repeats; the stored kill of k1019 "
+              "has both sides ending with signal 11",
+}
+
+
+def kill_stability(name):
+    fs = sorted(glob.glob(f"{STAB}/{name}_large_*.json") or glob.glob(f"{STAB}/{name}.json"))
+    if not fs:
+        return None
+    out, miss = collections.Counter(), []
+    for f in fs:
+        d = jl(f)
+        out.update(d["rerun"])
+        miss += [{"mutant": x["k"], "pair": x["pair"], "stored": x["stored"], "rerun_3x": x["rerun3x"]} for x in d.get("miss", [])]
+    r = {"what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same "
+                 "binary, harness and timeout; outcomes are stored -> re-run",
+         "cells": sum(out.values()), "agree": sum(v for k, v in out.items() if k.split("->")[0] == k.split("->")[1]),
+         "outcomes": dict(sorted(out.items()))}
+    if miss:
+        r["disagreeing_cells"] = miss
+    elif r["cells"] > r["agree"]:
+        r["disagreeing_cells"] = "not recorded per cell (SIR re-run script keeps counts only)"
+    if name in STAB_NOTE:
+        r["note"] = STAB_NOTE[name]
+    return r
 LIMITATIONS = ["no equivalent-mutant filter has run (mutant field `equivalent` is null)",
                "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills "
                "again needs a rerun"]
@@ -246,7 +292,7 @@ def convert(src, out):
     cfg = SUBJ[name]
     meta.update({
         "schema_version": SCHEMA,
-        "package_version": "1.1.0" if os.path.isdir(f"{src}/faults") else "1.0.1",
+        "package_version": "1.1.1" if os.path.isdir(f"{src}/faults") else "1.0.2",
         "requires": "mteval >= 0.6 (reader of mteval-package/1)",
         "name": cfg["name"],
         "system": {"name": cfg["name"], "version": cfg["version"], "source_url": cfg["url"], "license": cfg["license"],
@@ -260,9 +306,22 @@ def convert(src, out):
         "counts": {"pairs": meta["pairs"], "valid_pairs": meta["valid_pairs"], "invalid_pairs": meta["invalid_pairs"],
                    "mutants_population": population["population"], "mutants_run": len(recs)},
         "deviations": DEVIATIONS.get(name, []),
-        "limitations": LIMITATIONS,
+        "limitations": list(LIMITATIONS),
         "data_license": "proposed CC-BY-4.0 (pending team decision)",
     })
+    both = sum(len(set(m["kills"]) & set(m["crashes"])) for m in recs)
+    if both:
+        meta["limitations"].append(
+            f"{both:,} of {sum(len(m['kills']) for m in recs):,} kill cells are also in crashes (the MR is violated and a "
+            "side crashed); for a crash-free mutation score drop pairs that are in crashes from kills")
+    if any(m.get("aborted_after_timeouts") for m in recs):
+        meta["limitations"].append(
+            f"{sum(bool(m.get('aborted_after_timeouts')) for m in recs)} mutants have aborted_after_timeouts: they were "
+            f"stopped after {SIR_RUNTIME['max_timeouts_per_mutant']} timeouts and the remaining pairs were not run, so "
+            "their kills, crashes and timedout lists are lower bounds")
+    stab = kill_stability(name)
+    if stab:
+        meta["kill_stability"] = stab
     if name == "grep":
         meta["runtime"] = {**SIR_RUNTIME, "container_memory": "3g", "pair_generation_seed": 20261124}
     if name == "tcas":
@@ -303,7 +362,8 @@ def write_readme(out, name, meta, spec, large):
         "| `clean.json` | `status` per pair on the original program; only `pass` pairs are valid |",
         "| `elements.npz` | `<id>_<a|b>_line`, `_hits` (floor(log2 count)), `_branch`, `_func`: covered element indices |",
         "| `elements_meta.json` | `n_line` (denominator), `lines` (`file:line` of each index) |",
-        "| `mutants_all.json`, `mutants/` | per mutant: `kills`, `crashes`, `timedout` (valid pair ids), `reached` |",
+        "| `mutants_all.json`, `mutants/` | per mutant: `kills`, `crashes`, `timedout` (valid pair ids; a pair can be in "
+        "both `kills` and `crashes`), `reached`" + ("" if large else ", `aborted_after_timeouts`") + " |",
         "| `population.json` | how the mutants that were run were chosen |",
         "| `mr_spec.json` | the MRs and their output relations |",
         "| `expected_metrics.json` | reference values per MR and suite; a reader must reproduce them |",
@@ -317,6 +377,8 @@ def write_readme(out, name, meta, spec, large):
         "valid = {int(k) for k, v in json.load(open('clean.json')).items() if v['status'] == 'pass'}",
         "lines_a = z[f\"{pairs[0]['id']}_a_line\"]", "```", "",
         "## Deviations and limitations", "", *[f"* {d}" for d in meta["deviations"] + meta["limitations"]], "",
+        *([f"Kill stability: {meta['kill_stability']['agree']} of {meta['kill_stability']['cells']} re-run cells agree "
+           "with the stored outcome (`kill_stability` in `subject_meta.json`).", ""] if meta.get("kill_stability") else []),
         "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in "
         "`subject_meta.json` (`runtime`).", ""]
     with open(f"{out}/README.md", "w") as f:
