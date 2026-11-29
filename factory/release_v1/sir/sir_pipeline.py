@@ -9,7 +9,7 @@ sir_gen.py; outputs are written there).  Phases (resumable): build | cov | list 
   kill  every mutant x every clean pair whose a- or b-side executes the mutant's line: activate the mutant (env var
         named by its id = 1), run both sides; killed = the MR's output relation (sir_rel.check) is violated;
         crash (signal) / timeout kept apart; a side writing more than OUT_CAP bytes to stdout gets SIGXFSZ (= crash)
-Usage: sir_pipeline.py PHASE DIR      env: EXTRA_CFLAGS, MULL_CFG, T_SIDE, MAX_TO, OUT_CAP"""
+Usage: sir_pipeline.py PHASE DIR      env: EXTRA_CFLAGS, MULL_CFG, T_SIDE, MAX_TO, OUT_CAP, SAMPLE_N, SAMPLE_SEED, K_SHARD"""
 import json, os, re, resource, shutil, sqlite3, subprocess, sys, tempfile, time
 from collections import Counter
 
@@ -196,6 +196,11 @@ def kill():
                 "sample": sorted(keep)}, sp)
         ms = [m for m in ms if m["k"] in keep]
         log("sample", len(ms))
+    shard = os.environ.get("K_SHARD")  # "i/N": run every N-th mutant only, to split the kill phase over N containers.
+    if shard:                          # Each mutant's record does not depend on the others, so the records are the same.
+        i, n = map(int, shard.split("/"))
+        ms = ms[i::n]
+        log("shard", shard, len(ms))
     for m in ms:
         f = os.path.join(md, f"{m['k']}.json")
         if os.path.exists(f):
