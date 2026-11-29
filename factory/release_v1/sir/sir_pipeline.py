@@ -9,7 +9,7 @@ sir_gen.py; outputs are written there).  Phases (resumable): build | cov | list 
   kill  every mutant x every clean pair whose a- or b-side executes the mutant's line: activate the mutant (env var
         named by its id = 1), run both sides; killed = the MR's output relation (sir_rel.check) is violated;
         crash (signal) / timeout kept apart; a side writing more than OUT_CAP bytes to stdout gets SIGXFSZ (= crash)
-Usage: sir_pipeline.py PHASE DIR      env: EXTRA_CFLAGS, MULL_CFG"""
+Usage: sir_pipeline.py PHASE DIR      env: EXTRA_CFLAGS, MULL_CFG, T_SIDE, MAX_TO, OUT_CAP"""
 import json, os, re, resource, shutil, sqlite3, subprocess, sys, tempfile, time
 from collections import Counter
 
@@ -23,6 +23,9 @@ T_SIDE = float(os.environ.get("T_SIDE", "5"))  # seconds per run (small/medium t
 MAX_TO = int(os.environ.get("MAX_TO", "0"))     # stop a mutant after this many timed-out pairs (0 = never)
 COUNT_MAX = 10 ** 9  # see cov(): larger gcov counts come from overwritten counters
 OUT_CAP = 16 << 20  # stdout goes to a file capped here (largest SIR input 380 KB): grep k2947 (fwrite len lim+beg) dumped memory into a pipe -> OOM
+# OUT_CAP=0 restores the runner used before 27/11/2026 06:15 (stdout read into memory, no cap). The released kill data of
+# most SIR programs was produced that way (list in factory/release_v1/README.md); set OUT_CAP=0 to reproduce it.
+OUT_CAP = int(os.environ.get("OUT_CAP", OUT_CAP))
 XFLAGS = os.environ.get("EXTRA_CFLAGS", "").split()
 MUTANT_ID = re.compile(r"^(\w+):(.+?):(\d+):(\d+):(\d+):(\d+)$")
 
@@ -65,6 +68,10 @@ def run(exe, side, env=None):
         args = [a.replace("@F/", os.path.join(DIR, "files") + "/") for a in args]
         env = dict(env or os.environ, LC_ALL="C")
     try:
+        if not OUT_CAP:  # pre-27/11 runner: stdout into memory, no size limit
+            with (open(sp, "rb") if sp else open(os.devnull, "rb")) as f:
+                r = subprocess.run([exe, *args], stdin=f, capture_output=True, timeout=T_SIDE, env=env, cwd=INP)
+            return {"out": r.stdout.decode("latin-1"), "rc": r.returncode, "st": "signal" if r.returncode < 0 else "ok"}
         with (open(sp, "rb") if sp else open(os.devnull, "rb")) as f, tempfile.TemporaryFile() as o:
             r = subprocess.run([exe, *args], stdin=f, stdout=o, stderr=subprocess.DEVNULL, timeout=T_SIDE, env=env, cwd=INP,
                                preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (OUT_CAP, OUT_CAP)))

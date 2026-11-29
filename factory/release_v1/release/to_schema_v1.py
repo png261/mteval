@@ -170,7 +170,9 @@ DEVIATIONS = {
                      "program for this reason and are excluded from the valid pairs"],
 }
 # Re-run of a seeded sample of stored cells (28/11/2026, kill_stability.py / stab_large.py): same binary, harness, timeout.
-STAB = os.path.expanduser("~/chi/mteval_release/stability_2711")
+# Results are kept in the repo next to this script (copied 29/11 from ~/chi/mteval_release/stability_2711; scripts:
+# sir/kill_stability.py, large/stab_large.py; duckdb_1core/ is the 1-core control run). STAB_DIR overrides the location.
+STAB = os.environ.get("STAB_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "stability_2711"))
 STAB_NOTE = {
     "sqlite": "re-run with the plain Mull binary (the stored kills used a fork-server), before kill_verification; the 5 "
               "disagreeing cells (k754 x4, k1003 pair 5679) are no longer in kills",

@@ -74,6 +74,10 @@ SIR_CPU=<core> bash run_sir_prog.sh <prog> build list cov clean kill
 python3 sir_pack.py ~/sir_build/pairs/<prog>_xie <build_dir> <prog>
 python3 pack_release.py <prog> out && tar -czf mteval_<prog>_v1.tar.gz -C out mteval_<prog>_v1
 python3 audit_bench.py <prog> out/mteval_<prog>_v1 > audit_<prog>.json
+# 5. kill stability sample (kill_stability in subject_meta.json): 200 stored cells re-run with the same binary and timeout.
+#    Results used by to_schema_v1.py are in release/stability_2711/ (<prog>.json; <subject>_large_<i>.json per suite).
+python3 sir/kill_stability.py <prog_dir> <mull_binary> 200 > release/stability_2711/<prog>.json   # SIR, inside the run container
+python3 large/stab_large.py <mull_code_dir> <out_dir> <n> > release/stability_2711/<subject>_large_<i>.json  # large tier, inside dc_<subject>
 ```
 
 ## Deviations and changes during the runs
@@ -85,7 +89,11 @@ python3 audit_bench.py <prog> out/mteval_<prog>_v1 > audit_<prog>.json
   gets SIGXFSZ and counts as a crash. Before, stdout was read into memory, and grep mutant k2947 (`fwrite` length
   `lim+beg`) got the 3 GB container OOM-killed. tcas, tot_info, replace, schedule, schedule2 (its kill phase
   started at 05:50, before the change) and the first 1,564 grep mutants ran with the old code. The teammate bundles for schedule2, print_tokens and print_tokens2 also carry the old code.
-  The two versions differ only when a side writes more than 16 MB.
+  The two versions differ only when a side writes more than 16 MB. To reproduce the released kill data of those
+  programs, run the kill phase with `OUT_CAP=0` (old runner: stdout read into memory, no cap). With the cap,
+  print_tokens differs at m2, m45, m69, m92, m98 (crash at 16 MB instead of timeout), and m45 takes hours on one core.
+- **schedule vs schedule2 ratio:** before 29/11/2026 `sir_gen.py` wrote 0.999 for both programs, so it did not
+  regenerate the released schedule2 package (4,078 follow-up files differed). It now writes 0.999 only for schedule.
 - **Z3:** pairs whose gcov run hit the 5 s timeout have an empty coverage side. They are marked `cov_empty` and are
   not valid (pairs 346 and 862).
 - **CVC4:** `libcvc4` is a shared library in the artifact's Dockerfile, so Mull mutates only the CLI driver

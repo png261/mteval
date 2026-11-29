@@ -45,12 +45,17 @@ def first(l):
     return t[0] if t else None
 
 
+# Ratio of MR1/MR2. schedule: 0.999, not the paper's 1.00: SIR schedule picks n = (int)(count*r + 1), so 1.00 points past
+# the queue end (no-op). schedule2 clamps the index, so it keeps the paper's 1.00 (as in the released package and README).
+SCH_R = "0.999" if PROG == "schedule" else "1.00"
+
+
 def sch_mr1(lines):  # QUANTUM_EXPIRE "5" == "3" + "4 1.00"
     idx = [i for i, l in enumerate(lines) if l.split() == ["5"]]
     if not idx:
         return None
     i = rng.choice(idx)
-    return lines[:i] + ["3", "4 0.999"] + lines[i + 1:]  # 0.999, not the paper's 1.00: SIR picks n = (int)(count*r + 1), so 1.00 points past the queue end (no-op)
+    return lines[:i] + ["3", f"4 {SCH_R}"] + lines[i + 1:]
 
 
 def sch_mr2(lines):  # NEW_JOB "1 i+1" == "1 i" + "2 i 1.00"  (i = 1, 2)
@@ -59,7 +64,7 @@ def sch_mr2(lines):  # NEW_JOB "1 i+1" == "1 i" + "2 i 1.00"  (i = 1, 2)
         return None
     i = rng.choice(idx)
     p = int(lines[i].split()[1]) - 1
-    return lines[:i] + [f"1 {p}", f"2 {p} 0.999"] + lines[i + 1:]  # 0.999: see sch_mr1
+    return lines[:i] + [f"1 {p}", f"2 {p} {SCH_R}"] + lines[i + 1:]  # ratio: see SCH_R
 
 
 def sch_mr3(lines):  # in a segment of commands 1..5, drop all 3/4 and append k = m - n "3"s or -k "4 r"s
