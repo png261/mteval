@@ -1,0 +1,8 @@
+tcas mutants 87 killed 49 distinct 42 minimal 36 top2 0.632 seeded 38 / 41
+totinfo mutants 221 killed 89 distinct 46 minimal 15 top2 0.308 seeded 11 / 23
+replace mutants 303 killed 121 distinct 95 minimal 58 top2 0.541 seeded 7 / 32
+schedule mutants 83 killed 49 distinct 41 minimal 22 top2 0.398 seeded 5 / 9
+schedule2 mutants 124 killed 42 distinct 30 minimal 19 top2 0.516 seeded 5 / 10
+printtokens mutants 158 killed 72 distinct 64 minimal 34 top2 0.652 seeded 3 / 7
+sqlite mutants 2000 killed 118 distinct 109 minimal 54 top2 0.368 seeded None / None
+duckdb mutants 1995 killed 125 distinct 109 minimal 39 top2 0.299 seeded None / None

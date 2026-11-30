@@ -1,0 +1,7 @@
+  [printtokens] design cross: 500 suites scored (47s)
+  [printtokens] design mr:xie_mr1: 200 suites scored (64s)
+  [printtokens] design mr:xie_mr2: 200 suites scored (81s)
+  [printtokens] design mr:xie_mr3: 200 suites scored (98s)
+/home/intekcom/IT5440/mteval_bias_2026-12-01/scripts/gt_sensitivity.py:132: RuntimeWarning: Mean of empty slice
+  point = np.nanmean([tau(m, g) for m, g in values_by_part])
+[printtokens] done in 268s

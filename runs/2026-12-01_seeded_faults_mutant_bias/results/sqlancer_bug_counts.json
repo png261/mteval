@@ -1,0 +1,62 @@
+{
+ "_total_entries": 499,
+ "_by_dbms": {
+  "SQLite": 193,
+  "MySQL": 40,
+  "PostgreSQL": 31,
+  "TDEngine": 4,
+  "MariaDB": 7,
+  "CockroachDB": 68,
+  "TiDB": 62,
+  "DuckDB": 75,
+  "H2": 19
+ },
+ "SQLite": {
+  "entries": 193,
+  "status": {
+   "closed (not a bug)": 10,
+   "fixed": 168,
+   "closed (duplicate)": 4,
+   "fixed (in documentation)": 11
+  },
+  "fixed": 168,
+  "oracle_fixed": {
+   "PQS": 43,
+   "error": 40,
+   "crash": 42,
+   "NoREC": 38,
+   "hang": 2,
+   "TLP (aggregate)": 2,
+   "TLP (DISTINCT)": 1
+  },
+  "fixed_by_year": {
+   "2019": 159,
+   "2020": 9
+  },
+  "fixed_logic": 84,
+  "fixed_logic_with_fix_link": 84
+ },
+ "DuckDB": {
+  "entries": 75,
+  "status": {
+   "fixed": 72,
+   "closed (duplicate)": 2,
+   "open": 1
+  },
+  "fixed": 72,
+  "oracle_fixed": {
+   "TLP (WHERE)": 21,
+   "error": 13,
+   "crash": 30,
+   "TLP (HAVING)": 2,
+   "TLP (aggregate)": 4,
+   "TLP (DISTINCT)": 1,
+   "TLP (GROUP BY)": 1
+  },
+  "fixed_by_year": {
+   "2020": 72
+  },
+  "fixed_logic": 29,
+  "fixed_logic_with_fix_link": 29
+ }
+}

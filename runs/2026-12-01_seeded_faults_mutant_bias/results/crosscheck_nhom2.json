@@ -1,0 +1,47 @@
+{
+ "tcas": {
+  "D_info": {
+   "ours_first_100": 0.2474,
+   "reported": 0.25,
+   "match": true
+  }
+ },
+ "totinfo": {
+  "D_info": {
+   "ours_first_100": 0.2224,
+   "reported": 0.222,
+   "match": true
+  },
+  "D_exec": {
+   "ours_first_100": 0.2959,
+   "reported": 0.296,
+   "match": true
+  }
+ },
+ "replace": {
+  "D_info": {
+   "ours_first_100": 0.2461,
+   "reported": 0.246,
+   "match": true
+  },
+  "D_exec": {
+   "ours_first_100": -0.0312,
+   "reported": -0.031,
+   "match": true
+  }
+ },
+ "sqlite": {
+  "D_info": {
+   "ours_first_100": 0.2845,
+   "reported": 0.28,
+   "match": true
+  }
+ },
+ "duckdb": {
+  "D_info": {
+   "ours_first_100": 0.3295,
+   "reported": 0.33,
+   "match": true
+  }
+ }
+}

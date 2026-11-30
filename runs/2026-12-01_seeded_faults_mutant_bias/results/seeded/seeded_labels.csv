@@ -1,0 +1,123 @@
+program,version,kind,mull,note,detected,n_kill,p,q25
+tcas,v1,rel,exact,>= -> >,True,319,0.07814796668299853,0.8700389081641978
+tcas,v2,operand,none,NOZCROSS -> MINSEP,True,40,0.009799118079372856,0.21879397710608317
+tcas,v3,logic,none,&& -> ||,True,31,0.007594316511513963,0.17398899018795433
+tcas,v4,logic,none,&& -> ||,True,49,0.01200391964723175,0.26126074165016866
+tcas,v5,cond-,none,&& (Cur_Vertical_Sep > MAXALTDIFF) removed,True,13,0.0031847133757961785,0.07686577510308701
+tcas,v6,rel,exact,< -> <=,True,72,0.017638412542871143,0.35995737960075325
+tcas,v7,const,family,500 -> 550 (assignment),True,84,0.020578147966683,0.4062940482344638
+tcas,v8,const,family,740 -> 700 (assignment),True,1,0.0002449779519843214,0.006124448799353921
+tcas,v9,rel,exact,> -> >=,True,17,0.004164625183733464,0.0993527658586073
+tcas,v10,multi,combo,< -> <= in two functions,True,319,0.07814796668299853,0.8700389081641978
+tcas,v11,multi,none,"< -> <= twice, exclusive-or condition and else-branch removed",True,345,0.08451739343459089,0.8907822076960995
+tcas,v12,logic,none,&& -> ||,True,105,0.02572268495835375,0.47974214482985666
+tcas,v13,const,none,#define OLEV 600 -> 700,True,5,0.001224889759921607,0.03026409550528364
+tcas,v14,const,none,#define MAXALTDIFF 600 -> 650,False,0,0.0,0.0
+tcas,v15,multi,none,#define MINSEP 300 -> 650 and a condition clause removed,True,13,0.0031847133757961785,0.07686577510308701
+tcas,v16,const,exact,400 -> 401 (assignment),True,138,0.033806957373836356,0.577840777644032
+tcas,v17,const,exact,500 -> 501 (assignment),True,101,0.024742773150416463,0.466460762617417
+tcas,v18,const,family,640 -> 690 (assignment),True,51,0.012493875551200392,0.2703921652719785
+tcas,v19,const,family,740 -> 760 (assignment),True,47,0.011513963743263106,0.2520196597130292
+tcas,v20,rel,exact,> -> >=,True,22,0.005389514943655071,0.1267226835413291
+tcas,v21,expr,none,call -> (Up_Separation + NOZCROSS),True,25,0.006124448799608035,0.1427594489842483
+tcas,v22,expr,none,call -> Up_Separation,True,12,0.002939735423811857,0.07116037199097514
+tcas,v23,expr,none,call -> (Up_Separation + NOZCROSS),True,28,0.006859382655560999,0.1585132888706352
+tcas,v24,expr,none,call -> Up_Separation,True,32,0.007839294463498285,0.17908656493205777
+tcas,v25,rel,exact,>= -> >,True,6,0.0014698677119059284,0.036210477065501734
+tcas,v26,cond-,none,&& (Own_Tracked_Alt_Rate <= OLEV) removed,True,18,0.004409603135717786,0.10489180173550272
+tcas,v27,cond-,none,&& (Cur_Vertical_Sep > MAXALTDIFF) removed,True,13,0.0031847133757961785,0.07686577510308701
+tcas,v28,expr,none,ternary condition negated,True,97,0.023762861342479177,0.45285422063861136
+tcas,v29,expr,none,ternary -> else branch,True,44,0.010779029887310143,0.23794966444019594
+tcas,v30,expr,none,ternary -> then branch,True,53,0.012983831455169036,0.27941517823774953
+tcas,v31,multi,none,"two lines added, a clause removed",True,318,0.07790298873101421,0.8691699519470444
+tcas,v32,multi,none,"two lines added, a clause removed",True,280,0.06859382655561,0.8316870981941701
+tcas,v33,offby1,none,table indices 0..3 -> 1..4,True,149,0.03650171484566389,0.6063959965698702
+tcas,v34,expr,none,parentheses of a condition moved,True,119,0.02915237628613425,0.5237725010476126
+tcas,v35,expr,none,ternary branches swapped,True,97,0.023762861342479177,0.45285422063861136
+tcas,v36,const,family,#define DOWNWARD_RA 2 -> 1,False,0,0.0,0.0
+tcas,v37,operand,none,index Alt_Layer_Value -> 0,True,104,0.025477707006369428,0.4764518725379676
+tcas,v38,const,none,array size 4 -> 3,True,110,0.026947574718275354,0.49589795691408156
+tcas,v39,rel,exact,>= -> >,True,6,0.0014698677119059284,0.036210477065501734
+tcas,v40,multi,none,two condition clauses removed,False,0,0.0,0.0
+tcas,v41,cond-,effect,Own_Above_Threat() && removed (Mull: call -> 42 = true),True,49,0.01200391964723175,0.26126074165016866
+totinfo,v1,stmt-,none,goto ret1 removed,False,0,0.0,0.0
+totinfo,v2,expr,none,!= 1 -> == 0,False,0,0.0,0.0
+totinfo,v3,const,none,MAXTBL -> MAXTBL-10 in a comparison,True,7,0.004797806716929404,0.11417545385265937
+totinfo,v4,expr,none,factor EPS * removed,False,0,0.0,0.0
+totinfo,v5,arith,none,+= -> =,True,482,0.3303632625085675,0.9999600698239007
+totinfo,v6,const,none,#define MAXLINE 256 -> 56,True,37,0.025359835503769704,0.4766920054570285
+totinfo,v7,rel,exact,> -> >=,True,61,0.041809458533241944,0.6593131664910448
+totinfo,v8,arith,exact,unary minus removed,False,0,0.0,0.0
+totinfo,v9,arith,none,+= -> =,True,517,0.35435229609321456,0.9999841449046912
+totinfo,v10,operand,none,double -> float,True,9,0.00616860863605209,0.14442678431747635
+totinfo,v11,arith,none,+= -> =,False,0,0.0,0.0
+totinfo,v12,const,none,2.50662827465 -> 2.50663,False,0,0.0,0.0
+totinfo,v13,rel,exact,> -> >=,True,72,0.04934886908841672,0.7208486796882729
+totinfo,v14,rel,exact,> -> >=,True,5,0.003427004797806717,0.082898729738898
+totinfo,v15,const,none,EPS -> EPS-.000001,False,0,0.0,0.0
+totinfo,v16,const,none,0.0 -> 0.1 in a comparison,True,92,0.06305688827964359,0.8064691643210977
+totinfo,v17,arith,family,* -> -,False,0,0.0,0.0
+totinfo,v18,rel,family,<= -> == twice,False,0,0.0,0.0
+totinfo,v19,const,none,#define MAXLINE 256 -> 26,True,87,0.05962988348183688,0.7878018323401936
+totinfo,v20,cond-,none,|| cdf <= 0 removed,False,0,0.0,0.0
+totinfo,v21,const,none,#define MAXTBL 1000 -> 5000,False,0,0.0,0.0
+totinfo,v22,const,none,0.0 -> 1.0 in a comparison,True,32,0.02193283070596299,0.4282692494975042
+totinfo,v23,const,exact,n = 1 -> n = 0 (assignment),False,0,0.0,0.0
+replace,v1,offby1,none,src[*i - 1] -> src[*i],False,0,0.0,0.0
+replace,v2,stmt-,none,escape handling commented out,False,0,0.0,0.0
+replace,v3,cond-,none,&& (lastm != m) removed,False,0,0.0,0.0
+replace,v4,operand,none,lastm -> i,False,0,0.0,0.0
+replace,v5,rel,exact,<= -> <,True,150,0.05005005005005005,0.7244409030730727
+replace,v6,multi,none,> -> >= and i = offset -> break,False,0,0.0,0.0
+replace,v7,operand,none,EOL -> ANY,False,0,0.0,0.0
+replace,v8,cond-,none,|| c == CLOSURE removed,False,0,0.0,0.0
+replace,v9,cond-,none,&& (src[*i-1] <= src[*i+1]) removed,False,0,0.0,0.0
+replace,v10,cond-,none,&& isalnum(src[*i + 1]) removed,False,0,0.0,0.0
+replace,v11,expr,none,<= -> > and src[*i+1] -> src[*i],False,0,0.0,0.0
+replace,v12,const,none,#define MAXPAT MAXSTR -> 50,True,22,0.007340674007340674,0.16884422236230057
+replace,v13,stmt+,none,if (m == -1) ... else i = i + 2 added,True,38,0.012679346012679346,0.2740709314610128
+replace,v14,cond-,none,&& (!locate(...)) removed,False,0,0.0,0.0
+replace,v15,offby1,none,result = i -> i + 1,False,0,0.0,0.0
+replace,v16,cond+,none,|| c == ANY added,False,0,0.0,0.0
+replace,v17,const,family,ESCAPE -> NEWLINE (assignment),False,0,0.0,0.0
+replace,v18,cond-,none,(lin[*i] != NEWLINE) && removed,False,0,0.0,0.0
+replace,v19,multi,none,getline rewritten,False,0,0.0,0.0
+replace,v20,const,family,ESCAPE -> ENDSTR (assignment),False,0,0.0,0.0
+replace,v21,multi,none,four changes,False,0,0.0,0.0
+replace,v22,expr,none,"NEGATE test moved to arg[*i + 1], increment dropped",False,0,0.0,0.0
+replace,v23,offby1,none,s[*i + 1] -> s[*i],False,0,0.0,0.0
+replace,v24,stmt-,none,guard if (lin[*i] == NEWLINE) removed,False,0,0.0,0.0
+replace,v25,rel,family,== -> <=,False,0,0.0,0.0
+replace,v26,offby1,none,j+1 -> j,True,4,0.001334668001334668,0.032967813921052525
+replace,v27,cond-,none,c == EOL || removed,False,0,0.0,0.0
+replace,v28,cond+,none,|| c == CCL added,True,404,0.13480146813480146,0.9736317667099292
+replace,v29,cond+,none,|| c == NCCL added,True,2,0.000667334000667334,0.016616527514521362
+replace,v30,cond+,none,|| c != LITCHAR added,True,404,0.13480146813480146,0.9736317667099292
+replace,v31,rel,family,!= -> >=,False,0,0.0,0.0
+replace,v32,logic,none,&& -> &,False,0,0.0,0.0
+schedule,v1,operand,none,f_ele -> f_list->first,False,0,0.0,0.0
+schedule,v2,expr,none,where +1 is added moved,True,10,0.0018014772113132769,0.04417015587259909
+schedule,v3,const,none,+ 1 -> + 1.1,True,494,0.08899297423887588,0.9032294419467574
+schedule,v4,offby1,none,count > 0 -> count > 1,True,118,0.02125743109349667,0.41628527592795295
+schedule,v5,cond-,none,guard if (proc) removed,False,0,0.0,0.0
+schedule,v6,operand,none,f_ele -> f_list,False,0,0.0,0.0
+schedule,v7,stmt+,none,if (ratio == 1.0) n--; added twice,True,2,0.0003602954422626554,0.008987910624926432
+schedule,v8,stmt-,none,proc->priority = prio removed,True,8,0.0014411817690506215,0.03548873038109546
+schedule,v9,offby1,none,MAXPRIO+1 -> MAXPRIO,False,0,0.0,0.0
+schedule2,v1,stmt-,none,priority range check removed,True,3,0.0005053908355795149,0.012583744311286282
+schedule2,v2,stmt-,none,index clamp removed,True,361,0.060815363881401616,0.7923417573298632
+schedule2,v3,stmt-,none,ratio range check removed,True,2,0.00033692722371967657,0.008406149721097433
+schedule2,v4,stmt-,none,input-draining loop removed,False,0,0.0,0.0
+schedule2,v5,stmt+,none,if (prio < 1) return added,True,3,0.0005053908355795149,0.012583744311286282
+schedule2,v6,const,family,initial values -1 -> 1,False,0,0.0,0.0
+schedule2,v7,rel,exact,> -> >=,True,361,0.060815363881401616,0.7923417573298632
+schedule2,v8,stmt-,none,priority range check removed,False,0,0.0,0.0
+schedule2,v9,expr,none,reschedule(0) -> get_current(),False,0,0.0,0.0
+schedule2,v10,stmt-,none,status check removed,False,0,0.0,0.0
+printtokens,v1,multi,none,case 32 moved in two switches,False,0,0.0,0.0
+printtokens,v2,stmt+,none,case 12 label added,True,35,0.005482456140350877,0.1286383883908676
+printtokens,v3,stmt-,effect,unget_char call removed (Mull: call replaced),False,0,0.0,0.0
+printtokens,v4,const,none,table entry 28 -> 27,False,0,0.0,0.0
+printtokens,v5,stmt-,none,token_ind= removed,True,322,0.05043859649122807,0.7264797855336891
+printtokens,v6,multi,none,six table entries changed,True,227,0.03555764411027569,0.5962128637479077
+printtokens,v7,const,none,80 -> 10 in a comparison,False,0,0.0,0.0

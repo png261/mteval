@@ -1,0 +1,196 @@
+{
+ "subject": "duckdb",
+ "package_version": "1.0.2",
+ "mutants_meta": "Mull 0.34 (cxx_default), seeded sample of 2,000 mutants (seed 2026); 1,995 run, 5 hang (k1089, k1228, k1293, k1713, k1892) and are not included",
+ "valid_pairs": 5990,
+ "mutants": 1995,
+ "population": 14363,
+ "operators": {
+  "cxx_post_inc_to_post_dec": {
+   "n": 299,
+   "killed": 20,
+   "family": "increment"
+  },
+  "cxx_eq_to_ne": {
+   "n": 297,
+   "killed": 29,
+   "family": "relational"
+  },
+  "cxx_lt_to_ge": {
+   "n": 277,
+   "killed": 22,
+   "family": "relational"
+  },
+  "cxx_lt_to_le": {
+   "n": 261,
+   "killed": 25,
+   "family": "boundary"
+  },
+  "cxx_add_to_sub": {
+   "n": 125,
+   "killed": 7,
+   "family": "arithmetic"
+  },
+  "cxx_sub_to_add": {
+   "n": 115,
+   "killed": 1,
+   "family": "arithmetic"
+  },
+  "cxx_ne_to_eq": {
+   "n": 106,
+   "killed": 6,
+   "family": "relational"
+  },
+  "cxx_gt_to_le": {
+   "n": 90,
+   "killed": 2,
+   "family": "relational"
+  },
+  "cxx_gt_to_ge": {
+   "n": 88,
+   "killed": 2,
+   "family": "boundary"
+  },
+  "cxx_mul_to_div": {
+   "n": 72,
+   "killed": 2,
+   "family": "arithmetic"
+  },
+  "cxx_div_to_mul": {
+   "n": 71,
+   "killed": 2,
+   "family": "arithmetic"
+  },
+  "cxx_ge_to_lt": {
+   "n": 64,
+   "killed": 6,
+   "family": "relational"
+  },
+  "cxx_ge_to_gt": {
+   "n": 41,
+   "killed": 0,
+   "family": "boundary"
+  },
+  "cxx_le_to_gt": {
+   "n": 25,
+   "killed": 0,
+   "family": "relational"
+  },
+  "cxx_pre_inc_to_pre_dec": {
+   "n": 23,
+   "killed": 0,
+   "family": "increment"
+  },
+  "cxx_le_to_lt": {
+   "n": 22,
+   "killed": 1,
+   "family": "boundary"
+  },
+  "cxx_minus_to_noop": {
+   "n": 11,
+   "killed": 0,
+   "family": "arithmetic"
+  },
+  "cxx_rem_to_div": {
+   "n": 8,
+   "killed": 0,
+   "family": "arithmetic"
+  }
+ },
+ "families": {
+  "relational": {
+   "n": 859,
+   "killed": 65
+  },
+  "boundary": {
+   "n": 412,
+   "killed": 28
+  },
+  "arithmetic": {
+   "n": 402,
+   "killed": 12
+  },
+  "increment": {
+   "n": 322,
+   "killed": 20
+  }
+ },
+ "families_absent": [
+  "logical"
+ ],
+ "top2_operator_share": 0.2987468671679198,
+ "cxx_default": {
+  "flag_present": false,
+  "n": 1995,
+  "killed": 125
+ },
+ "unreached": 1421,
+ "reached_not_killed": 449,
+ "reached_not_killed_crash_only": 85,
+ "killed": 125,
+ "distinct_kill_sets": 109,
+ "mutants_in_duplicate_groups": 26,
+ "largest_duplicate_group": 4,
+ "minimal_sets": 39,
+ "minimal_mutants_share_of_killed": 0.312,
+ "subsumed_share_of_killed": 0.688,
+ "kill_cells": 11756,
+ "kill_cells_also_crash": 2804,
+ "killed_only_through_crash_cells": 44,
+ "difficulty_killed": {
+  "p": {
+   "n": 125,
+   "min": 0.0001669449081803005,
+   "q25": 0.000667779632721202,
+   "median": 0.0021702838063439064,
+   "q75": 0.007846410684474123,
+   "max": 0.3055091819699499,
+   "mean": 0.015700834724540903
+  },
+  "p_reached": {
+   "n": 125,
+   "min": 0.00016666666666666666,
+   "q25": 0.0033358994098024123,
+   "median": 0.03683385579937304,
+   "q75": 0.14960629921259844,
+   "max": 1.0,
+   "mean": 0.13316282611005545
+  },
+  "q25": {
+   "n": 125,
+   "min": 0.004173622696860613,
+   "q25": 0.01659439662934714,
+   "median": 0.05297073853487544,
+   "q75": 0.17908118878346424,
+   "max": 0.9998923380062948,
+   "mean": 0.1881623739596813
+  },
+  "q100": {
+   "n": 125,
+   "min": 0.016694490816737573,
+   "q25": 0.06514016574775183,
+   "median": 0.19674397500907337,
+   "q75": 0.548122669742126,
+   "max": 0.9999999999999999,
+   "mean": 0.3561874163728891
+  }
+ },
+ "discriminating": {
+  "k25": {
+   "q_lt_0.05": 60,
+   "between": 61,
+   "q_gt_0.95": 4
+  },
+  "k100": {
+   "q_lt_0.05": 31,
+   "between": 74,
+   "q_gt_0.95": 20
+  }
+ },
+ "location": {
+  "lines_with_mutants": 1846,
+  "max_mutants_on_one_line": 4,
+  "share_on_top10pct_lines": 0.1674185463659148,
+  "gini_over_lines": 0.06941812820241286
+ }
+}

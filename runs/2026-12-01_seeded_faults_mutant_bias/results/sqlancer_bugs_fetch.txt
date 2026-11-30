@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/sqlancer/bugs/master/bugs.json, tải lúc 2026-11-30T23:00:04Z, 375914 byte, SHA-256 a8f9782de51909ce89f0ff5ae5a80f65a073bc7e24ea1ec932d553bd280e6e53

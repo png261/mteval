@@ -1,0 +1,9 @@
+subject -> run folder (results/<run>)
+tcas -> sens_sir1
+totinfo -> sens_sir3
+replace -> sens_sir3
+schedule -> sens_sir4
+schedule2 -> sens_sir4
+printtokens -> sens_sir5
+sqlite -> sens_dbms
+duckdb -> sens_dbms

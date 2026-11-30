@@ -1,0 +1,615 @@
+=== tcas v1: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:75  >= -> >  // seeder: opertor mutation
+    - result = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));
+    + result = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation > ALIM()))); /* opertor mutation */
+=== tcas v2: 1 code hunk(s)
+  [identifier] tcas.c:63  NOZCROSS -> MINSEP  // seeder: operand mutation NOZCROSS
+    - return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);
+    + return (Climb_Inhibit ? Up_Separation + MINSEP /* operand mutation NOZCROSS */ : Up_Separation);
+=== tcas v3: 1 code hunk(s)
+  [logical_operator] tcas.c:120  && -> ||  // seeder: logic change
+    - intent_not_known = Two_of_Three_Reports_Valid && Other_RAC == NO_INTENT;
+    + intent_not_known = Two_of_Three_Reports_Valid || Other_RAC == NO_INTENT; /* logic change */
+=== tcas v4: 1 code hunk(s)
+  [logical_operator] tcas.c:79  && -> ||  // seeder: logic change
+    - result = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());
+    + result = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) || (Up_Separation >= ALIM()); /* logic change */
+=== tcas v5: 1 code hunk(s)
+  [deleted_condition] tcas.c:118  deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )  // seeder: && (Cur_Vertical_Sep > MAXALTDIFF); missing code
+    - enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+    + enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV); /* && (Cur_Vertical_Sep > MAXALTDIFF); missing code */
+=== tcas v6: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:104  < -> <=  // seeder: operator mutation
+    - return (Own_Tracked_Alt < Other_Tracked_Alt);
+    + return (Own_Tracked_Alt <= Other_Tracked_Alt); /* operator mutation */
+=== tcas v7: 1 code hunk(s)
+  [constant] tcas.c:51  500 -> 550  // seeder: constant mutation
+    - Positive_RA_Alt_Thresh[1] = 500;
+    + Positive_RA_Alt_Thresh[1] = 550; /* constant mutation */
+=== tcas v8: 1 code hunk(s)
+  [constant] tcas.c:53  740 -> 700  // seeder: constant mutation
+    - Positive_RA_Alt_Thresh[3] = 740;
+    + Positive_RA_Alt_Thresh[3] = 700; /* constant mutation */
+=== tcas v9: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:90  > -> >=  // seeder: operator mutation
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = Inhibit_Biased_Climb() >= Down_Separation; /* operator mutation */
+=== tcas v10: 2 code hunk(s)
+  [relational_operator | MULL] tcas.c:104  < -> <=  // seeder: NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL.
+    - return (Own_Tracked_Alt < Other_Tracked_Alt);
+    + /* NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL. */
+    + return (Own_Tracked_Alt <= Other_Tracked_Alt);
+  [relational_operator | MULL] tcas.c:109  < -> <=  // seeder: NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL.
+    - return (Other_Tracked_Alt < Own_Tracked_Alt);
+    + /* NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL. */
+    + return (Other_Tracked_Alt <= Own_Tracked_Alt);
+=== tcas v11: 4 code hunk(s)
+  [relational_operator | MULL] tcas.c:104  < -> <=  // seeder: NOTE JMW added equality to the condition.
+    - return (Own_Tracked_Alt < Other_Tracked_Alt);
+    + /* NOTE JMW added equality to the condition. */
+    + 
+    + return (Own_Tracked_Alt <= Other_Tracked_Alt);
+  [relational_operator | MULL] tcas.c:109  < -> <=  // seeder: NOTE JMW added equality to the condition.
+    - return (Other_Tracked_Alt < Own_Tracked_Alt);
+    + /* NOTE JMW added equality to the condition. */
+    + 
+    + return (Other_Tracked_Alt <= Own_Tracked_Alt);
+  [deleted_condition] tcas.c:128  deleted: && need_downward_RA  // seeder: NOTE JMW removed exclusive-or condition from upward and downward
+             computations.
+    - if (need_upward_RA && need_downward_RA)
+    + 
+    + /* NOTE JMW removed exclusive-or condition from upward and downward
+    + computations. */
+    + 
+    + if (need_upward_RA)
+  [deleted_code] tcas.c:132  2 line(s) deleted
+    - alt_sep = UNRESOLVED;
+    - else if (need_upward_RA)
+=== tcas v12: 1 code hunk(s)
+  [logical_operator] tcas.c:118  && -> ||
+    - enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+    + enabled = High_Confidence || (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+=== tcas v13: 1 code hunk(s)
+  [constant] tcas.c:10  600 -> 600+100  // seeder: in feets/minute
+    - #define OLEV       600		/* in feets/minute */
+    + #define OLEV       600+100		/* in feets/minute */
+=== tcas v14: 1 code hunk(s)
+  [constant] tcas.c:11  600 -> 600+50  // seeder: max altitude difference in feet
+    - #define MAXALTDIFF 600		/* max altitude difference in feet */
+    + #define MAXALTDIFF 600+50		/* max altitude difference in feet */
+=== tcas v15: 2 code hunk(s)
+  [constant] tcas.c:12  300 -> 300+350  // seeder: min separation in feet
+    - #define MINSEP     300          /* min separation in feet */
+    + #define MINSEP     300+350          /* min separation in feet */
+  [deleted_condition] tcas.c:118  deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )
+    - enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+    + enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV);
+=== tcas v16: 1 code hunk(s)
+  [constant] tcas.c:50  400 -> 400+1
+    - Positive_RA_Alt_Thresh[0] = 400;
+    + Positive_RA_Alt_Thresh[0] = 400+1;
+=== tcas v17: 1 code hunk(s)
+  [constant] tcas.c:51  500 -> 500+1
+    - Positive_RA_Alt_Thresh[1] = 500;
+    + Positive_RA_Alt_Thresh[1] = 500+1;
+=== tcas v18: 1 code hunk(s)
+  [constant] tcas.c:52  640 -> 640+50
+    - Positive_RA_Alt_Thresh[2] = 640;
+    + Positive_RA_Alt_Thresh[2] = 640+50;
+=== tcas v19: 1 code hunk(s)
+  [constant] tcas.c:53  740 -> 740+20
+    - Positive_RA_Alt_Thresh[3] = 740;
+    + Positive_RA_Alt_Thresh[3] = 740+20;
+=== tcas v20: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:72  > -> >=
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = Inhibit_Biased_Climb() >= Down_Separation;
+=== tcas v21: 1 code hunk(s)
+  [multi_change] tcas.c:72  2 token changes
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = (Up_Separation + NOZCROSS) > Down_Separation;
+=== tcas v22: 1 code hunk(s)
+  [replace_multi] tcas.c:72  Inhibit_Biased_Climb ( ) -> Up_Separation
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = Up_Separation > Down_Separation;
+=== tcas v23: 1 code hunk(s)
+  [multi_change] tcas.c:90  2 token changes
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = (Up_Separation + NOZCROSS) > Down_Separation;
+=== tcas v24: 1 code hunk(s)
+  [replace_multi] tcas.c:90  Inhibit_Biased_Climb ( ) -> Up_Separation
+    - upward_preferred = Inhibit_Biased_Climb() > Down_Separation;
+    + upward_preferred = Up_Separation > Down_Separation;
+=== tcas v25: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:97  >= -> >
+    - result = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation >= ALIM()));
+    + result = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation > ALIM()));
+=== tcas v26: 1 code hunk(s)
+  [deleted_condition] tcas.c:118  deleted: && ( Own_Tracked_Alt_Rate <= OLEV )
+    - enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+    + enabled = High_Confidence && (Cur_Vertical_Sep > MAXALTDIFF);
+=== tcas v27: 1 code hunk(s)
+  [deleted_condition] tcas.c:118  deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )
+    - enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);
+    + enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) ;
+=== tcas v28: 1 code hunk(s)
+  [multi_change] tcas.c:63  2 token changes
+    - return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);
+    + return ((Climb_Inhibit == 0) ? Up_Separation + NOZCROSS : Up_Separation);
+=== tcas v29: 1 code hunk(s)
+  [deleted_tokens] tcas.c:63  deleted: Climb_Inhibit ? Up_Separation + NOZCROSS :
+    - return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);
+    + return (Up_Separation);
+=== tcas v30: 1 code hunk(s)
+  [multi_change] tcas.c:63  2 token changes
+    - return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);
+    + return (Up_Separation + NOZCROSS);
+=== tcas v31: 3 code hunk(s)
+  [added_code] tcas.c:76  1 line(s) added
+    + result = result && (Own_Tracked_Alt <= Other_Tracked_Alt);
+  [added_code] tcas.c:80  1 line(s) added
+    + result = result && (Own_Tracked_Alt < Other_Tracked_Alt);
+  [deleted_condition] tcas.c:126  deleted: && Own_Below_Threat ( )
+    - need_upward_RA = Non_Crossing_Biased_Climb() && Own_Below_Threat();
+    + need_upward_RA = Non_Crossing_Biased_Climb();
+=== tcas v32: 3 code hunk(s)
+  [added_code] tcas.c:94  1 line(s) added
+    + result = result && (Other_Tracked_Alt < Own_Tracked_Alt);
+  [added_code] tcas.c:98  1 line(s) added
+    + result = result && (Other_Tracked_Alt <= Own_Tracked_Alt);
+  [deleted_condition] tcas.c:127  deleted: && Own_Above_Threat ( )
+    - need_downward_RA = Non_Crossing_Biased_Descend() && Own_Above_Threat();
+    + need_downward_RA = Non_Crossing_Biased_Descend();
+=== tcas v33: 1 code hunk(s)
+  [multi_change] tcas.c:50  4 token changes
+    - Positive_RA_Alt_Thresh[0] = 400;
+    - Positive_RA_Alt_Thresh[1] = 500;
+    - Positive_RA_Alt_Thresh[2] = 640;
+    - Positive_RA_Alt_Thresh[3] = 740;
+    + Positive_RA_Alt_Thresh[1] = 400;
+    + Positive_RA_Alt_Thresh[2] = 500;
+    + Positive_RA_Alt_Thresh[3] = 640;
+    + Positive_RA_Alt_Thresh[4] = 740;
+=== tcas v34: 1 code hunk(s)
+  [multi_change] tcas.c:124  3 token changes
+    - if (enabled && ((tcas_equipped && intent_not_known) || !tcas_equipped))
+    + if (enabled && tcas_equipped && intent_not_known || !tcas_equipped)
+=== tcas v35: 1 code hunk(s)
+  [multi_change] tcas.c:63  2 token changes
+    - return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);
+    + return (Climb_Inhibit ? Up_Separation : Up_Separation + NOZCROSS);
+=== tcas v36: 1 code hunk(s)
+  [constant] tcas.c:46  2 -> 1
+    - #define DOWNWARD_RA 2
+    + #define DOWNWARD_RA 1
+=== tcas v37: 1 code hunk(s)
+  [token_other] tcas.c:58  Alt_Layer_Value -> 0
+    - return Positive_RA_Alt_Thresh[Alt_Layer_Value];
+    + return Positive_RA_Alt_Thresh[0];
+=== tcas v38: 1 code hunk(s)
+  [constant] tcas.c:27  4 -> 3
+    - int Positive_RA_Alt_Thresh[4];
+    + int Positive_RA_Alt_Thresh[3];
+=== tcas v39: 1 code hunk(s)
+  [relational_operator | MULL] tcas.c:97  >= -> >
+    - result = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation >= ALIM()));
+    + result = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation > ALIM()));
+=== tcas v40: 2 code hunk(s)
+  [deleted_condition] tcas.c:75  deleted: ! ( Own_Below_Threat ( ) ) ||
+    - result = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));
+    + result = ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));
+  [deleted_condition] tcas.c:126  deleted: && Own_Below_Threat ( )
+    - need_upward_RA = Non_Crossing_Biased_Climb() && Own_Below_Threat();
+    + need_upward_RA = Non_Crossing_Biased_Climb();
+=== tcas v41: 1 code hunk(s)
+  [deleted_condition] tcas.c:79  deleted: Own_Above_Threat ( ) &&
+    - result = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());
+    + result = (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());
+=== totinfo v1: 1 code hunk(s)
+  [deleted_code] tot_info.c:343  1 line(s) deleted  // seeder: goto ret1; missing code
+    - goto ret1;
+    + /* 				goto ret1; missing code */
+=== totinfo v2: 1 code hunk(s)
+  [replace_multi] tot_info.c:85  != 1 -> == 0
+    - if ( scanf( " %ld", &x(i,j) ) != 1 )
+    + if ( scanf( " %ld", &x(i,j) ) == 0 )
+=== totinfo v3: 1 code hunk(s)
+  [added_tokens] tot_info.c:75  inserted: - 10
+    - if ( r * c > MAXTBL )
+    + if ( r * c > MAXTBL-10)
+=== totinfo v4: 1 code hunk(s)
+  [deleted_tokens] tot_info.c:233  deleted: EPS *
+    - if ( Abs( gold ) < EPS * Abs( g ) )
+    + if ( Abs( gold ) < Abs( g ) )
+=== totinfo v5: 1 code hunk(s)
+  [token_other] tot_info.c:105  += -> =  // seeder: removed + before =
+    - totinfo += info;
+    + totinfo = info; /* removed + before = */
+=== totinfo v6: 1 code hunk(s)
+  [constant] tot_info.c:18  256 -> 56
+    - #define	MAXLINE	256
+    + #define	MAXLINE	56
+=== totinfo v7: 1 code hunk(s)
+  [relational_operator | MULL] tot_info.c:378  > -> >=  // seeder: added an = after >
+    - if ( pi > 0.0 )
+    + if ( pi >= 0.0 ) /* added an = after > */
+=== totinfo v8: 1 code hunk(s)
+  [deleted_tokens | MULL] tot_info.c:200  deleted: -
+    - if ( Abs( del ) < Abs( sum ) * EPS )
+    - return sum * exp( -x + a * log( x ) - LGamma( a ) );
+    + if ( Abs(del) < Abs(sum) * EPS )
+    + return sum * exp(  x + a * log( x ) - LGamma( a ) );
+=== totinfo v9: 1 code hunk(s)
+  [token_other] tot_info.c:106  += -> =
+    - totdf += infodf;
+    + totdf = infodf;
+=== totinfo v10: 1 code hunk(s)
+  [identifier] tot_info.c:301  double -> float  // seeder: (double)n
+    - double		N;		/* (double)n */
+    + float		N;		/* (double)n */
+=== totinfo v11: 1 code hunk(s)
+  [token_other] tot_info.c:198  += -> =
+    - sum += del *= x / ++ap;
+    + sum = del *= x / ++ap;
+=== totinfo v12: 1 code hunk(s)
+  [constant] tot_info.c:177  2.50662827465 -> 2.50663
+    - return -tmp + log( 2.50662827465 * ser );
+    + return -tmp + log( 2.50663 * ser );
+=== totinfo v13: 1 code hunk(s)
+  [relational_operator | MULL] tot_info.c:394  > -> >=
+    - if ( pj > 0.0 )
+    + if ( pj >= 0.0 )
+=== totinfo v14: 1 code hunk(s)
+  [relational_operator | MULL] tot_info.c:75  > -> >=
+    - if ( r * c > MAXTBL )
+    + if ( r * c >= MAXTBL )
+=== totinfo v15: 1 code hunk(s)
+  [multi_change] tot_info.c:200  3 token changes
+    - if ( Abs( del ) < Abs( sum ) * EPS )
+    + if ( Abs( del ) < Abs( sum ) * (EPS-.000001) )
+=== totinfo v16: 1 code hunk(s)
+  [constant] tot_info.c:99  0.0 -> 0.1
+    - if ( info >= 0.0 )
+    + if ( info >= 0.1 )
+=== totinfo v17: 1 code hunk(s)
+  [arithmetic_operator] tot_info.c:223  * -> -
+    - anf = an * fac;
+    + anf = an - fac;
+=== totinfo v18: 1 code hunk(s)
+  [multi_change] tot_info.c:308  2 token changes
+    - if ( rdf <= 0 || cdf <= 0 )
+    + if ( rdf == 0 || cdf == 0 )
+=== totinfo v19: 1 code hunk(s)
+  [constant] tot_info.c:18  256 -> 26
+    - #define	MAXLINE	256
+    + #define	MAXLINE	26
+=== totinfo v20: 1 code hunk(s)
+  [deleted_condition] tot_info.c:308  deleted: || cdf <= 0
+    - if ( rdf <= 0 || cdf <= 0 )
+    + if ( rdf <= 0  )
+=== totinfo v21: 1 code hunk(s)
+  [constant] tot_info.c:22  1000 -> 5000
+    - #define	MAXTBL	1000
+    + #define	MAXTBL	5000
+=== totinfo v22: 1 code hunk(s)
+  [constant] tot_info.c:352  0.0 -> 1.0
+    - if ( N <= 0.0 )
+    + if ( N <= 1.0 )
+=== totinfo v23: 1 code hunk(s)
+  [constant | MULL] tot_info.c:215  1 -> 0
+    - for ( n = 1; n <= ITMAX; ++n )
+    + for ( n = 0; n <= ITMAX; ++n )
+=== replace v1: 1 code hunk(s)
+  [deleted_tokens] replace.c:107  deleted: - 1
+    - if (src[*i - 1] == ESCAPE) {
+    + if (src[*i] == ESCAPE) {
+=== replace v2: 2 code hunk(s)
+  [added_tokens] replace.c:107  inserted: / *
+    - if (src[*i - 1] == ESCAPE) {
+    + /*	if (src[*i - 1] == ESCAPE) {
+  [added_tokens] replace.c:110  inserted: * /
+    - } else
+    + } else	*/
+=== replace v3: 1 code hunk(s)
+  [deleted_condition] replace.c:494  deleted: && ( lastm != m )  // seeder: && (lastm != m)
+    - if ((m >= 0) && (lastm != m)) {
+    + if ((m >= 0) /* && (lastm != m) */) {
+=== replace v4: 1 code hunk(s)
+  [identifier] replace.c:494  lastm -> i  // seeder: lastm BUG!
+    - if ((m >= 0) && (lastm != m)) {
+    + if ((m >= 0) && (/* lastm BUG! */ i != m)) {
+=== replace v5: 1 code hunk(s)
+  [relational_operator | MULL] replace.c:118  <= -> <  // seeder: = BUG!
+    - for (k = src[*i-1]+1; k<=src[*i+1]; k++)
+    + for (k = src[*i-1]+1; k< /* = BUG! */ src[*i+1]; k++)
+=== replace v6: 2 code hunk(s)
+  [relational_operator | MULL] replace.c:315  > -> >=  // seeder: off by 1 BUG!
+    - while ((i > offset))
+    + while ((i >= offset)) /* off by 1 BUG!*/
+  [replace_multi] replace.c:319  i = offset -> break  // seeder: i = offset;
+    - i = offset;
+    + break; /*i = offset;*/
+=== replace v7: 1 code hunk(s)
+  [identifier] replace.c:176  EOL -> ANY  // seeder: EOL mutation BUG!
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == ANY/*EOL mutation BUG!*/ || c == CLOSURE);
+=== replace v8: 1 code hunk(s)
+  [deleted_condition] replace.c:176  deleted: || c == CLOSURE  // seeder: || c == CLOSURE BUG!
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == EOL /* || c == CLOSURE BUG! */);
+=== replace v9: 1 code hunk(s)
+  [multi_change] replace.c:115  2 token changes  // seeder: && (src[*i - 1] <= src[*i + 1])) missing code
+    - else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1]))
+    - && (src[*i - 1] <= src[*i + 1]))
+    + else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1])))
+    + /* && (src[*i - 1] <= src[*i + 1])) missing code */
+=== replace v10: 1 code hunk(s)
+  [deleted_condition] replace.c:115  deleted: && ( isalnum ( src [ * i + 1 ] ) )  // seeder: missing code && (isalnum(src[*i + 1]))
+    - else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1]))
+    + else if ((isalnum(src[*i - 1]))
+    + /* missing code && (isalnum(src[*i + 1])) */
+=== replace v11: 1 code hunk(s)
+  [multi_change] replace.c:116  2 token changes  // seeder: operator mutation and off by one
+    - && (src[*i - 1] <= src[*i + 1]))
+    + && (src[*i - 1] > src[*i])) /* operator mutation and off by one */
+=== replace v12: 1 code hunk(s)
+  [token_other] replace.c:14  MAXSTR -> 50  // seeder: was MAXPAT MAXSTR, but did a constant mutation
+    - # define MAXPAT MAXSTR
+    + /* was MAXPAT MAXSTR, but did a constant mutation */
+    + # define MAXPAT 50
+=== replace v13: 2 code hunk(s)
+  [added_code] replace.c:500  1 line(s) added
+    + if (m == -1)
+  [added_code] replace.c:501  2 line(s) added  // seeder: added code
+    + else
+    + i = i + 2;  /* added code */
+=== replace v14: 1 code hunk(s)
+  [multi_change] replace.c:370  2 token changes  // seeder: missing code  && (!locate(lin[*i], pat, j+1)))
+    - if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))
+    + if ((lin[*i] != NEWLINE)) /* missing code  && (!locate(lin[*i], pat, j+1))) */
+=== replace v15: 1 code hunk(s)
+  [added_tokens] replace.c:241  inserted: + 1  // seeder: off by one error
+    - result = i;
+    + result = i + 1; /* off by one error */
+=== replace v16: 1 code hunk(s)
+  [added_condition] replace.c:176  inserted: || c == ANY  // seeder: added code
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == EOL || c == CLOSURE || c == ANY); /* added code */
+=== replace v17: 1 code hunk(s)
+  [identifier] replace.c:75  ESCAPE -> NEWLINE  // seeder: constant mutation ESCAPE;
+    - result = ESCAPE;
+    + result = NEWLINE; /* constant mutation ESCAPE; */
+=== replace v18: 1 code hunk(s)
+  [deleted_condition] replace.c:370  deleted: ( lin [ * i ] != NEWLINE ) &&  // seeder: removed this code from the following if:
+          ((lin[*i] != NEWLINE) &&  missing code
+    - if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))
+    + /* removed this code from the following if:
+    + ((lin[*i] != NEWLINE) &&  missing code */
+    + if ((!locate(lin[*i], pat, j+1)))
+=== replace v19: 5 code hunk(s)
+  [multi_change] replace.c:38  2 token changes
+    - bool
+    - getline(s, maxsize)
+    + void getline(s, maxsize, result)
+  [added_code] replace.c:42  1 line(s) added
+    + bool *result;
+  [multi_change] replace.c:43  6 token changes
+    - char *result;
+    - result = fgets(s, maxsize, stdin);
+    - return (result != NULL);
+    + *result = true;
+    + if (!fgets(s, 104, stdin)) {
+    + *result = 0;
+    + }
+  [multi_change] replace.c:513  2 token changes
+    - result = getline(line, MAXSTR);
+    + getline(line, MAXSTR, &result);
+  [multi_change] replace.c:516  2 token changes
+    - result = getline(line, MAXSTR);
+    + getline(line, MAXSTR, &result);
+=== replace v20: 1 code hunk(s)
+  [identifier] replace.c:75  ESCAPE -> ENDSTR  // seeder: NOTE JMW replaced ESCAPE with ENDSTR.
+    - result = ESCAPE;
+    + result = ENDSTR;	/* NOTE JMW replaced ESCAPE with ENDSTR. */
+=== replace v21: 4 code hunk(s)
+  [token_other] replace.c:14  MAXSTR -> 99
+    - # define MAXPAT MAXSTR
+    + # define MAXPAT 99
+  [added_tokens] replace.c:44  inserted: - 1
+    - result = fgets(s, maxsize, stdin);
+    + result = fgets(s, maxsize - 1, stdin);
+  [relational_operator | MULL] replace.c:55  >= -> >
+    - if (*j >= maxset)
+    + if (*j > maxset)
+  [multi_change] replace.c:209  2 token changes
+    - else if ((arg[i] == EOL) && (arg[i+1] == delim))
+    + else if ((arg[i] == EOL))
+=== replace v22: 2 code hunk(s)
+  [added_code] replace.c:140  4 line(s) added
+    + if (arg[*i + 1] == NEGATE)
+    + junk = addstr(NCCL, pat, j, MAXPAT);
+    + else
+    + junk = addstr(CCL, pat, j, MAXPAT);
+  [deleted_code | MULL] replace.c:141  5 line(s) deleted (a call statement)
+    - if (arg[*i] == NEGATE) {
+    - junk = addstr(NCCL, pat, j, MAXPAT);
+    - *i = *i + 1;
+    - } else
+    - junk = addstr(CCL, pat, j, MAXPAT);
+=== replace v23: 1 code hunk(s)
+  [deleted_tokens] replace.c:74  deleted: + 1
+    - if (s[*i + 1] == ENDSTR)
+    + if (s[*i] == ENDSTR)
+=== replace v24: 1 code hunk(s)
+  [deleted_code] replace.c:362  1 line(s) deleted
+    - if (lin[*i] == NEWLINE)
+=== replace v25: 1 code hunk(s)
+  [relational_operator] replace.c:362  == -> <=
+    - if (lin[*i] == NEWLINE)
+    + if (lin[*i] <= NEWLINE)
+=== replace v26: 1 code hunk(s)
+  [deleted_tokens] replace.c:370  deleted: + 1
+    - if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))
+    + if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j)))
+=== replace v27: 1 code hunk(s)
+  [deleted_condition] replace.c:182  deleted: EOL || c ==
+    - return (   c == LITCHAR || c == BOL  || c == EOL || c == ANY
+    + return (   c == LITCHAR || c == BOL  || c == ANY
+=== replace v28: 1 code hunk(s)
+  [added_condition] replace.c:176  inserted: || c == CCL
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == EOL || c == CLOSURE || c == CCL);
+=== replace v29: 1 code hunk(s)
+  [added_condition] replace.c:176  inserted: || c == NCCL
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == EOL || c == CLOSURE || c == NCCL);
+=== replace v30: 1 code hunk(s)
+  [added_condition] replace.c:176  inserted: || c != LITCHAR
+    - return (c == BOL || c == EOL || c == CLOSURE);
+    + return (c == BOL || c == EOL || c == CLOSURE || c != LITCHAR);
+=== replace v31: 1 code hunk(s)
+  [relational_operator] replace.c:370  != -> >=
+    - if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))
+    + if ((lin[*i] >= NEWLINE) && (!locate(lin[*i], pat, j+1)))
+=== replace v32: 1 code hunk(s)
+  [token_other] replace.c:115  && -> &  // seeder: Replaced logical AND with bitwise AND
+    - else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1]))
+    + else if ((isalnum(src[*i - 1])) & (isalnum(src[*i + 1]))
+    + /*  Replaced logical AND with bitwise AND  */
+=== schedule v1: 1 code hunk(s)
+  [replace_multi] schedule.c:105  f_ele -> f_list -> first  // seeder: logic error
+    - for (i=1; f_ele && (i<n); i++)
+    + for (i=1; f_list->first && (i<n); i++) /* logic error */
+=== schedule v2: 1 code hunk(s)
+  [multi_change] schedule.c:230  2 token changes  // seeder: change in where +1 was added - logic change
+    - count = block_queue->mem_count;
+    - n = (int) (count*ratio + 1);
+    + count = block_queue->mem_count + 1;
+    + n = (int) (count*ratio); /* change in where +1 was added - logic change */
+=== schedule v3: 1 code hunk(s)
+  [constant] schedule.c:209  1 -> 1.1  // seeder: constant mutation
+    - n = (int) (count*ratio + 1);
+    + n = (int) (count*ratio + 1.1); /* constant mutation */
+=== schedule v4: 1 code hunk(s)
+  [constant | MULL] schedule.c:207  0 -> 1  // seeder: off by one
+    - if (count > 0)
+    - {
+    + if (count > 1) /* off by one */ {
+=== schedule v5: 2 code hunk(s)
+  [deleted_code] schedule.c:211  1 line(s) deleted  // seeder: if (proc) {
+    - if (proc) {
+    + /* if (proc) { */
+  [deleted_code] schedule.c:216  1 line(s) deleted  // seeder: }  missing conditional check
+    - }
+    + /* }  missing conditional check */
+=== schedule v6: 1 code hunk(s)
+  [identifier] schedule.c:105  f_ele -> f_list  // seeder: operand mutation
+    - for (i=1; f_ele && (i<n); i++)
+    + for (i=1; f_list && (i<n); i++) /* operand mutation */
+=== schedule v7: 2 code hunk(s)
+  [added_code] schedule.c:210  1 line(s) added  // seeder: Correct original
+    + if(ratio == 1.0) n--; /* Correct original */
+  [added_code] schedule.c:232  1 line(s) added  // seeder: Correct original
+    + if(ratio == 1.0) n--; /* Correct original */
+=== schedule v8: 1 code hunk(s)
+  [deleted_code] schedule.c:213  1 line(s) deleted  // seeder: append to appropriate prio queue 
+	    proc->priority = prio;
+    - /* append to appropriate prio queue */
+    - proc->priority = prio;
+    + /* append to appropriate prio queue
+    + proc->priority = prio; */
+=== schedule v9: 1 code hunk(s)
+  [deleted_tokens] schedule.c:314  deleted: + 1
+    - if (argc < (MAXPRIO+1))
+    + if (argc < (MAXPRIO))
+=== schedule2 v1: 1 code hunk(s)
+  [deleted_code | MULL] schedule2.c:135  1 line(s) deleted (a call statement)  // seeder: if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO); MISSING CODE
+    - if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO);
+    + /*    if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO); MISSING CODE */
+=== schedule2 v2: 1 code hunk(s)
+  [deleted_code] schedule2.c:295  1 line(s) deleted  // seeder: index = index >= length ? length -1 : index; MISSING CODE; If ratio == 1.0
+    - index = index >= length ? length -1 : index; /* If ratio == 1.0 */
+    + /*    index = index >= length ? length -1 : index; MISSING CODE *//* If ratio == 1.0 */
+=== schedule2 v3: 1 code hunk(s)
+  [deleted_code | MULL] schedule2.c:292  1 line(s) deleted (a call statement)  // seeder: if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); MISSING CODE; Somebody else goofed
+    - if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); /* Somebody else goofed */
+    + /*     if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); MISSING CODE *//* Somebody else goofed */
+=== schedule2 v4: 1 code hunk(s)
+  [deleted_code | MULL] schedule2.c:92  1 line(s) deleted (a call statement)  // seeder: while(buf[strlen(buf)-1] != '\n' && fgets(buf, CMDSIZE, stdin)); MISSING CODE
+    - while(buf[strlen(buf)-1] != '\n' && fgets(buf, CMDSIZE, stdin));
+    + /*	while(buf[strlen(buf)-1] != '\n' && fgets(buf, CMDSIZE, stdin)); MISSING CODE */
+=== schedule2 v5: 1 code hunk(s)
+  [added_code] schedule2.c:111  1 line(s) added  // seeder: Mustn't allow 0
+    + if(prio < 1) return(BADPRIO); /* Mustn't allow 0 */
+=== schedule2 v6: 1 code hunk(s)
+  [multi_change] schedule2.c:77  2 token changes
+    - *prio = *command = -1; *ratio =-1.0;
+    + *prio = 1; *command = -1; *ratio =1.0;
+=== schedule2 v7: 1 code hunk(s)
+  [relational_operator | MULL] schedule2.c:292  > -> >=  // seeder: Somebody else goofed; operator mutation
+    - if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); /* Somebody else goofed */
+    + if(ratio < 0.0 || ratio >= 1.0) return(BADRATIO); /* Somebody else goofed */
+    + /* operator mutation */
+=== schedule2 v8: 1 code hunk(s)
+  [deleted_code | MULL] schedule2.c:275  1 line(s) deleted (a call statement)  // seeder: if(prio > MAXPRIO || prio < 0) return(BADPRIO);; Somebody goofed
+    - if(prio > MAXPRIO || prio < 0) return(BADPRIO); /* Somebody goofed */
+    + /*     if(prio > MAXPRIO || prio < 0) return(BADPRIO); *//* Somebody goofed */
+=== schedule2 v9: 1 code hunk(s)
+  [multi_change] schedule2.c:187  2 token changes
+    - reschedule(0);
+    + get_current();
+=== schedule2 v10: 1 code hunk(s)
+  [multi_change] schedule2.c:28  2 token changes  // seeder: removed status code
+    - if(status = put_end(prio, new_process)) return(status); /* Error */
+    + put_end(prio, new_process); /* removed status code */
+=== printtokens v1: 4 code hunk(s)
+  [added_tokens] print_tokens.c:224  inserted: : case 32
+    - case 16 : ch=get_char(tstream_ptr->ch_stream);
+    + case 16 :
+    + case 32 : ch=get_char(tstream_ptr->ch_stream);
+  [deleted_tokens] print_tokens.c:240  deleted: : case 32
+    - case 25 :
+    - case 32 : token_ptr->token_id=special(next_st);
+    + case 25 : token_ptr->token_id=special(next_st);
+  [added_code] print_tokens.c:366  1 line(s) added
+    + case 32: return(EQUALGREATER);
+  [deleted_code] print_tokens.c:393  1 line(s) deleted
+    - case 32: return(EQUALGREATER);
+=== printtokens v2: 1 code hunk(s)
+  [added_code] print_tokens.c:224  1 line(s) added  // seeder: added code
+    + case 12 : /* added code */
+=== printtokens v3: 1 code hunk(s)
+  [deleted_code | MULL] print_tokens.c:232  1 line(s) deleted (a call statement)  // seeder: unget_char(ch,tstream_ptr->ch_stream);
+    - unget_char(ch,tstream_ptr->ch_stream);
+    + /*unget_char(ch,tstream_ptr->ch_stream);*/
+=== printtokens v4: 1 code hunk(s)
+  [constant] tokens.h:138  28 -> 27  // seeder: constant mutation
+    - 28, 28, 28, 28, 28, 28, 28, 28, 28, 28
+    + 28, 28, 28, 28, 28, 28, 28, 28, 28, 27 /* constant mutation */
+=== printtokens v5: 1 code hunk(s)
+  [deleted_tokens] print_tokens.c:251  deleted: token_ind =  // seeder: missing code token_ind=
+    - token_ind=next_st=0;
+    + /* missing code token_ind= */ next_st=0;
+=== printtokens v6: 6 code hunk(s)
+  [replace_multi] tokens.h:59  - 99 -> 82
+    - -99, -1,  -72, -1,  -80, -82, -1,   53,  43, -1,
+    + 82, -1,  -72, -1,  -80, -82, -1,   53,  43, -1,
+  [constant] tokens.h:70  17 -> 10
+    - 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+    + 17, 17, 17, 17, 17, 17, 17, 10, 17, 17,
+  [replace_multi] tokens.h:82  - 1 -> 11
+    - 17, 17, 17, -1, -1, 26, 26, 27, 26, 26,
+    + 17, 17, 17, -1, 11, 26, 26, 27, 26, 26,
+  [constant] tokens.h:85  26 -> 11
+    - 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+    + 26, 26, 26, 26, 26, 26, 11, 26, 26, 26,
+  [replace_multi] tokens.h:119  - 1 -> 10
+    - 52, 52, 52, -1, -1, 26, 26, 26, 26, 26,
+    + 52, 52, 52, -1, 10, 26, 26, 26, 26, 26,
+  [constant] tokens.h:122  26 -> 10
+    - 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+    + 26, 26, 26, 26, 26, 26, 10, 26, 26, 26,
+=== printtokens v7: 1 code hunk(s)
+  [constant] print_tokens.c:279  80 -> 10  // seeder: Added protection - hf
+    - if(token_ind >= 80) break; /* Added protection - hf */
+    + if(token_ind >= 10) break; /* Added protection - hf */

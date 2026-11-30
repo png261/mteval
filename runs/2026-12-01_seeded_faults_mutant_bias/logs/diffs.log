@@ -1,0 +1,6 @@
+tcas 41 versions {'relational_operator': 6, 'identifier': 1, 'logical_operator': 3, 'deleted_condition': 4, 'constant': 10, 'multi_hunk': 6, 'multi_change': 7, 'replace_multi': 2, 'deleted_tokens': 1, 'token_other': 1}
+totinfo 23 versions {'deleted_code': 1, 'replace_multi': 1, 'added_tokens': 1, 'deleted_tokens': 2, 'token_other': 3, 'constant': 7, 'relational_operator': 3, 'identifier': 1, 'multi_change': 2, 'arithmetic_operator': 1, 'deleted_condition': 1}
+replace 32 versions {'deleted_tokens': 3, 'multi_hunk': 6, 'deleted_condition': 5, 'identifier': 4, 'relational_operator': 3, 'multi_change': 3, 'token_other': 2, 'added_tokens': 1, 'added_condition': 4, 'deleted_code': 1}
+schedule 9 versions {'replace_multi': 1, 'multi_change': 1, 'constant': 2, 'multi_hunk': 2, 'identifier': 1, 'deleted_code': 1, 'deleted_tokens': 1}
+schedule2 10 versions {'deleted_code': 5, 'added_code': 1, 'multi_change': 3, 'relational_operator': 1}
+printtokens 7 versions {'multi_hunk': 2, 'added_code': 1, 'deleted_code': 1, 'constant': 2, 'deleted_tokens': 1}

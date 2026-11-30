@@ -1,0 +1,2414 @@
+{
+ "tcas": {
+  "v1": [
+   {
+    "file": "tcas.c",
+    "line": 75,
+    "old": [
+     "\tresult = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));"
+    ],
+    "new": [
+     "\tresult = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation > ALIM()))); /* opertor mutation */"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": ">= -> >",
+    "seeder_note": "opertor mutation"
+   }
+  ],
+  "v2": [
+   {
+    "file": "tcas.c",
+    "line": 63,
+    "old": [
+     "    return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "new": [
+     "    return (Climb_Inhibit ? Up_Separation + MINSEP /* operand mutation NOZCROSS */ : Up_Separation);"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "NOZCROSS -> MINSEP",
+    "seeder_note": "operand mutation NOZCROSS"
+   }
+  ],
+  "v3": [
+   {
+    "file": "tcas.c",
+    "line": 120,
+    "old": [
+     "    intent_not_known = Two_of_Three_Reports_Valid && Other_RAC == NO_INTENT;"
+    ],
+    "new": [
+     "    intent_not_known = Two_of_Three_Reports_Valid || Other_RAC == NO_INTENT; /* logic change */"
+    ],
+    "label": "logical_operator",
+    "mull_exact": false,
+    "detail": "&& -> ||",
+    "seeder_note": "logic change"
+   }
+  ],
+  "v4": [
+   {
+    "file": "tcas.c",
+    "line": 79,
+    "old": [
+     "\tresult = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());"
+    ],
+    "new": [
+     "\tresult = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) || (Up_Separation >= ALIM()); /* logic change */"
+    ],
+    "label": "logical_operator",
+    "mull_exact": false,
+    "detail": "&& -> ||",
+    "seeder_note": "logic change"
+   }
+  ],
+  "v5": [
+   {
+    "file": "tcas.c",
+    "line": 118,
+    "old": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "new": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV); /* && (Cur_Vertical_Sep > MAXALTDIFF); missing code */"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )",
+    "seeder_note": "&& (Cur_Vertical_Sep > MAXALTDIFF); missing code"
+   }
+  ],
+  "v6": [
+   {
+    "file": "tcas.c",
+    "line": 104,
+    "old": [
+     "    return (Own_Tracked_Alt < Other_Tracked_Alt);"
+    ],
+    "new": [
+     "    return (Own_Tracked_Alt <= Other_Tracked_Alt); /* operator mutation */"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "< -> <=",
+    "seeder_note": "operator mutation"
+   }
+  ],
+  "v7": [
+   {
+    "file": "tcas.c",
+    "line": 51,
+    "old": [
+     "    Positive_RA_Alt_Thresh[1] = 500;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[1] = 550; /* constant mutation */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "500 -> 550",
+    "seeder_note": "constant mutation"
+   }
+  ],
+  "v8": [
+   {
+    "file": "tcas.c",
+    "line": 53,
+    "old": [
+     "    Positive_RA_Alt_Thresh[3] = 740;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[3] = 700; /* constant mutation */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "740 -> 700",
+    "seeder_note": "constant mutation"
+   }
+  ],
+  "v9": [
+   {
+    "file": "tcas.c",
+    "line": 90,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = Inhibit_Biased_Climb() >= Down_Separation; /* operator mutation */"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": "operator mutation"
+   }
+  ],
+  "v10": [
+   {
+    "file": "tcas.c",
+    "line": 104,
+    "old": [
+     "    return (Own_Tracked_Alt < Other_Tracked_Alt);"
+    ],
+    "new": [
+     "    /* NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL. */",
+     "    return (Own_Tracked_Alt <= Other_Tracked_Alt);"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "< -> <=",
+    "seeder_note": "NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL."
+   },
+   {
+    "file": "tcas.c",
+    "line": 109,
+    "old": [
+     "    return (Other_Tracked_Alt < Own_Tracked_Alt);"
+    ],
+    "new": [
+     "    /* NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL. */",
+     "    return (Other_Tracked_Alt <= Own_Tracked_Alt);"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "< -> <=",
+    "seeder_note": "NOTE JMW replaced LESS-THAN with LESS-THAN-EQUAL."
+   }
+  ],
+  "v11": [
+   {
+    "file": "tcas.c",
+    "line": 104,
+    "old": [
+     "    return (Own_Tracked_Alt < Other_Tracked_Alt);"
+    ],
+    "new": [
+     " /* NOTE JMW added equality to the condition. */",
+     "",
+     "    return (Own_Tracked_Alt <= Other_Tracked_Alt);"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "< -> <=",
+    "seeder_note": "NOTE JMW added equality to the condition."
+   },
+   {
+    "file": "tcas.c",
+    "line": 109,
+    "old": [
+     "    return (Other_Tracked_Alt < Own_Tracked_Alt);"
+    ],
+    "new": [
+     " /* NOTE JMW added equality to the condition. */",
+     "",
+     "    return (Other_Tracked_Alt <= Own_Tracked_Alt);"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "< -> <=",
+    "seeder_note": "NOTE JMW added equality to the condition."
+   },
+   {
+    "file": "tcas.c",
+    "line": 128,
+    "old": [
+     "\tif (need_upward_RA && need_downward_RA)"
+    ],
+    "new": [
+     "",
+     "     /* NOTE JMW removed exclusive-or condition from upward and downward",
+     "             computations. */",
+     "",
+     "\tif (need_upward_RA)"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && need_downward_RA",
+    "seeder_note": "NOTE JMW removed exclusive-or condition from upward and downward\n             computations."
+   },
+   {
+    "file": "tcas.c",
+    "line": 132,
+    "old": [
+     "\t    alt_sep = UNRESOLVED;",
+     "\telse if (need_upward_RA)"
+    ],
+    "new": [],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "2 line(s) deleted",
+    "seeder_note": ""
+   }
+  ],
+  "v12": [
+   {
+    "file": "tcas.c",
+    "line": 118,
+    "old": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "new": [
+     "    enabled = High_Confidence || (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "label": "logical_operator",
+    "mull_exact": false,
+    "detail": "&& -> ||",
+    "seeder_note": ""
+   }
+  ],
+  "v13": [
+   {
+    "file": "tcas.c",
+    "line": 10,
+    "old": [
+     "#define OLEV       600\t\t/* in feets/minute */"
+    ],
+    "new": [
+     "#define OLEV       600+100\t\t/* in feets/minute */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "600 -> 600+100",
+    "seeder_note": "in feets/minute"
+   }
+  ],
+  "v14": [
+   {
+    "file": "tcas.c",
+    "line": 11,
+    "old": [
+     "#define MAXALTDIFF 600\t\t/* max altitude difference in feet */"
+    ],
+    "new": [
+     "#define MAXALTDIFF 600+50\t\t/* max altitude difference in feet */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "600 -> 600+50",
+    "seeder_note": "max altitude difference in feet"
+   }
+  ],
+  "v15": [
+   {
+    "file": "tcas.c",
+    "line": 12,
+    "old": [
+     "#define MINSEP     300          /* min separation in feet */"
+    ],
+    "new": [
+     "#define MINSEP     300+350          /* min separation in feet */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "300 -> 300+350",
+    "seeder_note": "min separation in feet"
+   },
+   {
+    "file": "tcas.c",
+    "line": 118,
+    "old": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "new": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV); "
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )",
+    "seeder_note": ""
+   }
+  ],
+  "v16": [
+   {
+    "file": "tcas.c",
+    "line": 50,
+    "old": [
+     "    Positive_RA_Alt_Thresh[0] = 400;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[0] = 400+1;"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "400 -> 400+1",
+    "seeder_note": ""
+   }
+  ],
+  "v17": [
+   {
+    "file": "tcas.c",
+    "line": 51,
+    "old": [
+     "    Positive_RA_Alt_Thresh[1] = 500;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[1] = 500+1;"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "500 -> 500+1",
+    "seeder_note": ""
+   }
+  ],
+  "v18": [
+   {
+    "file": "tcas.c",
+    "line": 52,
+    "old": [
+     "    Positive_RA_Alt_Thresh[2] = 640;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[2] = 640+50;"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "640 -> 640+50",
+    "seeder_note": ""
+   }
+  ],
+  "v19": [
+   {
+    "file": "tcas.c",
+    "line": 53,
+    "old": [
+     "    Positive_RA_Alt_Thresh[3] = 740;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[3] = 740+20;"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "740 -> 740+20",
+    "seeder_note": ""
+   }
+  ],
+  "v20": [
+   {
+    "file": "tcas.c",
+    "line": 72,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = Inhibit_Biased_Climb() >= Down_Separation;"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": ""
+   }
+  ],
+  "v21": [
+   {
+    "file": "tcas.c",
+    "line": 72,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = (Up_Separation + NOZCROSS) > Down_Separation;"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v22": [
+   {
+    "file": "tcas.c",
+    "line": 72,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = Up_Separation > Down_Separation;"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "Inhibit_Biased_Climb ( ) -> Up_Separation",
+    "seeder_note": ""
+   }
+  ],
+  "v23": [
+   {
+    "file": "tcas.c",
+    "line": 90,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = (Up_Separation + NOZCROSS) > Down_Separation;"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v24": [
+   {
+    "file": "tcas.c",
+    "line": 90,
+    "old": [
+     "    upward_preferred = Inhibit_Biased_Climb() > Down_Separation;"
+    ],
+    "new": [
+     "    upward_preferred = Up_Separation > Down_Separation;"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "Inhibit_Biased_Climb ( ) -> Up_Separation",
+    "seeder_note": ""
+   }
+  ],
+  "v25": [
+   {
+    "file": "tcas.c",
+    "line": 97,
+    "old": [
+     "\tresult = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation >= ALIM()));"
+    ],
+    "new": [
+     "\tresult = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation > ALIM()));"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": ">= -> >",
+    "seeder_note": ""
+   }
+  ],
+  "v26": [
+   {
+    "file": "tcas.c",
+    "line": 118,
+    "old": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "new": [
+     "    enabled = High_Confidence && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( Own_Tracked_Alt_Rate <= OLEV )",
+    "seeder_note": ""
+   }
+  ],
+  "v27": [
+   {
+    "file": "tcas.c",
+    "line": 118,
+    "old": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) && (Cur_Vertical_Sep > MAXALTDIFF);"
+    ],
+    "new": [
+     "    enabled = High_Confidence && (Own_Tracked_Alt_Rate <= OLEV) ;"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( Cur_Vertical_Sep > MAXALTDIFF )",
+    "seeder_note": ""
+   }
+  ],
+  "v28": [
+   {
+    "file": "tcas.c",
+    "line": 63,
+    "old": [
+     "    return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "new": [
+     "    return ((Climb_Inhibit == 0) ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v29": [
+   {
+    "file": "tcas.c",
+    "line": 63,
+    "old": [
+     "    return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "new": [
+     "    return (Up_Separation);"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: Climb_Inhibit ? Up_Separation + NOZCROSS :",
+    "seeder_note": ""
+   }
+  ],
+  "v30": [
+   {
+    "file": "tcas.c",
+    "line": 63,
+    "old": [
+     "    return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "new": [
+     "    return (Up_Separation + NOZCROSS);"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v31": [
+   {
+    "file": "tcas.c",
+    "line": 76,
+    "old": [],
+    "new": [
+     "\tresult = result && (Own_Tracked_Alt <= Other_Tracked_Alt);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "tcas.c",
+    "line": 80,
+    "old": [],
+    "new": [
+     "\tresult = result && (Own_Tracked_Alt < Other_Tracked_Alt);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "tcas.c",
+    "line": 126,
+    "old": [
+     "\tneed_upward_RA = Non_Crossing_Biased_Climb() && Own_Below_Threat();"
+    ],
+    "new": [
+     "\tneed_upward_RA = Non_Crossing_Biased_Climb();"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && Own_Below_Threat ( )",
+    "seeder_note": ""
+   }
+  ],
+  "v32": [
+   {
+    "file": "tcas.c",
+    "line": 94,
+    "old": [],
+    "new": [
+     "\tresult = result && (Other_Tracked_Alt < Own_Tracked_Alt);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "tcas.c",
+    "line": 98,
+    "old": [],
+    "new": [
+     "\tresult = result && (Other_Tracked_Alt <= Own_Tracked_Alt);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "tcas.c",
+    "line": 127,
+    "old": [
+     "\tneed_downward_RA = Non_Crossing_Biased_Descend() && Own_Above_Threat();"
+    ],
+    "new": [
+     "\tneed_downward_RA = Non_Crossing_Biased_Descend();"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && Own_Above_Threat ( )",
+    "seeder_note": ""
+   }
+  ],
+  "v33": [
+   {
+    "file": "tcas.c",
+    "line": 50,
+    "old": [
+     "    Positive_RA_Alt_Thresh[0] = 400;",
+     "    Positive_RA_Alt_Thresh[1] = 500;",
+     "    Positive_RA_Alt_Thresh[2] = 640;",
+     "    Positive_RA_Alt_Thresh[3] = 740;"
+    ],
+    "new": [
+     "    Positive_RA_Alt_Thresh[1] = 400;",
+     "    Positive_RA_Alt_Thresh[2] = 500;",
+     "    Positive_RA_Alt_Thresh[3] = 640;",
+     "    Positive_RA_Alt_Thresh[4] = 740;"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "4 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v34": [
+   {
+    "file": "tcas.c",
+    "line": 124,
+    "old": [
+     "    if (enabled && ((tcas_equipped && intent_not_known) || !tcas_equipped))"
+    ],
+    "new": [
+     "    if (enabled && tcas_equipped && intent_not_known || !tcas_equipped)"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "3 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v35": [
+   {
+    "file": "tcas.c",
+    "line": 63,
+    "old": [
+     "    return (Climb_Inhibit ? Up_Separation + NOZCROSS : Up_Separation);"
+    ],
+    "new": [
+     "    return (Climb_Inhibit ? Up_Separation : Up_Separation + NOZCROSS);"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v36": [
+   {
+    "file": "tcas.c",
+    "line": 46,
+    "old": [
+     "#define DOWNWARD_RA 2"
+    ],
+    "new": [
+     "#define DOWNWARD_RA 1"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "2 -> 1",
+    "seeder_note": ""
+   }
+  ],
+  "v37": [
+   {
+    "file": "tcas.c",
+    "line": 58,
+    "old": [
+     " return Positive_RA_Alt_Thresh[Alt_Layer_Value];"
+    ],
+    "new": [
+     " return Positive_RA_Alt_Thresh[0];"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "Alt_Layer_Value -> 0",
+    "seeder_note": ""
+   }
+  ],
+  "v38": [
+   {
+    "file": "tcas.c",
+    "line": 27,
+    "old": [
+     "int Positive_RA_Alt_Thresh[4];"
+    ],
+    "new": [
+     "int Positive_RA_Alt_Thresh[3];"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "4 -> 3",
+    "seeder_note": ""
+   }
+  ],
+  "v39": [
+   {
+    "file": "tcas.c",
+    "line": 97,
+    "old": [
+     "\tresult = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation >= ALIM()));"
+    ],
+    "new": [
+     "\tresult = !(Own_Above_Threat()) || ((Own_Above_Threat()) && (Up_Separation > ALIM()));"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": ">= -> >",
+    "seeder_note": ""
+   }
+  ],
+  "v40": [
+   {
+    "file": "tcas.c",
+    "line": 75,
+    "old": [
+     "\tresult = !(Own_Below_Threat()) || ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));"
+    ],
+    "new": [
+     "\tresult = ((Own_Below_Threat()) && (!(Down_Separation >= ALIM())));"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: ! ( Own_Below_Threat ( ) ) ||",
+    "seeder_note": ""
+   },
+   {
+    "file": "tcas.c",
+    "line": 126,
+    "old": [
+     "\tneed_upward_RA = Non_Crossing_Biased_Climb() && Own_Below_Threat();"
+    ],
+    "new": [
+     "\tneed_upward_RA = Non_Crossing_Biased_Climb();"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && Own_Below_Threat ( )",
+    "seeder_note": ""
+   }
+  ],
+  "v41": [
+   {
+    "file": "tcas.c",
+    "line": 79,
+    "old": [
+     "\tresult = Own_Above_Threat() && (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());"
+    ],
+    "new": [
+     "\tresult = (Cur_Vertical_Sep >= MINSEP) && (Up_Separation >= ALIM());"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: Own_Above_Threat ( ) &&",
+    "seeder_note": ""
+   }
+  ]
+ },
+ "totinfo": {
+  "v1": [
+   {
+    "file": "tot_info.c",
+    "line": 343,
+    "old": [
+     "\t\t\t\tgoto ret1;"
+    ],
+    "new": [
+     "/* \t\t\t\tgoto ret1; missing code */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": "goto ret1; missing code"
+   }
+  ],
+  "v2": [
+   {
+    "file": "tot_info.c",
+    "line": 85,
+    "old": [
+     "\t\t\t\tif ( scanf( \" %ld\", &x(i,j) ) != 1 )"
+    ],
+    "new": [
+     "\t\t\t\tif ( scanf( \" %ld\", &x(i,j) ) == 0 )"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "!= 1 -> == 0",
+    "seeder_note": ""
+   }
+  ],
+  "v3": [
+   {
+    "file": "tot_info.c",
+    "line": 75,
+    "old": [
+     "\t\tif ( r * c > MAXTBL )"
+    ],
+    "new": [
+     "\t\tif ( r * c > MAXTBL-10)"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: - 10",
+    "seeder_note": ""
+   }
+  ],
+  "v4": [
+   {
+    "file": "tot_info.c",
+    "line": 233,
+    "old": [
+     "\t\t\tif ( Abs( gold ) < EPS * Abs( g ) )"
+    ],
+    "new": [
+     "\t\t\tif ( Abs( gold ) < Abs( g ) )"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: EPS *",
+    "seeder_note": ""
+   }
+  ],
+  "v5": [
+   {
+    "file": "tot_info.c",
+    "line": 105,
+    "old": [
+     "\t\t\ttotinfo += info;"
+    ],
+    "new": [
+     "\t\t\ttotinfo = info; /* removed + before = */"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "+= -> =",
+    "seeder_note": "removed + before ="
+   }
+  ],
+  "v6": [
+   {
+    "file": "tot_info.c",
+    "line": 18,
+    "old": [
+     "#define\tMAXLINE\t256"
+    ],
+    "new": [
+     "#define\tMAXLINE\t56 "
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "256 -> 56",
+    "seeder_note": ""
+   }
+  ],
+  "v7": [
+   {
+    "file": "tot_info.c",
+    "line": 378,
+    "old": [
+     "\t\tif ( pi > 0.0 )"
+    ],
+    "new": [
+     "\t\tif ( pi >= 0.0 ) /* added an = after > */"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": "added an = after >"
+   }
+  ],
+  "v8": [
+   {
+    "file": "tot_info.c",
+    "line": 200,
+    "old": [
+     "\t\tif ( Abs( del ) < Abs( sum ) * EPS )",
+     "\t\t\treturn sum * exp( -x + a * log( x ) - LGamma( a ) );"
+    ],
+    "new": [
+     "\t\tif ( Abs(del) < Abs(sum) * EPS )",
+     "\t\t\treturn sum * exp(  x + a * log( x ) - LGamma( a ) );"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": true,
+    "detail": "deleted: -",
+    "seeder_note": ""
+   }
+  ],
+  "v9": [
+   {
+    "file": "tot_info.c",
+    "line": 106,
+    "old": [
+     "\t\t\ttotdf += infodf;"
+    ],
+    "new": [
+     "\t\t\ttotdf = infodf;"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "+= -> =",
+    "seeder_note": ""
+   }
+  ],
+  "v10": [
+   {
+    "file": "tot_info.c",
+    "line": 301,
+    "old": [
+     "\tdouble\t\tN;\t\t/* (double)n */"
+    ],
+    "new": [
+     "\tfloat\t\tN;\t\t/* (double)n */"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "double -> float",
+    "seeder_note": "(double)n"
+   }
+  ],
+  "v11": [
+   {
+    "file": "tot_info.c",
+    "line": 198,
+    "old": [
+     "\t\tsum += del *= x / ++ap;"
+    ],
+    "new": [
+     "\t\tsum = del *= x / ++ap;"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "+= -> =",
+    "seeder_note": ""
+   }
+  ],
+  "v12": [
+   {
+    "file": "tot_info.c",
+    "line": 177,
+    "old": [
+     "\treturn -tmp + log( 2.50662827465 * ser );"
+    ],
+    "new": [
+     "\treturn -tmp + log( 2.50663 * ser );"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "2.50662827465 -> 2.50663",
+    "seeder_note": ""
+   }
+  ],
+  "v13": [
+   {
+    "file": "tot_info.c",
+    "line": 394,
+    "old": [
+     "\t\tif ( pj > 0.0 )"
+    ],
+    "new": [
+     "\t\tif ( pj >= 0.0 )"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": ""
+   }
+  ],
+  "v14": [
+   {
+    "file": "tot_info.c",
+    "line": 75,
+    "old": [
+     "\t\tif ( r * c > MAXTBL )"
+    ],
+    "new": [
+     "\t\tif ( r * c >= MAXTBL )"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": ""
+   }
+  ],
+  "v15": [
+   {
+    "file": "tot_info.c",
+    "line": 200,
+    "old": [
+     "\t\tif ( Abs( del ) < Abs( sum ) * EPS )"
+    ],
+    "new": [
+     "\t\tif ( Abs( del ) < Abs( sum ) * (EPS-.000001) )"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "3 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v16": [
+   {
+    "file": "tot_info.c",
+    "line": 99,
+    "old": [
+     "\t\tif ( info >= 0.0 )"
+    ],
+    "new": [
+     "\t\tif ( info >= 0.1 )"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "0.0 -> 0.1",
+    "seeder_note": ""
+   }
+  ],
+  "v17": [
+   {
+    "file": "tot_info.c",
+    "line": 223,
+    "old": [
+     "\t\tanf = an * fac;"
+    ],
+    "new": [
+     "\t\tanf = an - fac;"
+    ],
+    "label": "arithmetic_operator",
+    "mull_exact": false,
+    "detail": "* -> -",
+    "seeder_note": ""
+   }
+  ],
+  "v18": [
+   {
+    "file": "tot_info.c",
+    "line": 308,
+    "old": [
+     "\tif ( rdf <= 0 || cdf <= 0 )"
+    ],
+    "new": [
+     "\tif ( rdf == 0 || cdf == 0 )"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v19": [
+   {
+    "file": "tot_info.c",
+    "line": 18,
+    "old": [
+     "#define\tMAXLINE\t256"
+    ],
+    "new": [
+     "#define\tMAXLINE\t26"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "256 -> 26",
+    "seeder_note": ""
+   }
+  ],
+  "v20": [
+   {
+    "file": "tot_info.c",
+    "line": 308,
+    "old": [
+     "\tif ( rdf <= 0 || cdf <= 0 )"
+    ],
+    "new": [
+     "\tif ( rdf <= 0  )"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: || cdf <= 0",
+    "seeder_note": ""
+   }
+  ],
+  "v21": [
+   {
+    "file": "tot_info.c",
+    "line": 22,
+    "old": [
+     "#define\tMAXTBL\t1000"
+    ],
+    "new": [
+     "#define\tMAXTBL\t5000  "
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "1000 -> 5000",
+    "seeder_note": ""
+   }
+  ],
+  "v22": [
+   {
+    "file": "tot_info.c",
+    "line": 352,
+    "old": [
+     "\tif ( N <= 0.0 )"
+    ],
+    "new": [
+     "\tif ( N <= 1.0 )"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "0.0 -> 1.0",
+    "seeder_note": ""
+   }
+  ],
+  "v23": [
+   {
+    "file": "tot_info.c",
+    "line": 215,
+    "old": [
+     "\tfor ( n = 1; n <= ITMAX; ++n )"
+    ],
+    "new": [
+     "\tfor ( n = 0; n <= ITMAX; ++n )"
+    ],
+    "label": "constant",
+    "mull_exact": true,
+    "detail": "1 -> 0",
+    "seeder_note": ""
+   }
+  ]
+ },
+ "replace": {
+  "v1": [
+   {
+    "file": "replace.c",
+    "line": 107,
+    "old": [
+     "\tif (src[*i - 1] == ESCAPE) {"
+    ],
+    "new": [
+     "\tif (src[*i] == ESCAPE) {"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: - 1",
+    "seeder_note": ""
+   }
+  ],
+  "v2": [
+   {
+    "file": "replace.c",
+    "line": 107,
+    "old": [
+     "\tif (src[*i - 1] == ESCAPE) {"
+    ],
+    "new": [
+     "/*\tif (src[*i - 1] == ESCAPE) {"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: / *",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 110,
+    "old": [
+     "\t} else\t"
+    ],
+    "new": [
+     "\t} else\t*/"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: * /",
+    "seeder_note": ""
+   }
+  ],
+  "v3": [
+   {
+    "file": "replace.c",
+    "line": 494,
+    "old": [
+     "\t    if ((m >= 0) && (lastm != m)) {"
+    ],
+    "new": [
+     "\t    if ((m >= 0) /* && (lastm != m) */) {"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( lastm != m )",
+    "seeder_note": "&& (lastm != m)"
+   }
+  ],
+  "v4": [
+   {
+    "file": "replace.c",
+    "line": 494,
+    "old": [
+     "\t    if ((m >= 0) && (lastm != m)) {"
+    ],
+    "new": [
+     "\t    if ((m >= 0) && (/* lastm BUG! */ i != m)) {"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "lastm -> i",
+    "seeder_note": "lastm BUG!"
+   }
+  ],
+  "v5": [
+   {
+    "file": "replace.c",
+    "line": 118,
+    "old": [
+     "\t\t    for (k = src[*i-1]+1; k<=src[*i+1]; k++) "
+    ],
+    "new": [
+     "\t\t    for (k = src[*i-1]+1; k< /* = BUG! */ src[*i+1]; k++) "
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "<= -> <",
+    "seeder_note": "= BUG!"
+   }
+  ],
+  "v6": [
+   {
+    "file": "replace.c",
+    "line": 315,
+    "old": [
+     "    while ((i > offset))"
+    ],
+    "new": [
+     "    while ((i >= offset)) /* off by 1 BUG!*/"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": "off by 1 BUG!"
+   },
+   {
+    "file": "replace.c",
+    "line": 319,
+    "old": [
+     "\t    i = offset;"
+    ],
+    "new": [
+     "\t    break; /*i = offset;*/"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "i = offset -> break",
+    "seeder_note": "i = offset;"
+   }
+  ],
+  "v7": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == ANY/*EOL mutation BUG!*/ || c == CLOSURE);"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "EOL -> ANY",
+    "seeder_note": "EOL mutation BUG!"
+   }
+  ],
+  "v8": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == EOL /* || c == CLOSURE BUG! */);"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: || c == CLOSURE",
+    "seeder_note": "|| c == CLOSURE BUG!"
+   }
+  ],
+  "v9": [
+   {
+    "file": "replace.c",
+    "line": 115,
+    "old": [
+     "\t    else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1])) ",
+     "\t\t&& (src[*i - 1] <= src[*i + 1]))"
+    ],
+    "new": [
+     "\t    else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1]))) ",
+     "\t\t/* && (src[*i - 1] <= src[*i + 1])) missing code */"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": "&& (src[*i - 1] <= src[*i + 1])) missing code"
+   }
+  ],
+  "v10": [
+   {
+    "file": "replace.c",
+    "line": 115,
+    "old": [
+     "\t    else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1])) "
+    ],
+    "new": [
+     "\t    else if ((isalnum(src[*i - 1])) ",
+     "\t\t     /* missing code && (isalnum(src[*i + 1])) */"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: && ( isalnum ( src [ * i + 1 ] ) )",
+    "seeder_note": "missing code && (isalnum(src[*i + 1]))"
+   }
+  ],
+  "v11": [
+   {
+    "file": "replace.c",
+    "line": 116,
+    "old": [
+     "\t\t&& (src[*i - 1] <= src[*i + 1]))"
+    ],
+    "new": [
+     "\t\t&& (src[*i - 1] > src[*i])) /* operator mutation and off by one */"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": "operator mutation and off by one"
+   }
+  ],
+  "v12": [
+   {
+    "file": "replace.c",
+    "line": 14,
+    "old": [
+     "# define MAXPAT MAXSTR"
+    ],
+    "new": [
+     "      /* was MAXPAT MAXSTR, but did a constant mutation */",
+     "# define MAXPAT 50 "
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "MAXSTR -> 50",
+    "seeder_note": "was MAXPAT MAXSTR, but did a constant mutation"
+   }
+  ],
+  "v13": [
+   {
+    "file": "replace.c",
+    "line": 500,
+    "old": [],
+    "new": [
+     "\t\tif (m == -1) "
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 501,
+    "old": [],
+    "new": [
+     "\t\telse ",
+     "\t\t    i = i + 2;  /* added code */"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "2 line(s) added",
+    "seeder_note": "added code"
+   }
+  ],
+  "v14": [
+   {
+    "file": "replace.c",
+    "line": 370,
+    "old": [
+     "\t\t if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))"
+    ],
+    "new": [
+     "\t\t if ((lin[*i] != NEWLINE)) /* missing code  && (!locate(lin[*i], pat, j+1))) */"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": "missing code  && (!locate(lin[*i], pat, j+1)))"
+   }
+  ],
+  "v15": [
+   {
+    "file": "replace.c",
+    "line": 241,
+    "old": [
+     "\t    result = i;"
+    ],
+    "new": [
+     "\t    result = i + 1; /* off by one error */"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: + 1",
+    "seeder_note": "off by one error"
+   }
+  ],
+  "v16": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == EOL || c == CLOSURE || c == ANY); /* added code */"
+    ],
+    "label": "added_condition",
+    "mull_exact": false,
+    "detail": "inserted: || c == ANY",
+    "seeder_note": "added code"
+   }
+  ],
+  "v17": [
+   {
+    "file": "replace.c",
+    "line": 75,
+    "old": [
+     "\t    result = ESCAPE;"
+    ],
+    "new": [
+     "\t    result = NEWLINE; /* constant mutation ESCAPE; */"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "ESCAPE -> NEWLINE",
+    "seeder_note": "constant mutation ESCAPE;"
+   }
+  ],
+  "v18": [
+   {
+    "file": "replace.c",
+    "line": 370,
+    "old": [
+     "\t\t if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))"
+    ],
+    "new": [
+     "       /* removed this code from the following if:",
+     "          ((lin[*i] != NEWLINE) &&  missing code */",
+     "\t\t if ((!locate(lin[*i], pat, j+1)))"
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: ( lin [ * i ] != NEWLINE ) &&",
+    "seeder_note": "removed this code from the following if:\n          ((lin[*i] != NEWLINE) &&  missing code"
+   }
+  ],
+  "v19": [
+   {
+    "file": "replace.c",
+    "line": 38,
+    "old": [
+     "bool",
+     "getline(s, maxsize)"
+    ],
+    "new": [
+     "void getline(s, maxsize, result)"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 42,
+    "old": [],
+    "new": [
+     "bool *result;"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 43,
+    "old": [
+     "    char *result;",
+     "    result = fgets(s, maxsize, stdin);",
+     "    return (result != NULL);"
+    ],
+    "new": [
+     "    *result = true;",
+     "    if (!fgets(s, 104, stdin)) {",
+     "      *result = 0;",
+     "    }"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "6 token changes",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 513,
+    "old": [
+     "    result = getline(line, MAXSTR);"
+    ],
+    "new": [
+     "    getline(line, MAXSTR, &result);"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 516,
+    "old": [
+     "\tresult = getline(line, MAXSTR);"
+    ],
+    "new": [
+     "\tgetline(line, MAXSTR, &result);"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v20": [
+   {
+    "file": "replace.c",
+    "line": 75,
+    "old": [
+     "\t    result = ESCAPE;"
+    ],
+    "new": [
+     "\t  result = ENDSTR;\t/* NOTE JMW replaced ESCAPE with ENDSTR. */"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "ESCAPE -> ENDSTR",
+    "seeder_note": "NOTE JMW replaced ESCAPE with ENDSTR."
+   }
+  ],
+  "v21": [
+   {
+    "file": "replace.c",
+    "line": 14,
+    "old": [
+     "# define MAXPAT MAXSTR"
+    ],
+    "new": [
+     "# define MAXPAT 99"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "MAXSTR -> 99",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 44,
+    "old": [
+     "    result = fgets(s, maxsize, stdin);"
+    ],
+    "new": [
+     "    result = fgets(s, maxsize - 1, stdin);"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: - 1",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 55,
+    "old": [
+     "    if (*j >= maxset)"
+    ],
+    "new": [
+     "    if (*j > maxset)"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": ">= -> >",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 209,
+    "old": [
+     "\telse if ((arg[i] == EOL) && (arg[i+1] == delim))"
+    ],
+    "new": [
+     "\telse if ((arg[i] == EOL))"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v22": [
+   {
+    "file": "replace.c",
+    "line": 140,
+    "old": [],
+    "new": [
+     "    if (arg[*i + 1] == NEGATE)",
+     "\tjunk = addstr(NCCL, pat, j, MAXPAT);",
+     "    else",
+     "\tjunk = addstr(CCL, pat, j, MAXPAT);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "4 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "replace.c",
+    "line": 141,
+    "old": [
+     "    if (arg[*i] == NEGATE) {",
+     "\tjunk = addstr(NCCL, pat, j, MAXPAT);",
+     "\t*i = *i + 1;",
+     "    } else",
+     "\tjunk = addstr(CCL, pat, j, MAXPAT);"
+    ],
+    "new": [],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "5 line(s) deleted (a call statement)",
+    "seeder_note": ""
+   }
+  ],
+  "v23": [
+   {
+    "file": "replace.c",
+    "line": 74,
+    "old": [
+     "\tif (s[*i + 1] == ENDSTR)"
+    ],
+    "new": [
+     "\tif (s[*i] == ENDSTR)"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: + 1",
+    "seeder_note": ""
+   }
+  ],
+  "v24": [
+   {
+    "file": "replace.c",
+    "line": 362,
+    "old": [
+     "\t\t if (lin[*i] == NEWLINE)"
+    ],
+    "new": [],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": ""
+   }
+  ],
+  "v25": [
+   {
+    "file": "replace.c",
+    "line": 362,
+    "old": [
+     "\t\t if (lin[*i] == NEWLINE)"
+    ],
+    "new": [
+     "\t\t if (lin[*i] <= NEWLINE)"
+    ],
+    "label": "relational_operator",
+    "mull_exact": false,
+    "detail": "== -> <=",
+    "seeder_note": ""
+   }
+  ],
+  "v26": [
+   {
+    "file": "replace.c",
+    "line": 370,
+    "old": [
+     "\t\t if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))"
+    ],
+    "new": [
+     "\t\t if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j)))"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: + 1",
+    "seeder_note": ""
+   }
+  ],
+  "v27": [
+   {
+    "file": "replace.c",
+    "line": 182,
+    "old": [
+     "  return (   c == LITCHAR || c == BOL  || c == EOL || c == ANY "
+    ],
+    "new": [
+     "  return (   c == LITCHAR || c == BOL  || c == ANY "
+    ],
+    "label": "deleted_condition",
+    "mull_exact": false,
+    "detail": "deleted: EOL || c ==",
+    "seeder_note": ""
+   }
+  ],
+  "v28": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == EOL || c == CLOSURE || c == CCL);"
+    ],
+    "label": "added_condition",
+    "mull_exact": false,
+    "detail": "inserted: || c == CCL",
+    "seeder_note": ""
+   }
+  ],
+  "v29": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == EOL || c == CLOSURE || c == NCCL);"
+    ],
+    "label": "added_condition",
+    "mull_exact": false,
+    "detail": "inserted: || c == NCCL",
+    "seeder_note": ""
+   }
+  ],
+  "v30": [
+   {
+    "file": "replace.c",
+    "line": 176,
+    "old": [
+     "  return (c == BOL || c == EOL || c == CLOSURE);"
+    ],
+    "new": [
+     "  return (c == BOL || c == EOL || c == CLOSURE || c != LITCHAR);"
+    ],
+    "label": "added_condition",
+    "mull_exact": false,
+    "detail": "inserted: || c != LITCHAR",
+    "seeder_note": ""
+   }
+  ],
+  "v31": [
+   {
+    "file": "replace.c",
+    "line": 370,
+    "old": [
+     "\t\t if ((lin[*i] != NEWLINE) && (!locate(lin[*i], pat, j+1)))"
+    ],
+    "new": [
+     "\t\t if ((lin[*i] >= NEWLINE) && (!locate(lin[*i], pat, j+1)))"
+    ],
+    "label": "relational_operator",
+    "mull_exact": false,
+    "detail": "!= -> >=",
+    "seeder_note": ""
+   }
+  ],
+  "v32": [
+   {
+    "file": "replace.c",
+    "line": 115,
+    "old": [
+     "\t    else if ((isalnum(src[*i - 1])) && (isalnum(src[*i + 1])) "
+    ],
+    "new": [
+     "\t    else if ((isalnum(src[*i - 1])) & (isalnum(src[*i + 1]))",
+     "                    /*  Replaced logical AND with bitwise AND  */"
+    ],
+    "label": "token_other",
+    "mull_exact": false,
+    "detail": "&& -> &",
+    "seeder_note": "Replaced logical AND with bitwise AND"
+   }
+  ]
+ },
+ "schedule": {
+  "v1": [
+   {
+    "file": "schedule.c",
+    "line": 105,
+    "old": [
+     "    for (i=1; f_ele && (i<n); i++)"
+    ],
+    "new": [
+     "    for (i=1; f_list->first && (i<n); i++) /* logic error */"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "f_ele -> f_list -> first",
+    "seeder_note": "logic error"
+   }
+  ],
+  "v2": [
+   {
+    "file": "schedule.c",
+    "line": 230,
+    "old": [
+     "\tcount = block_queue->mem_count;",
+     "\tn = (int) (count*ratio + 1);"
+    ],
+    "new": [
+     "\tcount = block_queue->mem_count + 1;",
+     "\tn = (int) (count*ratio); /* change in where +1 was added - logic change */"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": "change in where +1 was added - logic change"
+   }
+  ],
+  "v3": [
+   {
+    "file": "schedule.c",
+    "line": 209,
+    "old": [
+     "\tn = (int) (count*ratio + 1);"
+    ],
+    "new": [
+     "\tn = (int) (count*ratio + 1.1); /* constant mutation */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "1 -> 1.1",
+    "seeder_note": "constant mutation"
+   }
+  ],
+  "v4": [
+   {
+    "file": "schedule.c",
+    "line": 207,
+    "old": [
+     "    if (count > 0)",
+     "    {"
+    ],
+    "new": [
+     "    if (count > 1) /* off by one */ {"
+    ],
+    "label": "constant",
+    "mull_exact": true,
+    "detail": "0 -> 1",
+    "seeder_note": "off by one"
+   }
+  ],
+  "v5": [
+   {
+    "file": "schedule.c",
+    "line": 211,
+    "old": [
+     "\tif (proc) {"
+    ],
+    "new": [
+     "\t/* if (proc) { */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": "if (proc) {"
+   },
+   {
+    "file": "schedule.c",
+    "line": 216,
+    "old": [
+     "\t}"
+    ],
+    "new": [
+     "    /* }  missing conditional check */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": "}  missing conditional check"
+   }
+  ],
+  "v6": [
+   {
+    "file": "schedule.c",
+    "line": 105,
+    "old": [
+     "    for (i=1; f_ele && (i<n); i++)"
+    ],
+    "new": [
+     "    for (i=1; f_list && (i<n); i++) /* operand mutation */"
+    ],
+    "label": "identifier",
+    "mull_exact": false,
+    "detail": "f_ele -> f_list",
+    "seeder_note": "operand mutation"
+   }
+  ],
+  "v7": [
+   {
+    "file": "schedule.c",
+    "line": 210,
+    "old": [],
+    "new": [
+     "\tif(ratio == 1.0) n--; /* Correct original */"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": "Correct original"
+   },
+   {
+    "file": "schedule.c",
+    "line": 232,
+    "old": [],
+    "new": [
+     "\tif(ratio == 1.0) n--; /* Correct original */"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": "Correct original"
+   }
+  ],
+  "v8": [
+   {
+    "file": "schedule.c",
+    "line": 213,
+    "old": [
+     "\t    /* append to appropriate prio queue */",
+     "\t    proc->priority = prio;"
+    ],
+    "new": [
+     "\t    /* append to appropriate prio queue ",
+     "\t    proc->priority = prio; */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": "append to appropriate prio queue \n\t    proc->priority = prio;"
+   }
+  ],
+  "v9": [
+   {
+    "file": "schedule.c",
+    "line": 314,
+    "old": [
+     "    if (argc < (MAXPRIO+1))"
+    ],
+    "new": [
+     "    if (argc < (MAXPRIO))"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: + 1",
+    "seeder_note": ""
+   }
+  ]
+ },
+ "schedule2": {
+  "v1": [
+   {
+    "file": "schedule2.c",
+    "line": 135,
+    "old": [
+     "    if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO);"
+    ],
+    "new": [
+     "/*    if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO); MISSING CODE */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "1 line(s) deleted (a call statement)",
+    "seeder_note": "if(prio < 1 || prio > MAXLOPRIO) return(BADPRIO); MISSING CODE"
+   }
+  ],
+  "v2": [
+   {
+    "file": "schedule2.c",
+    "line": 295,
+    "old": [
+     "    index = index >= length ? length -1 : index; /* If ratio == 1.0 */"
+    ],
+    "new": [
+     "/*    index = index >= length ? length -1 : index; MISSING CODE *//* If ratio == 1.0 */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": "index = index >= length ? length -1 : index; MISSING CODE; If ratio == 1.0"
+   }
+  ],
+  "v3": [
+   {
+    "file": "schedule2.c",
+    "line": 292,
+    "old": [
+     "    if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); /* Somebody else goofed */"
+    ],
+    "new": [
+     "/*     if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); MISSING CODE *//* Somebody else goofed */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "1 line(s) deleted (a call statement)",
+    "seeder_note": "if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); MISSING CODE; Somebody else goofed"
+   }
+  ],
+  "v4": [
+   {
+    "file": "schedule2.c",
+    "line": 92,
+    "old": [
+     "\twhile(buf[strlen(buf)-1] != '\\n' && fgets(buf, CMDSIZE, stdin));"
+    ],
+    "new": [
+     "/*\twhile(buf[strlen(buf)-1] != '\\n' && fgets(buf, CMDSIZE, stdin)); MISSING CODE */"
+    ],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "1 line(s) deleted (a call statement)",
+    "seeder_note": "while(buf[strlen(buf)-1] != '\\n' && fgets(buf, CMDSIZE, stdin)); MISSING CODE"
+   }
+  ],
+  "v5": [
+   {
+    "file": "schedule2.c",
+    "line": 111,
+    "old": [],
+    "new": [
+     "    if(prio < 1) return(BADPRIO); /* Mustn't allow 0 */"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": "Mustn't allow 0"
+   }
+  ],
+  "v6": [
+   {
+    "file": "schedule2.c",
+    "line": 77,
+    "old": [
+     "\t*prio = *command = -1; *ratio =-1.0;"
+    ],
+    "new": [
+     "\t*prio = 1; *command = -1; *ratio =1.0;"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v7": [
+   {
+    "file": "schedule2.c",
+    "line": 292,
+    "old": [
+     "    if(ratio < 0.0 || ratio > 1.0) return(BADRATIO); /* Somebody else goofed */"
+    ],
+    "new": [
+     "    if(ratio < 0.0 || ratio >= 1.0) return(BADRATIO); /* Somebody else goofed */",
+     "    /* operator mutation */"
+    ],
+    "label": "relational_operator",
+    "mull_exact": true,
+    "detail": "> -> >=",
+    "seeder_note": "Somebody else goofed; operator mutation"
+   }
+  ],
+  "v8": [
+   {
+    "file": "schedule2.c",
+    "line": 275,
+    "old": [
+     "    if(prio > MAXPRIO || prio < 0) return(BADPRIO); /* Somebody goofed */"
+    ],
+    "new": [
+     "/*     if(prio > MAXPRIO || prio < 0) return(BADPRIO); *//* Somebody goofed */ "
+    ],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "1 line(s) deleted (a call statement)",
+    "seeder_note": "if(prio > MAXPRIO || prio < 0) return(BADPRIO);; Somebody goofed"
+   }
+  ],
+  "v9": [
+   {
+    "file": "schedule2.c",
+    "line": 187,
+    "old": [
+     "\treschedule(0);"
+    ],
+    "new": [
+     "\tget_current();"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": ""
+   }
+  ],
+  "v10": [
+   {
+    "file": "schedule2.c",
+    "line": 28,
+    "old": [
+     "    if(status = put_end(prio, new_process)) return(status); /* Error */"
+    ],
+    "new": [
+     "    put_end(prio, new_process); /* removed status code */"
+    ],
+    "label": "multi_change",
+    "mull_exact": false,
+    "detail": "2 token changes",
+    "seeder_note": "removed status code"
+   }
+  ]
+ },
+ "printtokens": {
+  "v1": [
+   {
+    "file": "print_tokens.c",
+    "line": 224,
+    "old": [
+     "                 case 16 : ch=get_char(tstream_ptr->ch_stream);"
+    ],
+    "new": [
+     "                 case 16 :",
+     "                 case 32 : ch=get_char(tstream_ptr->ch_stream);"
+    ],
+    "label": "added_tokens",
+    "mull_exact": false,
+    "detail": "inserted: : case 32",
+    "seeder_note": ""
+   },
+   {
+    "file": "print_tokens.c",
+    "line": 240,
+    "old": [
+     "                 case 25 :",
+     "                 case 32 : token_ptr->token_id=special(next_st);"
+    ],
+    "new": [
+     "                 case 25 : token_ptr->token_id=special(next_st);"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: : case 32",
+    "seeder_note": ""
+   },
+   {
+    "file": "print_tokens.c",
+    "line": 366,
+    "old": [],
+    "new": [
+     "          case 32: return(EQUALGREATER);"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": ""
+   },
+   {
+    "file": "print_tokens.c",
+    "line": 393,
+    "old": [
+     "         case 32: return(EQUALGREATER);"
+    ],
+    "new": [],
+    "label": "deleted_code",
+    "mull_exact": false,
+    "detail": "1 line(s) deleted",
+    "seeder_note": ""
+   }
+  ],
+  "v2": [
+   {
+    "file": "print_tokens.c",
+    "line": 224,
+    "old": [],
+    "new": [
+     "\t\t case 12 : /* added code */"
+    ],
+    "label": "added_code",
+    "mull_exact": false,
+    "detail": "1 line(s) added",
+    "seeder_note": "added code"
+   }
+  ],
+  "v3": [
+   {
+    "file": "print_tokens.c",
+    "line": 232,
+    "old": [
+     "                           unget_char(ch,tstream_ptr->ch_stream);"
+    ],
+    "new": [
+     "                           /*unget_char(ch,tstream_ptr->ch_stream);*/"
+    ],
+    "label": "deleted_code",
+    "mull_exact": true,
+    "detail": "1 line(s) deleted (a call statement)",
+    "seeder_note": "unget_char(ch,tstream_ptr->ch_stream);"
+   }
+  ],
+  "v4": [
+   {
+    "file": "tokens.h",
+    "line": 138,
+    "old": [
+     "                 28, 28, 28, 28, 28, 28, 28, 28, 28, 28"
+    ],
+    "new": [
+     "                 28, 28, 28, 28, 28, 28, 28, 28, 28, 27 /* constant mutation */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "28 -> 27",
+    "seeder_note": "constant mutation"
+   }
+  ],
+  "v5": [
+   {
+    "file": "print_tokens.c",
+    "line": 251,
+    "old": [
+     "                           token_ind=next_st=0;"
+    ],
+    "new": [
+     "                           /* missing code token_ind= */ next_st=0;"
+    ],
+    "label": "deleted_tokens",
+    "mull_exact": false,
+    "detail": "deleted: token_ind =",
+    "seeder_note": "missing code token_ind="
+   }
+  ],
+  "v6": [
+   {
+    "file": "tokens.h",
+    "line": 59,
+    "old": [
+     "                  -99, -1,  -72, -1,  -80, -82, -1,   53,  43, -1,"
+    ],
+    "new": [
+     "                   82, -1,  -72, -1,  -80, -82, -1,   53,  43, -1,"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "- 99 -> 82",
+    "seeder_note": ""
+   },
+   {
+    "file": "tokens.h",
+    "line": 70,
+    "old": [
+     "                 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,"
+    ],
+    "new": [
+     "                 17, 17, 17, 17, 17, 17, 17, 10, 17, 17,"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "17 -> 10",
+    "seeder_note": ""
+   },
+   {
+    "file": "tokens.h",
+    "line": 82,
+    "old": [
+     "                 17, 17, 17, -1, -1, 26, 26, 27, 26, 26,"
+    ],
+    "new": [
+     "                 17, 17, 17, -1, 11, 26, 26, 27, 26, 26,"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "- 1 -> 11",
+    "seeder_note": ""
+   },
+   {
+    "file": "tokens.h",
+    "line": 85,
+    "old": [
+     "                 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,"
+    ],
+    "new": [
+     "                 26, 26, 26, 26, 26, 26, 11, 26, 26, 26,"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "26 -> 11",
+    "seeder_note": ""
+   },
+   {
+    "file": "tokens.h",
+    "line": 119,
+    "old": [
+     "                 52, 52, 52, -1, -1, 26, 26, 26, 26, 26,"
+    ],
+    "new": [
+     "                 52, 52, 52, -1, 10, 26, 26, 26, 26, 26,"
+    ],
+    "label": "replace_multi",
+    "mull_exact": false,
+    "detail": "- 1 -> 10",
+    "seeder_note": ""
+   },
+   {
+    "file": "tokens.h",
+    "line": 122,
+    "old": [
+     "                 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,  "
+    ],
+    "new": [
+     "                 26, 26, 26, 26, 26, 26, 10, 26, 26, 26,  "
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "26 -> 10",
+    "seeder_note": ""
+   }
+  ],
+  "v7": [
+   {
+    "file": "print_tokens.c",
+    "line": 279,
+    "old": [
+     "\t\tif(token_ind >= 80) break; /* Added protection - hf */"
+    ],
+    "new": [
+     "\t\tif(token_ind >= 10) break; /* Added protection - hf */"
+    ],
+    "label": "constant",
+    "mull_exact": false,
+    "detail": "80 -> 10",
+    "seeder_note": "Added protection - hf"
+   }
+  ]
+ }
+}

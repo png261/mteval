@@ -1,0 +1,230 @@
+{
+ "n": 122,
+ "kind": {
+  "rel": {
+   "n": 14,
+   "detected": 11
+  },
+  "logic": {
+   "n": 4,
+   "detected": 3
+  },
+  "arith": {
+   "n": 5,
+   "detected": 2
+  },
+  "const": {
+   "n": 26,
+   "detected": 15
+  },
+  "operand": {
+   "n": 7,
+   "detected": 3
+  },
+  "offby1": {
+   "n": 7,
+   "detected": 3
+  },
+  "cond-": {
+   "n": 13,
+   "detected": 4
+  },
+  "cond+": {
+   "n": 4,
+   "detected": 3
+  },
+  "stmt-": {
+   "n": 12,
+   "detected": 5
+  },
+  "stmt+": {
+   "n": 4,
+   "detected": 4
+  },
+  "expr": {
+   "n": 15,
+   "detected": 10
+  },
+  "multi": {
+   "n": 11,
+   "detected": 6
+  }
+ },
+ "mull": {
+  "exact": {
+   "n": 15,
+   "detected": 13
+  },
+  "combo": {
+   "n": 1,
+   "detected": 1
+  },
+  "effect": {
+   "n": 2,
+   "detected": 1
+  },
+  "family": {
+   "n": 12,
+   "detected": 4
+  },
+  "none": {
+   "n": 92,
+   "detected": 50
+  }
+ },
+ "by_program": {
+  "tcas": {
+   "n": 41,
+   "detected": 38,
+   "mull": {
+    "exact": 8,
+    "none": 26,
+    "family": 5,
+    "combo": 1,
+    "effect": 1
+   },
+   "kind": {
+    "rel": 6,
+    "operand": 2,
+    "logic": 3,
+    "cond-": 4,
+    "const": 10,
+    "multi": 6,
+    "expr": 9,
+    "offby1": 1
+   }
+  },
+  "totinfo": {
+   "n": 23,
+   "detected": 11,
+   "mull": {
+    "none": 16,
+    "exact": 5,
+    "family": 2
+   },
+   "kind": {
+    "stmt-": 1,
+    "expr": 2,
+    "const": 9,
+    "arith": 5,
+    "rel": 4,
+    "operand": 1,
+    "cond-": 1
+   }
+  },
+  "replace": {
+   "n": 32,
+   "detected": 7,
+   "mull": {
+    "none": 27,
+    "exact": 1,
+    "family": 4
+   },
+   "kind": {
+    "offby1": 4,
+    "stmt-": 2,
+    "cond-": 7,
+    "operand": 2,
+    "rel": 3,
+    "multi": 3,
+    "expr": 2,
+    "const": 3,
+    "stmt+": 1,
+    "cond+": 4,
+    "logic": 1
+   }
+  },
+  "schedule": {
+   "n": 9,
+   "detected": 5,
+   "mull": {
+    "none": 9
+   },
+   "kind": {
+    "operand": 2,
+    "expr": 1,
+    "const": 1,
+    "offby1": 2,
+    "cond-": 1,
+    "stmt+": 1,
+    "stmt-": 1
+   }
+  },
+  "schedule2": {
+   "n": 10,
+   "detected": 5,
+   "mull": {
+    "none": 8,
+    "family": 1,
+    "exact": 1
+   },
+   "kind": {
+    "stmt-": 6,
+    "stmt+": 1,
+    "const": 1,
+    "rel": 1,
+    "expr": 1
+   }
+  },
+  "printtokens": {
+   "n": 7,
+   "detected": 3,
+   "mull": {
+    "none": 6,
+    "effect": 1
+   },
+   "kind": {
+    "multi": 2,
+    "stmt+": 1,
+    "stmt-": 2,
+    "const": 2
+   }
+  }
+ },
+ "kind_x_mull": {
+  "rel": {
+   "exact": 11,
+   "family": 3
+  },
+  "logic": {
+   "none": 4
+  },
+  "arith": {
+   "none": 3,
+   "exact": 1,
+   "family": 1
+  },
+  "const": {
+   "family": 8,
+   "none": 15,
+   "exact": 3
+  },
+  "operand": {
+   "none": 7
+  },
+  "offby1": {
+   "none": 7
+  },
+  "cond-": {
+   "none": 12,
+   "effect": 1
+  },
+  "cond+": {
+   "none": 4
+  },
+  "stmt-": {
+   "none": 11,
+   "effect": 1
+  },
+  "stmt+": {
+   "none": 4
+  },
+  "expr": {
+   "none": 15
+  },
+  "multi": {
+   "combo": 1,
+   "none": 10
+  }
+ }
+}

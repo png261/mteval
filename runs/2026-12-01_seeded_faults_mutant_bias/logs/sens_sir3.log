@@ -1,0 +1,14 @@
+  [totinfo] design cross: 500 suites scored (42s)
+  [totinfo] design mr:xie_mr1: 200 suites scored (58s)
+  [totinfo] design mr:xie_mr2: 200 suites scored (74s)
+  [totinfo] design mr:xie_mr3: 200 suites scored (91s)
+/home/intekcom/IT5440/mteval_bias_2026-12-01/scripts/gt_sensitivity.py:132: RuntimeWarning: Mean of empty slice
+  point = np.nanmean([tau(m, g) for m, g in values_by_part])
+[totinfo] done in 259s
+  [replace] design cross: 500 suites scored (43s)
+  [replace] design mr:xie_mr1: 200 suites scored (60s)
+  [replace] design mr:xie_mr2: 200 suites scored (77s)
+  [replace] design mr:xie_mr3: 200 suites scored (93s)
+/home/intekcom/IT5440/mteval_bias_2026-12-01/scripts/gt_sensitivity.py:132: RuntimeWarning: Mean of empty slice
+  point = np.nanmean([tau(m, g) for m, g in values_by_part])
+[replace] done in 253s

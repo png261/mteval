@@ -1,0 +1,243 @@
+{
+ "subject": "schedule",
+ "package_version": "1.1.1",
+ "mutants_meta": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+ "valid_pairs": 5551,
+ "mutants": 83,
+ "population": 83,
+ "operators": {
+  "cxx_assign_const": {
+   "n": 20,
+   "killed": 12,
+   "family": "constant"
+  },
+  "cxx_replace_scalar_call": {
+   "n": 13,
+   "killed": 9,
+   "family": "call"
+  },
+  "cxx_remove_void_call": {
+   "n": 12,
+   "killed": 8,
+   "family": "call"
+  },
+  "cxx_post_inc_to_post_dec": {
+   "n": 6,
+   "killed": 2,
+   "family": "increment"
+  },
+  "cxx_gt_to_ge": {
+   "n": 5,
+   "killed": 3,
+   "family": "boundary"
+  },
+  "cxx_gt_to_le": {
+   "n": 5,
+   "killed": 3,
+   "family": "relational"
+  },
+  "cxx_lt_to_ge": {
+   "n": 4,
+   "killed": 2,
+   "family": "relational"
+  },
+  "cxx_lt_to_le": {
+   "n": 4,
+   "killed": 2,
+   "family": "boundary"
+  },
+  "cxx_post_dec_to_post_inc": {
+   "n": 4,
+   "killed": 1,
+   "family": "increment"
+  },
+  "cxx_ge_to_gt": {
+   "n": 2,
+   "killed": 2,
+   "family": "boundary"
+  },
+  "cxx_ge_to_lt": {
+   "n": 2,
+   "killed": 1,
+   "family": "relational"
+  },
+  "cxx_le_to_gt": {
+   "n": 2,
+   "killed": 2,
+   "family": "relational"
+  },
+  "cxx_le_to_lt": {
+   "n": 2,
+   "killed": 1,
+   "family": "boundary"
+  },
+  "cxx_add_to_sub": {
+   "n": 1,
+   "killed": 1,
+   "family": "arithmetic"
+  },
+  "cxx_ne_to_eq": {
+   "n": 1,
+   "killed": 0,
+   "family": "relational"
+  }
+ },
+ "families": {
+  "call": {
+   "n": 25,
+   "killed": 17
+  },
+  "constant": {
+   "n": 20,
+   "killed": 12
+  },
+  "relational": {
+   "n": 14,
+   "killed": 8
+  },
+  "boundary": {
+   "n": 13,
+   "killed": 8
+  },
+  "increment": {
+   "n": 10,
+   "killed": 3
+  },
+  "arithmetic": {
+   "n": 1,
+   "killed": 1
+  }
+ },
+ "families_absent": [
+  "logical"
+ ],
+ "top2_operator_share": 0.39759036144578314,
+ "cxx_default": {
+  "flag_present": false,
+  "n": 34,
+  "killed": 19
+ },
+ "unreached": 0,
+ "reached_not_killed": 34,
+ "reached_not_killed_crash_only": 16,
+ "killed": 49,
+ "distinct_kill_sets": 41,
+ "mutants_in_duplicate_groups": 12,
+ "largest_duplicate_group": 4,
+ "minimal_sets": 22,
+ "minimal_mutants_share_of_killed": 0.4489795918367347,
+ "subsumed_share_of_killed": 0.5510204081632653,
+ "kill_cells": 18083,
+ "kill_cells_also_crash": 0,
+ "killed_only_through_crash_cells": 0,
+ "difficulty_killed": {
+  "p": {
+   "n": 49,
+   "min": 0.0001801477211313277,
+   "q25": 0.005404431633939831,
+   "median": 0.05170239596469105,
+   "q75": 0.09277607638263376,
+   "max": 0.2603134570347685,
+   "mean": 0.06648186206566936
+  },
+  "p_reached": {
+   "n": 49,
+   "min": 0.00018178512997636792,
+   "q25": 0.015269950918014906,
+   "median": 0.060117302052785926,
+   "q75": 0.10973790752184104,
+   "max": 0.29256934602146184,
+   "mean": 0.07842937959241794
+  },
+  "q25": {
+   "n": 49,
+   "min": 0.004503693034539902,
+   "q25": 0.12695811440792915,
+   "median": 0.7355565748138566,
+   "q75": 0.9128124133604838,
+   "max": 0.9994777190467079,
+   "mean": 0.5843423631255336
+  },
+  "q100": {
+   "n": 49,
+   "min": 0.018014772106743626,
+   "q25": 0.4212086228321703,
+   "median": 0.9952892741624597,
+   "q75": 0.9999461307733437,
+   "max": 0.9999999999999416,
+   "mean": 0.7486937414439646
+  }
+ },
+ "discriminating": {
+  "k25": {
+   "q_lt_0.05": 9,
+   "between": 30,
+   "q_gt_0.95": 10
+  },
+  "k100": {
+   "q_lt_0.05": 3,
+   "between": 17,
+   "q_gt_0.95": 29
+  }
+ },
+ "location": {
+  "lines_with_mutants": 56,
+  "max_mutants_on_one_line": 4,
+  "share_on_top10pct_lines": 0.2891566265060241,
+  "gini_over_lines": 0.26785714285714285
+ },
+ "seeded": {
+  "versions": 9,
+  "detected": 5,
+  "undetected": [
+   "v1",
+   "v5",
+   "v6",
+   "v9"
+  ],
+  "difficulty_detected": {
+   "p": {
+    "n": 5,
+    "min": 0.0003602954422626554,
+    "q25": 0.0014411817690506215,
+    "median": 0.0018014772113132769,
+    "q75": 0.02125743109349667,
+    "max": 0.08899297423887588,
+    "mean": 0.02277067195099982
+   },
+   "q25": {
+    "n": 5,
+    "min": 0.008987910624926432,
+    "q25": 0.03548873038109546,
+    "median": 0.04417015587259909,
+    "q75": 0.41628527592795295,
+    "max": 0.9032294419467574,
+    "mean": 0.28163230295066627
+   },
+   "q100": {
+    "n": 5,
+    "min": 0.03570819963293026,
+    "q25": 0.13543149026199108,
+    "median": 0.1663478302318,
+    "q75": 0.8856243661232691,
+    "max": 0.9999179912314187,
+    "mean": 0.44460597549628184
+   }
+  },
+  "discriminating_k25": {
+   "q_lt_0.05": 3,
+   "between": 2,
+   "q_gt_0.95": 0
+  },
+  "detected_share": 0.5555555555555556,
+  "mutant_killed_share": 0.5903614457831325,
+  "mannwhitney_p_killed_mutants_vs_detected_faults": {
+   "U": 177.5,
+   "p_value": 0.10370351636021626
+  },
+  "mannwhitney_q25_killed_mutants_vs_detected_faults": {
+   "U": 177.5,
+   "p_value": 0.10370351636021626
+  }
+ }
+}
