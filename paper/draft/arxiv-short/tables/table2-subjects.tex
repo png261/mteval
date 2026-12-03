@@ -1,0 +1,25 @@
+% Table — Hệ thống trong MTEval, theo thể loại và quy mô (Mục III-A). Gộp bảng phân loại + bảng thống kê để tiết kiệm chỗ.
+% Người phụ trách: Nhóm 1
+% Nguồn: code/experiments/outputs/table1_benchmark_census.md (sinh bởi run_paper_tables.py). Không nhập tay.
+% Hàng = 5 gói v1-preview, nhóm theo tầng quy mô rồi thể loại. Hệ thống dự kiến chỉ nêu trong dòng chú thích cuối bảng.
+% LOC: đo bằng cloc trên đúng phiên bản dùng (census đang ghi số làm tròn 150.000 / 250.000).
+\begin{table}[t]
+  \centering
+  \caption{Hệ thống trong \mteval{} theo quy mô và thể loại.}
+  \label{tab:subjects}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllrrrrr}
+    \toprule
+    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Killed \\
+    \midrule
+    Lớn  & SQLite    & DBMS (C)        & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+         & DuckDB    & DBMS (C++)      & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    \midrule
+    Nhỏ  & replace   & Xử lý chuỗi     & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+         & tot\_info & Số/thống kê     & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+         & tcas      & Logic điều khiển & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    \bottomrule
+    \multicolumn{8}{l}{\footnotesize Dự kiến mở rộng: grep (xử lý chuỗi, trung bình), Z3/CVC4 (SMT solver, lớn), TVM (trình biên dịch DL, lớn).}
+  \end{tabular}}
+\end{table}

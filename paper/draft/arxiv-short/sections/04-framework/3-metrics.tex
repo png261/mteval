@@ -1,0 +1,25 @@
+% 04-framework / 3-metrics
+% Người phụ trách: Nhóm 2
+\subsection{Đáp án và meta-metric}
+\label{sec:metrics}
+\begin{tomtat}
+\textbf{Mục tiêu:} định nghĩa đáp án và meta-metric dùng để chấm các cách đo.\\
+\textbf{Độ dài:} $\approx$ 0,25 trang, 3 đoạn.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- Đáp án:} mutation score theo MT (\texttt{MS\_mt\_rel}: trên mutant được chạy tới, kill không do crash); bản minimal mutant (\texttt{MS\_mt\_min}) để tránh mutant trùng lặp \cite{papadakis2016threats}.
+  \item \textit{Đ2 -- Meta-metric:} Kendall $\tau_b$ giữa điểm cách đo và mutation score trên các bộ test cùng $k$; $\Delta\tau = \tau_{\text{method}} - \tau_{\text{cov\_line}}$ với CI 95\% bằng paired bootstrap; partial Kendall (method $\mid$ \covline) để xem cách đo có thông tin \emph{thêm} ngoài độ phủ không.
+  \item \textit{Đ3 -- Suy luận:} gộp qua các hệ thống bằng random effects (DerSimonian--Laird), hiệu chỉnh Holm \cite{holm1979simple} cho nhiều so sánh, hướng dẫn thống kê \cite{arcuri2014hitchhiker}; đo thêm thời gian và bộ nhớ của từng cách đo; kiểm chứng cài đặt bằng ví dụ trong bài gốc (unit test).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/PROTOCOL.md} §2; meta-metric trong REGISTRY: \texttt{kendall\_tau}, \texttt{fixed\_size\_kendall}, \texttt{partial\_kendall}, \texttt{coeff\_of\_variation}; đáp án: \texttt{MS\_mt\_rel}, \texttt{MS\_mt\_min}.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item PROTOCOL.md §3 ("1.124 kill, 49 chương trình, 49 lỗi thật") mô tả Defect4MR, không phải v1-preview: không dùng cho mục này.
+  \item Chỉ nêu những meta-metric thật sự được báo cáo trong Mục V (bài 4 trang không đủ chỗ cho 9 meta-metric).
+\end{itemize}
+\textbf{Xong khi:} mỗi con số trong Mục V được định nghĩa ở đây.
+\end{tomtat}

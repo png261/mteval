@@ -1,0 +1,352 @@
+% Bibliography transcribed from paper_outline.pdf (reference list [1]–[51]).
+% Numbers in comments are the outline's numbering. Entries marked TODO are incomplete in the outline.
+
+% ---------- A. Criteria compared ----------
+% [1]
+@article{ba2026mc,
+  author  = {J. Ba and Y. Jiang and M. Rigger},
+  title   = {Metamorphic Coverage},
+  journal = {Proc. ACM Softw. Eng.},
+  volume  = {3}, number = {ISSTA}, pages = {ISSTA013}, year = {2026},
+  doi     = {10.1145/3832104}}
+% [2]
+@inproceedings{cao2013correlation,
+  author    = {Y. Cao and Z. Q. Zhou and T. Y. Chen},
+  title     = {On the Correlation between the Effectiveness of Metamorphic Relations and Dissimilarities of Test Case Executions},
+  booktitle = {Proc. QSIC}, pages = {153--162}, year = {2013},
+  doi       = {10.1109/QSIC.2013.43}}
+% [3]
+@inproceedings{asrafi2011testing,
+  author    = {M. Asrafi and H. Liu and F.-C. Kuo},
+  title     = {On Testing Effectiveness of Metamorphic Relations: A Case Study},
+  booktitle = {Proc. SSIRI}, pages = {147--156}, year = {2011},
+  doi       = {10.1109/SSIRI.2011.21}}
+% [4]
+@inproceedings{giramata2025fairness,
+  author    = {S. Giramata and M. Srinivasan and V. N. Gudivada and U. Kanewala},
+  title     = {Efficient Fairness Testing in Large Language Models: Prioritizing Metamorphic Relations for Bias Detection},
+  booktitle = {Proc. IEEE AITest}, pages = {191--200}, year = {2025},
+  doi       = {10.1109/AITest66680.2025.00031}}
+% [5]
+@inproceedings{liu2024mtcoverage,
+  author    = {Y. Liu and R. Li and H. Tao and Z. Zheng},
+  title     = {Test Adequacy Criteria for Metamorphic Testing},
+  booktitle = {Proc. QRS-C}, pages = {527--534}, year = {2024},
+  doi       = {10.1109/QRS-C63300.2024.00072}}
+% [6]
+@inproceedings{feldt2016diameter,
+  author    = {R. Feldt and S. Poulding and D. Clark and S. Yoo},
+  title     = {Test Set Diameter: Quantifying the Diversity of Sets of Test Cases},
+  booktitle = {Proc. ICST}, pages = {223--233}, year = {2016},
+  doi       = {10.1109/ICST.2016.33}}
+
+% ---------- B. Related work ----------
+% [7]
+@inproceedings{srinivasan2025aitest,
+  author    = {M. Srinivasan and U. Kanewala},
+  title     = {Prioritizing Metamorphic Relations via Execution Profile Dissimilarity for Improved Fault Detection},
+  booktitle = {Proc. IEEE AITest}, pages = {142--151}, year = {2025},
+  doi       = {10.1109/AITest66680.2025.00025}}
+% [8]
+@article{sun2022path,
+  author  = {C.-a. Sun and B. Liu and A. Fu and Y. Liu and H. Liu},
+  title   = {Path-directed Source Test Case Generation and Prioritization in Metamorphic Testing},
+  journal = {J. Syst. Softw.}, volume = {183}, pages = {111091}, year = {2022},
+  doi     = {10.1016/j.jss.2021.111091}}
+% [9]
+@inproceedings{manes2020ankou,
+  author    = {V. J. M. Man{\`e}s and S. Kim and S. K. Cha},
+  title     = {Ankou: Guiding Grey-box Fuzzing towards Combinatorial Difference},
+  booktitle = {Proc. ICSE}, pages = {1024--1036}, year = {2020},
+  doi       = {10.1145/3377811.3380421}}
+% [10]
+@inproceedings{nguyen2022bedivfuzz,
+  author    = {H. L. Nguyen and L. Grunske},
+  title     = {BeDivFuzz: Integrating Behavioral Diversity into Generator-based Fuzzing},
+  booktitle = {Proc. ICSE}, pages = {249--261}, year = {2022},
+  doi       = {10.1145/3510003.3510182}}
+% [11]
+@article{ying2025mrgsart,
+  author  = {Z. Ying and D. Towey and A. G. Bellotti and Z. Q. Zhou},
+  title   = {{MRGS-ART}: Metamorphic Relation and Group Selection Based on Adaptive Random Testing},
+  journal = {Softw. Test. Verif. Reliab.}, volume = {35}, number = {1}, pages = {e1908}, year = {2025},
+  doi     = {10.1002/stvr.1908}}
+% [12]
+@inproceedings{huang2022mrprio,
+  author    = {D. Huang and Y. Luo and M. Li},
+  title     = {Metamorphic Relations Prioritization and Selection Based on Test Adequacy Criteria},
+  booktitle = {Proc. IAECST}, pages = {503--508}, year = {2022},
+  doi       = {10.1109/IAECST57965.2022.10062094}}
+% [13]
+@article{mang2026argus,
+  author  = {Q. Mang and R. He and S. Zhong and X. Liu and H. Zhang and A. Cheung},
+  title   = {Automated Discovery of Test Oracles for Database Management Systems Using {LLMs}},
+  journal = {Proc. ACM Manag. Data}, volume = {4}, number = {3}, pages = {140}, year = {2026},
+  doi     = {10.1145/3802017}}
+% [14] (journal version: STVR 23(7):531–551, 2013, doi 10.1002/stvr.1497)
+@inproceedings{schuler2011checked,
+  author    = {D. Schuler and A. Zeller},
+  title     = {Assessing Oracle Quality with Checked Coverage},
+  booktitle = {Proc. ICST}, pages = {90--99}, year = {2011},
+  doi       = {10.1109/ICST.2011.32}}
+% [15]
+@inproceedings{petsios2017nezha,
+  author    = {T. Petsios and A. Tang and S. Stolfo and A. D. Keromytis and S. Jana},
+  title     = {{NEZHA}: Efficient Domain-Independent Differential Testing},
+  booktitle = {Proc. IEEE S\&P}, pages = {615--632}, year = {2017},
+  doi       = {10.1109/SP.2017.27}}
+% [16]
+@article{xu2024mrscout,
+  author  = {C. Xu and V. Terragni and H. Zhu and J. Wu and S.-C. Cheung},
+  title   = {{MR-Scout}: Automated Synthesis of Metamorphic Relations from Existing Test Cases},
+  journal = {ACM Trans. Softw. Eng. Methodol.}, volume = {33}, number = {6}, year = {2024},
+  doi     = {10.1145/3656340}}
+% [17]
+@misc{fu2024adequacy,
+  author = {A. Fu and C.-a. Sun and J. Zhang and H. Liu},
+  title  = {Test Adequacy for Metamorphic Testing: Criteria, Measurement, and Implication},
+  howpublished = {arXiv:2412.20692}, year = {2024}}
+% [18] TODO: full author names missing in outline
+@misc{li2026semantic,
+  author = {Li and Yang and Liu and Yan},
+  title  = {A Semantic Mutation Metric for Metamorphic Relation Adequacy in Scientific Computing Programs},
+  howpublished = {arXiv:2605.17437}, year = {2026}}
+
+% ---------- C. Empirical methodology ----------
+% [19]
+@inproceedings{inozemtseva2014coverage,
+  author    = {L. Inozemtseva and R. Holmes},
+  title     = {Coverage Is Not Strongly Correlated with Test Suite Effectiveness},
+  booktitle = {Proc. ICSE}, pages = {435--445}, year = {2014},
+  doi       = {10.1145/2568225.2568271}}
+% [20]
+@inproceedings{chen2020revisiting,
+  author    = {Y. T. Chen and R. Gopinath and A. Tadakamalla and M. D. Ernst and R. Holmes and G. Fraser and P. Ammann and R. Just},
+  title     = {Revisiting the Relationship between Fault Detection, Test Adequacy Criteria, and Test Set Size},
+  booktitle = {Proc. ASE}, pages = {237--249}, year = {2020},
+  doi       = {10.1145/3324884.3416667}}
+% [21]
+@inproceedings{zhang2019pseudo,
+  author    = {J. M. Zhang and L. Zhang and D. Hao and M. Wang and L. Zhang},
+  title     = {Do Pseudo Test Suites Lead to Inflated Correlation in Measuring Test Effectiveness?},
+  booktitle = {Proc. ICST}, pages = {252--263}, year = {2019},
+  doi       = {10.1109/ICST.2019.00033}}
+% [22]
+@article{zhao2026llmtests,
+  author  = {J. Zhao and S. Zhou and E. Cohen},
+  title   = {Do Coverage and Mutation Scores of {LLM}-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)},
+  journal = {Proc. ACM Softw. Eng.}, volume = {3}, number = {ISSTA}, pages = {30--53}, year = {2026},
+  note    = {Art. ISSTA002}, doi = {10.1145/3832093}}
+% [23]
+@inproceedings{harelcanada2020neuron,
+  author    = {F. Harel-Canada and L. Wang and M. A. Gulzar and Q. Gu and M. Kim},
+  title     = {Is Neuron Coverage a Meaningful Measure for Testing Deep Neural Networks?},
+  booktitle = {Proc. ESEC/FSE}, pages = {851--862}, year = {2020},
+  doi       = {10.1145/3368089.3409754}}
+% [24]
+@inproceedings{just2014mutants,
+  author    = {R. Just and D. Jalali and L. Inozemtseva and M. D. Ernst and R. Holmes and G. Fraser},
+  title     = {Are Mutants a Valid Substitute for Real Faults in Software Testing?},
+  booktitle = {Proc. FSE}, pages = {654--665}, year = {2014},
+  doi       = {10.1145/2635868.2635929}}
+% [25]
+@inproceedings{papadakis2018mutation,
+  author    = {M. Papadakis and D. Shin and S. Yoo and D.-H. Bae},
+  title     = {Are Mutation Scores Correlated with Real Fault Detection?},
+  booktitle = {Proc. ICSE}, pages = {537--548}, year = {2018},
+  doi       = {10.1145/3180155.3180183}}
+% [26]
+@inproceedings{papadakis2016threats,
+  author    = {M. Papadakis and C. Henard and M. Harman and Y. Jia and Y. Le Traon},
+  title     = {Threats to the Validity of Mutation-Based Test Assessment},
+  booktitle = {Proc. ISSTA}, pages = {354--365}, year = {2016},
+  doi       = {10.1145/2931037.2931040}}
+% [27]
+@inproceedings{papadakis2015tce,
+  author    = {M. Papadakis and Y. Jia and M. Harman and Y. Le Traon},
+  title     = {Trivial Compiler Equivalence: A Large Scale Empirical Study of a Simple, Fast and Effective Equivalent Mutant Detection Technique},
+  booktitle = {Proc. ICSE}, pages = {936--946}, year = {2015},
+  doi       = {10.1109/ICSE.2015.103}}
+% [28]
+@inproceedings{gay2023operators,
+  author    = {G. Gay and A. Salahirad},
+  title     = {How Closely Are Common Mutation Operators Coupled to Real Faults?},
+  booktitle = {Proc. ICST}, pages = {129--140}, year = {2023},
+  doi       = {10.1109/ICST57152.2023.00021}}
+% [29]
+@inproceedings{kushigian2024equivalent,
+  author    = {B. Kushigian and S. J. Kaufman and R. Featherman and H. Potter and A. Madadi and R. Just},
+  title     = {Equivalent Mutants in the Wild: Identifying and Efficiently Suppressing Equivalent Mutants for {Java} Programs},
+  booktitle = {Proc. ISSTA}, pages = {654--665}, year = {2024},
+  doi       = {10.1145/3650212.3680310}}
+% [30]
+@inproceedings{du2024ripples,
+  author    = {H. Du and V. K. Palepu and J. A. Jones},
+  title     = {Ripples of a Mutation: An Empirical Study of Propagation Effects in Mutation Testing},
+  booktitle = {Proc. ICSE}, pages = {1--13}, year = {2024},
+  doi       = {10.1145/3597503.3639179}}
+% [31]
+@article{voas1992pie,
+  author  = {J. M. Voas},
+  title   = {{PIE}: A Dynamic Failure-Based Technique},
+  journal = {IEEE Trans. Softw. Eng.}, volume = {18}, number = {8}, pages = {717--727}, year = {1992},
+  doi     = {10.1109/32.153381}}
+% [32]
+@article{li2017oracle,
+  author  = {N. Li and J. Offutt},
+  title   = {Test Oracle Strategies for Model-Based Testing},
+  journal = {IEEE Trans. Softw. Eng.}, volume = {43}, number = {4}, pages = {372--395}, year = {2017},
+  doi     = {10.1109/TSE.2016.2597136}}
+% [33]
+@article{arcuri2014hitchhiker,
+  author  = {A. Arcuri and L. Briand},
+  title   = {A Hitchhiker's Guide to Statistical Tests for Assessing Randomized Algorithms in Software Engineering},
+  journal = {Softw. Test. Verif. Reliab.}, volume = {24}, number = {3}, pages = {219--250}, year = {2014},
+  doi     = {10.1002/stvr.1486}}
+% [34] TODO: full author list ("và cộng sự" in outline)
+@book{wohlin2024experimentation,
+  author    = {C. Wohlin and others},
+  title     = {Experimentation in Software Engineering},
+  edition   = {2nd}, publisher = {Springer}, year = {2024},
+  doi       = {10.1007/978-3-662-69306-3}}
+
+% ---------- D. Datasets and benchmarks ----------
+% [35]
+@inproceedings{zhang2025llmmr,
+  author    = {J. Zhang and C.-a. Sun and H. Liu and S. Dong},
+  title     = {Can Large Language Models Discover Metamorphic Relations? {A} Large-Scale Empirical Study},
+  booktitle = {Proc. SANER}, pages = {24--35}, year = {2025},
+  doi       = {10.1109/SANER64311.2025.00011}}
+% [36]
+@inproceedings{bohme2014corebench,
+  author    = {M. B{\"o}hme and A. Roychoudhury},
+  title     = {{CoREBench}: Studying Complexity of Regression Errors},
+  booktitle = {Proc. ISSTA}, pages = {105--115}, year = {2014},
+  doi       = {10.1145/2610384.2628058}}
+% [37]
+@inproceedings{just2014defects4j,
+  author    = {R. Just and D. Jalali and M. D. Ernst},
+  title     = {{Defects4J}: A Database of Existing Faults to Enable Controlled Testing Studies for {Java} Programs},
+  booktitle = {Proc. ISSTA (Tool Demo)}, pages = {437--440}, year = {2014},
+  doi       = {10.1145/2610384.2628055}}
+% [38]
+@inproceedings{pham2025rcaeval,
+  author    = {L. Pham and H. Zhang and H. Ha and F. Salim and X. Zhang},
+  title     = {{RCAEval}: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data},
+  booktitle = {Companion Proc. ACM Web Conf. (WWW '25)}, pages = {777--780}, year = {2025},
+  doi       = {10.1145/3701716.3715290}}
+
+% ---------- E. Additional references ----------
+% [39]
+@article{xie2024mut,
+  author  = {X. Xie and Z. Li and J. Chen and Y. Zhang and X. Wang and P. K. Kudjo},
+  title   = {{MUT} Model: A Metric for Characterizing Metamorphic Relations Diversity},
+  journal = {Softw. Qual. J.}, volume = {32}, number = {4}, pages = {1413--1455}, year = {2024},
+  doi     = {10.1007/s11219-024-09689-x}}
+% [40]
+@phdthesis{srinivasan2022thesis,
+  author = {M. Srinivasan},
+  title  = {Automated Techniques for Prioritization of Metamorphic Relations for Effective Metamorphic Testing},
+  school = {Montana State University}, year = {2022},
+  url    = {https://scholarworks.montana.edu/handle/1/17406}}
+% [41] TODO: title missing in outline
+@article{srinivasan2024electronics,
+  author  = {M. Srinivasan and U. Kanewala},
+  title   = {TODO},
+  journal = {Electronics}, volume = {13}, number = {17}, pages = {3380}, year = {2024},
+  doi     = {10.3390/electronics13173380}}
+% [42]
+@article{sun2026cpmt,
+  author  = {C. Sun and S. Liu and A. Fu and J. Zhang},
+  title   = {{CPMT}: A Collaborative Metamorphic Relations and Test Cases Prioritization Approach for Metamorphic Testing},
+  journal = {Inf. Softw. Technol.}, volume = {190}, pages = {107975}, year = {2026},
+  doi     = {10.1016/j.infsof.2025.107975}}
+% [43]
+@article{li2026same,
+  author  = {Z. Li and J. Chen and X. Xie and T. Y. Chen and S. Cai},
+  title   = {{SAME}: A Similarity Analysis Method for Evaluating Metamorphic Relations in Testing {AI} Systems},
+  journal = {Inf. Softw. Technol.}, volume = {194}, pages = {108069}, year = {2026},
+  doi     = {10.1016/j.infsof.2026.108069}}
+% [44]
+@article{elgendy2025diversity,
+  author  = {I. T. Elgendy and R. M. Hierons and P. McMinn},
+  title   = {A Systematic Mapping Study of the Metrics, Uses and Subjects of Diversity-Based Testing Techniques},
+  journal = {Softw. Test. Verif. Reliab.}, volume = {35}, number = {2}, pages = {e1914}, year = {2025},
+  doi     = {10.1002/stvr.1914}}
+% [45]
+@article{li2025mrgen,
+  author  = {R. Li and H. Liu and P.-L. Poon and D. Towey and C.-A. Sun and Z. Zheng and Z. Q. Zhou and T. Y. Chen},
+  title   = {Metamorphic Relation Generation: State of the Art and Research Directions},
+  journal = {ACM Trans. Softw. Eng. Methodol.}, volume = {34}, number = {5}, pages = {1--25}, year = {2025},
+  doi     = {10.1145/3708521}}
+% [46]
+@mastersthesis{asrafi2012thesis,
+  author = {M. Asrafi},
+  title  = {On Testing Effectiveness of Metamorphic Relations},
+  school = {Swinburne University of Technology}, type = {Master's thesis (research)}, year = {2012},
+  doi    = {10.25916/sut.26257475}}
+% [47]
+@article{holm1979simple,
+  author  = {S. Holm},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scand. J. Statist.}, volume = {6}, number = {2}, pages = {65--70}, year = {1979}}
+% [48]
+@inproceedings{pearson2017fl,
+  author    = {S. Pearson and J. Campos and R. Just and G. Fraser and R. Abreu and M. D. Ernst and D. Pang and B. Keller},
+  title     = {Evaluating and Improving Fault Localization},
+  booktitle = {Proc. ICSE}, pages = {609--620}, year = {2017},
+  doi       = {10.1109/ICSE.2017.62}}
+% [49]
+@article{chekam2020selecting,
+  author  = {T. {Titcheu Chekam} and M. Papadakis and T. F. Bissyand{\'e} and Y. {Le Traon} and K. Sen},
+  title   = {Selecting Fault Revealing Mutants},
+  journal = {Empir. Softw. Eng.}, volume = {25}, number = {1}, pages = {434--487}, year = {2020},
+  doi     = {10.1007/s10664-019-09778-7}}
+% [50] Existing MT artifacts (split into one entry each)
+@misc{srinivasan2024artifact,
+  author = {M. Srinivasan}, title = {Artifact (Zenodo)}, year = {2024},
+  doi    = {10.5281/zenodo.10936377}}
+@misc{li2026artifact,
+  author = {M. Li and others}, title = {Artifact (Zenodo)}, year = {2026},
+  doi    = {10.5281/zenodo.20250665}}
+% TODO: outline DOI 21203937 vs code/README.md DOI 21203424 — check which is correct
+@misc{defect4mr2026artifact,
+  key    = {Defect4MR},
+  title  = {{Defect4MR} v1.0.1}, howpublished = {Zenodo}, year = {2026},
+  doi    = {10.5281/zenodo.21203937}}
+@misc{mtregression2023artifact,
+  key    = {Metamorphic},
+  title  = {Metamorphic Testing Meets Regression Testing (artifact)}, howpublished = {Zenodo}, year = {2023},
+  doi    = {10.5281/zenodo.7601725}}
+@misc{ba2026mcartifact,
+  author = {J. Ba and Y. Jiang and M. Rigger},
+  title  = {Metamorphic Coverage artifact},
+  howpublished = {\url{https://github.com/nus-test/metamorphic_coverage}, commit 5d52863}, year = {2026}}
+% [51]
+@book{ammann2016intro,
+  author    = {P. Ammann and J. Offutt},
+  title     = {Introduction to Software Testing},
+  edition   = {2nd}, publisher = {Cambridge University Press}, year = {2016},
+  doi       = {10.1017/9781316771273}}
+
+% ---------- Added for §I–II (checked against PDFs in references/) ----------
+@techreport{chen1998metamorphic,
+  author      = {T. Y. Chen and S. C. Cheung and S. M. Yiu},
+  title       = {Metamorphic Testing: A New Approach for Generating Next Test Cases},
+  institution = {Department of Computer Science, The Hong Kong University of Science and Technology},
+  number      = {HKUST-CS98-01}, year = {1998}}
+@inproceedings{rigger2020norec,
+  author    = {M. Rigger and Z. Su},
+  title     = {Detecting Optimization Bugs in Database Engines via Non-Optimizing Reference Engine Construction},
+  booktitle = {Proc. ESEC/FSE}, year = {2020},
+  doi       = {10.1145/3368089.3409710}}
+% TODO: the PDF in references/ is a preprint without volume/article/DOI; add them from the publisher page.
+@article{rigger2020tlp,
+  author  = {M. Rigger and Z. Su},
+  title   = {Finding Bugs in Database Systems via Query Partitioning},
+  journal = {Proc. ACM Program. Lang. (OOPSLA)}, year = {2020}}
+% Checked against references/Denisov_Mull_ICSTW2018.pdf (arXiv:1908.01540); TODO: pages/DOI from the ICSTW proceedings.
+@inproceedings{denisov2018mull,
+  author    = {A. Denisov and S. Pankevich},
+  title     = {Mull It Over: Mutation Testing Based on {LLVM}},
+  booktitle = {Proc. ICSTW}, year = {2018}}

@@ -1,0 +1,17 @@
+% 02-background / 1-adequacy
+% Người phụ trách: TODO
+% Đã đối chiếu PDF: Chen 1998, Inozemtseva 2014, Fu 2024. Theo đề cương: Chen 2020, Srinivasan 2022, Xie 2024, Sun 2026, Li 2026, Elgendy 2025, Li 2025.
+\subsection{Độ đủ của bộ test trong kiểm thử biến hình}
+\label{sec:bg-adequacy}
+
+Xét chương trình $P$ và một MR $R$.
+Một \emph{cặp test} $t = (t_a, t_b)$ gồm input nguồn $t_a$ và input follow-up $t_b$ được sinh từ $t_a$ theo $R$; cặp test \emph{phát hiện lỗi} khi kết quả $P(t_a)$ và $P(t_b)$ vi phạm $R$~\cite{chen1998metamorphic}.
+Một bộ test MT $T$ là một tập cặp test, có thể thuộc một hay nhiều MR.
+Một \emph{tiêu chí đủ} $C$ gán cho mỗi bộ test một điểm $C(T)$; tiêu chí được xem là hợp lệ nếu bộ test có điểm cao hơn thường phát hiện được nhiều lỗi hơn.
+
+Cách chuẩn để kiểm định tính hợp lệ là lấy mẫu nhiều bộ test, rồi đo tương quan giữa $C(T)$ và khả năng phát hiện lỗi, thường tính bằng mutation score.
+Vì cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, phép đo phải được thực hiện trên các bộ test \emph{cùng kích thước}; nếu không, tương quan quan sát được chủ yếu phản ánh kích thước bộ test~\cite{inozemtseva2014coverage,chen2020revisiting}.
+
+Gần nhất với chúng tôi, Fu và cộng sự~\cite{fu2024adequacy} đề xuất tiêu chí độ đủ cho MT dựa trên các tính chất cần thiết của chương trình và kiểm chứng trên bảy chương trình; Srinivasan~\cite{srinivasan2022thesis} so sánh năm tiêu chí xếp thứ tự MR trên chương trình học máy nhưng không đánh giá khả năng dự đoán lỗi của bộ test.
+Các công trình khác đề xuất hoặc tổng quan tiêu chí~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen} nhưng không so sánh thực nghiệm chúng với nhau.
+Theo hiểu biết của chúng tôi, chưa có công trình nào so sánh nhiều tiêu chí MT trên cùng dữ liệu ở mức từng cặp test với kích thước bộ test được kiểm soát.

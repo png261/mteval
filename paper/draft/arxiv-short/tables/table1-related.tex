@@ -1,0 +1,30 @@
+% Table I — Đối chiếu MTEval với công trình trước (Mục I).
+% Người phụ trách: TODO
+% Đã đối chiếu PDF trong references/:
+%   Inozemtseva 2014: kiểm thử thường (Java); statement, decision, modified condition coverage; 5 hệ thống tới 724k LOC;
+%                     kiểm soát kích thước bộ test; dữ liệu đầy đủ công bố online.
+%   Fu 2024: MT; tiêu chí đề xuất + 5 tiêu chí độ phủ; 7 chương trình (PHONE, BAGGAGE, EXPENSE, MEAL, print_tokens,
+%            print_tokens2, grep), 101–10.068 LOC; không tìm thấy artifact (REGISTRY: "no original code found").
+%   Ba 2026: MT; MC vs line coverage vs mutation score; SQLite, DuckDB, TVM, Z3, CVC4; bộ test cố định 100 input chỉ dùng
+%            khi đo độ nhạy (CV); artifact trên GitHub. "Không có dữ liệu từng cặp" theo đề cương: kiểm tra lại artifact.
+% Cao 2013, Srinivasan 2025: chưa có PDF trong references/ → để TODO.
+\begin{table*}[t]
+  \centering
+  \caption{So sánh \mteval{} với các nghiên cứu trước ($\checkmark$: có; $\times$: không; “một phần”: chỉ ở một phần thực nghiệm).}
+  \label{tab:related}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    Công trình & Đối tượng MT & Số cách đo so sánh & Quy mô hệ thống & Dữ liệu từng cặp & Kiểm soát kích thước & Công bố dữ liệu \\
+    \midrule
+    Inozemtseva \& Holmes 2014 \cite{inozemtseva2014coverage} & $\times$ & 3 độ phủ & 5 hệ thống Java, $\le$724k LOC & -- & $\checkmark$ & $\checkmark$ \\
+    Cao et al.\ 2013 \cite{cao2013correlation}                 & $\checkmark$ & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    Fu et al.\ 2024 \cite{fu2024adequacy}                      & $\checkmark$ & đề xuất + 5 độ phủ & 7 chương trình, 101--10.068 LOC & $\times$ & \TODO{} & $\times$ \\
+    Srinivasan \& Kanewala 2025 \cite{srinivasan2025aitest}    & $\checkmark$ & \TODO{} & \TODO{} & \TODO{} & \TODO{} & \TODO{} \\
+    Ba et al.\ 2026 \cite{ba2026mc}                            & $\checkmark$ & 3 (MC, line cov., MS) & 5 hệ thống (DBMS, SMT, compiler) & $\times$ & một phần & $\checkmark$ \\
+    \midrule
+    \mteval{} (bài này)                                        & $\checkmark$ & 7 (+3 baseline) & 5 hệ thống, 173 -- \TODO{$\sim$250k} LOC & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}

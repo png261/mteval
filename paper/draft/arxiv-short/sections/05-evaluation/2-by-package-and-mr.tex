@@ -1,0 +1,32 @@
+% 05-evaluation / 2-by-package-and-mr — so sánh chi tiết theo gói và số MR trong bộ test
+% Người phụ trách: Nhóm 2
+\subsection{So sánh theo từng gói và số MR trong bộ test}
+\label{sec:rq2}
+\begin{tomtat}
+\textbf{Mục tiêu:} xem thứ hạng các cách đo thay đổi thế nào khi bộ test chỉ chứa 1 MR, 2 MR, \ldots, tất cả MR, trên \emph{từng} gói riêng biệt.\\
+\textbf{Độ dài:} $\approx$ 0,35 trang: 2 đoạn + Hình~\ref{fig:rq2} (small multiples, rộng 2 cột nếu cần).
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Thiết kế (2--3 câu):} với mỗi gói $s$ và mỗi $m \in \{1,\ldots,M_s\}$: liệt kê mọi tổ hợp $m$ MR ($\binom{M_s}{m}$: DBMS 6, 15, 20, 15, 6, 1; SIR 3, 3, 1); với mỗi tổ hợp lấy $N$ bộ test kích thước $k$ chỉ gồm cặp thuộc các MR đó; tính $\tau_b$ cho từng cách đo trên các bộ test đó, rồi lấy trung vị (kèm khoảng tứ phân vị) qua các tổ hợp.
+  \item \textit{Hình~\ref{fig:rq2}:} mỗi ô nhỏ là một gói, xếp theo thể loại rồi quy mô (Bảng~\ref{tab:subjects}): SQLite, DuckDB | replace | tot\_info | tcas; trục x = $m$, trục y = $\tau_b$; mỗi đường là một cách đo, tô màu theo 5 nhóm; baseline \covline{} nét đứt.
+  \item \textit{Nhận xét theo $m$:} cách đo nào mạnh khi $m=1$ (trong một MR) nhưng yếu khi trộn MR, và ngược lại; MTcoverage chỉ có giá trị khi $m \ge 2$; cách đo vi sai (MC, CMD) có ổn định theo $m$ không.
+  \item \textit{Nhận xét theo gói:} khác biệt DBMS (6 MR, hệ thống lớn) và SIR (3 MR, hệ thống nhỏ); tcas có 91\% cặp có độ phủ hai bên giống nhau (cảnh báo C5) $\Rightarrow$ dự kiến các cách đo vi sai yếu ở đây.
+  \item \textit{Phụ lục/tài liệu bổ sung:} bảng đầy đủ gói $\times$ $m$ $\times$ cách đo (không đưa vào bài 4 trang).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item nhãn MR của từng cặp: \texttt{pairs.json} (trường MR) / telemetry \texttt{mr\_ids}; số MR: \texttt{Subject.num\_mrs} trong \texttt{mteval/core/subject.py}.
+  \item meta-metric: \texttt{fixed\_size\_kendall}, \texttt{kendall\_tau} trong REGISTRY.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item \textbf{Chưa có code:} framework chưa có bộ lấy mẫu "bộ test từ đúng $m$ MR" (không tìm thấy Dirichlet hay tổ hợp MR trong \texttt{mteval/} và \texttt{experiments/}, dù PROTOCOL.md có nhắc). Cần cài trước khi viết mục này.
+  \item Chọn cách chia cặp giữa $m$ MR: đều nhau ($k/m$ mỗi MR) hay theo Dirichlet$(\alpha=1)$. Đều nhau dễ giải thích hơn; ghi lựa chọn vào Mục~\ref{sec:sampling}.
+  \item MR có ít cặp hợp lệ có thể không đủ cho $k$ lớn: kiểm tra số cặp mỗi MR trước, báo cáo tổ hợp bị bỏ.
+  \item Nhiều phép so sánh (5 gói $\times$ tối đa 6 mức $m$ $\times$ 10 cách đo): hiệu chỉnh Holm trong mỗi gói.
+  \item Với $m = M_s$ chỉ có 1 tổ hợp: khoảng tứ phân vị khi đó lấy qua các bộ test, không qua tổ hợp.
+\end{itemize}
+\textbf{Xong khi:} Hình 3 sinh từ script; mỗi nhận xét chỉ ra được ô/đường tương ứng trên hình.
+\end{tomtat}
+\input{figures/fig3-rq2-trend}

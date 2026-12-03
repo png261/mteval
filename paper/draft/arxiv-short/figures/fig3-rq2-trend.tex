@@ -1,0 +1,13 @@
+% Hình fig3-rq2-trend — thay khung TODO bằng \includegraphics khi có figures/fig3-rq2-trend.pdf
+% Người phụ trách: Nhóm 2
+% Nội dung: small multiples, 5 ô xếp theo thể loại rồi quy mô (SQLite, DuckDB | replace | tot_info | tcas).
+%   Mỗi ô: trục x = số MR trong bộ test m (1..6 cho DBMS, 1..3 cho SIR); trục y = Kendall τ_b (trung vị qua các tổ hợp MR, dải = IQR);
+%   mỗi đường = một cách đo, màu theo 5 nhóm; cov_line nét đứt; Random ≈ 0 làm đường nền.
+% Sinh bằng script trong code/experiments/ (matplotlib → PDF), không vẽ tay. Nên dùng figure* (rộng 2 cột).
+\begin{figure*}[t]
+  \centering
+  % \includegraphics[width=\textwidth]{figures/fig3-rq2-trend.pdf}
+  \fbox{\parbox[c][3cm][c]{0.9\textwidth}{\centering\TODO{figures/fig3-rq2-trend.pdf: 5 ô (gói) $\times$ trục x = số MR $m$}}}
+  \caption{Kendall $\tau_b$ của từng cách đo theo số MR trong bộ test ($m$), trên từng gói. Đường: trung vị qua các tổ hợp MR; dải: khoảng tứ phân vị.}
+  \label{fig:rq2}
+\end{figure*}

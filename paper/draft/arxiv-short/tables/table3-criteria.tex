@@ -1,0 +1,21 @@
+% Table 3 — 5 nhóm / 7 cách đo (đề cương §2.2). Cột "Kết luận bài gốc" tóm tắt từ đề cương;
+% đối chiếu lại với PDF trong references/ trước khi nộp.
+\begin{table*}[t]
+  \centering
+  \caption{Các tiêu chí đủ được đánh giá trong \mteval.}
+  \label{tab:criteria}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright}p{2.1cm} >{\raggedright}p{2.6cm} >{\raggedright}p{4.2cm} l >{\raggedright\arraybackslash}X}
+    \toprule
+    Nhóm & Cách đo & Đo cái gì & Nguồn & Kết luận của bài gốc \\
+    \midrule
+    1. Truyền thống & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{asrafi2011testing} & \TODO{tóm tắt} \\
+    2. Độ phủ vi sai & MC (\textit{mc\_*}) & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & \TODO{tóm tắt} \\
+                     & Khoảng cách CMD & Khác biệt từng cặp (dòng, nhánh), lấy trung bình & \cite{cao2013correlation} & \TODO{tóm tắt} \\
+    3. Tần suất thực thi & \textit{mc\_hit} & Dòng cả hai cùng chạy nhưng hit count (bucket $\log_2$) khác & \cite{cao2013correlation,manes2020ankou} & \TODO{tóm tắt} \\
+    4. Gắn với MR & MTcoverage & Trung bình nhân coverage của từng MR & \cite{liu2024mtcoverage} & \TODO{tóm tắt} \\
+    5. Đa dạng input & Đa dạng text trong cặp & Tổng các độ đo đa dạng giữa input nguồn và follow-up & \cite{giramata2025fairness} & \TODO{tóm tắt} \\
+                     & Test Set Diameter & Đa dạng input của cả bộ test & \cite{feldt2016diameter} & \TODO{tóm tắt} \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}

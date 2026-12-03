@@ -1,0 +1,19 @@
+% 05-evaluation / 0-setup — thiết lập thực nghiệm (không có tiêu đề tiểu mục, giống RCAEval)
+% Người phụ trách: Nhóm 2
+\begin{tomtat}
+\textbf{Mục tiêu:} trong một đoạn, nêu chạy gì, trên dữ liệu nào, chấm bằng gì (như đoạn đầu Mục 5 của RCAEval).\\
+\textbf{Độ dài:} 4--5 câu, không bảng.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item 7 cách đo + 3 baseline (Random, \covline, \covbranch) trên cả 5 gói.
+  \item Bộ test: kích thước $k$ cố định, ghép từ $m$ MR với $m = 1, \ldots, M_s$ ($M_s$ = số MR của gói $s$: 6 cho DBMS, 3 cho SIR); chi tiết ở Mục~\ref{sec:sampling}.
+  \item Chấm: Kendall $\tau_b$ giữa điểm cách đo và \texttt{MS\_mt\_rel}; $\Delta\tau$ so với \covline{} (CI 95\%, Holm).
+  \item Câu báo trước: Bảng~\ref{tab:rq1} cho kết quả gộp, Hình~\ref{fig:rq2} cho kết quả chi tiết theo gói và số MR.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/PROTOCOL.md}; script chạy: \TODO{tên script sau khi cài bộ lấy mẫu theo $m$}.
+\end{itemize}
+\textbf{Xong khi:} người đọc biết đủ cấu hình để chạy lại.
+\end{tomtat}

@@ -1,0 +1,101 @@
+% =====================================================================
+% MTEval — arXiv short paper (tiếng Việt)
+% Mẫu tham khảo: RCAEval (Pham et al., WWW'25 Companion, arXiv:2412.17015),
+%   bài benchmark ngắn 4 trang: Abstract → 1 Intro → 2 Background & Related
+%   Work → 3 Datasets → 4 Evaluation Framework → 5 Experiments → 6 Conclusion.
+% Đề cương: paper_outline.pdf (nhóm KHMT-05, đề tài KH-01).
+% Template: IEEEtran conference (ICST/ICSE/QRS/AITest). Biên dịch: pdflatex + bibtex. Xem README.md.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% ---------- Tiếng Việt (pdfLaTeX, gói vntex có sẵn trên arXiv/TeX Live) ----------
+\usepackage{iftex}
+\ifPDFTeX                      % pdfLaTeX (arXiv): mã hoá T5 của vntex
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{mathptmx}        % Times; vntex cung cấp T5 cho Times
+\else                          % XeLaTeX/LuaLaTeX/Tectonic: font Unicode
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+    NFSSFamily=ptm]               % IEEEtran gọi họ font ptm (Times)
+\fi
+\usepackage[vietnamese]{babel}
+
+% ---------- Trình bày (lề và cột do IEEEtran quy định) ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{comment}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\crefname{section}{Mục}{Mục}
+\crefname{table}{Bảng}{Bảng}
+\crefname{figure}{Hình}{Hình}
+
+% ---------- Ghi chú khi soạn thảo ----------
+% \shownotestrue: hiện khung "Nội dung cần trình bày" và các TODO.
+% Đặt \shownotesfalse trước khi nộp arXiv.
+\newif\ifshownotes
+\shownotestrue
+\ifshownotes
+  \newenvironment{tomtat}%
+    {\begin{quote}\small\color{gray!60!black}\textbf{[Nội dung cần trình bày]}\par}%
+    {\end{quote}}
+  \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+  \newcommand{\phutrach}[1]{\par\noindent\colorbox{blue!8}{\small\textbf{Phụ trách:} #1}\par\smallskip}
+\else
+  \excludecomment{tomtat}
+  \newcommand{\TODO}[1]{}
+  \newcommand{\phutrach}[1]{}
+\fi
+
+% ---------- Ký hiệu dùng chung ----------
+\newcommand{\mteval}{\textsc{MTEval}}
+\newcommand{\covline}{\textit{cov\_line}}
+\newcommand{\covbranch}{\textit{cov\_branch}}
+\newcommand{\mc}{\textit{MC}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+
+% ---------- Tiêu đề ----------
+% Tiêu đề theo mẫu RCAEval ("<Tên>: A Benchmark for <bài toán> of <hệ thống> with <dữ liệu>"),
+% khớp với dữ liệu hiện có (v1-preview: DBMS + SIR, coverage từng cặp, kill matrix).
+% Tiếng Anh: MTEval: A Benchmark for Evaluating Metamorphic Testing Adequacy Criteria
+%            with Pair-Level Coverage and Mutation Data
+% Tiêu đề cũ (đề cương): MTEval: A Multi-Scale Benchmark and Empirical Evaluation of
+%            Test Adequacy Criteria for Metamorphic Testing
+\title{\mteval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình
+       với dữ liệu độ phủ và đột biến ở mức cặp test}
+
+% Thầy hướng dẫn (tác giả cuối): PGS.TS. Huỳnh Quyết Thắng, Trường CNTT&TT (SoICT), HUST,
+% https://soict.hust.edu.vn/psg-ts-huynh-quyet-thang.html. Bài báo không ghi học hàm trong dòng tác giả.
+\author{%
+  \IEEEauthorblockN{Nguyễn Hữu Phương\textsuperscript{1,*}, Nguyễn Khánh Chi\textsuperscript{1},
+                    Dương Minh Đức\textsuperscript{1}, Vũ Thị Hạnh Trang\textsuperscript{1},\\
+                    Nguyễn Đình Quang Anh\textsuperscript{1}, Nguyễn Đức Huy\textsuperscript{1},
+                    Nguyễn Nho Quốc Việt\textsuperscript{1}, Huỳnh Quyết Thắng\textsuperscript{2,*}}
+  \IEEEauthorblockA{\textsuperscript{1}Đại học Bách khoa Hà Nội (HUST), Hà Nội, Việt Nam\\
+                    \textsuperscript{2}Trường Công nghệ Thông tin và Truyền thông, Đại học Bách khoa Hà Nội, Hà Nội, Việt Nam\\
+                    \textsuperscript{*}Tác giả liên hệ: Phuong.NH262224M@sis.hust.edu.vn,
+                    thanghq@soict.hust.edu.vn}
+}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-benchmark}
+\input{sections/04-framework}
+\input{sections/05-evaluation}
+\input{sections/06-discussion}
+\input{sections/07-conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

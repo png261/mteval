@@ -1,0 +1,35 @@
+% 02-background / 2-criteria
+% Người phụ trách: TODO
+\subsection{Các tiêu chí được đánh giá (5 nhóm, 7 cách đo)}
+\label{sec:bg-criteria}
+\begin{tomtat}
+\textbf{Mục tiêu:} giới thiệu 7 cách đo đủ để người đọc hiểu mỗi cách đo khác nhau ở đâu, và bài gốc kết luận gì (giả thuyết sẽ kiểm chứng ở Mục V).\\
+\textbf{Độ dài:} $\approx$ 0,35 trang: 1 câu dẫn + 5 đoạn ngắn (mỗi nhóm 1--2 câu) + Bảng~\ref{tab:criteria}.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Câu dẫn:} 7 cách đo, 5 nhóm, 6 công trình; ký hiệu $\mathrm{Cov}(t)$ = tập phần tử mã (dòng/nhánh/hàm) input $t$ chạy qua.
+  \item \textit{Nhóm 1 -- Truyền thống} (\covline, \covbranch): hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ \cite{asrafi2011testing}. Nêu điểm yếu \emph{common-path blindness}: hai bên chạy cùng đường vẫn được tính là phủ.
+  \item \textit{Nhóm 2 -- Độ phủ vi sai:} MC = hiệu đối xứng $\mathrm{Cov}(t_a)\triangle\mathrm{Cov}(t_b)$, hợp trên bộ test \cite{ba2026mc}; CMD = khoảng cách từng cặp rồi lấy trung bình \cite{cao2013correlation}. Nêu kết quả đã kiểm chứng của Ba: 50/64 lỗi, nhạy hơn 4 lần.
+  \item \textit{Nhóm 3 -- Tần suất thực thi} (\textit{mc\_hit}): dòng cả hai cùng chạy nhưng hit count (bucket $\log_2$) khác; nguồn FHD \cite{cao2013correlation} và Ankou \cite{manes2020ankou}.
+  \item \textit{Nhóm 4 -- Gắn với MR} (MTcoverage): trung bình nhân độ phủ từng MR \cite{liu2024mtcoverage}; chỉ có nghĩa khi bộ test trộn nhiều MR.
+  \item \textit{Nhóm 5 -- Đa dạng input:} đa dạng text trong cặp \cite{giramata2025fairness} và Test Set Diameter (NCD đa tập) \cite{feldt2016diameter}; không cần chạy chương trình.
+  \item \textit{Câu chốt:} các kết luận ở Bảng~\ref{tab:criteria} được đo trên dữ liệu và giao thức khác nhau, nên không so sánh trực tiếp được $\rightarrow$ cần \mteval.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item tên cách đo trong code: nhóm 1 \texttt{C\_line, C\_branch}; nhóm 2 \texttt{MC\_line, MC\_branch, MC\_func} và \texttt{BCMD, SCMD}; nhóm 3 \texttt{mc\_hit} (và \texttt{BFHD, SFHD}); nhóm 4 \texttt{MTcov}; nhóm 5 \texttt{TD\_levenshtein, TD\_lexical, TD\_tfidf} và \texttt{TSDm}.
+  \item công thức và mức trung thành với bài gốc (faithful/adapted): \texttt{code/docs/REGISTRY.md}, \texttt{code/docs/METRICS.md}.
+\end{itemize}
+\textbf{Trích dẫn:} \cite{asrafi2011testing,cao2013correlation,ba2026mc,manes2020ankou,liu2024mtcoverage,giramata2025fairness,feldt2016diameter}.
+
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Đã đối chiếu PDF: Ba 2026, Feldt 2016. Cao 2013, Asrafi 2011, Liu 2024, Giramata 2025 chưa có PDF trong references/: thêm PDF và đối chiếu số trước khi điền cột "Kết luận".
+  \item REGISTRY ghi BCMD/BFHD dựng theo mô tả thứ cấp (không truy cập được bài Cao): nêu điều này ở Mục VI (Threats).
+  \item k-MR của Fu 2024 (\texttt{A\_kMR*}, \texttt{C\_kMR*}) đã cài nhưng không nằm trong 7 cách đo: quyết định có thêm hay không và ghi lý do.
+  \item Bản nháp đầy đủ của mục này có trong scratchpad (drafts/2-criteria.tex) để tham khảo.
+\end{itemize}
+\textbf{Xong khi:} mỗi nhóm có định nghĩa 1 câu + 1 trích dẫn; Bảng~\ref{tab:criteria} hết TODO.
+\end{tomtat}
+\input{tables/table3-criteria}

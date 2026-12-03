@@ -1,0 +1,14 @@
+% 01-introduction / 2-limitations — Đoạn 2: hạn chế của nghiên cứu hiện có + Table I
+% Người phụ trách: TODO
+% Đã đối chiếu PDF: Ba 2026 (chỉ so với line coverage và mutation score; mutation score chỉ có cho SQLite, DuckDB),
+%   Inozemtseva 2014 (kích thước bộ test là biến gây nhiễu).
+% Theo đề cương, CHƯA đối chiếu PDF: Cao 2013, Srinivasan 2025, Huang 2022, Argus 2026.
+Câu hỏi trên khó trả lời vì mỗi tiêu chí được đánh giá trên hệ thống, MR, đáp án và giao thức riêng, nên kết quả không so sánh được với nhau.
+Cụ thể có bốn hạn chế.
+\textit{(i)} Các nghiên cứu so sánh nhiều tiêu chí~\cite{cao2013correlation,srinivasan2025aitest,huang2022mrprio} chỉ dùng chương trình nhỏ đến vừa và chấm theo từng MR.
+\textit{(ii)} Nghiên cứu duy nhất trên hệ thống lớn~\cite{ba2026mc} chỉ so MC với line coverage và mutation score (mutation score chỉ có cho SQLite và DuckDB), và không công bố dữ liệu từng cặp test.
+\textit{(iii)} MC đã được dùng để đánh giá phương pháp kiểm thử~\cite{mang2026argus} trước khi được tái thẩm định độc lập.
+\textit{(iv)} Kích thước bộ test, một biến gây nhiễu đã biết~\cite{inozemtseva2014coverage,chen2020revisiting}, chưa được kiểm soát.
+Bảng~\ref{tab:related} tóm tắt vị trí của \mteval{} so với các công trình trước.
+
+\input{tables/table1-related}
