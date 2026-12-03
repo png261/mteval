@@ -45,7 +45,7 @@ SUBJ = {
                system="Z3 commit 3049f57 (source not included; MIT, github.com/Z3Prover/z3)",
                mrs=SMT_MRS,
                mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 of 6,628 mutants (seed 2026); 380 on covered lines"),
-    # 29/11: mutants of libcvc4.so too (factory/release_v1/large/cvc4_lib: run.sh, make_analysis.py builds src);
+    # 29/11: mutants of libcvc4.so too (code/factory/release_v1/large/cvc4_lib: run.sh, make_analysis.py builds src);
     # coverage, pairs and baseline are those of analysis_cvc4 (symlinked), kit cvc4_lib has the libcvc4 sample.json
     "cvc4": dict(tier="large", src=f"{H}/chi/cvc4_lib/analysis", kit=f"{D}/cvc4_lib",
                  extras=["sql", "sample.json", "cov_meta.json"],

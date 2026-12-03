@@ -85,7 +85,7 @@ GREP_MRS = {
 SIR_RUNTIME = {"side_timeout_s": 2, "max_timeouts_per_mutant": 50, "container_memory": "2g", "cores_per_run": 1,
                "stdout_cap": "none (16 MB for runs started after 27/11/2026 06:15, see deviations)",
                "pair_generation_seed": 20261124, "suite_split": "seeded shuffle 'suite:<subject>:<mr>'",
-               "server_cpu": "see README of the repo (factory/release_v1)"}
+               "server_cpu": "see README of the repo (code/factory/release_v1)"}
 LARGE_RUNTIME_SMT = {"solver_timeout_s": 5, "mutant_sample_seed": 2026, "mutant_sample_size": 2000,
                      "suite_split": "artifact sampling_testcase.py (10 x 100)"}
 LARGE_RUNTIME_DBMS = {"side_timeout_s": 600, "mutant_sample_seed": 2026, "mutant_sample_size": 2000,
@@ -296,10 +296,10 @@ def convert(src, out):
             src_paper, desc, relation = TVM_MRS[mr]
             checker = f"scripts/mull_harness_tvm.sh of {BA}"
         elif name == "grep":
-            (src_paper, desc), relation, checker = GREP_MRS[mr], rel[mr], "sir_rel.check (factory/release_v1/sir)"
+            (src_paper, desc), relation, checker = GREP_MRS[mr], rel[mr], "sir_rel.check (code/factory/release_v1/sir)"
         else:
             src_paper, desc = XIE + ".3", SIR_MRS[name][int(mr[-1]) - 1]
-            relation, checker = rel[mr], "sir_rel.check (factory/release_v1/sir)"
+            relation, checker = rel[mr], "sir_rel.check (code/factory/release_v1/sir)"
         spec.append({"id": mr, "source": src_paper, "description": desc, "relation": relation, "checker": checker})
     jd(spec, f"{out}/mr_spec.json", 1)
     # expected_metrics.json
@@ -417,7 +417,7 @@ def write_readme(out, name, meta, spec, large):
         "## Deviations and limitations", "", *[f"* {d}" for d in meta["deviations"] + meta["limitations"]], "",
         *([f"Kill stability: {meta['kill_stability']['agree']} of {meta['kill_stability']['cells']} re-run cells agree "
            "with the stored outcome (`kill_stability` in `subject_meta.json`).", ""] if meta.get("kill_stability") else []),
-        "Produced by the scripts in factory/release_v1 of the MTEval repository; runtime parameters are in "
+        "Produced by the scripts in code/factory/release_v1 of the MTEval repository; runtime parameters are in "
         "`subject_meta.json` (`runtime`).", ""]
     with open(f"{out}/README.md", "w") as f:
         f.write("\n".join(lines))

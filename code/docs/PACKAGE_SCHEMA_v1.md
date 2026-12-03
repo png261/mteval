@@ -2,7 +2,7 @@
 
 Status: approved by the group lead (Chi) on 27/11/2026. Open points kept as defaults: one `pairs.json` file;
 suites 1..10 are the fixed evaluation design; the data license is still to be decided. Converter:
-`factory/release_v1/release/to_schema_v1.py` (10 packages converted and checked on 27/11). The quality gate
+`code/factory/release_v1/release/to_schema_v1.py` (10 packages converted and checked on 27/11). The quality gate
 (`mteval/data_loader/quality.py`) still checks the older v1.2 layout and must be updated.
 
 ## Goals
@@ -207,7 +207,7 @@ So that studies using the dataset can be compared, the README of the release fix
   missing from it.
 * `fetch_inputs.sh` (today `fetch_sir.sh`, `fetch_grep_inputs.sh`) downloads what is not redistributed and checks
   `inputs.sha256`.
-* `README.md` names the scripts and pinned versions that produced the package (repo `factory/release_v1`).
+* `README.md` names the scripts and pinned versions that produced the package (repo `code/factory/release_v1`).
 
 ## What changes per package
 
