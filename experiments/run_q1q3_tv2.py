@@ -5,7 +5,8 @@ decision / diagnostic / dispersion meta-metrics (plus Kendall tau for the rankin
 
 Shared group setup (report Bang 2): k = 25 pairs per suite, 100 random suites per subject,
 seed = 0, ground truth = MS_mt (MR-violation kills on valid mutants).
---k 100 and --strict-gt are the robustness checks used in the report.
+--k 100 is the robustness check used in the report. --gt picks the kill matrix (default strict-reached, agreed with nhóm 1
+on 03/12; --gt kill reproduces the runs before that date).
 
 Run from code/:
     python experiments/run_q1q3_tv2.py [--subjects replace totinfo tcas sqlite duckdb] [--k 25]
@@ -47,6 +48,19 @@ TV2_GROUPS = ("decision", "diagnostic", "dispersion")
 TV2_META = [n for n, m in META_METRICS.items() if m.group in TV2_GROUPS]
 
 
+GT_CHOICES = ("strict-reached", "strict", "kill")
+
+
+def gt_kill_matrix(tel, gt):
+    """Kill matrix (valid mutants x pairs) used as ground truth. Mutants without a 'mutant_reached' flag count as reached."""
+    n_mut = len(tel["kill_matrix"])
+    keep = np.asarray(tel.get("mutant_valid", np.ones(n_mut, bool)), bool)
+    if gt == "strict-reached":
+        keep = keep & np.asarray(tel.get("mutant_reached", np.ones(n_mut, bool)), bool)
+    key = "kill_matrix" if gt == "kill" else "kill_matrix_strict"
+    return np.asarray(tel[key], bool)[keep]
+
+
 def suites_for(n_pool: int, k: int, n_suites: int, seed: int) -> list:
     rng = np.random.default_rng(seed)
     return [np.sort(rng.choice(n_pool, size=min(k, n_pool), replace=False)) for _ in range(n_suites)]
@@ -85,8 +99,7 @@ def main() -> None:
     ap.add_argument("--suites", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gt", default="MS_mt")
-    ap.add_argument("--strict-gt", action="store_true",
-                    help="ground truth on kill_matrix_strict (drops cells that are both killed and crashed)")
+    ap.add_argument("--gt-matrix", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/q1q3_tv2"))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -100,9 +113,11 @@ def main() -> None:
         tel = subj.telemetry
         n_pool = len(tel["mr_ids"])
         suites = suites_for(n_pool, args.k, args.suites, args.seed)
-        gt_tel = dict(tel, kill_matrix=tel["kill_matrix_strict"]) if args.strict_gt else tel
+        kill = gt_kill_matrix(tel, args.gt_matrix)
+        # MS_mt (or --gt) on the chosen kill matrix: every kept mutant counts as valid
+        gt_tel = dict(tel, kill_matrix=kill, mutant_valid=np.ones(len(kill), bool))
+        gt_tel.pop("minimal_mask", None)
         gt = np.array([get_metric(args.gt).compute(s, gt_tel) for s in suites])
-        kill = np.asarray(gt_tel["kill_matrix"], bool)[np.asarray(tel.get("mutant_valid", np.ones(len(tel["kill_matrix"]), bool)), bool)]
         revealed = np.stack([kill[:, s].any(axis=1) for s in suites])  # (suites, valid mutants)
         hit = revealed[:, revealed.any(axis=0)].mean(axis=0)  # per killable-by-some-suite mutant: share of suites killing it
         info["subjects"][sid] = {"path": str(subj.path), "manifest_md5": manifest_md5(subj), "n_pairs": n_pool,
