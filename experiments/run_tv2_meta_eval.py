@@ -6,7 +6,11 @@ metamorphic / differential / distance metrics, per subject, per MR scenario, per
 MR scenarios (suites are drawn uniformly from the valid pairs, clean.json status "pass", of the chosen MRs):
     m = 1      one MR only ("Within-MR")          one cell per MR
     m = 2, 3   a combination of 2 (3) MRs         every combination, at most --max-combos per m
-    m = all    every MR of the subject ("Cross-MR")
+    m = all    every MR of the subject, pairs drawn uniformly from all their valid pairs
+    X:dirichlet  Cross-MR as in docs/PROTOCOL.md and the week-2 report: per suite, MR shares ~ Dirichlet(1, ..., 1), then
+               a multinomial split of the k pairs over the MRs (each MR drawn without replacement)
+Within-MR as in the week-2 report = one Kendall tau over the pooled suites of all m = 1 cells of a (subject, k, seed);
+it is computed in analyze_tv2_meta_eval.py from suites.csv.gz (the per-MR average is kept as a sensitivity check).
 Suite sizes --k (default 25 100), seeds --seeds (default 0 1), --suites suites per cell (default 200).
 Ground truth (--gt, default strict-reached as agreed with nhóm 1): MS_mt on kill_matrix_strict (an MR violation that is
 not also a crash), counting only valid mutants that some pair reaches. --gt kill reproduces the runs before 03/12.
@@ -68,7 +72,22 @@ def scenarios(mrs, max_combos, rng):
         for c in combos:
             label = "X:all" if m == len(mrs) else f"M{m}:" + "+".join(c)
             out.append((m if m < len(mrs) else "all", label, list(c)))
+    out.append(("dirichlet", "X:dirichlet", list(mrs)))
     return out
+
+
+def draw_suites(label, combo, valid_pair, mr, k, n_suites, rng):
+    """Suites of k valid pairs for one scenario (see the module docstring)."""
+    if label == "X:dirichlet":
+        pools = [np.flatnonzero(valid_pair & (mr == m)) for m in combo]
+        out = []
+        for _ in range(n_suites):
+            cnt = rng.multinomial(k, rng.dirichlet(np.ones(len(pools))))
+            cnt = np.minimum(cnt, [len(q) for q in pools])
+            out.append(np.sort(np.concatenate([rng.choice(q, c, replace=False) for q, c in zip(pools, cnt) if c])))
+        return out
+    pool = np.flatnonzero(valid_pair & np.isin(mr, combo))
+    return [np.sort(rng.choice(pool, size=min(k, len(pool)), replace=False)) for _ in range(n_suites)]
 
 
 def partial_tau(x, y, z):
@@ -119,11 +138,10 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
             "n_pairs": n_pool, "n_valid_pairs": int(valid_pair.sum()), "n_gt_mutants": int(kill.shape[0]), "gt": gt_mode,
             "mrs": mrs, "cells": []}
     for m_size, label, combo in scenarios(mrs, max_combos, rng_sc):
-        pool = np.flatnonzero(valid_pair & np.isin(mr, combo))
         for k in ks:
             for seed in seeds:
                 rng = np.random.default_rng([seed, k, zlib.crc32(label.encode())])
-                suites = [np.sort(rng.choice(pool, size=min(k, len(pool)), replace=False)) for _ in range(n_suites)]
+                suites = draw_suites(label, combo, valid_pair, mr, k, n_suites, rng)
                 gt = np.empty(n_suites)
                 cov = np.empty(n_suites)
                 revealed = np.empty((n_suites, kill.shape[0]), bool)
