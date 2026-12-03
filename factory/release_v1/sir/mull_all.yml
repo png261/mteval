@@ -1,0 +1,4 @@
+mutators:
+ - cxx_all
+timeout: 600000
+quiet: false

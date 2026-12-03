@@ -1,0 +1,1 @@
+{"out": "/home/nguyendinhquy/mc-validity/rq2/data/duckdb", "cells_killed": 11756, "cells_survived": 1447178, "rerun": {"killed->killed": 16, "killed->survived": 1, "survived->survived": 17}, "miss": [{"k": 1292, "op": "cxx_post_inc_to_post_dec", "line": 54, "pair": 5607, "stored": "killed", "st": ["ok", "ok"], "rerun3x": ["survived", "killed", "survived"]}]}
