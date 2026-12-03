@@ -1,0 +1,33 @@
+CÂU 1. DÙNG PHIÊN BẢN NÀO? CÓ GÌ ĐẶC BIỆT HƠN PHIÊN BẢN KHÁC KHÔNG?
+
+Không có gì đặc biệt về tính năng. Nhóm chọn các phiên bản này để so được với bài báo gốc và có sẵn lỗi để đối chiếu.
+
+Hệ lớn (đúng phiên bản của Ba et al., ISSTA 2026):
+- SQLite 3.40.2 (commit 0450236c)
+- DuckDB 0.5.1
+- Z3 4.13.0
+- CVC4 (commit 40eac7f)
+Đây là bản mới nhất mà các công cụ metamorphic testing của Ba et al. còn hỗ trợ.
+
+Chương trình nhỏ và vừa (bộ SIR, có sẵn lỗi cài tay):
+- tcas, tot_info, schedule, schedule2, print_tokens, print_tokens2: SIR 2.0
+- replace: SIR 2.1
+- grep: GNU grep 2.4.2
+
+
+CÂU 2. CÀI MUTANT THẾ NÀO? CÓ BỊ BIAS LÀM SAI BƯỚC ĐÁNH GIÁ KHÔNG?
+
+Cách cài:
+- Công cụ Mull tự động sửa một chỗ nhỏ trong chương trình khi biên dịch, ví dụ đổi dấu + thành dấu -. Mỗi lần chạy chỉ bật một mutant.
+- Mutant bị kill khi nó làm một cặp test vi phạm MR, trong khi bản gốc chạy đúng cặp đó.
+- Siemens chạy toàn bộ mutant. SQLite, DuckDB, Z3 lấy ngẫu nhiên 2.000. grep chỉ lấy mutant nằm trên dòng có test chạy qua.
+
+Có bias không? Có. Kiểm tra không thấy lỗi ở việc ghi nhận kill, nhưng bias có thể làm đổi thứ hạng các độ đo:
+- Mutant trùng lặp (bị kill bởi cùng các test): ở Siemens và grep, MC đang hơn line coverage 0,150 (Kendall tau, 10 suite mỗi MR). Bỏ mutant trùng lặp thì còn -0,004.
+- Hai bộ mutant khác nhau: hệ lớn dùng bộ mặc định của Mull, Siemens và grep dùng bộ đầy đủ.
+- Mutant vừa kill vừa crash: ảnh hưởng chủ yếu ở SQLite.
+
+Cách xử lý đề xuất:
+- Báo cáo cả mutation score gốc và bản đã bỏ mutant trùng lặp.
+- Báo cáo riêng hệ lớn và chương trình nhỏ.
+- Chưa kết luận chung rằng MC tốt hơn line coverage.
