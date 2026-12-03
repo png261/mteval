@@ -1,0 +1,30 @@
+% 03-benchmark / 2-construction — phương pháp xây dựng dataset (tổng quan quy trình)
+% Người phụ trách: Nhóm 1
+\subsection{Phương pháp xây dựng dataset}
+\label{sec:construction}
+\begin{tomtat}
+\textbf{Mục tiêu:} mô tả \emph{quy trình} tạo dataset từ đầu đến cuối, đủ rõ để người khác tạo thêm gói mới cùng chuẩn (tương ứng RCAEval §3.3 "Telemetry Data Collection Process").\\
+\textbf{Độ dài:} $\approx$ 0,3 trang: 1 đoạn tiêu chí chọn + danh sách 6 bước (mỗi bước 1--2 câu) + Hình~\ref{fig:overview}. Chi tiết từng bước ở III-C đến III-F.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Tiêu chí chọn hệ thống} (3--4 tiêu chí, mỗi tiêu chí 1 câu): (a) đã có MR được công bố và dùng thực tế (SQLancer cho DBMS, MR trong nghiên cứu MT cho SIR); (b) build được bằng toolchain C/C++ có instrument (gcov/LLVM) và Mull; (c) phủ nhiều thể loại và quy mô (Bảng~\ref{tab:subjects}); (d) chạy tất định để kill matrix lặp lại được.
+  \item \textit{Bước 1 -- Định nghĩa MR:} chọn MR, viết đặc tả và oracle chạy được (\texttt{mr\_spec.json}) $\rightarrow$ III-C.
+  \item \textit{Bước 2 -- Sinh cặp test:} sinh input nguồn, áp biến đổi MR để có follow-up, gắn nhãn MR (\texttt{pairs.json}); loại cặp không hợp lệ (\texttt{clean.json}) $\rightarrow$ III-C.
+  \item \textit{Bước 3 -- Thu độ phủ từng bên:} build bản instrument, chạy riêng $t_a$ và $t_b$, lưu dòng/nhánh/hàm/hit count (\texttt{elements.npz}) $\rightarrow$ III-D.
+  \item \textit{Bước 4 -- Sinh và lấy mẫu mutant:} Mull trên mã nguồn, lấy mẫu, ghi vị trí và toán tử (\texttt{mutants\_all.json}) $\rightarrow$ III-E.
+  \item \textit{Bước 5 -- Chạy kill matrix:} chạy mọi cặp trên mọi mutant, so oracle MR, ghi kill/crash/timeout; tính \texttt{kill\_matrix\_strict} và mutant tối thiểu $\rightarrow$ III-E.
+  \item \textit{Bước 6 -- Kiểm định và đóng gói:} \texttt{mteval dataset audit}, ghi \texttt{MANIFEST.sha256}, xuất bản Zenodo $\rightarrow$ III-F.
+  \item \textit{Câu chốt:} cùng một quy trình cho mọi thể loại và quy mô; chỉ Bước 1--2 phụ thuộc vào miền.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/DATASET\_SPEC.md} (file đầu ra mỗi bước), \texttt{code/docs/QUALITY\_GATE.md}, script build/publish trong \texttt{code/tools/}; \texttt{code/docs/DATASET\_TEMPLATE.md}, \texttt{LARGE\_BENCHMARK.md}, \texttt{DATASET\_QUALITY\_PLAN.md} nếu có mô tả quy trình.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Ghi đúng công cụ, phiên bản và commit của từng hệ thống (giống Ba et al.\ ghi phiên bản SQLite 3.29.0, DuckDB commit \ldots); lấy từ \texttt{subject\_meta.json} (provenance/toolchain, cảnh báo V1 nếu thiếu).
+  \item Đề cương nhắc lọc mutant tương đương bằng TCE: chỉ viết vào Bước 4 nếu có script/log chứng minh.
+\end{itemize}
+\textbf{Xong khi:} mỗi bước có đầu vào, công cụ, đầu ra (tên file) và mục chi tiết tương ứng.
+\end{tomtat}

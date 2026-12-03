@@ -1,0 +1,28 @@
+% 03-benchmark / 1-subjects — phân loại hệ thống theo thể loại × quy mô
+% Người phụ trách: Nhóm 1
+\subsection{Phân loại hệ thống: thể loại và quy mô}
+\label{sec:subjects}
+\begin{tomtat}
+\textbf{Mục tiêu:} trình bày hệ thống theo \emph{hai} trục: thể loại (miền/kiến trúc) và quy mô; giải thích vì sao cần cả hai.\\
+\textbf{Độ dài:} $\approx$ 0,2 trang: 3 đoạn ngắn + Bảng~\ref{tab:subjects} (một bảng duy nhất có cả quy mô và thể loại).
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- Vì sao hai trục:} hiệu quả của một tiêu chí có thể phụ thuộc vào \emph{loại} chương trình (có trạng thái hay không, input có cấu trúc như SQL hay số/chuỗi, đường thực thi dài hay ngắn) chứ không chỉ vào số dòng mã. Nếu chỉ chia theo quy mô thì không tách được hai yếu tố này.
+  \item \textit{Đ2 -- Trục thể loại:} định nghĩa 4 thể loại có dữ liệu: (1) \emph{DBMS} -- có trạng thái, input là truy vấn SQL (SQLite, DuckDB); (2) \emph{xử lý chuỗi} -- input là mẫu và văn bản (replace); (3) \emph{tính toán số/thống kê} (tot\_info); (4) \emph{logic điều khiển/quyết định} -- input là vector số, nhiều nhánh điều kiện (tcas). Thể loại dự kiến mở rộng: SMT solver, trình biên dịch DL, công cụ dòng lệnh (grep).
+  \item \textit{Đ3 -- Trục quy mô:} Nhỏ ($<$1k LOC: 3 chương trình SIR), Lớn ($>$100k LOC: 2 DBMS); tầng Trung bình (1k--100k) hiện \emph{chưa có} dữ liệu. Nêu thẳng các ô trống của ma trận là hạn chế (liên kết Mục VI).
+  \item \textit{Bảng:} Bảng~\ref{tab:subjects} nhóm hệ thống theo quy mô rồi thể loại; hệ thống dự kiến chỉ nêu ở dòng chú thích cuối bảng.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/experiments/outputs/table1\_benchmark\_census.md} (cột Domain, LOC); thể loại lấy từ \texttt{subject\_meta.json} (trường domain) của từng gói.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Phân loại SIR thành 3 thể loại khác nhau là đề xuất của mình: nhóm thống nhất tên thể loại trước khi viết.
+  \item Chỉ đặt vào ma trận những hệ thống có gói dữ liệu đã audit; hệ thống dự kiến phải đánh dấu rõ.
+  \item LOC 150.000/250.000 trong census là số làm tròn: đo lại bằng cloc, ghi phiên bản.
+\end{itemize}
+\textbf{Xong khi:} mỗi hệ thống có đúng một ô thể loại $\times$ quy mô, và mỗi thể loại có định nghĩa 1 câu.
+\end{tomtat}
+\input{tables/table2-subjects}

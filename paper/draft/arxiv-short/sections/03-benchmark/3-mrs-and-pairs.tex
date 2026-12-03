@@ -1,0 +1,24 @@
+% 03-benchmark / 3-mrs-and-pairs — Bước 1–2
+% Người phụ trách: Nhóm 1
+\subsection{Quan hệ biến hình và sinh cặp test}
+\label{sec:mrs}
+\begin{tomtat}
+\textbf{Mục tiêu:} mô tả MR của từng nhóm hệ thống và cách sinh cặp $(t_a, t_b)$, đủ để người khác sinh lại.\\
+\textbf{Độ dài:} $\approx$ 0,2 trang, 2 đoạn (có thể kèm bảng nhỏ MR).
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- DBMS:} 6 MR từ SQLancer: NoREC (truy vấn tối ưu vs.\ không tối ưu) \cite{rigger2020norec} và các biến thể TLP (WHERE, HAVING, aggregate, \ldots) \cite{rigger2020tlp}; mỗi MR 1 câu: biến đổi input và quan hệ đầu ra.
+  \item \textit{Đ2 -- SIR:} 3 MR cho mỗi chương trình (hoán vị, tương đương cú pháp, \ldots): nêu từng MR 1 câu.
+  \item \textit{Đ3 -- Sinh cặp:} công cụ, seed, số cặp sinh ra và số cặp hợp lệ (vd.\ DuckDB 6.000/5.990; tcas 4.089/4.082); lý do loại cặp (chạy lỗi trên bản gốc, hai input giống hệt).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{mr\_spec.json}, \texttt{pairs.json}, \texttt{clean.json} trong từng gói Zenodo; số cặp hợp lệ: bảng v1-preview trong \texttt{code/README.md}.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Cảnh báo P3 (MR mất cân bằng) và P7 (hai input giống hệt) của audit: báo cáo nếu có.
+\end{itemize}
+\textbf{Xong khi:} mỗi MR có tên, biến đổi input, quan hệ đầu ra; số cặp khớp Bảng~\ref{tab:subjects}.
+\end{tomtat}

@@ -1,0 +1,25 @@
+% 02-background / 3-benchmark-gaps
+% Người phụ trách: TODO
+\subsection{Hạn chế của các benchmark hiện có}
+\label{sec:bg-benchmarks}
+\begin{tomtat}
+\textbf{Mục tiêu:} chứng minh chưa có bộ dữ liệu nào đủ để so sánh 5 nhóm tiêu chí, từ đó định vị \mteval{} (giống RCAEval §2 so sánh các dataset RCA).\\
+\textbf{Độ dài:} $\approx$ 0,25 trang, 3 đoạn.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- Yêu cầu dữ liệu:} mỗi cặp test cần (a) input nguồn/follow-up gắn nhãn MR, (b) độ phủ \emph{từng bên}, (c) kill matrix cặp $\times$ mutant. Thiếu (b) $\Rightarrow$ không tính được nhóm 2, 3; thiếu (c) $\Rightarrow$ không có đáp án.
+  \item \textit{Đ2 -- Kiểm thử thông thường đã có:} Defects4J (kill map + độ phủ GZoltar) \cite{just2014defects4j,pearson2017fl}; FaRM (kill matrix cho CoREBench, Codeflaws) \cite{chekam2020selecting}.
+  \item \textit{Đ3 -- Artifact MT chỉ có từng phần:} artifact MC chỉ có số liệu tổng hợp \cite{ba2026mcartifact}; MR-Scout không có độ phủ hay kill matrix \cite{xu2024mrscout}; các artifact khác chỉ có kết quả theo MR/bộ test hoặc thiếu độ phủ \cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact}. Câu chốt: \mteval{} có đủ (a)--(c) cho hệ thống C/C++.
+  \item \textit{Tùy chọn:} thay Đ3 bằng một bảng nhỏ (artifact $\times$ (a)/(b)/(c)) nếu Bảng~\ref{tab:related} chưa thể hiện.
+\end{enumerate}
+\textbf{Trích dẫn:} như trên; RCAEval \cite{pham2025rcaeval} nếu muốn nêu mô hình "dataset + framework".
+
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Mở từng artifact Zenodo để xác nhận nó có/không có (a)--(c); ghi kết quả kiểm tra vào comment.
+  \item Defect4MR: DOI trong đề cương (21203937) khác code/README (21203424): chốt một DOI.
+  \item Bản nháp có trong scratchpad (drafts/3-benchmark-gaps.tex).
+\end{itemize}
+\textbf{Xong khi:} mỗi artifact được nêu kèm thành phần nó thiếu, có kiểm chứng.
+\end{tomtat}

@@ -1,0 +1,25 @@
+% 04-framework / 2-sampling
+% Người phụ trách: Nhóm 2
+\subsection{Giao thức lấy mẫu có kiểm soát kích thước}
+\label{sec:sampling}
+\begin{tomtat}
+\textbf{Mục tiêu:} mô tả cách tạo bộ test để mọi so sánh công bằng và lặp lại được, theo hai chiều: kích thước $k$ và số MR $m$.\\
+\textbf{Độ dài:} $\approx$ 0,2 trang, 2 đoạn.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- Kích thước:} mọi bộ test có đúng $k$ cặp (chốt $k$); $N$ bộ test mỗi cấu hình; seed cố định. Lý do: tránh tương quan giả do kích thước \cite{inozemtseva2014coverage,chen2020revisiting}.
+  \item \textit{Đ2 -- Số MR:} với gói có $M_s$ MR, xét $m = 1, \ldots, M_s$; với mỗi tổ hợp $m$ MR, lấy cặp chỉ từ các MR đó, chia đều $k/m$ cặp mỗi MR (hoặc Dirichlet$(\alpha=1)$ nếu chọn). $m=1$ là kịch bản \emph{Within-MR} của đề cương, $m = M_s$ là \emph{Cross-MR} đầy đủ. Lý do: gộp mọi MR có thể che khuất xu hướng trong từng MR (nghịch lý Simpson).
+  \item \textit{Đ3 -- Quy ước thích nghi:} MTcoverage chỉ tính khi $m \ge 2$ (khi $m=1$ nó trùng \covline); đa dạng text dùng token SQL cho DBMS.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/PROTOCOL.md} §1 ($k$, Dirichlet, seed $\{42, 1337, 2026\}$); \texttt{suites.jsonl} hiện có sẵn $k \in \{25,50,100,200\}$ nhưng không theo $m$.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Đề cương ghi $k\in\{25,100\}$, PROTOCOL.md ghi $\{25,50,100\}$: chốt một giá trị.
+  \item Bộ lấy mẫu theo $m$ chưa có trong code (xem Mục~\ref{sec:rq2}).
+\end{itemize}
+\textbf{Xong khi:} đọc xong có thể sinh lại đúng các bộ test cho mọi $(s, m, k)$.
+\end{tomtat}

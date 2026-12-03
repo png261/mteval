@@ -1,0 +1,25 @@
+% 05-evaluation / 1-overall — kết quả gộp
+% Người phụ trách: Nhóm 2
+\subsection{Kết quả tổng hợp}
+\label{sec:rq1}
+\begin{tomtat}
+\textbf{Mục tiêu:} cho bức tranh chung: cách đo nào tương quan tốt nhất với khả năng phát hiện lỗi trên từng gói, và có vượt \covline{} không.\\
+\textbf{Độ dài:} 1 đoạn ($\approx$ 6 câu) + Bảng~\ref{tab:rq1}.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item Bảng~\ref{tab:rq1}: $\tau_b$ của mỗi cách đo trên mỗi gói, ở cấu hình \emph{tất cả MR} ($m = M_s$), cùng cột gộp (random effects).
+  \item Cách đo tốt nhất mỗi gói; cách đo nào có $\Delta\tau > 0$ với CI không chứa 0.
+  \item Đối chiếu với kết luận gốc ở Bảng~\ref{tab:criteria}: xác nhận / bác bỏ / đúng một phần; nhấn mạnh MC trên SQLite và DuckDB (cùng hệ thống với Ba et al.).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item bảng LaTeX sinh tự động vào \texttt{experiments/outputs/}, \texttt{\textbackslash input} vào \texttt{tables/table4-rq1.tex}.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Không nhập số tay; ghi lệnh tái tạo vào comment.
+\end{itemize}
+\textbf{Xong khi:} mỗi kết luận gốc có trạng thái xác nhận/bác bỏ.
+\end{tomtat}
+\input{tables/table4-rq1}

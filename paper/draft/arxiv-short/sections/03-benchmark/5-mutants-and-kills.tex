@@ -1,0 +1,25 @@
+% 03-benchmark / 5-mutants-and-kills — Bước 4–5: mutant và kill matrix
+% Người phụ trách: Nhóm 1
+\subsection{Sinh mutant và kill matrix}
+\label{sec:kills}
+\begin{tomtat}
+\textbf{Mục tiêu:} chi tiết Bước 4--5: tạo đáp án (ground truth) cho mỗi cặp test.\\
+\textbf{Độ dài:} $\approx$ 0,2 trang, 2--3 đoạn.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ2 -- Mutant:} sinh mutant bằng Mull \cite{denisov2018mull}; cách lấy mẫu (DBMS: mẫu $\approx$2.000; SIR: \TODO{toàn bộ?}); với mỗi (mutant, cặp) ghi: vi phạm MR (kill), crash, timeout.
+  \item \textit{Đ3 -- Làm sạch đáp án:} loại cặp lỗi trên bản gốc; tách kill do crash ($\Rightarrow$ \texttt{kill\_matrix\_strict}); đánh dấu mutant không được cặp nào chạy tới (\texttt{reached}); minimal mutant (\texttt{mutant\_subsumption.json}).
+  \item \textit{Đ4 -- Thống kê:} số mutant, số mutant bị kill (strict), tỉ lệ mutant được chạy tới, theo từng gói (đưa vào Bảng~\ref{tab:subjects}).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/QUALITY\_GATE.md} (G5, G7, G8, G9, G10); cột Killed/Reached trong bảng v1-preview của \texttt{code/README.md}.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item DBMS: 25\% (SQLite) và 35\% (DuckDB) mutant bị kill phụ thuộc ô crash (G5) $\Rightarrow$ dùng \texttt{kill\_matrix\_strict}.
+  \item Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant được chạy tới (G9) $\Rightarrow$ dùng \texttt{MS\_mt\_rel}.
+\end{itemize}
+\textbf{Xong khi:} người đọc biết chính xác một ô của kill matrix nghĩa là gì và lấy từ lần chạy nào.
+\end{tomtat}

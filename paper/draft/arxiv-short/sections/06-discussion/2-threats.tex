@@ -1,0 +1,18 @@
+% 06-discussion / 2-threats
+% Người phụ trách: TODO
+% Chỉ nêu các mối đe doạ không phụ thuộc kết quả. Số liệu crash/reached: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
+% "dựng theo mô tả thứ cấp": cột Verification của BCMD/BFHD trong code/docs/REGISTRY.md.
+\subsection{Các mối đe doạ tính hợp lệ}
+
+\textit{Tính hợp lệ nội tại.}
+Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng nhiều giá trị $k$, nhiều seed và khoảng tin cậy bootstrap \TODO{ghi giá trị $k$, seed đã chốt}.
+Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và các biến thể khoảng cách của Cao và cộng sự được dựng theo mô tả thứ cấp vì không truy cập được bài gốc.
+
+\textit{Tính hợp lệ cấu trúc.}
+Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
+Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash (25\% trên SQLite và 35\% trên DuckDB), nên chúng tôi dùng kill matrix chỉ tính vi phạm MR không kèm crash.
+Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant được chạy tới.
+
+\textit{Tính hợp lệ ngoại tại.}
+Benchmark hiện chỉ gồm chương trình C/C++, năm hệ thống thuộc bốn thể loại và hai tầng quy mô; tầng trung bình, SMT solver và trình biên dịch chưa có dữ liệu (Bảng~\ref{tab:subjects}).
+Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.

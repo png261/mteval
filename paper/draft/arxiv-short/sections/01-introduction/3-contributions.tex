@@ -1,0 +1,16 @@
+% 01-introduction / 3-contributions — Đoạn 3: danh sách đóng góp
+% Người phụ trách: TODO
+% Số liệu dataset: code/experiments/outputs/table1_benchmark_census.md (5 hệ thống, 20.559 cặp, 4.606 mutant).
+% Không nêu kết quả đánh giá ở đây; câu kết quả (nếu cần) thêm sau khi có Mục V.
+Để giải quyết các hạn chế trên, bài báo này có ba đóng góp.
+\begin{itemize}
+  \item \textbf{Benchmark \mteval.}
+        Chúng tôi xây dựng bộ dữ liệu ở mức từng cặp test cho năm hệ thống C/C++ thuộc bốn thể loại và hai tầng quy mô, gồm 20.559 cặp test và 4.606 mutant.
+        Mỗi cặp có input nguồn và follow-up gắn nhãn MR, độ phủ dòng, nhánh, hàm và số lần thực thi của \emph{từng bên}, cùng kill matrix cặp $\times$ mutant; toàn bộ được tạo theo một quy trình sáu bước thống nhất và được kiểm định chất lượng tự động.
+  \item \textbf{So sánh thực nghiệm có kiểm soát.}
+        Chúng tôi so sánh bảy cách đo thuộc năm nhóm, lấy từ sáu công trình đã công bố, trên cùng dữ liệu, cùng đáp án và cùng kích thước bộ test, theo từng hệ thống và theo số MR trong bộ test.
+        Đây cũng là lần tái thẩm định độc lập đầu tiên của Metamorphic Coverage trên chính các DBMS mà bài gốc sử dụng.
+  \item \textbf{Công cụ mở.}
+        Framework \mteval{} cho phép đăng ký cách đo mới, tính meta-metric và kiểm định dataset; mã nguồn được công bố trên GitHub và dữ liệu trên Zenodo.
+\end{itemize}
+\TODO{Chốt các con số khi có bản dataset chính thức; nếu thêm hệ thống thì cập nhật "năm hệ thống, bốn thể loại".}

@@ -1,0 +1,14 @@
+% Hình fig1-overview — tổng quan + quy trình xây dựng (gộp Hình 2 cũ để tiết kiệm chỗ)
+% Người phụ trách: Nhóm 1
+% Nội dung: hàng trên = 6 bước xây dựng dataset (MR → cặp test → độ phủ từng bên → mutant → kill matrix → audit/đóng gói),
+%   mỗi bước ghi file đầu ra (mr_spec.json, pairs.json, elements.npz, mutants_all.json, kill matrix, MANIFEST.sha256);
+%   hàng dưới = framework đánh giá (7 cách đo × meta-metric → bảng kết quả, Hình kết quả).
+%   Có thể thêm khung phóng to một cặp test (t_a, t_b) → elements.npz[pair, arm, element]. Tham khảo Figure 1 của RCAEval.
+% Vẽ bằng draw.io/TikZ, xuất PDF vector, rộng 1 cột (\linewidth).
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=\linewidth]{figures/fig1-overview.pdf}
+  \fbox{\parbox[c][3cm][c]{0.9\linewidth}{\centering\TODO{figures/fig1-overview.pdf}}}
+  \caption{Tổng quan \mteval: quy trình sáu bước xây dựng bộ dữ liệu (trên) và framework đánh giá (dưới).}
+  \label{fig:overview}
+\end{figure}

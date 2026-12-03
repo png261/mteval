@@ -1,0 +1,16 @@
+% Table — Kết quả tổng hợp (Mục V-A).
+% Người phụ trách: Nhóm 2
+% Sinh tự động: code/experiments/run_paper_tables.py (hoặc run_suite_level_meta_evaluation.py) → experiments/outputs/*.tex, rồi \input hoặc dán vào đây.
+% Bố cục: hàng = 3 baseline (Random, cov_line, cov_branch) + 7 cách đo, nhóm theo 5 nhóm;
+%         cột = SQLite | DuckDB | tcas | tot_info | replace | Gộp (random effects), ở cấu hình m = M_s (tất cả MR).
+%         Chi tiết theo m nằm ở Hình 3, không lặp lại ở đây.
+% Ô = τ_b; in đậm giá trị tốt nhất mỗi cột; † nếu Δτ so với cov_line có CI 95% không chứa 0 (sau Holm).
+% Nếu thiếu chỗ: chỉ giữ một k (vd. k=100) trong bài, đưa k còn lại vào tài liệu bổ sung.
+\begin{table*}[t]
+  \centering
+  \caption{Kendall $\tau_b$ giữa từng cách đo và mutation score (bộ test kích thước $k$);
+           $\Delta\tau$ so với \covline{} kèm CI 95\%.}
+  \label{tab:rq1}
+  \small
+  \TODO{Bảng: hàng = 10 cách đo (3 baseline + 7), cột = 5 gói + gộp, bộ test gồm tất cả MR.}
+\end{table*}

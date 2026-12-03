@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------------
+% Tóm tắt (Abstract) — viết CUỐI CÙNG, sau khi có kết quả thực nghiệm sơ bộ (Mục V).
+% Tương ứng RCAEval: Abstract (khoảng trống → benchmark → framework → kết quả sơ bộ → link).
+% ---------------------------------------------------------------------
+\begin{abstract}
+% Câu 1 — Bối cảnh; Câu 2 — Khoảng trống. (Abstract không trích dẫn.)
+Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, kéo theo nhu cầu đo độ đủ của bộ test MT, tức là bộ test có khả năng phát hiện lỗi tốt đến đâu.
+Tuy nhiên, các tiêu chí độ đủ dành cho MT hiện được đánh giá riêng rẽ, phần lớn trên chương trình nhỏ, không kiểm soát kích thước bộ test và không dùng chung một bộ dữ liệu, nên chưa thể biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
+\begin{tomtat}
+\textbf{Còn lại:} câu 3--6 (hai câu đầu đã viết ở trên). \textbf{Mục tiêu:} một đoạn duy nhất để người đọc biết bài giải quyết vấn đề gì, đóng góp gì và kết quả chính.\\
+\textbf{Độ dài:} 150--200 từ, 6 câu, không trích dẫn, không công thức.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đóng góp dataset (1 câu):} \mteval{} gồm \TODO{5} hệ thống C/C++ thuộc \TODO{4} thể loại và 2 tầng quy mô, \TODO{20.559} cặp test gắn nhãn MR, độ phủ từng bên và kill matrix cặp $\times$ mutant.
+  \item \textit{Đóng góp framework (1 câu):} so sánh 7 cách đo (5 nhóm, 6 công trình) trên cùng dữ liệu với giao thức lấy mẫu kích thước cố định và Kendall $\tau_b$.
+  \item \textit{Kết quả (1--2 câu):} cách đo nào vượt \covline{} (Bảng~\ref{tab:rq1}) và xu hướng theo số MR trong bộ test (Hình~\ref{fig:rq2}); có số cụ thể.
+  \item \textit{Công bố (1 câu, ngoài khung này):} dòng link GitHub/Zenodo bên dưới đã có sẵn.
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item số hệ thống, số cặp, số mutant: \texttt{code/experiments/outputs/table1\_benchmark\_census.md}
+  \item kết quả: Bảng~\ref{tab:rq1} (sau khi chạy thực nghiệm).
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Không viết "3 tầng quy mô" hay nhắc TVM/Z3/CVC4/grep: bản v1-preview chỉ có SQLite, DuckDB, tcas, tot\_info, replace.
+  \item Abstract trên form arXiv phải là tiếng Anh (tối đa 1.920 ký tự): dịch đoạn này sau khi chốt.
+\end{itemize}
+\textbf{Xong khi:} mỗi câu ứng với một ý trên, mọi con số khớp với bảng trong bài.
+\end{tomtat}
+% Liên kết artifact: giữ ngoài khung tomtat để luôn hiển thị (như RCAEval đặt link trong abstract).
+Mã nguồn: \url{https://github.com/png261/mteval}.
+Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
+\TODO{Bản Zenodo v1-preview chưa publish nên DOI chưa truy cập được; cập nhật DOI của bản chính thức.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+kiểm thử biến hình, tiêu chí đủ của bộ test, benchmark, mutation testing, đánh giá thực nghiệm
+\end{IEEEkeywords}

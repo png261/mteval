@@ -1,0 +1,25 @@
+% 03-benchmark / 4-trace-collection — Bước 3: độ phủ từng bên
+% Người phụ trách: Nhóm 1
+\subsection{Thu thập độ phủ từng bên}
+\label{sec:collection}
+\begin{tomtat}
+\textbf{Mục tiêu:} chi tiết Bước 3: cách đo độ phủ cho từng bên của cặp test.\\
+\textbf{Độ dài:} $\approx$ 0,15 trang, 1--2 đoạn.
+
+\textbf{Dàn ý:}
+\begin{enumerate}
+  \item \textit{Đ1 -- Độ phủ:} build instrument (gcov hoặc LLVM \texttt{trace-pc}: ghi đúng công cụ đã dùng cho từng hệ thống); với mỗi cặp, chạy $t_a$ và $t_b$ riêng và lưu dòng, nhánh, hàm, hit count cho \emph{từng bên} (mảng $n_{\text{pairs}}\times 2\times n_{\text{elements}}$).
+  \item \textit{Đ2 -- Chi phí:} thời gian chạy và dung lượng dữ liệu độ phủ mỗi hệ thống (vd.\ kích thước gói: SQLite 412 MB, DuckDB 428 MB).
+\end{enumerate}
+\textbf{Số liệu lấy từ:}
+\begin{itemize}
+  \item \texttt{code/docs/DATASET\_SPEC.md} (định dạng), \texttt{code/docs/QUALITY\_GATE.md} (G5, G7, G8, G9, G10), cột "Killed"/"Reached" của bảng v1-preview trong \texttt{code/README.md}.
+\end{itemize}
+\textbf{Lưu ý:}
+\begin{itemize}
+  \item Đề cương ghi "lọc mutant tương đương bằng TCE" và "$>$99\% kill được xác minh lại": không thấy trong QUALITY\_GATE.md. Chỉ viết nếu tìm thấy script/log chứng minh.
+  \item DBMS: 25\% (SQLite) và 35\% (DuckDB) mutant bị kill phụ thuộc vào ô crash (cảnh báo G5) $\Rightarrow$ phải nói rõ dùng \texttt{kill\_matrix\_strict}.
+  \item Chỉ 34\% (SQLite) và 29\% (DuckDB) mutant được cặp nào đó chạy tới (G9) $\Rightarrow$ dùng \texttt{MS\_mt\_rel}.
+\end{itemize}
+\textbf{Xong khi:} người đọc biết chính xác một ô của kill matrix nghĩa là gì và lấy từ lần chạy nào.
+\end{tomtat}
