@@ -17,6 +17,9 @@ Tables
   RQ3_mechanism.csv     per subject x MR: share of pairs whose arms run identical lines, MC per pair, MR kill share
   RQ3_mr_level.csv      MR-level checks: Ba et al. CV across MRs (Table 5 style) and Cao et al. MR-level correlation
   RQ3_cov.csv           tau vs tau | line coverage (partial Kendall) per metric
+  W2_design.csv         week-2 report design per subject x metric (mean over k, seed): W = one tau over the pooled suites of
+                        all single-MR cells; X = X:dirichlet; plus W_perMR (mean of per-MR taus) and X_uniform (X:all)
+  W2_pooled_meta.csv    TV2 meta-metrics on the pooled Within suites, per subject x k x seed x metric
 """
 import argparse
 import warnings
@@ -161,6 +164,31 @@ def main():
                    "mr_level_spearman": rho})
     L = pd.DataFrame(lv)
     L.to_csv(out / "RQ3_mr_level.csv", index=False)
+
+    # ---------------------------------------------------------------- week-2 report design (agreed as the group's definition)
+    from mteval.meta_metrics import META_METRICS, kendall_tau
+    tv2_meta = {n: m for n, m in META_METRICS.items() if m.group in ("decision", "diagnostic", "dispersion")}
+    pooled_rows = []
+    single = s[s.scenario.str.startswith("M1:")]
+    for (sid, k, seed, met), g in single.groupby(["subject", "k", "seed", "metric"]):
+        sc, gt = g["score"].to_numpy(), g["gt"].to_numpy()
+        ok = np.isfinite(sc)
+        if ok.sum() < 5:
+            continue
+        row = {"subject": sid, "k": k, "seed": seed, "metric": met, "n_suites": int(ok.sum()), "n_mrs": g.scenario.nunique()}
+        row["kendall_tau"], row["kendall_p"] = kendall_tau(sc[ok], gt[ok])
+        for name, mm in tv2_meta.items():
+            row[name] = float(mm.func(sc[ok], gt[ok], None))
+        pooled_rows.append(row)
+    P = pd.DataFrame(pooled_rows)
+    P.to_csv(out / "W2_pooled_meta.csv", index=False)
+    w2 = pd.DataFrame({
+        "W_pooled": P.groupby(["subject", "metric"]).kendall_tau.mean(),
+        "W_perMR": d[d.m == "1"].groupby(["subject", "metric"]).kendall_tau.mean(),
+        "X_dirichlet": d[d.scenario == "X:dirichlet"].groupby(["subject", "metric"]).kendall_tau.mean(),
+        "X_uniform": d[d.scenario == "X:all"].groupby(["subject", "metric"]).kendall_tau.mean(),
+    })
+    w2.to_csv(out / "W2_design.csv")
 
     # ---------------------------------------------------------------- RQ3: per-MR mechanism from the packages
     if not args.no_mechanism:

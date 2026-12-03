@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from run_tv2_meta_eval import scenarios
+from run_tv2_meta_eval import draw_suites, scenarios
 
 SIR = ["tcas", "replace", "totinfo"]
 
@@ -55,11 +55,10 @@ def main():
         fault_info[sid] = {"versions": len(F), "detected_by_pool": int(F[:, valid].any(axis=1).sum())}
         mrs = sorted(set(mr))
         for m_size, label, combo in scenarios(mrs, p["max_combos"], np.random.default_rng(2026)):
-            pool = np.flatnonzero(valid & np.isin(mr, combo))
             for k in p["k"]:
                 for seed in p["seeds"]:
                     rng = np.random.default_rng([seed, k, zlib.crc32(label.encode())])
-                    suites = [np.sort(rng.choice(pool, size=min(k, len(pool)), replace=False)) for _ in range(p["suites"])]
+                    suites = draw_suites(label, combo, valid, mr, k, p["suites"], rng)
                     sf = np.array([F[:, s].any(axis=1).mean() for s in suites])
                     cell = suites_df[(suites_df.subject == sid) & (suites_df.scenario == label) & (suites_df.k == k) &
                                      (suites_df.seed == seed)]
