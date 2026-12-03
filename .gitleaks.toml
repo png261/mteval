@@ -10,3 +10,8 @@ paths = [
   '''references/.*\.pdf''',
   '''presentations/.*\.pdf''',
 ]
+# SHA-256 checksums of release tarballs, not secrets.
+regexes = [
+  '''c8b2acc0c82443c2302e7cbb0c861db7ec0b76f0d9424a120e32b02419839eae''',
+  '''818dbc817a4709a7b1d5964d2866d2395e195c5a414b90f33171a32999fba0a0''',
+]
