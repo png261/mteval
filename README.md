@@ -22,6 +22,7 @@ This folder (`code/`) holds all source code the team implemented. Papers, report
 | `tests/` | Test suite (`pytest`) |
 | `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility |
 | `tools/` | Maintainer scripts (build, publish, repro, docs generation) |
+| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`) |
 
 ---
 
@@ -324,6 +325,7 @@ mteval/
 │   ├── publish/                  # Packaging and Zenodo upload (needs ZENODO_TOKEN)
 │   ├── repro/                    # reproduce_all.sh, URL audit, environment files
 │   └── docs/                     # generate_registry_reference.py
+├── factory/release_v1/           # Build-server scripts that produced the v1 dataset packages (see its README)
 ├── tests/                        # Mirrors the package layout (metrics/, meta_metrics/, data/, ...)
 ├── pyproject.toml                # Project packaging & CLI entrypoint
 └── README.md                     # Repository overview & quickstart guide

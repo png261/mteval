@@ -31,7 +31,7 @@ CI (.github/workflows/tests.yml) runs ruff, mypy, pytest and the registry `--che
 - `mteval/dataset/` (quality audit, template, Zenodo upload) and `mteval/data_loader/` (catalog, download, integrity, cache): dataset packages are memory-mapped NumPy (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`) with manifests and hashes. `mteval/data/catalog.json` lists packages.
 - `mteval/core/`: running subjects (runner, sandbox, inputs). `mteval/gatekeeper/`: checker with SARIF output.
 - `mteval/cli/`: typer apps are defined in `_app.py`; command modules register themselves on import.
-- `experiments/`: paper/evaluation scripts (Defect4MR evaluation, dataset controls, paper tables); outputs go to git-ignored `experiments/outputs/`. `tools/`: maintainer scripts (build, publish, repro, docs). `docs/`: protocol, metric, dataset-spec and quality-gate docs.
+- `experiments/`: paper/evaluation scripts (Defect4MR evaluation, dataset controls, paper tables); outputs go to git-ignored `experiments/outputs/`. `tools/`: maintainer scripts (build, publish, repro, docs). `docs/`: protocol, metric, dataset-spec and quality-gate docs. `factory/`: build-server scripts that produced the released dataset packages (see `factory/AGENTS.md`).
 
 ## Adding metrics (see ../CONTRIBUTING.md)
 
