@@ -8,7 +8,8 @@ MR scenarios (suites are drawn uniformly from the valid pairs, clean.json status
     m = 2, 3   a combination of 2 (3) MRs         every combination, at most --max-combos per m
     m = all    every MR of the subject ("Cross-MR")
 Suite sizes --k (default 25 100), seeds --seeds (default 0 1), --suites suites per cell (default 200).
-Ground truth: MS_mt (MR-violation kills on valid mutants).
+Ground truth (--gt, default strict-reached as agreed with nhóm 1): MS_mt on kill_matrix_strict (an MR violation that is
+not also a crash), counting only valid mutants that some pair reaches. --gt kill reproduces the runs before 03/12.
 
 Besides the TV2 metrics, three control "metrics" calibrate the meta-metrics:
     CTRL_oracle  = MS_mt itself      (a perfect metric: every meta-metric should give its best value)
@@ -42,6 +43,19 @@ TV2_METRICS = ["MC_line", "MC_branch", "MC_func", "MC_perMR", "MC_pairmean", "C_
                "BCMD", "BFHD", "BFMD", "SCMD", "SFHD", "SFMD", "ED_cosine", "ED_jaccard", "ED_weighted"]
 CONTROLS = ["CTRL_oracle", "CTRL_anti", "CTRL_noise"]
 KEYS = ("lines", "branches", "functions")
+
+
+GT_CHOICES = ("strict-reached", "strict", "kill")
+
+
+def gt_kill_matrix(tel, gt):
+    """Kill matrix (valid mutants x pairs) used as ground truth. Mutants without a 'mutant_reached' flag count as reached."""
+    n_mut = len(tel["kill_matrix"])
+    keep = np.asarray(tel.get("mutant_valid", np.ones(n_mut, bool)), bool)
+    if gt == "strict-reached":
+        keep = keep & np.asarray(tel.get("mutant_reached", np.ones(n_mut, bool)), bool)
+    key = "kill_matrix" if gt == "kill" else "kill_matrix_strict"
+    return np.asarray(tel[key], bool)[keep]
 
 
 def scenarios(mrs, max_combos, rng):
@@ -83,7 +97,7 @@ def meta_values(s, gt, revealed, cov, META):
     return row
 
 
-def run_subject(sid, ks, seeds, n_suites, max_combos):
+def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
     warnings.filterwarnings("ignore")
     from mteval.core.subject import Subject
     from mteval.meta_metrics import META_METRICS
@@ -97,12 +111,12 @@ def run_subject(sid, ks, seeds, n_suites, max_combos):
     valid_pair = np.array([str(clean.get(str(i), {}).get("status", "pass")) == "pass" for i in range(n_pool)])
     mr = np.asarray(tel["mr_ids"]).astype(str)
     mrs = sorted(set(mr))
-    kill = np.asarray(tel["kill_matrix"], bool)[np.asarray(tel["mutant_valid"], bool)]
+    kill = gt_kill_matrix(tel, gt_mode)
     metrics = {m: get_metric(m) for m in TV2_METRICS}
     rng_sc = np.random.default_rng(2026)
     rows, suite_rows = [], []
     info = {"path": str(subj.path), "manifest_md5": hashlib.md5((subj.path / "MANIFEST.sha256").read_bytes()).hexdigest(),
-            "n_pairs": n_pool, "n_valid_pairs": int(valid_pair.sum()), "n_valid_mutants": int(kill.shape[0]),
+            "n_pairs": n_pool, "n_valid_pairs": int(valid_pair.sum()), "n_gt_mutants": int(kill.shape[0]), "gt": gt_mode,
             "mrs": mrs, "cells": []}
     for m_size, label, combo in scenarios(mrs, max_combos, rng_sc):
         pool = np.flatnonzero(valid_pair & np.isin(mr, combo))
@@ -152,13 +166,14 @@ def main():
     ap.add_argument("--suites", type=int, default=200)
     ap.add_argument("--max-combos", type=int, default=6)
     ap.add_argument("--jobs", type=int, default=5)
+    ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/tv2_meta_eval"))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     all_rows, all_suites, info = [], [], {"params": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
                                           "dataset": "Zenodo 24424157 (v1-preview draft)", "subjects": {}}
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:
-        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos) for s in args.subjects]
+        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos, args.gt) for s in args.subjects]
         for f in futs:
             sid, rows, srows, inf = f.result()
             all_rows += rows
