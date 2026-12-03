@@ -29,7 +29,8 @@ large/     large tier (SQLite, DuckDB, Z3, CVC4): wrappers around mc-validity
 | `sir_gen.py` | Generates MR pairs for a SIR program from its test universe (Xie et al. 2013, 3 MRs). `sir_gen.py PROG UNIVERSE INPUTS_DIR ORIG_EXE OUT_DIR [SEED]` |
 | `gen_tcas_xie.py`, `sir_tcas_pipeline.py`, `run_tcas.sh` | Same for tcas, which takes its input as arguments |
 | `grep_gen.py`, `run_grep.sh` | grep: 6 MRs (Xie 2013 MR1-3, Cao 2013 MR1, 3, 6); 1,586 of 2,986 mutants sampled (seed 2026) |
-| `sir_rel.py` | Output relation of each MR (equality, count, subset) |
+| `grep_gen_ren.py`, `run_grep_ren.sh` | grep, supplementary set (not in v1): 4 MRs of Ren et al., IST 2026 (artifact github.com/BUAA-SUT/EMS, MR5, MR7, MR8, MR12), 500 pairs each, on grep_xie's regexes, input files and mutant sample. Output dir `pairs/grep_ren`. `CORES="a b c" bash run_grep_ren.sh` runs the kill phase as one `K_SHARD` container per core |
+| `sir_rel.py` | Output relation of each MR (equality, count, subset; `sub` = the lines of one side are a sub-multiset of the other's, or `-c` counts compare, for the Ren et al. MRs) |
 | `sir_pipeline.py` | Phases `build`, `list`, `cov`, `clean`, `kill`; runs inside `dc_sqlite`. All phases resume where they stopped |
 | `run_sir_prog.sh`, `run_sir_all.sh` | Runs the phases for one program, or for all, on core `$SIR_CPU` |
 | `mull_all.yml` | Mull mutator set (`cxx_all`) |
@@ -96,8 +97,11 @@ python3 large/stab_large.py <mull_code_dir> <out_dir> <n> > release/stability_27
   regenerate the released schedule2 package (4,078 follow-up files differed). It now writes 0.999 only for schedule.
 - **Z3:** pairs whose gcov run hit the 5 s timeout have an empty coverage side. They are marked `cov_empty` and are
   not valid (pairs 346 and 862).
-- **CVC4:** `libcvc4` is a shared library in the artifact's Dockerfile, so Mull mutates only the CLI driver
-  (125 mutants, none in the solver core). No mutant is killed on valid pairs.
+- **CVC4:** `libcvc4` is a shared library in the artifact's Dockerfile, and the artifact runs `mull-runner` without
+  `--ld-search-path`, so it sees only the 125 mutants of the CLI driver (none killed on valid pairs). Since 29/11/2026
+  the package uses the population including `libcvc4.so` (21,181 mutants; sample of 2,000, seed 2026, 599 on covered
+  lines): `large/cvc4_lib/` (`list_lib.py`, `run.sh`, `make_analysis.py`, kill stability `run_stab.sh`). On valid
+  pairs 28 mutants are killed; 328 more fail only pairs that already fail on the original binary.
 
 ## Not covered yet
 

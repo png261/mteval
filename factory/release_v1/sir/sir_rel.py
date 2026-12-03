@@ -30,11 +30,30 @@ def _close(x, y, tol):
     return abs(x - y) <= tol
 
 
+def _counts(o):  # grep -c output -> int, None if it is not one number
+    try:
+        return int(o.strip())
+    except ValueError:
+        return None
+
+
+def _lines(o):
+    ls = o.split("\n")
+    return ls[:-1] if ls and ls[-1] == "" else ls
+
+
 def check(rel, info, oa, ob):
     if oa is None or ob is None:
         return False
     if rel == "eq":
         return oa == ob
+    if rel == "sub":  # grep, Ren et al. IST 2026 MRs: the lines of one side are a sub-multiset of the other's
+        x, y = (oa, ob) if info["d"] == "ab" else (ob, oa)  # x must be included in y
+        if info.get("c"):  # -c: compare the counts
+            cx, cy = _counts(x), _counts(y)
+            return cx is not None and cy is not None and cx <= cy
+        cx, cy = collections.Counter(_lines(x)), collections.Counter(_lines(y))
+        return all(cy[k] >= v for k, v in cx.items())
     if rel == "count_eq":  # schedule2 (and schedule MR3): only the number of printed jobs
         return len(oa.split()) == len(ob.split())
     if rel == "pt_upper":  # same number of tokens; keyword -> identifier; other categories unchanged

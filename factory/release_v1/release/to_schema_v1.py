@@ -136,7 +136,8 @@ DEVIATIONS = {
                      "cov_corrupt and are not valid"],
     "z3": ["pairs whose gcov run hit the 5 s timeout have an empty coverage side and are marked cov_empty",
            "line coverage, MC and mutation score differ from Table 4 of Ba et al.; their Z3 test pool is not published"],
-    "cvc4": ["libcvc4 is a shared library in the artifact Dockerfile, so Mull mutates only the cvc4 driver",
+    "cvc4": ["the mutant population includes libcvc4.so (21,181 mutants, mull-runner --ld-search-path); the artifact of "
+             "Ba et al. mutates only the cvc4 driver (125 mutants), so the mutation score is not comparable with their Table 4",
              "MC differs from Table 4 of Ba et al.; their CVC4 test pool is not published"],
     "duckdb": ["the test pool was regenerated (one random SQLancer database, no fixed seed); line coverage is "
                "above Table 4 of Ba et al. for every suite. Two pools from new seeds (27/11/2026) gave 27.2 % and 24.3 % "

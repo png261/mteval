@@ -45,13 +45,16 @@ SUBJ = {
                system="Z3 commit 3049f57 (source not included; MIT, github.com/Z3Prover/z3)",
                mrs=SMT_MRS,
                mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 of 6,628 mutants (seed 2026); 380 on covered lines"),
-    "cvc4": dict(tier="large", src=f"{D}/analysis_cvc4", kit=f"{D}/cvc4",
+    # 29/11: mutants of libcvc4.so too (factory/release_v1/large/cvc4_lib: run.sh, make_analysis.py builds src);
+    # coverage, pairs and baseline are those of analysis_cvc4 (symlinked), kit cvc4_lib has the libcvc4 sample.json
+    "cvc4": dict(tier="large", src=f"{H}/chi/cvc4_lib/analysis", kit=f"{D}/cvc4_lib",
                  extras=["sql", "sample.json", "cov_meta.json"],
                  system="CVC4 commit 40eac7f (github.com/CVC4/CVC4-archived; source not included)",
                  mrs=SMT_MRS,
-                 mutants="Mull 0.34 (cxx_default), whole population of 125 mutants. libcvc4 is a shared library (as in the "
-                         "artifact Dockerfile), so Mull mutates only the cvc4 executable: all mutants are in src/main (command-line "
-                         "driver), none in the solver core. Use CVC4 for coverage and MC; its kill data is a weak ground truth"),
+                 mutants="Mull 0.34 (cxx_default), seeded sample of 2,000 of 21,181 mutants (seed 2026); 599 on covered lines. "
+                         "The population includes the mutants in libcvc4.so (mull-runner --ld-search-path /app/cvc4_mull/build/src), "
+                         "the solver core; the artifact of Ba et al. runs mull-runner without it and has only the 125 mutants of "
+                         "the cvc4 executable (src/main, command-line driver)"),
     # clean: baseline of kit tvm/v2 (HOME=/tmp; kit v1 ran with HOME=/ and every pair passed trivially, rq2/LOG.md 20/11)
     # scan: per-pair class of rq2/code/tvm_illformed.py on kit tvm/v2 (ok, illformed, bothfail, onefail)
     "tvm": dict(tier="large", src=f"{D}/analysis_tvm", kit=f"{D}/tvm",
