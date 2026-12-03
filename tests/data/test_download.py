@@ -72,6 +72,15 @@ def test_download_rejects_checksum_mismatch(tmp_path, monkeypatch, record_md5, c
     assert not list((tmp_path / "data").glob("mteval_dl_*"))
 
 
+def test_download_accepts_file_matching_record_when_catalog_pin_is_stale(tmp_path, monkeypatch, capsys):
+    """A package re-uploaded after catalog.json was written: the record's md5 decides, the stale pin is reported."""
+    tb = _tarball(GOOD)
+    client, _ = _client(tmp_path, monkeypatch, tb, record_md5=hashlib.md5(tb).hexdigest(), catalog_md5="0" * 32)
+    out = client.download_subject("sqlite", record_id="1")
+    assert (out / "data.txt").read_bytes() == b"payload"
+    assert "differs from the Zenodo record" in capsys.readouterr().out
+
+
 def test_download_rejects_path_traversal_archive(tmp_path, monkeypatch):
     from mteval.exceptions import ZenodoDownloadError
     client, _ = _client(tmp_path, monkeypatch, _tarball({**GOOD, "../evil.txt": b"x"}))
