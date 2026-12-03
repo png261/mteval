@@ -1,0 +1,49 @@
+name: paper
+
+# Builds the arXiv short paper with pdfLaTeX (the engine arXiv uses), in two variants:
+#   main.pdf        drafting version with the outline notes and TODOs
+#   main-final.pdf  submission version (\shownotesfalse); its page count is reported in the job summary
+on:
+  push:
+    branches: [main]
+    paths: ["paper/draft/arxiv-short/**", ".github/workflows/paper.yml"]
+  pull_request:
+    paths: ["paper/draft/arxiv-short/**", ".github/workflows/paper.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: paper/draft/arxiv-short
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare submission variant (notes hidden)
+        run: sed 's/^\\shownotestrue/\\shownotesfalse/' main.tex > main-final.tex
+
+      - name: Build with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper/draft/arxiv-short
+          root_file: |
+            main.tex
+            main-final.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Report page count
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          for f in main.pdf main-final.pdf; do
+            echo "$f: $(pdfinfo "$f" | awk '/^Pages/ {print $2}') pages" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: |
+            paper/draft/arxiv-short/main.pdf
+            paper/draft/arxiv-short/main-final.pdf
