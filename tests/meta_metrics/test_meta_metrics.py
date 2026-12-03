@@ -323,6 +323,23 @@ def test_normalized_effectiveness():
     assert mm.normalized_effectiveness(5, 0) == 0.0
 
 
+def test_suite_normalized_effectiveness_counts_covered_mutants_from_lines():
+    lines = np.zeros((3, 2, 4), int)
+    lines[0, 0, 0] = lines[0, 1, 1] = 1        # pair 0 runs lines 0 (source) and 1 (follow-up)
+    lines[1, 0, 2] = 1                         # pair 1: line 2
+    lines[2, 0, 3] = 1                         # pair 2: line 3
+    kill = np.zeros((4, 3), bool)
+    kill[0, 0] = kill[1, 2] = kill[2, 2] = kill[3, 1] = True
+    tele = {"lines": lines, "kill_matrix": kill, "mutant_line": np.array([0, 2, 3, -1])}
+    # suite {0, 1}: lines 0-2 run -> m0, m1 covered; m3 (no line) is killed, so counted; kills m0, m3 -> 2 / 3
+    assert mm.suite_normalized_effectiveness([0, 1], tele) == pytest.approx(2 / 3)
+    # suite {2}: line 3 -> m2 covered; m1 killed -> counted; both killed -> 1
+    assert mm.suite_normalized_effectiveness([2], tele) == pytest.approx(1.0)
+    # only m0 and m2 count
+    assert mm.suite_normalized_effectiveness([0, 1], tele, mutant_mask=[True, False, True, False]) == pytest.approx(1.0)
+    assert np.isnan(mm.suite_normalized_effectiveness([0], {"lines": lines, "kill_matrix": kill}))
+
+
 def test_registry_now_includes_new_meta_metrics_and_stays_finite():
     for name in ("logistic_gain", "point_biserial", "rank_biserial", "incremental_r2"):
         assert name in mm.META_METRICS
