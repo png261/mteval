@@ -112,6 +112,8 @@ Dùng đúng một cách gọi cho mỗi khái niệm. Lần đầu xuất hiệ
 
 ## Build
 
+`main.pdf` (drafting version, notes visible) is committed for team members without a LaTeX install. It is a snapshot built by CI with pdfLaTeX: rebuild it (or download the `paper-pdf` artifact of the latest CI run) and commit it again when the text changes.
+
 CI (`.github/workflows/paper.yml`) builds both variants with pdfLaTeX on every PR that touches this folder and uploads them as the `paper-pdf` artifact; the job summary shows the page count of the submission variant.
 
 ```bash
