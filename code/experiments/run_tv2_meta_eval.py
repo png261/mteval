@@ -178,7 +178,7 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--subjects", nargs="+", default=["tcas", "replace", "totinfo", "sqlite", "duckdb"])
+    ap.add_argument("--subjects", nargs="+", default=["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb"])
     ap.add_argument("--k", type=int, nargs="+", default=[25, 100])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
     ap.add_argument("--suites", type=int, default=200)

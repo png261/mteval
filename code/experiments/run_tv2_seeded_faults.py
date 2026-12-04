@@ -22,7 +22,7 @@ import pandas as pd
 
 from run_tv2_meta_eval import draw_suites, scenarios
 
-SIR = ["tcas", "replace", "totinfo"]
+SIR = ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2"]
 
 
 def main():
