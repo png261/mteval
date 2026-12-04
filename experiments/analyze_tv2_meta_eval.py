@@ -37,7 +37,7 @@ META = ["kendall_tau", "concordance_ratio", "a12_median_split", "auc_roc", "top1
         "fault_revelation_lift", "lift_per_mutant", "false_security_rate", "saturation_rate", "false_alarm_rate",
         "coeff_of_variation"]
 LOWER_BETTER = {"selection_regret", "false_security_rate", "saturation_rate", "false_alarm_rate"}
-TIER = {"tcas": "SIR", "replace": "SIR", "totinfo": "SIR", "sqlite": "DBMS", "duckdb": "DBMS"}
+TIER = {**{s: "SIR" for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")}, "sqlite": "DBMS", "duckdb": "DBMS"}
 
 
 def kendall_w(mat):
