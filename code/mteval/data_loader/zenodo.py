@@ -12,7 +12,7 @@ import shutil
 import tarfile
 import tempfile
 from pathlib import Path
-from typing import Optional, List, Dict, Any, Set
+from typing import Optional, List, Dict, Any, Tuple
 
 import httpx
 
@@ -50,18 +50,17 @@ def safe_extractall(tar: tarfile.TarFile, dest: Path) -> None:
     tar.extractall(dest)
 
 
-def _md5_values(file_info: Optional[Dict[str, Any]], meta: Optional[Dict[str, Any]]) -> Set[str]:
-    """MD5 checksums published for a package (Zenodo record entry and catalog)."""
-    values = set()
+def _md5_values(file_info: Optional[Dict[str, Any]], meta: Optional[Dict[str, Any]]) -> Tuple[Optional[str], Optional[str]]:
+    """MD5 published for a package: (Zenodo record entry, catalog). None where absent."""
+    record = None
     if file_info:
         chk = str(file_info.get("checksum") or "")
         if chk.startswith("md5:"):
             chk = chk[4:]
         if chk and ":" not in chk:
-            values.add(chk.lower())
-    if meta and meta.get("md5"):
-        values.add(str(meta["md5"]).lower())
-    return values
+            record = chk.lower()
+    catalog = str(meta["md5"]).lower() if meta and meta.get("md5") else None
+    return record, catalog
 
 
 def _find_subject_root(extract_dir: Path, sid: str) -> Optional[Path]:
@@ -131,14 +130,20 @@ class ZenodoClient:
             raise ZenodoDownloadError(f"Download failed for {download_url}: {e}")
 
     def _verify_checksum(self, path: Path, file_info: Optional[Dict[str, Any]], meta: Optional[Dict[str, Any]]) -> None:
-        expected = _md5_values(file_info, meta)
-        if not expected:
+        # The record's checksum describes the file Zenodo serves now, so it decides. The catalog pin is used only
+        # when the record gives none; a catalog pin older than the record (package re-uploaded) is reported.
+        record, catalog = _md5_values(file_info, meta)
+        expected = record or catalog
+        if expected is None:
             print(f"[!] No published checksum for '{path.name}': integrity not verified")
             return
         actual = compute_md5(path)
-        if actual not in expected or len(expected) > 1:
-            raise ZenodoDownloadError(
-                f"Checksum mismatch for '{path.name}': got md5 {actual}, published {sorted(expected)}")
+        if actual != expected:
+            src = "Zenodo record" if record else "catalog.json"
+            raise ZenodoDownloadError(f"Checksum mismatch for '{path.name}': got md5 {actual}, {src} has {expected}")
+        if record and catalog and catalog != record:
+            print(f"[!] catalog.json md5 for '{path.name}' ({catalog}) differs from the Zenodo record ({record}): "
+                  "the package was re-uploaded after the catalog was written; the file matches the record")
 
     def download_subject(
         self,

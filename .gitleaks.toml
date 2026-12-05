@@ -10,3 +10,9 @@ paths = [
   '''references/.*\.pdf''',
   '''presentations/.*\.pdf''',
 ]
+# SHA-256 of the public SIR printtokens/printtokens2 tarballs (factory/release_v1/release/pack_release.py);
+# generic-api-key fires on them because the dict key contains "tokens".
+regexes = [
+  '''c8b2acc0c82443c2302e7cbb0c861db7ec0b76f0d9424a120e32b02419839eae''',
+  '''818dbc817a4709a7b1d5964d2866d2395e195c5a414b90f33171a32999fba0a0''',
+]

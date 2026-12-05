@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it and the studies whose subjects, MRs and test pools it reuses."
+title: "MTEval v1: metamorphic test pairs, coverage and mutant kill matrices"
+type: dataset
+# TODO before release: authors (the creators listed on the Zenodo record), DOI, license, date-released
+authors:
+  - name: "MTEval project, Group 1"
+references:
+  - type: conference-paper
+    title: "Metamorphic Coverage"
+    authors:
+      - family-names: Ba
+        name-suffix: "et al. (full author list: TODO from the paper)"
+    conference:
+      name: "ISSTA 2026"
+    notes: "Artifact github.com/nus-test/metamorphic_coverage @5d52863: subjects, MRs and harness of the large tier"
+  - type: article
+    title: "Metamorphic slice: An application in spectrum-based fault localization"
+    authors:
+      - family-names: Xie
+        given-names: Xiaoyuan
+      - family-names: Wong
+        given-names: W. Eric
+      - family-names: Chen
+        given-names: Tsong Yueh
+      - family-names: Xu
+        given-names: Baowen
+    journal: "Information and Software Technology"
+    volume: 55
+    issue: 5
+    start: 866
+    end: 879
+    year: 2013
+    doi: "10.1016/j.infsof.2012.08.008"
+  - type: conference-paper
+    title: "On the Correlation between the Effectiveness of Metamorphic Relations and Dissimilarities of Test Case Executions"
+    authors:
+      - family-names: Cao
+        given-names: Yuxiang
+      - family-names: Zhou
+        given-names: Zhi Quan
+      - family-names: Chen
+        given-names: Tsong Yueh
+    conference:
+      name: "QSIC 2013"
+    start: 153
+    end: 162
+    year: 2013
+  - type: article
+    title: "Supporting controlled experimentation with testing techniques: An infrastructure and its potential impact"
+    authors:
+      - family-names: Do
+        given-names: Hyunsook
+      - family-names: Elbaum
+        given-names: Sebastian
+      - family-names: Rothermel
+        given-names: Gregg
+    journal: "Empirical Software Engineering"
+    volume: 10
+    issue: 4
+    start: 405
+    end: 435
+    year: 2005
+    notes: "SIR"
