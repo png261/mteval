@@ -4,7 +4,7 @@
 Reads unpacked MTEval v1 packages and writes, per package:
   population and run set (how the mutants were chosen), Mull operator set,
   mutants reached by a pair, killed (raw kill matrix: MR violation),
-  killed in kill_matrix_strict (kill cells that are also crash cells removed),
+  killed in kill_matrix_strict (kill cells that are also crash or timeout cells removed),
   share of killed mutants that depend on crash cells (audit warning G5),
   distinct kill sets and minimal (dynamic subsuming) mutants on the strict matrix,
   kill cells removed because a re-run did not reproduce them, and kill stability.
@@ -41,7 +41,8 @@ def stats(path: str) -> dict:
     run_ids = set(run["mids"]) if isinstance(run, dict) and "mids" in run else {m["mid"] for m in muts}
     ms = [m for m in muts if m["mid"] in run_ids]
     raw = [frozenset(p for p in (m.get("kills") or []) if p in valid) for m in ms]
-    crash = [frozenset(m.get("crashes") or []) for m in ms]
+    # crash cells include timeouts, as in Subject.telemetry["kill_matrix_strict"] and the audit (G5)
+    crash = [frozenset((m.get("crashes") or []) + (m.get("timeouts") or []) + (m.get("timedout") or [])) for m in ms]
     strict = [k - c for k, c in zip(raw, crash)]
     killed = sum(1 for k in raw if k)
     killed_strict = sum(1 for k in strict if k)
@@ -92,7 +93,7 @@ def main() -> None:
                   f"{r['reached']:,} ({pct(r['reached'], r['run'])}) | {r['killed']} | {r['killed_strict']} | "
                   f"{r['crash_dependent']} ({pct(r['crash_dependent'], r['killed'])}) | {r['distinct_strict']} | "
                   f"{r['minimal_strict']} | {r['kill_cells_not_reproduced'] or 0:,} |")
-    md += ["", "Killed (strict): at least one kill cell that is not also a crash cell (`kill_matrix_strict`).",
+    md += ["", "Killed (strict): at least one kill cell that is not also a crash or timeout cell (`kill_matrix_strict`).",
            "Minimal: distinct strict kill sets that contain no other strict kill set (dynamic subsumption).", ""]
     (OUTPUT_DIR / "mutant_kill_stats.md").write_text("\n".join(md))
     print("\n".join(md))
