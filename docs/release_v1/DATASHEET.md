@@ -18,11 +18,13 @@ Follows "Datasheets for Datasets" (Gebru et al., CACM 64(12), 2021). Package for
   input), their validity on the original program, per-side coverage (lines with hit counts, branches, functions),
   and the ground truth: which pairs kill which mutants; for the SIR programs also seeded faults; for SQLite also
   real bugs.
-* **Subjects.** Large tier: SQLite, DuckDB, Z3, CVC4, TVM (TLP and NoREC; YinYang and SAE; HirGen). Medium tier: grep.
+* **Subjects.** Large tier: SQLite, DuckDB, Z3 (TLP and NoREC; YinYang and SAE). Medium tier: grep. CVC4 was withdrawn
+  on 06/12/2026 (mutants only in the command-line driver, no kills on valid pairs); TVM is not in the deposit.
   Small tier: tcas, tot_info, replace, schedule, schedule2, print_tokens, print_tokens2.
 * **Counts.** In each package's `subject_meta.json` (`counts`) and README.
-* **Sampling.** Large-tier mutants are a uniform sample of 2,000 of the Mull population (seed 2026; CVC4: all 125);
-  grep: every mutant on a covered line; small tier: every mutant. Pairs form 10 original suites of 100 per MR where
+* **Sampling.** DuckDB, Z3, grep and the small tier: the whole Mull population (DuckDB less 35 excluded mutants, listed
+  in `population.json`; mutants no pair executes are not run and are not killed). SQLite: a uniform sample of 2,000
+  (seed 2026) until its whole-population package is released. Pairs form 10 original suites of 100 per MR where
   the MR has enough valid pairs.
 * **Missing or excluded.** Pairs that violate their MR on the original program, are nondeterministic, or have an
   empty coverage side are kept but marked invalid in `clean.json`; ground truth uses valid pairs only. Program
@@ -54,7 +56,6 @@ schema (`to_schema_v1.py`). The raw outputs of the runs stay on the build server
   above Ba et al.).
 * SMT pools are regenerated; MC (Z3, CVC4) and Z3 mutation score differ from Ba et al.
 * SAE pairs mostly violate their relation on the original solver: use them for coverage and MC only.
-* CVC4 mutants are only in the command-line driver (shared library in the artifact build): no kills on valid pairs.
 * No equivalent-mutant filter yet.
 * schedule MR1 and MR2 use ratio 0.999 instead of 1.00 (see the package README).
 * Every deviation is listed in `subject_meta.json` (`deviations`) of its package.

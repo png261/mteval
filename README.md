@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
-[![Benchmark](https://img.shields.io/badge/v1--preview-5_subjects_%7C_20.5K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
+[![Benchmark](https://img.shields.io/badge/v1--preview-11_subjects_%7C_52K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../LICENSE)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
 
@@ -39,7 +39,7 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 **MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
 - **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them 10 core criteria spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
-- **Benchmark (v1-preview)**: SQLite and DuckDB (6,000 SQLancer pairs each, sampled Mull mutants) plus the SIR programs tcas, tot_info and replace, with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
+- **Benchmark (v1-preview)**: SQLite, DuckDB (6,000 SQLancer pairs each) and Z3 (large tier), grep (medium) and seven SIR programs (small), with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
 - **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
 - **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
 
@@ -75,17 +75,23 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 ## 🏆 Benchmark Suite (v1-preview release)
 
-The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with five subjects. Every number below was measured from the downloaded packages (checksums verified, `mteval dataset audit` run on each). Real-defect data (Defect4MR) is **not** part of this release.
+The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with eleven subjects (52,092 pairs, 49,604 valid; 27,075 mutants). Every number below was counted from the packages on the draft on 06/12/2026 (MD5 checked against Zenodo). Real-defect data (Defect4MR) is a separate record.
 
-| Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed (MR violation) | Reached by a pair | Audit | Package |
-|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|:---|
-| **SQLite** | Large | Embedded DBMS | 6 | 6,000 (6,000) | 2,000 | 120 | 34% | 0 errors; 25% of killed mutants depend on crash cells, 106 crash-dominated mutants, mostly unreachable mutants | `mteval_sqlite_v1.tar.gz` (412.1 MB) |
-| **DuckDB** | Large | Columnar DBMS | 6 | 6,000 (5,990) | 1,995 | 125 | 29% | 0 errors; 35% of killed mutants depend on crash cells, 51 crash-dominated mutants, mostly unreachable mutants | `mteval_duckdb_v1.tar.gz` (427.6 MB) |
-| **replace** | Small (SIR) | Regex substitution | 3 | 3,007 (2,997) | 303 | 121 | 96% | 0 errors, 0 warnings | `mteval_replace_v1.tar.gz` (2.7 MB) |
-| **tot_info** | Small (SIR) | Statistics | 3 | 1,463 (1,459) | 221 | 89 | 96% | 0 errors; 7 crash-dominated mutants | `mteval_totinfo_v1.tar.gz` (1.1 MB) |
-| **tcas** | Small (SIR) | Collision avoidance | 3 | 4,089 (4,082) | 87 | 49 | 92% | 0 errors; 65-line universe, 91% of pairs have identical arm coverage | `mteval_tcas_v1.tar.gz` (0.6 MB) |
+| Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed | Reached by a pair | Package |
+|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|
+| **SQLite** | Large | DBMS | 6 | 6,000 (6,000) | 2,000 (sample) | 118 | 34% | `mteval_sqlite_v1.tar.gz` (582.5 MB) |
+| **DuckDB** | Large | DBMS | 6 | 6,000 (5,990) | 14,328 (all but 35) | 940 | 28% | `mteval_duckdb_v1.tar.gz` (753.7 MB) |
+| **Z3** | Large | SMT solver | 3 | 3,000 (2,138) | 6,628 (all) | 125 | 20% | `mteval_z3_v1.tar.gz` (595.5 MB) |
+| **grep** | Medium | Text processing | 6 | 3,000 (3,000) | 2,986 (all) | 368 | 53% | `mteval_grep_v1.tar.gz` (23.0 MB) |
+| **replace** | Small (SIR) | Text processing | 3 | 3,007 (2,997) | 303 | 121 | 96% | `mteval_replace_v1.tar.gz` (3.8 MB) |
+| **print_tokens** | Small (SIR) | Text processing | 3 | 6,673 (6,384) | 158 | 72 | 94% | `mteval_printtokens_v1.tar.gz` (5.2 MB) |
+| **print_tokens2** | Small (SIR) | Text processing | 3 | 6,651 (6,067) | 157 | 64 | 96% | `mteval_printtokens2_v1.tar.gz` (6.0 MB) |
+| **schedule** | Small (SIR) | Scheduling | 3 | 6,033 (5,551) | 83 | 49 | 100% | `mteval_schedule_v1.tar.gz` (4.9 MB) |
+| **schedule2** | Small (SIR) | Scheduling | 3 | 6,176 (5,936) | 124 | 42 | 100% | `mteval_schedule2_v1.tar.gz` (5.4 MB) |
+| **tot_info** | Small (SIR) | Numerical | 3 | 1,463 (1,459) | 221 | 89 | 96% | `mteval_totinfo_v1.tar.gz` (1.4 MB) |
+| **tcas** | Small (SIR) | Control logic | 3 | 4,089 (4,082) | 87 | 49 | 92% | `mteval_tcas_v1.tar.gz` (0.8 MB) |
 
-> *Audit column: results of `mteval dataset audit` on each package. Run it yourself before relying on a kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`). TVM, Z3, CVC4, grep, PostgreSQL, the other SIR programs and the Defect4MR archive described in earlier versions of this README are **not** in the v1-preview deposit and are not available until published and audited.* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash cells and, for Z3, SAE pairs: SQLite 88, DuckDB 615, Z3 96 (the other subjects have no crash-only kills). SQLite still holds the 2,000-mutant sample; the whole population is being packaged. CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 
 ---
@@ -105,7 +111,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 | **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
 | **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Premier Scientific Computing Libraries** |
 
-> **Evaluating MTEval on Defect4MR.** The v1-preview table above lists only the five deposited subjects: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
+> **Evaluating MTEval on Defect4MR.** The v1-preview table above lists only the MTEval packages: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
 
 > **Two-Arm Ground Truth**: For all 34 `verified_full` defects, the metamorphic relation oracle returns **PASS on the fixed arm** and **VIOLATED on the buggy arm**, with 0 false positives. For the complete per-defect ledger, commit links, and reproduction scripts, see [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
 
@@ -157,23 +163,23 @@ mypy
 mteval dataset list
 
 # Download and unpack a benchmark subject
-mteval dataset download --subject cvc4
+mteval dataset download --subject tcas
 
 # Audit a subject directory (hard errors + measured ground-truth warnings)
-mteval dataset audit ~/.cache/mteval/subjects/cvc4
+mteval dataset audit ~/.cache/mteval/subjects/tcas
 
 # Fast schema validation
-mteval dataset validate ~/.cache/mteval/subjects/cvc4
+mteval dataset validate ~/.cache/mteval/subjects/tcas
 ```
 
 ### 2. Evaluating Adequacy Criteria
 
 ```bash
-# Evaluate Differential Coverage (C_diff) on CVC4 with suite size k=50
-mteval evaluate --subject cvc4 --metric C_diff --suite-size 50
+# Evaluate Differential Coverage (C_diff) on tcas with suite size k=50
+mteval evaluate --subject tcas --metric C_diff --suite-size 50
 
-# Evaluate Statement Coverage (C_stmt) on TVM with suite size k=20
-mteval evaluate --subject tvm --metric C_stmt --suite-size 20
+# Evaluate Statement Coverage (C_stmt) on replace with suite size k=20
+mteval evaluate --subject replace --metric C_stmt --suite-size 20
 
 # Evaluate Pairwise Joint Coverage (C_pair) on DuckDB
 mteval evaluate --subject duckdb --metric C_pair --suite-size 100
@@ -197,9 +203,9 @@ import mteval
 import numpy as np
 
 # Load a benchmark subject (automatically cached if not present)
-subject = mteval.load_subject("tvm")
+subject = mteval.load_subject("tcas")
 print(subject)
-# <Subject: tvm (MRs: 4, Mutants: 200, Pairs: 100)>
+# <Subject: tcas (MRs: 3, Mutants: 87, Telemetry: [...])>
 
 # Evaluate Differential Coverage on a sampled test suite
 test_suite = np.array([0, 1, 5, 12, 18, 24, 42])
@@ -232,7 +238,7 @@ print(report.metrics["kill_rate"], report.metrics.get("reached_rate"))
 import numpy as np
 
 # Load exact execution spectra for verified Defect4MR real defects
-spectra = np.load("~/.cache/mteval/subjects/cvc4/sbfl_spectra.npz")
+spectra = np.load("~/.cache/mteval/subjects/<subject>/sbfl_spectra.npz")
 ep, ef, np_, nf = spectra["ep"], spectra["ef"], spectra["np"], spectra["nf"]
 
 # Compute Ochiai fault-localization suspiciousness scores
@@ -355,8 +361,7 @@ To reproduce all evaluations and tables from the paper:
 mteval dataset audit ~/.cache/mteval/subjects/sqlite
 mteval dataset audit ~/.cache/mteval/subjects/duckdb
 mteval dataset audit ~/.cache/mteval/subjects/z3
-mteval dataset audit ~/.cache/mteval/subjects/cvc4
-mteval dataset audit ~/.cache/mteval/subjects/tvm
+mteval dataset audit ~/.cache/mteval/subjects/grep
 
 # 2. Run cross-subject adequacy evaluation
 python experiments/run_full_evaluation.py

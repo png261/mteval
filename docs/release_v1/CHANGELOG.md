@@ -1,5 +1,16 @@
 # Changelog: MTEval v1 packages
 
+## 04-06/12/2026: whole Mull populations for Z3, DuckDB and grep; CVC4 withdrawn
+
+* Z3 1.2.0 (04/12): all 6,628 mutants instead of the sample of 2,000; the 1,306 on covered lines were run.
+* DuckDB 1.2.0 (06/12): 14,328 of 14,363 mutants (35 excluded: 5 hang, k11118 runs out of memory, 29 need more than
+  6 h of one worker); the 4,053 on covered lines were run.
+* grep (06/12): all 2,986 mutants instead of the 1,586 on covered lines; the other 1,400 are executed by no pair and
+  are not killed. `expected_metrics.json` mutation score now divides by 2,986.
+* In all three, mutants of earlier packages keep their records; pairs, coverage and raw counts are unchanged.
+* CVC4 (06/12): withdrawn from the deposit; its 125 mutants are all in the command-line driver and none is killed on a
+  valid pair.
+
 ## 03/12/2026: SIR 1.2.0, SQLite / DuckDB / Z3 1.1.0, CVC4 1.1.0: raw execution counts
 
 Only `elements.npz` (new members), `elements_meta.json` (`count_arrays`), `subject_meta.json` (`package_version`,
