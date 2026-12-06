@@ -10,4 +10,5 @@ class BFHD(EDBase):
     """Cao et al. (QSIC 2013) BFHD: mean over the suite's MGs."""
     kind = "fhd"
     key = "branches"
+    count_key = "branch_counts"
     agg = "mean"

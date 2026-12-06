@@ -10,4 +10,5 @@ class SFHD(EDBase):
     """Cao et al. (QSIC 2013) SFHD: mean over the suite's MGs."""
     kind = "fhd"
     key = "lines"
+    count_key = "line_counts"
     agg = "mean"

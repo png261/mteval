@@ -10,13 +10,17 @@ dense arrays of shape (N_pairs, 2, N_elements) via :class:`LazyCoverageArray`:
     telemetry["lines"]      line hit counts
     telemetry["branches"]   branch coverage (0/1)
     telemetry["functions"]  function coverage (0/1)
+    telemetry["line_counts"], telemetry["branch_counts"]
+                            raw execution counts, when the package has ``{p}_{s}_line_count`` /
+                            ``{p}_{s}_branch_count`` (aligned with ``_line`` / ``_branch``)
+    telemetry["count_resolution"]  {"lines": "exact"|"log2"|"binary", "branches": "exact"|"binary"}
 
 Note: .npz archives cannot be memory-mapped; arrays inside are read lazily, key by key.
 """
 
 import warnings
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Union
+from typing import Any, Dict, List, Optional, Sequence, Union
 import json
 import numpy as np
 
@@ -30,15 +34,18 @@ class LazyCoverageArray:
 
     kind:        'line' | 'branch' | 'func' (suffix of the per-pair keys)
     with_counts: for 'line', fill hit counts from the aligned '*_hits' arrays instead of 1
+    values:      suffix of aligned value arrays to fill instead ('line_count', 'branch_count': raw execution
+                 counts, uint32, saturating); overrides with_counts
     """
     def __init__(self, npz_data: Any, n_pairs: int, n_elements: int,
-                 kind: str = "line", with_counts: bool = False):
+                 kind: str = "line", with_counts: bool = False, values: Optional[str] = None):
         self._npz = npz_data
         self.n_pairs = int(n_pairs)
         self.n_elements = int(n_elements)
         self.kind = kind
-        self.with_counts = bool(with_counts) and kind == "line"
-        self._dtype = np.uint16 if self.with_counts else np.uint8
+        self.values = values
+        self.with_counts = bool(with_counts) and kind == "line" and values is None
+        self._dtype = np.uint32 if values else (np.uint16 if self.with_counts else np.uint8)
         self.shape = (self.n_pairs, 2, self.n_elements)
         self.ndim = 3
         self._warned = False
@@ -61,7 +68,12 @@ class LazyCoverageArray:
                     f"check n_{self.kind} in elements_meta.json", RuntimeWarning, stacklevel=4)
             values = np.ones(int(valid.sum()), dtype=self._dtype)
             hkey = f"{p_idx}_{side}_hits"
-            if self.with_counts and hkey in self._npz:
+            ckey = f"{p_idx}_{side}_{self.values}"
+            if self.values and ckey in self._npz:
+                counts = np.asarray(self._npz[ckey])
+                if counts.shape == ids.shape:
+                    values = np.minimum(counts[valid], np.iinfo(np.uint32).max).astype(self._dtype)
+            elif self.with_counts and hkey in self._npz:
                 hits = np.asarray(self._npz[hkey])
                 if hits.shape == ids.shape:
                     if hits.dtype == np.int8:  # counts 128..255 were stored wrapped
@@ -197,6 +209,15 @@ def load_telemetry(telemetry_dir: Path, mmap: bool = True) -> Dict[str, Any]:
                     telemetry["branches"] = LazyCoverageArray(data, n_pairs, n_of("branch", "n_branch"), "branch")
                 if "func" in kinds:
                     telemetry["functions"] = LazyCoverageArray(data, n_pairs, n_of("func", "n_func"), "func")
+                # raw execution counts (packages >= add_counts.py); otherwise record how coarse the counts are
+                if "line_count" in kinds:
+                    telemetry["line_counts"] = LazyCoverageArray(data, n_pairs, n_line, "line", values="line_count")
+                if "branch" in kinds and "branch_count" in kinds:
+                    telemetry["branch_counts"] = LazyCoverageArray(data, n_pairs, n_of("branch", "n_branch"), "branch",
+                                                                   values="branch_count")
+                telemetry["count_resolution"] = {
+                    "lines": "exact" if "line_count" in kinds else ("log2" if "hits" in kinds else "binary"),
+                    "branches": "exact" if "branch_count" in kinds else "binary"}
         except TelemetryCorruptedError:
             raise
         except Exception as e:
