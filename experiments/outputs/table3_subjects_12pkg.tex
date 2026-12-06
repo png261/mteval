@@ -1,0 +1,43 @@
+% Table — Hệ thống trong MTEval, theo thể loại và quy mô (Mục III-A). Gộp bảng phân loại + bảng thống kê để tiết kiệm chỗ.
+% Người phụ trách: Nhóm 1
+% Nguồn: 12 gói trên Zenodo draft 24424157 (MD5 khớp, kiểm 06/12/2026; bản trên server quynd ~/chi/counts_0312/pkg,
+%   Z3: ~/chi/fullpop/pkg_0412). #MR: mr_spec.json; #Cặp: số cặp có status "pass" trong clean.json; #Mutant: số bản ghi
+%   trong mutants_all.json; #Bị kill: số mutant có ít nhất một cặp trong kills mà không nằm trong crashes.
+%   Tổng: 45 MR (theo hệ thống), 51.633 cặp hợp lệ (55.092 cặp sinh ra), 13.467 mutant, 1.120 bị kill.
+%   Z3: 125 mutant bị kill nếu tính cả cặp SAE; 29 trong số đó chỉ bị kill trên cặp SAE (báo động giả theo thiết kế, Ba et al. ghi MS N/A).
+% LOC: đếm 06/12/2026 bằng cùng một script kiểu cloc (bỏ dòng trống, dòng chỉ có chú thích; file .c/.h/.cc/.cpp/.hpp):
+%   SQLite sqlite3.c trong gói (commit 0450236c); DuckDB v0.5.1 src/ (tarball GitHub); Z3 /app/z3/src trong ảnh dc_z3;
+%   CVC4 /app/cvc4/src trong ảnh dc_cvc4; SIR source.alt/source.orig; grep versions.alt/versions.seeded/v5 (CtChecker).
+%   Census cũ ghi SIR theo cách đếm khác (tcas 173, tot_info 406, replace 665) và DBMS làm tròn (150.000/250.000).
+\begin{table}[t]
+  \centering
+  \caption{Hệ thống trong \mteval{} theo quy mô và thể loại.}
+  \label{tab:subjects}
+  \setlength{\tabcolsep}{3pt}
+  \color{blue}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllrrrrr}
+    \toprule
+    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
+    \midrule
+    Lớn        & SQLite         & DBMS             & 152.866 & 6 & 6.000 & 2.000 & 88 \\
+               & DuckDB         & DBMS             & 152.908 & 6 & 5.990 & 1.995 & 82 \\
+               & Z3             & SMT solver       & 507.768 & 3 & 2.138 & 6.628 & 96 \\
+               & CVC4           & SMT solver       & 251.911 & 3 & 2.029 & 125   & 0 \\
+    \midrule
+    Trung bình & grep           & Xử lý văn bản    & 10.072  & 6 & 3.000 & 1.586 & 368 \\
+    \midrule
+    Nhỏ        & replace        & Xử lý văn bản    & 512     & 3 & 2.997 & 303   & 121 \\
+               & print\_tokens  & Xử lý văn bản    & 475     & 3 & 6.384 & 158   & 72 \\
+               & print\_tokens2 & Xử lý văn bản    & 401     & 3 & 6.067 & 157   & 64 \\
+               & schedule       & Lập lịch         & 292     & 3 & 5.551 & 83    & 49 \\
+               & schedule2      & Lập lịch         & 297     & 3 & 5.936 & 124   & 42 \\
+               & tot\_info      & Tính toán số     & 346     & 3 & 1.459 & 221   & 89 \\
+               & tcas           & Logic điều khiển & 135     & 3 & 4.082 & 87    & 49 \\
+    \midrule
+    \multicolumn{5}{l}{Tổng (12 hệ thống)} & 51.633 & 13.467 & 1.120 \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip\raggedright\footnotesize
+  LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ. \#Bị kill: số mutant bị ít nhất một cặp kill, không tính các lần chạy crash và, ở Z3, CVC4, không tính cặp SAE.
+\end{table}
