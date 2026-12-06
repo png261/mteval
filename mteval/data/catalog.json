@@ -112,7 +112,7 @@
       "size_bytes": 423028967,
       "sha256": "2cfac8a8d56cf84092887e51d5ebf38abd014469f1727f106f2a21b039391a33",
       "md5": "e454658ff2396f5166c29a12c5422feb",
-      "availability": "v1-preview",
+      "availability": "not_in_v1_preview",
       "num_killed_mutants": 0
     },
     "tvm": {
