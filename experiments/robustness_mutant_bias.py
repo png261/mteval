@@ -10,6 +10,7 @@ For every package the script
        G3 ms_no_dominant MS without cxx_replace_scalar_call and cxx_assign_const
        G4 ms_op_balanced mean of per-operator-family MS (each family weighted equally)
        G5 ms_no_crash    kill cells that are also crash cells removed
+       G7 ms_random      control for G2: random killable mutants, same number as the subsuming set (mean tau over 30 draws)
        G6 faults         share of SIR seeded faults (or real bugs) detected
   3. computes Kendall tau-b between each metric and each ground truth over the suites of one MR, on two suite designs:
        D1 the 10 published suites of each MR
@@ -31,9 +32,10 @@ import numpy as np
 from scipy.stats import bootstrap, kendalltau
 
 METRICS = ["line", "branch", "func", "mc_line"]
-GTS = ["ms_all", "ms_killable", "ms_subsuming", "ms_no_dominant", "ms_op_balanced", "ms_no_crash", "faults"]
+GTS = ["ms_all", "ms_killable", "ms_subsuming", "ms_no_dominant", "ms_op_balanced", "ms_no_crash", "faults", "ms_random"]
 DOMINANT = {"cxx_replace_scalar_call", "cxx_assign_const"}
 N_RESAMPLED = 200
+N_RANDOM_SETS = 30
 
 
 def family(op: str) -> str:
@@ -170,6 +172,9 @@ class Package:
         killable = self.K.any(axis=1)
         self.killable = killable
         self.subs = subsuming(np.packbits(self.K, axis=1))
+        rng = np.random.default_rng(seed_of("random-mutants", self.name))
+        pool = np.flatnonzero(killable)
+        self.random_sets = [rng.choice(pool, size=len(self.subs), replace=False) for _ in range(N_RANDOM_SETS)] if len(pool) else []
         self.no_dom = np.array([o not in DOMINANT for o in ops])
 
     # ---------- per-suite values ----------
@@ -185,6 +190,7 @@ class Package:
         out["ms_all"] = killed.sum() / nrun if nrun else math.nan
         out["ms_killable"] = killed.sum() / self.killable.sum() if self.killable.any() else math.nan
         out["ms_subsuming"] = killed[self.subs].mean() if self.subs else math.nan
+        out["ms_random"] = [float(killed[r].mean()) for r in self.random_sets]
         nd = self.no_dom & self.killable
         out["ms_no_dominant"] = killed[nd].mean() if nd.any() else math.nan
         fams = defaultdict(list)
@@ -261,6 +267,13 @@ def analyse(path: str) -> dict:
         for mr, d in suites.items():
             vals = [pkg.suite_values(idx) for idx in d.values()]
             for g in GTS:
+                if g == "ms_random":
+                    for m in METRICS:
+                        ts = [tau([v[m] for v in vals], [v[g][j] for v in vals]) for j in range(len(pkg.random_sets))]
+                        ts = [t for t in ts if not math.isnan(t)]
+                        cells.append({"subject": pkg.name, "design": design, "mr": mr, "gt": g, "metric": m,
+                                      "tau": float(np.mean(ts)) if ts else math.nan, "n_suites": len(vals)})
+                    continue
                 gy = [v[g] for v in vals]
                 for m in METRICS:
                     cells.append({"subject": pkg.name, "design": design, "mr": mr, "gt": g, "metric": m,

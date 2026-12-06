@@ -23,11 +23,31 @@ Cách cài:
 - Siemens chạy toàn bộ mutant. SQLite, DuckDB, Z3 lấy ngẫu nhiên 2.000. grep chỉ lấy mutant nằm trên dòng có test chạy qua.
 
 Có bias không? Có. Kiểm tra không thấy lỗi ở việc ghi nhận kill, nhưng bias có thể làm đổi thứ hạng các độ đo:
-- Mutant trùng lặp (bị kill bởi cùng các test): ở Siemens và grep, MC đang hơn line coverage 0,150 (Kendall tau, 10 suite mỗi MR). Bỏ mutant trùng lặp thì còn -0,004.
+- Mutant dư thừa: mutant bị kill bởi đúng cùng các cặp test với một mutant khác, hoặc luôn bị kill mỗi khi mutant khác bị kill. Một lỗi vì vậy bị đếm nhiều lần (grep: 368 mutant bị kill, bỏ dư thừa còn 53).
 - Hai bộ mutant khác nhau: hệ lớn dùng bộ mặc định của Mull, Siemens và grep dùng bộ đầy đủ.
 - Mutant vừa kill vừa crash: ảnh hưởng chủ yếu ở SQLite.
 
+Kết quả với mutant dư thừa (Siemens và grep, hiệu Kendall tau của MC trừ line coverage):
+
+                                      10 suite mỗi MR    200 suite mỗi MR
+  Toàn bộ mutant                         +0,150           +0,01 đến +0,06
+  Chỉ bỏ mutant trùng hệt nhau           +0,052           -0,03 đến +0,01
+  Bỏ hết mutant dư thừa                  -0,004           -0,02 đến -0,05
+
+  Cột 200 suite: khoảng giá trị qua 6 seed rút suite khác nhau; ở mọi ô, khoảng tin cậy 95% đều chứa 0
+  (riêng ô "bỏ hết dư thừa" với seed của script chính: -0,054, khoảng tin cậy vừa không chứa 0).
+
+Đọc kết quả:
+- Với 10 suite, MC hơn line coverage 0,150, nhưng ưu thế này mất khi bỏ mutant dư thừa.
+- Với 200 suite, MC không hơn line coverage một cách có ý nghĩa, kể cả khi dùng toàn bộ mutant.
+- So với bỏ ngẫu nhiên cùng số mutant, bỏ mutant dư thừa làm MC yếu đi hơn (khoảng -0,06 đến -0,07, có ý nghĩa ở cả 6 seed). Vậy mức giảm không chỉ do còn ít mutant hơn.
+
+Kiểm chứng (06/12): tải lại dữ liệu từ Zenodo, chạy lại script và một script tính độc lập; kết quả trùng khớp.
+
 Cách xử lý đề xuất:
-- Báo cáo cả mutation score gốc và bản đã bỏ mutant trùng lặp.
+- Báo cáo cả mutation score gốc và bản đã bỏ mutant dư thừa.
+- Dùng 200 suite mỗi MR thay cho 10; 10 suite quá ít để Kendall tau ổn định.
 - Báo cáo riêng hệ lớn và chương trình nhỏ.
-- Chưa kết luận chung rằng MC tốt hơn line coverage.
+- Chưa kết luận rằng MC tốt hơn line coverage.
+
+Chi tiết: runs/2026-12-03_robustness_mutant_bias/README.md, mục 4 đến 8.
