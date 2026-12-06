@@ -61,14 +61,14 @@
         "norec",
         "where"
       ],
-      "num_mutants": 1995,
+      "num_mutants": 14328,
       "num_pairs": 6000,
       "num_real_defects": 0,
-      "description": "Columnar DBMS: 6,000 SQLancer metamorphic pairs (6 MRs), 1,995 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
-      "size_bytes": 666119963,
-      "sha256": "93b2051d8bc9dc9f8e983414673d3760d3a48bc6e6580024d061f0692bbde311",
-      "md5": "7128fbb03ace5a215ae89ac064b12f1e",
-      "num_killed_mutants": 125,
+      "description": "Columnar DBMS: 6,000 SQLancer metamorphic pairs (6 MRs), 14,328 Mull mutants (whole population; 35 of 14,363 excluded), measured kill/crash matrices (v1-preview; no real-defect data in the package)",
+      "size_bytes": 753746537,
+      "sha256": "4c50f1ca0c365a8e52af9796d2a8b3d0d63f73c634d2b4fa355e5add87a01674",
+      "md5": "c21a34e136829bd69d7672dbd08fe158",
+      "num_killed_mutants": 940,
       "availability": "v1-preview"
     },
     "z3": {
