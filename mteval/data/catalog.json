@@ -36,14 +36,14 @@
         "norec",
         "where"
       ],
-      "num_mutants": 2000,
+      "num_mutants": 19328,
       "num_pairs": 6000,
       "num_real_defects": 0,
-      "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 2,000 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
-      "size_bytes": 582476309,
-      "sha256": "cd4c58a326f3b85a57d7f18a2c8922c2e889e746a7d56f2b076f6be8292728eb",
-      "md5": "56be38fbef96b3201dcfea0f062283c3",
-      "num_killed_mutants": 118,
+      "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 19,328 Mull mutants (whole population; 33 of 19,361 excluded), measured kill/crash matrices (v1-preview; no real-defect data in the package)",
+      "size_bytes": 761268643,
+      "sha256": "9d3a5ea4486b2c563908ffe2a964e5c8d022eb8e2cc6f67f35522918c443ea33",
+      "md5": "f3cf7317c465cc5f6986eb0f35bd70b0",
+      "num_killed_mutants": 960,
       "availability": "v1-preview"
     },
     "duckdb": {

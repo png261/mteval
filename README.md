@@ -75,11 +75,11 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 ## 🏆 Benchmark Suite (v1-preview release)
 
-The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with eleven subjects (52,092 pairs, 49,604 valid; 27,075 mutants). Every number below was counted from the packages on the draft on 06/12/2026 (MD5 checked against Zenodo). Real-defect data (Defect4MR) is a separate record.
+The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with eleven subjects (52,092 pairs, 49,604 valid; 44,403 mutants). Every number below was counted from the packages on the draft on 06-07/12/2026 (MD5 checked against Zenodo). Real-defect data (Defect4MR) is a separate record.
 
 | Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed | Reached by a pair | Package |
 |:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|
-| **SQLite** | Large | DBMS | 6 | 6,000 (6,000) | 2,000 (sample) | 118 | 34% | `mteval_sqlite_v1.tar.gz` (582.5 MB) |
+| **SQLite** | Large | DBMS | 6 | 6,000 (6,000) | 19,328 (all but 33) | 960 | 32% | `mteval_sqlite_v1.tar.gz` (761.3 MB) |
 | **DuckDB** | Large | DBMS | 6 | 6,000 (5,990) | 14,328 (all but 35) | 940 | 28% | `mteval_duckdb_v1.tar.gz` (753.7 MB) |
 | **Z3** | Large | SMT solver | 3 | 3,000 (2,138) | 6,628 (all) | 125 | 20% | `mteval_z3_v1.tar.gz` (595.5 MB) |
 | **grep** | Medium | Text processing | 6 | 3,000 (3,000) | 2,986 (all) | 368 | 53% | `mteval_grep_v1.tar.gz` (23.0 MB) |
@@ -91,7 +91,7 @@ The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is 
 | **tot_info** | Small (SIR) | Numerical | 3 | 1,463 (1,459) | 221 | 89 | 96% | `mteval_totinfo_v1.tar.gz` (1.4 MB) |
 | **tcas** | Small (SIR) | Control logic | 3 | 4,089 (4,082) | 87 | 49 | 92% | `mteval_tcas_v1.tar.gz` (0.8 MB) |
 
-> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash cells and, for Z3, SAE pairs: SQLite 88, DuckDB 615, Z3 96 (the other subjects have no crash-only kills). SQLite still holds the 2,000-mutant sample; the whole population is being packaged. CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash cells and, for Z3, SAE pairs: SQLite 735, DuckDB 615, Z3 96 (the other subjects have no crash-only kills). CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 
 ---

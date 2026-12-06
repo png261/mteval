@@ -1,5 +1,13 @@
 # Changelog: MTEval v1 packages
 
+## 07/12/2026: whole Mull population for SQLite
+
+* SQLite 1.2.0: 19,328 of 19,361 mutants instead of the sample of 2,000; the 6,145 on covered lines were run (on two
+  machines with the same Docker image). 33 need more than 6 h of one worker and are excluded (k1179 and k1886 were in
+  the sample). The other mutants k0-k1999 keep their records; pairs, coverage and raw counts are unchanged.
+* The new kills were re-run with the plain Mull binary, as the sample's were on 28/11: 18,180 of 387,407 kill cells
+  are not reproduced and are moved to `kills_not_reproduced`; 960 of 968 killed mutants stay killed.
+
 ## 04-06/12/2026: whole Mull populations for Z3, DuckDB and grep; CVC4 withdrawn
 
 * Z3 1.2.0 (04/12): all 6,628 mutants instead of the sample of 2,000; the 1,306 on covered lines were run.
