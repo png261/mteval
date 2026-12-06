@@ -21,9 +21,9 @@ from statsmodels.stats.multitest import multipletests
 SIR = ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")
 TIER = {**{s: "SIR" for s in SIR}, "sqlite": "DBMS", "duckdb": "DBMS"}
 R = ["MC_line", "MC_branch", "MC_func", "MC_perMR", "C_diff_entropy", "C_sub", "MC_pairmean", "BCMD", "SCMD", "SFHD", "SFMD",
-     "ED_cosine", "ED_jaccard", "ED_weighted", "C_pair"]
+     "BFHD", "BFMD", "ED_cosine", "ED_jaccard", "ED_weighted", "C_pair"]  # BFHD/BFMD differ from BCMD only with raw branch counts (packages >= 03/12)
 GROUPS = {"MC (hợp)": ["MC_line", "MC_branch", "MC_func", "MC_perMR", "C_diff_entropy"],
-          "khoảng cách theo cặp": ["MC_pairmean", "BCMD", "SCMD", "SFHD", "SFMD", "ED_cosine", "ED_jaccard", "ED_weighted"],
+          "khoảng cách theo cặp": ["MC_pairmean", "BCMD", "SCMD", "SFHD", "SFMD", "BFHD", "BFMD", "ED_cosine", "ED_jaccard", "ED_weighted"],
           "C_pair": ["C_pair"], "C_sub": ["C_sub"]}
 GRP = {m: g for g, ms in GROUPS.items() for m in ms}
 META = ["kendall_tau", "concordance_ratio", "a12_median_split", "auc_roc", "top10_precision", "selection_regret",
