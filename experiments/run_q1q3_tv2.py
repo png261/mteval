@@ -61,9 +61,10 @@ def gt_kill_matrix(tel, gt):
     return np.asarray(tel[key], bool)[keep]
 
 
-def suites_for(n_pool: int, k: int, n_suites: int, seed: int) -> list:
+def suites_for(pool: np.ndarray, k: int, n_suites: int, seed: int) -> list:
+    """Suites of k pairs drawn uniformly from `pool` (the valid pairs: clean.json status "pass")."""
     rng = np.random.default_rng(seed)
-    return [np.sort(rng.choice(n_pool, size=min(k, n_pool), replace=False)) for _ in range(n_suites)]
+    return [np.sort(rng.choice(pool, size=min(k, len(pool)), replace=False)) for _ in range(n_suites)]
 
 
 def manifest_md5(subject: Subject) -> str:
@@ -112,7 +113,9 @@ def main() -> None:
             subj = Subject(sid)
         tel = subj.telemetry
         n_pool = len(tel["mr_ids"])
-        suites = suites_for(n_pool, args.k, args.suites, args.seed)
+        clean = json.loads((subj.path / "clean.json").read_text())
+        valid_pool = np.array([i for i in range(n_pool) if str(clean.get(str(i), {}).get("status", "pass")) == "pass"])
+        suites = suites_for(valid_pool, args.k, args.suites, args.seed)
         kill = gt_kill_matrix(tel, args.gt_matrix)
         # MS_mt (or --gt) on the chosen kill matrix: every kept mutant counts as valid
         gt_tel = dict(tel, kill_matrix=kill, mutant_valid=np.ones(len(kill), bool))
