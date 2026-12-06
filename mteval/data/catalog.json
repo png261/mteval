@@ -40,9 +40,9 @@
       "num_pairs": 6000,
       "num_real_defects": 0,
       "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 2,000 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
-      "size_bytes": 412140866,
-      "sha256": "dc04c6e4b2b9f6c355df6cc5a055a1485081d41217691971f30307aa73eb322e",
-      "md5": "0bd0ff0edc193600e601aca360a4dad9",
+      "size_bytes": 582476309,
+      "sha256": "cd4c58a326f3b85a57d7f18a2c8922c2e889e746a7d56f2b076f6be8292728eb",
+      "md5": "56be38fbef96b3201dcfea0f062283c3",
       "num_killed_mutants": 120,
       "availability": "v1-preview"
     },
@@ -65,9 +65,9 @@
       "num_pairs": 6000,
       "num_real_defects": 0,
       "description": "Columnar DBMS: 6,000 SQLancer metamorphic pairs (6 MRs), 1,995 sampled Mull mutants, measured kill/crash matrices (v1-preview; no real-defect data in the package)",
-      "size_bytes": 427597173,
-      "sha256": "cedb6614c28c0a26468344456e47321fea4c55c73b886d5beeace087067ee0b8",
-      "md5": "0a1449bbba569c3ce39ef3f6dc242587",
+      "size_bytes": 666119963,
+      "sha256": "93b2051d8bc9dc9f8e983414673d3760d3a48bc6e6580024d061f0692bbde311",
+      "md5": "7128fbb03ace5a215ae89ac064b12f1e",
       "num_killed_mutants": 125,
       "availability": "v1-preview"
     },
@@ -77,7 +77,7 @@
       "domain": "Automated Reasoning / SMT",
       "language": "C++",
       "loc": 450000,
-      "tarball": "z3.tar.gz",
+      "tarball": "mteval_z3_v1.tar.gz",
       "mr_types": [
         "fsat",
         "funsat",
@@ -87,10 +87,10 @@
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
-      "size_bytes": 158162529,
-      "sha256": "ccd80ca9cdd5c1566db692f0596bbcc6de54854f85169d7d0be3d5fcc29bf345",
-      "md5": "a748a0238b8372794bb99b57134db2c7",
-      "availability": "not_in_v1_preview"
+      "size_bytes": 595451271,
+      "sha256": "dff4a5782cddb5de4d6ebefc9e8e68828aad91ed03a5f5c5b33a3d206c8e3b30",
+      "md5": "535a116ff5afd8010fe06d2e66d6e620",
+      "availability": "v1-preview"
     },
     "cvc4": {
       "name": "CVC4 SMT Solver",
@@ -98,7 +98,7 @@
       "domain": "Automated Reasoning / SMT",
       "language": "C++",
       "loc": 380000,
-      "tarball": "cvc4.tar.gz",
+      "tarball": "mteval_cvc4_v1.tar.gz",
       "mr_types": [
         "fusion_sat",
         "fusion_unsat",
@@ -108,10 +108,10 @@
       "num_pairs": 150,
       "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
-      "size_bytes": 16826465,
-      "sha256": "a5583961a0ba89e0be8cb76e72a7732f032f495f2c0045b10520a298bb5f5d78",
-      "md5": "855bcc254dc28d17e0b65b3f4a7076c4",
-      "availability": "not_in_v1_preview"
+      "size_bytes": 423028967,
+      "sha256": "2cfac8a8d56cf84092887e51d5ebf38abd014469f1727f106f2a21b039391a33",
+      "md5": "e454658ff2396f5166c29a12c5422feb",
+      "availability": "v1-preview"
     },
     "tvm": {
       "name": "Apache TVM Tensor Compiler",
@@ -142,9 +142,9 @@
       "base_version": "GNU-Grep-3.12-CoREBench",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
-      "tarball": "grep.tar.gz",
-      "size_bytes": 8641449,
-      "sha256": "ff29b4e577b1135efdc2a4ba50bccc684bf694ebd2c1ee1d612fd6160ea1ed01",
+      "tarball": "mteval_grep_v1.tar.gz",
+      "size_bytes": 22748688,
+      "sha256": "f11020270c094a208dea7dfb06ca93316601cabb0be1b3495e270a1296a106cf",
       "mr_types": [
         "Invert_Match_Complementarity",
         "Case_Insensitive_Monotonicity",
@@ -155,8 +155,8 @@
       "num_pairs": 3600,
       "num_real_defects": 1,
       "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds",
-      "md5": "483950d4a20dd53b966aa3913b1af984",
-      "availability": "not_in_v1_preview"
+      "md5": "f780edc3db9694d2a0c8b7d8b7952f65",
+      "availability": "v1-preview"
     },
     "tcas": {
       "name": "TCAS (Siemens Benchmark Suite)",
@@ -165,8 +165,8 @@
       "language": "c",
       "loc": 173,
       "tarball": "mteval_tcas_v1.tar.gz",
-      "size_bytes": 577617,
-      "sha256": "fea9b6ed11c48798f3cd7248a2a5d70f3feac07a4af4c7b140c410ac0104a18e",
+      "size_bytes": 764031,
+      "sha256": "27c848b6ab317de80eba6ed2d0c477419f1c3c0e9ba5097edd850eafe1cc9c6b",
       "mr_types": [
         "xie_mr1",
         "xie_mr2",
@@ -176,7 +176,7 @@
       "num_pairs": 4089,
       "num_real_defects": 0,
       "description": "Standard Siemens TCAS aircraft collision avoidance benchmark with exact AST statement execution traces and SIR fault seeds",
-      "md5": "d21a48fc3ff81de07a761f085f10afd7",
+      "md5": "ffc8ec699c4b2d7501faaf983df42241",
       "num_killed_mutants": 49,
       "availability": "v1-preview"
     },
@@ -186,9 +186,9 @@
       "domain": "algorithmic",
       "language": "c",
       "loc": 412,
-      "tarball": "schedule.tar.gz",
-      "size_bytes": 21625134,
-      "sha256": "7532bc55f51cef6771e7ee947bcfba4bd225ef0743561ac44c2ea38c0ad2eeba",
+      "tarball": "mteval_schedule_v1.tar.gz",
+      "size_bytes": 4918882,
+      "sha256": "0d627768517bb85d6e768ee38630a287e634bcf61894dece13ba5f5854e207c8",
       "mr_types": [
         "Job_Priority_Permutation",
         "Queue_Equivalence",
@@ -198,8 +198,8 @@
       "num_pairs": 2650,
       "num_real_defects": 9,
       "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds",
-      "md5": "48fd6b50bbf68cd8beb51cd9d8d9e1db",
-      "availability": "not_in_v1_preview"
+      "md5": "0c48004ee33e6b4ab308176b20b66971",
+      "availability": "v1-preview"
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
@@ -207,7 +207,7 @@
       "domain": "algorithmic",
       "language": "c",
       "loc": 726,
-      "tarball": "print_tokens.tar.gz",
+      "tarball": "mteval_printtokens_v1.tar.gz",
       "mr_types": [
         "Siemens_Equivalence",
         "Whitespace_Invariance"
@@ -216,7 +216,10 @@
       "num_pairs": 4130,
       "num_real_defects": 7,
       "description": "Lexical analyzer tokenizer from Siemens benchmark suite",
-      "availability": "not_in_v1_preview"
+      "availability": "v1-preview",
+      "md5": "e893788a81f2f85bc401af6d446c2611",
+      "sha256": "eda639a9e9cc6164d3b0c08359fbd6e60dbf6525768f8030151bb6ffd777d7cc",
+      "size_bytes": 5247456
     },
     "f-suitesparse-002": {
       "name": "SuiteSparse CHOLMOD (F-SUITESPARSE-002)",
@@ -1543,8 +1546,8 @@
       "base_version": "SIR-Replace-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "tarball": "mteval_replace_v1.tar.gz",
-      "size_bytes": 2703557,
-      "sha256": "af1b27155ffd4e844cce3a6ef9fc89d7d677c68d04cd2a5ee6ad88350cf0fa61",
+      "size_bytes": 3824001,
+      "sha256": "438135f87480304764dee8b8e5d1870ddd77e10fd355c4d5f59bd0f744a8a29f",
       "mr_types": [
         "xie_mr1",
         "xie_mr2",
@@ -1554,7 +1557,7 @@
       "num_pairs": 3007,
       "num_real_defects": 0,
       "description": "Siemens Replace regular expression pattern matching and substitution benchmark with exact execution traces and SIR fault seeds",
-      "md5": "3fd21a761f83d34ae086bed8033636d6",
+      "md5": "a902c3ed51afd9f71227e3b64dd2f5f8",
       "num_killed_mutants": 121,
       "availability": "v1-preview"
     },
@@ -1567,9 +1570,9 @@
       "base_version": "SIR-Schedule2-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
-      "tarball": "schedule2.tar.gz",
-      "size_bytes": 11700450,
-      "sha256": "4efa78c292a2d80deee1ee564e65e570cb521cccc97a07195d7eef1832ebfab0",
+      "tarball": "mteval_schedule2_v1.tar.gz",
+      "size_bytes": 5401260,
+      "sha256": "29661cc994ddefd6430860ce9fbc447944c6555e0688b47d8f9fe5ee2ad47d91",
       "mr_types": [
         "Priority_Permutation_Invariance",
         "Block_Unblock_Equivalence",
@@ -1579,8 +1582,8 @@
       "num_pairs": 2800,
       "num_real_defects": 10,
       "description": "Siemens Schedule2 multi-priority process scheduler benchmark with exact execution traces and SIR fault seeds",
-      "md5": "790930b794a16ea028c750ec0f24a495",
-      "availability": "not_in_v1_preview"
+      "md5": "337737d49094d234786b2237e348462d",
+      "availability": "v1-preview"
     },
     "print_tokens2": {
       "name": "Print_Tokens2 (Siemens Benchmark Suite)",
@@ -1591,9 +1594,9 @@
       "base_version": "SIR-PrintTokens2-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
-      "tarball": "print_tokens2.tar.gz",
-      "size_bytes": 7422401,
-      "sha256": "af7b9925465cce48f666e06323337189eb65a11cec3874994592de9c0780e525",
+      "tarball": "mteval_printtokens2_v1.tar.gz",
+      "size_bytes": 5963325,
+      "sha256": "a5916432cad33f2ad73c69c9db32a845e9b23af41d78bad33216e2364bbc14e5",
       "mr_types": [
         "Whitespace_Invariance",
         "Comment_Invariance",
@@ -1603,8 +1606,8 @@
       "num_pairs": 3200,
       "num_real_defects": 10,
       "description": "Siemens Print_Tokens2 lexical analyzer benchmark with exact execution traces and SIR fault seeds",
-      "md5": "c85f2ae12346821d8dc09f48f5ff5bcb",
-      "availability": "not_in_v1_preview"
+      "md5": "413060584b1433d375ddd9bb42163049",
+      "availability": "v1-preview"
     },
     "totinfo": {
       "name": "Totinfo (Siemens Benchmark Suite)",
@@ -1615,8 +1618,8 @@
       "base_version": "SIR-Totinfo-v1.0",
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2 -lm",
       "tarball": "mteval_totinfo_v1.tar.gz",
-      "size_bytes": 1117551,
-      "sha256": "6dee545b62667f7a7bfef77852d18b83c35e1330fb8397fb74c78e4c31030f65",
+      "size_bytes": 1373071,
+      "sha256": "a0362a2eab44d9a6d9720532eaa015662ccbe26a2100c255a5d553eafbde61b4",
       "mr_types": [
         "xie_mr1",
         "xie_mr2",
@@ -1626,7 +1629,7 @@
       "num_pairs": 1463,
       "num_real_defects": 0,
       "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds",
-      "md5": "413c34eb3773e3d153dfb724a70dbade",
+      "md5": "58d3348e5501e936f7eb34e9eb459564",
       "num_killed_mutants": 89,
       "availability": "v1-preview"
     },
