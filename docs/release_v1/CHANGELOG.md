@@ -1,5 +1,18 @@
 # Changelog: MTEval v1 packages
 
+## 03/12/2026: SIR 1.2.0, SQLite / DuckDB / Z3 1.1.0, CVC4 1.1.0: raw execution counts
+
+Only `elements.npz` (new members), `elements_meta.json` (`count_arrays`), `subject_meta.json` (`package_version`,
+`coverage_counts`), `README.md` and `MANIFEST.sha256` change. The existing members of `elements.npz` are byte for byte
+the same; pairs, kills and `expected_metrics.json` are unchanged.
+
+* `elements.npz` gains `<id>_<a|b>_line_count` and `<id>_<a|b>_branch_count`: the gcov execution count of each covered
+  line and branch outcome, aligned with `_line` / `_branch`. Before, branches were 0/1 and lines only had
+  `_hits` = floor(log2 count), so Cao et al.'s BFMD / BFHD equalled BCMD and SFMD / SFHD used log2 buckets.
+* Source: the raw coverage of the original runs (no rerun). `code/factory/release_v1/release/add_counts.py` re-derived
+  every side's line and branch indices and hits from it and found them equal to the stored arrays before adding counts.
+* mteval reads them as `telemetry["line_counts"]` / `telemetry["branch_counts"]`; SFMD, SFHD, BFMD, BFHD use them.
+
 ## 28/11/2026: SIR 1.1.1, SQLite / DuckDB / Z3 1.0.2 (CVC4 unchanged)
 
 Only `README.md`, `subject_meta.json` and the mutant records change. Pairs, coverage, kills and `expected_metrics.json`

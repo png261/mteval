@@ -52,6 +52,8 @@ timed-out pairs), `--memory 2g` (`3g` for grep), one core per program.
 | `run_pack.sh` | Packs and tars a list of subjects |
 | (grep) | `pack_release.py grep` also writes `fetch_grep_inputs.sh` and `files.sha256`: the 10 files grep pairs read as `@F/<name>` are downloaded from the SIR mirror and CtChecker, not shipped |
 | `audit_bench.py NAME DIR` | Consistency audit of a package (JSON report) |
+| `add_counts.py PKG_DIR RAW [WORKERS]` | Adds raw gcov counts (`<id>_<s>_line_count`, `_branch_count`) to a schema-v1 package from the raw coverage (SIR: `cov.jsonl`; large tier: the `json/<prog>/...` `.cov.gz` files). Re-derives `_line`, `_branch`, `_hits` first and aborts on any difference; old `elements.npz` members are kept byte for byte; bumps the minor version, rewrites README row and MANIFEST |
+| `check_package.py TARBALL WORK [--inputs]` | Independent check of a tarball: MANIFEST, schema, `expected_metrics.json`, and the count arrays when present |
 | `zen_upload.py` | Zenodo draft helper (`info`, `put`, `replace`, `desc`, `subst`). Reads the token from stdin, never from argv or disk |
 
 ### large/

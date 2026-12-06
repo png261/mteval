@@ -72,6 +72,19 @@ def step_a():
         mine["ms"] = mine["killed"] / len(recs)
         worst = max(worst, max(abs(mine[k] - r[k]) for k in mine))
     res["expected_metrics"] = f"{len(rows)} rows, max diff {worst:.1e}" + (" OK" if worst < 1e-12 else " FAIL")
+    if any(k.endswith("_line_count") for k in z.files):  # package >= the add_counts.py version
+        bad = 0
+        for p in pairs:
+            for s in "ab":
+                if f"{p['id']}_{s}_line" not in z.files:
+                    continue
+                li, lc = z[f"{p['id']}_{s}_line"], z[f"{p['id']}_{s}_line_count"]
+                bi, bc = z[f"{p['id']}_{s}_branch"], z[f"{p['id']}_{s}_branch_count"]
+                hits = z[f"{p['id']}_{s}_hits"]
+                ok = (lc.shape == li.shape and bc.shape == bi.shape and (lc > 0).all() and (bc > 0).all()
+                      and np.array_equal(np.floor(np.log2(lc.astype(np.float64))).astype(np.int8), hits))
+                bad += not ok
+        res["counts"] = "OK" if not bad else f"FAIL {bad} sides"
     return res
 
 

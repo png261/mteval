@@ -136,7 +136,9 @@ about a day per subject).
 Unchanged from today (all packages already agree):
 
 * `elements.npz`: for pair `p` and side `s`, `p_s_line` (indices of covered lines), `p_s_hits` (floor(log2(count))
-  of those lines, so 0 = executed once), `p_s_branch`, `p_s_func`.
+  of those lines, so 0 = executed once), `p_s_branch`, `p_s_func`. Since 03/12/2026 (SIR 1.2.0, large tier 1.1.0) also
+  `p_s_line_count` and `p_s_branch_count`: the raw gcov count of each element of `p_s_line` / `p_s_branch`, same
+  order (uint32); `elements_meta.json` lists them in `count_arrays`.
 * `elements_meta.json`: `n_line`, `n_branch`, `n_func`, `lines` (`"file:line"` of each line index), `section`, `mrs`,
   `kinds`. `n_line` is the denominator of line coverage: every line gcov reports for the measured binary.
 
