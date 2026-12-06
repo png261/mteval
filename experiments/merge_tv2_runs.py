@@ -6,6 +6,11 @@ analyze_tv2_meta_eval.py and run_tv2_seeded_faults.py can read. The runs must us
 
 Run from code/:
     python experiments/merge_tv2_runs.py OUT IN1 IN2 [...]
+    python experiments/merge_tv2_runs.py --patch OUT BASE PATCH1 [PATCH2 ...]
+
+--patch: BASE is a full run; each PATCH was run with --metrics for some metrics and some subjects. For those subjects
+and metrics the rows of BASE (meta.csv and suites.csv.gz) are replaced by the PATCH rows; the CTRL_* controls and every
+other metric stay as in BASE (suites are drawn from the same seeds, so they are identical).
 """
 import json
 import sys
@@ -13,10 +18,33 @@ from pathlib import Path
 
 import pandas as pd
 
-IGNORED = {"subjects", "jobs", "out"}
+IGNORED = {"subjects", "jobs", "out", "metrics"}
+
+
+def patch(out, base, patches):
+    meta, suites = pd.read_csv(base / "meta.csv"), pd.read_csv(base / "suites.csv.gz")
+    info = json.loads((base / "run_info.json").read_text())
+    for p in patches:
+        pi = json.loads((p / "run_info.json").read_text())
+        subs, mets = set(pi["subjects"]), set(pi["params"]["metrics"] or [])
+        if not mets:
+            sys.exit(f"{p} was not run with --metrics")
+        pm, ps = pd.read_csv(p / "meta.csv"), pd.read_csv(p / "suites.csv.gz")
+        pm, ps = pm[pm.metric.isin(mets)], ps[ps.metric.isin(mets)]
+        meta = pd.concat([meta[~(meta.subject.isin(subs) & meta.metric.isin(mets))], pm])
+        suites = pd.concat([suites[~(suites.subject.isin(subs) & suites.metric.isin(mets))], ps])
+        info.setdefault("patched", []).append({"from": str(p), "subjects": sorted(subs), "metrics": sorted(mets)})
+    out.mkdir(parents=True, exist_ok=True)
+    meta.to_csv(out / "meta.csv", index=False)
+    suites.to_csv(out / "suites.csv.gz", index=False)
+    (out / "run_info.json").write_text(json.dumps(info, indent=2, default=str))
+    print(f"[+] patched {base} with {len(patches)} runs -> {out}")
 
 
 def main():
+    if sys.argv[1] == "--patch":
+        patch(Path(sys.argv[2]), Path(sys.argv[3]), [Path(p) for p in sys.argv[4:]])
+        return
     out, ins = Path(sys.argv[1]), [Path(p) for p in sys.argv[2:]]
     infos = [json.loads((p / "run_info.json").read_text()) for p in ins]
     base = {k: v for k, v in infos[0]["params"].items() if k not in IGNORED}

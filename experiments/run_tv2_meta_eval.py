@@ -46,7 +46,7 @@ from scipy import stats
 TV2_METRICS = ["MC_line", "MC_branch", "MC_func", "MC_perMR", "MC_pairmean", "C_diff", "C_diff_entropy", "C_pair", "C_sub",
                "BCMD", "BFHD", "BFMD", "SCMD", "SFHD", "SFMD", "ED_cosine", "ED_jaccard", "ED_weighted"]
 CONTROLS = ["CTRL_oracle", "CTRL_anti", "CTRL_noise"]
-KEYS = ("lines", "branches", "functions")
+KEYS = ("lines", "branches", "functions", "line_counts", "branch_counts")  # the last two exist in packages >= 03/12
 
 
 GT_CHOICES = ("strict-reached", "strict", "kill")
@@ -116,7 +116,7 @@ def meta_values(s, gt, revealed, cov, META):
     return row
 
 
-def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
+def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", only=None):
     warnings.filterwarnings("ignore")
     from mteval.core.subject import Subject
     from mteval.meta_metrics import META_METRICS
@@ -131,7 +131,8 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
     mr = np.asarray(tel["mr_ids"]).astype(str)
     mrs = sorted(set(mr))
     kill = gt_kill_matrix(tel, gt_mode)
-    metrics = {m: get_metric(m) for m in TV2_METRICS}
+    names = [m for m in TV2_METRICS if only is None or m in only]
+    metrics = {m: get_metric(m) for m in names}
     rng_sc = np.random.default_rng(2026)
     rows, suite_rows = [], []
     info = {"path": str(subj.path), "manifest_md5": hashlib.md5((subj.path / "MANIFEST.sha256").read_bytes()).hexdigest(),
@@ -145,9 +146,11 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached"):
                 gt = np.empty(n_suites)
                 cov = np.empty(n_suites)
                 revealed = np.empty((n_suites, kill.shape[0]), bool)
-                scores = {m: np.empty(n_suites) for m in TV2_METRICS}
+                scores = {m: np.empty(n_suites) for m in names}
                 for i, s in enumerate(suites):
-                    sub = {key: np.asarray(tel[key][s]) for key in KEYS}  # load the suite's rows once
+                    sub = {key: np.asarray(tel[key][s]) for key in KEYS if key in tel}  # load the suite's rows once
+                    if "count_resolution" in tel:
+                        sub["count_resolution"] = tel["count_resolution"]
                     sub["mr_ids"] = mr[s]
                     local = np.arange(len(s))
                     revealed[i] = kill[:, s].any(axis=1)
@@ -184,6 +187,8 @@ def main():
     ap.add_argument("--suites", type=int, default=200)
     ap.add_argument("--max-combos", type=int, default=6)
     ap.add_argument("--jobs", type=int, default=5)
+    ap.add_argument("--metrics", nargs="+", choices=TV2_METRICS, default=None,
+                    help="compute only these metrics (plus the CTRL_* controls); merge into a full run with merge_tv2_runs.py --patch")
     ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/tv2_meta_eval"))
     args = ap.parse_args()
@@ -191,7 +196,7 @@ def main():
     all_rows, all_suites, info = [], [], {"params": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
                                           "dataset": "Zenodo 24424157 (v1-preview draft)", "subjects": {}}
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:
-        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos, args.gt) for s in args.subjects]
+        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos, args.gt, args.metrics) for s in args.subjects]
         for f in futs:
             sid, rows, srows, inf = f.result()
             all_rows += rows
