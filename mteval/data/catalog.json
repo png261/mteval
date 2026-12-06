@@ -43,7 +43,7 @@
       "size_bytes": 582476309,
       "sha256": "cd4c58a326f3b85a57d7f18a2c8922c2e889e746a7d56f2b076f6be8292728eb",
       "md5": "56be38fbef96b3201dcfea0f062283c3",
-      "num_killed_mutants": 120,
+      "num_killed_mutants": 118,
       "availability": "v1-preview"
     },
     "duckdb": {
@@ -83,14 +83,15 @@
         "funsat",
         "sae"
       ],
-      "num_mutants": 6616,
+      "num_mutants": 6628,
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
       "size_bytes": 595451271,
       "sha256": "dff4a5782cddb5de4d6ebefc9e8e68828aad91ed03a5f5c5b33a3d206c8e3b30",
       "md5": "535a116ff5afd8010fe06d2e66d6e620",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 125
     },
     "cvc4": {
       "name": "CVC4 SMT Solver",
@@ -104,14 +105,15 @@
         "fusion_unsat",
         "sae"
       ],
-      "num_mutants": 109,
-      "num_pairs": 150,
+      "num_mutants": 125,
+      "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
       "size_bytes": 423028967,
       "sha256": "2cfac8a8d56cf84092887e51d5ebf38abd014469f1727f106f2a21b039391a33",
       "md5": "e454658ff2396f5166c29a12c5422feb",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 0
     },
     "tvm": {
       "name": "Apache TVM Tensor Compiler",
@@ -151,12 +153,13 @@
         "Regex_Disjunction_Partitioning",
         "Line_Number_Invariance"
       ],
-      "num_mutants": 36,
-      "num_pairs": 3600,
+      "num_mutants": 1586,
+      "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds",
       "md5": "f780edc3db9694d2a0c8b7d8b7952f65",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 368
     },
     "tcas": {
       "name": "TCAS (Siemens Benchmark Suite)",
@@ -194,12 +197,13 @@
         "Queue_Equivalence",
         "Quantum_Invariance"
       ],
-      "num_mutants": 17,
-      "num_pairs": 2650,
+      "num_mutants": 83,
+      "num_pairs": 6033,
       "num_real_defects": 9,
       "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds",
       "md5": "0c48004ee33e6b4ab308176b20b66971",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 49
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
@@ -212,14 +216,15 @@
         "Siemens_Equivalence",
         "Whitespace_Invariance"
       ],
-      "num_mutants": 115,
-      "num_pairs": 4130,
+      "num_mutants": 158,
+      "num_pairs": 6673,
       "num_real_defects": 7,
       "description": "Lexical analyzer tokenizer from Siemens benchmark suite",
       "availability": "v1-preview",
       "md5": "e893788a81f2f85bc401af6d446c2611",
       "sha256": "eda639a9e9cc6164d3b0c08359fbd6e60dbf6525768f8030151bb6ffd777d7cc",
-      "size_bytes": 5247456
+      "size_bytes": 5247456,
+      "num_killed_mutants": 72
     },
     "f-suitesparse-002": {
       "name": "SuiteSparse CHOLMOD (F-SUITESPARSE-002)",
@@ -1578,12 +1583,13 @@
         "Block_Unblock_Equivalence",
         "Quantum_Symmetry"
       ],
-      "num_mutants": 36,
-      "num_pairs": 2800,
+      "num_mutants": 124,
+      "num_pairs": 6176,
       "num_real_defects": 10,
       "description": "Siemens Schedule2 multi-priority process scheduler benchmark with exact execution traces and SIR fault seeds",
       "md5": "337737d49094d234786b2237e348462d",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 42
     },
     "print_tokens2": {
       "name": "Print_Tokens2 (Siemens Benchmark Suite)",
@@ -1602,12 +1608,13 @@
         "Comment_Invariance",
         "Parenthesis_Formatting_Invariance"
       ],
-      "num_mutants": 8,
-      "num_pairs": 3200,
+      "num_mutants": 157,
+      "num_pairs": 6651,
       "num_real_defects": 10,
       "description": "Siemens Print_Tokens2 lexical analyzer benchmark with exact execution traces and SIR fault seeds",
       "md5": "413060584b1433d375ddd9bb42163049",
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_killed_mutants": 64
     },
     "totinfo": {
       "name": "Totinfo (Siemens Benchmark Suite)",
