@@ -145,19 +145,19 @@
       "build_profile": "GCC 15.2.0, -std=gnu89 -O2",
       "pinning_status": "VERIFIED_PINNED",
       "tarball": "mteval_grep_v1.tar.gz",
-      "size_bytes": 22748688,
-      "sha256": "f11020270c094a208dea7dfb06ca93316601cabb0be1b3495e270a1296a106cf",
+      "size_bytes": 23037242,
+      "sha256": "1c6528d96cb43bcd35c24a4c3d5515a0a8554bb8c5eb675e53244aa97b2dd32d",
       "mr_types": [
         "Invert_Match_Complementarity",
         "Case_Insensitive_Monotonicity",
         "Regex_Disjunction_Partitioning",
         "Line_Number_Invariance"
       ],
-      "num_mutants": 1586,
+      "num_mutants": 2986,
       "num_pairs": 3000,
       "num_real_defects": 1,
       "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds",
-      "md5": "f780edc3db9694d2a0c8b7d8b7952f65",
+      "md5": "cc2ef52f9298a7174369ad2858dac6b2",
       "availability": "v1-preview",
       "num_killed_mutants": 368
     },
