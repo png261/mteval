@@ -3,7 +3,7 @@ import numpy as np
 
 
 # ---------------------------------------------------------------------- reader
-def write_dataset(path, n_line=10, extra_meta=None):
+def write_dataset(path, n_line=10, extra_meta=None, counts=False):
     path.mkdir(parents=True, exist_ok=True)
     arrays = {
         "0_a_line": np.array([1, 2, 3], np.int32), "0_a_hits": np.array([5, 1, 2], np.int8),
@@ -17,6 +17,14 @@ def write_dataset(path, n_line=10, extra_meta=None):
             arrays[f"{p}_{s}_hits"] = np.array([1], np.int8)
             arrays[f"{p}_{s}_branch"] = np.array([p], np.int32)
             arrays[f"{p}_{s}_func"] = np.array([p], np.int32)
+    if counts:  # raw execution counts aligned with _line / _branch (packages from add_counts.py)
+        arrays.update({"0_a_line_count": np.array([40, 1, 6], np.uint32),
+                       "0_b_line_count": np.array([1, 3, 700], np.uint32),
+                       "0_a_branch_count": np.array([2, 5], np.uint32),
+                       "0_b_branch_count": np.array([7, 1], np.uint32)})
+        for p in (1, 2):
+            for s in "ab":
+                arrays[f"{p}_{s}_line_count"] = arrays[f"{p}_{s}_branch_count"] = np.array([3], np.uint32)
     np.savez(path / "elements.npz", **arrays)
     meta = {"n_pairs": 3, "n_line": n_line, "n_branch": 6, "n_func": 4}
     meta.update(extra_meta or {})

@@ -10,4 +10,5 @@ class BFMD(EDBase):
     """Cao et al. (QSIC 2013) BFMD: mean over the suite's MGs."""
     kind = "fmd"
     key = "branches"
+    count_key = "branch_counts"
     agg = "mean"

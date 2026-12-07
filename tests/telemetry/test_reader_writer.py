@@ -23,6 +23,36 @@ def test_reader_exposes_lines_hits_branches_functions(tmp_path):
         tel["lines"][3]
 
 
+def test_reader_raw_counts_feed_cao_frequency_distances(tmp_path):
+    from mteval.telemetry.reader import load_telemetry
+    tel = load_telemetry(write_dataset(tmp_path / "s", counts=True))
+    assert tel["count_resolution"] == {"lines": "exact", "branches": "exact"}
+    assert tel["line_counts"][0][1].tolist()[:5] == [0, 0, 1, 3, 700]
+    assert tel["branch_counts"][0][0].tolist()[:3] == [2, 5, 0]
+    suite = np.array([0])
+    # pair 0, lines 1..4: a = 40, 1, 6, 0; b = 0, 1, 3, 700
+    assert get_metric("SFMD").compute(suite, tel) == 40 + 0 + 3 + 700
+    assert get_metric("SFHD").compute(suite, tel) == 3
+    # branches 0..2: a = 2, 5, 0; b = 0, 7, 1
+    assert get_metric("BCMD").compute(suite, tel) == 2.0
+    assert get_metric("BFMD").compute(suite, tel) == 2 + 2 + 1
+    assert get_metric("BFHD").compute(suite, tel) == 3.0
+    # Ba et al.'s hit-count MC keeps reading 'lines' (floor(log2) hits): lines 1, 3, 4 differ out of 10
+    assert get_metric("C_hit_diff").compute(suite, tel) == pytest.approx(3 / 10)
+
+
+def test_reader_without_counts_warns_that_branch_frequency_equals_bcmd(tmp_path):
+    from mteval.metrics._common import _warned
+    from mteval.telemetry.reader import load_telemetry
+    tel = load_telemetry(write_dataset(tmp_path / "s"))
+    assert tel["count_resolution"] == {"lines": "log2", "branches": "binary"} and "branch_counts" not in tel
+    _warned.clear()
+    suite = np.array([0])
+    with pytest.warns(RuntimeWarning, match="equal BCMD"):
+        bfmd = get_metric("BFMD").compute(suite, tel)
+    assert bfmd == get_metric("BCMD").compute(suite, tel) == 2.0
+
+
 def test_reader_out_of_range_ids_warn_and_missing_meta_is_inferred(tmp_path):
     from mteval.telemetry.reader import load_telemetry
     tel = load_telemetry(write_dataset(tmp_path / "s", n_line=3))

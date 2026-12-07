@@ -1,0 +1,1 @@
+2026-11-28T21:41:22+07:00 TVM stopped at 397/402 (user OK); cores 8-12,24-28 -> 4 extra cvc4_lib tail shards: 421-545 (3w), 885-954 (3w), 1497-1568 (2w), 1928-2000 (2w), tmux chi-cvc4lib-5..8; old shards skip cached mutants
