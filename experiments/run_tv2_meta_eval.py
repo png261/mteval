@@ -116,7 +116,7 @@ def meta_values(s, gt, revealed, cov, META):
     return row
 
 
-def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", only=None):
+def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", only=None, shard=None):
     warnings.filterwarnings("ignore")
     from mteval.core.subject import Subject
     from mteval.meta_metrics import META_METRICS
@@ -138,7 +138,9 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", 
     info = {"path": str(subj.path), "manifest_md5": hashlib.md5((subj.path / "MANIFEST.sha256").read_bytes()).hexdigest(),
             "n_pairs": n_pool, "n_valid_pairs": int(valid_pair.sum()), "n_gt_mutants": int(kill.shape[0]), "gt": gt_mode,
             "mrs": mrs, "cells": []}
-    for m_size, label, combo in scenarios(mrs, max_combos, rng_sc):
+    for idx, (m_size, label, combo) in enumerate(scenarios(mrs, max_combos, rng_sc)):
+        if shard is not None and idx % shard[1] != shard[0]:
+            continue  # another shard runs this scenario
         for k in ks:
             for seed in seeds:
                 rng = np.random.default_rng([seed, k, zlib.crc32(label.encode())])
@@ -187,16 +189,20 @@ def main():
     ap.add_argument("--suites", type=int, default=200)
     ap.add_argument("--max-combos", type=int, default=6)
     ap.add_argument("--jobs", type=int, default=5)
+    ap.add_argument("--shard", default=None, metavar="I/N",
+                    help="run only scenarios with index %% N == I (0-based); start N processes with I = 0..N-1 and combine with merge_tv2_runs.py")
     ap.add_argument("--metrics", nargs="+", choices=TV2_METRICS, default=None,
                     help="compute only these metrics (plus the CTRL_* controls); merge into a full run with merge_tv2_runs.py --patch")
     ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/tv2_meta_eval"))
     args = ap.parse_args()
+    shard = tuple(int(x) for x in args.shard.split("/")) if args.shard else None
+    assert shard is None or 0 <= shard[0] < shard[1], "--shard I/N needs 0 <= I < N"
     args.out.mkdir(parents=True, exist_ok=True)
     all_rows, all_suites, info = [], [], {"params": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
                                           "dataset": "Zenodo 24424157 (v1-preview draft)", "subjects": {}}
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:
-        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos, args.gt, args.metrics) for s in args.subjects]
+        futs = [ex.submit(run_subject, s, args.k, args.seeds, args.suites, args.max_combos, args.gt, args.metrics, shard) for s in args.subjects]
         for f in futs:
             sid, rows, srows, inf = f.result()
             all_rows += rows

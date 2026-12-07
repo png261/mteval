@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Merge several run_tv2_meta_eval.py output folders (e.g. subjects run at different times) into one folder that
+Merge several run_tv2_meta_eval.py output folders (subjects run at different times, or --shard parts of one subject) into one folder that
 analyze_tv2_meta_eval.py and run_tv2_seeded_faults.py can read. The runs must use the same parameters apart from
 --subjects, --jobs and --out.
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-IGNORED = {"subjects", "jobs", "out", "metrics"}
+IGNORED = {"subjects", "jobs", "out", "metrics", "shard"}
 
 
 def patch(out, base, patches):
@@ -58,7 +58,16 @@ def main():
     merged = {"params": dict(base, subjects=[s for inf in infos for s in inf["subjects"]], out=str(out)),
               "dataset": infos[0].get("dataset"), "merged_from": [str(p) for p in ins], "subjects": {}}
     for inf in infos:
-        merged["subjects"].update(inf["subjects"])
+        for sid, si in inf["subjects"].items():
+            if sid in merged["subjects"]:  # another shard of the same subject: add its scenarios
+                m = merged["subjects"][sid]
+                if m["manifest_md5"] != si["manifest_md5"]:
+                    sys.exit(f"{sid}: shards were run on different packages")
+                m["cells"] += si["cells"]
+                m["seconds"] += si["seconds"]
+            else:
+                merged["subjects"][sid] = si
+    merged["params"]["subjects"] = list(dict.fromkeys(merged["params"]["subjects"]))
     (out / "run_info.json").write_text(json.dumps(merged, indent=2, default=str))
     print(f"[+] merged {len(ins)} runs, {len(merged['subjects'])} subjects -> {out}")
 
