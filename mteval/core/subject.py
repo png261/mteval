@@ -183,6 +183,11 @@ class Subject:
             self.telemetry["mutant_reached"] = np.array([bool(r["reached"]) for r in records])
         self.telemetry["mutant_valid"] = valid
         self.telemetry["mutant_ids"] = np.array(ids)
+        line_names = self._load_first_available(["elements_meta.json"], default={}).get("lines")
+        if line_names and any("elem" in r for r in records):
+            # code line of each mutant as a column of telemetry['lines'] (-1: line not in the coverage data)
+            col = {str(n): i for i, n in enumerate(line_names)}
+            self.telemetry["mutant_line"] = np.array([col.get(str(r.get("elem")), -1) for r in records], dtype=np.int64)
 
         subsumption = self._load_first_available(["mutant_subsumption.json"], default={})
         minimal = subsumption.get("minimal_mutants") if isinstance(subsumption, dict) else None

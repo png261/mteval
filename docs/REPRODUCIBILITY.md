@@ -102,8 +102,8 @@ Expected output:
 ================================================================================
 MTEval Local Cached Subjects
 ================================================================================
-- sqlite   : 6000 pairs, 2000 mutants, 0 defects
-- duckdb   : 6000 pairs, 1995 mutants, 0 defects
+- sqlite   : 6000 pairs, 19328 mutants, 0 defects
+- duckdb   : 6000 pairs, 14328 mutants, 0 defects
 - replace  : 3007 pairs, 303 mutants, 0 defects
 - totinfo  : 1463 pairs, 221 mutants, 0 defects
 - tcas     : 4089 pairs, 87 mutants, 0 defects

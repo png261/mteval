@@ -10,4 +10,5 @@ class SFMD(EDBase):
     """Cao et al. (QSIC 2013) SFMD: mean over the suite's MGs."""
     kind = "fmd"
     key = "lines"
+    count_key = "line_counts"
     agg = "mean"
