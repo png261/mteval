@@ -150,6 +150,41 @@ def regression(meta, loc, n_mr):
     return pd.DataFrame(rows)
 
 
+SIR = ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")
+TIER = {**{s: "SIR" for s in SIR}, "grep": "grep", "sqlite": "LARGE", "duckdb": "LARGE", "z3": "LARGE"}
+
+
+def regression_design(wp, meta, n_mr):
+    """Feedback RQ2: tau (and delta_tau) against design (Within pooled vs Cross Dirichlet), tier, number of MRs of the subject and k.
+    One row per (subject, k, seed, design); random intercept per subject."""
+    w = wp[["subject", "k", "seed", "metric", "kendall_tau"]].assign(design="W")
+    x = meta[meta.scenario == "X:dirichlet"][["subject", "k", "seed", "metric", "kendall_tau"]].assign(design="X")
+    d = pd.concat([w, x])
+    wide = d.pivot_table(index=["subject", "k", "seed", "design"], columns="metric", values="kendall_tau").reset_index()
+    wide["tier"] = wide.subject.map(TIER)
+    wide["m"] = wide.subject.map(n_mr)
+    wide["k100"] = (wide.k == 100).astype(int)
+    rows = []
+    terms = {"C(design, Treatment('W'))[T.X]": "Cross (so với Within)", "C(tier, Treatment('SIR'))[T.grep]": "tier grep (so với SIR)",
+             "C(tier, Treatment('SIR'))[T.LARGE]": "tier LARGE (so với SIR)", "m": "số MR của subject (mỗi MR thêm)", "k100": "k = 100 (so với 25)"}
+    for m in METRICS:
+        if m not in wide or BASE not in wide:
+            continue
+        for target, y in (("tau", wide[m]), ("dtau", wide[m] - wide[BASE])):
+            dd = wide.assign(y=y).dropna(subset=["y"])
+            if dd.y.nunique() < 3:
+                continue
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fit = smf.mixedlm("y ~ C(design, Treatment('W')) + C(tier, Treatment('SIR')) + m + k100", dd, groups=dd["subject"]).fit(reml=True)
+            ci = fit.conf_int()
+            for term, label in terms.items():
+                rows.append({"metric": m, "target": target, "term": label, "coef": float(fit.params[term]), "ci_lo": float(ci.loc[term, 0]),
+                             "ci_hi": float(ci.loc[term, 1]), "p": float(fit.pvalues[term]), "n_rows": len(dd), "n_subjects": dd.subject.nunique(),
+                             "stable": bool(ci.loc[term, 0] <= 0 <= ci.loc[term, 1])})
+    return pd.DataFrame(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inp", type=Path)
@@ -197,6 +232,8 @@ def main():
         loc[sid] = cat[sid]["loc"]
     R = regression(meta, loc, {sid: len(v["mrs"]) for sid, v in info.items()})
     R.to_csv(out / "RQ2_regression.csv", index=False)
+    RD = regression_design(pd.read_csv(out / "W2_pooled_meta.csv"), meta, {sid: len(v["mrs"]) for sid, v in info.items()})
+    RD.to_csv(out / "RQ2_regression_design.csv", index=False)
 
     with open(a.inp / "RQ1_RQ2_summary.txt", "w", encoding="utf8") as f:
         pd.set_option("display.width", 220)
@@ -207,7 +244,9 @@ def main():
                 f.write(f"== RQ1 k={k} design={design}: pooled delta_tau vs {BASE} ({x.n_subjects.max()} subjects, random effects, HKSJ CI)\n")
                 f.write(x[["metric", "pooled", "ci_lo", "ci_hi", "p", "p_holm", "n_pos", "n_subjects", "I2", "decision"]].round(3).to_string(index=False) + "\n\n")
         f.write("== RQ2 mixed-effects (tau, delta_tau ~ m + k100 + log10 LOC, random intercept per subject)\n")
-        f.write(R.round(3).to_string(index=False) + "\n")
+        f.write(R.round(3).to_string(index=False) + "\n\n")
+        f.write("== RQ2 mixed-effects, design / tier / number of MRs / k (tau, delta_tau ~ Cross + tier + m + k100, random intercept per subject)\n")
+        f.write(RD.round(3).to_string(index=False) + "\n")
     print(f"[+] wrote {out} and {a.inp / 'RQ1_RQ2_summary.txt'}")
 
 
