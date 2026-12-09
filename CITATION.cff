@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use MTEval, please cite the dataset and this software."
-title: "MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria"
+message: "If you use MTEval, please cite the paper below (preferred-citation) and the dataset."
+title: "MTEval"
+abstract: "Benchmark and evaluation framework for metamorphic testing adequacy criteria: code that goes with the MTEval paper and the MTEval v1.0 dataset."
 type: software
 license: Apache-2.0
 repository-code: "https://github.com/png261/mteval"
@@ -34,9 +35,41 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24424157"
     description: "MTEval v1.0 dataset (Zenodo)"
+preferred-citation:
+  type: unpublished
+  title: "MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"
+  year: 2026
+  languages: ["vi"]
+  notes: "Manuscript in preparation."
+  url: "https://github.com/png261/mteval"
+  authors:
+    - family-names: "Nguyễn"
+      given-names: "Hữu Phương"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Nguyễn"
+      given-names: "Khánh Chi"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Dương"
+      given-names: "Minh Đức"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Vũ"
+      given-names: "Thị Hạnh Trang"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Nguyễn"
+      given-names: "Đình Quang Anh"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Nguyễn"
+      given-names: "Đức Huy"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Nguyễn"
+      given-names: "Nho Quốc Việt"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    - family-names: "Huỳnh"
+      given-names: "Quyết Thắng"
+      affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
 references:
   - type: dataset
-    title: "MTEval v1: metamorphic test pairs, coverage and mutant kill matrices"
+    title: "MTEval v1: Metamorphic Test Pairs, Coverage and Mutant Kill Matrices"
     version: "v1.0"
     doi: "10.5281/zenodo.24424157"
     license: CC-BY-4.0
@@ -44,4 +77,27 @@ references:
     publisher:
       name: Zenodo
     authors:
-      - name: "The MTEval authors"
+      - family-names: "Nguyễn"
+        given-names: "Hữu Phương"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Nguyễn"
+        given-names: "Khánh Chi"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Dương"
+        given-names: "Minh Đức"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Vũ"
+        given-names: "Thị Hạnh Trang"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Nguyễn"
+        given-names: "Đình Quang Anh"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Nguyễn"
+        given-names: "Đức Huy"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Nguyễn"
+        given-names: "Nho Quốc Việt"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+      - family-names: "Huỳnh"
+        given-names: "Quyết Thắng"
+        affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
