@@ -35,7 +35,7 @@ the same; pairs, kills and `expected_metrics.json` are unchanged.
 * `elements.npz` gains `<id>_<a|b>_line_count` and `<id>_<a|b>_branch_count`: the gcov execution count of each covered
   line and branch outcome, aligned with `_line` / `_branch`. Before, branches were 0/1 and lines only had
   `_hits` = floor(log2 count), so Cao et al.'s BFMD / BFHD equalled BCMD and SFMD / SFHD used log2 buckets.
-* Source: the raw coverage of the original runs (no rerun). `code/factory/release_v1/release/add_counts.py` re-derived
+* Source: the raw coverage of the original runs (no rerun). `factory/release_v1/release/add_counts.py` re-derived
   every side's line and branch indices and hits from it and found them equal to the stored arrays before adding counts.
 * mteval reads them as `telemetry["line_counts"]` / `telemetry["branch_counts"]`; SFMD, SFHD, BFMD, BFHD use them.
 

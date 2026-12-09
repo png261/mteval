@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude Code, Codex, ...) working in `code/`. `CLAUDE.md` imports this file.
+Guidance for AI coding agents (Claude Code, Codex, ...) working in this repository. `CLAUDE.md` imports this file.
 
 ## Project
 
@@ -33,7 +33,7 @@ CI (.github/workflows/tests.yml) runs ruff, mypy, pytest and the registry `--che
 - `mteval/cli/`: typer apps are defined in `_app.py`; command modules register themselves on import.
 - `experiments/`: paper/evaluation scripts (Defect4MR evaluation, dataset controls, paper tables); outputs go to git-ignored `experiments/outputs/`. `tools/`: maintainer scripts (build, publish, repro, docs). `docs/`: protocol, metric, dataset-spec and quality-gate docs. `factory/`: build-server scripts that produced the released dataset packages (see `factory/AGENTS.md`).
 
-## Adding metrics (see ../CONTRIBUTING.md)
+## Adding metrics (see CONTRIBUTING.md)
 
 1. New module + class + `@register_metric` with `source`; docstring states the formula and paper (or "project-defined").
 2. Import it in the group's `__init__.py` and export from `mteval/metrics/__init__.py`.

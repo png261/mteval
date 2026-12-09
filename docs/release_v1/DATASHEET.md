@@ -68,5 +68,5 @@ schema (`to_schema_v1.py`). The raw outputs of the runs stay on the build server
 ## Distribution and maintenance
 
 * Zenodo, one DOI per release; package versions and changes in `CHANGELOG.md`.
-* Reader: the `mteval` package (reads `mteval-package/1`). Build scripts: `code/factory/release_v1` of the repository.
+* Reader: the `mteval` package (reads `mteval-package/1`). Build scripts: `factory/release_v1` of the repository.
 * Problems: open an issue in the MTEval repository.

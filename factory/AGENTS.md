@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in `code/factory/`.
+Guidance for AI coding agents working in `factory/`.
 
 - Scripts that produced the released dataset packages (`release_v1/`: SIR and grep pipelines, large-tier wrappers, packaging and Zenodo upload). `release_v1/README.md` lists each script, the pinned inputs and the server layout they expect.
 - They run on the build server (Docker image `dc_sqlite`, `$HOME/sir_build`, `$HOME/mc-validity`), not in CI; ruff and pytest do not cover this folder.

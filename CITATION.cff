@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use MTEval, please cite the dataset and this software."
+title: "MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/png261/mteval"
+version: "1.2.0"
+authors:
+  - family-names: "Nguyễn"
+    given-names: "Hữu Phương"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Khánh Chi"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Dương"
+    given-names: "Minh Đức"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Vũ"
+    given-names: "Thị Hạnh Trang"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Đình Quang Anh"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Đức Huy"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Nho Quốc Việt"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Huỳnh"
+    given-names: "Quyết Thắng"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24424157"
+    description: "MTEval v1.0 dataset (Zenodo)"
+references:
+  - type: dataset
+    title: "MTEval v1: metamorphic test pairs, coverage and mutant kill matrices"
+    version: "v1.0"
+    doi: "10.5281/zenodo.24424157"
+    license: CC-BY-4.0
+    date-released: "2026-12-09"
+    publisher:
+      name: Zenodo
+    authors:
+      - name: "The MTEval authors"

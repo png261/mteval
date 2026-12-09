@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in `code/experiments/`.
+Guidance for AI coding agents working in `experiments/`.
 
 - Scripts that produce the paper's evaluation tables and results.
 - Outputs go to `experiments/outputs/` (git-ignored); never commit generated outputs or downloaded datasets.

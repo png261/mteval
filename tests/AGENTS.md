@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in `code/tests/`.
+Guidance for AI coding agents working in `tests/`.
 
 - Tests mirror the package layout; prefer hand-computed expected values.
 - Run from `code/`: `pytest -q` or `pytest tests/<file>::<test> -q`.

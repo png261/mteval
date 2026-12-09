@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in `code/mteval/` (the Python package).
+Guidance for AI coding agents working in `mteval/` (the Python package).
 
 See [../AGENTS.md](../AGENTS.md) for architecture and commands.
 

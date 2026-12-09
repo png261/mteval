@@ -3,17 +3,15 @@
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
 [![Benchmark](https://img.shields.io/badge/v1.0-11_subjects_%7C_52K_pairs-orange.svg)](#-benchmark-suite-v10-release)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../LICENSE)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://doi.org/10.5281/zenodo.24424157)
 
 > **Official repository and research artifact** for the paper:  
 > *"MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria"*.
 
 ---
 
-## 🗂️ Code Folder Layout
-
-This folder (`code/`) holds all source code the team implemented. Papers, report and slides live in the sibling folders of the [repository root](../README.md).
+## 🗂️ Repository Layout
 
 | Path | Contents |
 |:---|:---|
@@ -337,7 +335,7 @@ mteval/
 └── README.md                     # Repository overview & quickstart guide
 ```
 
-> `LICENSE`, `CONTRIBUTING.md` and `CHANGELOG.md` live at the [repository root](../).
+> See [CONTRIBUTING.md](CONTRIBUTING.md) to add a metric and [docs/release_v1/CHANGELOG.md](docs/release_v1/CHANGELOG.md) for the dataset releases.
 
 ---
 
@@ -391,4 +389,4 @@ If you use **MTEval** or the **Tier-1 Large Systems Benchmark** in your research
 
 ## 📜 License
 
-This project is licensed under the Apache 2.0 License - see the [LICENSE](../LICENSE) file for details.
+This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.

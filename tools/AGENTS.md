@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in `code/tools/`.
+Guidance for AI coding agents working in `tools/`.
 
 Maintainer scripts: `build/`, `publish/`, `repro/`, `docs/`.
 
