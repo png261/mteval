@@ -1,5 +1,12 @@
 # Changelog: MTEval v1 packages
 
+## 09/12/2026: v1.0 published
+
+* Zenodo record 10.5281/zenodo.24424157 published as version v1.0 (open access, CC-BY-4.0); concept DOI
+  10.5281/zenodo.24424156. The 11 packages are the ones listed in `mteval/data/catalog.json` (MD5 checked against the
+  record before publishing), plus `defect4mr_scientific.tar.gz` carried over unchanged. Creators: the eight authors of
+  the paper.
+
 ## 07/12/2026: whole Mull population for SQLite
 
 * SQLite 1.2.0: 19,328 of 19,361 mutants instead of the sample of 2,000; the 6,145 on covered lines were run (on two

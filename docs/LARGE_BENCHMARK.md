@@ -3,7 +3,7 @@
 [![Subjects](https://img.shields.io/badge/Large_subjects-SQLite_%7C_DuckDB-blue.svg)](LARGE_BENCHMARK.md)
 [![Audit](https://img.shields.io/badge/Dataset_audit-0_errors%20%2B%20warnings-blue.svg)](QUALITY_GATE.md)
 
-The large-system part of the **v1-preview** release (Zenodo draft `10.5281/zenodo.24424157`, unpublished) contains **two** subjects:
+The large-system part of the **v1-preview** release (Zenodo `10.5281/zenodo.24424157`, published as v1.0 on 09/12/2026) contains **two** subjects:
 SQLite and DuckDB. Earlier versions of this page also listed Z3, CVC4 and TVM and a "CERTIFIED_GOLD" rating; those
 subjects are **not** in the current release, their figures are unverified, and the rating no longer exists
 (see [QUALITY_GATE.md](QUALITY_GATE.md)).

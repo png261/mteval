@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
-[![Benchmark](https://img.shields.io/badge/v1--preview-11_subjects_%7C_52K_pairs-orange.svg)](#-benchmark-suite-v1-preview-release)
+[![Benchmark](https://img.shields.io/badge/v1.0-11_subjects_%7C_52K_pairs-orange.svg)](#-benchmark-suite-v10-release)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../LICENSE)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24424157-blue.svg)](https://zenodo.org/deposit/24424157)
 
@@ -39,7 +39,7 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 **MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
 - **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them 10 core criteria spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
-- **Benchmark (v1-preview)**: SQLite, DuckDB (6,000 SQLancer pairs each) and Z3 (large tier), grep (medium) and seven SIR programs (small), with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
+- **Benchmark (v1.0)**: SQLite, DuckDB (6,000 SQLancer pairs each) and Z3 (large tier), grep (medium) and seven SIR programs (small), with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
 - **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
 - **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
 
@@ -73,9 +73,9 @@ However, rigorously measuring the adequacy and fault-detection capabilities of m
 
 ---
 
-## 🏆 Benchmark Suite (v1-preview release)
+## 🏆 Benchmark Suite (v1.0 release)
 
-The current Zenodo deposit (`10.5281/zenodo.24424157`, version `v1-preview`) is an **unpublished draft** with eleven subjects (52,092 pairs, 49,604 valid; 44,403 mutants). Every number below was counted from the packages on the draft on 06-07/12/2026 (MD5 checked against Zenodo). Real-defect data (Defect4MR) is a separate record.
+The Zenodo record [`10.5281/zenodo.24424157`](https://doi.org/10.5281/zenodo.24424157) (version `v1.0`, published 09/12/2026, CC-BY-4.0) has eleven subjects (52,092 pairs, 49,604 valid; 44,403 mutants). Every number below was counted from the packages on 06-07/12/2026 (MD5 checked against Zenodo). Real-defect data (Defect4MR) is a separate record.
 
 | Subject | Tier | Domain | MRs | Test pairs (valid) | Mutants | Killed | Reached by a pair | Package |
 |:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|
@@ -111,7 +111,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 | **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
 | **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Premier Scientific Computing Libraries** |
 
-> **Evaluating MTEval on Defect4MR.** The v1-preview table above lists only the MTEval packages: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
+> **Evaluating MTEval on Defect4MR.** The v1.0 table above lists only the MTEval packages: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
 
 > **Two-Arm Ground Truth**: For all 34 `verified_full` defects, the metamorphic relation oracle returns **PASS on the fixed arm** and **VIOLATED on the buggy arm**, with 0 false positives. For the complete per-defect ledger, commit links, and reproduction scripts, see [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
 
