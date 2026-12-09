@@ -26,7 +26,7 @@ import pandas as pd
 import common as C
 
 R = C.OUT_DIR
-META = R / "meta"
+META = R / C.META_NAME
 out: list[str] = []
 
 
@@ -100,7 +100,7 @@ def dataset():
                "kill matrices restricted to valid pairs.")
     out.append("- `faults`: SIR seeded versions (`faults/v*.json`, built, strict kills) or SQLite real bugs "
                "(`realbugs.json`, status ok); `faults detectable` = detected by at least one valid pair.")
-    out.append("- SQLite/DuckDB ship a seeded sample of ~2,000 executed mutants out of the Mull population.")
+    out.append("- `mutants (run)` = mutants with kill data in `mutants_all.json`; `population` = all mutants Mull generated.")
 
 
 def setup():
@@ -132,7 +132,8 @@ def runtime():
         files = sorted(d.glob("s*_k*_m*.csv.gz"), key=os.path.getmtime)
         if not (d / "columns.json").exists():
             continue
-        start = os.path.getmtime(d / "columns.json")
+        # chunks reused from an earlier run are older than columns.json: start at the earliest chunk then
+        start = min([os.path.getmtime(d / "columns.json")] + [os.path.getmtime(f) for f in files])
         end = os.path.getmtime(files[-1]) if files else float("nan")
         log = (R / "logs" / f"score_{s}.log")
         txt = log.read_text(errors="ignore") if log.exists() else ""
@@ -170,10 +171,21 @@ def results():
     if t4 is None:
         out.append("table4_rq1.csv missing (meta_eval did not finish?)")
         return
+    if "k" in t4.columns:
+        t4 = t4[t4["k"] == C.MAIN_K]
+    if pool is not None and "k" in pool.columns:
+        p25 = pool[pool["k"] == 25].set_index("metric")["pooled_tau"].rename("pooled_k25")
+        pool = pool[pool["k"] == C.MAIN_K]
+    else:
+        p25 = None
     wide = t4.pivot(index="metric", columns="subject", values="tau")
     wide = wide[[s for s in C.SUBJECTS if s in wide.columns]]
     if pool is not None:
         wide = wide.join(pool.set_index("metric")[["pooled_tau", "ci_lo", "ci_hi", "i2", "n_subjects"]])
+        if p25 is not None:
+            wide = wide.join(p25)
+        if "duplicate_of" in pool.columns:
+            wide = wide.join(pool.set_index("metric")["duplicate_of"].fillna(""))
         wide = wide.sort_values("pooled_tau", ascending=False)
     out.append(md(wide.reset_index()))
     out.append("")
@@ -196,8 +208,11 @@ def effects():
         return
     main = tau[tau["gt"] == C.MAIN_GT]
     h("6. Effect of the number of MRs m (k = 100; Figure 2)")
-    f2 = main[main["k"] == C.MAIN_K].groupby(["metric", "m"])["tau"].mean().unstack("m")
-    out.append("Mean τ over subjects and seeds:\n")
+    ms_of = main.groupby("subject")["m"].max()
+    k100 = main[main["k"] == C.MAIN_K].assign(Ms=lambda d: d["subject"].map(ms_of))
+    f2 = k100.groupby(["Ms", "metric", "m"])["tau"].mean().unstack("m")
+    out.append("Mean τ over seeds and over subjects with the same Ms (Ms = 3: 8 subjects; Ms = 6: grep, sqlite, duckdb). "
+               "Per-subject curves: meta/fig2_tau_vs_m.csv / .pdf.\n")
     out.append(md(f2.reset_index()))
     h("7. Effect of suite size k (m = Ms)")
     ms = main.groupby("subject")["m"].max()
@@ -219,14 +234,28 @@ def size_binary():
     sc, bo = read("size_control.csv"), read("binary_outcome.csv")
     h("10. Size control (m = Ms, k ∈ {25, 50, 100} pooled, seed 42) — mean over subjects")
     if sc is not None:
-        out.append(md(sc.drop(columns=["subject", "n"]).groupby("metric").mean().reset_index()))
+        out.append(md(sc.drop(columns=["subject", "n"]).groupby("metric").mean(numeric_only=True).reset_index()))
     h("11. Binary outcome — per-fault correlations (Table IV configuration)")
     if bo is not None and len(bo):
-        out.append(md(bo.pivot_table(index="metric", columns=["method", "subject"], values="mean").reset_index()))
+        for method in ("point_biserial", "rank_biserial"):
+            pt = bo[bo["method"] == method].pivot_table(index="metric", columns="subject", values="mean")
+            out.extend([f"**{method}** (mean over usable faults):", "", md(pt.reset_index()), ""])
         nf = bo.groupby("subject")[["n_used", "n_faults"]].max().reset_index()
         out[len(out):] = ["", "Faults used (non-constant detection) / available:", "", md(nf)]
     else:
         out.append("no fault data")
+
+
+def duplicates():
+    h("5b. Duplicate metrics (kept in all tables, column duplicate_of)")
+    dm, dp = read("duplicate_map.csv"), read("duplicates.csv")
+    if dm is None:
+        out.append("duplicate_map.csv missing (run meta_eval.py again)")
+        return
+    groups = dm.groupby("duplicate_of")["metric"].apply(lambda s: ", ".join(f"`{m}`" for m in sorted(s)))
+    out.extend([f"- `{c}` ≡ {ms}" for c, ms in groups.items()] or ["- none"])
+    if dp is not None and len(dp[dp["kind"] == "near"]):
+        out.extend(["", "Near-duplicates (Spearman ≥ 0.995 on every subject):", "", md(dp[dp["kind"] == "near"])])
 
 
 def failures():
@@ -248,9 +277,9 @@ def files():
 
 
 def bundle():
-    name = R / f"results_bundle_{time.strftime('%Y%m%d_%H%M')}.tar.gz"
+    name = R / f"results{C.SUFFIX}_bundle_{time.strftime('%Y%m%d_%H%M')}.tar.gz"
     with tarfile.open(name, "w:gz") as tar:
-        for p in ["SUMMARY.md", "meta", "logs", "provenance.txt", "pip_freeze.txt", "manifests.sha256", "suites/_summary.json"]:
+        for p in [f"SUMMARY{C.SUFFIX}.md", C.META_NAME, "logs", "provenance.txt", "pip_freeze.txt", "manifests.sha256", "suites/_summary.json"]:
             if (R / p).exists():
                 tar.add(R / p, arcname=p)
         for f in glob.glob(str(R / "scores" / "*" / "*")):
@@ -260,10 +289,10 @@ def bundle():
 
 def main():
     out.append("# Full v1 experiment — summary for the result report")
-    for fn in (provenance, dataset, setup, runtime, results, effects, size_binary, failures, files):
+    for fn in (provenance, dataset, setup, runtime, results, duplicates, effects, size_binary, failures, files):
         section(fn)
-    (R / "SUMMARY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"[summary] wrote {R / 'SUMMARY.md'}")
+    (R / f"SUMMARY{C.SUFFIX}.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"[summary] wrote {R / f'SUMMARY{C.SUFFIX}.md'}")
     bundle()
 
 

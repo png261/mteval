@@ -1,0 +1,15 @@
+metric_a,metric_b,kind,min_spearman,subjects
+A_kMR1_branch,C_kMR1_branch,exact,1.0,5
+A_kMR1_func,C_kMR1_func,exact,1.0,3
+A_kMR1_line,C_kMR1_line,exact,1.0,5
+A_kMR2_branch,A_kMR3_branch,near,0.9974000421356655,3
+A_kMR2_func,A_kMR3_func,near,0.996302751491337,3
+A_kMR2_func,C_kMR2_func,near,0.998434456759425,3
+A_kMR2_line,A_kMR3_line,near,0.9972778307963421,3
+BFMD,SFMD,near,0.9952014023444778,5
+C_common,C_pair,exact,1.0,5
+C_diff,MC_line,exact,1.0,5
+C_kMR3_branch,C_kMR3_func,near,0.999985945073643,2
+C_kMR3_branch,C_kMR3_line,near,0.9999836854440785,2
+C_kMR3_func,C_kMR3_line,near,0.999987152770925,2
+MC_pairmean,SCMD,near,0.9999907314373813,5

@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    42,
+    1337,
+    2026
+  ],
+  "k": 100,
+  "n_per_combo": 50,
+  "suites": {
+    "tcas": 900,
+    "totinfo": 900,
+    "replace": 900,
+    "schedule": 900,
+    "schedule2": 900,
+    "print_tokens": 900,
+    "print_tokens2": 900,
+    "grep": 9300,
+    "sqlite": 9300,
+    "duckdb": 9300,
+    "z3": 900
+  }
+}

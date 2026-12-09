@@ -24,6 +24,12 @@ MAIN_K = 100                      # Table IV
 FIG2_SEED = 42                    # Figure 2 (all seeds are also reported)
 GROUND_TRUTHS = ["MS_mt_rel_strict", "MS_mt_rel", "MS_mt", "MS_mt_min"]
 MAIN_GT = "MS_mt_rel_strict"
+SUBSET = os.environ.get("MTEVAL_SUBSET", "")      # "paper5": the 5 subjects of the paper
+SUBSETS = {"paper5": ["sqlite", "duckdb", "tcas", "totinfo", "replace"]}
+if SUBSET:
+    SUBJECTS = [s for s in SUBJECTS if s in SUBSETS[SUBSET]]
+SUFFIX = f"_{SUBSET}" if SUBSET else ""
+META_NAME = "meta" + SUFFIX
 BASELINE = "C_line"               # Delta-tau and partial Kendall are taken against line coverage
 N_BOOT = 1000
 

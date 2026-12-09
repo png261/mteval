@@ -1,0 +1,20 @@
+commit: 5aa7b311e7fc2ca5279831b46e915a670c468f6f
+dirty files:
+ M ../../docs/REGISTRY.md
+ M ../../mteval/meta_metrics/__init__.py
+ M ../../mteval/meta_metrics/binary_outcome/__init__.py
+ M ../../mteval/metrics/baselines/__init__.py
+ M ../../mteval/metrics/baselines/c_random.py
+ M ../../mteval/metrics/coverage/__init__.py
+ M ../../mteval/metrics/coverage/c_branch.py
+ M ../../mteval/metrics/fault/__init__.py
+ M ../../tests/metrics/test_metrics.py
+?? ../../../CHANGES_TV1.md
+?? ./
+?? ../../mteval/meta_metrics/binary_outcome/per_fault.py
+?? ../../mteval/metrics/baselines/c_size.py
+?? ../../mteval/metrics/coverage/mt_coverage_suite.py
+?? ../../mteval/metrics/fault/ms_mt_rel_strict.py
+?? ../../tests/metrics/test_tv1_final.py
+python: Python 3.12.13
+host: localhost.localdomain  cpus: 16

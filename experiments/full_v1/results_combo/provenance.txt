@@ -1,0 +1,23 @@
+commit: 5aa7b311e7fc2ca5279831b46e915a670c468f6f
+dirty files:
+ M ../../docs/REGISTRY.md
+ M ../../mteval/meta_metrics/__init__.py
+ M ../../mteval/meta_metrics/binary_outcome/__init__.py
+ M ../../mteval/metrics/baselines/__init__.py
+ M ../../mteval/metrics/baselines/c_random.py
+ M ../../mteval/metrics/coverage/__init__.py
+ M ../../mteval/metrics/coverage/c_branch.py
+ M ../../mteval/metrics/fault/__init__.py
+ M ../../tests/metrics/test_metrics.py
+?? ../../../CHANGES_TV1.md
+?? ./
+?? ../../mteval/meta_metrics/binary_outcome/per_fault.py
+?? ../../mteval/metrics/baselines/c_size.py
+?? ../../mteval/metrics/coverage/mt_coverage_suite.py
+?? ../../mteval/metrics/fault/ms_mt_rel_strict.py
+?? ../../tests/metrics/test_tv1_final.py
+?? ../../../overnight_run.zip
+python: Python 3.12.13
+host: localhost.localdomain  cpus: 16
+n_combo: 50
+metrics: C_random C_line C_branch C_func MC_line MC_branch MC_func MC_perMR BCMD SCMD C_hit_diff BFHD SFHD MTcov_suite TD_levenshtein TD_lexical TD_tfidf TSDm A_kMR2_line

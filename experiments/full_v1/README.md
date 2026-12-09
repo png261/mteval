@@ -1,29 +1,60 @@
-# Full v1 experiment (Team 2: metrics × meta-metrics)
+# experiments/full_v1 — Team 2 full experiment on the MTEval v1 packages
 
-Reproduces Table IV, Figure 2 data, k-sensitivity, size control and per-fault binary outcome
-for all registered adequacy metrics on the 11 published v1 subjects.
+Implementation of the evaluation in Sections IV–V of the paper: size-controlled suites, scoring of every
+registered adequacy metric, and the meta-metrics (association, size control, binary outcome).
+Results of the runs of 08–09/12/2026 are committed in `results/` and `results_combo/`
+(score chunks and suite files are not committed; regenerate them with the commands below).
 
-| Setting | Value |
-|---|---|
-| Subjects | tcas, totinfo, replace, schedule, schedule2, print_tokens, print_tokens2, grep, sqlite, duckdb, z3 |
-| Pairs | valid only (`clean.json` status `pass`) |
-| Suites | N = 100 per (subject, seed, k, m); seeds {42, 1337, 2026}; k ∈ {25, 50, 100}; m = 1..Ms, all MR combinations used in turn; ⌊k/m⌋ pairs per MR, remainder to random MRs |
-| Ground truth | `MS_mt_rel_strict` (checks: `MS_mt_rel`, `MS_mt`, `MS_mt_min`), kill matrices restricted to valid pairs |
-| Table IV | k = 100, m = Ms, 3 seeds pooled (300 suites): τ_b, Δτ vs `C_line` (paired bootstrap over suites, B = 1000) with Holm, partial τ given `C_line`, DerSimonian–Laird pooled τ |
-| Binary outcome | per-fault point/rank-biserial: SIR seeded faults (`faults/v*.json`, strict kills), SQLite real bugs (`realbugs.json`, status ok) |
-| Undefined | constant metric or ground truth → NaN / "—", never 0 |
+## Setup
 
-## Run (server)
+- Data: the published v1 packages (Zenodo 10.5281/zenodo.24424157), unpacked into `$MTEVAL_DATA_DIR`.
+- Seeds {42, 1337, 2026}; k ∈ {25, 50, 100}; N = 100 suites per (subject, seed, k, m); m = 1..Ms with every MR
+  combination used in turn; ⌊k/m⌋ valid pairs per MR, remainder to random MRs (`common.py`).
+- Ground truth `MS_mt_rel_strict` (kills in crash/timeout cells removed); also MS_mt, MS_mt_rel, MS_mt_min.
+- Meta-metrics: Kendall τ_b, partial τ given C_line, Δτ vs C_line (paired bootstrap B = 1000, Holm within each
+  subject), DerSimonian–Laird pooling; size control; per-fault point-/rank-biserial.
+
+## Reproduce
+
+Run from this folder with the project's Python (≥ 3.10, `pip install -e ".[dev]"` at the repo root).
+
 ```bash
-cd code/experiments/full_v1
-bash run_full.sh smoke                    # timing + runtime estimate (results_smoke/)
-tmux new -s full                          # or: nohup bash run_full.sh full > /dev/null 2>&1 &
-JOBS=4 bash run_full.sh full              # resumable: rerun the same command after a crash
-bash run_full.sh meta                     # recompute tables only
-```
-Data: `MTEVAL_DATA_DIR` (default `/home/intekcom/mteval_1/data_duc`) with `manifests.sha256`;
-the run stops if the packages changed. Results: `results/meta/report.md`, `results/meta/*.csv`,
-`results/meta/table4-rq1.tex`; provenance (commit, pip freeze, manifests) in `results/`.
+export MTEVAL_DATA_DIR=/path/to/v1/packages
 
-Other members' metrics are scored automatically (every registered metric except the
-`mutation` / `fault_detection` categories), so all of Team 2 shares one set of suites and scores.
+# 1. Main run (Table IV, k-sensitivity, size control, binary outcome)      -> results/
+python make_suites.py
+python score_metrics.py --subject <name>          # once per subject; resumable
+python meta_eval.py
+python summarize.py                               # results/SUMMARY.md
+
+# 2. Figure 2 by MR combination + Δτ per m + metric cost                  -> results_combo/
+export MTEVAL_OUT_DIR=$PWD/results_combo
+python make_suites_combo.py --n-combo 50          # 50 suites per MR combination per seed, k = 100
+python score_metrics.py --subject <name> --only C_random C_line C_branch C_func MC_line MC_branch MC_func \
+       MC_perMR BCMD SCMD C_hit_diff BFHD SFHD MTcov_suite TD_levenshtein TD_lexical TD_tfidf TSDm A_kMR2_line
+python profile_cost.py --subject <name>           # time and memory per metric
+python meta_combo.py --source combo               # also --source main: same analysis on the main-run suites
+python plot_fig2_combo.py --source combo
+python overnight_summary.py                       # results_combo/OVERNIGHT_SUMMARY.md
+
+# 3. The paper's 5 subjects (SQLite, DuckDB, replace, tot_info, tcas): meta step only, same scores
+export MTEVAL_SUBSET=paper5
+MTEVAL_OUT_DIR=$PWD/results       python meta_eval.py && python summarize.py
+MTEVAL_OUT_DIR=$PWD/results_combo python meta_combo.py --source combo && python plot_fig2_combo.py --source combo \
+                                  && python overnight_summary.py
+```
+
+## Results
+
+| File | Content |
+|---|---|
+| `results/SUMMARY.md`, `results/meta/` | 11 subjects: Table IV (`table4_rq1.csv`, `table4-rq1*.tex`), pooled τ, k-sensitivity, ground-truth sensitivity, size control, binary outcome, duplicate metrics, `registered_meta.csv` (all registered meta-metrics), `tau_all.csv` |
+| `results/SUMMARY_paper5.md`, `results/meta_paper5/` | the same for the paper's 5 subjects |
+| `results_combo/OVERNIGHT_SUMMARY.md`, `results_combo/meta/` | 11 subjects: τ per MR combination (median/IQR), Δτ vs C_line per m with Holm, Figure 2 (`fig3_rq2_trend_combo.pdf`) |
+| `results_combo/OVERNIGHT_SUMMARY_paper5.md`, `results_combo/meta_paper5/` | the same for the 5 subjects (Figure 2 of the paper) |
+| `results_combo/cost/` | time and peak memory of every metric, per subject |
+| `results/meta/fig2_tau_vs_m.csv` | τ per m over all suites of that m (MR combinations pooled). Superseded by `results_combo`: pooling MRs inflates τ at small m |
+| `*/provenance.txt`, `*/pip_freeze.txt` | commit, dirty files, Python and package versions of each run |
+
+`audit_dataset.py` (read-only) prints per-subject counts of pairs, valid pairs, mutants and kills, and verifies
+each package's MANIFEST.

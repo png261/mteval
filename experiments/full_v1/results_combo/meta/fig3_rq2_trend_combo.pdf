@@ -1,0 +1,39 @@
+                           sqlite                 duckdb                  z3                                                                     grep
+
+            0.4
+
+Kendall τb  0.2
+
+            0.0
+
+            −0.2
+
+                  1  2  3          4  5  6  1  2  3           4  5  6  1         2                                                   3  1  2  3         4  5           6
+
+                        replace                   print_tokens            print_tokens2                                                       schedule
+
+            0.4
+
+Kendall τb  0.2
+
+            0.0
+
+            −0.2
+
+                  1        2             3  1        2              3  1  2                                                          3  1        2                     3
+
+                        schedule2                    totinfo              tcas
+
+            0.4
+
+Kendall τb  0.2
+
+            0.0
+
+            −0.2                                                                                                                              Random       mc_hit (3)
+
+                  1        2             3  1        2              3  1  2                                                          3        cov_line     BFHD (3)
+                                                                                                                                              cov_branch   MTcoverage (4)
+                                                                                                                                              MC_line (2)  TSDm (5)
+                                               number of MRs per suite (m), k = 100; line = median over MR combinations, band = IQR           SCMD (2)
+
