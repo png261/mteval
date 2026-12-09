@@ -45,6 +45,7 @@ from scipy import stats
 
 TV2_METRICS = ["MC_line", "MC_branch", "MC_func", "MC_perMR", "MC_pairmean", "C_diff", "C_diff_entropy", "C_pair", "C_sub",
                "BCMD", "BFHD", "BFMD", "SCMD", "SFHD", "SFMD", "ED_cosine", "ED_jaccard", "ED_weighted"]
+BASELINES = ["C_line"]  # line coverage (TV1): the reference for the RQ1 delta-tau (analyze_tv2_rq1_rq2.py)
 CONTROLS = ["CTRL_oracle", "CTRL_anti", "CTRL_noise"]
 KEYS = ("lines", "branches", "functions", "line_counts", "branch_counts")  # the last two exist in packages >= 03/12
 
@@ -131,7 +132,7 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", 
     mr = np.asarray(tel["mr_ids"]).astype(str)
     mrs = sorted(set(mr))
     kill = gt_kill_matrix(tel, gt_mode)
-    names = [m for m in TV2_METRICS if only is None or m in only]
+    names = [m for m in TV2_METRICS + BASELINES if only is None or m in only]
     metrics = {m: get_metric(m) for m in names}
     rng_sc = np.random.default_rng(2026)
     rows, suite_rows = [], []
@@ -183,7 +184,7 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--subjects", nargs="+", default=["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb"])
+    ap.add_argument("--subjects", nargs="+", default=["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "grep", "sqlite", "duckdb", "z3"])
     ap.add_argument("--k", type=int, nargs="+", default=[25, 100])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
     ap.add_argument("--suites", type=int, default=200)
@@ -191,7 +192,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=5)
     ap.add_argument("--shard", default=None, metavar="I/N",
                     help="run only scenarios with index %% N == I (0-based); start N processes with I = 0..N-1 and combine with merge_tv2_runs.py")
-    ap.add_argument("--metrics", nargs="+", choices=TV2_METRICS, default=None,
+    ap.add_argument("--metrics", nargs="+", choices=TV2_METRICS + BASELINES, default=None,
                     help="compute only these metrics (plus the CTRL_* controls); merge into a full run with merge_tv2_runs.py --patch")
     ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/tv2_meta_eval"))

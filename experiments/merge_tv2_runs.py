@@ -68,6 +68,9 @@ def main():
             else:
                 merged["subjects"][sid] = si
     merged["params"]["subjects"] = list(dict.fromkeys(merged["params"]["subjects"]))
+    metric_sets = {json.dumps(inf["params"].get("metrics")) for inf in infos}
+    if len(metric_sets) == 1:  # shards of one --metrics run stay usable as --patch input
+        merged["params"]["metrics"] = infos[0]["params"].get("metrics")
     (out / "run_info.json").write_text(json.dumps(merged, indent=2, default=str))
     print(f"[+] merged {len(ins)} runs, {len(merged['subjects'])} subjects -> {out}")
 

@@ -19,7 +19,7 @@ from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
 SIR = ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")
-TIER = {**{s: "SIR" for s in SIR}, "sqlite": "DBMS", "duckdb": "DBMS"}
+TIER = {**{s: "SIR" for s in SIR}, "grep": "grep", "sqlite": "LARGE", "duckdb": "LARGE", "z3": "LARGE"}  # see analyze_tv2_meta_eval.py
 R = ["MC_line", "MC_branch", "MC_func", "MC_perMR", "C_diff_entropy", "C_sub", "MC_pairmean", "BCMD", "SCMD", "SFHD", "SFMD",
      "BFHD", "BFMD", "ED_cosine", "ED_jaccard", "ED_weighted", "C_pair"]  # BFHD/BFMD differ from BCMD only with raw branch counts (packages >= 03/12)
 GROUPS = {"MC (hợp)": ["MC_line", "MC_branch", "MC_func", "MC_perMR", "C_diff_entropy"],
@@ -89,7 +89,7 @@ def main():
     print("== dataset", info.get("dataset"), "| params", {k: v for k, v in info["params"].items() if k != "subjects"})
     print("== subjects", {s: {"md5": v["manifest_md5"][:8], "gt": v.get("gt"), "gt_mutants": v.get("n_gt_mutants"),
                               "valid_pairs": v["n_valid_pairs"], "mrs": len(v["mrs"])} for s, v in info["subjects"].items()})
-    sub = [s for s in list(SIR) + ["sqlite", "duckdb"] if s in set(d.subject)]
+    sub = [s for s in list(SIR) + ["grep", "sqlite", "duckdb", "z3"] if s in set(d.subject)]
 
     # ground truth per subject (Dirichlet cross and single MR)
     g = d[d.metric == "MC_line"].assign(typ=lambda x: np.where(x.scenario == "X:dirichlet", "X", np.where(x.m == "1", "W", "other")))
@@ -160,7 +160,7 @@ def main():
     M = ["MC_line", "C_sub", "BCMD", "SFMD", "C_pair", "CTRL_oracle"]
     print("== CV across MRs (Ba Table 5 style)")
     print(L[L.metric.isin(M)].groupby(["metric", "subject"]).cv_across_mrs.mean().unstack()[sub].round(2).to_string())
-    print("== MR-level Spearman (Cao style; 3 MRs SIR, 6 DBMS)")
+    print("== MR-level Spearman (Cao style; 3 MRs SIR and Z3, 6 grep and DBMS)")
     print(L[L.metric.isin(M)].groupby(["metric", "subject"]).mr_level_spearman.mean().unstack()[sub].round(2).to_string())
     x = pd.read_csv(T / "W2_design.csv").set_index(["subject", "metric"]).join(
         L[L.metric.isin(R)].groupby(["subject", "metric"]).mr_level_spearman.mean().rename("mr_level")).dropna()

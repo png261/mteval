@@ -16,7 +16,7 @@ from mteval.data_loader import zenodo as z
 
 # subject id used by MTEval -> tarball name on Zenodo record 24424157
 TARBALLS = {s: f"mteval_{s.replace('_', '')}_v1.tar.gz" for s in
-            ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb"]}
+            ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb", "grep", "z3"]}
 
 
 class ZenodoOnlyChecksum(z.ZenodoClient):
@@ -59,7 +59,9 @@ def main():
         print(f"[+] {sid}: {path}")
     out = Path("experiments/outputs")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "fetch_tv2_subjects.json").write_text(json.dumps({"record": args.record, "subjects": done}, indent=2))
+    target = out / "fetch_tv2_subjects.json"
+    old = json.loads(target.read_text())["subjects"] if target.exists() else {}  # keep the md5 of subjects fetched earlier
+    target.write_text(json.dumps({"record": args.record, "subjects": {**old, **done}}, indent=2))
 
 
 if __name__ == "__main__":

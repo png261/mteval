@@ -12,7 +12,7 @@ Tables
                         agreement with Kendall tau
   B_failure.csv         per meta-metric: defined rate / reliability split by ground-truth saturation and MR scenario
   RQ1_tau.csv           tau, AUC, lift, share p<0.05 per subject x scenario size (m) x metric (k pooled)
-  RQ2_factors.csv       mean tau per metric for k = 25 / 100, m = 1 / 2 / 3 / all, SIR / DBMS
+  RQ2_factors.csv       mean tau per metric for k = 25 / 100, m = 1 / 2 / 3 / all, SIR / grep / LARGE
   RQ2_rank_stability.csv  Kendall W of the metric ranking across subjects, scenarios and k
   RQ3_mechanism.csv     per subject x MR: share of pairs whose arms run identical lines, MC per pair, MR kill share
   RQ3_mr_level.csv      MR-level checks: Ba et al. CV across MRs (Table 5 style) and Cao et al. MR-level correlation
@@ -37,7 +37,9 @@ META = ["kendall_tau", "concordance_ratio", "a12_median_split", "auc_roc", "top1
         "fault_revelation_lift", "lift_per_mutant", "false_security_rate", "saturation_rate", "false_alarm_rate",
         "coeff_of_variation"]
 LOWER_BETTER = {"selection_regret", "false_security_rate", "saturation_rate", "false_alarm_rate"}
-TIER = {**{s: "SIR" for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")}, "sqlite": "DBMS", "duckdb": "DBMS"}
+# tiers of the catalog: small = the 7 SIR programs, medium = grep, large = SQLite, DuckDB (DBMS) and Z3 (SMT solver)
+TIER = {**{s: "SIR" for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2")},
+        "grep": "grep", "sqlite": "LARGE", "duckdb": "LARGE", "z3": "LARGE"}
 
 
 def kendall_w(mat):
