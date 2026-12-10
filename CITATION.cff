@@ -37,7 +37,7 @@ identifiers:
     description: "MTEval v1.0 dataset (Zenodo)"
 preferred-citation:
   type: unpublished
-  title: "MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"
+  title: "MTEval: Bộ benchmark và đánh giá thực nghiệm các tiêu chí đủ của kiểm thử biến hình"
   year: 2026
   languages: ["vi"]
   notes: "Manuscript in preparation."

@@ -7,7 +7,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](LICENSE)
 
 > **Official repository and research artifact** for the paper
-> *"MTEval: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test"* (Vietnamese; manuscript in preparation), by Nguyễn Hữu Phương, Nguyễn Khánh Chi, Dương Minh Đức,
+> *"MTEval: Bộ benchmark và đánh giá thực nghiệm các tiêu chí đủ của kiểm thử biến hình"* (Vietnamese; manuscript in preparation), by Nguyễn Hữu Phương, Nguyễn Khánh Chi, Dương Minh Đức,
 > Vũ Thị Hạnh Trang, Nguyễn Đình Quang Anh, Nguyễn Đức Huy, Nguyễn Nho Quốc Việt and Huỳnh Quyết Thắng
 > (School of Information and Communications Technology, Hanoi University of Science and Technology).
 > The dataset is on Zenodo: [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157) (v1.0, CC-BY-4.0).
@@ -224,7 +224,7 @@ identifier when it is. [CITATION.cff](CITATION.cff) has the same information (Gi
 @unpublished{mteval2026paper,
   author = {Nguyễn Hữu Phương and Nguyễn Khánh Chi and Dương Minh Đức and Vũ Thị Hạnh Trang and
                Nguyễn Đình Quang Anh and Nguyễn Đức Huy and Nguyễn Nho Quốc Việt and Huỳnh Quyết Thắng},
-  title  = {{MTEval}: Bộ benchmark đánh giá các tiêu chí đủ của kiểm thử biến hình với dữ liệu độ phủ và đột biến ở mức cặp test},
+  title  = {{MTEval}: Bộ benchmark và đánh giá thực nghiệm các tiêu chí đủ của kiểm thử biến hình},
   note   = {Manuscript in preparation. Code: \url{https://github.com/png261/mteval}},
   year   = {2026}
 }
