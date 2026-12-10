@@ -1,0 +1,16 @@
+% 03-benchmark / 3-mrs-and-pairs — III-B (bản sửa 06/12/2026)
+% Người phụ trách: Nhóm 1
+% Thay đổi (xem file góp ý):
+%  - G7: nói rõ kill của SAE là báo động giả theo thiết kế -> cặp SAE không dùng để tính mutation score
+%        (code/factory/release_v1/release/pack_release.py, SMT_MRS: "SAE kills are false alarms by design
+%        (Ba et al. report its mutation score as N/A): use SAE pairs for coverage and MC only");
+%  - G9: "dùng đúng phiên bản ... trong artifact" (phiên bản cụ thể ở chú thích Bảng III);
+%  - G15: bỏ "phần lớn là cặp SAE" (repo không có số để kiểm chứng; nếu giữ thì ghi số cụ thể);
+%  - G17 (độ dài): câu về chỗ lệch so với bài gốc (schedule, tỉ lệ 0,999) chuyển sang III-D, gộp với subject_meta.json.
+\subsection{Quan hệ biến hình và sinh cặp test}
+\label{sec:mrs}
+Bốn hệ thống lớn dùng đúng phiên bản, cặp test và harness trong artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
+SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR: NoREC~\cite{rigger2020norec} so truy vấn với dạng mà DBMS không tối ưu được, năm biến thể TLP~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$, $p$~\texttt{IS NULL}.
+Z3 và CVC4 có 3 MR, 1.000 cặp mỗi MR: hai MR \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang} ghép hai công thức cùng thỏa được (hoặc cùng không thỏa được) thành một công thức có cùng kết quả; MR thứ ba (SAE) thêm giả thiết ngẫu nhiên vào \texttt{check-sat-assuming} nên có thể đổi kết quả dù không có lỗi; như~\cite{ba2026mc}, cặp SAE chỉ dùng cho các cách đo dựa trên độ phủ.
+Bảy chương trình Siemens có 3 MR mỗi chương trình~\cite{xie2013slice} và grep có 6 MR~\cite{xie2013slice,cao2013correlation}, sinh từ test có sẵn bằng cách viết lại input thành dạng tương đương (vd.\ mẫu \texttt{[0-9]} thành \texttt{[0123456789]}) hoặc biến đổi input để đầu ra đổi theo cách biết trước.
+3.459 cặp vi phạm MR ngay trên bản gốc, cho kết quả không ổn định hoặc thiếu độ phủ ở một bên bị đánh dấu không hợp lệ (\texttt{clean.json}).

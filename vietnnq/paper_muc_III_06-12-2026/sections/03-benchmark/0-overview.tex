@@ -1,0 +1,12 @@
+% 03-benchmark — đoạn mở đầu (bản sửa 06/12/2026)
+% Người phụ trách: Nhóm 1
+% Thay đổi so với bản PDF 06/12 (xem file góp ý):
+%  - G14: không cộng mutant của các gói vào một tổng trong câu mở đầu (các gói lấy mutant theo cách khác nhau);
+%  - G15: "chạy tất định" -> "bản gốc chạy tất định": chương trình gốc cho cùng kết quả qua 5 lần chạy
+%         (runs/2026-11-28_kill_stability, orig_control), còn mutant thì có ô đổi kết quả (Mục III-C);
+%  - G16: Mull 0.34 -> 0.34.2 (image dc_sqlite, code/factory/release_v1/README.md).
+\mteval{} gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, đóng thành 12 gói dữ liệu với 51.633 cặp test hợp lệ (trong 55.092 cặp được sinh) và kill matrix của 83 đến 2.000 mutant mỗi gói (Bảng~\ref{tab:subjects}).
+Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và bản gốc chạy tất định.
+Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}); chỉ Bước~1--2 phụ thuộc vào miền, các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34.2) trong ảnh Docker cố định phiên bản.
+
+\input{figures/fig1-overview}

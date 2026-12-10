@@ -1,0 +1,32 @@
+% 03-benchmark / 5-mutants-and-kills — III-C (bản sửa 06/12/2026)
+% Người phụ trách: Nhóm 1
+% Thay đổi và nguồn số liệu (xem file góp ý):
+%  - G3/G4/G5: bỏ "toàn bộ cho ... Z3", bỏ câu "CVC4 chỉ có 125 mutant"; cách lấy mutant từng gói ghi ở chú thích Bảng III
+%    (code/factory/release_v1/release/pack_release.py; large/cvc4_lib/summary.json; README.md mục Deviations, CVC4).
+%  - G6: tầng Lớn dùng cxx_default (pack_release.py: "Mull 0.34 (cxx_default), seeded sample ..."), hai tầng còn lại
+%    dùng cxx_all (tcas: tập mặc định chỉ có 29 mutant, 17 bị kill —
+%    runs/2026-12-01_seeded_faults_mutant_bias/results/summary.json của Việt). Repo không ghi Ba và cộng sự dùng tập nào,
+%    nên không viết "như Ba và cộng sự".
+%  - G8: kill_matrix_strict = kill & ~crash, trong đó crash gồm cả timeout (code/mteval/core/subject.py trên main).
+%        DuckDB: 44/125 mutant chỉ bị kill nhờ ô crash/timeout = 35% (khớp Mục VI-B và code/README.md), còn 81 bị kill;
+%        SQLite: 30/118 = 25%, còn 88 (summary.json của Việt: killed_only_through_crash_cells, strict_killed_by_pool).
+%        Số 34% và 82 cũ chỉ bỏ ô crash (run_mutant_kill_stats.py của Trang), không khớp định nghĩa của framework.
+%  - Mutant được chạy tới: SQLite 681/2.000, DuckDB 574/1.995 (summary.json của Việt), Z3 380/2.000, CVC4 599/2.000
+%    (pack_release.py) -> 19–34%; Siemens 92–100% (6 chương trình đã kiểm; print_tokens2 chưa kiểm).
+%  - G2: 2.385/2.400 tính lại từ code/factory/release_v1/release/stability_2711/*.json (12 gói, không tính TVM); mẫu 200 ô
+%        mỗi gói "half killed and half survived" (to_schema_v1.py); 15 ô lệch: SQLite 5, DuckDB 4, replace 4, print_tokens 1, schedule2 1.
+%  - G10: chạy lại mọi ô thêm 4 lần (runs/2026-11-28_kill_stability, runs/2026-11-28_schedule_schedule2_printtokens_repro):
+%        replace 19.156/492.083 ô đổi kết quả (3,9%) ở 60 mutant, 74% trong số đó đổi giữa crash và survived;
+%        print_tokens 1,4%; schedule2 0,04%; tot_info 4 ô; tcas, schedule 0.
+%  - G11: gói SQLite kèm 84 lỗi logic thật (summary.json của Việt, khóa "sqlite_meta" -> "real_bugs").
+%        Số phát hiện (lỗi cài sẵn 69/122; lỗi thật 1/83) là kết quả, đề xuất đưa vào Mục VI-B (G17, độ dài).
+\subsection{Độ phủ, mutant và kill matrix}
+\label{sec:kills}
+Độ phủ được lưu cho \emph{từng bên} của \emph{từng cặp}: hai bên $t_a$, $t_b$ được chạy riêng trên bản build có gcov, ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi từng dòng, nên mọi cách đo ở Mục~\ref{sec:bg-criteria} tính được mà không phải chạy lại chương trình.
+
+Mutant được sinh bằng Mull~\cite{denisov2018mull}: tầng Lớn dùng tập toán tử mặc định \texttt{cxx\_default} và lấy mẫu 2.000 mutant (seed 2026); SIR và grep dùng tập đầy đủ \texttt{cxx\_all} (trên tcas, tập mặc định chỉ có 29 mutant), nên so sánh giữa các tầng cần tính đến khác biệt này.
+Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
+Đáp án mặc định bỏ các ô kill có crash hoặc timeout (\texttt{kill\_matrix\_strict}), vì 25\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này.
+Trên hệ thống lớn chỉ 19--34\% mutant nằm trên dòng được ít nhất một cặp chạy qua (Siemens: 92--100\%\TODO{chưa kiểm print\_tokens2}), nên mutation score được tính trên các mutant được chạy tới (Mục~\ref{sec:metrics}); chưa có bước lọc mutant tương đương.
+Chạy lại 200 ô mỗi gói (một nửa là ô kill) cho cùng kết quả ở 2.385/2.400 ô; chạy lại toàn bộ sáu chương trình Siemens thì nhiều nhất 3,9\% số ô đổi kết quả (replace, phần lớn giữa crash và không kill).
+Các gói SIR và grep còn kèm kết quả trên lỗi cài sẵn của SIR, gói SQLite kèm 84 lỗi logic thật do SQLancer tìm ra.

@@ -1,0 +1,825 @@
+{
+ "order_old": {
+  "body": [
+   "III. BỘ DỮ LIỆU MTEVAL",
+   "MTEVAL gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng q",
+   "A. Phân loại hệ thống: thể loại và quy mô",
+   "Hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương t",
+   "nào đại diện được cho mọi phần mềm, nhưng 12 hệ thống ở đây ",
+   "B. Quan hệ biến hình và sinh cặp test",
+   "Bốn hệ thống lớn dùng cặp test và harness từ artifact của Ba",
+   "C. Độ phủ, mutant và kill matrix",
+   "Hai bên t a , t b của mỗi cặp được chạy riêng trên bản build",
+   "Mutant được sinh bằng Mull [36]: toàn bộ cho SIR, grep và Z3",
+   "20–34% mutant được cặp nào đó chạy tới (SIR và grep: 92– 100",
+   "D. Kiểm định, định dạng và giấy phép",
+   "Mỗi gói đã công bố được kiểm tra tự động: mọi file khớp MANI",
+   "@register_metric. Mã nguồn theo giấy phép Apache- 2.0; mỗi p"
+  ],
+  "tab3": [
+   "Bảng III HỆ THỐNG TRONG MTEVAL THEO QUY MÔ VÀ THỂ LOẠI .",
+   "Quy mô Hệ thống Thể loại LOC #MR #Cặp #Mutant #Bị kill",
+   "Lớn SQLite DBMS 152.866 6 6.000 2.000 88 DuckDB DBMS 152.908",
+   "Trung bình grep Xử lý văn bản 10.072 6 3.000 1.586 368",
+   "Nhỏ replace Xử lý văn bản 512 3 2.997 303 121 print_tokens X",
+   "Tổng (12 hệ thống) 51.633 13.467 1.149",
+   "LOC: số dòng mã, không tính dòng trống và chú thích. #Cặp: s"
+  ],
+  "fig": [
+   "Xây dựng mỗi gói dữ liệu (Mục III)",
+   "1. Định nghĩa MR MR đã công bố",
+   "2. Sinh cặp test pairs, clean",
+   "3. Độphủ từng bên elements.npz",
+   "4. Sinh mutant Mull 0.34 5. Kill matrix mutants_all 6. Audit",
+   "Framework đánh giá (Mục IV) 12 gói, Zenodo",
+   "Bộtest cùng kích thước k",
+   "7 cách đo + 3 baseline",
+   "Meta-metric τ b với mutation score",
+   "Hình 1. Tổng quan MTEVAL : quy trình sáu bước xây dựng bộ dữ"
+  ]
+ },
+ "order_new": {
+  "body": [
+   "III. BỘDỮ LIỆU MTEVAL",
+   "MTEVAL gồm 12 hệ thống C/C++ thuộc sáu thể loại và ba tầng q",
+   "A. Phân loại hệ thống: thể loại và quy mô",
+   "Hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương t",
+   "chỉ xử lý văn bản có ở hai tầng, nên khác biệt giữa các tầng",
+   "B. Quan hệ biến hình và sinh cặp test",
+   "Bốn hệ thống lớn dùng đúng phiên bản, cặp test và harness tr",
+   "C. Độ phủ, mutant và kill matrix",
+   "Độ phủ được lưu cho từng bên của từng cặp: hai bên t a , t b",
+   "Mutant được sinh bằng Mull [36]: tầng Lớn dùng tập toán tử m",
+   "kết quả ở 2.385/2.400 ô; chạy lại toàn bộ sáu chương trình S",
+   "D. Kiểm định, định dạng và giấy phép",
+   "Mỗi gói được kiểm tra tự động bằng mteval dataset audit: mọi",
+   "nguồn SIR và grep được tải về bằng script kèm gói. Hệ thống "
+  ],
+  "tab3": [
+   "Bảng III HỆ THỐNG TRONG MTEVAL THEO QUY MÔ VÀ THỂLOẠI.",
+   "Quy mô Hệ thống Thể loại LOC #MR #Cặp #Mutant #Bị kill",
+   "Lớn SQLite DBMS 152.866 6 6.000 2.000 a 88 DuckDB DBMS 152.9",
+   "Trung bình grep Xử lý văn bản 10.072 6 3.000 1.586 b 368",
+   "Nhỏ replace Xử lý văn bản 512 3 2.997 303 c 121 print_tokens",
+   "Tổng (12 hệ thống) 51.633 10.714 1.176",
+   "LOC: số dòng mã, không tính dòng trống và chú thích [TODO: c"
+  ],
+  "fig": [
+   "Xây dựng mỗi gói dữ liệu (Mục III)",
+   "1. Định nghĩa MR mr_spec.json",
+   "2. Sinh cặp test pairs.json clean.json",
+   "3. Độ phủtừng bên elements.npz",
+   "4. Sinh mutant Mull 0.34.2 5. Kill matrix mutants_all.json 6",
+   "Framework đánh giá (Mục IV) 12 gói, Zenodo",
+   "Bộ test cùng kích thước k",
+   "7 cách đo + 3 baseline",
+   "Meta-metric τ b với mutation score",
+   "Hình 1. Tổng quan MTEVAL: quy trình sáu bước xây dựng bộ dữ "
+  ]
+ },
+ "streams": {
+  "body": {
+   "old_words": 888,
+   "new_words": 929,
+   "old_marked": 340,
+   "new_marked": 384,
+   "new": [
+    {
+     "new": "với 51.633 cặp test hợp lệ (trong 55.092 cặp được sinh) và kill matrix của 83 đến 2.000 mutant mỗi gói",
+     "old": ""
+    },
+    {
+     "new": "bản gốc",
+     "old": ""
+    },
+    {
+     "new": "0.34.2)",
+     "old": "0.34)"
+    },
+    {
+     "new": "có sáu nhóm theo dạng input: DBMS (câu lệnh SQL),",
+     "old": "gồm DBMS và"
+    },
+    {
+     "new": "có ba tầng:",
+     "old": "gồm"
+    },
+    {
+     "new": "Hai trục chưa độc lập: chỉ xử lý văn bản có ở hai tầng, nên khác biệt giữa các tầng có thể do thể loại.",
+     "old": "Không tập hệ thống nào đại diện được cho mọi phần mềm, nhưng 12 hệ thống ở đây trải từ 135 đến khoảng 508 nghìn dòng mã và gồm cả chương trình nhỏ quen dùng trong nghiên cứu kiểm thử lẫn phần mềm đang được dùng thực tế."
+    },
+    {
+     "new": "đúng phiên bản,",
+     "old": ""
+    },
+    {
+     "new": "trong",
+     "old": "từ"
+    },
+    {
+     "new": "MR, 1.000 cặp mỗi",
+     "old": ""
+    },
+    {
+     "new": "quả; MR thứ ba (SAE)",
+     "old": "quả, và SAE"
+    },
+    {
+     "new": "giả thiết",
+     "old": ""
+    },
+    {
+     "new": "vào check-sat-assuming nên có thể đổi kết quả dù không có lỗi; như [4], cặp SAE chỉ dùng cho các cách đo dựa trên độ phủ.",
+     "old": "giả thiết vào lệnh kiểm tra."
+    },
+    {
+     "new": "Siemens",
+     "old": "SIR"
+    },
+    {
+     "new": "bản gốc, cho kết quả",
+     "old": "chương trình gốc,"
+    },
+    {
+     "new": "ổn",
+     "old": "tất"
+    },
+    {
+     "new": "ở một bên bị đánh dấu không hợp lệ (clean.json).",
+     "old": "bị loại, phần lớn là cặp SAE."
+    },
+    {
+     "new": "Độ phủ được lưu cho từng bên của từng cặp: hai",
+     "old": "Hai"
+    },
+    {
+     "new": "dòng, nên",
+     "old": "dòng. Vì độ phủ được lưu cho từng bên của từng cặp,"
+    },
+    {
+     "new": "tầng Lớn dùng tập toán tử mặc định cxx_default và lấy",
+     "old": "toàn bộ cho SIR, grep và Z3 (với grep và Z3, mutant trên dòng không cặp nào chạy qua được ghi là không bị kill), và"
+    },
+    {
+     "new": "2026); SIR và grep dùng tập đầy đủ cxx_all (trên tcas, tập mặc định",
+     "old": "2026) cho SQLite và DuckDB. CVC4"
+    },
+    {
+     "new": "29 mutant), nên so sánh giữa các tầng cần tính đến khác biệt này.",
+     "old": "125 mutant trong trình điều khiển dòng lệnh, không mutant nào bị kill, nên chỉ dùng cho các phân tích về độ phủ."
+    },
+    {
+     "new": "bỏ các ô kill",
+     "old": "không tính ô"
+    },
+    {
+     "new": "hoặc timeout (kill_matrix_strict),",
+     "old": "crash,"
+    },
+    {
+     "new": "35%",
+     "old": "34%"
+    },
+    {
+     "new": "này. Trên",
+     "old": "này; và vì trên"
+    },
+    {
+     "new": "19–34%",
+     "old": "20–34%"
+    },
+    {
+     "new": "nằm trên dòng được ít nhất một cặp chạy qua (Siemens:",
+     "old": "được cặp nào đó chạy tới (SIR và grep:"
+    },
+    {
+     "new": "[TODO: chưa kiểm print_tokens2] ), nên",
+     "old": "100%),"
+    },
+    {
+     "new": "Chạy lại 200 ô mỗi gói (một nửa là ô kill) cho cùng kết quả ở 2.385/2.400 ô; chạy lại toàn bộ sáu chương trình Siemens thì nhiều nhất 3,9% số ô đổi kết quả (replace, phần lớn giữa crash và không kill). Các gói SIR và grep còn kèm kết quả trên lỗi cài sẵn của SIR, gói SQLite kèm 84 lỗi logic thật do SQLancer tìm ra.",
+     "old": ""
+    },
+    {
+     "new": "bằng mteval dataset audit:",
+     "old": "động:"
+    },
+    {
+     "new": "cấu trúc đúng đặc tả,",
+     "old": ""
+    },
+    {
+     "new": "trên mutant được chạy tới;",
+     "old": "ở các gói SIR, chương trình gốc không bị kill;"
+    },
+    {
+     "new": "không có lỗi. Audit còn báo cảnh báo cần biết khi dùng dữ liệu, như 91% cặp của tcas có độ phủ hai bên giống hệt nhau. Audit",
+     "old": "đạt. Kiểm tra này"
+    },
+    {
+     "new": "đúng; gói không chứa đầu ra chương trình, nên muốn kiểm tra lại một ô kill phải chạy lại. Ngoài các file ở Hình 1, mỗi gói có",
+     "old": "đúng. Mỗi gói gồm các cặp kèm nhãn MR (pairs.json, mr_spec.json), tính hợp lệ của cặp (clean.json), độ phủ từng bên (elements.npz), kết quả từng mutant (mutants_all.json) và metadata về nguồn gốc và công cụ (subject_meta.json);"
+    },
+    {
+     "new": "ghi nguồn gốc, công cụ, giới hạn đã biết và chỗ lệch so với bài gốc (vd. tỉ lệ 0,999 thay cho 1,00 ở hai MR của schedule);",
+     "old": "(subject_meta.json);"
+    },
+    {
+     "new": "Hệ thống mới dùng cùng",
+     "old": "Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường deviations và limitations của subject_meta.json. Thêm hệ thống là đóng gói theo"
+    },
+    {
+     "new": "dạng; cách đo mới là",
+     "old": "dạng này; thêm cách đo là viết"
+    },
+    {
+     "new": "[TODO: ghi giấy phép của dữ liệu]",
+     "old": ""
+    },
+    {
+     "new": "",
+     "old": "với 55.092 cặp test (51.633 cặp hợp lệ) và 13.467 mutant,"
+    },
+    {
+     "new": "",
+     "old": "các"
+    },
+    {
+     "new": "",
+     "old": "input có cấu trúc: câu lệnh SQL,"
+    },
+    {
+     "new": "",
+     "old": "(mẫu tìm kiếm và văn bản)"
+    },
+    {
+     "new": "",
+     "old": "(chuỗi lệnh trên hàng đợi tiến trình)"
+    },
+    {
+     "new": "",
+     "old": "(bảng số)"
+    },
+    {
+     "new": "",
+     "old": "đi"
+    },
+    {
+     "new": "",
+     "old": "một"
+    },
+    {
+     "new": "",
+     "old": "tương đương"
+    },
+    {
+     "new": "",
+     "old": "và"
+    },
+    {
+     "new": "",
+     "old": "rồi so hợp các kết quả với kết quả gốc"
+    },
+    {
+     "new": "",
+     "old": "các"
+    },
+    {
+     "new": "",
+     "old": "của SIR"
+    },
+    {
+     "new": "",
+     "old": "của mỗi cặp"
+    },
+    {
+     "new": "",
+     "old": "của"
+    },
+    {
+     "new": "",
+     "old": "đều"
+    },
+    {
+     "new": "",
+     "old": ". Chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô. Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR"
+    },
+    {
+     "new": "",
+     "old": "đã công bố"
+    },
+    {
+     "new": "",
+     "old": ","
+    }
+   ],
+   "old": [
+    {
+     "old": "với 55.092 cặp test (51.633 cặp hợp lệ) và 13.467 mutant,",
+     "new": ""
+    },
+    {
+     "old": "các",
+     "new": ""
+    },
+    {
+     "old": "gồm DBMS và",
+     "new": "có sáu nhóm theo dạng input: DBMS (câu lệnh SQL),"
+    },
+    {
+     "old": "(input có cấu trúc: câu lệnh SQL,",
+     "new": "(công"
+    },
+    {
+     "old": "(mẫu tìm kiếm và văn bản),",
+     "new": "bản,"
+    },
+    {
+     "old": "(chuỗi lệnh trên hàng đợi tiến trình),",
+     "new": "lịch,"
+    },
+    {
+     "old": "(bảng số)",
+     "new": ""
+    },
+    {
+     "old": "đi",
+     "new": ""
+    },
+    {
+     "old": "gồm",
+     "new": "có ba tầng:"
+    },
+    {
+     "old": "Không tập hệ thống nào đại diện được cho mọi phần mềm, nhưng 12 hệ thống ở đây trải từ 135 đến khoảng 508 nghìn dòng mã và gồm cả chương trình nhỏ quen dùng trong nghiên cứu kiểm thử lẫn phần mềm đang được dùng thực tế.",
+     "new": "Hai trục chưa độc lập: chỉ xử lý văn bản có ở hai tầng, nên khác biệt giữa các tầng có thể do thể loại."
+    },
+    {
+     "old": "từ",
+     "new": "trong"
+    },
+    {
+     "old": "một",
+     "new": ""
+    },
+    {
+     "old": "tương đương",
+     "new": ""
+    },
+    {
+     "old": "và",
+     "new": ""
+    },
+    {
+     "old": "rồi so hợp các kết quả với kết quả gốc.",
+     "new": "NULL."
+    },
+    {
+     "old": "quả, và",
+     "new": "quả; MR thứ ba (SAE)"
+    },
+    {
+     "old": "giả thiết vào lệnh kiểm tra.",
+     "new": "vào check-sat-assuming nên có thể đổi kết quả dù không có lỗi; như [4], cặp SAE chỉ dùng cho các cách đo dựa trên độ phủ."
+    },
+    {
+     "old": "SIR",
+     "new": "Siemens"
+    },
+    {
+     "old": "các",
+     "new": ""
+    },
+    {
+     "old": "của SIR",
+     "new": ""
+    },
+    {
+     "old": "chương trình gốc,",
+     "new": "bản gốc, cho kết quả"
+    },
+    {
+     "old": "tất",
+     "new": "ổn"
+    },
+    {
+     "old": "bị loại, phần lớn là cặp SAE.",
+     "new": "ở một bên bị đánh dấu không hợp lệ (clean.json)."
+    },
+    {
+     "old": "Hai",
+     "new": "Độ phủ được lưu cho từng bên của từng cặp: hai"
+    },
+    {
+     "old": "của mỗi cặp",
+     "new": ""
+    },
+    {
+     "old": "của",
+     "new": ""
+    },
+    {
+     "old": "dòng. Vì độ phủ được lưu cho từng bên của từng cặp,",
+     "new": "dòng, nên"
+    },
+    {
+     "old": "đều",
+     "new": ""
+    },
+    {
+     "old": "toàn bộ cho SIR, grep và Z3 (với grep và Z3, mutant trên dòng không cặp nào chạy qua được ghi là không bị kill), và",
+     "new": "tầng Lớn dùng tập toán tử mặc định cxx_default và lấy"
+    },
+    {
+     "old": "cho SQLite và DuckDB. CVC4",
+     "new": "2026); SIR và grep dùng tập đầy đủ cxx_all (trên tcas, tập mặc định"
+    },
+    {
+     "old": "125",
+     "new": "29"
+    },
+    {
+     "old": "trong trình điều khiển dòng lệnh, không mutant nào bị kill, nên chỉ dùng cho các phân tích về độ phủ.",
+     "new": "mutant), nên so sánh giữa các tầng cần tính đến khác biệt này."
+    },
+    {
+     "old": "không tính ô",
+     "new": "bỏ các ô kill"
+    },
+    {
+     "old": "34%",
+     "new": "35%"
+    },
+    {
+     "old": "này; và vì trên",
+     "new": "này. Trên"
+    },
+    {
+     "old": "20–34%",
+     "new": "19–34%"
+    },
+    {
+     "old": "được cặp nào đó chạy tới (SIR và grep:",
+     "new": "nằm trên dòng được ít nhất một cặp chạy qua (Siemens:"
+    },
+    {
+     "old": "100%),",
+     "new": "92–100% [TODO: chưa kiểm print_tokens2] ), nên"
+    },
+    {
+     "old": "IV-C). Chạy lại 200 ô ngẫu nhiên mỗi gói cho cùng kết quả ở 2.185/2.200 ô. Các gói SIR và grep còn kèm kết quả của các phiên bản lỗi cài sẵn của SIR;",
+     "new": "IV-C);"
+    },
+    {
+     "old": "đã công bố",
+     "new": ""
+    },
+    {
+     "old": "lệ,",
+     "new": "lệ"
+    },
+    {
+     "old": "ở các gói SIR, chương trình gốc không bị kill;",
+     "new": "trên mutant được chạy tới;"
+    },
+    {
+     "old": "đạt. Kiểm tra này",
+     "new": "không có lỗi. Audit còn báo cảnh báo cần biết khi dùng dữ liệu, như 91% cặp của tcas có độ phủ hai bên giống hệt nhau. Audit"
+    },
+    {
+     "old": "đúng. Mỗi gói gồm các cặp kèm nhãn MR (pairs.json, mr_spec.json), tính hợp lệ của cặp (clean.json), độ phủ từng bên (elements.npz), kết quả từng mutant (mutants_all.json) và metadata về nguồn gốc và công cụ (subject_meta.json);",
+     "new": "đúng; gói không chứa đầu ra chương trình, nên muốn kiểm tra lại một ô kill phải chạy lại. Ngoài các file ở Hình 1, mỗi gói có subject_meta.json ghi nguồn gốc, công cụ, giới hạn đã biết và chỗ lệch so với bài gốc (vd. tỉ lệ 0,999 thay cho 1,00 ở hai MR của schedule);"
+    },
+    {
+     "old": "Chỗ khác với số liệu đã công bố và các giới hạn đã biết được ghi trong hai trường deviations và limitations của subject_meta.json. Thêm hệ thống là đóng gói theo",
+     "new": "Hệ thống mới dùng cùng"
+    },
+    {
+     "old": "này; thêm cách đo là viết",
+     "new": "dạng; cách đo mới là"
+    },
+    {
+     "old": "",
+     "new": "với 51.633 cặp test hợp lệ (trong 55.092 cặp được sinh) và kill matrix của 83 đến 2.000 mutant mỗi gói"
+    },
+    {
+     "old": "",
+     "new": "bản gốc"
+    },
+    {
+     "old": "",
+     "new": ".2"
+    },
+    {
+     "old": "",
+     "new": "đúng phiên bản,"
+    },
+    {
+     "old": "",
+     "new": "MR, 1.000 cặp mỗi"
+    },
+    {
+     "old": "",
+     "new": ")"
+    },
+    {
+     "old": "",
+     "new": "giả thiết"
+    },
+    {
+     "old": "",
+     "new": "hoặc timeout (kill_matrix_strict)"
+    },
+    {
+     "old": "",
+     "new": "Chạy lại 200 ô mỗi gói (một nửa là ô kill) cho cùng kết quả ở 2.385/2.400 ô; chạy lại toàn bộ sáu chương trình Siemens thì nhiều nhất 3,9% số ô đổi kết quả (replace, phần lớn giữa crash và không kill). Các gói SIR và grep còn kèm kết quả trên lỗi cài sẵn của SIR, gói SQLite kèm 84 lỗi logic thật do SQLancer tìm ra."
+    },
+    {
+     "old": "",
+     "new": "bằng mteval dataset audit"
+    },
+    {
+     "old": "",
+     "new": "cấu trúc đúng đặc tả,"
+    },
+    {
+     "old": "",
+     "new": "[TODO: ghi giấy phép của dữ liệu]"
+    }
+   ]
+  },
+  "tab3": {
+   "old_words": 172,
+   "new_words": 264,
+   "old_marked": 10,
+   "new_marked": 103,
+   "new": [
+    {
+     "new": "a",
+     "old": ""
+    },
+    {
+     "new": "a 81",
+     "old": "82"
+    },
+    {
+     "new": "2.000 a",
+     "old": "6.628"
+    },
+    {
+     "new": "2.000 a 28",
+     "old": "125 0"
+    },
+    {
+     "new": "b",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "c",
+     "old": ""
+    },
+    {
+     "new": "10.714 1.176",
+     "old": "13.467 1.149"
+    },
+    {
+     "new": "[TODO: công cụ đo LOC; đo lại DuckDB]",
+     "old": ""
+    },
+    {
+     "new": "hợp lệ",
+     "old": ""
+    },
+    {
+     "new": "ô có crash hoặc timeout. a Mẫu (seed 2026) từ tập cxx_default gồm 19.361 (SQLite), 14.363 (DuckDB), 6.628 (Z3), 21.181 (CVC4) mutant; DuckDB bỏ 5 mutant làm treo chương trình. b Mutant cxx_all trên dòng được phủ (trong 2.986). c Toàn bộ tập cxx_all. Phiên bản: SQLite 0450236c, DuckDB 0.5.1, Z3 3049f57, CVC4 40eac7f, SIR 2.0 (replace 2.1), grep SIR v5. [TODO: Chi xác nhận các số màu đỏ theo subject_meta.json của gói trên Zenodo.]",
+     "old": "các lần chạy crash."
+    }
+   ],
+   "old": [
+    {
+     "old": "82",
+     "new": "a 81"
+    },
+    {
+     "old": "6.628",
+     "new": "2.000 a"
+    },
+    {
+     "old": "125 0",
+     "new": "2.000 a 28"
+    },
+    {
+     "old": "13.467 1.149",
+     "new": "10.714 1.176"
+    },
+    {
+     "old": "các lần chạy crash.",
+     "new": "ô có crash hoặc timeout. a Mẫu (seed 2026) từ tập cxx_default gồm 19.361 (SQLite), 14.363 (DuckDB), 6.628 (Z3), 21.181 (CVC4) mutant; DuckDB bỏ 5 mutant làm treo chương trình. b Mutant cxx_all trên dòng được phủ (trong 2.986). c Toàn bộ tập cxx_all. Phiên bản: SQLite 0450236c, DuckDB 0.5.1, Z3 3049f57, CVC4 40eac7f, SIR 2.0 (replace 2.1), grep SIR v5. [TODO: Chi xác nhận các số màu đỏ theo subject_meta.json của gói trên Zenodo.]"
+    },
+    {
+     "old": "",
+     "new": "a"
+    },
+    {
+     "old": "",
+     "new": "b"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "c"
+    },
+    {
+     "old": "",
+     "new": "[TODO: công cụ đo LOC; đo lại DuckDB]"
+    },
+    {
+     "old": "",
+     "new": "hợp lệ"
+    }
+   ]
+  },
+  "fig": {
+   "old_words": 87,
+   "new_words": 84,
+   "old_marked": 6,
+   "new_marked": 5,
+   "new": [
+    {
+     "new": "mr_spec.json",
+     "old": "MR đã công bố"
+    },
+    {
+     "new": "pairs.json clean.json",
+     "old": "pairs, clean"
+    },
+    {
+     "new": "0.34.2",
+     "old": "0.34"
+    },
+    {
+     "new": "mutants_all.json",
+     "old": "mutants_all"
+    }
+   ],
+   "old": [
+    {
+     "old": "MR đã công bố",
+     "new": "mr_spec.json"
+    },
+    {
+     "old": "pairs, clean",
+     "new": "pairs.json clean.json"
+    },
+    {
+     "old": "",
+     "new": ".2"
+    },
+    {
+     "old": "",
+     "new": ".json"
+    }
+   ]
+  }
+ },
+ "outside_chars_only_old": [
+  [
+   "\u0000",
+   1
+  ],
+  [
+   "\u0001",
+   1
+  ],
+  [
+   "c",
+   2
+  ],
+  [
+   "e",
+   1
+  ],
+  [
+   "i",
+   1
+  ],
+  [
+   "k",
+   1
+  ],
+  [
+   "l",
+   1
+  ],
+  [
+   "n",
+   1
+  ],
+  [
+   "o",
+   1
+  ],
+  [
+   "v",
+   1
+  ],
+  [
+   "ể",
+   1
+  ]
+ ],
+ "outside_chars_only_new": [
+  [
+   "(",
+   1
+  ],
+  [
+   ")",
+   1
+  ],
+  [
+   "-",
+   6
+  ],
+  [
+   "C",
+   1
+  ],
+  [
+   "E",
+   1
+  ],
+  [
+   "I",
+   1
+  ],
+  [
+   "L",
+   1
+  ],
+  [
+   "N",
+   1
+  ],
+  [
+   "O",
+   1
+  ],
+  [
+   "V",
+   1
+  ]
+ ],
+ "references_differ": {},
+ "references_count": [
+  43,
+  43
+ ]
+}

@@ -1,0 +1,57 @@
+% Bảng III — Hệ thống trong MTEval theo quy mô và thể loại (Mục III-A). Bản sửa 06/12/2026.
+% Người phụ trách: Nhóm 1
+% Thay đổi (xem file góp ý):
+%  - G3: CVC4 125 -> 2.000 mutant, 0 -> 28 bị kill (code/factory/release_v1/README.md mục Deviations "CVC4", từ 29/11/2026;
+%        large/cvc4_lib/summary.json: sample 2000, killed_valid 28). CHƯA chắc 28 là số "strict" (1 mutant vừa kill vừa crash cùng cặp).
+%  - G4: Z3 6.628 -> 2.000 mutant (pack_release.py: "seeded sample of 2,000 of 6,628 mutants (seed 2026); 380 on covered lines").
+%        Số bị kill 125 của Z3 chưa kiểm chứng được (trùng với số 125 mutant CVC4 cũ: cần Chi xác nhận).
+%  - G9, G14: chú thích ghi cách lấy mutant và phiên bản từng hệ thống.
+%  - G13: LOC DuckDB 152.908 gần trùng SQLite 152.866 -> cần đo lại; ghi công cụ đo LOC.
+%  - G8: #Bị kill theo kill_matrix_strict = kill & ~crash, trong đó crash gồm cả timeout (code/mteval/core/subject.py,
+%        dataset/quality.py trên main). DuckDB: 125 mutant bị kill, 44 chỉ nhờ ô crash/timeout -> 81 (summary.json của
+%        Việt, sensitivity.duckdb.info.strict_killed_by_pool = 81). Số 82 cũ chỉ bỏ ô crash. SQLite 88 đúng theo cả hai cách.
+% Số màu đỏ (\chuaxacnhan) = số đã đổi theo tài liệu phát hành, hoặc số giữ nguyên mà repo không có dữ liệu để kiểm
+%  (Z3 2.138 cặp, grep 3.000 cặp và 368 bị kill, cả dòng print_tokens2, các ô tổng): cần xác nhận trên subject_meta.json
+%  của gói Zenodo. Các số còn lại khớp dữ liệu: SQLite, DuckDB, 6 chương trình Siemens
+%  (runs/2026-12-01_seeded_faults_mutant_bias/results/summary.json); CVC4 2.029 cặp (cvc4_lib/summary.json);
+%  grep 1.586 mutant (pack_release.py). Cột LOC chưa kiểm được (không biết công cụ đo): xem TODO ở chú thích.
+\providecommand{\chuaxacnhan}[1]{\ifshownotes\textcolor{red}{#1}\else #1\fi}
+\begin{table}[t]
+  \centering
+  \caption{Hệ thống trong \mteval{} theo quy mô và thể loại.}
+  \label{tab:subjects}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lllrrrrr@{}}
+    \toprule
+    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
+    \midrule
+    Lớn        & SQLite        & DBMS             & 152.866 & 6 & 6.000 & 2.000\textsuperscript{a} & 88 \\
+               & DuckDB        & DBMS             & \chuaxacnhan{152.908} & 6 & 5.990 & 1.995\textsuperscript{a} & 81 \\
+               & Z3            & SMT solver       & 507.768 & 3 & \chuaxacnhan{2.138} & \chuaxacnhan{2.000}\textsuperscript{a} & \chuaxacnhan{125} \\
+               & CVC4          & SMT solver       & 251.911 & 3 & 2.029 & \chuaxacnhan{2.000}\textsuperscript{a} & \chuaxacnhan{28} \\
+    \midrule
+    Trung bình & grep          & Xử lý văn bản    & 10.072  & 6 & \chuaxacnhan{3.000} & 1.586\textsuperscript{b} & \chuaxacnhan{368} \\
+    \midrule
+    Nhỏ        & replace       & Xử lý văn bản    & 512     & 3 & 2.997 & 303\textsuperscript{c}   & 121 \\
+               & print\_tokens & Xử lý văn bản    & 475     & 3 & 6.384 & 158\textsuperscript{c}   & 72 \\
+               & print\_tokens2& Xử lý văn bản    & 401     & 3 & \chuaxacnhan{6.067} & \chuaxacnhan{157}\textsuperscript{c}   & \chuaxacnhan{64} \\
+               & schedule      & Lập lịch         & 292     & 3 & 5.551 & 83\textsuperscript{c}    & 49 \\
+               & schedule2     & Lập lịch         & 297     & 3 & 5.936 & 124\textsuperscript{c}   & 42 \\
+               & tot\_info     & Tính toán số     & 346     & 3 & 1.459 & 221\textsuperscript{c}   & 89 \\
+               & tcas          & Logic điều khiển & 135     & 3 & 4.082 & 87\textsuperscript{c}    & 49 \\
+    \midrule
+    \multicolumn{5}{@{}l}{Tổng (12 hệ thống)} & \chuaxacnhan{51.633} & \chuaxacnhan{10.714} & \chuaxacnhan{1.176} \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip
+  \parbox{\linewidth}{\scriptsize
+    LOC: số dòng mã, không tính dòng trống và chú thích\TODO{công cụ đo LOC; đo lại DuckDB}.
+    \#Cặp: số cặp hợp lệ.
+    \#Bị kill: số mutant bị ít nhất một cặp hợp lệ kill, không tính ô có crash hoặc timeout.
+    \textsuperscript{a}Mẫu (seed 2026) từ tập \texttt{cxx\_default} gồm 19.361 (SQLite), 14.363 (DuckDB), 6.628 (Z3), 21.181 (CVC4) mutant; DuckDB bỏ 5 mutant làm treo chương trình.
+    \textsuperscript{b}Mutant \texttt{cxx\_all} trên dòng được phủ (trong 2.986).
+    \textsuperscript{c}Toàn bộ tập \texttt{cxx\_all}.
+    Phiên bản: SQLite 0450236c, DuckDB 0.5.1, Z3 3049f57, CVC4 40eac7f, SIR 2.0 (replace 2.1), grep SIR v5.
+    \TODO{Chi xác nhận các số màu đỏ theo \texttt{subject\_meta.json} của gói trên Zenodo.}}
+\end{table}

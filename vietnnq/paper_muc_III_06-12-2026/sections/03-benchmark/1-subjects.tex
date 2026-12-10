@@ -1,0 +1,16 @@
+% 03-benchmark / 1-subjects — III-A (bản sửa 06/12/2026)
+% Người phụ trách: Nhóm 1
+% Thay đổi (xem file góp ý):
+%  - G16: tách "DBMS và SMT solver" thành hai thể loại cho khớp Bảng III (sáu thể loại);
+%  - G6: thêm câu "hai trục chưa độc lập" (chỉ xử lý văn bản có ở hai tầng) -> ảnh hưởng cách đọc kết quả theo quy mô;
+%  - G17 (độ dài, giới hạn <= 1 trang): bỏ câu "Không tập hệ thống nào đại diện được cho mọi phần mềm, nhưng 12 hệ thống
+%    ở đây trải từ 135 đến khoảng 508 nghìn dòng mã ..." (Bảng III đã có cột LOC; ý "không đại diện cho mọi phần mềm"
+%    nên đưa vào Mục VI) và rút gọn phần giải thích input của từng thể loại.
+\subsection{Phân loại hệ thống: thể loại và quy mô}
+\label{sec:subjects}
+Hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương trình chứ không chỉ vào số dòng mã, nên hệ thống được xếp theo hai trục.
+Trục \emph{thể loại} có sáu nhóm theo dạng input: DBMS (câu lệnh SQL), SMT solver (công thức logic), xử lý văn bản, lập lịch, tính toán số và logic điều khiển (vector số qua nhiều điều kiện lồng nhau).
+Trục \emph{quy mô} có ba tầng: Nhỏ ($<$1k LOC, bảy chương trình Siemens của SIR~\cite{do2005sir}), Trung bình (1k--100k, grep) và Lớn ($>$100k).
+Hai trục chưa độc lập: chỉ xử lý văn bản có ở hai tầng, nên khác biệt giữa các tầng có thể do thể loại.
+
+\input{tables/table2-subjects}

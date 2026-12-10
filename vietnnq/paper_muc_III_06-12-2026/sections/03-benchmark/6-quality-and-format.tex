@@ -1,0 +1,17 @@
+% 03-benchmark / 6-quality-and-format — III-D (bản sửa 06/12/2026)
+% Người phụ trách: Nhóm 1
+% Thay đổi (xem file góp ý):
+%  - G12: nêu đúng các lỗi mà audit kiểm (code/docs/QUALITY_GATE.md: I1, G8, G10, ...) thay cho câu
+%         "ở các gói SIR, chương trình gốc không bị kill"; "đều đạt" -> "không có lỗi"; nêu cảnh báo C5 (tcas);
+%  - G12: nêu giới hạn "gói không chứa đầu ra chương trình" (to_schema_v1.py, LIMITATIONS);
+%  - G16: thêm TODO giấy phép của dữ liệu (nhóm chưa chốt; Zenodo mặc định CC-BY-4.0);
+%  - G17 (độ dài): danh sách file rút gọn vì Hình 1 đã ghi tên file của từng bước; câu "chỗ lệch so với bài gốc"
+%         (trước ở III-B) gộp vào câu subject_meta.json; bỏ tên trường deviations/limitations.
+\subsection{Kiểm định, định dạng và giấy phép}
+\label{sec:quality}
+Mỗi gói được kiểm tra tự động bằng \texttt{mteval dataset audit}: mọi file khớp \texttt{MANIFEST.sha256}, cấu trúc đúng đặc tả, mọi ô kill nằm trên cặp hợp lệ và trên mutant được chạy tới; cả 12 gói đều không có lỗi.
+Audit còn báo cảnh báo cần biết khi dùng dữ liệu, như 91\% cặp của tcas có độ phủ hai bên giống hệt nhau.
+Audit chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng; gói không chứa đầu ra chương trình, nên muốn kiểm tra lại một ô kill phải chạy lại.
+Ngoài các file ở Hình~\ref{fig:overview}, mỗi gói có \texttt{subject\_meta.json} ghi nguồn gốc, công cụ, giới hạn đã biết và chỗ lệch so với bài gốc (vd.\ tỉ lệ 0,999 thay cho 1,00 ở hai MR của schedule); mã nguồn SIR và grep được tải về bằng script kèm gói.
+Hệ thống mới dùng cùng định dạng; cách đo mới là một lớp Python có \texttt{@register\_metric}.
+Mã nguồn theo giấy phép Apache-2.0; mỗi phiên bản dữ liệu có DOI Zenodo riêng\TODO{ghi giấy phép của dữ liệu}.

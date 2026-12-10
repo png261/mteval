@@ -1,0 +1,19 @@
+{
+ "method": "pymupdf: page area from the heading 'III.' to the heading 'IV.', Table II (not Section III) left out; one page = two columns of the text height. scratchpad scripts/measure.py, 06/12/2026",
+ "limit_pages": 1.0,
+ "group_pdf_06_12": {
+  "text_height_pt": 670,
+  "section_pt": 1452,
+  "pages": 1.084
+ },
+ "revised_printed": {
+  "text_height_pt": 667,
+  "section_pt": 1451,
+  "pages": 1.088
+ },
+ "revised_notes_on": {
+  "text_height_pt": 667,
+  "section_pt": 1485,
+  "pages": 1.113
+ }
+}
