@@ -36,9 +36,9 @@ def suite_fault_matrix(fault_detect, suites: Sequence[Sequence[int]]) -> np.ndar
     det = np.asarray(fault_detect, dtype=bool)
     out = np.zeros((len(suites), det.shape[0]), dtype=bool)
     for i, s in enumerate(suites):
-        s = np.asarray(s, dtype=np.intp)
-        if s.size:
-            out[i] = det[:, s].any(axis=1)
+        idx = np.asarray(s, dtype=np.intp)
+        if idx.size:
+            out[i] = det[:, idx].any(axis=1)
     return out
 
 

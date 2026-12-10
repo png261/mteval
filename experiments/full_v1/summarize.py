@@ -18,7 +18,6 @@ import re
 import tarfile
 import time
 import traceback
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -119,7 +118,7 @@ def setup():
             f"- Ground truth: `{C.MAIN_GT}` (also {', '.join(C.GROUND_TRUTHS[1:])}); baseline `{C.BASELINE}`.",
             f"- Table IV: k = {C.MAIN_K}, m = Ms, 3 seeds pooled; Δτ by paired bootstrap over suites "
             f"(B = {C.N_BOOT}), Holm per subject; pooled τ: DerSimonian–Laird (Fisher z, approximate for Kendall τ).",
-            f"- Suites per subject: " + ", ".join(f"{k} {v['suites']}" for k, v in info.get("subjects", {}).items()),
+            "- Suites per subject: " + ", ".join(f"{k} {v['suites']}" for k, v in info.get("subjects", {}).items()),
             f"- Adequacy metrics scored ({len(cols.get('metrics', []))}): "
             + ", ".join(f"`{m}`" for m in cols.get("metrics", []))]
 

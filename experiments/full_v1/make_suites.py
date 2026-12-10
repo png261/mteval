@@ -18,7 +18,6 @@ import argparse
 import itertools
 import json
 
-import numpy as np
 
 import common as C
 

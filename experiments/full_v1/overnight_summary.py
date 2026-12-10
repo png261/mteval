@@ -40,8 +40,8 @@ def read(p):
 def main():
     out = C.OUT_DIR
     meta = out / C.META_NAME
-    L = [f"# Overnight run — Figure 2 by MR combination, significance over m, metric cost",
-         f"", f"Written {time.strftime('%Y-%m-%d %H:%M:%S %z')}. Data: `{C.DATA_DIR}`.", ""]
+    L = ["# Overnight run — Figure 2 by MR combination, significance over m, metric cost",
+         "", f"Written {time.strftime('%Y-%m-%d %H:%M:%S %z')}. Data: `{C.DATA_DIR}`.", ""]
     prov = out / "provenance.txt"
     if prov.exists():
         L += ["## Provenance", "```", prov.read_text().strip(), "```", ""]
