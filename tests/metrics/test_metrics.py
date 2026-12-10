@@ -104,9 +104,15 @@ class TestAdequacyMetrics(unittest.TestCase):
         self.assertTrue(np.isclose(hit_1, 0.2))
 
     def test_random_baseline_metric(self):
-        # 1 test out of 4 -> 0.25
-        rand_1 = RandomBaselineMetric().compute(np.array([0]), self.telemetry)
-        self.assertTrue(np.isclose(rand_1, 0.25))
+        # seeded uniform score: in [0, 1), reproducible, independent of index order
+        rand_1 = RandomBaselineMetric().compute(np.array([0, 2]), self.telemetry)
+        self.assertTrue(0.0 <= rand_1 < 1.0)
+        self.assertEqual(rand_1, RandomBaselineMetric().compute(np.array([2, 0]), self.telemetry))
+
+    def test_suite_size_metric(self):
+        from mteval.metrics.baselines import SuiteSizeMetric
+        # 1 test out of 4 -> 0.25 (the old C_random quantity)
+        self.assertTrue(np.isclose(SuiteSizeMetric().compute(np.array([0]), self.telemetry), 0.25))
 
 
 if __name__ == "__main__":
