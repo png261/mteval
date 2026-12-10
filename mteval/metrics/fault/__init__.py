@@ -7,5 +7,8 @@ from mteval.metrics.fault.ms_mt import MTMutationScore  # noqa: F401  (registers
 from mteval.metrics.fault.ms_mt_crash import MTMutationScoreWithCrashes  # noqa: F401  (registers ms_mt_crash)
 from mteval.metrics.fault.ms_mt_min import MinimalMTMutationScore  # noqa: F401  (registers ms_mt_min)
 from mteval.metrics.fault.ms_mt_rel import RelativeMTMutationScore  # noqa: F401  (registers ms_mt_rel)
+from mteval.metrics.fault.ms_mt_rel_strict import StrictRelativeMTMutationScore  # noqa: F401  (registers ms_mt_rel_strict)
 
-__all__ = ["PairFaultDetectionRate", "MRFaultDetectionRate", "MRFaultDetectionRateViolationsOnly", "MTMutationScore", "MTMutationScoreWithCrashes", "MinimalMTMutationScore", "RelativeMTMutationScore"]
+__all__ = ["PairFaultDetectionRate", "MRFaultDetectionRate", "MRFaultDetectionRateViolationsOnly", "MTMutationScore",
+           "MTMutationScoreWithCrashes", "MinimalMTMutationScore", "RelativeMTMutationScore",
+           "StrictRelativeMTMutationScore"]

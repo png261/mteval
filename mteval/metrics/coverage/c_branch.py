@@ -1,4 +1,4 @@
-"""Branch coverage: fraction of branch outcomes (true/false arms, switch cases,."""
+"""Branch coverage: fraction of branch outcomes taken by any execution in the suite."""
 
 from typing import Any, Dict
 import numpy as np
