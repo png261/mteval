@@ -2,8 +2,8 @@
 
 One panel per subject (order of Table IV); x = number of MRs m; y = Kendall tau_b, median over MR
 combinations, band = IQR (at m = Ms: over seeds). Colour = metric group (5 groups of Table II),
-baselines in grey/black, cov_line dashed. MTcov_suite is not drawn at m = 1 (it equals the coverage of
-that MR there; outline IV-B Đ3). Drawn at print size for a full-width figure (7.2 in): 1 row for up to
+baselines in grey/black, cov_line dashed. Group 4 is k-MR (Fu et al. 2024, A_kMR1_branch); MTcov_suite was
+drawn here until 2026-12-10 and is no longer one of the seven measures. Drawn at print size for a full-width figure (7.2 in): 1 row for up to
 5 subjects, otherwise 2 rows of 6 with the legend in the free panel.
 
   python plot_fig2_combo.py --source combo
@@ -30,7 +30,7 @@ STYLE = {
     "SCMD":        ("SCMD (2)", "tab:blue", "--"),
     "C_hit_diff":  ("mc_hit (3)", "tab:orange", "-"),
     "BFHD":        ("BFHD (3)", "tab:orange", "--"),
-    "MTcov_suite": ("MTcoverage (4)", "tab:green", "-"),
+    "A_kMR1_branch": ("k-MR, k=1 (4)", "tab:green", "-"),
     "TSDm":        ("TSDm (5)", "tab:purple", "-"),
 }
 

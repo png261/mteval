@@ -1,0 +1,6 @@
+metric,duplicate_of
+C_diff,MC_line
+C_kMR1_branch,A_kMR1_branch
+C_kMR1_func,A_kMR1_func
+C_kMR1_line,A_kMR1_line
+C_pair,C_common
