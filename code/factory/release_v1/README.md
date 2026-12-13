@@ -42,10 +42,10 @@ faults plus the `orig` control.
 | Run (13/12/2026) | Result |
 |---|---|
 | linux/arm64 (Apple M-series, Docker 29.5) | identical except 1 cell (below) |
-| linux/amd64 (emulated on the same Mac) | pairs, validity and the coverage of all 8,164 sides identical; kills, crashes and timeouts identical for the first 16 of 87 mutants (the emulated mutant run was still going when this was written, about 10x slower than native) |
+| linux/amd64 (emulated on the same Mac, about 4 h) | identical except the same 1 cell (below) |
 
 The one difference: mutant `cxx_remove_void_call` at tcas.c:172 removes `exit(0)` at the end of `main`. The package
-records a crash on all 4,082 valid pairs; the rebuild exits with status 1 and no signal on both platforms. The
+records a crash on all 4,082 valid pairs; the rebuild exits with status 1 and no signal on both platforms (amd64 as well, so this is not an arm64 effect). The
 disassembly shows why this is machine-dependent: Mull compiles each mutant as its own copy of `main`, and without the
 `exit` call the mutated copy runs off its end into the next copy in the binary (the mutant at line 150). That copy
 reads `argc`/`argv` from whatever is left in the argument registers after `fprintf`: below 13 it prints the usage and
