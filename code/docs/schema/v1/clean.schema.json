@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/clean.schema.json",
+ "title": "clean.json",
+ "description": "Validity of each pair on the original program, keyed by pair id.",
+ "type": "object",
+ "propertyNames": {
+  "pattern": "^(0|[1-9][0-9]*)$"
+ },
+ "additionalProperties": {
+  "type": "object",
+  "required": [
+   "status"
+  ],
+  "properties": {
+   "status": {
+    "enum": [
+     "pass",
+     "fail",
+     "nondet",
+     "cov_empty",
+     "cov_corrupt",
+     "error"
+    ]
+   },
+   "reason": {},
+   "t": {
+    "type": "number"
+   },
+   "t_a": {
+    "type": "number"
+   },
+   "t_b": {
+    "type": "number"
+   }
+  }
+ }
+}

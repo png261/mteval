@@ -2,17 +2,68 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it and the studies whose subjects, MRs and test pools it reuses."
 title: "MTEval v1: metamorphic test pairs, coverage and mutant kill matrices"
 type: dataset
-# TODO before release: authors (the creators listed on the Zenodo record), DOI, license, date-released
+# Authors, DOI, licence, version and date as on the Zenodo record 24424157 (checked 13/12/2026).
 authors:
-  - name: "MTEval project, Group 1"
+  - family-names: "Nguyễn"
+    given-names: "Hữu Phương"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Khánh Chi"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Dương"
+    given-names: "Minh Đức"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Vũ"
+    given-names: "Thị Hạnh Trang"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Đình Quang Anh"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Đức Huy"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Nguyễn"
+    given-names: "Nho Quốc Việt"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  - family-names: "Huỳnh"
+    given-names: "Quyết Thắng"
+    affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+version: "v1.0"
+date-released: "2026-12-09"
+license: CC-BY-4.0
+doi: "10.5281/zenodo.24424157"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24424157"
+    description: "This version (v1.0)"
+  - type: doi
+    value: "10.5281/zenodo.24424156"
+    description: "All versions (concept DOI)"
+url: "https://zenodo.org/records/24424157"
+repository-code: "https://github.com/mteval-bench/mteval"
+keywords:
+  - metamorphic testing
+  - test adequacy
+  - mutation testing
+  - code coverage
+  - benchmark
 references:
-  - type: conference-paper
+  - type: article
     title: "Metamorphic Coverage"
     authors:
       - family-names: Ba
-        name-suffix: "et al. (full author list: TODO from the paper)"
-    conference:
-      name: "ISSTA 2026"
+        given-names: Jinsheng
+      - family-names: Jiang
+        given-names: Yuancheng
+      - family-names: Rigger
+        given-names: Manuel
+    journal: "Proceedings of the ACM on Software Engineering"
+    volume: 3
+    issue: "ISSTA"
+    start: 293
+    end: 315
+    year: 2026
+    doi: "10.1145/3832104"
     notes: "Artifact github.com/nus-test/metamorphic_coverage @5d52863: subjects, MRs and harness of the large tier"
   - type: article
     title: "Metamorphic slice: An application in spectrum-based fault localization"

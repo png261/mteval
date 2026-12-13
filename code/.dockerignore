@@ -1,0 +1,11 @@
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+.cache
+experiments/outputs
+experiments/full_v1/results/suites/*.jsonl
+experiments/full_v1/results/scores
+dist
+*.tar.gz

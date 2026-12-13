@@ -3,17 +3,36 @@
 How to check the released dataset and regenerate the results reported in the paper. Everything here runs from `code/`.
 Last checked: 13/12/2026 (commands run against the published tcas and tot_info packages).
 
-There are three levels. Each one needs only the level above it:
+There are four levels. Each one needs only the levels above it:
 
 | Level | What you reproduce | Needs | Time |
 |:--|:--|:--|:--|
 | 1. Framework | metrics and meta-metrics behave as documented | this repository | about 1 min |
 | 2. Dataset | the packages you downloaded are complete, consistent and unmodified | the Zenodo packages (2.2 GB) | minutes per package |
-| 3. Paper results | Table IV, Figure 2 and the other evaluation tables | level 2 data, a multi-core machine | hours (see below) |
+| 3. Paper results | Table IV, Figure 2 and the other evaluation tables | level 2 data, a multi-core machine | about 15 min (tcas) to hours (all) |
+| 4. Dataset rebuild | a package rebuilt from the subject's source equals the published one | Docker | about 25 min (tcas) |
 
-Rebuilding the packages themselves from the subject programs (running coverage and mutants again) is a separate
-procedure on the build server: see [`factory/release_v1/README.md`](../factory/release_v1/README.md). It has not yet
-been run on a clean machine.
+## Fastest route: Docker
+
+Two images, both pinned (base image digest, package versions):
+
+| Image | Dockerfile | For |
+|:--|:--|:--|
+| analysis | [`code/Dockerfile`](../Dockerfile) | levels 1-3: Python 3.12 and the exact package versions of the paper run |
+| factory | [`code/factory/release_v1/Dockerfile`](../factory/release_v1/Dockerfile) | level 4: gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2 (the build will not succeed with other versions) |
+
+```bash
+# levels 1-3, quick: CI checks; tcas and tot_info downloaded, validated, audited; tcas evaluation rerun and compared
+docker build -t mteval -f code/Dockerfile code
+docker run --rm -v mteval-data:/data mteval
+docker run --rm -v mteval-data:/data mteval tools/repro/reproduce_all.sh --full    # all 11 subjects (hours)
+
+# level 4: rebuild tcas from the SIR source and compare it cell by cell with the published package
+bash code/factory/release_v1/sir/rebuild_check.sh
+```
+
+Without Docker, `tools/repro/reproduce_all.sh [--quick|--full]` runs the same steps in your Python environment
+(`pip install -r tools/repro/requirements-frozen.txt` gives the paper's versions). Each step is described below.
 
 ## 1. Framework
 
@@ -31,8 +50,9 @@ mypy
 python tools/docs/generate_registry_reference.py --check
 ```
 
-These are the same four steps CI runs (`.github/workflows/tests.yml`). Exact package versions of the paper runs are in
-`experiments/full_v1/results/pip_freeze.txt`.
+These are the same four steps CI runs (`.github/workflows/tests.yml`). The exact package versions of the paper run
+(`experiments/full_v1/results/pip_freeze.txt`) are pinned in `tools/repro/requirements-frozen.txt` (pip) and
+`tools/repro/environment.yml` (conda).
 
 ## 2. Dataset
 
@@ -82,7 +102,8 @@ layout and `MANIFEST.sha256`:
 * every row of `expected_metrics.json` (coverage, MC and mutation score per MR and original suite) is recomputed
   from the package and matches. `--skip-expected` skips this step, which is the slowest one on the large packages.
 
-The checks are in `mteval/dataset/schema_v1.py`; the schema is [`PACKAGE_SCHEMA_v1.md`](PACKAGE_SCHEMA_v1.md).
+The checks are in `mteval/dataset/schema_v1.py`; the schema is [`PACKAGE_SCHEMA_v1.md`](PACKAGE_SCHEMA_v1.md). The same
+rules for single files are available as JSON Schemas in [`schema/v1/`](schema/v1/) for tools outside Python.
 Expected output on a released package:
 
 ```
@@ -125,6 +146,12 @@ The committed results of that run are in `experiments/full_v1/results/` and `res
 `results/meta/table4_rq1.csv` with the committed one. Suites are drawn with fixed seeds, so the values should match
 up to floating-point rounding.
 
+### Check a rerun against the paper
+
+`tools/repro/compare_results.py OUT_DIR` joins your `OUT_DIR/meta/tau_all.csv` with the committed one on (subject, seed,
+k, m, ground truth, metric) and reports, per subject, how many tau and partial-tau values differ (tolerance 1e-9).
+`reproduce_all.sh` runs it at the end.
+
 ### Defect4MR controls
 
 The validity controls on the Defect4MR real-defect data (`experiments/outputs/dataset_controls.md`):
@@ -133,9 +160,25 @@ The validity controls on the Defect4MR real-defect data (`experiments/outputs/da
 python experiments/run_dataset_controls.py --tarball defect4mr_scientific.tar.gz --seed 0
 ```
 
+## 4. Dataset rebuild
+
+`code/factory/release_v1/sir/rebuild_check.sh` rebuilds tcas inside the factory image from the SIR source
+(SHA-256 checked) and compares the result with the published package: the 4,089 pairs, their validity, the coverage of
+every side, the 87 Mull mutants with every kill, crash and timeout, and the 41 seeded faults. Result on 13/12/2026:
+identical, except the `crashes` list of one mutant whose outcome is undefined behaviour and depends on the machine (explained there). See [`factory/release_v1/README.md`](../factory/release_v1/README.md) ("Rebuild check").
+
+## Metadata for citation and discovery
+
+* [`release_v1/CITATION.cff`](release_v1/CITATION.cff): how to cite the dataset (authors, DOI, licence as on Zenodo).
+* [`release_v1/croissant.json`](release_v1/croissant.json): Croissant 1.0 metadata (MLCommons) of the 11 archives, with
+  record sets for the pairs and mutants of each package; regenerate with `tools/publish/make_croissant.py`, check
+  with `mlcroissant validate --jsonld docs/release_v1/croissant.json`.
+* [`release_v1/DATASHEET.md`](release_v1/DATASHEET.md): datasheet (Gebru et al.).
+
 ## Known gaps
 
-* The build-server scripts (`factory/`) have not been run on a clean machine, so the packages can be checked
-  (level 2) but not yet rebuilt by an outside party.
+* Only tcas has a scripted rebuild check. The other SIR programs and grep use the same image and scripts
+  (`sir_gen.py`, `sir_pipeline.py`) but have not been rebuilt outside the build server; the large tier (SQLite,
+  DuckDB, Z3) needs the mc-validity kit and days of mutant runs per subject.
 * Packages store no program outputs, so a kill cannot be re-checked without rerunning the mutant.
-* `tools/repro/environment.yml` pins `numpy<2`, while the paper runs used numpy 2.5.5 (see `pip_freeze.txt`).
+* The rebuild check ran on linux/arm64; the release was built on linux/amd64 (both supported by the factory image).

@@ -1,87 +1,57 @@
-#!/bin/bash
-# ==============================================================================
-# MTEval Artifact Reproduction Master Script
-# Reproduces quality audits, dataset integrity checks, and adequacy evaluations
-# ==============================================================================
-set -e
-cd "$(dirname "${BASH_SOURCE[0]}")/../.."  # run from the repository root
+#!/usr/bin/env bash
+# Reproduce MTEval from the released packages (docs/REPRODUCIBILITY.md, levels 1-3).
+#
+#   tools/repro/reproduce_all.sh [--quick | --full]        run from anywhere; works in code/Dockerfile's image
+#
+#   --quick (default, about 30 min): CI checks; download, validate and audit tcas and tot_info; rerun the evaluation for
+#           tcas and compare every tau with the committed paper run.
+#   --full  (hours, 2.2 GB download): the same for all 11 subjects (about 17 CPU-hours of scoring; JOBS in parallel).
+#
+# Environment: MTEVAL_DATA_DIR (packages, default ~/mteval-data), MTEVAL_OUT_DIR (rerun output, default
+# experiments/outputs/repro_<time>), JOBS (subjects scored in parallel, default 2).
+# Exit status 0 only if every step passed and every recomputed value matches the paper run.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."          # code/
+PY=${PYTHON:-python3}
+MODE=${1:---quick}
+ALL="tcas totinfo replace schedule schedule2 print_tokens print_tokens2 grep sqlite duckdb z3"
+case "$MODE" in
+  --quick) CHECK="tcas totinfo"; SCORE="tcas" ;;
+  --full)  CHECK="$ALL";          SCORE="$ALL" ;;
+  *) echo "usage: $0 [--quick | --full]" >&2; exit 2 ;;
+esac
+export MTEVAL_DATA_DIR=${MTEVAL_DATA_DIR:-$HOME/mteval-data}
+export MTEVAL_OUT_DIR=${MTEVAL_OUT_DIR:-$PWD/experiments/outputs/repro_$(date +%Y%m%d_%H%M%S)}
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+JOBS=${JOBS:-2}
+mkdir -p "$MTEVAL_OUT_DIR"
+step() { printf '\n=== %s  [%s]\n' "$1" "$(date +%T)"; }
 
-GREEN='\033[0;32m'
-BLUE='\033[0;34m'
-YELLOW='\033[1;33m'
-RED='\033[0;31m'
-NC='\033[0m'
+step "1/4 Framework: tests, lint, types, registry (as CI)"
+$PY -m pytest -q
+$PY -m ruff check mteval tests tools experiments
+$PY -m mypy
+$PY tools/docs/generate_registry_reference.py --check
 
-echo -e "${BLUE}======================================================================${NC}"
-echo -e "${BLUE}   MTEval Benchmark: Automated Empirical Reproduction Suite          ${NC}"
-echo -e "${BLUE}======================================================================${NC}"
-
-# 1. Environment Check
-echo -e "\n${YELLOW}[1/4] Checking Execution Environment...${NC}"
-python3 --version
-python3 -c "
-import numpy as np
-import scipy
-print(f'  ✓ NumPy version: {np.__version__}')
-print(f'  ✓ SciPy version: {scipy.__version__}')
-"
-echo -e "${GREEN}  [✓] Environment and dependencies validated successfully.${NC}"
-
-# 2. Run Test Suite
-echo -e "\n${YELLOW}[2/4] Running Framework Unit & Regression Tests...${NC}"
-if command -v pytest &> /dev/null; then
-    pytest tests/ -v
-else
-    python3 -m unittest discover tests -v
-fi
-echo -e "${GREEN}  [✓] All framework test cases passed.${NC}"
-
-# 2b. Real-defect catalog: internal consistency + docs agreement (add --online to resolve upstream URLs)
-echo -e "\n${YELLOW}[2b/4] Verifying the real-defect catalog...${NC}"
-python3 tools/repro/verify_real_defects.py
-
-# 3. Download & Audit Benchmark Subjects
-echo -e "\n${YELLOW}[3/4] Checking and Auditing Benchmark Subjects (mteval dataset audit)...${NC}"
-SUBJECTS=("grep" "schedule" "replace")
-
-for subj in "${SUBJECTS[@]}"; do
-    echo -e "\n--> Processing subject: ${BLUE}${subj}${NC}..."
-    CACHE_DIR="$HOME/.cache/mteval/subjects/${subj}"
-    if [ ! -d "$CACHE_DIR" ]; then
-        echo "    Subject not found in cache. Downloading from Zenodo draft..."
-        python3 -m mteval.cli dataset download "${subj}"
-    else
-        echo "    Subject found in cache."
-    fi
-    echo "    Running the dataset audit (errors fail the run; warnings are reported)..."
-    python3 -m mteval.cli dataset audit "$CACHE_DIR"
+step "2/4 Dataset: download, validate against schema v1, audit  ($CHECK)"
+for s in $CHECK; do
+  $PY -m mteval.cli dataset download "$s"
+  $PY -m mteval.cli dataset validate "$s" --verify-hashes
+  $PY -m mteval.cli dataset audit "$s" --skip-exec --json "$MTEVAL_OUT_DIR/audit_$s.json" > "$MTEVAL_OUT_DIR/audit_$s.log" \
+    || { cat "$MTEVAL_OUT_DIR/audit_$s.log"; exit 1; }
+  echo "audit $s: $(grep -E '[0-9]+ error\(s\)' "$MTEVAL_OUT_DIR/audit_$s.log" | tail -1)"
 done
+for s in $SCORE; do $PY -m mteval.cli dataset download "$s" > /dev/null; done
 
-# 4. Evaluate Adequacy Criteria
-echo -e "\n${YELLOW}[4/4] Evaluating Adequacy Criteria (C_diff, D_dist)...${NC}"
-python3 -c "
-from mteval.core.subject import Subject
-from pathlib import Path
-import numpy as np
+step "3/4 Paper results: suites, scores, meta-evaluation  ($SCORE; output $MTEVAL_OUT_DIR)"
+cd experiments/full_v1
+$PY make_suites.py --subjects $SCORE
+printf '%s\n' $SCORE | xargs -P "$JOBS" -I{} sh -c "$PY score_metrics.py --subject {} > \"$MTEVAL_OUT_DIR/score_{}.log\" 2>&1 \
+  || { echo 'scoring {} failed, see $MTEVAL_OUT_DIR/score_{}.log'; exit 255; }"
+$PY meta_eval.py --subjects $SCORE
+cd ../..
 
-cache_dir = Path.home() / '.cache' / 'mteval' / 'subjects'
-subjects = ['grep', 'schedule', 'replace']
+step "4/4 Compare with the committed paper run (experiments/full_v1/results/meta/tau_all.csv)"
+$PY tools/repro/compare_results.py "$MTEVAL_OUT_DIR" --subjects $SCORE
 
-print(f'\n{\"Subject\":<15} {\"Status\":<15} {\"C_diff (Coverage)\":<20} {\"D_dist (Diversity)\":<20}')
-print('-' * 70)
-
-for s in subjects:
-    s_path = cache_dir / s
-    if s_path.is_dir():
-        subj = Subject(str(s_path))
-        n_pairs = len(subj.pairs)
-        sample_suite = np.arange(min(50, n_pairs))
-        c_val = subj.evaluate_metric('C_diff', sample_suite)
-        d_val = subj.evaluate_metric('D_dist', sample_suite)
-        print(f'{s:<15} {\"loaded\":<15} {c_val*100:>8.2f}%            {d_val*100:>8.2f}%')
-print('-' * 70)
-"
-
-echo -e "\n${GREEN}======================================================================${NC}"
-echo -e "${GREEN} [✓] REPRODUCTION COMPLETE: AUDITS HAD NO ERRORS, METRICS EVALUATED     ${NC}"
-echo -e "${GREEN}======================================================================${NC}"
+step "Done: every check passed and every recomputed value matches the paper run"

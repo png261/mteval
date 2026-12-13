@@ -363,7 +363,9 @@ def convert(src, out):
     if name == "grep":
         meta["runtime"] = {**SIR_RUNTIME, "container_memory": "3g", "pair_generation_seed": 20261124}
     if name == "tcas":
-        meta["runtime"] = {**SIR_RUNTIME, "side_timeout_s": 5}
+        # gen_tcas_xie.py's own default seed; the released pairs are reproduced with it, not with 20261124 (checked
+        # 13/12/2026 by sir/rebuild_check.sh). Packages built before this fix record 20261124 for tcas.
+        meta["runtime"] = {**SIR_RUNTIME, "side_timeout_s": 5, "pair_generation_seed": 20261123}
     jd(meta, f"{out}/subject_meta.json", 1)
     # fetch script: one name
     for old in ("fetch_sir.sh", "fetch_grep_inputs.sh"):
