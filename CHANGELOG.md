@@ -13,6 +13,15 @@
 * README: pytest instructions and the real metric count; placeholder author removed from `pyproject.toml`.
 
 ### Added
+* **Schema check for published packages.** `mteval dataset validate` applies the invariants of
+  `docs/PACKAGE_SCHEMA_v1.md` to every `mteval-package/1` package (`mteval/dataset/schema_v1.py`): counts, pair ids,
+  Input encoding, MR ids, clean statuses, kills/crashes/timeouts on valid pairs only (mutants and seeded faults), the
+  control build, coverage indices, and `expected_metrics.json` recomputed (`--skip-expected` skips it). These checks
+  ran only on the build server before (`factory/release_v1/release/check_package.py`); they now run in CI on a
+  hand-built package. Checked against the published tcas and tot_info packages.
+* `docs/REPRODUCIBILITY.md` rewritten for the v1 release: the 11 Zenodo packages, validate and audit, the commands
+  of the paper run (`experiments/full_v1`), its cost, and the known gaps. Removed the instructions for TVM, CVC4 and
+  the SBFL spectra (not in v1) and the outdated badges and test counts.
 * **Provenance for every metric and meta-metric.** `register_metric(..., source=...)` and `MetaMetric(..., source=...)`
   take a `mteval.provenance.Source` (citation, definition, `fidelity`: faithful / adapted / standard / novel, and
   `verified`: original-code / paper / library / none). Citations live in `mteval/references.py`; `docs/REGISTRY.md` and

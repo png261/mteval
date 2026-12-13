@@ -210,6 +210,10 @@ So that studies using the dataset can be compared, the README of the release fix
 * `fetch_inputs.sh` (today `fetch_sir.sh`, `fetch_grep_inputs.sh`) downloads what is not redistributed and checks
   `inputs.sha256`.
 * `README.md` names the scripts and pinned versions that produced the package (repo `code/factory/release_v1`).
+* `mteval dataset validate <subject> --verify-hashes` checks a package against this schema: the manifest, required
+  files and fields, `counts`, pair ids and Input encoding, `mr_spec.json`, `clean.json` statuses, kills, crashes and
+  timeouts on valid pairs only, the control build `faults/orig.json`, coverage indices, and every row of
+  `expected_metrics.json` recomputed (`mteval/dataset/schema_v1.py`; tests in `tests/data/test_schema_v1.py`).
 
 ## What changes per package
 
