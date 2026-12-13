@@ -28,7 +28,7 @@ This folder (`code/`) holds all source code the team implemented. Papers, report
 
 ## 📌 Executive Summary
 
-Metamorphic Testing (MT) is a premier methodology for testing systems suffering from the *Oracle Problem* (scientific computing, relational databases, SMT solvers, deep learning compilers). Instead of asserting absolute ground truth, MT checks whether the software satisfies algebraic or domain-specific **Metamorphic Relations (MRs)** across source and follow-up test inputs ($f(x') \approx g(f(x))$).
+Metamorphic Testing (MT) is a widely used method for testing systems suffering from the *Oracle Problem* (scientific computing, relational databases, SMT solvers, deep learning compilers). Instead of asserting absolute ground truth, MT checks whether the software satisfies algebraic or domain-specific **Metamorphic Relations (MRs)** across source and follow-up test inputs ($f(x') \approx g(f(x))$).
 
 However, rigorously measuring the adequacy and fault-detection capabilities of metamorphic test suites has historically suffered from four foundational challenges:
 
@@ -91,7 +91,7 @@ The Zenodo record [`10.5281/zenodo.24424157`](https://doi.org/10.5281/zenodo.244
 | **tot_info** | Small (SIR) | Numerical | 3 | 1,463 (1,459) | 221 | 89 | 96% | `mteval_totinfo_v1.tar.gz` (1.4 MB) |
 | **tcas** | Small (SIR) | Control logic | 3 | 4,089 (4,082) | 87 | 49 | 92% | `mteval_tcas_v1.tar.gz` (0.8 MB) |
 
-> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash cells and, for Z3, SAE pairs: SQLite 735, DuckDB 615, Z3 96 (the other subjects have no crash-only kills). CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
+> *Killed: mutants killed by at least one valid pair, crash cells included. The paper's ground truth leaves out crash and timeout cells and, for Z3, SAE pairs: SQLite 732, DuckDB 613, Z3 96 (the other subjects have no crash-only kills). CVC4 was withdrawn on 06/12/2026 (its 125 mutants are all in the command-line driver and none is killed on a valid pair); TVM, PostgreSQL and PocketFFT are not in the deposit. Run `mteval dataset audit` on a package before relying on its kill matrix (the DBMS subjects need `kill_matrix_strict` and `MS_mt_rel`).* For the per-check semantics see [docs/QUALITY_GATE.md](docs/QUALITY_GATE.md).
 
 
 ---
@@ -109,7 +109,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 | **$m_{\text{inv}}$** (Invariance & Symmetry) | Lie Group Equivariance & Conservation | **4** | 4 | flame/blis, GraphBLAS, SciPy.sparse |
 | **$m_{\text{adj}}$** (Adjointness & Duality) | Spectral Duality & Self-Adjointness | **2** | 2 | OpenMathLib/OpenBLAS, Reference-LAPACK, icl-utk-edu/magma |
 | **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
-| **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Premier Scientific Computing Libraries** |
+| **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Scientific Computing Libraries** |
 
 > **Evaluating MTEval on Defect4MR.** The v1.0 table above lists only the MTEval packages: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
 

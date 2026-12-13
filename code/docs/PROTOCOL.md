@@ -17,5 +17,5 @@ This document specifies the scientific and statistical protocol governing all ev
 - **Multi-Hypothesis Correction**: Holm-Bonferroni step-down procedure controlling Family-Wise Error Rate (FWER) at $\alpha = 0.05$.
 
 ## 3. Ground Truth Benchmarks
-- **Mutants**: 1,124 compilable, non-trivial mutation kills generated across 49 subject programs.
+- **Mutants**: 44,403 Mull mutants across the 11 benchmark subjects (the whole first-order population of each subject; SQLite and DuckDB less 33 and 35 excluded mutants); 2,295 are killed by at least one valid pair, not counting crash or timeout cells and, for Z3, SAE pairs. See [LARGE_BENCHMARK.md](LARGE_BENCHMARK.md) and [release_v1/DATASHEET.md](release_v1/DATASHEET.md).
 - **Real Defects**: 49 historical defects extracted from verified Git commits across 6 scientific domains (BLAS, FFT, Solvers, ODE, AI for Science, Sparse Core) classified under 5 Noether Meta-patterns ($m_{mono}, m_{conv}, m_{inv}, m_{adj}, m_{rev}$).

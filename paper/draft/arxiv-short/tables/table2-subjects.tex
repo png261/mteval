@@ -3,7 +3,9 @@
 % Nguồn: 11 gói trên Zenodo 24424157 (v1.0, công bố 09/12/2026; MD5 khớp, kiểm 06-07/12/2026; bản trên server quynd ~/chi/counts_0312/pkg,
 %   Z3: ~/chi/fullpop/pkg_0412). #MR: mr_spec.json; #Cặp: số cặp có status "pass" trong clean.json; #Mutant: số bản ghi
 %   trong mutants_all.json; #Bị kill: số mutant có ít nhất một cặp trong kills mà không nằm trong crashes.
-%   Tổng: 42 MR (theo hệ thống), 49.604 cặp hợp lệ (52.092 cặp sinh ra), 44.403 mutant, 2.300 bị kill.
+%   Tổng: 42 MR (theo hệ thống), 49.604 cặp hợp lệ (52.092 cặp sinh ra), 44.403 mutant, 2.295 bị kill.
+%   12/12: #Bị kill bỏ cả ô crash và ô timeout cho khớp Mục IV (SQLite 735 -> 732, DuckDB 615 -> 613, Z3 vẫn 96);
+%   nguồn: code/experiments/full_v1/results/SUMMARY.md cột "killed strict" và ~/chi/satur_0712/satur.py (07/12), hai lần đếm khớp nhau.
 %   SQLite (07/12): gói toàn quần thể ~/chi/fullpop/pkg_0712 (MD5 f3cf7317, thay 56be38fb trên Zenodo): 19.328 mutant, 735 bị kill
 %   (960 nếu tính cả ô crash). CVC4 rút khỏi Zenodo 06/12, bỏ khỏi bảng 07/12 (chạy toàn quần thể ~2.800 giờ-worker).
 %   grep (06/12 tối): toàn quần thể 2.986 (thêm 1.400 mutant không cặp nào chạy tới, không bị kill); ~/chi/grepfull_0612, MD5 cc2ef52f.
@@ -23,8 +25,8 @@
     \toprule
     Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
     \midrule
-    Lớn        & SQLite         & DBMS             & 152.866 & 6 & 6.000 & 19.328 & 735 \\
-               & DuckDB         & DBMS             & 152.908 & 6 & 5.990 & 14.328 & 615 \\
+    Lớn        & SQLite         & DBMS             & 152.866 & 6 & 6.000 & 19.328 & 732 \\
+               & DuckDB         & DBMS             & 152.908 & 6 & 5.990 & 14.328 & 613 \\
                & Z3             & SMT solver       & 507.768 & 3 & 2.138 & 6.628 & 96 \\
     \midrule
     Trung bình & grep           & Xử lý văn bản    & 10.072  & 6 & 3.000 & 2.986 & 368 \\
@@ -37,9 +39,9 @@
                & tot\_info      & Tính toán số     & 346     & 3 & 1.459 & 221   & 89 \\
                & tcas           & Logic điều khiển & 135     & 3 & 4.082 & 87    & 49 \\
     \midrule
-    \multicolumn{5}{l}{Tổng (11 hệ thống)} & 49.604 & 44.403 & 2.300 \\
+    \multicolumn{5}{l}{Tổng (11 hệ thống)} & 49.604 & 44.403 & 2.295 \\
     \bottomrule
   \end{tabular}}
   \par\smallskip\raggedright\footnotesize
-  LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ. \#Bị kill: số mutant bị ít nhất một cặp kill, không tính các lần chạy crash và, ở Z3, không tính cặp SAE.
+  LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ. \#Bị kill: số mutant bị ít nhất một cặp kill, không tính các lần chạy crash hoặc timeout và, ở Z3, không tính cặp SAE.
 \end{table}

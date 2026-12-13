@@ -2,7 +2,9 @@
 % Source: 11 packages on Zenodo 24424157 (v1.0; MD5 checked; server copy ~/chi/counts_0312/pkg,
 %   Z3: ~/chi/fullpop/pkg_0412). #MR: mr_spec.json; #Pairs: number of pairs with status "pass" in clean.json; #Mutants: number of records
 %   in mutants_all.json; #Killed: number of mutants with at least one pair in kills that is not in crashes.
-%   Totals: 42 MRs (per system), 49,604 valid pairs (52,092 generated pairs), 44,403 mutants, 2,300 killed.
+%   Totals: 42 MRs (per system), 49,604 valid pairs (52,092 generated pairs), 44,403 mutants, 2,295 killed.
+%   12/12: #Killed leaves out crash and timeout cells, as in Section IV (SQLite 735 -> 732, DuckDB 615 -> 613, Z3 still 96);
+%   source: code/experiments/full_v1/results/SUMMARY.md column "killed strict" and ~/chi/satur_0712/satur.py (07/12), the two counts agree.
 %   SQLite: full-population package ~/chi/fullpop/pkg_0712: 19,328 mutants, 735 killed
 %   (960 if crash cells are counted). CVC4 is not included (a full-population run would need ~2,800 worker-hours).
 %   grep: full population 2,986 (including 1,400 mutants reached by no pair, not killed); ~/chi/grepfull_0612.
@@ -21,8 +23,8 @@
     \toprule
     Size & System & Category & LOC & \#MR & \#Pairs & \#Mutants & \#Killed \\
     \midrule
-    Large      & SQLite         & DBMS                  & 152,866 & 6 & 6,000 & 19,328 & 735 \\
-               & DuckDB         & DBMS                  & 152,908 & 6 & 5,990 & 14,328 & 615 \\
+    Large      & SQLite         & DBMS                  & 152,866 & 6 & 6,000 & 19,328 & 732 \\
+               & DuckDB         & DBMS                  & 152,908 & 6 & 5,990 & 14,328 & 613 \\
                & Z3             & SMT solver            & 507,768 & 3 & 2,138 & 6,628 & 96 \\
     \midrule
     Medium     & grep           & Text processing       & 10,072  & 6 & 3,000 & 2,986 & 368 \\
@@ -35,9 +37,9 @@
                & tot\_info      & Numerical computation & 346     & 3 & 1,459 & 221   & 89 \\
                & tcas           & Control logic         & 135     & 3 & 4,082 & 87    & 49 \\
     \midrule
-    \multicolumn{5}{l}{Total (11 systems)} & 49,604 & 44,403 & 2,300 \\
+    \multicolumn{5}{l}{Total (11 systems)} & 49,604 & 44,403 & 2,295 \\
     \bottomrule
   \end{tabular}}
   \par\smallskip\raggedright\footnotesize
-  LOC: lines of code, excluding blank lines and comments. \#Pairs: number of valid pairs. \#Killed: number of mutants killed by at least one pair, not counting runs that crash and, for Z3, not counting SAE pairs.
+  LOC: lines of code, excluding blank lines and comments. \#Pairs: number of valid pairs. \#Killed: number of mutants killed by at least one pair, not counting runs that crash or time out and, for Z3, not counting SAE pairs.
 \end{table}

@@ -9,9 +9,9 @@
 %   Verify (Mull thường): 18.180/387.407 ô bỏ (28/11 cho k<2000, 07/12 cho phần còn lại), 960/968 mutant vẫn bị kill.
 %   CVC4 bỏ 07/12: mẫu libcvc4 599/2.000 mutant được chạy tới tốn 298,6 giờ-worker -> ~6.300 mutant, ~2.800 giờ-worker cho toàn quần thể 21.181.
 % Xanh lá = phần Trang bổ sung (review 06/12), đã kiểm 06/12 trên 12 gói server: quần thể 19.361/14.363, 5 mutant DuckDB treo,
-%   cxx_default (4 hệ lớn) / cxx_all (SIR, grep); SQLite 960->735 (mẫu cũ 118->88), DuckDB 940->615, Z3 125->96; SQLite kill_cells_not_reproduced 18.180 (mẫu cũ 2.869).
+%   cxx_default (4 hệ lớn) / cxx_all (SIR, grep); SQLite 960->735 (mẫu cũ 118->88), DuckDB 940->615, Z3 125->96; bỏ thêm ô timeout (12/12): SQLite 732, DuckDB 613, Z3 96; SQLite kill_cells_not_reproduced 18.180 (mẫu cũ 2.869).
 %   DuckDB "2.015" của bản review là kill_cells_removed (lọc theo cặp hợp lệ, 291->125), KHÔNG phải chạy lại fork-server: đã bỏ.
-%   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615,
+%   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615; bỏ thêm ô timeout (12/12): SQLite 133/732, DuckDB 88/613,
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
 % 08/12: tách thành tiểu mục riêng; thứ tự: sinh mutant -> kill -> đáp án -> mutant dư thừa/tương đương.
 %   CVC4 chuyển sang 1-subjects; chạy lại fork-server và 2.185/2.200 chuyển sang 6-quality-and-format;
@@ -24,8 +24,8 @@ Với một tập toán tử cố định, Mull liệt kê đủ mọi mutant b�
 Mutant không được cặp nào chạy tới thì không thể bị kill, nên chỉ các mutant được chạy tới cần chạy thật, còn lại được ghi là không bị kill; ở SQLite, DuckDB, Z3 và grep, số mutant được chạy tới lần lượt là 6.112, 4.053, 1.306 và 1.586.
 
 Mỗi cặp hợp lệ được chạy trên từng mutant; ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm, còn crash và timeout được ghi riêng.
-Đáp án mặc định không tính ô có crash, vì 23\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này.
-Số mutant bị kill vì vậy giảm từ 960 xuống 735 (SQLite) và từ 940 xuống 615 (DuckDB). Ở Z3, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
+Đáp án mặc định không tính ô có crash hoặc timeout: khi một bên crash hoặc chạy quá thời gian, kết quả hai bên khác nhau dù MR chưa thực sự được kiểm tra; riêng crash, 23\% (SQLite) và 35\% (DuckDB) số mutant bị kill chỉ nhờ các ô này.
+Số mutant bị kill vì vậy giảm từ 960 xuống 732 (SQLite) và từ 940 xuống 613 (DuckDB). Ở Z3, đáp án cũng không tính cặp SAE, vốn chỉ dùng cho phân tích độ phủ và MC như ở Ba và cộng sự~\cite{ba2026mc}: 29 trong 125 mutant bị kill của Z3 chỉ bị kill trên cặp SAE, nên Z3 còn 96.
 Trên hệ thống lớn chỉ 20--32\% mutant được cặp nào đó chạy tới (SIR: 92--100\%, grep: 53\%), nên mutation score được tính trên các mutant mà ít nhất một cặp hợp lệ trong pool kill được (Mục~\ref{sec:metrics}).
 
 \emph{Mutant dư thừa.} Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
