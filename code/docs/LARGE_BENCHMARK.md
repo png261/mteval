@@ -45,5 +45,5 @@ as in Ba et al.
 | DuckDB | `mteval_duckdb_v1.tar.gz` | 753.7 MB | `c21a34e136829bd69d7672dbd08fe158` | `4c50f1ca0c365a8e52af9796d2a8b3d0d63f73c634d2b4fa355e5add87a01674` |
 | Z3 | `mteval_z3_v1.tar.gz` | 595.5 MB | `535a116ff5afd8010fe06d2e66d6e620` | `dff4a5782cddb5de4d6ebefc9e8e68828aad91ed03a5f5c5b33a3d206c8e3b30` |
 
-The same values are registered in `mteval/data/catalog.json`. The deposit is a restricted draft: downloading it needs a
-Zenodo token with access to the deposit (`ZENODO_TOKEN`) until it is published.
+The same values are registered in `mteval/data/catalog.json`. The deposit is public (v1.0, published on
+09/12/2026), so downloading it needs no Zenodo token.
