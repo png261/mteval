@@ -20,7 +20,8 @@ sections/
   05-evaluation(.tex|/)      #   0-setup, 1-rq1-effectiveness, 2-rq2-composition, 3-rq3-systems  (one subsection per RQ)
   06-discussion(.tex|/)      #   1-guidelines, 2-threats
   07-conclusion(.tex|/)      #   1-summary, 2-availability
-tables/                      # table1-related, table2-subjects (quy mô + thể loại), table3-criteria, table4-rq1
+tables/                      # table1-related, table2-subjects (quy mô + thể loại), table3-criteria, table4-rq1,
+                             #   table5-tv2-delta, table8-tv2-moderators, tv2-numbers (TV2, sinh tự động)
 figures/                     # fig1-overview (tổng quan + quy trình), fig3-rq2-trend; *.tex wrappers + *.pdf
 ```
 
@@ -67,6 +68,7 @@ Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and 
 | `tables/table2-subjects.tex` | Nhóm 1 |
 | `tables/table3-criteria.tex` | TODO |
 | `tables/table4-rq1.tex` | Nhóm 2 |
+| `tables/table5-tv2-delta.tex`, `tables/table8-tv2-moderators.tex`, `tables/tv2-numbers.tex` | TV2 (sinh bởi `code/experiments/make_tv2_paper_assets.py`) |
 
 Also write the owner in the `% Người phụ trách:` line at the top of each file.
 
