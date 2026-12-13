@@ -94,6 +94,11 @@ def _validate_v1(subject_dir: Path, verify_hashes: bool, check_expected: bool = 
             return None
 
     meta = load("subject_meta.json")
+    declared = meta.get("schema_version") if isinstance(meta, dict) else None
+    if declared is not None and not is_schema_v1(meta):
+        # unversioned packages are the v1 preview layout; any other declared version is unknown to this reader
+        return False, [f"subject_meta.json: unsupported schema_version {declared!r} (this version of mteval reads "
+                       f"'mteval-package/1' and unversioned v1-preview packages)"]
     if isinstance(meta, dict) and "subject" not in meta:
         errors.append("subject_meta.json missing required field: 'subject'")
     pairs = load("pairs.json")

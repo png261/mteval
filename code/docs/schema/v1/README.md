@@ -9,8 +9,9 @@ check-jsonschema --schemafile docs/schema/v1/pairs.schema.json mteval_tcas_v1/pa
 ```
 
 Rules that relate files to each other (pair ids 0..n-1, MR ids that match `mr_spec.json`, kills on valid pairs only,
-`counts` equal to the data, `expected_metrics.json` recomputed) are not expressible here. `mteval dataset validate`
-checks those as well as these schemas.
+`counts` and `population.json` equal to the data, `expected_metrics.json` recomputed) are not expressible here.
+`mteval dataset validate` checks those, and repeats the type rules of these schemas that it relies on (Input
+encoding, statuses, required numeric fields), without needing a JSON Schema library.
 
 | File | Schema |
 |:--|:--|
@@ -18,7 +19,8 @@ checks those as well as these schemas.
 | `mr_spec.json` | `mr_spec.schema.json` |
 | `pairs.json` | `pairs.schema.json` |
 | `clean.json` | `clean.schema.json` |
-| `mutants_all.json`, `mutants/m<k>.json` (one record) | `mutants_all.schema.json` |
+| `mutants_all.json` (list) | `mutants_all.schema.json` |
+| `mutants/m<k>.json` (one record) | `mutant.schema.json` |
 | `expected_metrics.json` | `expected_metrics.schema.json` |
 
 Checked against the published tcas and tot_info packages and the test fixture (`tests/data/test_json_schema_v1.py`).

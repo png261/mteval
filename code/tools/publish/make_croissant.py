@@ -101,6 +101,10 @@ def main() -> None:
     record = json.loads(a.record_json.read_text()) if a.record_json else \
         httpx.get(f"https://zenodo.org/api/records/{a.record}", timeout=60).raise_for_status().json()
     catalog = json.loads((ROOT / "mteval" / "data" / "catalog.json").read_text())
+    wanted = {m.get("tarball") for m in catalog["subjects"].values() if m.get("availability") == "v1-preview"}
+    missing = sorted(wanted - {f["key"] for f in record["files"]})
+    if missing:  # leave the existing output untouched
+        raise SystemExit(f"record {record.get('id')} lacks catalog packages {missing}; {a.out} not written")
     doc = build(record, catalog)
     a.out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {a.out}: {sum(1 for d in doc['distribution'] if 'containedIn' not in d)} archives, {len(doc['recordSet'])} record sets")

@@ -104,20 +104,22 @@ if arch_only:
                   f"{arch_only}")
 
 # seeded faults (optional: faults/ in both): every version's kills, crashes and timeouts
-if (raw / "faults").is_dir() and (pkg / "faults").is_dir():
-    fdiff, nver = [], 0
-    for f in sorted((pkg / "faults").glob("*.json")):
-        pub, rf = jl(f), raw / "faults" / f.name
-        if not rf.exists():
-            fdiff.append((f.stem, "missing"))
-            continue
+if (raw / "faults").is_dir() or (pkg / "faults").is_dir():
+    pub_f = {f.name for f in (pkg / "faults").glob("*.json")}
+    raw_f = {f.name for f in (raw / "faults").glob("*.json")}
+    fdiff = [(n[:-5], "only in package") for n in sorted(pub_f - raw_f)] + \
+            [(n[:-5], "only in rebuild") for n in sorted(raw_f - pub_f)]
+    nver = 0
+    for name in sorted(pub_f & raw_f):
+        f, rf = pkg / "faults" / name, raw / "faults" / name
+        pub = jl(f)
         nver += 1
         rec = jl(rf)
         if bool(pub.get("built", True)) != bool(rec.get("built", True)):
-            fdiff.append((f.stem, "built"))
+            fdiff.append((name[:-5], "built"))
         for key_pub, key_raw in (("kills", "killed"), ("crashes", "crashed"), ("timedout", "timedout")):
             if {names[i] for i in pub.get(key_pub, [])} != set(rec.get(key_raw, [])) & pub_valid:
-                fdiff.append((f.stem, key_pub))
+                fdiff.append((name[:-5], key_pub))
     check("seeded faults", not fdiff, f"{nver} versions compared, {len(fdiff)} differ {fdiff[:3]}")
 
 print("\n".join(report))

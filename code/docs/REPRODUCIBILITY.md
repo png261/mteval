@@ -22,13 +22,14 @@ Two images, both pinned (base image digest, package versions):
 | factory | [`code/factory/release_v1/Dockerfile`](../factory/release_v1/Dockerfile) | level 4: gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2 (the build will not succeed with other versions) |
 
 ```bash
+# from code/
 # levels 1-3, quick: CI checks; tcas and tot_info downloaded, validated, audited; tcas evaluation rerun and compared
-docker build -t mteval -f code/Dockerfile code
+docker build -t mteval -f Dockerfile .
 docker run --rm -v mteval-data:/data mteval
 docker run --rm -v mteval-data:/data mteval tools/repro/reproduce_all.sh --full    # all 11 subjects (hours)
 
 # level 4: rebuild tcas from the SIR source and compare it cell by cell with the published package
-bash code/factory/release_v1/sir/rebuild_check.sh
+bash factory/release_v1/sir/rebuild_check.sh
 ```
 
 Without Docker, `tools/repro/reproduce_all.sh [--quick|--full]` runs the same steps in your Python environment
@@ -127,30 +128,33 @@ The evaluation of Sections IV and V is in `experiments/full_v1/`; its [README](.
 lists every command and output file. In short:
 
 ```bash
-cd experiments/full_v1
 export MTEVAL_DATA_DIR=$HOME/mteval-data          # same directory as above
+export MTEVAL_OUT_DIR=$PWD/experiments/outputs/rerun   # absolute; the default is the committed results, which this would overwrite
+cd experiments/full_v1
 
 python make_suites.py                             # suites: seeds 42, 1337, 2026; k = 25, 50, 100; 100 per setting
 for s in tcas totinfo replace schedule schedule2 print_tokens print_tokens2 grep sqlite duckdb z3; do
   python score_metrics.py --subject "$s"          # resumable; subjects can run in parallel
 done
 python meta_eval.py                               # Table IV, pooled tau, size control, binary outcome
-python summarize.py                               # results/SUMMARY.md
+python summarize.py                               # $MTEVAL_OUT_DIR/SUMMARY.md
+cd ../..                                          # back to code/
+python tools/repro/compare_results.py "$MTEVAL_OUT_DIR"   # compare with the committed run (below)
 ```
 
 Cost of the published run (16 cores): 17.3 CPU-hours of metric scoring, about 5.8 hours wall-clock with the
 subjects in parallel; peak memory 3.2 GB (SQLite). Z3, DuckDB and SQLite take most of the time.
 
 The committed results of that run are in `experiments/full_v1/results/` and `results_combo/`. Each has a
-`provenance.txt` (commit and Python version) and a `pip_freeze.txt`. To check a rerun, compare your
-`results/meta/table4_rq1.csv` with the committed one. Suites are drawn with fixed seeds, so the values should match
-up to floating-point rounding.
+`provenance.txt` (commit and Python version) and a `pip_freeze.txt`. Suites are drawn with fixed seeds, so a rerun
+should match them up to floating-point rounding.
 
 ### Check a rerun against the paper
 
 `tools/repro/compare_results.py OUT_DIR` joins your `OUT_DIR/meta/tau_all.csv` with the committed one on (subject, seed,
-k, m, ground truth, metric) and reports, per subject, how many tau and partial-tau values differ (tolerance 1e-9).
-`reproduce_all.sh` runs it at the end.
+k, m, ground truth, metric) and reports, per subject, rows that are missing, rows the paper run does not have, and
+rows whose tau or partial tau differs (tolerance 1e-9). `reproduce_all.sh` runs it at the end. On 13/12/2026 a tcas
+rerun matched all 6,480 committed rows exactly.
 
 ### Defect4MR controls
 
@@ -162,7 +166,7 @@ python experiments/run_dataset_controls.py --tarball defect4mr_scientific.tar.gz
 
 ## 4. Dataset rebuild
 
-`code/factory/release_v1/sir/rebuild_check.sh` rebuilds tcas inside the factory image from the SIR source
+`factory/release_v1/sir/rebuild_check.sh` rebuilds tcas inside the factory image from the SIR source
 (SHA-256 checked) and compares the result with the published package: the 4,089 pairs, their validity, the coverage of
 every side, the 87 Mull mutants with every kill, crash and timeout, and the 41 seeded faults. Result on 13/12/2026:
 identical, except the `crashes` list of one mutant whose outcome is undefined behaviour and depends on the machine (explained there). See [`factory/release_v1/README.md`](../factory/release_v1/README.md) ("Rebuild check").

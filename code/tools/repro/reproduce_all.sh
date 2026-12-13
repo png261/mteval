@@ -24,7 +24,12 @@ export MTEVAL_DATA_DIR=${MTEVAL_DATA_DIR:-$HOME/mteval-data}
 export MTEVAL_OUT_DIR=${MTEVAL_OUT_DIR:-$PWD/experiments/outputs/repro_$(date +%Y%m%d_%H%M%S)}
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 JOBS=${JOBS:-2}
-mkdir -p "$MTEVAL_OUT_DIR"
+mkdir -p "$MTEVAL_DATA_DIR" "$MTEVAL_OUT_DIR"
+# absolute paths: step 3 runs from experiments/full_v1, where a relative path would mean something else
+MTEVAL_DATA_DIR=$(cd "$MTEVAL_DATA_DIR" && pwd); MTEVAL_OUT_DIR=$(cd "$MTEVAL_OUT_DIR" && pwd)
+case "$MTEVAL_OUT_DIR/" in "$PWD/experiments/full_v1/results/"*)
+  echo "MTEVAL_OUT_DIR must not be the committed results ($MTEVAL_OUT_DIR): they are the reference" >&2; exit 2 ;;
+esac
 step() { printf '\n=== %s  [%s]\n' "$1" "$(date +%T)"; }
 
 step "1/4 Framework: tests, lint, types, registry (as CI)"

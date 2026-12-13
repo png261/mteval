@@ -34,7 +34,7 @@ a non-zero exit. `... mteval tools/repro/reproduce_all.sh --full` does steps 1-3
 
 ## What we checked ourselves (13/12/2026)
 
-* Step 3 on tcas: all 6,480 committed tau and partial-tau values reproduced exactly (max |diff| 0).
+* Step 3 on tcas: all 6,480 committed rows (tau and partial tau) reproduced exactly (max |diff| 0).
 * Step 4 on tcas: pairs, validity, coverage of 8,164 sides, 87 mutants with all kills, crashes and timeouts, and 41
   seeded faults identical to the published package (except the crash list of one mutant with machine-dependent undefined behaviour, see
   [`factory/release_v1/README.md`](../factory/release_v1/README.md), "Rebuild check").

@@ -88,7 +88,7 @@ def make_v1_schema_package(root, hashes=True):
         "pairs.json": pairs,
         "clean.json": {str(i): {"status": "pass"} for i in range(3)},
         "mutants_all.json": mutants,
-        "population.json": {"population": [], "run_set": "all", "mull": "test"},
+        "population.json": {"population": 3, "run_set": {"rule": "all", "size": 3, "mids": [0, 1, 2]}, "mull": "test"},
         "expected_metrics.json": {"formulas": {}, "n": {"line": 10, "branch": 6, "func": 4}, "rows": rows},
     }
     for name, content in files.items():

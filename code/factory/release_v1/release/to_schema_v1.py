@@ -117,6 +117,8 @@ for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "printtokens", 
     SUBJ[s].update(url="https://github.com/xuexuehan/Siemens-suite/tree/4c5c26a",
                    license="SIR terms of use (not redistributed)")
 DEVIATIONS = {
+    "tcas": ["runtime.pair_generation_seed is 20261123, the default of gen_tcas_xie.py that reproduces these pairs; "
+             "packages built before 13/12/2026 (v1.0) record 20261124, the seed of the other SIR programs"],
     "sqlite": ["kills were run with a fork-server; every stored kill was re-run on 28/11/2026 with the plain Mull binary and "
                "the artifact harness, and the 2,869 of 43,739 kill cells it does not reproduce are removed (listed per mutant "
                "in kills_not_reproduced). Most are mutants that hang the plain binary (k754 shell.c:690 drops all 2,391 "

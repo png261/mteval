@@ -48,6 +48,10 @@
 
 - `docs/release_v1/CITATION.cff`: the 8 authors, version, date, DOI and licence of Zenodo record 24424157; Ba et al.
   is now the ISSTA 2026 article.
+- `mteval dataset validate` (schema v1): reports non-object records instead of raising; requires branch and function
+  arrays, integer coverage indices, one `expected_metrics.json` row per (MR, suite 1-10) with every numeric field, and
+  `population.json` consistent with `counts`; rejects unknown declared schema versions; accepts the factory status
+  `nondet_or_status` (154 pairs in z3). Checked on 9 published packages (all but SQLite and DuckDB).
 - `to_schema_v1.py` records pair-generation seed 20261123 for tcas (the seed that reproduces its pairs), not 20261124.
 - `tools/repro/environment.yml` pinned numpy<2, while the paper ran on numpy 2.5.5; it now installs the frozen versions.
 - `docs/ARTIFACT_EVALUATION.md` rewritten: it claimed checks, timings and badges that did not hold.

@@ -27,6 +27,12 @@ def test_conforming_package_matches_every_schema(pkg, name):
     assert _errors(name, json.loads((pkg / f"{name}.json").read_text())) == []
 
 
+def test_single_mutant_record_matches_record_schema(pkg):
+    mutants = json.loads((pkg / "mutants_all.json").read_text())
+    assert _errors("mutant", mutants[0]) == []
+    assert _errors("mutant", mutants)  # a list is not one record
+
+
 def test_pairs_schema_rejects_old_input_encoding(pkg):
     pairs = json.loads((pkg / "pairs.json").read_text())
     pairs[0]["a"] = {"args": ["1"], "stdin": None}

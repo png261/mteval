@@ -18,6 +18,7 @@
      "pass",
      "fail",
      "nondet",
+     "nondet_or_status",
      "cov_empty",
      "cov_corrupt",
      "error"
