@@ -130,7 +130,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/png261/mteval.git
+git clone https://github.com/mteval-bench/mteval.git
 cd mteval
 
 # 2. Setup virtual environment
@@ -383,7 +383,7 @@ If you use **MTEval** or the **Tier-1 Large Systems Benchmark** in your research
   booktitle = {Proceedings of the ACM International Conference on the Foundations of Software Engineering (FSE)},
   year      = {2026},
   doi       = {10.5281/zenodo.24424157},
-  url       = {https://github.com/png261/mteval}
+  url       = {https://github.com/mteval-bench/mteval}
 }
 ```
 

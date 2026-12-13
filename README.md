@@ -3,7 +3,7 @@
 A multi-scale benchmark and evaluation framework for metamorphic testing adequacy criteria.
 Đề tài tiểu luận: đánh giá các tiêu chí đầy đủ (adequacy) của kiểm thử biến hình (metamorphic testing).
 
-> This is the **course repository**. The official research artifact of the paper is [png261/mteval](https://github.com/png261/mteval) (release [v1.0](https://github.com/png261/mteval/releases/tag/v1.0)); the dataset is [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157).
+> This is the **course repository**. The official research artifact of the paper is [mteval-bench/mteval](https://github.com/mteval-bench/mteval) (release [v1.0](https://github.com/mteval-bench/mteval/releases/tag/v1.0)); the dataset is [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157).
 
 ## Group information
 

@@ -39,7 +39,7 @@ Works natively on macOS, Linux, and Windows WSL:
 
 ```bash
 # 1. Clone & create virtual environment
-git clone https://github.com/png261/mteval.git
+git clone https://github.com/mteval-bench/mteval.git
 cd mteval
 python3 -m venv .venv
 source .venv/bin/activate

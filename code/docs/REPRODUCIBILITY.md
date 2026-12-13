@@ -27,7 +27,7 @@ This document provides complete, step-by-step instructions to reproduce all empi
 
 ```bash
 # Clone the repository
-git clone https://github.com/png261/mteval.git
+git clone https://github.com/mteval-bench/mteval.git
 cd mteval
 
 # Create and activate Python virtual environment
