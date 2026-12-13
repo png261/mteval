@@ -60,6 +60,47 @@ def make_package(root, mutants=None, pairs=None, clean=None, meta_extra=None, ha
     return root
 
 
+def make_v1_schema_package(root, hashes=True):
+    """A minimal package that follows schema mteval-package/1 in full (docs/PACKAGE_SCHEMA_v1.md).
+
+    Coverage is the write_dataset fixture (n_line 10, n_branch 6, n_func 4); expected_metrics.json is computed by hand:
+      m1, suite 1 = pairs 0, 1: lines {1,2,3,4} -> 0.4; branches {0,1,2} -> 0.5; funcs {0,1} -> 0.5;
+                    MC lines = {1,2,3} ^ {2,3,4} = {1,4} -> 0.2; killed: mutant 0 -> 1 of 3; crashed 0
+      m2, suite 1 = pair 2:     lines {2} -> 0.1; branches {2} -> 1/6; funcs {2} -> 0.25; MC 0; killed and crashed: mutant 1
+    """
+    write_dataset(root)
+    inp = {"argv": [], "stdin": None, "file": None}
+    pairs = [{"id": i, "name": f"p{i}", "mr": "m1" if i < 2 else "m2", "suite": 1,
+              "a": dict(inp, argv=[str(i), "a"]), "b": dict(inp, argv=[str(i), "b"])} for i in range(3)]
+    mutants = [dict(m, timedout=[], op="cxx_add_to_sub", equivalent=None) for m in default_mutants()]
+    meta = {"schema_version": "mteval-package/1", "package_version": "1.0.0", "subject": "toy", "tier": "small",
+            "mrs": ["m1", "m2"], "toolchain": {"coverage": "gcc (test)"},
+            "counts": {"pairs": 3, "valid_pairs": 3, "invalid_pairs": 0, "mutants_population": 3, "mutants_run": 3},
+            "ground_truth": {"mutants": 3, "restricted_to_valid_pairs": True}}
+    rows = [{"mr": "m1", "suite": 1, "valid_pairs": 2, "line": 0.4, "branch": 0.5, "func": 0.5, "mc_line": 0.2,
+             "killed": 1, "crashed": 0, "ms": 1 / 3},
+            {"mr": "m2", "suite": 1, "valid_pairs": 1, "line": 0.1, "branch": 1 / 6, "func": 0.25, "mc_line": 0.0,
+             "killed": 1, "crashed": 1, "ms": 1 / 3}]
+    files = {
+        "README.md": "toy package\n",
+        "subject_meta.json": meta,
+        "mr_spec.json": [{"id": "m1", "relation": "eq"}, {"id": "m2", "relation": "eq"}],
+        "pairs.json": pairs,
+        "clean.json": {str(i): {"status": "pass"} for i in range(3)},
+        "mutants_all.json": mutants,
+        "population.json": {"population": 3, "run_set": {"rule": "all", "size": 3, "mids": [0, 1, 2]}, "mull": "test"},
+        "expected_metrics.json": {"formulas": {}, "n": {"line": 10, "branch": 6, "func": 4}, "rows": rows},
+    }
+    for name, content in files.items():
+        (root / name).write_text(content if isinstance(content, str) else json.dumps(content))
+    (root / "faults").mkdir(exist_ok=True)
+    (root / "faults" / "orig.json").write_text(json.dumps({"version": "orig", "kills": [], "crashes": [], "timedout": []}))
+    (root / "faults" / "v1.json").write_text(json.dumps({"version": "v1", "kills": [2], "crashes": [], "timedout": []}))
+    if hashes:
+        write_manifest(root)
+    return root
+
+
 def write_manifest(root):
     lines = []
     for p in sorted(root.rglob("*")):

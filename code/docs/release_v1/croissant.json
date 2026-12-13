@@ -1,0 +1,2267 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "dct": "http://purl.org/dc/terms/",
+  "equivalentProperty": "cr:equivalentProperty",
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "MTEval-v1",
+ "description": "MTEval v1: metamorphic test pairs, coverage and mutant kill matrices. Metamorphic test pairs, per-side coverage, mutant kill matrices and seeded/real faults of 11 C/C++ programs, for evaluating test adequacy measures of metamorphic testing.",
+ "url": "https://zenodo.org/records/24424157",
+ "sameAs": "https://doi.org/10.5281/zenodo.24424157",
+ "version": "1.0.0",
+ "datePublished": "2026-12-09",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "creator": [
+  {
+   "@type": "sc:Person",
+   "name": "Nguyễn, Hữu Phương",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyễn, Khánh Chi",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Dương, Minh Đức",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Vũ, Thị Hạnh Trang",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyễn, Đình Quang Anh",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyễn, Đức Huy",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Nguyễn, Nho Quốc Việt",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Huỳnh, Quyết Thắng",
+   "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+  }
+ ],
+ "citeAs": "https://doi.org/10.5281/zenodo.24424157",
+ "keywords": [
+  "metamorphic testing",
+  "test adequacy",
+  "mutation testing",
+  "code coverage"
+ ],
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_sqlite_v1.tar.gz",
+   "name": "mteval_sqlite_v1.tar.gz",
+   "description": "MTEval package of SQLite Database Engine",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_sqlite_v1.tar.gz",
+   "contentSize": "761268643 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "f3cf7317c465cc5f6986eb0f35bd70b0"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "sqlite/pairs.json",
+   "name": "sqlite/pairs.json",
+   "containedIn": {
+    "@id": "mteval_sqlite_v1.tar.gz"
+   },
+   "contentUrl": "mteval_sqlite_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "sqlite/mutants_all.json",
+   "name": "sqlite/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_sqlite_v1.tar.gz"
+   },
+   "contentUrl": "mteval_sqlite_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_duckdb_v1.tar.gz",
+   "name": "mteval_duckdb_v1.tar.gz",
+   "description": "MTEval package of DuckDB Columnar DBMS",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_duckdb_v1.tar.gz",
+   "contentSize": "753746537 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "c21a34e136829bd69d7672dbd08fe158"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "duckdb/pairs.json",
+   "name": "duckdb/pairs.json",
+   "containedIn": {
+    "@id": "mteval_duckdb_v1.tar.gz"
+   },
+   "contentUrl": "mteval_duckdb_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "duckdb/mutants_all.json",
+   "name": "duckdb/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_duckdb_v1.tar.gz"
+   },
+   "contentUrl": "mteval_duckdb_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_z3_v1.tar.gz",
+   "name": "mteval_z3_v1.tar.gz",
+   "description": "MTEval package of Z3 SMT Solver",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_z3_v1.tar.gz",
+   "contentSize": "595451271 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "535a116ff5afd8010fe06d2e66d6e620"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "z3/pairs.json",
+   "name": "z3/pairs.json",
+   "containedIn": {
+    "@id": "mteval_z3_v1.tar.gz"
+   },
+   "contentUrl": "mteval_z3_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "z3/mutants_all.json",
+   "name": "z3/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_z3_v1.tar.gz"
+   },
+   "contentUrl": "mteval_z3_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_grep_v1.tar.gz",
+   "name": "mteval_grep_v1.tar.gz",
+   "description": "MTEval package of GNU Grep (CoREBench / Medium Tier)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_grep_v1.tar.gz",
+   "contentSize": "23037242 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "cc2ef52f9298a7174369ad2858dac6b2"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "grep/pairs.json",
+   "name": "grep/pairs.json",
+   "containedIn": {
+    "@id": "mteval_grep_v1.tar.gz"
+   },
+   "contentUrl": "mteval_grep_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "grep/mutants_all.json",
+   "name": "grep/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_grep_v1.tar.gz"
+   },
+   "contentUrl": "mteval_grep_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_tcas_v1.tar.gz",
+   "name": "mteval_tcas_v1.tar.gz",
+   "description": "MTEval package of TCAS (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_tcas_v1.tar.gz",
+   "contentSize": "764031 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "ffc8ec699c4b2d7501faaf983df42241"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tcas/pairs.json",
+   "name": "tcas/pairs.json",
+   "containedIn": {
+    "@id": "mteval_tcas_v1.tar.gz"
+   },
+   "contentUrl": "mteval_tcas_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tcas/mutants_all.json",
+   "name": "tcas/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_tcas_v1.tar.gz"
+   },
+   "contentUrl": "mteval_tcas_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_schedule_v1.tar.gz",
+   "name": "mteval_schedule_v1.tar.gz",
+   "description": "MTEval package of Schedule (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_schedule_v1.tar.gz",
+   "contentSize": "4918882 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "0c48004ee33e6b4ab308176b20b66971"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "schedule/pairs.json",
+   "name": "schedule/pairs.json",
+   "containedIn": {
+    "@id": "mteval_schedule_v1.tar.gz"
+   },
+   "contentUrl": "mteval_schedule_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "schedule/mutants_all.json",
+   "name": "schedule/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_schedule_v1.tar.gz"
+   },
+   "contentUrl": "mteval_schedule_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_printtokens_v1.tar.gz",
+   "name": "mteval_printtokens_v1.tar.gz",
+   "description": "MTEval package of Print Tokens (Siemens Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_printtokens_v1.tar.gz",
+   "contentSize": "5247456 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "e893788a81f2f85bc401af6d446c2611"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "print_tokens/pairs.json",
+   "name": "print_tokens/pairs.json",
+   "containedIn": {
+    "@id": "mteval_printtokens_v1.tar.gz"
+   },
+   "contentUrl": "mteval_printtokens_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "print_tokens/mutants_all.json",
+   "name": "print_tokens/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_printtokens_v1.tar.gz"
+   },
+   "contentUrl": "mteval_printtokens_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_replace_v1.tar.gz",
+   "name": "mteval_replace_v1.tar.gz",
+   "description": "MTEval package of Replace (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_replace_v1.tar.gz",
+   "contentSize": "3824001 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "a902c3ed51afd9f71227e3b64dd2f5f8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "replace/pairs.json",
+   "name": "replace/pairs.json",
+   "containedIn": {
+    "@id": "mteval_replace_v1.tar.gz"
+   },
+   "contentUrl": "mteval_replace_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "replace/mutants_all.json",
+   "name": "replace/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_replace_v1.tar.gz"
+   },
+   "contentUrl": "mteval_replace_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_schedule2_v1.tar.gz",
+   "name": "mteval_schedule2_v1.tar.gz",
+   "description": "MTEval package of Schedule2 (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_schedule2_v1.tar.gz",
+   "contentSize": "5401260 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "337737d49094d234786b2237e348462d"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "schedule2/pairs.json",
+   "name": "schedule2/pairs.json",
+   "containedIn": {
+    "@id": "mteval_schedule2_v1.tar.gz"
+   },
+   "contentUrl": "mteval_schedule2_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "schedule2/mutants_all.json",
+   "name": "schedule2/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_schedule2_v1.tar.gz"
+   },
+   "contentUrl": "mteval_schedule2_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_printtokens2_v1.tar.gz",
+   "name": "mteval_printtokens2_v1.tar.gz",
+   "description": "MTEval package of Print_Tokens2 (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_printtokens2_v1.tar.gz",
+   "contentSize": "5963325 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "413060584b1433d375ddd9bb42163049"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "print_tokens2/pairs.json",
+   "name": "print_tokens2/pairs.json",
+   "containedIn": {
+    "@id": "mteval_printtokens2_v1.tar.gz"
+   },
+   "contentUrl": "mteval_printtokens2_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "print_tokens2/mutants_all.json",
+   "name": "print_tokens2/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_printtokens2_v1.tar.gz"
+   },
+   "contentUrl": "mteval_printtokens2_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "mteval_totinfo_v1.tar.gz",
+   "name": "mteval_totinfo_v1.tar.gz",
+   "description": "MTEval package of Totinfo (Siemens Benchmark Suite)",
+   "contentUrl": "https://zenodo.org/records/24424157/files/mteval_totinfo_v1.tar.gz",
+   "contentSize": "1373071 B",
+   "encodingFormat": "application/x-tar",
+   "md5": "58d3348e5501e936f7eb34e9eb459564"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "totinfo/pairs.json",
+   "name": "totinfo/pairs.json",
+   "containedIn": {
+    "@id": "mteval_totinfo_v1.tar.gz"
+   },
+   "contentUrl": "mteval_totinfo_v1/pairs.json",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "totinfo/mutants_all.json",
+   "name": "totinfo/mutants_all.json",
+   "containedIn": {
+    "@id": "mteval_totinfo_v1.tar.gz"
+   },
+   "contentUrl": "mteval_totinfo_v1/mutants_all.json",
+   "encodingFormat": "application/json"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "sqlite/pairs",
+   "name": "sqlite/pairs",
+   "description": "sqlite: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/pairs/id",
+     "name": "sqlite/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/pairs/name",
+     "name": "sqlite/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/pairs/mr",
+     "name": "sqlite/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/pairs/suite",
+     "name": "sqlite/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "sqlite/mutants_all",
+   "name": "sqlite/mutants_all",
+   "description": "sqlite: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/mid",
+     "name": "sqlite/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/op",
+     "name": "sqlite/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/file",
+     "name": "sqlite/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/line",
+     "name": "sqlite/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/status",
+     "name": "sqlite/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "sqlite/mutants_all/reached",
+     "name": "sqlite/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "sqlite/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "duckdb/pairs",
+   "name": "duckdb/pairs",
+   "description": "duckdb: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/pairs/id",
+     "name": "duckdb/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/pairs/name",
+     "name": "duckdb/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/pairs/mr",
+     "name": "duckdb/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/pairs/suite",
+     "name": "duckdb/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "duckdb/mutants_all",
+   "name": "duckdb/mutants_all",
+   "description": "duckdb: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/mid",
+     "name": "duckdb/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/op",
+     "name": "duckdb/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/file",
+     "name": "duckdb/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/line",
+     "name": "duckdb/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/status",
+     "name": "duckdb/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "duckdb/mutants_all/reached",
+     "name": "duckdb/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "duckdb/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "z3/pairs",
+   "name": "z3/pairs",
+   "description": "z3: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "z3/pairs/id",
+     "name": "z3/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "z3/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/pairs/name",
+     "name": "z3/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "z3/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/pairs/mr",
+     "name": "z3/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "z3/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/pairs/suite",
+     "name": "z3/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "z3/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "z3/mutants_all",
+   "name": "z3/mutants_all",
+   "description": "z3: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/mid",
+     "name": "z3/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/op",
+     "name": "z3/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/file",
+     "name": "z3/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/line",
+     "name": "z3/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/status",
+     "name": "z3/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "z3/mutants_all/reached",
+     "name": "z3/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "z3/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "grep/pairs",
+   "name": "grep/pairs",
+   "description": "grep: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "grep/pairs/id",
+     "name": "grep/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "grep/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/pairs/name",
+     "name": "grep/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "grep/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/pairs/mr",
+     "name": "grep/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "grep/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/pairs/suite",
+     "name": "grep/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "grep/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "grep/mutants_all",
+   "name": "grep/mutants_all",
+   "description": "grep: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/mid",
+     "name": "grep/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/op",
+     "name": "grep/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/file",
+     "name": "grep/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/line",
+     "name": "grep/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/status",
+     "name": "grep/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "grep/mutants_all/reached",
+     "name": "grep/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "grep/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "tcas/pairs",
+   "name": "tcas/pairs",
+   "description": "tcas: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/pairs/id",
+     "name": "tcas/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/pairs/name",
+     "name": "tcas/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/pairs/mr",
+     "name": "tcas/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/pairs/suite",
+     "name": "tcas/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "tcas/mutants_all",
+   "name": "tcas/mutants_all",
+   "description": "tcas: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/mid",
+     "name": "tcas/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/op",
+     "name": "tcas/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/file",
+     "name": "tcas/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/line",
+     "name": "tcas/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/status",
+     "name": "tcas/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "tcas/mutants_all/reached",
+     "name": "tcas/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "tcas/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "schedule/pairs",
+   "name": "schedule/pairs",
+   "description": "schedule: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/pairs/id",
+     "name": "schedule/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/pairs/name",
+     "name": "schedule/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/pairs/mr",
+     "name": "schedule/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/pairs/suite",
+     "name": "schedule/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "schedule/mutants_all",
+   "name": "schedule/mutants_all",
+   "description": "schedule: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/mid",
+     "name": "schedule/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/op",
+     "name": "schedule/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/file",
+     "name": "schedule/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/line",
+     "name": "schedule/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/status",
+     "name": "schedule/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule/mutants_all/reached",
+     "name": "schedule/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "print_tokens/pairs",
+   "name": "print_tokens/pairs",
+   "description": "print_tokens: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/pairs/id",
+     "name": "print_tokens/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/pairs/name",
+     "name": "print_tokens/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/pairs/mr",
+     "name": "print_tokens/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/pairs/suite",
+     "name": "print_tokens/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "print_tokens/mutants_all",
+   "name": "print_tokens/mutants_all",
+   "description": "print_tokens: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/mid",
+     "name": "print_tokens/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/op",
+     "name": "print_tokens/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/file",
+     "name": "print_tokens/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/line",
+     "name": "print_tokens/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/status",
+     "name": "print_tokens/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens/mutants_all/reached",
+     "name": "print_tokens/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "replace/pairs",
+   "name": "replace/pairs",
+   "description": "replace: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "replace/pairs/id",
+     "name": "replace/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "replace/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/pairs/name",
+     "name": "replace/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "replace/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/pairs/mr",
+     "name": "replace/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "replace/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/pairs/suite",
+     "name": "replace/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "replace/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "replace/mutants_all",
+   "name": "replace/mutants_all",
+   "description": "replace: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/mid",
+     "name": "replace/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/op",
+     "name": "replace/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/file",
+     "name": "replace/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/line",
+     "name": "replace/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/status",
+     "name": "replace/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "replace/mutants_all/reached",
+     "name": "replace/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "replace/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "schedule2/pairs",
+   "name": "schedule2/pairs",
+   "description": "schedule2: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/pairs/id",
+     "name": "schedule2/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/pairs/name",
+     "name": "schedule2/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/pairs/mr",
+     "name": "schedule2/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/pairs/suite",
+     "name": "schedule2/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "schedule2/mutants_all",
+   "name": "schedule2/mutants_all",
+   "description": "schedule2: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/mid",
+     "name": "schedule2/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/op",
+     "name": "schedule2/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/file",
+     "name": "schedule2/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/line",
+     "name": "schedule2/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/status",
+     "name": "schedule2/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "schedule2/mutants_all/reached",
+     "name": "schedule2/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "schedule2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "print_tokens2/pairs",
+   "name": "print_tokens2/pairs",
+   "description": "print_tokens2: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/pairs/id",
+     "name": "print_tokens2/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/pairs/name",
+     "name": "print_tokens2/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/pairs/mr",
+     "name": "print_tokens2/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/pairs/suite",
+     "name": "print_tokens2/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "print_tokens2/mutants_all",
+   "name": "print_tokens2/mutants_all",
+   "description": "print_tokens2: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/mid",
+     "name": "print_tokens2/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/op",
+     "name": "print_tokens2/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/file",
+     "name": "print_tokens2/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/line",
+     "name": "print_tokens2/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/status",
+     "name": "print_tokens2/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "print_tokens2/mutants_all/reached",
+     "name": "print_tokens2/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "print_tokens2/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "totinfo/pairs",
+   "name": "totinfo/pairs",
+   "description": "totinfo: metamorphic test pairs (pairs.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/pairs/id",
+     "name": "totinfo/pairs/id",
+     "description": "pair id, 0..n-1; the row of the pair in every array of the package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/pairs/name",
+     "name": "totinfo/pairs/name",
+     "description": "id given by the pair generator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].name"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/pairs/mr",
+     "name": "totinfo/pairs/mr",
+     "description": "metamorphic relation (id in mr_spec.json)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mr"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/pairs/suite",
+     "name": "totinfo/pairs/suite",
+     "description": "original sampled suite 1..10, 0 for the other pairs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/pairs.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].suite"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "totinfo/mutants_all",
+   "name": "totinfo/mutants_all",
+   "description": "totinfo: Mull mutants and their run summary (mutants_all.json)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/mid",
+     "name": "totinfo/mutants_all/mid",
+     "description": "mutant index in this package",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].mid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/op",
+     "name": "totinfo/mutants_all/op",
+     "description": "Mull mutation operator",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].op"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/file",
+     "name": "totinfo/mutants_all/file",
+     "description": "mutated source file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/line",
+     "name": "totinfo/mutants_all/line",
+     "description": "mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].line"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/status",
+     "name": "totinfo/mutants_all/status",
+     "description": "run status of the mutant",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "totinfo/mutants_all/reached",
+     "name": "totinfo/mutants_all/reached",
+     "description": "pairs (valid or not) whose a or b side executes the mutated line",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "totinfo/mutants_all.json"
+      },
+      "extract": {
+       "jsonPath": "$[*].reached"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

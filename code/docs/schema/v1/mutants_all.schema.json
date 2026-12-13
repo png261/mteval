@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/mutants_all.schema.json",
+ "title": "mutants_all.json",
+ "description": "Mutant catalogue with results on valid pairs.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "mid",
+   "status",
+   "kills",
+   "crashes",
+   "timedout"
+  ],
+  "properties": {
+   "mid": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "id": {
+    "type": [
+     "string",
+     "integer"
+    ]
+   },
+   "op": {
+    "type": "string"
+   },
+   "file": {
+    "type": "string"
+   },
+   "line": {
+    "type": "integer"
+   },
+   "elem": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "reached": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "kills": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "crashes": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "timedout": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "aborted_after_timeouts": {
+    "type": [
+     "boolean",
+     "integer"
+    ]
+   },
+   "equivalent": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   }
+  }
+ }
+}

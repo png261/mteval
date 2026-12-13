@@ -70,8 +70,14 @@ def _is_legacy_schema(subject_dir: Path) -> bool:
         return False
 
 
-def _validate_v1(subject_dir: Path, verify_hashes: bool) -> Tuple[bool, List[str]]:
-    """Structure check for the published v1 package layout (inputs are inline or referenced by path)."""
+def _validate_v1(subject_dir: Path, verify_hashes: bool, check_expected: bool = True) -> Tuple[bool, List[str]]:
+    """Structure check for the published v1 package layout (inputs are inline or referenced by path).
+
+    Packages that declare `schema_version: "mteval-package/1"` also get the strict checks of
+    `mteval.dataset.schema_v1` (docs/PACKAGE_SCHEMA_v1.md); older v1-preview packages only the layout check.
+    """
+    from mteval.dataset.schema_v1 import check_schema_v1, is_schema_v1
+
     errors: List[str] = []
     for req_file in REQUIRED_V1_FILES:
         if not (subject_dir / req_file).is_file():
@@ -88,6 +94,11 @@ def _validate_v1(subject_dir: Path, verify_hashes: bool) -> Tuple[bool, List[str
             return None
 
     meta = load("subject_meta.json")
+    declared = meta.get("schema_version") if isinstance(meta, dict) else None
+    if declared is not None and not is_schema_v1(meta):
+        # unversioned packages are the v1 preview layout; any other declared version is unknown to this reader
+        return False, [f"subject_meta.json: unsupported schema_version {declared!r} (this version of mteval reads "
+                       f"'mteval-package/1' and unversioned v1-preview packages)"]
     if isinstance(meta, dict) and "subject" not in meta:
         errors.append("subject_meta.json missing required field: 'subject'")
     pairs = load("pairs.json")
@@ -128,16 +139,20 @@ def _validate_v1(subject_dir: Path, verify_hashes: bool) -> Tuple[bool, List[str
             errors.extend(f"MANIFEST.sha256: {rel}: {err}" for rel, err in hash_errors.items())
     except Exception as e:
         errors.append(f"Invalid MANIFEST.sha256: {e}")
+    if is_schema_v1(meta):
+        errors.extend(check_schema_v1(subject_dir, check_expected=check_expected))
     return len(errors) == 0, errors
 
 
-def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> Tuple[bool, List[str]]:
+def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False, check_expected: bool = True) -> Tuple[bool, List[str]]:
     """
     Validates a subject directory. Packages whose subject_meta.json declares the legacy
     `mteval-v1.2-deep-telemetry` schema are checked against the full legacy template; every other
     package is checked against the published v1 layout (REQUIRED_V1_FILES).
     Returns (is_valid, list_of_error_messages). With verify_hashes=True every file listed in
     MANIFEST.sha256 is also hashed (otherwise the manifest is only checked to be non-empty).
+    Packages declaring `mteval-package/1` also get the strict schema checks; check_expected=False skips
+    recomputing expected_metrics.json (the slowest of them).
     """
     subject_dir = Path(subject_dir)
     errors = []
@@ -145,7 +160,7 @@ def validate_subject_dataset(subject_dir: Path, verify_hashes: bool = False) -> 
     if not subject_dir.exists():
         return False, [f"Subject directory does not exist: {subject_dir}"]
     if not _is_legacy_schema(subject_dir):
-        return _validate_v1(subject_dir, verify_hashes)
+        return _validate_v1(subject_dir, verify_hashes, check_expected)
 
     # 1. Check required directories
     for req_dir in REQUIRED_SUBJECT_DIRS:
