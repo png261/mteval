@@ -21,4 +21,7 @@ On the large systems only 20--32\% of the mutants are reached by some pair (SIR:
 
 \emph{Redundant mutants.} Many killed mutants are redundant: their kill set equals or contains the kill set of another mutant.
 Only 14--73\% of the killed mutants are minimal mutants~\cite{papadakis2016threats} (e.g.\ grep 53/368, tcas 36/49), so one fault may be counted several times and the ranking of the criteria may change.
-The SIR and grep packages also include the results for the seeded-fault versions of SIR.
+% 14/12 (second review, item 11): seeded faults and real bugs from code/experiments/full_v1/results/SUMMARY.md section 1 (faults, faults detectable):
+%   SIR 41+23+32+9+10+7+10 = 132, detected 38+11+7+5+5+3+6 = 75; grep 1/0; SQLite (realbugs.json, status ok) 83/1.
+\xoa{The SIR and grep packages also include the results for the seeded-fault versions of SIR.}
+\them{The packages of the seven SIR programs also include the 132 seeded faults shipped with SIR, 75 of which are detected by at least one valid pair (the grep package has one more seeded fault, which no pair detects); the SQLite package includes 83 real bugs, of which the valid pairs detect only one.}
