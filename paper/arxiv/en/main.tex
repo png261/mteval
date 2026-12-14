@@ -1,7 +1,7 @@
 % =====================================================================
 % MTEval — arXiv preprint format (one-column article), English.
-% Shared content: ../content/en/ (sections, tables, figures, macros) and ../content/references.bib;
-% figure PDFs without text are read from ../content/vi/. This file holds only what is specific
+% Shared content: ../../content/en/ (sections, tables, figures, macros) and ../../content/references.bib;
+% figure PDFs without text are read from ../../content/vi/. This file holds only what is specific
 % to the format: class, fonts, packages, title, authors.
 % Plain one-column layout for an arXiv-only upload (arXiv builds with pdfLaTeX).
 % Build: pdfLaTeX + BibTeX (CI, make pdf) or tectonic main.tex.
@@ -35,11 +35,11 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
-% ---------- Shared content (../content/en) ----------
+% ---------- Shared content (../../content/en) ----------
 \makeatletter
-\def\input@path{{../content/en/}}
+\def\input@path{{../../content/en/}}
 \makeatother
-\graphicspath{{../content/en/}{../content/vi/}}
+\graphicspath{{../../content/en/}{../../content/vi/}}
 \input{macros}
 
 % IEEEtran keywords block of the shared abstract -> plain keywords line
@@ -62,6 +62,6 @@
 
 \bibliographystyle{IEEEtran}
 {\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
-\bibliography{../content/references}}
+\bibliography{../../content/references}}
 
 \end{document}

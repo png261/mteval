@@ -1,7 +1,7 @@
 % =====================================================================
 % MTEval — IEEEtran format, English.
-% Shared content: ../content/en/ (sections, tables, figures, macros) and ../content/references.bib;
-% figure PDFs without text are read from ../content/vi/. The Vietnamese content is the source of truth.
+% Shared content: ../../content/en/ (sections, tables, figures, macros) and ../../content/references.bib;
+% figure PDFs without text are read from ../../content/vi/. The Vietnamese content is the source of truth.
 % This file holds only what is specific to the format: class, fonts, packages, title, authors.
 % Template: IEEEtran conference. Build: pdflatex + bibtex (or tectonic).
 % =====================================================================
@@ -38,11 +38,11 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
-% ---------- Shared content (../content/en) ----------
+% ---------- Shared content (../../content/en) ----------
 \makeatletter
-\def\input@path{{../content/en/}}
+\def\input@path{{../../content/en/}}
 \makeatother
-\graphicspath{{../content/en/}{../content/vi/}}  % English figures first; shared PDFs from the Vietnamese content
+\graphicspath{{../../content/en/}{../../content/vi/}}  % English figures first; shared PDFs from the Vietnamese content
 \input{macros}
 
 % ---------- Title ----------
@@ -67,6 +67,6 @@
 
 \bibliographystyle{IEEEtran}
 {\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
-\bibliography{../content/references}}
+\bibliography{../../content/references}}
 
 \end{document}

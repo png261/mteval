@@ -27,8 +27,8 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 |:---|:---|
 | [`references/`](references/) | **Reference** – PDFs of the papers the team collected, studied and used. |
 | [`code/`](code/) | **Code** – Source code the team implemented (the `mteval` package, experiments, tests, docs). |
-| [`paper/`](paper/) | **Paper** – The research paper in several formats (e.g. IEEE, Vietnamese and English). |
-| [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template). |
+| [`paper/`](paper/) | **Paper** – The research paper: shared content in `paper/content/`, one folder per format and language in `paper/<type>/<language>/` (IEEE vi/en, ACM, Springer LNCS, Elsevier, arXiv). |
+| [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template): front matter, 7 chapters (one file per section), appendices. |
 | [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
 | [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
 
@@ -36,9 +36,19 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 mteval/
 ├── references/      # Reference: PDFs of papers (Author_Venue_Year)
 ├── code/            # Code: mteval package, experiments, tests, docs
-├── paper/           # Paper: the paper in several formats
+├── paper/           # Paper
+│   ├── content/     #   shared text, tables, figures, references (vi = source of truth, en)
+│   ├── ieee/        #   IEEEtran: vi/, en/
+│   ├── acm/         #   ACM acmart: en/
+│   ├── lncs/        #   Springer LNCS: en/
+│   ├── elsevier/    #   Elsevier elsarticle: en/
+│   └── arxiv/       #   arXiv one-column preprint: en/
 ├── report/          # Report: full term-paper report (course guide)
+│   ├── frontmatter/ #   cover, topic, pledge, abbreviations, abstract, duty roster
+│   ├── chapters/    #   NN-name.tex + NN-name/K-section.tex
+│   └── appendix/    #   one appendix per file
 ├── slide/           # Slide: final presentation source (course guide)
+│   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
 ├── presentations/   # Presentation: weekly slides (PDF)
 ├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)

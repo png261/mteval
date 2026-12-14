@@ -1,7 +1,7 @@
 % =====================================================================
 % MTEval — ACM format (acmart, sigconf), English.
-% Shared content: ../content/en/ (sections, tables, figures, macros) and ../content/references.bib;
-% figure PDFs without text are read from ../content/vi/. This file holds only what is specific
+% Shared content: ../../content/en/ (sections, tables, figures, macros) and ../../content/references.bib;
+% figure PDFs without text are read from ../../content/vi/. This file holds only what is specific
 % to the format: class, fonts, packages, title, authors.
 % "nonacm" hides the ACM rights block and reference format; replace it with the venue's
 % \acmConference/\setcopyright lines when submitting.
@@ -30,11 +30,11 @@
 \usepackage{cleveref}
 \usepackage{environ}
 
-% ---------- Shared content (../content/en) ----------
+% ---------- Shared content (../../content/en) ----------
 \makeatletter
-\def\input@path{{../content/en/}}
+\def\input@path{{../../content/en/}}
 \makeatother
-\graphicspath{{../content/en/}{../content/vi/}}
+\graphicspath{{../../content/en/}{../../content/vi/}}
 \input{macros}
 
 % IEEEtran keywords environment of the shared abstract -> ACM \keywords
@@ -97,6 +97,6 @@
 
 \bibliographystyle{ACM-Reference-Format}
 {\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
-\bibliography{../content/references}}
+\bibliography{../../content/references}}
 
 \end{document}

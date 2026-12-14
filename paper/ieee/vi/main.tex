@@ -4,8 +4,8 @@
 %   bài benchmark ngắn 4 trang: Abstract → 1 Intro → 2 Background & Related
 %   Work → 3 Datasets → 4 Evaluation Framework → 5 Experiments → 6 Conclusion.
 % Đề cương: paper_outline.pdf (nhóm KHMT-05, đề tài KH-01).
-% Format IEEEtran (tiếng Việt). Nội dung dùng chung nằm ở ../content/vi/ (sections, tables, figures, macros)
-% và ../content/references.bib; tệp này chỉ chứa phần riêng của format: lớp, font, gói, tiêu đề, tác giả.
+% Format IEEEtran (tiếng Việt). Nội dung dùng chung nằm ở ../../content/vi/ (sections, tables, figures, macros)
+% và ../../content/references.bib; tệp này chỉ chứa phần riêng của format: lớp, font, gói, tiêu đề, tác giả.
 % Template: IEEEtran conference (ICST/ICSE/QRS/AITest). Biên dịch: pdflatex + bibtex. Xem README.md.
 % =====================================================================
 \documentclass[conference]{IEEEtran}
@@ -40,11 +40,11 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
-% ---------- Nội dung dùng chung (../content/vi) ----------
+% ---------- Nội dung dùng chung (../../content/vi) ----------
 \makeatletter
-\def\input@path{{../content/vi/}}
+\def\input@path{{../../content/vi/}}
 \makeatother
-\graphicspath{{../content/vi/}}
+\graphicspath{{../../content/vi/}}
 \input{macros}
 \crefname{section}{Mục}{Mục}
 \crefname{table}{Bảng}{Bảng}
@@ -80,6 +80,6 @@
 \input{body}
 
 \bibliographystyle{IEEEtran-vi}  % IEEEtran.bst, "et al." -> "và cộng sự"
-\bibliography{bstctl,../content/references}
+\bibliography{bstctl,../../content/references}
 
 \end{document}
