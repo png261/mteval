@@ -1,15 +1,15 @@
 name: paper
 
-# Builds the arXiv short paper with pdfLaTeX (the engine arXiv uses), in two variants:
+# Builds every paper format (content in paper/content) with pdfLaTeX (the engine arXiv uses), in two variants:
 #   main.pdf        drafting version with the outline notes and TODOs
 #   main-final.pdf  submission version (\shownotesfalse); its page count is reported in the job summary
-# The English version (paper/draft/arxiv-short-en) is built by the build-en job; it reads figures and references.bib from arxiv-short.
+# build-en builds paper/ieee-en, build-acm paper/acm-en, build-formats lncs-en/elsevier-en/arxiv-en; all read their text from paper/content.
 on:
   push:
     branches: [main]
-    paths: ["paper/draft/arxiv-short/**", "paper/draft/arxiv-short-en/**", ".github/workflows/paper.yml"]
+    paths: ["paper/**", "report/**", "slide/**", ".github/workflows/paper.yml"]
   pull_request:
-    paths: ["paper/draft/arxiv-short/**", "paper/draft/arxiv-short-en/**", ".github/workflows/paper.yml"]
+    paths: ["paper/**", "report/**", "slide/**", ".github/workflows/paper.yml"]
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: paper/draft/arxiv-short
+        working-directory: paper/ieee-vi
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +29,7 @@ jobs:
       - name: Build with pdfLaTeX
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: paper/draft/arxiv-short
+          working_directory: paper/ieee-vi
           root_file: |
             main.tex
             main-final.tex
@@ -46,8 +46,8 @@ jobs:
         with:
           name: paper-pdf
           path: |
-            paper/draft/arxiv-short/main.pdf
-            paper/draft/arxiv-short/main-final.pdf
+            paper/ieee-vi/main.pdf
+            paper/ieee-vi/main-final.pdf
 
   build-en:
     runs-on: ubuntu-latest
@@ -57,11 +57,89 @@ jobs:
       - name: Build the English version with pdfLaTeX
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: paper/draft/arxiv-short-en
+          working_directory: paper/ieee-en
           root_file: main.tex
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
       - uses: actions/upload-artifact@v4
         with:
           name: paper-pdf-en
-          path: paper/draft/arxiv-short-en/main.pdf
+          path: paper/ieee-en/main.pdf
+
+  build-acm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the ACM version with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper/acm-en
+          root_file: main.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf-acm
+          path: paper/acm-en/main.pdf
+
+  # Other English formats: Springer LNCS, Elsevier, arXiv one-column (all read paper/content/en).
+  build-formats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build LNCS, Elsevier and arXiv versions with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            paper/lncs-en/main.tex
+            paper/elsevier-en/main.tex
+            paper/arxiv-en/main.tex
+          work_in_root_file_dir: true
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf-formats
+          path: |
+            paper/lncs-en/main.pdf
+            paper/elsevier-en/main.pdf
+            paper/arxiv-en/main.pdf
+
+  # Full term-paper report (report/).
+  build-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the report with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: report
+          root_file: main.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-pdf
+          path: report/main.pdf
+
+  # Final slides (HUST_Beamer theme needs XeLaTeX).
+  build-slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build slides with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: slide
+          root_file: main.tex
+          latexmk_use_xelatex: true
+          args: -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slides-pdf
+          path: slide/main.pdf

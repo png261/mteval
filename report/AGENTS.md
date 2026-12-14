@@ -1,0 +1,10 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in `report/` (full term-paper report, outline).
+
+- Template: HUST graduation thesis template (ENG VER). Its preamble lives in `preamble.tex`; mark own changes with `[MTEval]`. Page layout, heading sizes and the >3-author "et al." rule follow the course guide (III.1.2, III.1.3); do not change them.
+- Layout: `frontmatter/` (cover, topic, preface, pledge, abbreviations, abstract, duty roster); `chapters/NN-name.tex` holds only `\chapterhead`, `\label`, the chapter intro and `\input` lines; text goes in `chapters/NN-name/K-name.tex`, one subsection per file; `appendix.tex` + `appendix/`, one appendix per file. Add new parts as new files.
+- Keep the `tomtat` blocks and `\TODO{}` until a part is written. Each group of subsections needs at least two (course guide III.1.2).
+- Use the terms of `../paper/content/README.md` "Thuật ngữ (glossary)" (English: `../paper/content/en/README.md`).
+- Numbers come from `../code/experiments/outputs/`; cite only entries in `../paper/content/references.bib`. Do not invent results or citations; mark gaps with `\TODO{}`.
+- Build with pdfLaTeX (CI) or tectonic; keep the `iftex` font block working for both.

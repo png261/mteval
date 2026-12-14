@@ -1,0 +1,77 @@
+% =====================================================================
+% MTEval — Elsevier journal format (elsarticle), English.
+% Shared content: ../content/en/ (sections, tables, figures, macros) and ../content/references.bib;
+% figure PDFs without text are read from ../content/vi/. This file holds only what is specific
+% to the format: class, fonts, packages, title, authors.
+% Journals such as JSS or IST. "preprint,12pt" is the review layout; for the final layout use "5p,times" (two columns).
+% Build: pdfLaTeX + BibTeX (CI, make pdf) or tectonic main.tex.
+% =====================================================================
+\PassOptionsToPackage{table}{xcolor}   % the shared tables use \rowcolor
+\documentclass[preprint,12pt]{elsarticle}
+% ---------- Fonts (T5 only for the Vietnamese names and bibliography) ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5,T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{mathptmx}
+  \newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+\else
+  \usepackage{fontspec}
+  \newcommand{\vn}[1]{#1}
+\fi
+% ---------- Packages the shared content needs ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{comment}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+% ---------- Shared content (../content/en) ----------
+\makeatletter
+\def\input@path{{../content/en/}}
+\makeatother
+\graphicspath{{../content/en/}{../content/vi/}}
+\input{macros}
+
+% IEEEtran keywords block of the shared abstract -> elsarticle keyword environment
+\usepackage{environ}
+\NewEnviron{IEEEkeywords}{\begin{keyword}\BODY\end{keyword}}
+
+\journal{\TODO{journal name}}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{\mteval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing}
+
+\author[hust]{\vn{Nguyễn Hữu Phương}\corref{cor}}\ead{Phuong.NH262224M@sis.hust.edu.vn}
+\author[hust]{\vn{Nguyễn Khánh Chi}}
+\author[hust]{\vn{Dương Minh Đức}}
+\author[hust]{\vn{Vũ Thị Hạnh Trang}}
+\author[hust]{\vn{Nguyễn Đình Quang Anh}}
+\author[hust]{\vn{Nguyễn Đức Huy}}
+\author[hust]{\vn{Nguyễn Nho Quốc Việt}}
+\author[hust]{\vn{Huỳnh Quyết Thắng}\corref{cor}}\ead{thanghq@soict.hust.edu.vn}
+\cortext[cor]{Corresponding authors.}
+\affiliation[hust]{organization={School of Information and Communication Technology, Hanoi University of Science and Technology},
+  city={Hanoi}, country={Vietnam}}
+
+% elsarticle wants the abstract and keywords inside the front matter
+\input{sections/00-abstract}
+\end{frontmatter}
+
+\input{body}
+
+\bibliographystyle{elsarticle-num}
+{\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
+\bibliography{../content/references}}
+
+\end{document}

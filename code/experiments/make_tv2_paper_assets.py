@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Tables, number macros and the forest figure of the TV2 part of the arXiv short paper (paper/draft/arxiv-short/).
+Tables, number macros and the forest figure of the TV2 part of the arXiv short paper (shared content in paper/content/vi/).
 
 Every number in the TV2 text (sections/*/*-tv2-*.tex) is a macro defined in tables/tv2-numbers.tex, so the prose cannot drift away from the
 results. Inputs are the outputs of the TV2 evaluation (run_tv2_meta_eval.py, analyze_tv2_meta_eval.py, analyze_tv2_rq1_rq2.py, analyze_tv2_rq3_mh.py):
 
-    python experiments/make_tv2_paper_assets.py [--inp experiments/outputs/tv2_eval_v5] [--paper ../paper/draft/arxiv-short]
+    python experiments/make_tv2_paper_assets.py [--inp experiments/outputs/tv2_eval_v5] [--paper ../paper/content/vi]
 
 Writes in --paper:
     tables/tv2-numbers.tex      \\newcommand macros (\\tv<Metric><Design><K><Field>, see below)
@@ -354,7 +354,7 @@ def build(inp: Path, paper: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--inp", type=Path, default=Path("experiments/outputs/tv2_eval_v5"))
-    ap.add_argument("--paper", type=Path, default=Path("../paper/draft/arxiv-short"))
+    ap.add_argument("--paper", type=Path, default=Path("../paper/content/vi"))
     a = ap.parse_args()
     build(a.inp, a.paper)
 

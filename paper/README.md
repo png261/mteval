@@ -1,12 +1,27 @@
 # Paper
 
-The term-paper report, plus the material needed to develop it into a full research paper as the course requires.
+The research paper: the content is written once in [`content/`](content/), and each format folder only holds a `main.tex` that uses it.
 
-## Planned contents
+| Folder | What it is |
+|:---|:---|
+| [`content/`](content/) | Text, tables, figures, macros, bibliography; `vi/` (source of truth) and `en/` |
+| [`ieee-vi/`](ieee-vi/) | IEEEtran conference, Vietnamese (arXiv version) |
+| [`ieee-en/`](ieee-en/) | IEEEtran conference, English |
+| [`acm-en/`](acm-en/) | ACM acmart sigconf, English (ISSTA, FSE, ICSE, ...) |
+| [`lncs-en/`](lncs-en/) | Springer LNCS (llncs), English (Springer conferences) |
+| [`elsevier-en/`](elsevier-en/) | Elsevier elsarticle, English (journals: JSS, IST, ...) |
+| [`arxiv-en/`](arxiv-en/) | One-column article, English (arXiv-only preprint) |
 
-- `report/` – the term-paper report (tiểu luận)
-- `draft/` – paper manuscript (LaTeX/Word sources, figures, tables, bibliography)
-  - [`draft/arxiv-short/`](draft/arxiv-short/) – Vietnamese arXiv short paper skeleton (RCAEval-style, 4 pages)
-- Experimental results to cite come from [`../code/experiments/`](../code/experiments/); papers cited come from [`../references/`](../references/).
+To add a format: new folder `<format>-<lang>/` with a `main.tex` that sets `\input@path` and `\graphicspath` to `../content/<lang>/`, `\input{macros}`, `\input{sections/00-abstract}`, `\input{body}` and `\bibliography{../content/references}` (copy `acm-en/main.tex`), then add a CI job.
 
-> This folder is currently empty; add the report and drafts here.
+The course deliverables are elsewhere: the full report in [`../report/`](../report/), the slides in [`../slide/`](../slide/).
+
+## Final deliverables (course guide, section IV)
+
+| # | Deliverable | Location | Status |
+|:-:|:---|:---|:---|
+| 1 | Full report (Báo cáo đầy đủ) | [../report/](../report/) | outline |
+| 2 | Short report (Báo cáo tóm tắt, arXiv paper) | [ieee-vi/](ieee-vi/) and the other format folders | drafted |
+| 3 | Slides (Slide trình bày) | [../slide/](../slide/) → `../presentations/3rd_report.pdf` | outline |
+| 4 | Guides (Tài liệu hướng dẫn) | [../code/README.md](../code/README.md), [../code/docs/](../code/docs/) | exists |
+| 5 | Source code + data | [../code/](../code/), Zenodo 10.5281/zenodo.24424157 | exists |
