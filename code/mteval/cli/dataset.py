@@ -39,16 +39,16 @@ def list_subjects(
         if cached:
             status_str = "[green]Cached [✓][/green]"
         elif s.get("availability", "v1-preview") != "v1-preview":
-            status_str = "[dim]Planned (not in v1-preview)[/dim]"
+            status_str = f"[dim]{s['availability'].capitalize()} (not released)[/dim]"
         else:
             status_str = "[dim]Remote [-][/dim]"
         table.add_row(
             sid,
             s.get("tier", "unknown"),
             s.get("domain", "unknown"),
-            f"{s.get('loc', 0):,}",
-            str(s.get("num_mutants", 0)),
-            str(s.get("num_real_defects", 0)),
+            f"{s['loc']:,}" if "loc" in s else "–",  # unreleased entries carry no counts
+            str(s.get("num_mutants", "–")),
+            str(s.get("num_real_defects", "–")),
             status_str
         )
 
