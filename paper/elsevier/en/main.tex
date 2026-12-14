@@ -1,7 +1,7 @@
 % =====================================================================
 % MTEval — Elsevier journal format (elsarticle), English.
-% Shared content: ../content/en/ (sections, tables, figures, macros) and ../content/references.bib;
-% figure PDFs without text are read from ../content/vi/. This file holds only what is specific
+% Shared content: ../../content/en/ (sections, tables, figures, macros) and ../../content/references.bib;
+% figure PDFs without text are read from ../../content/vi/. This file holds only what is specific
 % to the format: class, fonts, packages, title, authors.
 % Journals such as JSS or IST. "preprint,12pt" is the review layout; for the final layout use "5p,times" (two columns).
 % Build: pdfLaTeX + BibTeX (CI, make pdf) or tectonic main.tex.
@@ -34,11 +34,11 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
-% ---------- Shared content (../content/en) ----------
+% ---------- Shared content (../../content/en) ----------
 \makeatletter
-\def\input@path{{../content/en/}}
+\def\input@path{{../../content/en/}}
 \makeatother
-\graphicspath{{../content/en/}{../content/vi/}}
+\graphicspath{{../../content/en/}{../../content/vi/}}
 \input{macros}
 
 % IEEEtran keywords block of the shared abstract -> elsarticle keyword environment
@@ -72,6 +72,6 @@
 
 \bibliographystyle{elsarticle-num}
 {\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
-\bibliography{../content/references}}
+\bibliography{../../content/references}}
 
 \end{document}

@@ -8,4 +8,4 @@ Guidance for AI coding agents working in `paper/content/` (the paper's text, use
 - Use the terms in README.md "Thuật ngữ (glossary)"; one name per concept.
 - Keep the `tomtat` blocks until a section is written; remove a block only when its points are covered.
 - Results, counts and table cells come from `../../code/experiments/outputs/`; cite only entries in `references.bib`. Mark anything unverified with `\TODO{}`.
-- After an edit, build every format (`../ieee-vi`, `../ieee-en`, `../acm-en`, `../lncs-en`, `../elsevier-en`, `../arxiv-en`).
+- After an edit, build every format (`../ieee/vi`, `../ieee/en`, `../acm/en`, `../lncs/en`, `../elsevier/en`, `../arxiv/en`).
