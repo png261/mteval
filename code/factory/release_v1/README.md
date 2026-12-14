@@ -86,6 +86,7 @@ large/     large tier (SQLite, DuckDB, Z3, CVC4): wrappers around mc-validity
 | `run_schedule_r0999.sh` | The schedule rerun with ratio 0.999 (see Deviations) |
 | `run_all_teammate.sh` | The off-server runner given to a teammate for print_tokens and print_tokens2 |
 | `rerun_sir_cells.py SIR_PIPELINE.py DIR OUT_DIR` | DATASET_TODO_v2 item 1: reruns the stored crash and timeout cells with `OUT_CAP` 16 MB and `T_SIDE=2`, keeps each side's status and return code (−25 = output cap). Does not change the packages |
+| `stab_sir_pairs.py SIR_PIPELINE.py DIR OUT.json [N] [R]` | DATASET_TODO_v2 item 15: runs N valid pairs (default 200, seed 2026) R times (default 5) on the original program and lists the pairs whose output, side status or MR verdict changes |
 
 Environment variables used in the runs: `T_SIDE=2` (seconds per side), `MAX_TO=50` (stop a mutant after 50
 timed-out pairs), `--memory 2g` (`3g` for grep), one core per program.

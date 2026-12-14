@@ -70,3 +70,13 @@ schema (`to_schema_v1.py`). The raw outputs of the runs stay on the build server
 * Zenodo, one DOI per release; package versions and changes in `CHANGELOG.md`.
 * Reader: the `mteval` package (reads `mteval-package/1`). Build scripts: `code/factory/release_v1` of the repository.
 * Problems: open an issue in the MTEval repository.
+* **Licences.** The data we produced (pairs, coverage, kill matrices, metadata) is CC BY 4.0. Subject programs keep
+  their own terms: SQLite is public domain; DuckDB is MIT; Z3 is MIT; grep is GPL-2.0-or-later; the Siemens programs
+  come from SIR. SIR programs, SIR test inputs and the grep input files are not in the packages; `fetch_inputs.sh`
+  downloads them. The packages do hold data derived from them (follow-up inputs, coverage, outcomes). Whether SIR's
+  terms allow publishing that derived data has not been confirmed yet: we asked the SIR maintainers on <date>
+  (DATASET_TODO_v2 item 22), and the reply will be recorded here.
+* **Errata.** A reported error is checked against the package and the build scripts. An error that changes a number
+  in a published package or paper gets a new Zenodo version under the same concept DOI, an `Erratum` entry in
+  `CHANGELOG.md` (what was wrong, which files and numbers changed, since which version) and a note in the package
+  README. Any other fix goes into the next planned version.
