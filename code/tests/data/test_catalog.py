@@ -41,6 +41,26 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def test_released_catalog_counts_match_summary():
+    """Catalog counts of the published packages equal the per-subject table of the full_v1 run (DATASET_TODO_v2 item 2)."""
+    from pathlib import Path
+    summary = Path(__file__).resolve().parents[2] / "experiments" / "full_v1" / "results" / "SUMMARY.md"
+    rows = {}
+    for line in summary.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 12 and cells[2].isdigit():  # subject | MRs | pairs | valid | ... | faults | faults detectable
+            rows[cells[0]] = cells
+    subjects = Catalog.load().subjects
+    released = {sid: s for sid, s in subjects.items() if s.get("availability") == "v1-preview"}
+    assert set(released) == set(rows)
+    for sid, s in released.items():
+        r = rows[sid]
+        assert (s["num_pairs"], s["num_mutants"], s["num_killed_mutants"]) == (int(r[2]), int(r[6]), int(r[8])), sid
+        assert s["num_real_defects"] + s["num_seeded_faults"] == int(r[10]), sid  # 'faults' = seeded (SIR) or real (SQLite)
+    assert {s.get("availability") for s in subjects.values()} <= {"v1-preview", "planned", "withdrawn"}
+    assert subjects["cvc4"]["availability"] == "withdrawn"
+
+
 # --------------------------------------------------------------------- catalog
 def test_catalog_empty_dict_is_respected_and_packaged_wins(tmp_path, monkeypatch):
     from mteval.data_loader.catalog import Catalog

@@ -7,7 +7,6 @@
       "tier": "scientific",
       "domain": "fft",
       "language": "c",
-      "loc": 3200,
       "tarball": "pocketfft.tar.gz",
       "mr_types": [
         "Shift",
@@ -15,11 +14,8 @@
         "Linearity",
         "Inversion"
       ],
-      "num_mutants": 48,
-      "num_pairs": 200,
-      "num_real_defects": 3,
       "description": "Fast Fourier Transform C library from SciPy family (Noether symmetry evaluation)",
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "sqlite": {
       "name": "SQLite Database Engine",
@@ -38,13 +34,14 @@
       ],
       "num_mutants": 19328,
       "num_pairs": 6000,
-      "num_real_defects": 0,
-      "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 19,328 Mull mutants (whole population; 33 of 19,361 excluded), measured kill/crash matrices (v1-preview; no real-defect data in the package)",
+      "num_real_defects": 83,
+      "description": "Embedded SQL engine: 6,000 SQLancer metamorphic pairs (6 MRs), 19,328 Mull mutants (whole population; 33 of 19,361 excluded), measured kill/crash matrices, and 83 historical SQLancer-found logic bugs run on their buggy and fixed builds (84 listed, 1 did not compile)",
       "size_bytes": 761268643,
       "sha256": "9d3a5ea4486b2c563908ffe2a964e5c8d022eb8e2cc6f67f35522918c443ea33",
       "md5": "f3cf7317c465cc5f6986eb0f35bd70b0",
       "num_killed_mutants": 960,
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_seeded_faults": 0
     },
     "duckdb": {
       "name": "DuckDB Columnar DBMS",
@@ -69,7 +66,8 @@
       "sha256": "4c50f1ca0c365a8e52af9796d2a8b3d0d63f73c634d2b4fa355e5add87a01674",
       "md5": "c21a34e136829bd69d7672dbd08fe158",
       "num_killed_mutants": 940,
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_seeded_faults": 0
     },
     "z3": {
       "name": "Z3 SMT Solver",
@@ -85,55 +83,47 @@
       ],
       "num_mutants": 6628,
       "num_pairs": 3000,
-      "num_real_defects": 1,
+      "num_real_defects": 0,
       "description": "Microsoft Research SMT theorem prover with Semantic Fusion metamorphic mutations and verified commit 30e7c225",
       "size_bytes": 595451271,
       "sha256": "dff4a5782cddb5de4d6ebefc9e8e68828aad91ed03a5f5c5b33a3d206c8e3b30",
       "md5": "535a116ff5afd8010fe06d2e66d6e620",
       "availability": "v1-preview",
-      "num_killed_mutants": 125
+      "num_killed_mutants": 125,
+      "num_seeded_faults": 0
     },
     "cvc4": {
       "name": "CVC4 SMT Solver",
       "tier": "large",
       "domain": "Automated Reasoning / SMT",
       "language": "C++",
-      "loc": 380000,
       "tarball": "mteval_cvc4_v1.tar.gz",
       "mr_types": [
         "fusion_sat",
         "fusion_unsat",
         "sae"
       ],
-      "num_mutants": 125,
-      "num_pairs": 3000,
-      "num_real_defects": 1,
       "description": "Stanford / Iowa SMT solver with equivalence transformations and verified commit 16c2fe5e",
       "size_bytes": 423028967,
       "sha256": "2cfac8a8d56cf84092887e51d5ebf38abd014469f1727f106f2a21b039391a33",
       "md5": "e454658ff2396f5166c29a12c5422feb",
-      "availability": "not_in_v1_preview",
-      "num_killed_mutants": 0
+      "availability": "withdrawn"
     },
     "tvm": {
       "name": "Apache TVM Tensor Compiler",
       "tier": "large",
       "domain": "Deep Learning Compilers",
       "language": "C++",
-      "loc": 200000,
       "tarball": "tvm.tar.gz",
       "mr_types": [
         "mutation",
         "optimization"
       ],
-      "num_mutants": 2000,
-      "num_pairs": 100,
-      "num_real_defects": 1,
       "description": "Deep learning tensor compiler with graph rewrite, scheduling MRs, and verified commit 291c047 (PR #17039)",
       "size_bytes": 3090403,
       "sha256": "d404ec397f6f922afb1edef7a3a2f86d7b2092bd9dd9217c94e93235e22ee8ab",
       "md5": "4061880a60ffd8b37ece83bc8e37351c",
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "grep": {
       "name": "GNU Grep (CoREBench / Medium Tier)",
@@ -155,11 +145,12 @@
       ],
       "num_mutants": 2986,
       "num_pairs": 3000,
-      "num_real_defects": 1,
-      "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and CoREBench real regression defect seeds",
+      "num_real_defects": 0,
+      "description": "GNU Grep medium-scale text processing benchmark with exact execution traces and the one SIR seeded fault of v5",
       "md5": "cc2ef52f9298a7174369ad2858dac6b2",
       "availability": "v1-preview",
-      "num_killed_mutants": 368
+      "num_killed_mutants": 368,
+      "num_seeded_faults": 1
     },
     "tcas": {
       "name": "TCAS (Siemens Benchmark Suite)",
@@ -181,7 +172,8 @@
       "description": "Standard Siemens TCAS aircraft collision avoidance benchmark with exact AST statement execution traces and SIR fault seeds",
       "md5": "ffc8ec699c4b2d7501faaf983df42241",
       "num_killed_mutants": 49,
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_seeded_faults": 41
     },
     "schedule": {
       "name": "Schedule (Siemens Benchmark Suite)",
@@ -199,11 +191,12 @@
       ],
       "num_mutants": 83,
       "num_pairs": 6033,
-      "num_real_defects": 9,
+      "num_real_defects": 0,
       "description": "Siemens Schedule priority queue process scheduler benchmark with exact execution traces and SIR fault seeds",
       "md5": "0c48004ee33e6b4ab308176b20b66971",
       "availability": "v1-preview",
-      "num_killed_mutants": 49
+      "num_killed_mutants": 49,
+      "num_seeded_faults": 9
     },
     "print_tokens": {
       "name": "Print Tokens (Siemens Suite)",
@@ -218,13 +211,14 @@
       ],
       "num_mutants": 158,
       "num_pairs": 6673,
-      "num_real_defects": 7,
+      "num_real_defects": 0,
       "description": "Lexical analyzer tokenizer from Siemens benchmark suite",
       "availability": "v1-preview",
       "md5": "e893788a81f2f85bc401af6d446c2611",
       "sha256": "eda639a9e9cc6164d3b0c08359fbd6e60dbf6525768f8030151bb6ffd777d7cc",
       "size_bytes": 5247456,
-      "num_killed_mutants": 72
+      "num_killed_mutants": 72,
+      "num_seeded_faults": 7
     },
     "f-suitesparse-002": {
       "name": "SuiteSparse CHOLMOD (F-SUITESPARSE-002)",
@@ -233,8 +227,6 @@
       "language": "C / Fortran",
       "project": "SuiteSparse CHOLMOD",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "F-SUITESPARSE-002",
       "meta_pattern": "m_mono",
@@ -250,7 +242,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-pocketfft-001": {
       "name": "PocketFFT (mreineck/pocketfft) (B-POCKETFFT-001)",
@@ -259,8 +251,6 @@
       "language": "C++",
       "project": "PocketFFT (mreineck/pocketfft)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "B-POCKETFFT-001",
       "meta_pattern": "m_conv",
@@ -277,7 +267,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-pocketfft-002": {
       "name": "PocketFFT (mreineck/pocketfft) (B-POCKETFFT-002)",
@@ -286,8 +276,6 @@
       "language": "C++",
       "project": "PocketFFT (mreineck/pocketfft)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "B-POCKETFFT-002",
       "meta_pattern": "m_mono",
@@ -303,7 +291,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-pocketfft-004": {
       "name": "NumPy (numpy.fft, pocketfft-derived real-transform C code) (B-POCKETFFT-004)",
@@ -312,8 +300,6 @@
       "language": "C++",
       "project": "NumPy (numpy.fft, pocketfft-derived real-transform C code)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "B-POCKETFFT-004",
       "meta_pattern": "m_rev",
@@ -331,7 +317,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-openblas-001": {
       "name": "OpenMathLib/OpenBLAS (A-OPENBLAS-001)",
@@ -340,8 +326,6 @@
       "language": "C / Fortran",
       "project": "OpenMathLib/OpenBLAS",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-OPENBLAS-001",
       "meta_pattern": "m_adj",
@@ -358,7 +342,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-blis-001": {
       "name": "flame/blis (A-BLIS-001)",
@@ -367,8 +351,6 @@
       "language": "C / Fortran",
       "project": "flame/blis",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-BLIS-001",
       "meta_pattern": "m_inv",
@@ -385,7 +367,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-blis-002": {
       "name": "flame/blis (A-BLIS-002)",
@@ -394,8 +376,6 @@
       "language": "C / Fortran",
       "project": "flame/blis",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-BLIS-002",
       "meta_pattern": "m_inv",
@@ -413,7 +393,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-001": {
       "name": "petsc/petsc (E-PETSC-001)",
@@ -422,8 +402,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-001",
       "meta_pattern": "m_conv",
@@ -441,7 +419,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-lapack-001": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-001)",
@@ -450,8 +428,6 @@
       "language": "C / Fortran",
       "project": "Reference-LAPACK/lapack",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-LAPACK-001",
       "meta_pattern": "m_mono",
@@ -468,7 +444,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-lapack-002": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-002)",
@@ -477,8 +453,6 @@
       "language": "C / Fortran",
       "project": "Reference-LAPACK/lapack",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-LAPACK-002",
       "meta_pattern": "m_adj",
@@ -495,7 +469,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-magma-002": {
       "name": "MAGMA (icl-utk-edu/magma, mirrored from bitbucket.org/icl/magma) (A-MAGMA-002)",
@@ -504,8 +478,6 @@
       "language": "C / Fortran",
       "project": "MAGMA (icl-utk-edu/magma, mirrored from bitbucket.org/icl/magma)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-MAGMA-002",
       "meta_pattern": "m_conv",
@@ -524,7 +496,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-001": {
       "name": "LLNL/sundials (E-SUNDIALS-001)",
@@ -533,8 +505,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-001",
       "meta_pattern": "m_mono",
@@ -552,7 +522,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-002": {
       "name": "LLNL/sundials (E-SUNDIALS-002)",
@@ -561,8 +531,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-002",
       "meta_pattern": "m_conv",
@@ -579,7 +547,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-003": {
       "name": "LLNL/sundials (E-SUNDIALS-003)",
@@ -588,8 +556,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-003",
       "meta_pattern": "m_conv",
@@ -606,7 +572,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-004": {
       "name": "LLNL/sundials (E-SUNDIALS-004)",
@@ -615,8 +581,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-004",
       "meta_pattern": "m_rev",
@@ -632,7 +596,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "f-graphblas-001": {
       "name": "GraphBLAS (DrTimothyAldenDavis/GraphBLAS, SuiteSparse:GraphBLAS core) (F-GRAPHBLAS-001)",
@@ -641,8 +605,6 @@
       "language": "C / Fortran",
       "project": "GraphBLAS (DrTimothyAldenDavis/GraphBLAS, SuiteSparse:GraphBLAS core)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "F-GRAPHBLAS-001",
       "meta_pattern": "m_inv",
@@ -658,7 +620,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "d-freia-001": {
       "name": "vislearn/FrEIA (D-FREIA-001)",
@@ -667,8 +629,6 @@
       "language": "Python / C++",
       "project": "vislearn/FrEIA",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "D-FREIA-001",
       "meta_pattern": "m_rev",
@@ -687,7 +647,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-005": {
       "name": "LLNL/sundials (E-SUNDIALS-005)",
@@ -696,8 +656,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-005",
       "meta_pattern": "m_conv",
@@ -715,7 +673,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-006": {
       "name": "LLNL/sundials (E-SUNDIALS-006)",
@@ -724,8 +682,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-006",
       "meta_pattern": "m_conv",
@@ -742,7 +698,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-007": {
       "name": "LLNL/sundials (E-SUNDIALS-007)",
@@ -751,8 +707,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-007",
       "meta_pattern": "m_conv",
@@ -769,7 +723,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-008": {
       "name": "LLNL/sundials (E-SUNDIALS-008)",
@@ -778,8 +732,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-008",
       "meta_pattern": "m_conv",
@@ -797,7 +749,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-lapack-004": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-004)",
@@ -806,8 +758,6 @@
       "language": "C / Fortran",
       "project": "Reference-LAPACK/lapack",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "A-LAPACK-004",
       "meta_pattern": "m_mono",
@@ -823,7 +773,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-trilinos-001": {
       "name": "trilinos/Trilinos (E-TRILINOS-001)",
@@ -832,8 +782,6 @@
       "language": "C++",
       "project": "trilinos/Trilinos",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-TRILINOS-001",
       "meta_pattern": "m_conv",
@@ -849,7 +797,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-sundials-010": {
       "name": "LLNL/sundials (E-SUNDIALS-010)",
@@ -858,8 +806,6 @@
       "language": "C++",
       "project": "LLNL/sundials",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-SUNDIALS-010",
       "meta_pattern": "m_conv",
@@ -879,7 +825,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-scipy-002": {
       "name": "scipy/scipy (scipy.stats) (C-SCIPY-002)",
@@ -888,8 +834,6 @@
       "language": "Python / C++",
       "project": "scipy/scipy (scipy.stats)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-SCIPY-002",
       "meta_pattern": "m_conv",
@@ -905,7 +849,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-boostmath-001": {
       "name": "boostorg/math (Boost.Math statistical distributions) (C-BOOSTMATH-001)",
@@ -914,8 +858,6 @@
       "language": "C++",
       "project": "boostorg/math (Boost.Math statistical distributions)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-BOOSTMATH-001",
       "meta_pattern": "m_mono",
@@ -932,7 +874,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-scipy-003": {
       "name": "scipy/scipy (scipy.stats) (C-SCIPY-003)",
@@ -941,8 +883,6 @@
       "language": "Python / C++",
       "project": "scipy/scipy (scipy.stats)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-SCIPY-003",
       "meta_pattern": "m_mono",
@@ -958,7 +898,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-datainterpolations-001": {
       "name": "SciML/DataInterpolations.jl (C-DATAINTERPOLATIONS-001)",
@@ -967,8 +907,6 @@
       "language": "Julia",
       "project": "SciML/DataInterpolations.jl",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-DATAINTERPOLATIONS-001",
       "meta_pattern": "m_mono",
@@ -986,7 +924,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": true,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-castro-001": {
       "name": "AMReX-Astro/Castro (C-CASTRO-001)",
@@ -995,8 +933,6 @@
       "language": "C++",
       "project": "AMReX-Astro/Castro",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-CASTRO-001",
       "meta_pattern": "m_conv",
@@ -1012,7 +948,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "f-scipy-001": {
       "name": "scipy/scipy (scipy.sparse) (F-SCIPY-001)",
@@ -1021,8 +957,6 @@
       "language": "Python / C++",
       "project": "scipy/scipy (scipy.sparse)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "F-SCIPY-001",
       "meta_pattern": "m_inv",
@@ -1039,7 +973,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "f-eigen-001": {
       "name": "libeigen/eigen (SparseCore) (F-EIGEN-001)",
@@ -1048,8 +982,6 @@
       "language": "C++",
       "project": "libeigen/eigen (SparseCore)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "F-EIGEN-001",
       "meta_pattern": "m_conv",
@@ -1065,7 +997,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-lammps-001": {
       "name": "LAMMPS (C-LAMMPS-001)",
@@ -1074,8 +1006,6 @@
       "language": "C++",
       "project": "LAMMPS",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "C-LAMMPS-001",
       "meta_pattern": "m_rev",
@@ -1093,7 +1023,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-ordinarydiffeq-001": {
       "name": "SciML/OrdinaryDiffEq.jl (E-ORDINARYDIFFEQ-001)",
@@ -1102,8 +1032,6 @@
       "language": "Julia",
       "project": "SciML/OrdinaryDiffEq.jl",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-ORDINARYDIFFEQ-001",
       "meta_pattern": "m_rev",
@@ -1121,7 +1049,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-ordinarydiffeq-002": {
       "name": "SciML/OrdinaryDiffEq.jl (E-ORDINARYDIFFEQ-002)",
@@ -1130,8 +1058,6 @@
       "language": "Julia",
       "project": "SciML/OrdinaryDiffEq.jl",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 35,
       "num_real_defects": 1,
       "real_defect_id": "E-ORDINARYDIFFEQ-002",
       "meta_pattern": "m_rev",
@@ -1150,7 +1076,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-fftw-001": {
       "name": "FFTW (B-FFTW-001)",
@@ -1159,8 +1085,6 @@
       "language": "C / Fortran",
       "project": "FFTW",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "B-FFTW-001",
       "meta_pattern": "m_rev",
@@ -1175,7 +1099,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-fftw-002": {
       "name": "FFTW (B-FFTW-002)",
@@ -1184,8 +1108,6 @@
       "language": "C / Fortran",
       "project": "FFTW",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "B-FFTW-002",
       "meta_pattern": "m_rev",
@@ -1200,7 +1122,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-fftw-004": {
       "name": "FFTW (B-FFTW-004)",
@@ -1209,8 +1131,6 @@
       "language": "C / Fortran",
       "project": "FFTW",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "B-FFTW-004",
       "meta_pattern": "m_conv",
@@ -1225,7 +1145,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "b-fftw-005": {
       "name": "FFTW (B-FFTW-005)",
@@ -1234,8 +1154,6 @@
       "language": "C / Fortran",
       "project": "FFTW",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "B-FFTW-005",
       "meta_pattern": "m_mono",
@@ -1250,7 +1168,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-cupy-002": {
       "name": "cupy/cupy (A-CUPY-002)",
@@ -1259,8 +1177,6 @@
       "language": "Python / C++",
       "project": "cupy/cupy",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "A-CUPY-002",
       "meta_pattern": "m_conv",
@@ -1279,7 +1195,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-002": {
       "name": "petsc/petsc (E-PETSC-002)",
@@ -1288,8 +1204,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-002",
       "meta_pattern": "m_conv",
@@ -1306,7 +1220,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-003": {
       "name": "petsc/petsc (E-PETSC-003)",
@@ -1315,8 +1229,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-003",
       "meta_pattern": "m_conv",
@@ -1332,7 +1244,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-005": {
       "name": "petsc/petsc (E-PETSC-005)",
@@ -1341,8 +1253,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-005",
       "meta_pattern": "m_conv",
@@ -1357,7 +1267,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-lapack-003": {
       "name": "Reference-LAPACK/lapack (A-LAPACK-003)",
@@ -1366,8 +1276,6 @@
       "language": "C / Fortran",
       "project": "Reference-LAPACK/lapack",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "A-LAPACK-003",
       "meta_pattern": "m_conv",
@@ -1383,7 +1291,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-deepxde-001": {
       "name": "deepxde (C-DEEPXDE-001)",
@@ -1392,8 +1300,6 @@
       "language": "Python / C++",
       "project": "deepxde",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "C-DEEPXDE-001",
       "meta_pattern": "m_conv",
@@ -1409,7 +1315,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-deepxde-002": {
       "name": "deepxde (C-DEEPXDE-002)",
@@ -1418,8 +1324,6 @@
       "language": "Python / C++",
       "project": "deepxde",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "C-DEEPXDE-002",
       "meta_pattern": "m_conv",
@@ -1435,7 +1339,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "c-deepxde-003": {
       "name": "deepxde (C-DEEPXDE-003)",
@@ -1444,8 +1348,6 @@
       "language": "Python / C++",
       "project": "deepxde",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "C-DEEPXDE-003",
       "meta_pattern": "m_conv",
@@ -1462,7 +1364,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-006": {
       "name": "petsc/petsc (E-PETSC-006)",
@@ -1471,8 +1373,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-006",
       "meta_pattern": "m_conv",
@@ -1489,7 +1389,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "e-petsc-007": {
       "name": "petsc/petsc (E-PETSC-007)",
@@ -1498,8 +1398,6 @@
       "language": "C / Fortran",
       "project": "petsc/petsc",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "E-PETSC-007",
       "meta_pattern": "m_conv",
@@ -1515,7 +1413,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "a-lapack-005": {
       "name": "Reference-LAPACK/lapack (LAPACKE C interface) (A-LAPACK-005)",
@@ -1524,8 +1422,6 @@
       "language": "C / Fortran",
       "project": "Reference-LAPACK/lapack (LAPACKE C interface)",
       "benchmark_suite": "Defect4MR",
-      "loc": 45000,
-      "num_mutants": 0,
       "num_real_defects": 1,
       "real_defect_id": "A-LAPACK-005",
       "meta_pattern": "m_conv",
@@ -1540,7 +1436,7 @@
       },
       "cdiff_sensitive": true,
       "cbranch_sensitive": false,
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     },
     "replace": {
       "name": "Replace (Siemens Benchmark Suite)",
@@ -1564,7 +1460,8 @@
       "description": "Siemens Replace regular expression pattern matching and substitution benchmark with exact execution traces and SIR fault seeds",
       "md5": "a902c3ed51afd9f71227e3b64dd2f5f8",
       "num_killed_mutants": 121,
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_seeded_faults": 32
     },
     "schedule2": {
       "name": "Schedule2 (Siemens Benchmark Suite)",
@@ -1585,11 +1482,12 @@
       ],
       "num_mutants": 124,
       "num_pairs": 6176,
-      "num_real_defects": 10,
+      "num_real_defects": 0,
       "description": "Siemens Schedule2 multi-priority process scheduler benchmark with exact execution traces and SIR fault seeds",
       "md5": "337737d49094d234786b2237e348462d",
       "availability": "v1-preview",
-      "num_killed_mutants": 42
+      "num_killed_mutants": 42,
+      "num_seeded_faults": 10
     },
     "print_tokens2": {
       "name": "Print_Tokens2 (Siemens Benchmark Suite)",
@@ -1610,11 +1508,12 @@
       ],
       "num_mutants": 157,
       "num_pairs": 6651,
-      "num_real_defects": 10,
+      "num_real_defects": 0,
       "description": "Siemens Print_Tokens2 lexical analyzer benchmark with exact execution traces and SIR fault seeds",
       "md5": "413060584b1433d375ddd9bb42163049",
       "availability": "v1-preview",
-      "num_killed_mutants": 64
+      "num_killed_mutants": 64,
+      "num_seeded_faults": 10
     },
     "totinfo": {
       "name": "Totinfo (Siemens Benchmark Suite)",
@@ -1638,14 +1537,14 @@
       "description": "Siemens Totinfo contingency table information statistic calculator benchmark with exact execution traces and SIR fault seeds",
       "md5": "58d3348e5501e936f7eb34e9eb459564",
       "num_killed_mutants": 89,
-      "availability": "v1-preview"
+      "availability": "v1-preview",
+      "num_seeded_faults": 23
     },
     "postgres": {
       "name": "PostgreSQL Relational Database Management System",
       "tier": "large",
       "domain": "dbms",
       "language": "c",
-      "loc": 1250000,
       "tarball": "postgres.tar.gz",
       "mr_types": [
         "distinct",
@@ -1653,14 +1552,11 @@
         "tlp_having",
         "tlp_where"
       ],
-      "num_mutants": 2000,
-      "num_pairs": 6000,
-      "num_real_defects": 5,
       "description": "Enterprise Object-Relational Database System with 6,000 real Gcov traced metamorphic query pairs, 2,000 mutants, and 5 verified bug fixes",
       "size_bytes": 55778619,
       "sha256": "4bccb2bffcd1ddb62ac4ae377a3b27d429025f46981415aefa7d231b3586392c",
       "md5": "9881829507c82fbab7a715289a8cea4e",
-      "availability": "not_in_v1_preview"
+      "availability": "planned"
     }
   },
   "defect4mr_metadata": {
@@ -1680,5 +1576,5 @@
     "size_bytes": 248832
   },
   "release": "v1-preview",
-  "zenodo_state": "unsubmitted draft (restricted); the record does not resolve publicly until published"
+  "zenodo_state": "published 2026-12-09 (v1.0, CC-BY-4.0, doi:10.5281/zenodo.24424157)"
 }
