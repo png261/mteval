@@ -1,0 +1,57 @@
+% Cover page (outer and inner cover, as in the template).
+\newcommand{\coverpage}{%
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay,remember picture]
+\draw [line width=3pt]
+    ($ (current page.north west) + (3.0cm,-2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.0cm,2.5cm) $);
+\draw [line width=0.5pt]
+    ($ (current page.north west) + (3.1cm,-2.1cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.1cm,2.6cm) $);
+\end{tikzpicture}
+\begin{center}
+\vspace{-12pt} HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY \\
+\textbf{\fontsize{14pt}{0pt}\selectfont SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY}
+\vspace{0.6cm}
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=0.13\textwidth]{Figures/logoBK.png}
+ \end{figure}
+\vspace{0.4cm}
+\textbf{\fontsize{25pt}{0pt}\selectfont TERM PAPER}\\[10pt]
+{\fontsize{14pt}{0pt}\selectfont IT5440 -- Principles and Techniques of Program Analysis}
+\vspace{0.8cm}
+\end{center}
+\begin{center}
+    \textbf{\fontsize{20pt}{24pt}\selectfont MTEval: A Benchmark for Evaluating\\ Metamorphic Testing Adequacy Criteria}
+\vspace{7pt}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l}
+    \textbf{NGUYỄN HỮU PHƯƠNG (Leader)} & 20262224M \\
+    \textbf{NGUYỄN ĐỨC HUY} & 20252582M \\
+    \textbf{VŨ THỊ HẠNH TRANG} & 20262095M \\
+    \textbf{DƯƠNG MINH ĐỨC} & 20262087M \\
+    \textbf{NGUYỄN KHÁNH CHI} & 20262089M \\
+    \textbf{NGUYỄN NHO QUỐC VIỆT} & 20262096M \\
+    \textbf{NGUYỄN ĐÌNH QUANG ANH} & 20262437M \\
+    \multicolumn{2}{c}{}\\
+    \multicolumn{2}{c}{\textbf{Group: KHMT-05 \quad Topic: KH-01}}\\
+    \end{tabular}
+\end{table}
+\vspace{0.5cm}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l}
+\fontsize{14pt}{0pt}\selectfont Supervisor: & \fontsize{14pt}{0pt}\selectfont Assoc.\ Prof.\ Huỳnh Quyết Thắng \hspace{0.5cm} \rule{3cm}{0.1mm}\\
+\end{tabular}
+\end{table}
+\vspace{0.8cm}
+ \fontsize{14pt}{0pt}\selectfont Hanoi, \TODO{dd}/12/2026
+\end{center}
+\cleardoublepage
+}
+\coverpage
+\coverpage

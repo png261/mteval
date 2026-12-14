@@ -27,14 +27,18 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 |:---|:---|
 | [`references/`](references/) | **Reference** – PDFs of the papers the team collected, studied and used. |
 | [`code/`](code/) | **Code** – Source code the team implemented (the `mteval` package, experiments, tests, docs). |
-| [`paper/`](paper/) | **Paper** – The term-paper report and the material needed to grow it into a full paper. |
+| [`paper/`](paper/) | **Paper** – The research paper in several formats (e.g. IEEE, Vietnamese and English). |
+| [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template). |
+| [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
 | [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
 
 ```
 mteval/
 ├── references/      # Reference: PDFs of papers (Author_Venue_Year)
 ├── code/            # Code: mteval package, experiments, tests, docs
-├── paper/           # Paper: report and paper drafts
+├── paper/           # Paper: the paper in several formats
+├── report/          # Report: full term-paper report (course guide)
+├── slide/           # Slide: final presentation source (course guide)
 ├── presentations/   # Presentation: weekly slides (PDF)
 ├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
