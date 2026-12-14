@@ -3,7 +3,7 @@ name: paper
 # Builds every paper format (content in paper/content) with pdfLaTeX (the engine arXiv uses), in two variants:
 #   main.pdf        drafting version with the outline notes and TODOs
 #   main-final.pdf  submission version (\shownotesfalse); its page count is reported in the job summary
-# build-en builds paper/ieee-en, build-acm paper/acm-en; all read their text from paper/content.
+# build-en builds paper/ieee-en, build-acm paper/acm-en, build-formats lncs-en/elsevier-en/arxiv-en; all read their text from paper/content.
 on:
   push:
     branches: [main]
@@ -82,6 +82,30 @@ jobs:
         with:
           name: paper-pdf-acm
           path: paper/acm-en/main.pdf
+
+  # Other English formats: Springer LNCS, Elsevier, arXiv one-column (all read paper/content/en).
+  build-formats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build LNCS, Elsevier and arXiv versions with pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            paper/lncs-en/main.tex
+            paper/elsevier-en/main.tex
+            paper/arxiv-en/main.tex
+          work_in_root_file_dir: true
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf-formats
+          path: |
+            paper/lncs-en/main.pdf
+            paper/elsevier-en/main.pdf
+            paper/arxiv-en/main.pdf
 
   # Full term-paper report (report/).
   build-report:

@@ -1,6 +1,6 @@
 # MTEval — paper content (English)
 
-English version of the Vietnamese content in [`../vi`](../vi): same structure and the same file names. Used by `../../ieee-en` and `../../acm-en`.
+English version of the Vietnamese content in [`../vi`](../vi): same structure and the same file names. Used by every English format (`../../ieee-en`, `../../acm-en`, `../../lncs-en`, `../../elsevier-en`, `../../arxiv-en`).
 
 ## Rules
 

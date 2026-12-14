@@ -1,6 +1,6 @@
 # MTEval — paper content (shared by every format)
 
-The text, tables, figures and bibliography of the paper, written once and used by every format in `../ieee-vi`, `../ieee-en`, `../acm-en`.
+The text, tables, figures and bibliography of the paper, written once and used by every format folder in `../` (`ieee-vi`, `ieee-en`, `acm-en`, `lncs-en`, `elsevier-en`, `arxiv-en`).
 Short paper (≈4 pages in IEEEtran), modelled on RCAEval (Pham et al., WWW'25 Companion, arXiv:2412.17015) and following `paper_outline.pdf`.
 
 - `vi/` is the **source of truth**. After changing a number or a claim there, make the same change in the file with the same path in `en/` (see [en/README.md](en/README.md)).
