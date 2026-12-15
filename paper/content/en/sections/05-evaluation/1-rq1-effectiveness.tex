@@ -1,6 +1,6 @@
 % 05-evaluation / 1-rq1-effectiveness — RQ1
 % Data: results/SUMMARY.md §5 (Table IV, partial τ), §8 (ground truth) — 11 packages;
-%       cross-check: tables/tv2-numbers.tex (TV2, Table V)
+%       cross-check: tables/tv2-numbers.tex (TV2, Table V); data: code/experiments/tv2_v5/results (check: python experiments/tv2_v5/check_tables.py)
 \subsection{RQ1: Effectiveness at a Fixed Test Suite Size}
 \label{sec:rq1}
 Table~\ref{tab:rq1} and Fig.~\ref{fig:pooled} show that the differential measures rank first when pooled across the 11 packages: mc\_hit reaches $\tau_b = 0.16$ [0.08; 0.24], MC$_{branch}$ and MC$_{line}$ 0.15, whereas \covbranch{} reaches 0.10, k-MR 0.08 (with $k = 1$; 0.02 with $k = 2$ on the 8 packages where it can be computed), \covline{} 0.07 and the random baseline $-0.02$.
