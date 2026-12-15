@@ -1,10 +1,47 @@
 % Section 5.2 of chapter 5.
+% Differential and execution-distance families: Nguyễn Đình Quang Anh (TV2); source code/mteval/metrics/{metamorphic,differential,distance}/,
+% definitions checked by code/experiments/verify_tv2_implementations.py (44/44 checks) and against the MC artifact (diff_cov()).
+% The other families (traditional coverage, k-MR, MR-aware MTcoverage, input diversity) are owned by other members.
 \subsection{Compared measures}
 \label{sec:framework-compared-measures}
-\owner{\TODO{name}}
+\owner{Nguyễn Đình Quang Anh (TV2): differential and execution-distance families; \TODO{name}: other families}
 \begin{tomtat}
 \begin{itemize}
   \item Seven measures in five families.
 \end{itemize}
 \end{tomtat}
-\TODO{write}
+Every measure maps a test suite $S$ of $k$ test pairs to one number.
+For a pair $p=(t_a,t_b)$, let $A_p$ and $B_p$ be the sets of code elements (lines, branches or functions) executed by the source side and by the follow-up side, and let $\mathcal{L}$ be all elements of the program, including those no pair executes.
+
+\subsubsection{Differential measures}
+Metamorphic Coverage (MC)~\cite{ba2026mc} counts the elements that one side of a pair executes and the other does not, united over the suite:
+\begin{equation}
+  \mathrm{MC}(S)=\frac{\bigl|\bigcup_{p\in S}(A_p\,\triangle\,B_p)\bigr|}{|\mathcal{L}|}.
+  \label{eq:mc-report}
+\end{equation}
+The idea is that a fault can only make the two outputs disagree if the two executions differ near it; code that both sides run in the same way cannot reveal a fault through the MR (``common-path blindness'').
+The paper of Ba et al.\ evaluates MC on lines, branches and functions, so all three are registered (\texttt{MC\_line}, \texttt{MC\_branch}, \texttt{MC\_func}).
+The implementation follows the authors' artifact (\texttt{diff\_cov()}), including its denominator: elements never executed by any pair are counted, so the value is a share of the whole program and stays small on large systems (1--2\% on SQLite).
+The older registry entry \texttt{C\_diff} computes the same quantity and is left out of the comparison.
+The variant \texttt{mc\_hit} (execution-count MC) is owned by another member and is described with the main results.
+
+Five further differential variants were defined by our group and are kept in the registry for completeness; they are \emph{not} reported in the paper's tables, because they have no original paper to check them against:
+\texttt{MC\_perMR} (MC computed within each MR of the suite and averaged), \texttt{MC\_pairmean} (mean over pairs of $|A_p\triangle B_p|/|\mathcal{L}|$, which does not grow with $k$), \texttt{C\_pair} $=|\bigcup_p(A_p\cap B_p)|/|\mathcal{L}|$ (code both sides run), \texttt{C\_sub} $=\tfrac12(\mathrm{MC}+\texttt{C\_pair})$, and \texttt{C\_diff\_entropy}, which multiplies MC by $0.6+0.4\,H/\log_2|\mathcal{L}|$ with $H$ the entropy of the execution counts; the constants 0.6 and 0.4 are hand-picked.
+
+\subsubsection{Execution-distance measures}
+Cao et al.~\cite{cao2013correlation} relate the effectiveness of an MR to how differently its source and follow-up executions behave.
+With $x_i$ and $x'_i$ the execution counts of element $i$ on the two sides, they define three distances,
+\begin{equation}
+  \mathrm{CMD}=\sum_i\bigl|\mathbb{1}[x_i>0]-\mathbb{1}[x'_i>0]\bigr|,\quad
+  \mathrm{FMD}=\sum_i|x_i-x'_i|,\quad
+  \mathrm{FHD}=\sum_i\mathbb{1}[x_i\neq x'_i],
+  \label{eq:cao}
+\end{equation}
+each on statements (prefix S) or branches (prefix B): SCMD, BCMD, SFMD, BFMD, SFHD and BFHD.
+The formulas were checked against the accepted manuscript of the original paper.
+Cao et al.\ average the distance over the pairs of one MR; here the average is taken over the pairs of a suite, so the measures are an adaptation from MR level to suite level.
+The frequency distances need raw execution counts; the data packages store them (\texttt{line\_counts}, \texttt{branch\_counts}), and without them BFMD and BFHD would collapse to BCMD.
+Three normalised variants in $[0,1]$ were defined by our group (\texttt{ED\_jaccard}, \texttt{ED\_cosine}, \texttt{ED\_weighted}) and, like the variants above, are not reported in the paper; \texttt{ED\_edit} needs execution traces, which the packages do not contain.
+
+\subsubsection{Other families}
+\TODO{write: traditional coverage (\covline, branch coverage), k-MR, MR-aware MTcoverage, input diversity (TSDm, text diversity)}

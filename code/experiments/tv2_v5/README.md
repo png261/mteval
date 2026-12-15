@@ -9,6 +9,9 @@ git-ignored, so the results of the runs of 08–09/12/2026 are copied here.
 ```bash
 cd code
 python experiments/tv2_v5/check_tables.py     # recomputes Table V, MDE, pooled OR and Table VIII from the per-system CSV files
+python experiments/make_tv2_paper_assets.py --inp experiments/tv2_v5/results --paper /tmp/vi --paper-en /tmp/en
+                                               # (create /tmp/{vi,en}/tables and /tmp/vi/figures first) writes the paper's TV2 tables and
+                                               # \tv... numbers from the committed results; they are identical to paper/content/*/tables
 ```
 
 ## Reproduce from the data packages

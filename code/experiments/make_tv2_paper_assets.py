@@ -64,8 +64,10 @@ def num(x, d=2, sign=False):
 
 
 def to_en(tex):
-    """Vietnamese decimal comma -> point, only between digits (as the README of arxiv-short-en asks)."""
-    return re.sub(r"([0-9]),([0-9])", r"\1.\2", tex)
+    """Vietnamese number format -> English: decimal comma -> point and thousands point -> comma (only between digits)."""
+    tex = re.sub(r"(?<![0-9.,])[0-9]{1,3}(?:\.[0-9]{3})+(?![0-9])", lambda m: m.group(0).replace(".", "\x00"), tex)  # thousands: 6.112
+    tex = re.sub(r"([0-9]),([0-9])", r"\1.\2", tex)
+    return tex.replace("\x00", ",")
 
 
 def pct(x, d=0):
@@ -78,7 +80,14 @@ def build(inp: Path, paper: Path, paper_en=None):
     reg, regd = pd.read_csv(T / "RQ2_regression.csv"), pd.read_csv(T / "RQ2_regression_design.csv")
     mhs, mhp = pd.read_csv(T / "RQ3_mh_subject.csv"), pd.read_csv(T / "RQ3_mh_pooled.csv").iloc[0]
     meta, P = pd.read_csv(inp / "meta.csv"), pd.read_csv(T / "W2_pooled_meta.csv")
-    suites = pd.read_csv(inp / "suites.csv.gz", usecols=["subject", "metric", "gt", "score"])
+    if (inp / "suites.csv.gz").exists():  # per-suite file of run_tv2_meta_eval.py (not committed); keep its summary next to the tables
+        suites = pd.read_csv(inp / "suites.csv.gz", usecols=["subject", "metric", "gt", "score"])
+        real = suites[~suites.metric.str.startswith("CTRL")]
+        base = suites[suites.metric == "MC_line"]
+        big = suites[suites.metric.isin(["BCMD", "SCMD", "SFMD", "SFHD", "BFMD", "BFHD"])]
+        pd.DataFrame([{"n_suites": len(real) // real.metric.nunique(), "n_ms_zero": int((base["gt"] == 0).sum()), "ms_max": float(base["gt"].max()),
+                       "count_metric_max": float(big.score.max())}]).to_csv(T / "suite_stats.csv", index=False)
+    ss = pd.read_csv(T / "suite_stats.csv").iloc[0]
     info = json.loads((inp / "run_info.json").read_text())
     mac = {}
     tables_en = {}
@@ -96,12 +105,10 @@ def build(inp: Path, paper: Path, paper_en=None):
     put("tvBootMH", "300")
     put("tvGTmin", "{:,}".format(min(v["n_gt_mutants"] for v in info["subjects"].values())).replace(",", "."))
     put("tvGTmax", "{:,}".format(max(v["n_gt_mutants"] for v in info["subjects"].values())).replace(",", "."))
-    base = suites[suites.metric == "MC_line"]
-    put("tvNsuites", "{:,}".format(len(suites[~suites.metric.str.startswith("CTRL")]) // suites[~suites.metric.str.startswith("CTRL")].metric.nunique()).replace(",", "."))
-    put("tvZeroMS", str(int((base["gt"] == 0).sum())))
-    put("tvMaxMS", num(base["gt"].max(), 3))
-    big = suites[suites.metric.isin(["BCMD", "SCMD", "SFMD", "SFHD", "BFMD", "BFHD"])]
-    put("tvCountMax", "{:,}".format(int(big.score.max())).replace(",", "."))
+    put("tvNsuites", "{:,}".format(int(ss.n_suites)).replace(",", "."))
+    put("tvZeroMS", str(int(ss.n_ms_zero)))
+    put("tvMaxMS", num(ss.ms_max, 3))
+    put("tvCountMax", "{:,}".format(int(ss.count_metric_max)).replace(",", "."))
     real_m = meta[~meta.metric.str.startswith("CTRL")]
     assert set(real_m.saturation_rate.dropna().round(6)) == {1.0} and set(real_m.false_security_rate.dropna().round(6)) == {0.0}
     put("tvSatCells", pct(real_m.saturation_rate.notna().mean()))
@@ -266,6 +273,27 @@ def build(inp: Path, paper: Path, paper_en=None):
         o_ = f"{cell(Wh, mm, 'oracle>noise', lambda v: num(100 * v, 0))}/{cell(Xh, mm, 'oracle>noise', lambda v: num(100 * v, 0))}"
         s_ = f"{cell(Wh, mm, 'seed_rel', lambda v: num(v, 2))}/{cell(Xh, mm, 'seed_rel', lambda v: num(v, 2))}"
         lines.append(f"    {label} & {d_} & {o_} & {s_} & {reco} \\\\")
+    RECO_EN = {"kendall_tau": "keep (main)", "concordance_ratio": "merge with $\\tau_b$", "auc_roc": "keep", "a12_median_split": "drop (same as AUC)",
+               "top10_precision": "needs $\\ge 10^3$ suites", "selection_regret": "drop (noisy)", "lift_per_mutant": "use instead of fault\\_revelation",
+               "false_alarm_rate": "redefine", "coeff_of_variation": "MR level only", "fault_revelation_lift": "degenerate ($=0$)",
+               "false_security_rate": "degenerate", "saturation_rate": "degenerate"}
+    lines_en = [to_en(ln.rsplit(" & ", 1)[0]) + " & " + RECO_EN[mm] + " \\\\" for ln, (mm, _, _) in zip(lines, rows)]
+    tables_en["table7-tv2-meta.tex"] = HEADER_EN.format(inp=inp) + r"""\begin{table}[t]
+  \centering
+  \caption{Check of the TV2 meta-metrics with three control measures (oracle, noise, inverted). Each cell: Within\,/\,Cross. ``Defined'': \% of cells with a value;
+           ``Oracle$>$noise'': \% of cells where the meta-metric rates the oracle above the noise; ``Reliability'': rank correlation between the two seeds.}
+  \label{tab:tv2-meta}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccll}
+    \toprule
+    Meta-metric & Defined (\%) & Oracle$>$noise (\%) & Reliability & Recommendation \\
+    \midrule
+""" + "\n".join(lines_en) + r"""
+    \bottomrule
+  \end{tabular}}
+\end{table}
+"""
     (paper / "tables/table7-tv2-meta.tex").write_text(HEADER.format(inp=inp) + r"""\begin{table}[t]
   \centering
   \caption{Kiểm tra các meta-metric của TV2 bằng ba cách đo đối chứng (oracle, nhiễu, đảo ngược). Mỗi ô: Within\,/\,Cross. ``Xác định'': \% ô có giá trị;
@@ -385,6 +413,59 @@ ROWS
 \end{table}
 """, encoding="utf8")
 
+    NAME_EN = {k: v for k, v in NAME.items()}
+    rows6_en = []
+    for s_ in SUBJ:
+        r = mhs[mhs.subject == s_].iloc[0]
+        if np.isnan(r["or"]):
+            rows6_en.append(f"    {NAME_EN[s_]} & {pct(r.share_pairs_identical_arms)} & -- & -- & undefined \\\\")
+        else:
+            kind = "$>1$" if r.boot_ci_lo > 1 else ("$<1$" if r.boot_ci_hi < 1 else "CI contains 1")
+            rows6_en.append(f"    {NAME_EN[s_]} & {pct(r.share_pairs_identical_arms)} & {num(100 * r.kill_rate_differential, 1)} / {num(100 * r.kill_rate_common, 1)} & "
+                            f"{num(r['or'], 2)} [{num(r.boot_ci_lo, 2)}; {num(r.boot_ci_hi, 2)}] & {kind} \\\\")
+    rows6_en += ["    \\midrule", f"    Pooled ({int(mhp.n_subjects)} systems) & & & {num(mhp['or'], 2)} [{num(mhp.ci_lo, 2)}; {num(mhp.ci_hi, 2)}] & CI contains 1 \\\\"]
+    tables_en["table6-tv2-mh.tex"] = HEADER_EN.format(inp=inp) + to_en(r"""\begin{table}[t]
+  \centering
+  \caption{Mantel--Haenszel odds ratio (OR) of a pair killing a mutant when the mutant's line is in the differential region (exactly one side runs it) versus the
+           common region (both sides). Strata: (mutant, MR). CI: bootstrap over mutants; last row: random effects. ``Identical'': \% of pairs whose two sides run the same lines.}
+  \label{tab:tv2-mh}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccl}
+    \toprule
+    System & Identical & Kill (\%): differential / common & OR [95\% CI] & OR \\
+    \midrule
+""" + "\n".join(rows6_en) + r"""
+    \bottomrule
+  \end{tabular}}
+\end{table}
+""")
+    SYS_M = ["MC_line", "MC_branch", "SFHD", "BFHD", "BCMD"]
+    rows9 = []
+    for s_ in SUBJ:
+        cells = []
+        for m_ in SYS_M:
+            r = dsub[(dsub.subject == s_) & (dsub.k == 100) & (dsub.design == "X") & (dsub.metric == m_)].iloc[0]
+            mark = "$^{\\blacktriangle}$" if r.ci_lo > 0 else ("$^{\\blacktriangledown}$" if r.ci_hi < 0 else "")
+            cells.append(num(r.dtau, 2, True) + mark)
+        rb = dsub[(dsub.subject == s_) & (dsub.k == 100) & (dsub.design == "X") & (dsub.metric == "MC_line")].iloc[0]
+        rows9.append(f"    {NAME_EN[s_]} & {num(rb.tau_base, 2)} & " + " & ".join(cells) + " \\\\")
+    tables_en["table9-tv2-delta-systems.tex"] = HEADER_EN.format(inp=inp) + to_en(r"""\begin{table}[t]
+  \centering
+  \caption{Per-system $\Delta\tau$ against \covline{} (Cross-MR, $k=100$; paired bootstrap, 1000 resamples). $^{\blacktriangle}$/$^{\blacktriangledown}$: 95\% CI above / below 0.
+           Second column: $\tau_b$ of \covline{} itself.}
+  \label{tab:tv2-delta-systems}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    System & $\tau_b(\covline)$ & """ + " & ".join("\\texttt{" + TEX_NAME[m_] + "}" for m_ in SYS_M) + r""" \\
+    \midrule
+""" + "\n".join(rows9) + r"""
+    \bottomrule
+  \end{tabular}
+\end{table}
+""")
+
     # ---------------------------------------------------------------- forest figure (TikZ, compiled to PDF like fig1)
     ys = list(range(len(SUBJ), -1, -1))
     pts = []
@@ -465,7 +546,8 @@ ROWS
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--inp", type=Path, default=Path("experiments/outputs/tv2_eval_v5"))
+    ap.add_argument("--inp", type=Path, default=Path("experiments/outputs/tv2_eval_v5") if Path("experiments/outputs/tv2_eval_v5").exists()
+                    else Path("experiments/tv2_v5/results"))
     ap.add_argument("--paper", type=Path, default=Path("../paper/content/vi"))
     ap.add_argument("--paper-en", type=Path, default=Path("../paper/content/en"))
     a = ap.parse_args()
