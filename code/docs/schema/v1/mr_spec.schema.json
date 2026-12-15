@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/mr_spec.schema.json",
+ "title": "mr_spec.json",
+ "description": "The metamorphic relations of one package.",
+ "type": "array",
+ "minItems": 1,
+ "items": {
+  "type": "object",
+  "required": [
+   "id"
+  ],
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   },
+   "description": {
+    "type": "string"
+   },
+   "relation": {
+    "type": "string"
+   },
+   "relation_args": {},
+   "checker": {
+    "type": "string"
+   }
+  }
+ }
+}

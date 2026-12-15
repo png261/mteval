@@ -1,0 +1,121 @@
+% beamerthemeHUST.sty — theme Đại học Bách khoa Hà Nội (HUST)
+% Trang bìa: theo "Beamer Theme HUST" (Nguyễn Đức Hùng, Overleaf, LPPL 1.3c).
+% Trang nội dung: dải đỏ + logo + viền vàng, footer 3 ô đỏ / xám / vàng.
+% Màu lấy từ logo chính thức: đỏ #CE1628, vàng #F3C108.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeHUST}[2026/11/18 HUST beamer theme]
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\definecolor{hustred}{HTML}{CE1628}
+\definecolor{hustreddark}{HTML}{A10F1F}
+\definecolor{hustgold}{HTML}{F3C108}
+\definecolor{hustpink}{HTML}{F0B9BE}
+\definecolor{hustink}{HTML}{0F2240}
+\definecolor{hustgray}{HTML}{475569}
+\definecolor{hustlight}{HTML}{F1F1F1}
+
+\newcommand{\HUSTlogo}{hust_logo.png}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{normal text}{fg=hustink,bg=white}
+\setbeamercolor{structure}{fg=hustred}
+
+% ---------- Header: dải đỏ + viền vàng + logo trên ô trắng ----------
+\newlength{\HUSTbarh}\setlength{\HUSTbarh}{30bp}
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (NW) at (current page.north west);
+    \fill[hustred] (NW) rectangle ($(current page.north east)+(0,-\HUSTbarh)$);
+    \fill[hustgold] ($(NW)+(0,-\HUSTbarh)$) rectangle ($(current page.north east)+(0,-\HUSTbarh-1.6bp)$);
+    \fill[hustreddark] ($(current page.north east)+(-6bp,0)$) rectangle ($(current page.north east)+(0,-\HUSTbarh)$);
+    \node[anchor=west,inner sep=0,text width=\paperwidth-30bp,align=flush left,text=white,
+          font=\bfseries\fontsize{12}{13.6}\selectfont]
+      at ($(NW)+(14bp,-0.5\HUSTbarh)$) {\strut\insertframetitle};
+  \end{tikzpicture}%
+}
+
+% ---------- Footer: 3 ô đỏ / xám / vàng ----------
+% Đổi chữ ở footer trong main.tex: \HUSTfootleft{...} (ô đỏ) và \HUSTfootcenter{...} (ô xám).
+\newcommand{\HUST@footleft}{Tên nhóm \textperiodcentered{} Tên đề tài}
+\newcommand{\HUST@footcenter}{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\newcommand{\HUSTfootleft}[1]{\renewcommand{\HUST@footleft}{#1}}
+\newcommand{\HUSTfootcenter}[1]{\renewcommand{\HUST@footcenter}{#1}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\fontsize{5.6}{6}\selectfont\bfseries%
+  \begin{beamercolorbox}[wd=.36\paperwidth,ht=10bp,dp=0bp,left]{footred}%
+    \vbox to 10bp{\vfil\hbox{\hspace*{10bp}\HUST@footleft}\vfil}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.52\paperwidth,ht=10bp,dp=0bp,center]{footgray}%
+    \vbox to 10bp{\vfil\hbox{\HUST@footcenter}\vfil}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.12\paperwidth,ht=10bp,dp=0bp,center]{footgold}%
+    \vbox to 10bp{\vfil\hbox{\insertframenumber{} / \inserttotalframenumber}\vfil}%
+  \end{beamercolorbox}}%
+}
+\setbeamercolor{footred}{fg=white,bg=hustred}
+\setbeamercolor{footgray}{fg=hustgray,bg=hustlight}
+\setbeamercolor{footgold}{fg=hustink,bg=hustgold}
+
+% ---------- Trang bìa (kiểu template Overleaf) ----------
+% Dùng: {\setbeamertemplate{background}{\HUSTtitlebg}\begin{frame}[plain]\HUSTtitledecor ...\end{frame}}
+\newcommand{\HUSTtitlebg}{\includegraphics[width=\paperwidth,height=\paperheight]{hust_bg.png}}
+\newcommand{\HUSTtitledecor}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-24.7bp)$)
+      {\includegraphics[width=118.4bp]{hust_logo_full.png}};
+    \node[anchor=base west,inner sep=0,text=hustpink,font=\bfseries\fontsize{10.9}{12}\selectfont]
+      at ($(current page.north west)+(17bp,-232bp)$) {ONE LOVE. ONE FUTURE};
+  \end{tikzpicture}}
+
+% =====================================================================
+%  Bộ quy chuẩn hình vẽ (dùng chung cho mọi slide nội dung)
+% =====================================================================
+\RequirePackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,fit}
+
+\definecolor{hink}{HTML}{1F2937}    % chữ chính
+\definecolor{hmuted}{HTML}{6B7280}  % chữ phụ, baseline, trung tính
+\definecolor{hline}{HTML}{CBD2DA}   % viền hộp
+\definecolor{hsoft}{HTML}{F3F4F6}   % nền nhạt ("code chung", thanh kết luận)
+\colorlet{hred}{hustred}
+\colorlet{htint}{hustred!8}         % nền nhạt đỏ ("vi sai", MC)
+
+% 3 cỡ chữ duy nhất
+\newcommand{\fB}{\fontsize{8}{9.8}\selectfont}             % chữ thường
+\newcommand{\fH}{\fontsize{7.5}{9}\selectfont\bfseries}     % nhãn đầu hộp
+\newcommand{\fN}{\fontsize{6.5}{8}\selectfont}              % trích dẫn, chú thích
+\newcommand{\fF}{\fontsize{9}{11}\selectfont}               % công thức nổi bật
+\newcommand{\fC}{\ttfamily\fontsize{7}{8.6}\selectfont}     % mã nguồn
+\newcommand{\tri}{{\color{hustred}$\blacktriangleright$}}
+\newcommand{\cite@}[1]{{\fN\color{hmuted}#1}}
+\newcommand{\cit}[1]{{\fN\color{hmuted}#1}}
+
+\tikzset{
+  D/.style={x=1bp,y=1bp},
+  card/.style={draw=hline,line width=0.5bp,rounded corners=2bp,fill=white},
+  box/.style={card,inner xsep=5bp,inner ysep=3.5bp,font=\fB,text=hink,align=flush center},
+  soft/.style={box,fill=hsoft},
+  hot/.style={box,fill=htint,draw=hustred!55},
+  chip/.style={fill=hustred,text=white,font=\fH,rounded corners=1.5bp,inner xsep=5bp,inner ysep=3bp,align=flush center},
+  chipink/.style={chip,fill=hink},
+  chipgray/.style={chip,fill=hmuted},
+  chipghost/.style={chip,fill=white,draw=hmuted,dashed,line width=0.6bp,text=hmuted},
+  arr/.style={-{Stealth[length=3.6bp,width=3.2bp]},line width=0.6bp,draw=hmuted},
+  lab/.style={font=\fN,text=hmuted,inner sep=1.5bp},
+  head/.style={font=\fH,text=hustred,inner sep=0},
+  takeaway/.style={fill=hsoft,draw=none,inner xsep=9bp,inner ysep=4.5bp,font=\fB,text=hink,align=flush left,
+    path picture={\fill[hustred] (path picture bounding box.south west) rectangle
+                  ([xshift=2.4bp]path picture bounding box.north west);}},
+}
+
+% Thân slide: vẽ trong slidebody, tự căn giữa vùng nội dung (không co giãn => cỡ chữ đồng nhất)
+\newsavebox{\HUSTbody}
+\newenvironment{slidebody}{\begin{lrbox}{\HUSTbody}}{\end{lrbox}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=center,inner sep=0] at ($(current page.north west)+(0.5\paperwidth,-138.5bp)$) {\usebox{\HUSTbody}};
+  \end{tikzpicture}}
+
+\endinput

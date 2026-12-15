@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Tables, number macros and the forest figure of the TV2 part of the arXiv short paper (paper/draft/arxiv-short/).
+Tables, number macros and the forest figure of the TV2 part of the arXiv short paper (shared content in paper/content/vi/).
 
 Every number in the TV2 text (sections/*/*-tv2-*.tex) is a macro defined in tables/tv2-numbers.tex, so the prose cannot drift away from the
 results. Inputs are the outputs of the TV2 evaluation (run_tv2_meta_eval.py, analyze_tv2_meta_eval.py, analyze_tv2_rq1_rq2.py, analyze_tv2_rq3_mh.py):
 
-    python experiments/make_tv2_paper_assets.py [--inp experiments/outputs/tv2_eval_v5] [--paper ../paper/draft/arxiv-short]
+    python experiments/make_tv2_paper_assets.py [--inp experiments/outputs/tv2_eval_v5] [--paper ../paper/content/vi]
 
 Writes in --paper:
     tables/tv2-numbers.tex      \\newcommand macros (\\tv<Metric><Design><K><Field>, see below)
@@ -13,7 +13,7 @@ Writes in --paper:
     tables/table6-tv2-mh.tex    Mantel-Haenszel odds ratio per subject
     tables/table7-tv2-meta.tex  audit of the TV2 meta-metrics
     tables/table8-tv2-moderators.tex  RQ3 meta-regression on system characteristics (analyze_tv2_followup.py)
-and, in --paper-en (the English paper), tables/table5-tv2-delta.tex, tables/table8-tv2-moderators.tex and tables/tv2-numbers.tex
+and, in --paper-en (the English content, paper/content/en), tables/table5-tv2-delta.tex, tables/table8-tv2-moderators.tex and tables/tv2-numbers.tex
 (decimal points instead of commas).
     figures/fig4-tv2-forest-src.tex (+ fig4-tv2-forest.pdf when pdflatex or tectonic is installed)
 Macro names: \\tv + metric alias + design (X Cross, W Within pooled, M within each MR) + k (Tf = 25, Hd = 100) + field
@@ -466,8 +466,8 @@ ROWS
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--inp", type=Path, default=Path("experiments/outputs/tv2_eval_v5"))
-    ap.add_argument("--paper", type=Path, default=Path("../paper/draft/arxiv-short"))
-    ap.add_argument("--paper-en", type=Path, default=Path("../paper/draft/arxiv-short-en"))
+    ap.add_argument("--paper", type=Path, default=Path("../paper/content/vi"))
+    ap.add_argument("--paper-en", type=Path, default=Path("../paper/content/en"))
     a = ap.parse_args()
     build(a.inp, a.paper, a.paper_en if a.paper_en.exists() else None)
 

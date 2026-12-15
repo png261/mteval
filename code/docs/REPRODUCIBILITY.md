@@ -1,261 +1,188 @@
-# MTEval Reproducibility Guide & Experimental Protocols
+# Reproducing MTEval
 
-[![Reproducibility](https://img.shields.io/badge/Artifact-100%25_Reproducible-brightgreen.svg)](REPRODUCIBILITY.md)
-[![Audit](https://img.shields.io/badge/Quality_Audit-14%2F14_Passed-gold.svg)](QUALITY_GATE.md)
-[![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellowgreen.svg)](../../LICENSE)
+How to check the released dataset and regenerate the results reported in the paper. Everything here runs from `code/`.
+Last checked: 13/12/2026 (commands run against the published tcas and tot_info packages).
 
-This document provides complete, step-by-step instructions to reproduce all empirical benchmarks, quality audits, mutation analysis, and adequacy evaluation results reported in the **MTEval** paper.
+There are four levels. Each one needs only the levels above it:
 
----
+| Level | What you reproduce | Needs | Time |
+|:--|:--|:--|:--|
+| 1. Framework | metrics and meta-metrics behave as documented | this repository | about 1 min |
+| 2. Dataset | the packages you downloaded are complete, consistent and unmodified | the Zenodo packages (2.2 GB) | minutes per package |
+| 3. Paper results | Table IV, Figure 2 and the other evaluation tables | level 2 data, a multi-core machine | about 15 min (tcas) to hours (all) |
+| 4. Dataset rebuild | a package rebuilt from the subject's source equals the published one | Docker | about 25 min (tcas) |
 
-## 📌 System Requirements
+## Fastest route: Docker
 
-| Specification | Minimum Requirement | Recommended (Tier-1 Large Benchmark) |
-|:---|:---|:---|
-| **Operating System** | macOS 12+ (Apple Silicon / Intel) or Linux (Ubuntu 20.04+) | Ubuntu 22.04 LTS (x86_64, 8+ cores) |
-| **Python** | Python 3.10, 3.11, or 3.12 | Python 3.11 |
-| **RAM** | 8 GB | 32 GB (for full SQLite $6,000 \times 6,000$ distance matrices) |
-| **Storage** | 2 GB free disk space | 15 GB free disk space (all 5 Large tarballs uncompressed) |
-| **Dependencies** | `numpy`, `scipy`, `pandas`, `tabulate` | `pytest`, `requests`, `tqdm` |
+Two images, both pinned (base image digest, package versions):
 
----
-
-## 🚀 Environment Setup
-
-### 1. Clone Repository & Setup Virtual Environment
+| Image | Dockerfile | For |
+|:--|:--|:--|
+| analysis | [`code/Dockerfile`](../Dockerfile) | levels 1-3: Python 3.12 and the exact package versions of the paper run |
+| factory | [`code/factory/release_v1/Dockerfile`](../factory/release_v1/Dockerfile) | level 4: gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2 (the build will not succeed with other versions) |
 
 ```bash
-# Clone the repository
+# from code/
+# levels 1-3, quick: CI checks; tcas and tot_info downloaded, validated, audited; tcas evaluation rerun and compared
+docker build -t mteval -f Dockerfile .
+docker run --rm -v mteval-data:/data mteval
+docker run --rm -v mteval-data:/data mteval tools/repro/reproduce_all.sh --full    # all 11 subjects (hours)
+
+# level 4: rebuild tcas from the SIR source and compare it cell by cell with the published package
+bash factory/release_v1/sir/rebuild_check.sh
+```
+
+Without Docker, `tools/repro/reproduce_all.sh [--quick|--full]` runs the same steps in your Python environment
+(`pip install -r tools/repro/requirements-frozen.txt` gives the paper's versions). Each step is described below.
+
+## 1. Framework
+
+Python 3.10, 3.11 or 3.12.
+
+```bash
 git clone https://github.com/mteval-bench/mteval.git
-cd mteval
+cd mteval/code
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
 
-# Create and activate Python virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Upgrade pip and install package in editable mode
-pip install --upgrade pip
-pip install -e .
-pip install pytest
+pytest -q                                              # 321 tests at the time of writing
+ruff check mteval tests tools experiments
+mypy
+python tools/docs/generate_registry_reference.py --check
 ```
 
-### 2. Verify Installation
+These are the same four steps CI runs (`.github/workflows/tests.yml`). The exact package versions of the paper run
+(`experiments/full_v1/results/pip_freeze.txt`) are pinned in `tools/repro/requirements-frozen.txt` (pip) and
+`tools/repro/environment.yml` (conda).
 
-Run the complete regression and unit test suite:
+## 2. Dataset
 
-```bash
-python3 -m unittest discover tests
-# Expected output:
-# Ran 8 tests in 0.15s
-# OK
-```
+### Download
 
-Or using `pytest`:
+The v1 release is Zenodo record 24424157 (DOI 10.5281/zenodo.24424157): 11 packages, one per subject.
+`MTEVAL_DATA_DIR` sets where packages are stored (default `~/.cache/mteval`); packages go to `$MTEVAL_DATA_DIR/subjects/<id>`.
 
 ```bash
-pytest tests/ -v
-```
-
----
-
-## 📦 Dataset Acquisition & Caching
-
-MTEval utilizes a decoupled architecture where lightweight code resides in Git, while large-scale datasets are stored as atomic tarballs (`.tar.gz`) cached in `~/.cache/mteval/subjects/`.
-
-### 1. Automatic Download from Catalog (Zenodo)
-
-To download and unpack subjects automatically:
-
-```bash
-# Download and unpack a specific Tier-1 subject (e.g. TVM or CVC4)
-mteval dataset download --subject tvm
-mteval dataset download --subject cvc4
-
-# Or download all subjects registered in the catalog
-mteval dataset download
-```
-
-### 2. Manual Installation from Packaged Tarballs
-
-If working from pre-built offline packages (e.g., in `dist/packages/`):
-
-```bash
-mkdir -p ~/.cache/mteval/subjects
-
-# Extract subject tarball into cache
-tar -xzf dist/packages/sqlite.tar.gz -C ~/.cache/mteval/subjects/
-tar -xzf dist/packages/duckdb.tar.gz -C ~/.cache/mteval/subjects/
-tar -xzf dist/packages/z3.tar.gz -C ~/.cache/mteval/subjects/
-tar -xzf dist/packages/cvc4.tar.gz -C ~/.cache/mteval/subjects/
-tar -xzf dist/packages/tvm.tar.gz -C ~/.cache/mteval/subjects/
-```
-
-### 3. Verify Local Dataset Inventory
-
-```bash
+export MTEVAL_DATA_DIR=$HOME/mteval-data
+for s in tcas totinfo replace schedule schedule2 print_tokens print_tokens2 grep sqlite duckdb z3; do
+  mteval dataset download "$s"
+done
 mteval dataset list
 ```
 
-Expected output:
-```
-================================================================================
-MTEval Local Cached Subjects
-================================================================================
-- sqlite   : 6000 pairs, 19328 mutants, 0 defects
-- duckdb   : 6000 pairs, 14328 mutants, 0 defects
-- replace  : 3007 pairs, 303 mutants, 0 defects
-- totinfo  : 1463 pairs, 221 mutants, 0 defects
-- tcas     : 4089 pairs, 87 mutants, 0 defects
-================================================================================
-```
+Download each subject by name as above. `--all` and `--tier` also try catalog entries that are not in the v1 release
+(marked "Planned" by `mteval dataset list`). The download checks each tarball's MD5 against the Zenodo record.
 
----
+| Package | Size | Package | Size |
+|:--|--:|:--|--:|
+| tcas | 0.8 MB | print_tokens2 | 6.0 MB |
+| totinfo | 1.4 MB | grep | 23 MB |
+| replace | 3.8 MB | sqlite | 761 MB |
+| schedule | 4.9 MB | duckdb | 754 MB |
+| schedule2 | 5.4 MB | z3 | 595 MB |
+| print_tokens | 5.2 MB | **total** | **2.2 GB** |
 
-## 🛡️ Reproducing the dataset quality audit
+SIR programs, their test inputs and the grep input files are not redistributed. Each package's `fetch_inputs.sh`
+downloads them and checks their SHA-256; you only need them to rerun the programs, not for levels 2 and 3.
 
-Every package can be audited with `mteval dataset audit` (specification: [QUALITY_GATE.md](QUALITY_GATE.md)). The audit reports hard errors, measured warnings and metrics; it does not issue a certificate.
-
-### 1. Run the audit on a subject
+### Validate: does the package follow the schema?
 
 ```bash
-mteval dataset audit ~/.cache/mteval/subjects/sqlite
-mteval dataset audit ~/.cache/mteval/subjects/duckdb --json duckdb_audit.json
+mteval dataset validate tcas --verify-hashes
 ```
 
-Condensed real output for the v1-preview DuckDB package:
+For packages that declare `schema_version: "mteval-package/1"` (all v1 packages), this checks, in addition to the
+layout and `MANIFEST.sha256`:
+
+* required files and `subject_meta.json` fields; `counts` agree with the data;
+* pair ids are 0..n-1, every side uses the Input encoding `{argv, stdin, file}`, MR ids match `mr_spec.json`;
+* `clean.json` gives a known status for every pair;
+* every kill, crash and timeout, of mutants and of seeded faults, lies on a valid pair, and the control build
+  `faults/orig.json` kills nothing;
+* every valid pair has coverage arrays, and every index lies inside the element universe;
+* every row of `expected_metrics.json` (coverage, MC and mutation score per MR and original suite) is recomputed
+  from the package and matches. `--skip-expected` skips this step, which is the slowest one on the large packages.
+
+The checks are in `mteval/dataset/schema_v1.py`; the schema is [`PACKAGE_SCHEMA_v1.md`](PACKAGE_SCHEMA_v1.md). The same
+rules for single files are available as JSON Schemas in [`schema/v1/`](schema/v1/) for tools outside Python.
+Expected output on a released package:
 
 ```
-G5  WARN  Crash-contaminated kills   44 of 125 killed mutants (35%) are killed only through (mutant, pair)
-                                     cells that also crashed; 2804 cells are both kill and crash. ...
-G7  WARN  Crash-dominated mutants    51 mutants (2.6%) crash on >= 90% of the pairs ...
-G9  WARN  Mostly unreachable mutants only 29% of mutants are executed by any pair (kill rate among reached: 21.8%) ...
-
-n_pairs 6000 | n_mutants 1995 | n_killed_mutants 125 (81 strict) | reached_rate 0.2877 | identical_arm_rate 0.0
-0 error(s), 3 warning(s)
-No hard errors. Review the warnings before using the kill matrix as ground truth.
+[*] Validating 'tcas' against MTEval Common Template...
+[✓] Subject 'tcas' has the required MTEval package layout.
 ```
 
-### 2. Fast Schema Validation
-
-To quickly validate schema structures without recomputing full $N \times N$ matrix metrics:
+### Audit: how much can the ground truth be trusted?
 
 ```bash
-mteval dataset validate ~/.cache/mteval/subjects/cvc4
+mteval dataset audit tcas --json tcas_audit.json
 ```
 
----
+The audit reports hard errors and measured warnings, such as kills that depend on crashes, mutants no pair reaches,
+or pairs whose two sides cover the same lines. Warnings are not failures: they are properties to report with any
+result built on the package. Thresholds and the meaning of each check are in [`QUALITY_GATE.md`](QUALITY_GATE.md).
 
-## 🔬 Reproducing Test Adequacy Evaluations
+## 3. Paper results
 
-### 1. Command-Line Adequacy Evaluations
-
-Evaluate individual adequacy criteria against standard pre-sampled test suites:
+The evaluation of Sections IV and V is in `experiments/full_v1/`; its [README](../experiments/full_v1/README.md)
+lists every command and output file. In short:
 
 ```bash
-# Evaluate Differential Coverage on CVC4 with suite size k=50
-mteval evaluate --subject cvc4 --metric C_diff --suite-size 50
+export MTEVAL_DATA_DIR=$HOME/mteval-data          # same directory as above
+export MTEVAL_OUT_DIR=$PWD/experiments/outputs/rerun   # absolute; the default is the committed results, which this would overwrite
+cd experiments/full_v1
 
-# Evaluate Statement Coverage on TVM with suite size k=20
-mteval evaluate --subject tvm --metric C_stmt --suite-size 20
-
-# Evaluate Pairwise Joint Coverage on DuckDB
-mteval evaluate --subject duckdb --metric C_pair --suite-size 100
+python make_suites.py                             # suites: seeds 42, 1337, 2026; k = 25, 50, 100; 100 per setting
+for s in tcas totinfo replace schedule schedule2 print_tokens print_tokens2 grep sqlite duckdb z3; do
+  python score_metrics.py --subject "$s"          # resumable; subjects can run in parallel
+done
+python meta_eval.py                               # Table IV, pooled tau, size control, binary outcome
+python summarize.py                               # $MTEVAL_OUT_DIR/SUMMARY.md
+cd ../..                                          # back to code/
+python tools/repro/compare_results.py "$MTEVAL_OUT_DIR"   # compare with the committed run (below)
 ```
 
-### 2. Running All 10 Criteria via Python API
+Cost of the published run (16 cores): 17.3 CPU-hours of metric scoring, about 5.8 hours wall-clock with the
+subjects in parallel; peak memory 3.2 GB (SQLite). Z3, DuckDB and SQLite take most of the time.
 
-Execute `experiments/run_full_evaluation.py` or script directly:
+The committed results of that run are in `experiments/full_v1/results/` and `results_combo/`. Each has a
+`provenance.txt` (commit and Python version) and a `pip_freeze.txt`. Suites are drawn with fixed seeds, so a rerun
+should match them up to floating-point rounding.
 
-```python
-import mteval
-import numpy as np
+### Check a rerun against the paper
 
-# 1. Load certified subject
-subject = mteval.load_subject("tvm")
-print(f"Loaded: {subject.name} (MRs: {len(subject.mr_spec)}, Pairs: {len(subject.pairs)})")
+`tools/repro/compare_results.py OUT_DIR` joins your `OUT_DIR/meta/tau_all.csv` with the committed one on (subject, seed,
+k, m, ground truth, metric) and reports, per subject, rows that are missing, rows the paper run does not have, and
+rows whose tau or partial tau differs (tolerance 1e-9). `reproduce_all.sh` runs it at the end. On 13/12/2026 a tcas
+rerun matched all 6,480 committed rows exactly.
 
-# 2. Select pre-sampled test suite indices
-suite_indices = np.array([0, 1, 5, 12, 18, 25, 42, 60])
+### Defect4MR controls
 
-# 3. Compute all 10 adequacy criteria
-scores = subject.evaluate_all_metrics(suite_indices)
-
-print("\nAdequacy Evaluation Results:")
-for metric_name, score in scores.items():
-    print(f"  {metric_name:12s}: {score:.4f}")
-```
-
-Expected output:
-```
-Loaded: tvm (MRs: 4, Pairs: 100)
-
-Adequacy Evaluation Results:
-  C_stmt      : 0.8124
-  C_branch    : 0.7450
-  C_func      : 0.8800
-  C_diff      : 0.6932
-  C_pair      : 0.7810
-  C_sub       : 0.5400
-  D_exec      : 0.7215
-  D_dist      : 0.6840
-  D_info      : 0.8105
-  A_comp      : 0.7650
-```
-
----
-
-## 🏛️ Reproducing the CI/CD Quality Gatekeeper
-
-The Gatekeeper enforces dual-threshold criteria to eliminate *Common Path Blindness*:
+The validity controls on the Defect4MR real-defect data (`experiments/outputs/dataset_controls.md`):
 
 ```bash
-# Test passing criteria: C_stmt >= 80% AND C_diff >= 65% with Noether symmetries
-mteval gatekeeper --stmt 0.85 --diff 0.72 --noether m_inv --noether m_conv
-
-# Check status exit code:
-echo $? # Returns 0 on PASS, 1 on FAIL
+python experiments/run_dataset_controls.py --tarball defect4mr_scientific.tar.gz --seed 0
 ```
 
----
+## 4. Dataset rebuild
 
-## 🎯 Reproducing Defect4MR Fault Localization (SBFL)
+`factory/release_v1/sir/rebuild_check.sh` rebuilds tcas inside the factory image from the SIR source
+(SHA-256 checked) and compares the result with the published package: the 4,089 pairs, their validity, the coverage of
+every side, the 87 Mull mutants with every kill, crash and timeout, and the 41 seeded faults. Result on 13/12/2026:
+identical, except the `crashes` list of one mutant whose outcome is undefined behaviour and depends on the machine (explained there). See [`factory/release_v1/README.md`](../factory/release_v1/README.md) ("Rebuild check").
 
-Every subject includes an exact SBFL spectrum matrix `sbfl_spectra.npz` containing $[e_p, e_f, n_p, n_f]$ counts per statement across all verified real defects:
+## Metadata for citation and discovery
 
-```python
-import numpy as np
+* [`release_v1/CITATION.cff`](release_v1/CITATION.cff): how to cite the dataset (authors, DOI, licence as on Zenodo).
+* [`release_v1/croissant.json`](release_v1/croissant.json): Croissant 1.0 metadata (MLCommons) of the 11 archives, with
+  record sets for the pairs and mutants of each package; regenerate with `tools/publish/make_croissant.py`, check
+  with `mlcroissant validate --jsonld docs/release_v1/croissant.json`.
+* [`release_v1/DATASHEET.md`](release_v1/DATASHEET.md): datasheet (Gebru et al.).
 
-# Load spectra
-spectra = np.load("~/.cache/mteval/subjects/cvc4/sbfl_spectra.npz")
-ep, ef, np_, nf = spectra["ep"], spectra["ef"], spectra["np"], spectra["nf"]
+## Known gaps
 
-# Compute Ochiai suspiciousness ranking
-with np.errstate(divide="ignore", invalid="ignore"):
-    ochiai = ef / np.sqrt((ef + nf) * (ef + ep))
-    ochiai = np.nan_to_num(ochiai)
-
-top_faulty_line = int(np.argmax(ochiai))
-print(f"Top suspicious line index: {top_faulty_line} (score: {ochiai[top_faulty_line]:.4f})")
-```
-
----
-
-## 📊 Summary of Benchmark Artifacts
-
-| Subject | Test Pairs | Ground-Truth Files | Checksum File | Audit |
-|:---|:---:|:---|:---|:---|
-| `sqlite` | 6,000 | `~/.cache/mteval/subjects/sqlite/` | `MANIFEST.sha256` | `mteval dataset audit` |
-| `duckdb` | 4,000 | `~/.cache/mteval/subjects/duckdb/` | `MANIFEST.sha256` | `mteval dataset audit` |
-| `z3` | 3,000 | `~/.cache/mteval/subjects/z3/` | `MANIFEST.sha256` | `mteval dataset audit` |
-| `cvc4` | 150 | `~/.cache/mteval/subjects/cvc4/` | `MANIFEST.sha256` | `mteval dataset audit` |
-| `tvm` | 100 | `~/.cache/mteval/subjects/tvm/` | `MANIFEST.sha256` | `mteval dataset audit` |
-
----
-
-## 💡 Troubleshooting & FAQs
-
-- **Q: `MemoryError` when auditing `sqlite` distance matrices on machines with $< 16$ GB RAM.**  
-  *Resolution:* The distance audit uses memory-mapped slices (`mmap_mode="r"`). Ensure swap space is configured if loading the full $6,000 \times 6,000$ float32 matrix simultaneously.
-- **Q: Does `mteval dataset audit` write a certificate?**  
-  *Resolution:* No. It prints errors, measured warnings and metrics (use `--json report.json` to keep them). A package is usable when it has no errors; read the warnings before trusting the kill matrix. See [QUALITY_GATE.md](QUALITY_GATE.md).
+* Only tcas has a scripted rebuild check. The other SIR programs and grep use the same image and scripts
+  (`sir_gen.py`, `sir_pipeline.py`) but have not been rebuilt outside the build server; the large tier (SQLite,
+  DuckDB, Z3) needs the mc-validity kit and days of mutant runs per subject.
+* Packages store no program outputs, so a kill cannot be re-checked without rerunning the mutant.
+* The rebuild check ran on linux/arm64; the release was built on linux/amd64 (both supported by the factory image).

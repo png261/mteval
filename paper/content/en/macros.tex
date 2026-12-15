@@ -1,0 +1,20 @@
+% Shared macros of the English paper: drafting notes, notation, numbers.
+% Used by every English format (paper/ieee/en, paper/acm/en, ...). Requires xcolor and ulem.
+% ---------- Draft notes (none are used in the English version) ----------
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+% Edits under review (same macros as ../vi/macros.tex): added text red, removed text red and struck through.
+\newcommand{\them}[1]{\textcolor{red}{#1}}
+\newcommand{\xoa}[1]{\textcolor{red}{\sout{#1}}}
+
+% ---------- Shared notation ----------
+\newcommand{\mteval}{\textsc{MTEval}}
+\newcommand{\covline}{\textit{cov\_line}}
+\newcommand{\covbranch}{\textit{cov\_branch}}
+\newcommand{\mc}{\textit{MC}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\newcommand{\rqanswer}[2]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\textbf{Answer to RQ#1.} #2}}\par\smallskip}
+\newcommand{\bibversion}{version}  % used in the shared references.bib
+
+
+% Numbers of the cross-check analysis (\tv... macros): generated from ../vi/tables/tv2-numbers.tex, decimal commas turned into points.
+\input{tables/tv2-numbers}

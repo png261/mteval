@@ -117,6 +117,8 @@ for s in ("tcas", "totinfo", "replace", "schedule", "schedule2", "printtokens", 
     SUBJ[s].update(url="https://github.com/xuexuehan/Siemens-suite/tree/4c5c26a",
                    license="SIR terms of use (not redistributed)")
 DEVIATIONS = {
+    "tcas": ["runtime.pair_generation_seed is 20261123, the default of gen_tcas_xie.py that reproduces these pairs; "
+             "packages built before 13/12/2026 (v1.0) record 20261124, the seed of the other SIR programs"],
     "sqlite": ["kills were run with a fork-server; every stored kill was re-run on 28/11/2026 with the plain Mull binary and "
                "the artifact harness, and the 2,869 of 43,739 kill cells it does not reproduce are removed (listed per mutant "
                "in kills_not_reproduced). Most are mutants that hang the plain binary (k754 shell.c:690 drops all 2,391 "
@@ -363,7 +365,9 @@ def convert(src, out):
     if name == "grep":
         meta["runtime"] = {**SIR_RUNTIME, "container_memory": "3g", "pair_generation_seed": 20261124}
     if name == "tcas":
-        meta["runtime"] = {**SIR_RUNTIME, "side_timeout_s": 5}
+        # gen_tcas_xie.py's own default seed; the released pairs are reproduced with it, not with 20261124 (checked
+        # 13/12/2026 by sir/rebuild_check.sh). Packages built before this fix record 20261124 for tcas.
+        meta["runtime"] = {**SIR_RUNTIME, "side_timeout_s": 5, "pair_generation_seed": 20261123}
     jd(meta, f"{out}/subject_meta.json", 1)
     # fetch script: one name
     for old in ("fetch_sir.sh", "fetch_grep_inputs.sh"):

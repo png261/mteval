@@ -2,7 +2,8 @@
 
 These are the scripts that produced the MTEval v1 preview packages (Zenodo draft 24424157). They were copied unchanged
 from the build server on 27/11/2026. The scripts expect the server layout described below (`$HOME/sir_build`,
-`$HOME/sir_mirror`, `$HOME/mc-validity`). They have not yet been run on a clean machine.
+`$HOME/sir_mirror`, `$HOME/mc-validity`). `Dockerfile` rebuilds the toolchain of `dc_sqlite` without the server, and
+`sir/rebuild_check.sh` uses it to rebuild tcas on a clean machine (see "Rebuild check").
 
 ## Pinned inputs
 
@@ -13,6 +14,50 @@ from the build server on 27/11/2026. The scripts expect the server layout descri
 | Docker image `dc_sqlite`, used for every SIR run | built by `./mc kit build sqlite` in mc-validity @ 52e6642; image ID `sha256:113fd8ddc673abf59ec34b93f63c9cb8fe48612aae598f9b60b0c777f2e29175` (gcc 11.4, gcovr 6.0, clang-15, Mull 0.34.2) |
 | SIR Siemens programs (v2.0, replace v2.1) | github.com/xuexuehan/Siemens-suite @ 4c5c26a; SHA-256 of each tarball in `sir/SIR_MIRROR_SHA256SUMS` |
 | SIR grep (v5, GNU grep 2.4.2) | github.com/psuplus/CtChecker @ b4bcaea, `ResearchTests/SIR/grep` |
+
+## Factory image (`Dockerfile`)
+
+`dc_sqlite` is the artifact's `Code/mc/targets/sqlite/sqlite.dockerfile` (metamorphic_coverage @ 5d52863) with the
+Mull apt repository replaced by the GitHub release deb (mc-validity @ 52e6642, `common/code/kit/build_images.sh`).
+`Dockerfile` keeps what the SIR runs use and pins it:
+
+| Part | `dc_sqlite` | `Dockerfile` |
+|---|---|---|
+| base | `ubuntu:22.04` (tag) | `ubuntu:22.04@sha256:b000e69a…` (digest) |
+| compilers | apt gcc (build-essential), clang-15, llvm-15 | same; the build fails unless gcc 11.4 and clang 15.0.7 |
+| gcovr | `pip install gcovr==6.0` | same |
+| Mull | `Mull-15-0.34.2-LLVM-15.0.7-ubuntu-amd64-22.04.deb` | same deb, SHA-256 checked; the aarch64 deb on arm64 |
+| dropped | tclsh, crudini, vim, the SQLite sources | not used by `sir/` |
+| added | | numpy 1.26.4 (`release/compare_rebuild.py`), the `sir/` and `release/` scripts in `/opt/factory` |
+
+The versions found are written to `/etc/mteval-toolchain.txt` in the image.
+
+## Rebuild check
+
+`sir/rebuild_check.sh` rebuilds tcas from the SIR tarball in a fresh container and compares it, cell by cell, with the
+published `mteval_tcas_v1.tar.gz` (`release/compare_rebuild.py`): pairs, validity, the coverage of all 8,164 sides
+(lines, line counts, branches, functions), the 87 Mull mutants with every kill, crash and timeout, and the 41 seeded
+faults plus the `orig` control.
+
+| Run (13/12/2026) | Result |
+|---|---|
+| linux/arm64 (Apple M-series, Docker 29.5) | identical except 1 cell (below) |
+| linux/amd64 (emulated on the same Mac, about 4 h) | identical except the same 1 cell (below) |
+
+The one difference: mutant `cxx_remove_void_call` at tcas.c:172 removes `exit(0)` at the end of `main`. The package
+records a crash on all 4,082 valid pairs; the rebuild exits with status 1 and no signal on both platforms (amd64 as well, so this is not an arm64 effect). The
+disassembly shows why this is machine-dependent: Mull compiles each mutant as its own copy of `main`, and without the
+`exit` call the mutated copy runs off its end into the next copy in the binary (the mutant at line 150). That copy
+reads `argc`/`argv` from whatever is left in the argument registers after `fprintf`: below 13 it prints the usage and
+exits 1 (our runs); otherwise it dereferences a junk `argv` and gets SIGSEGV (consistent with the build server). The
+leftover values depend on the CPU-specific code glibc selects. Both sides behave alike, so the mutant is not killed
+either way; only its `crashes` list (and the subject's `crashed` counts in `expected_metrics.json`) depends on the
+machine. `compare_rebuild.py` excuses this one mutant by id and fails on any other difference.
+
+**Pair generation seed.** The released tcas pairs are reproduced by `gen_tcas_xie.py` with its default seed
+**20261123** (all 4,089 pairs identical); with 20261124 only 2,660 are. The tcas package's `subject_meta.json` records
+`runtime.pair_generation_seed: 20261124`, copied from the SIR default in `to_schema_v1.py`; that is wrong for tcas.
+`to_schema_v1.py` now writes 20261123 for tcas; the published v1.0 package keeps the old value until the next release.
 
 ## Layout
 
@@ -107,6 +152,7 @@ python3 large/stab_large.py <mull_code_dir> <out_dir> <n> > release/stability_27
 
 ## Not covered yet
 
-- No run on a clean machine; the mirror setup (step 1) is manual.
+- Only tcas has a scripted clean-machine rebuild (`sir/rebuild_check.sh`). For the other SIR programs the mirror
+  setup (step 1) is manual and the scripts expect the server layout; they run in the same image.
 - The large-tier mutant runs take days per subject on 4-5 cores.
 - The packages do not contain program outputs per side, so kills cannot be re-checked without rerunning.

@@ -1,61 +1,23 @@
-# ==============================================================================
-# MTEval Artifact Evaluation Docker Container
-# Standardized environment for replicating all MTEval empirical benchmarks
-# ==============================================================================
-FROM ubuntu:22.04
-
-LABEL maintainer="MTEval Research Team <research@mteval.org>"
-LABEL description="Standardized reproducibility container for MTEval Benchmark & Adequacy Criteria Evaluation"
-
-# Non-interactive installation
-ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONUNBUFFERED=1
-
-# Install system dependencies, C toolchain, and Python 3.11
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    gcc \
-    g++ \
-    gcovr \
-    make \
-    curl \
-    git \
-    tar \
-    gzip \
-    software-properties-common \
-    ca-certificates \
-    && add-apt-repository ppa:deadsnakes/ppa -y \
-    && apt-get update && apt-get install -y --no-install-recommends \
-    python3.11 \
-    python3.11-venv \
-    python3.11-dev \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-# Set python3.11 as default python
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 \
-    && update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
-
-# Install pip via get-pip
-RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
-
-# Set workspace
-WORKDIR /workspace/mteval
-
-# Copy project files
-COPY pyproject.toml README.md ./
-COPY mteval/ mteval/
-COPY docs/ docs/
-COPY tests/ tests/
-COPY tools/ tools/
-
-# Install mteval and test dependencies
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -e . && \
-    pip install --no-cache-dir pytest pytest-cov
-
-# Set environment variables for dataset cache
-ENV MTEVAL_CACHE_DIR=/workspace/.cache/mteval
-
-# Default command: run unit tests and display help
-CMD ["/bin/bash", "-c", "pytest tests/ -v && echo '' && mteval --help && echo '' && echo 'Container ready! Run: tools/repro/reproduce_all.sh' && /bin/bash"]
+# syntax=docker/dockerfile:1
+# Analysis image of MTEval: the framework, the dataset checks and the paper's evaluation, with the package versions of
+# the paper run (tools/repro/requirements-frozen.txt = experiments/full_v1/results/pip_freeze.txt).
+# It reads the released packages; it does not rebuild them (that needs factory/release_v1/Dockerfile).
+#
+#   docker build -t mteval -f code/Dockerfile code
+#   docker run --rm -v mteval-data:/data mteval                          # quick check (tools/repro/reproduce_all.sh)
+#   docker run --rm -v mteval-data:/data mteval tools/repro/reproduce_all.sh --full
+#
+# /data holds the downloaded packages (MTEVAL_DATA_DIR); a named volume keeps them between runs.
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV MTEVAL_DATA_DIR=/data
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+WORKDIR /mteval/code
+# dependencies first (cached layer), then the project
+COPY tools/repro/requirements-frozen.txt tools/repro/requirements-frozen.txt
+RUN sed '/^-e /d' tools/repro/requirements-frozen.txt > /tmp/req.txt && pip install -r /tmp/req.txt
+COPY . .
+RUN pip install --no-deps -e . && python -c "import mteval, numpy, scipy, pandas; print('mteval ready, numpy', numpy.__version__)"
+VOLUME /data
+ENTRYPOINT ["bash"]
+CMD ["tools/repro/reproduce_all.sh", "--quick"]

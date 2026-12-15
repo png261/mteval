@@ -39,16 +39,16 @@ def list_subjects(
         if cached:
             status_str = "[green]Cached [✓][/green]"
         elif s.get("availability", "v1-preview") != "v1-preview":
-            status_str = "[dim]Planned (not in v1-preview)[/dim]"
+            status_str = f"[dim]{s['availability'].capitalize()} (not released)[/dim]"
         else:
             status_str = "[dim]Remote [-][/dim]"
         table.add_row(
             sid,
             s.get("tier", "unknown"),
             s.get("domain", "unknown"),
-            f"{s.get('loc', 0):,}",
-            str(s.get("num_mutants", 0)),
-            str(s.get("num_real_defects", 0)),
+            f"{s['loc']:,}" if "loc" in s else "–",  # unreleased entries carry no counts
+            str(s.get("num_mutants", "–")),
+            str(s.get("num_real_defects", "–")),
             status_str
         )
 
@@ -109,9 +109,10 @@ def verify_subject_manifest(subject: str = typer.Argument(..., help="Subject ID 
 @dataset_app.command("validate")
 def validate_subject_cli(
     target: str = typer.Argument(..., help="Subject ID or local subject directory path to validate"),
-    verify_hashes: bool = typer.Option(False, "--verify-hashes", help="Also hash every file listed in MANIFEST.sha256")
+    verify_hashes: bool = typer.Option(False, "--verify-hashes", help="Also hash every file listed in MANIFEST.sha256"),
+    skip_expected: bool = typer.Option(False, "--skip-expected", help="Do not recompute expected_metrics.json (schema v1 packages)"),
 ):
-    """Validate a subject's package layout (published v1 layout, or the legacy v1.2 template)."""
+    """Validate a subject's package layout; mteval-package/1 packages also get the strict schema checks."""
     from mteval.dataset.template import validate_subject_dataset
     
     target_path = resolve_target(target)
@@ -120,7 +121,7 @@ def validate_subject_cli(
         raise typer.Exit(code=1)
 
     console.print(f"[*] Validating '{target_path.name}' against MTEval Common Template...")
-    is_valid, errors = validate_subject_dataset(target_path, verify_hashes=verify_hashes)
+    is_valid, errors = validate_subject_dataset(target_path, verify_hashes=verify_hashes, check_expected=not skip_expected)
     if is_valid:
         console.print(f"[bold green][✓] Subject '{target_path.name}' has the required MTEval package layout.[/bold green]")
     else:

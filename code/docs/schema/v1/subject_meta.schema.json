@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/subject_meta.schema.json",
+ "title": "subject_meta.json",
+ "description": "Identity, provenance, toolchain and counts of one MTEval package (docs/PACKAGE_SCHEMA_v1.md, section subject_meta.json).",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "package_version",
+  "subject",
+  "tier",
+  "mrs",
+  "counts",
+  "ground_truth",
+  "toolchain"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "mteval-package/1"
+  },
+  "package_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "subject": {
+   "type": "string",
+   "minLength": 1
+  },
+  "tier": {
+   "enum": [
+    "small",
+    "medium",
+    "large"
+   ]
+  },
+  "mrs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "uniqueItems": true
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "pairs",
+    "valid_pairs",
+    "invalid_pairs",
+    "mutants_population",
+    "mutants_run"
+   ],
+   "properties": {
+    "pairs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "valid_pairs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "invalid_pairs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "mutants_population": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "mutants_run": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "ground_truth": {
+   "type": "object"
+  },
+  "toolchain": {
+   "type": [
+    "object",
+    "string"
+   ]
+  },
+  "runtime": {
+   "type": "object"
+  },
+  "deviations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "system": {
+   "type": [
+    "object",
+    "string"
+   ]
+  },
+  "requires": {
+   "type": "string"
+  }
+ }
+}
