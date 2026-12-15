@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+### Added (TV2, after the review of 15/12/2026)
+* `experiments/tv2_v5/`: committed results behind Table V, Table VIII and the Mantel-Haenszel odds ratio, with `check_tables.py`
+  (recomputes every pooled number from the per-system CSV files), provenance and reproduction commands; a tcas rerun from the committed
+  code matched all 704 result rows exactly. `make_tv2_paper_assets.py` now runs from these results and writes English numbers with
+  thousands commas.
+* Report: Sections 3.3 (statistical methods), 5.2 (differential and distance measures), 5.4 (meta-metrics and their audit) and 6.5
+  (cross-check analysis). Slides: 3.5 and 4.6-4.8 (cross-check method, results, mechanism, meta-metric audit).
 ### Changed (paper, TV2 part, after the second review of 10/12/2026)
 * Table V lists only measures of published work (Ba et al., Cao et al.); the eight project-defined measures stay in the Holm family but are not reported.
 * `experiments/analyze_tv2_followup.py`: power of the pooled Δτ (MDE at 80% power, column MDE in Table V), sensitivity of the pooled CI to the bootstrap SE,
