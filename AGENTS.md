@@ -6,7 +6,9 @@ Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05
 
 - `references/` – PDFs of papers (Reference)
 - `code/` – the `mteval` Python project (Code); see [code/AGENTS.md](code/AGENTS.md)
-- `paper/` – term-paper report and drafts (Paper)
+- `paper/` – the paper: shared `content/` and one folder per format and language, `paper/<type>/<language>/` (Paper)
+- `report/` – full term-paper report required by the course guide (Report)
+- `slide/` – final presentation source required by the course guide (Slide); exported PDFs go to `presentations/`
 - `presentations/` – weekly slides as PDF (Presentation)
 - Root files: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md`
 
