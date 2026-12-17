@@ -1,0 +1,8 @@
+% 01-introduction / 3-approach — Đoạn 3: giới thiệu \mteval{} (benchmark + framework) trước các câu hỏi nghiên cứu, như RCAEval §1.
+% Số liệu: 11 hệ thống C/C++ (Bảng tab:subjects); chi tiết ở Mục III (benchmark) và Mục IV (framework).
+Để lấp khoảng trống này, chúng tôi xây dựng \mteval{}, gồm một benchmark và một framework đánh giá, theo mô hình ``bộ dữ liệu kèm framework'' của RCAEval~\cite{pham2025rcaeval}.
+Với từng cặp test của 11 hệ thống C/C++, từ các chương trình SIR nhỏ đến DBMS và SMT solver lớn, benchmark cung cấp input gắn nhãn MR, độ phủ của từng bên và kill matrix với mutant, tức đủ dữ liệu để tính mọi nhóm tiêu chí trên cùng một đáp án.
+Framework lấy mẫu các bộ test có cùng kích thước từ dữ liệu này, chấm từng tiêu chí và đo mức tương quan của nó với mutation score, nhờ đó mọi tiêu chí được so sánh theo cùng một giao thức.
+Hình~\ref{fig:pipeline} tóm tắt toàn bộ quy trình của bài: xây dựng benchmark, xây dựng framework, rồi dùng framework để trả lời các câu hỏi nghiên cứu.
+
+\input{figures/fig0-pipeline}
