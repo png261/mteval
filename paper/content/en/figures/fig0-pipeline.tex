@@ -7,63 +7,63 @@
   \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[font=\footnotesize,
       panel/.style={draw=black!55, fill=black!4, rounded corners=4pt, line width=0.6pt},
-      grp/.style={draw=#1!60!black, fill=#1!12, rounded corners=2pt, minimum width=5.9cm, minimum height=1.05cm},
+      grp/.style={draw=#1!60!black, fill=#1!12, rounded corners=2pt, minimum width=6.4cm, minimum height=1.05cm},
       gt/.style={font=\footnotesize\bfseries},
       chip/.style={draw=#1!65!black, fill=#1!28, rounded corners=1pt, font=\scriptsize\bfseries, minimum height=0.38cm, inner xsep=2pt},
       mbox/.style={draw=blue!60!black, fill=blue!10, rounded corners=1pt, font=\scriptsize\bfseries, text width=3.0cm, align=center, minimum height=0.55cm},
-      rep/.style={draw=cyan!60!black, fill=cyan!18, rounded corners=1pt, font=\scriptsize\bfseries, text width=4.1cm, align=center, minimum height=0.42cm},
+      rep/.style={draw=cyan!60!black, fill=cyan!18, rounded corners=1pt, font=\scriptsize\bfseries, text width=4.1cm, align=center, minimum height=0.38cm},
       pcap/.style={font=\footnotesize\bfseries\itshape},
       harr/.style={draw=black!70, fill=white, line width=0.7pt}]
     % ================= left panel: benchmark =================
-    \draw[panel] (0,-0.15) rectangle (6.2,4.15);
-    \node[grp=green] at (3.1,3.45) {};
-    \node[gt] at (3.1,3.75) {\faServer\ Subject systems (C/C++)};
-    \node[chip=green] at (0.75,3.25) {SIR (7)};
-    \node[chip=green] at (1.8,3.25) {grep};
-    \node[chip=green] at (2.85,3.25) {SQLite};
-    \node[chip=green] at (3.95,3.25) {DuckDB};
-    \node[chip=green] at (5.15,3.25) {Z3 (SMT)};
-    \node[grp=orange] at (3.1,2.25) {};
-    \node[gt] at (3.1,2.55) {\faRetweet\ Metamorphic test pairs};
-    \node[chip=orange] at (1.05,2.05) {Source input $t_a$};
-    \node[chip=orange] at (3.1,2.05) {Follow-up input $t_b$};
-    \node[chip=orange] at (5.0,2.05) {MR label};
-    \node[grp=violet] at (3.1,1.05) {};
-    \node[gt] at (3.1,1.35) {\faBug\ Per-pair execution data};
-    \node[chip=violet] at (1.05,0.85) {Coverage per side};
-    \node[chip=violet] at (3.1,0.85) {Mutants (Mull)};
-    \node[chip=violet] at (5.0,0.85) {Kill matrix};
+    \draw[panel] (0,-0.15) rectangle (6.7,4.15);
+    \node[grp=green] at (3.35,3.45) {};
+    \node[gt] at (3.35,3.75) {\faServer\ Subject systems (C/C++)};
+    \node[chip=green, anchor=west] (green0) at (0.3,3.25) {SIR (7)};
+    \node[chip=green, right=1.2mm of green0] (green1) {grep};
+    \node[chip=green, right=1.2mm of green1] (green2) {SQLite};
+    \node[chip=green, right=1.2mm of green2] (green3) {DuckDB};
+    \node[chip=green, right=1.2mm of green3] (green4) {Z3 (SMT)};
+    \node[grp=orange] at (3.35,2.25) {};
+    \node[gt] at (3.35,2.55) {\faRetweet\ Metamorphic test pairs};
+    \node[chip=orange, anchor=west] (orange0) at (0.3,2.05) {Source input $t_a$};
+    \node[chip=orange, right=1.2mm of orange0] (orange1) {Follow-up input $t_b$};
+    \node[chip=orange, right=1.2mm of orange1] (orange2) {MR label};
+    \node[grp=violet] at (3.35,1.05) {};
+    \node[gt] at (3.35,1.35) {\faBug\ Per-pair execution data};
+    \node[chip=violet, anchor=west] (violet0) at (0.3,0.85) {Coverage per side};
+    \node[chip=violet, right=1.2mm of violet0] (violet1) {Mutants (Mull)};
+    \node[chip=violet, right=1.2mm of violet1] (violet2) {Kill matrix};
     \node[pcap] at (3.1,0.1) {\mteval{} Benchmark (Section~\ref{sec:benchmark})};
     % ================= hollow arrow =================
-    \draw[harr, shift={(6.3,2.0)}] (0,-0.13) -- (0.32,-0.13) -- (0.32,-0.3) -- (0.62,0) -- (0.32,0.3) -- (0.32,0.13) -- (0,0.13) -- cycle;
+    \draw[harr, shift={(6.8,2.0)}] (0,-0.13) -- (0.32,-0.13) -- (0.32,-0.3) -- (0.62,0) -- (0.32,0.3) -- (0.32,0.13) -- (0,0.13) -- cycle;
     % ================= right panel: framework =================
-    \draw[panel] (7.05,-0.15) rectangle (17.6,4.15);
-    \node[font=\LARGE] at (7.55,3.25) {\faCode};
-    \node[font=\LARGE] at (7.55,2.25) {\faTh};
-    \node[font=\LARGE] at (7.55,1.25) {\faBug};
+    \draw[panel] (7.55,-0.15) rectangle (18.1,4.15);
+    \node[font=\LARGE] at (8.05,3.25) {\faCode};
+    \node[font=\LARGE] at (8.05,2.25) {\faTh};
+    \node[font=\LARGE] at (8.05,1.25) {\faBug};
     \node[draw=yellow!60!black, fill=yellow!25, rounded corners=1pt, minimum width=0.6cm, minimum height=3.1cm,
-          font=\scriptsize\bfseries, align=center] (bar) at (8.35,2.2) {};
-    \node[rotate=90, font=\scriptsize\bfseries, align=center] at (8.35,2.2) {Size-controlled\\sampling};
-    \node[gt] at (10.45,3.85) {Adequacy measures};
-    \node[mbox] at (10.45,3.25) {Traditional coverage (baselines)};
-    \node[mbox] at (10.45,2.55) {Differential coverage (MC, CMD)};
-    \node[mbox] at (10.45,1.85) {Execution frequency (mc\_hit, FHD)};
-    \node[mbox] at (10.45,1.15) {MR-aware, input diversity};
-    \draw[harr, shift={(12.2,2.95)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
-    \draw[harr, shift={(12.2,1.3)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
-    \node[gt] at (15.05,3.85) {Test suite ranking};
-    \node[draw=red!60!black, fill=red!12, rounded corners=1pt, inner sep=1.5pt] at (15.05,2.95) {%
+          font=\scriptsize\bfseries, align=center] (bar) at (8.85,2.2) {};
+    \node[rotate=90, font=\scriptsize\bfseries, align=center] at (8.85,2.2) {Size-controlled\\sampling};
+    \node[gt] at (10.95,3.85) {Adequacy measures};
+    \node[mbox] at (10.95,3.25) {Traditional coverage (baselines)};
+    \node[mbox] at (10.95,2.55) {Differential coverage (MC, CMD)};
+    \node[mbox] at (10.95,1.85) {Execution frequency (mc\_hit, FHD)};
+    \node[mbox] at (10.95,1.15) {MR-aware, input diversity};
+    \draw[harr, shift={(12.7,2.95)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
+    \draw[harr, shift={(12.7,1.3)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
+    \node[gt] at (15.55,3.85) {Test suite ranking};
+    \node[draw=red!60!black, fill=red!12, rounded corners=1pt, inner sep=1.5pt] at (15.55,3.05) {%
       \scriptsize\begin{tabular}{@{}lr@{}}
         \textit{Measure} & \textit{Pooled $\tau_b$} \\ \hline
         \textbf{mc\_hit} & \textbf{0.16} \\
         \textbf{MC$_{line}$} & \textbf{0.15} \\
         \textbf{cov\_line} & \textbf{0.07} \\
       \end{tabular}};
-    \node[gt] at (15.05,1.95) {Evaluation reports};
-    \node[rep] at (15.05,1.45) {RQ1 Effectiveness ($\tau_b$, $\Delta\tau$)};
-    \node[rep] at (15.05,0.95) {RQ2 Test suite composition};
-    \node[rep] at (15.05,0.45) {RQ3 Differences across systems};
-    \node[pcap] at (12.3,0.1) {Evaluation Framework (Sections~\ref{sec:framework}--\ref{sec:eval})};
+    \node[gt] at (15.55,2.1) {Evaluation reports};
+    \node[rep] at (15.55,1.65) {RQ1 Effectiveness ($\tau_b$, $\Delta\tau$)};
+    \node[rep] at (15.55,1.2) {RQ2 Test suite composition};
+    \node[rep] at (15.55,0.75) {RQ3 Differences across systems};
+    \node[pcap] at (12.80,0.1) {Evaluation Framework (Sections~\ref{sec:framework}--\ref{sec:eval})};
   \end{tikzpicture}}
   \caption{Overview of \mteval{}: a per-pair benchmark of 11 C/C++ systems (left) and an evaluation framework that samples test suites of equal size, scores each adequacy measure and reports its correlation with the mutation score to answer RQ1--RQ3 (right). The ranking shows pooled $\tau_b$ at $k=100$ (Table~\ref{tab:rq1}).}
   \label{fig:pipeline}
