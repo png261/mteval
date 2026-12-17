@@ -3,12 +3,18 @@
 % Số liệu: results/SUMMARY.md §5 (I², từng gói); results_combo/OVERNIGHT_SUMMARY.md §2; tables/tv2-numbers.tex (biến điều tiết, Mantel–Haenszel)
 \subsection{RQ3: Khác biệt giữa các hệ thống}
 \label{sec:rq3}
-\rqanswer{3}{Không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt giữa các hệ thống: tầng quy mô, số MR, $k$ và các đặc trưng ở Bảng~\ref{tab:tv2-moderators} đều không có ảnh hưởng có ý nghĩa, và odds ratio của cơ chế vùng vi sai có CI 95\% chứa 1. Việc một cách đo vi sai có giúp ích hay không vì vậy phụ thuộc từng hệ thống và cần được kiểm tra lại trên hệ thống của mình.}
+\rqanswer{3}{Không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt giữa các hệ thống: tầng quy mô, số MR, $k$ và các đặc trưng ở Bảng~\ref{tab:tv2-moderators} đều không có ảnh hưởng có ý nghĩa, và trực giác rằng mutant ở vùng vi sai dễ bị kill hơn chỉ đúng ở một số hệ thống (odds ratio gộp có CI 95\% chứa 1). Việc một cách đo vi sai có giúp ích hay không vì vậy phụ thuộc từng hệ thống và cần được kiểm tra lại trên hệ thống của mình.}
 \input{tables/table8-tv2-moderators}
-Kết quả khác nhau nhiều giữa các hệ thống (Mục~\ref{sec:rq1}), và trong phân tích theo tổ hợp ở Mục~\ref{sec:rq2}, khác biệt giữa các hệ thống cũng lớn hơn khác biệt giữa các mức $m$: MC$_{line}$ và mc\_hit cao trên replace và DuckDB nhưng quanh 0 trên schedule, schedule2 và tot\_info.
-Chúng tôi kiểm tra ba cách giải thích bằng phân tích kiểm tra chéo ở Mục~\ref{sec:rq1}.
-Thứ nhất, quy mô hệ thống và thiết kế bộ test: tầng quy mô, số MR và $k$ không làm $\tau_b$ thay đổi có ý nghĩa với \tvNsubj{} hệ thống.
-Thứ hai, cơ chế của các cách đo vi sai (mutant ở chỗ hai lần thực thi khác nhau dễ bị kill hơn): odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]) chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
-Hiện tượng bão hoà giải thích vì sao \covline{} không xếp hạng được các bộ test của tcas (Mục~\ref{sec:rq2}), nhưng nó liên quan tới \covline{} và tự nó không giải thích vì sao các cách đo vi sai mạnh trên replace và DuckDB nhưng yếu trên tot\_info.
-Thứ ba, hồi quy meta (random effects, Knapp--Hartung) của $\Delta\tau$ theo từng hệ thống của MC$_{line}$ (Cross-MR, $k=100$), mỗi lần một đặc trưng (Bảng~\ref{tab:tv2-moderators}): không đặc trưng nào có CI 95\% loại trừ 0 (\tvModNexpl{}/\tvModN{}, $p$ nhỏ nhất \tvModPmin{}), cả ở $k=25$ và khi bỏ tcas.
+RQ1 và RQ2 cho thấy kết quả phụ thuộc hệ thống: MC$_{line}$ và mc\_hit cao trên replace và DuckDB nhưng quanh 0 trên schedule, schedule2 và tot\_info, và khác biệt giữa các hệ thống lớn hơn khác biệt giữa các mức $m$ (Hình~\ref{fig:rq2}).
+Bằng phân tích kiểm tra chéo ở Mục~\ref{sec:rq1}, chúng tôi kiểm tra trước hết trực giác đã nêu ở Mục~\ref{sec:intro}, rồi đến các đặc trưng của hệ thống.
+
+\textit{Trực giác ban đầu.}
+Nếu cách đo vi sai tốt hơn vì MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau, thì một mutant nằm ở vùng vi sai của một cặp phải dễ bị cặp đó kill hơn mutant ở vùng chung.
+Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]), chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
+Trực giác vì vậy chỉ đúng ở một số hệ thống, không đúng một cách chung.
+
+\textit{Đặc trưng của hệ thống.}
+Tầng quy mô, số MR và $k$ không làm $\tau_b$ thay đổi có ý nghĩa với \tvNsubj{} hệ thống.
+Hồi quy meta (random effects, Knapp--Hartung) của $\Delta\tau$ theo từng hệ thống của MC$_{line}$ (Cross-MR, $k=100$), mỗi lần một đặc trưng (Bảng~\ref{tab:tv2-moderators}), cũng không cho đặc trưng nào có CI 95\% loại trừ 0 (\tvModNexpl{}/\tvModN{}, $p$ nhỏ nhất \tvModPmin{}), cả ở $k=25$ và khi bỏ tcas.
+Hiện tượng bão hoà giải thích vì sao \covline{} không xếp hạng được các bộ test của tcas (Mục~\ref{sec:rq2}), nhưng tự nó không giải thích vì sao các cách đo vi sai mạnh trên replace và DuckDB nhưng yếu trên tot\_info.
 Bộ toán tử Mull trùng với tầng quy mô (các hệ thống Lớn dùng chung \tvNopsLarge{} toán tử), và với \tvNsubj{} hệ thống CI rộng, nên đây là ``không giải thích được'', chưa phải ``không có ảnh hưởng''.

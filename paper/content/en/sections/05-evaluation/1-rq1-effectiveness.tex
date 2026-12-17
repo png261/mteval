@@ -35,3 +35,7 @@ The MC group has the best direction: at Cross-MR, $k=100$, MC$_{line}$ exceeds \
 The two analyses reach the same conclusion; the advantage of MC$_{line}$ is larger here (\tvDecA{} versus \tvDecE{} in Table~\ref{tab:rq1}) mainly because of the Dirichlet split and the way $\Delta\tau$ is pooled.
 Eight measures that we defined stay in the Holm family of \tvNholmFamily{} measures but are not reported because they have no original paper; none passes Holm.
 \input{tables/table5-tv2-delta}
+
+The RQ1 results raise two questions.
+First, the original papers report much stronger correlations (Table~\ref{tab:criteria}) but mostly score per MR, whereas RQ1 uses test suites that mix all MRs; RQ2 examines how the composition of MRs changes the correlation.
+Second, the advantage of the differential measures is clear on DuckDB but absent on SQLite and tot\_info; RQ3 looks for the cause.

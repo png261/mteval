@@ -2,7 +2,8 @@
 % Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
 % Số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-A, V-B. Không có thông tin mới ngoài các mục trước.
 Để lấp khoảng trống thiếu benchmark và framework dùng chung cho các tiêu chí đủ của MT, bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí với cùng đáp án và cùng kích thước bộ test.
-Khi kích thước bộ test được cố định, chưa cách đo dành riêng cho MT nào tốt hơn độ phủ dòng một cách có ý nghĩa: các cách đo vi sai có tương quan gộp cao nhất ($\tau_b$ 0{,}15--0{,}16 so với 0{,}07), nhưng lợi thế nhỏ và phụ thuộc hệ thống, và không đặc trưng nào chúng tôi kiểm tra giải thích được sự phụ thuộc này.
+Bài báo kiểm tra trực giác rằng cách đo vi sai phải tốt hơn độ phủ vì MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau.
+Trực giác này hợp lý nhưng chưa đủ: khi kích thước bộ test được cố định, các cách đo vi sai có tương quan gộp cao nhất ($\tau_b$ 0{,}15--0{,}16 so với 0{,}07) nhưng không tốt hơn độ phủ dòng một cách có ý nghĩa, lợi thế phụ thuộc hệ thống, và cơ chế đằng sau trực giác chỉ đúng ở một số hệ thống.
 Tiêu chí cũng phải được đánh giá trong từng tổ hợp MR, vì gộp các tổ hợp tạo ra tương quan giả.
 Với người dùng MT, độ phủ truyền thống vẫn là lựa chọn mặc định hợp lý, còn một tiêu chí mới nên được kiểm tra trên dữ liệu dùng chung với kích thước bộ test cố định trước khi được dùng để đánh giá phương pháp kiểm thử.
 Trong thời gian tới, chúng tôi sẽ lấp các ô còn trống của ma trận thể loại và tầng quy mô (Bảng~\ref{tab:subjects}), nhất là trình biên dịch và tầng trung bình, bổ sung lỗi thật có kèm độ phủ, thêm các cách đo mới, và phân tích nguyên nhân của khác biệt giữa các hệ thống.

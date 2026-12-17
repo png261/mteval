@@ -6,5 +6,7 @@ Chúng tôi chạy hai mốc so sánh (Mục~\ref{sec:baselines}) và các cách
 Bộ test có kích thước cố định $k$ và được ghép từ $m = 1, \ldots, M_s$ MR theo Mục~\ref{sec:sampling}, với 3 seed.
 Mỗi cách đo được chấm bằng Kendall $\tau_b$ với MS và $\Delta\tau$ so với \covline{} (CI 95\%, Holm), rồi gộp qua các hệ thống bằng random effects (Mục~\ref{sec:metrics}).
 Bảng~\ref{tab:rq1} cho kết quả ở cấu hình tất cả MR; Hình~\ref{fig:rq2} cho kết quả theo hệ thống và số MR.
+Một phân tích thứ hai, cài đặt độc lập, kiểm tra chéo kết quả RQ1 và cung cấp các phép kiểm cho RQ3; nó được mô tả ở cuối Mục~\ref{sec:rq1}.
+Ngoài bảy cách đo đã công bố, Bảng~\ref{tab:rq1} báo cáo riêng MTcoverage, cách đo do chúng tôi định nghĩa phỏng theo~\cite{liu2024mtcoverage} vì chưa đối chiếu được định nghĩa gốc.
 Các Mục~\ref{sec:rq1}, \ref{sec:rq2} và \ref{sec:rq3} lần lượt trả lời RQ1, RQ2 và RQ3.
 Script và kết quả của mọi thực nghiệm, gồm cả phân tích kiểm tra chéo, có trong kho mã nguồn (Mục~\ref{sec:conclusion}).

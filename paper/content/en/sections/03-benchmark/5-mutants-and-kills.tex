@@ -9,7 +9,7 @@
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
 \subsection{Mutants and kill matrix (Steps 4--5)}
 \label{sec:kills}
-The ground truth of this paper is the mutation score, so this subsection describes which mutants are used and when a mutant counts as killed.
+Steps 4--5 provide requirement (c), the kill matrix that serves as ground truth; this subsection describes which mutants are used and when a mutant counts as killed.
 Mutants are generated with Mull~\cite{denisov2018mull} for the full population of every system.
 The three large systems use Mull's default operator set (\texttt{cxx\_default}) as in Ba et al.~\cite{ba2026mc}; 68 mutants of SQLite and DuckDB are excluded because they hang the program, run out of memory or run for more than 6 hours. SIR and grep use the full operator set (\texttt{cxx\_all}), so comparisons across size tiers must take the two different operator sets into account.
 For a fixed operator set, Mull enumerates all first-order mutants, so the mutant population is finite and well defined.
@@ -21,7 +21,7 @@ The number of killed mutants therefore drops from 960 to 732 (SQLite) and from 9
 On the large systems only 20--32\% of the mutants are reached by some pair (SIR: 92--100\%, grep: 53\%), so the mutation score is computed over the mutants that at least one valid pair in the pool can kill (Section~\ref{sec:metrics}).
 
 \emph{Redundant mutants.} Many killed mutants are redundant: their kill set equals or contains the kill set of another mutant.
-Only 14--73\% of the killed mutants are minimal mutants~\cite{papadakis2016threats} (e.g.\ grep 53/368, tcas 36/49), so one fault may be counted several times and the ranking of the criteria may change.
+Only 14--73\% of the killed mutants are minimal mutants~\cite{papadakis2016threats} (e.g.\ grep 53/368, tcas 36/49), so one fault may be counted several times and the ranking of the criteria may change; RQ1 therefore re-checks the results with a ground truth of minimal mutants only (Section~\ref{sec:metrics}).
 % 14/12 (second review, item 11): seeded faults and real bugs from code/experiments/full_v1/results/SUMMARY.md section 1 (faults, faults detectable):
 %   SIR 41+23+32+9+10+7+10 = 132, detected 38+11+7+5+5+3+6 = 75; grep 1/0; SQLite (realbugs.json, status ok) 83/1.
 The packages of the seven SIR programs also include the 132 seeded faults shipped with SIR, 75 of which are detected by at least one valid pair (the grep package has one more seeded fault, which no pair detects); the SQLite package includes 83 real bugs, of which the valid pairs detect only one.

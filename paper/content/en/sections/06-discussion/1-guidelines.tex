@@ -3,10 +3,10 @@
 %   (4) Section VI-B (crash-only kills 23%/35%, unreached mutants) + Section V-C (saturation).
 \subsection{Practical Recommendations}
 \begin{itemize}
-  \item \textit{Choosing a measure.} Once the test suite size is fixed, the data here are not sufficient to claim that any measure exceeds \covline, so \covline{} and \covbranch{} remain a reasonable default.
-        When per-side coverage is available, the differential measures (mc\_hit, MC) are the best candidates, but their advantage depends on the system (Section~\ref{sec:rq3}), so it should be re-checked on one's own system.
-  \item \textit{Evaluation method.} When evaluating a criterion on test suites that mix several MRs, the test suite size should be fixed and the correlation computed within each MR combination; pooling all MRs creates a spurious correlation (Section~\ref{sec:rq2}).
+  \item \textit{Choosing a measure.} Because no measure significantly exceeds \covline{} once the test suite size is fixed (RQ1), \covline{} and \covbranch{} remain a reasonable default.
+        When per-side coverage is available, the differential measures (mc\_hit, MC) are the best candidates, but their advantage depends on the system and is not yet explained (RQ3), so it should be re-checked on one's own system.
+  \item \textit{Evaluation method.} Because pooling MR combinations creates a spurious correlation (RQ2), a criterion should be evaluated with a fixed test suite size and the correlation computed within each MR combination.
   \item \textit{Cost.} The coverage-based and differential measures take under 0.1 seconds for a test suite of 100 pairs (at most 0.4 seconds on the DBMSs).
         The input diversity measures are the cheapest because they do not run the program, but their correlation with the mutation score is close to 0 here, so they cannot yet replace execution-based measures.
-  \item \textit{Building a benchmark.} The share of kills that appear only with a crash and the number of unreached mutants should be reported separately, because both change the mutation score; for large test suites, coverage saturation should also be checked.
+  \item \textit{Building a benchmark.} Because crash-only kills and unreached mutants change the ground truth (Section~\ref{sec:kills}), the share of kills that appear only with a crash and the number of unreached mutants should be reported separately; for large test suites, coverage saturation should also be checked.
 \end{itemize}

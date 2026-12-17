@@ -1,7 +1,8 @@
 % 07-conclusion / 1-summary
 % Data: Table tab:rq1 (Pooled, k = 100), Sections V-A, V-B. No new information beyond the previous sections.
 To fill the lack of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, which consists of a per-pair benchmark for 11 C/C++ systems and a framework that compares criteria under the same ground truth and the same test suite size.
-Once the test suite size is fixed, no MT-specific measure is significantly better than line coverage: the differential measures have the highest pooled correlation ($\tau_b$ 0.15--0.16 versus 0.07), but their advantage is small and depends on the system, and none of the characteristics we tested explains this dependence.
+The paper tests the intuition that differential measures should beat coverage because the MR checks only the code where the two executions differ.
+The intuition is reasonable but not sufficient: once the test suite size is fixed, the differential measures have the highest pooled correlation ($\tau_b$ 0.15--0.16 versus 0.07) but are not significantly better than line coverage, their advantage depends on the system, and the mechanism behind the intuition holds only in some systems.
 Criteria must also be evaluated within each MR combination, because pooling combinations creates a spurious correlation.
 For MT users, traditional coverage remains a reasonable default, and a new criterion should be checked on shared data with a fixed test suite size before it is used to evaluate testing approaches.
 In future work, we will fill the empty cells of the category and size tier matrix (Table~\ref{tab:subjects}), in particular compilers and the medium tier, add real faults with coverage, add new measures, and analyze the causes of the differences between systems.

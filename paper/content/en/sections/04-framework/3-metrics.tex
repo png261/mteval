@@ -40,8 +40,8 @@ Each measure has unit tests and is checked against the original paper, or agains
 Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
-  \item RQ2: a correlation is called spurious when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
-  \item RQ3: a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for an odds ratio).
+  \item RQ2: a correlation is called spurious (driven by differences between MRs rather than between test suites) when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
+  \item RQ3: a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for the odds ratio of the mechanism test in Section~\ref{sec:rq3}).
 \end{itemize}
 A non-significant result means insufficient evidence, not evidence that two measures are equivalent.
 % Scientific philosophy (course guide IT5440, I.3); moved from 01-introduction/4-research-questions.tex on 17/12.
