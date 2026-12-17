@@ -17,6 +17,7 @@ Finally, the results come from several analysis choices (two analyses, three gro
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
 The measures are re-implemented from the original papers and may therefore deviate; each measure is tested with the examples of the original paper when available, and the six distances of Cao et al. (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) have been checked against the definitions in the accepted manuscript of the original paper.
+The Docker images of the three large systems are not published, so rebuilding their packages from scratch requires rebuilding the images from the Dockerfiles of the original artifact; the published data can still be checked and recomputed with the framework.
 
 \textit{Construct validity.}
 We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
