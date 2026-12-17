@@ -85,6 +85,8 @@ large/     large tier (SQLite, DuckDB, Z3, CVC4): wrappers around mc-validity
 | `summ_kill.py` | Kill summary |
 | `run_schedule_r0999.sh` | The schedule rerun with ratio 0.999 (see Deviations) |
 | `run_all_teammate.sh` | The off-server runner given to a teammate for print_tokens and print_tokens2 |
+| `rerun_sir_cells.py SIR_PIPELINE.py DIR OUT_DIR` | DATASET_TODO_v2 item 1: reruns the stored crash and timeout cells with `OUT_CAP` 16 MB and `T_SIDE=2`, keeps each side's status and return code (−25 = output cap). Does not change the packages |
+| `stab_sir_pairs.py SIR_PIPELINE.py DIR OUT.json [N] [R]` | DATASET_TODO_v2 item 15: runs N valid pairs (default 200, seed 2026) R times (default 5) on the original program and lists the pairs whose output, side status or MR verdict changes |
 
 Environment variables used in the runs: `T_SIDE=2` (seconds per side), `MAX_TO=50` (stop a mutant after 50
 timed-out pairs), `--memory 2g` (`3g` for grep), one core per program.
@@ -109,6 +111,12 @@ et al. is in their logs. `harness_check_cwdfix.py` is the CVC4 kit check run fro
 
 Kit build, verify and the mutant run are mc-validity commands (`./mc kit build`, `./mc kit verify`, `./mc mutants`).
 The mutant run uses 2,000 mutants sampled with seed 2026 (CVC4: all 125).
+
+Reruns for DATASET_TODO_v2 (14/12/2026; they read the published packages and do not change them):
+`dtodo_tasks.py PKG_DIR SUBJ OUT` writes the task lists (item 1: DuckDB crash cells on valid pairs; item 5: 500 strict
+kill cells × 3; item 15: 500 valid pairs × 5 on the original program), `rerun_cells.py MULL_CODE KIT TASKS OUT` runs
+them inside `dc_<subject>` (fork server for SQLite only, as in the original run; DuckDB needs 6 CPUs, because its
+results depend on the thread count), and `dtodo_summary.py RES_DIR KIT_ROOT` writes the rates with Wilson 95% CIs.
 
 ## Steps for one SIR program
 

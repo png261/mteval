@@ -12,6 +12,20 @@ from mteval.exceptions import SubjectNotFoundError
 from mteval.data_loader.cache import get_subject_dir
 from mteval.telemetry.reader import load_telemetry
 from mteval.metrics.base import get_metric
+from mteval.dataset.schema_v1 import CELL_STATUSES, cell_status_from_lists
+
+
+def _pair_ids(cells: Any, n_pool: int) -> List[int]:
+    """Pair ids of an outcome list that fall in the pool; non-integer entries are skipped."""
+    out = []
+    for p in cells or []:
+        try:
+            p = int(p)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= p < n_pool:
+            out.append(p)
+    return out
 
 # Mutant statuses that mean "never produced a usable result" (build failure, equivalent mutant).
 INVALID_MUTANT_STATUSES = {
@@ -147,6 +161,8 @@ class Subject:
         Expose mutation results to metrics:
           telemetry['kill_matrix']   bool (n_mutants, n_pairs): pair violates its MR on the mutant
           telemetry['crash_matrix']  bool (n_mutants, n_pairs): pair crashes / times out on the mutant
+          telemetry['cell_status']   int8 (n_mutants, n_pairs): index into schema_v1.CELL_STATUSES (pass, violated,
+                                     crash, timeout, output_cap); from the record's cell_status, else from its lists
           telemetry['mutant_valid']  bool (n_mutants,): mutant compiled and was executed
           telemetry['mutant_ids']    array (n_mutants,) of mutant identifiers
           telemetry['minimal_mask']  bool (n_mutants,): mutant is in the minimal (subsumption) set
@@ -157,27 +173,28 @@ class Subject:
             return
         n_mut = len(records)
         kill = np.zeros((n_mut, n_pool), dtype=bool)
-        crash = np.zeros((n_mut, n_pool), dtype=bool)
+        status = np.zeros((n_mut, n_pool), dtype=np.int8)  # 0 = pass
+        code = {s: i for i, s in enumerate(CELL_STATUSES)}
         valid = np.ones(n_mut, dtype=bool)
         ids = []
         for row, rec in enumerate(records):
             ids.append(str(rec.get("id", rec.get("mid", rec.get("mutant_id", row)))))
             if str(rec.get("status", "")).lower() in INVALID_MUTANT_STATUSES:
                 valid[row] = False
-            for key, target in (("kills", kill), ("killing_tests", kill), ("crashes", crash),
-                                ("timeouts", crash), ("timedout", crash)):
-                for p in rec.get(key, []) or []:
-                    try:
-                        p = int(p)
-                    except (TypeError, ValueError):
-                        continue
-                    if 0 <= p < n_pool:
-                        target[row, p] = True
+            for key in ("kills", "killing_tests"):
+                for p in _pair_ids(rec.get(key), n_pool):
+                    kill[row, p] = True
+            cells = rec.get("cell_status")
+            for pid, s in (cells if isinstance(cells, dict) else cell_status_from_lists(rec)).items():
+                for q in _pair_ids([pid], n_pool):
+                    status[row, q] = code.get(s, code["crash"])
+        # crash, timeout and output_cap all count as a crash; a raw kill on such a cell is crash-contaminated (a crash
+        # in one arm changes the output and looks like an MR violation): the strict view keeps genuine violations only.
+        crash = status >= code["crash"]
         self.telemetry["kill_matrix"] = kill
         self.telemetry["crash_matrix"] = crash
-        # Cells that are both "MR violated" and "crashed" are crash-contaminated: a crash in one arm
-        # changes the output and looks like an MR violation. The strict view keeps genuine violations only.
-        self.telemetry["kill_matrix_strict"] = kill & ~crash
+        self.telemetry["cell_status"] = status
+        self.telemetry["kill_matrix_strict"] = status == code["violated"]
         if records and all("reached" in r for r in records):
             # mutants no pair of the pool ever executed cannot be killed by this pool
             self.telemetry["mutant_reached"] = np.array([bool(r["reached"]) for r in records])

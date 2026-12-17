@@ -152,6 +152,25 @@ Unchanged from today (all packages already agree):
   valid or not, whose a or b side runs the mutated line), `kills`, `crashes`, `timedout` (valid pair ids),
   `aborted_after_timeouts`, and `equivalent` (`null` until an equivalence filter runs). All packages have these
   fields today except `equivalent` and `aborted_after_timeouts`.
+* `cell_status` (optional, added 14/12/2026, DATASET_TODO_v2 item 1): one outcome per (mutant, valid pair) cell,
+  `{pair id: "violated" | "crash" | "timeout" | "output_cap"}`; a valid pair that is not listed is `pass`. `violated`
+  = the MR is violated with both sides ending normally (a strict kill); `output_cap` = a side went over the 16 MB
+  stdout cap (SIGXFSZ, rc −25) and is counted as a crash. It must agree with the lists: `violated` = `kills` −
+  `crashes` − `timedout`, `crash` + `output_cap` = `crashes` − `timedout`, `timeout` = `timedout`; the validator
+  checks this. Without the field, readers derive it from the lists (timeout before crash before violated), so the
+  strict kill matrix is the same either way. The strict counts differ from the raw `kills` because a crash or timeout
+  cell is also listed in `kills` (SQLite 960 raw, 735 without crash cells, 732 also without timeout cells).
+* `op` is the Mull operator. The three large systems use Mull's `cxx_default` group and SIR/grep use `cxx_all`; the
+  18 `cxx_default` operators (the union seen in the SQLite, DuckDB and Z3 packages) are `cxx_add_to_sub`,
+  `cxx_sub_to_add`, `cxx_mul_to_div`, `cxx_div_to_mul`, `cxx_rem_to_div`, `cxx_minus_to_noop`,
+  `cxx_pre_inc_to_pre_dec`, `cxx_post_inc_to_post_dec`, `cxx_eq_to_ne`, `cxx_ne_to_eq`, `cxx_gt_to_le`,
+  `cxx_ge_to_lt`, `cxx_lt_to_ge`, `cxx_le_to_gt`, `cxx_gt_to_ge`, `cxx_ge_to_gt`, `cxx_lt_to_le`, `cxx_le_to_lt`.
+  Filtering on them gives the common operator set of DATASET_TODO_v2 item 4.
+* `mutant_subsumption.json` (optional, written by `tools/publish/make_subsumption.py`): `minimal_mutants`, the
+  dynamic minimal set (Ammann et al., ICST 2014; one mutant of lowest `mid` per kill set with no strict subset) from
+  the raw `kills` on valid pairs, which the loader uses for `MS_mt_min` instead of recomputing it;
+  `minimal_mutants_strict`, the same from strict kills, without the MRs in `strict_excluded_mrs` (Z3: `sae`, as the
+  paper's ground truth); `killed` and `killed_strict` count the killed mutants behind each set.
 
 ## Seeded faults and real bugs (optional)
 

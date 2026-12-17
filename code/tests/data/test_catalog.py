@@ -72,3 +72,20 @@ def test_catalog_empty_dict_is_respected_and_packaged_wins(tmp_path, monkeypatch
     assert cat.get_subject("sqlite")["md5"] != "stale"      # packaged data is authoritative
     assert cat.get_subject("mine") == {"tier": "custom"}    # user additions survive
     assert Catalog({"subjects": {"a": {"tier": None}}}).filter_subjects(tier="large") == []
+
+
+def test_shipped_minimal_set_equals_the_one_subject_computes():
+    """tools/publish/make_subsumption.py (DATASET_TODO_v2 item 6) keeps MS_mt_min unchanged: same rule as Subject."""
+    import importlib.util
+    from pathlib import Path
+    import numpy as np
+    from mteval.core.subject import minimal_mask_from_kills
+    spec = importlib.util.spec_from_file_location("ms", Path(__file__).resolve().parents[2] / "tools" / "publish" / "make_subsumption.py")
+    ms = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ms)
+    rng = np.random.default_rng(0)
+    for _ in range(50):
+        kill = rng.random((12, 6)) < 0.3
+        kill[3] = kill[1]                      # duplicate kill sets keep only the lowest row
+        got = ms.minimal([(i, i, frozenset(np.flatnonzero(kill[i]).tolist())) for i in range(12)])
+        assert set(got) == set(np.flatnonzero(minimal_mask_from_kills(kill, np.ones(12, bool))).tolist())

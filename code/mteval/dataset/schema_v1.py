@@ -41,6 +41,8 @@ CLEAN_STATUSES = {"pass", "fail", "nondet", "nondet_or_status", "cov_empty", "co
 SUITES = range(1, 11)     # original suites; suite 0 = pairs outside the 10 suites, no reference row
 INPUT_KEYS = {"argv", "stdin", "file"}
 OUTCOME_KEYS = ("kills", "crashes", "timedout")
+# One outcome per (mutant, valid pair) cell (DATASET_TODO_v2 item 1); "pass" cells are not listed in cell_status.
+CELL_STATUSES = ("pass", "violated", "crash", "timeout", "output_cap")
 ROW_FIELDS = ("valid_pairs", "line", "branch", "func", "mc_line", "killed", "crashed", "ms")
 COV_KINDS = ("line", "branch", "func")
 TOLERANCE = 1e-9          # expected_metrics.json is written by the packer from the same data
@@ -143,6 +145,42 @@ def _check_clean(clean: Any, pairs: List[Dict[str, Any]], errors: List[str]) -> 
     return {int(k) for k, v in clean.items() if isinstance(v, dict) and v.get("status") == "pass" and str(k).isdigit()}
 
 
+def cell_status_from_lists(rec: Dict[str, Any]) -> Dict[str, str]:
+    """The non-pass cells of a mutant record from its outcome lists: a timeout wins over a crash, a crash over a violated
+    MR (a pair in both kills and crashes is a crash). Lists cannot tell output_cap from crash: that needs the side's
+    signal (cell_status written by the packer). Older key names (killing_tests, timeouts) are read too."""
+    st = {str(p): "violated" for key in ("kills", "killing_tests") for p in rec.get(key) or []}
+    st.update({str(p): "crash" for p in rec.get("crashes") or []})
+    st.update({str(p): "timeout" for key in ("timedout", "timeouts") for p in rec.get(key) or []})
+    return st
+
+
+def _check_cell_status(name: str, rec: Dict[str, Any], valid: Set[int], errors: List[str]) -> None:
+    """cell_status is optional; when present it must agree with the outcome lists that older readers use."""
+    st = rec.get("cell_status")
+    if st is None:
+        return
+    if not isinstance(st, dict) or not all(str(k).isdigit() for k in st):
+        errors.append(f"{name}: cell_status must map pair ids to statuses")
+        return
+    bad = {v for v in st.values() if v not in CELL_STATUSES[1:]}
+    if bad:
+        errors.append(f"{name}: cell_status has unknown values {sorted(map(str, bad))}; allowed {list(CELL_STATUSES[1:])}")
+    off = {int(k) for k in st} - valid
+    if off:
+        errors.append(f"{name}: cell_status on {len(off)} pairs that are not valid (ids {_ids(off)})")
+    def cells(*vals: str) -> Set[int]:
+        return {int(k) for k, v in st.items() if v in vals}
+
+    kills, crashes, timedout = (set(rec.get(k) or []) for k in OUTCOME_KEYS)
+    for label, got, want in (("violated", cells("violated"), kills - crashes - timedout),
+                             ("crash/output_cap", cells("crash", "output_cap"), crashes - timedout),
+                             ("timeout", cells("timeout"), timedout)):
+        if got != want:
+            errors.append(f"{name}: cell_status {label} cells disagree with the kills/crashes/timedout lists "
+                          f"(only in cell_status: {_ids(got - want) or '-'}; only in the lists: {_ids(want - got) or '-'})")
+
+
 def _check_outcomes(name: str, rec: Dict[str, Any], valid: Set[int], errors: List[str]) -> None:
     for key in OUTCOME_KEYS:
         cells = rec.get(key)
@@ -152,6 +190,7 @@ def _check_outcomes(name: str, rec: Dict[str, Any], valid: Set[int], errors: Lis
         off = set(cells) - valid
         if off:
             errors.append(f"{name}: {key} on {len(off)} pairs that are not valid (ids {_ids(off)})")
+    _check_cell_status(name, rec, valid, errors)
 
 
 def _check_mutants(recs: Any, meta: Dict[str, Any], valid: Set[int], errors: List[str]) -> List[Dict[str, Any]]:
