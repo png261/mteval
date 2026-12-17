@@ -1,9 +1,18 @@
 % 06-discussion / 2-threats
 % k, seeds, B: code/experiments/full_v1/common.py; mutant counts of Ba et al.: Section 4 of the original paper.
-% Only threats that do not depend on the results are listed. Crash/reached figures: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
+% Conclusion validity: power/MDE and SE inflation from tables/tv2-numbers.tex (tv2_v5); package counts from Table IV;
+%   decision-rule dates: Holm in code/docs/PROTOCOL.md (2026-11-28), RQ2/RQ3 thresholds added 2026-12-14 (results 2026-12-09).
+% The other paragraphs list only threats that do not depend on the results. Crash/reached figures: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
 % Cao 2013: the formulas in code/mteval/metrics/distance/_distances.py match Section II-B of the accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733); the Verification column of REGISTRY.md needs updating.
 \subsection{Threats to Validity}
+
+\textit{Conclusion validity.}
+With \tvNsubj{} systems the pooled comparisons have low statistical power: for \texttt{MC\_line}, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
+The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of \texttt{MC\_line} at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
+The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the independent analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
+A pooled value in Table~\ref{tab:rq1} uses only the packages where the measure is defined, so two pooled values may rest on different packages (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 packages, TSDm 6).
+Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:intro}).
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
