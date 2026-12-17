@@ -3,17 +3,15 @@
 % Tương ứng RCAEval: Abstract (khoảng trống → benchmark → framework → kết quả sơ bộ → link).
 % ---------------------------------------------------------------------
 \begin{abstract}
-% Câu 1 — Bối cảnh; Câu 2 — Khoảng trống. (Abstract không trích dẫn.)
-Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, kéo theo nhu cầu đo độ đủ của bộ test MT, tức là bộ test có khả năng phát hiện lỗi tốt đến đâu.
-Tuy nhiên, MT chưa có benchmark và framework dùng chung để đánh giá các tiêu chí này: mỗi tiêu chí được đánh giá riêng rẽ trên dữ liệu và giao thức riêng, phần lớn trên chương trình nhỏ và không kiểm soát kích thước bộ test, nên chưa thể biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
-% Câu 3--4 — Đóng góp dataset (số liệu: Bảng~\ref{tab:subjects}, Zenodo v1.0; quần thể mutant, sáu bước, bốn tiêu chí: Mục III, 0-overview và 6-quality-and-format); Câu 5 — Đóng góp framework.
-Chúng tôi giới thiệu \mteval{}, bộ benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR (49.604 cặp hợp lệ), độ phủ của từng bên trong cặp và kill matrix giữa cặp test và 44.403 mutant.
-Mỗi hệ thống dùng toàn bộ quần thể mutant do Mull sinh ra (trừ 68 mutant vượt giới hạn thời gian hoặc bộ nhớ), và mọi gói dữ liệu được tạo theo cùng một quy trình sáu bước trong các ảnh Docker cố định phiên bản, rồi được kiểm chứng theo bốn tiêu chí: nhãn kill đúng, đáp án phân biệt được các bộ test, khớp với số liệu của bài gốc và tái lập được trên máy khác, kèm báo cáo các chỗ chưa đạt (như MC và MS của Z3 so với bài gốc).
-Trên bộ dữ liệu này, framework \mteval{} so sánh bảy cách đo thuộc năm nhóm, lấy từ sáu công trình đã công bố, với cùng đáp án và cùng kích thước bộ test, bằng tương quan Kendall giữa giá trị cách đo và mutation score.
-Với bộ test 100 cặp, các cách đo dựa trên khác biệt giữa hai lần chạy có tương quan gộp cao nhất (0,16 với cách đo theo số lần thực thi và 0,15 với Metamorphic Coverage, so với 0,07 của độ phủ dòng), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm, và kết quả khác nhau nhiều giữa các hệ thống.
-Khi tính riêng trong từng tổ hợp MR, tương quan thay đổi ít theo số MR trong bộ test; nếu gộp các MR mà không tách, khác biệt giữa các MR tạo ra tương quan giả.
-% Số liệu: Bảng tab:rq1 (cột Gộp, k = 100) và Mục V-B, V-C. Abstract trên form arXiv phải là tiếng Anh (tối đa 1.920 ký tự): dịch sau khi chốt.
-% Liên kết artifact: giữ ngoài khung tomtat để luôn hiển thị (như RCAEval đặt link trong abstract).
+% 17/12: rút gọn theo code/docs/PAPER_TODO_v1.md mục 2 (≤ 200 từ, thêm RQ3). Số liệu: Bảng tab:subjects, tab:rq1 (Gộp, k = 100), Mục V-B, V-C.
+Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, nên cần đo độ đủ của bộ test MT, tức bộ test phát hiện lỗi tốt đến đâu.
+Tuy nhiên, MT chưa có benchmark và framework dùng chung để đánh giá các tiêu chí độ đủ: mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test, nên chưa biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
+Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR, độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant; mọi gói dữ liệu được tạo bằng cùng một quy trình và được kiểm chứng theo bốn tiêu chí chất lượng.
+Framework \mteval{} so sánh bảy cách đo thuộc năm nhóm với cùng đáp án và cùng kích thước bộ test, bằng tương quan Kendall với mutation score.
+Với bộ test 100 cặp, các cách đo dựa trên khác biệt giữa hai lần chạy có tương quan gộp cao nhất (0,15--0,16, so với 0,07 của độ phủ dòng), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm.
+Khi tính trong từng tổ hợp MR, tương quan thay đổi ít theo số MR; gộp các MR mà không tách tạo ra tương quan giả.
+Kết quả khác nhau nhiều giữa các hệ thống, và không đặc trưng nào chúng tôi kiểm tra (tầng quy mô, số MR, kích thước bộ test) giải thích được khác biệt này.
+% Liên kết artifact: luôn hiển thị (như RCAEval đặt link trong abstract).
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

@@ -5,15 +5,20 @@
 % MTcoverage (Liu 2024, bài trả phí) chưa đối chiếu được định nghĩa nên được thay bằng k-MR của Fu 2024 (đã đối chiếu PDF) làm cách đo của nhóm 4.
 \subsection{Các tiêu chí được đánh giá}
 \label{sec:bg-criteria}
-Chúng tôi đánh giá bảy cách đo thuộc năm nhóm, lấy từ sáu công trình (Bảng~\ref{tab:criteria}); ký hiệu $\mathrm{Cov}(t)$ là tập phần tử mã (dòng, nhánh hoặc hàm) mà input $t$ chạy qua.
+Chúng tôi đánh giá bảy cách đo thuộc năm nhóm, lấy từ sáu công trình (Bảng~\ref{tab:criteria}).
+Ở đây \emph{tiêu chí} là một ý tưởng (ví dụ độ phủ vi sai), còn \emph{cách đo} là một cách tính cụ thể của nó (ví dụ MC$_{line}$); $\mathrm{Cov}(t)$ là tập phần tử mã (dòng, nhánh hoặc hàm) mà input $t$ chạy qua.
 Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà ba nhóm đầu tính tới.
 \input{figures/fig-example}
-
-\textit{Nhóm 1, độ phủ truyền thống}, lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}; điểm yếu của nhóm này là hai bên chạy cùng một đường vẫn được tính là phủ, dù MR không kiểm chứng được gì trên phần mã đó.
-\textit{Nhóm 2, độ phủ vi sai}, chỉ tính phần mã mà đúng một bên chạy qua: MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}, còn khoảng cách CMD đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
-\textit{Nhóm 3, tần suất thực thi}, tính cả phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau (\textit{mc\_hit}, một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}, cùng ý tưởng với khoảng cách Hamming theo tần suất~\cite{cao2013correlation}).
-\textit{Nhóm 4, gắn với MR}, đặt yêu cầu lên cả input nguồn lẫn MR: tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $k$ MR, nên với $k \ge 2$ nó chỉ tính được khi một input nguồn được dùng cho nhiều MR.
-\textit{Nhóm 5, đa dạng input}, không cần chạy chương trình: độ đa dạng văn bản giữa input nguồn và input follow-up~\cite{giramata2025fairness} và Test Set Diameter, độ đa dạng của cả bộ test tính bằng khoảng cách nén~\cite{feldt2016diameter}.
-
+\begin{itemize}
+  \item \textit{Độ phủ truyền thống} (nhóm 1) lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}.
+        Điểm yếu: hai bên chạy cùng một đường vẫn được tính là phủ, dù MR không kiểm chứng được gì trên phần mã đó.
+  \item \textit{Độ phủ vi sai} (nhóm 2) chỉ tính phần mã mà đúng một bên chạy qua.
+        MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}; khoảng cách CMD đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
+  \item \textit{Tần suất thực thi} (nhóm 3) tính thêm phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau: \textit{mc\_hit}, một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}, cùng ý tưởng với khoảng cách Hamming theo tần suất~\cite{cao2013correlation}.
+  \item \textit{Gắn với MR} (nhóm 4): tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $k$ MR.
+        Với $k \ge 2$, nó chỉ tính được khi một input nguồn được dùng cho nhiều MR ($k$ ở đây khác với kích thước bộ test $k$ ở Mục~\ref{sec:sampling}).
+  \item \textit{Đa dạng input} (nhóm 5) không cần chạy chương trình: độ đa dạng văn bản giữa input nguồn và input follow-up~\cite{giramata2025fairness}, và Test Set Diameter, độ đa dạng của cả bộ test tính bằng khoảng cách nén~\cite{feldt2016diameter}.
+\end{itemize}
+Nhóm 2 và nhóm 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên phần sau gọi chung chúng là \emph{các cách đo vi sai}.
 Các kết luận của bài gốc ở Bảng~\ref{tab:criteria} được rút ra trên hệ thống, đáp án và giao thức khác nhau, phần lớn theo từng MR và không cố định kích thước bộ test, nên không so sánh trực tiếp với nhau được.
 \input{tables/table3-criteria}

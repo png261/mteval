@@ -11,18 +11,19 @@ Kill cells that also have a crash or a timeout are excluded, because a crash on 
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-where $\mathrm{kill}^{s}$ is the kill matrix with the crash cells removed (\texttt{MS\_mt\_rel\_strict}).
-To check sensitivity to the ground truth, we recompute the results with the version that keeps crashes (\texttt{MS\_mt\_rel}) and the version computed only on the set of minimal mutants (\texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
+where $\mathrm{kill}^{s}$ is the kill matrix with the crash cells removed; in the code, this ground truth is \texttt{MS\_mt\_rel\_strict}.
+To check sensitivity to the ground truth, we recompute the results with the version that keeps crashes (MS$_{crash}$, \texttt{MS\_mt\_rel}) and the version computed only on the set of minimal mutants (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
 
 \textbf{Meta-metrics.}
 For each configuration (package, $m$, $k$), each test suite yields one score of the measure $X$ and one MS value.
 The quality of $X$ is Kendall's $\tau_b$ between these two sequences; $\tau_b$ corrects for ties, which are frequent because MS takes only a few distinct values.
+$\tau_b = 0$ means that the ranking by $X$ is unrelated to the ranking by MS and $\tau_b = 1$ that they agree completely; without ties, $\tau_b = 0.15$ means that of two randomly chosen test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
 When the score of $X$ or MS is constant over all test suites, $\tau_b$ is undefined and is reported as ``--'' (not replaced by 0).
 To compare with traditional coverage, we use
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covline, \mathrm{MS}),
 \]
-with a 95\% confidence interval from a paired bootstrap ($B = 1000$): the test suites are resampled with replacement, and both $\tau_b$ values are recomputed on the same sample.
+($\Delta\tau > 0$ means that $X$ ranks test suites by MS better than \covline), with a 95\% confidence interval from a paired bootstrap ($B = 1000$): the test suites are resampled with replacement, and both $\tau_b$ values are recomputed on the same sample.
 Partial Kendall
 \[
 \tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
@@ -30,7 +31,18 @@ Partial Kendall
 with $Y = \mathrm{MS}$ and $Z = \covline$, indicates whether $X$ carries \emph{additional} information beyond line coverage: $\tau_{XY\cdot Z} \approx 0$ means that $X$ merely restates \covline.
 
 \textbf{Inference.}
-The $p$-values of $\Delta\tau$ are adjusted with the Holm correction \cite{holm1979simple} within each package (every measure against \covline).
-The $\tau_b$ values of the packages are pooled with DerSimonian--Laird random effects on the Fisher $z$ scale (an approximation for Kendall's $\tau$), with a 95\% CI and $I^2$ \cite{arcuri2014hitchhiker}.
+Because many measures are compared with \covline, the $p$-values of $\Delta\tau$ are adjusted with the Holm correction \cite{holm1979simple} within each system, to avoid false conclusions from multiple comparisons.
+The $\tau_b$ values of the packages are pooled with DerSimonian--Laird random effects on the Fisher $z$ scale (an approximation for Kendall's $\tau$), with a 95\% CI and $I^2$ \cite{arcuri2014hitchhiker}; $I^2$ is the share of the variation between systems that is not due to sampling noise, so a high $I^2$ means that the results truly differ across systems.
 The computation cost is measured on 20 test suites with $k = 100$ per package: the coverage-based and differential measures need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the distance measures precompute a distance matrix for the whole package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
-Each measure is covered by unit tests; the coverage, baseline and k-MR measures are checked against the definitions in the original papers, MC is checked against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm is a line-by-line port of the original code of Feldt et al.\ (only the unit is changed to one test pair), while the distance measures of Cao et al.\ and the text-diversity measures have no original code and are therefore implemented from the formulas in the papers (the six distances of Cao et al.\ were checked against the accepted manuscript of the original paper); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
+Each measure has unit tests and is checked against the original paper, or against the original code when available (MC against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm as a line-by-line port of the code of Feldt et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against); Cao et al. details: Section VI-B (internal validity)
+
+\textbf{Decision rules.}
+Each research question has one decision rule:
+\begin{itemize}
+  \item RQ1: a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
+  \item RQ2: a correlation is called spurious when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
+  \item RQ3: a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for an odds ratio).
+\end{itemize}
+A non-significant result means insufficient evidence, not evidence that two measures are equivalent.
+% Scientific philosophy (course guide IT5440, I.3); moved from 01-introduction/4-research-questions.tex on 17/12.
+This is a controlled, falsifiable experiment: the Holm correction of RQ1 was fixed in the evaluation protocol before the experiments (the thresholds of RQ2 and RQ3 were set after the first results), and all data and code are released so that others can check the results.

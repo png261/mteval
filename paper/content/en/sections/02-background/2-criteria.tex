@@ -4,15 +4,20 @@
 % The definition of MTcoverage (Liu 2024, paywalled) could not be checked, so k-MR of Fu 2024 (checked against the PDF) is the measure of group 4.
 \subsection{Evaluated Criteria}
 \label{sec:bg-criteria}
-We evaluate seven measures from five groups, taken from six works (Table~\ref{tab:criteria}); $\mathrm{Cov}(t)$ denotes the set of code elements (lines, branches or functions) executed by input $t$.
+We evaluate seven measures from five groups, taken from six works (Table~\ref{tab:criteria}).
+Here a \emph{criterion} is an idea (e.g., differential coverage) and a \emph{measure} is one concrete way to compute it (e.g., MC$_{line}$); $\mathrm{Cov}(t)$ denotes the set of code elements (lines, branches or functions) executed by input $t$.
 Fig.~\ref{fig:example} illustrates, on one test pair, the code that the first three groups count.
 \input{figures/fig-example}
-
-\textit{Group 1, traditional coverage}, takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}; its weakness is that code is still counted as covered when both sides follow the same path, even though the MR validates nothing on that code.
-\textit{Group 2, differential coverage}, counts only the code executed by exactly one side: MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}, whereas the CMD distance counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
-\textit{Group 3, execution frequency}, also counts elements that both sides execute but with different execution counts (\textit{mc\_hit}, an option in the MC artifact~\cite{ba2026mcartifact}, the same idea as the frequency-based Hamming distance~\cite{cao2013correlation}).
-\textit{Group 4, MR-aware}, places requirements on both the source input and the MRs: the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $k$ MRs, so for $k \ge 2$ it can only be computed when one source input is used for several MRs.
-\textit{Group 5, input diversity}, does not need to run the program: the textual diversity between the source input and the follow-up input~\cite{giramata2025fairness}, and Test Set Diameter, the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
-
+\begin{itemize}
+  \item \textit{Traditional coverage} (group 1) takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
+        Its weakness: code is still counted as covered when both sides follow the same path, even though the MR validates nothing there.
+  \item \textit{Differential coverage} (group 2) counts only the code executed by exactly one side.
+        MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}; the CMD distance counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
+  \item \textit{Execution frequency} (group 3) also counts elements that both sides execute with different execution counts: \textit{mc\_hit}, an option in the MC artifact~\cite{ba2026mcartifact}, the same idea as the frequency-based Hamming distance~\cite{cao2013correlation}.
+  \item \textit{MR-aware} (group 4): the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $k$ MRs.
+        For $k \ge 2$ it can only be computed when one source input is used for several MRs (this $k$ differs from the test suite size $k$ of Section~\ref{sec:sampling}).
+  \item \textit{Input diversity} (group 5) does not need to run the program: the textual diversity between the source and follow-up inputs~\cite{giramata2025fairness}, and Test Set Diameter, the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
+\end{itemize}
+Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
 The conclusions of the original papers in Table~\ref{tab:criteria} were drawn on different systems, ground truths and protocols, mostly per MR and without fixing the test suite size, so they cannot be compared directly with one another.
 \input{tables/table3-criteria}

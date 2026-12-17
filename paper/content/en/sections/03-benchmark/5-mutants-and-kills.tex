@@ -9,10 +9,11 @@
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
 \subsection{Mutants and kill matrix (Steps 4--5)}
 \label{sec:kills}
+The ground truth of this paper is the mutation score, so this subsection describes which mutants are used and when a mutant counts as killed.
 Mutants are generated with Mull~\cite{denisov2018mull} for the full population of every system.
-The three large systems use Mull's default operator set (\texttt{cxx\_default}) as in Ba et al.~\cite{ba2026mc}; in SQLite and DuckDB, 33 of 19,361 and 35 of 14,363 mutants are excluded because they hang the program, run out of memory or run for more than 6 hours, leaving 19,328 and 14,328. SIR and grep use the full operator set (\texttt{cxx\_all}), so comparisons across size tiers must take the two different operator sets into account.
+The three large systems use Mull's default operator set (\texttt{cxx\_default}) as in Ba et al.~\cite{ba2026mc}; 68 mutants of SQLite and DuckDB are excluded because they hang the program, run out of memory or run for more than 6 hours. SIR and grep use the full operator set (\texttt{cxx\_all}), so comparisons across size tiers must take the two different operator sets into account.
 For a fixed operator set, Mull enumerates all first-order mutants, so the mutant population is finite and well defined.
-A mutant that no pair reaches cannot be killed, so only the reached mutants need to be actually run, and the rest are recorded as not killed; in SQLite, DuckDB, Z3 and grep, the numbers of reached mutants are 6,112, 4,053, 1,306 and 1,586, respectively.
+A mutant that no pair reaches cannot be killed, so only the reached mutants need to be actually run, and the rest are recorded as not killed.
 
 Each valid pair is run on each mutant; a (mutant, pair) cell is a \emph{kill} when the MR is violated, while crashes and timeouts are recorded separately.
 The default ground truth does not count cells with a crash or a timeout: when one side crashes or runs out of time, the two results differ even though the MR was never really checked; for crashes alone, 23\% (SQLite) and 35\% (DuckDB) of the killed mutants are killed only through these cells.

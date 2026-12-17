@@ -1,9 +1,9 @@
 % 05-evaluation / 0-setup — experimental setup
 % Scripts: code/experiments/full_v1/run_full.sh (scoring), run_overnight.sh (Fig. 2, cost), results/SUMMARY.md, results_combo/OVERNIGHT_SUMMARY.md (11 packages)
 % Data: Zenodo package 10.5281/zenodo.24424157, downloaded on 2026-12-08 (MANIFEST.sha256 checked). 16 CPUs, Python 3.12.
-We run 3 baselines and the measures of 5 groups (Table~\ref{tab:criteria}) on all 11 packages of \mteval{} (Table~\ref{tab:subjects}).
+We run the two reference points (Section~\ref{sec:baselines}) and the measures of 5 groups (Table~\ref{tab:criteria}) on all 11 systems of \mteval{} (Table~\ref{tab:subjects}).
 Test suites have a fixed size $k$ and are composed from $m = 1, \ldots, M_s$ MRs as described in Section~\ref{sec:sampling}, with 3 seeds.
-Each measure is scored by Kendall $\tau_b$ against \texttt{MS\_mt\_rel\_strict} and by $\Delta\tau$ relative to \covline{} (95\% CI, Holm), and then pooled across packages with random effects (Section~\ref{sec:metrics}).
-Table~\ref{tab:rq1} gives the results for the all-MR configuration; Fig.~\ref{fig:rq2} gives the results by package and number of MRs.
+Each measure is scored by Kendall $\tau_b$ against MS and by $\Delta\tau$ relative to \covline{} (95\% CI, Holm), and then pooled across systems with random effects (Section~\ref{sec:metrics}).
+Table~\ref{tab:rq1} gives the results for the all-MR configuration; Fig.~\ref{fig:rq2} gives the results by system and number of MRs.
 Sections~\ref{sec:rq1}, \ref{sec:rq2} and \ref{sec:rq3} answer RQ1, RQ2 and RQ3.
-All experiments can be re-run with the scripts in \texttt{code/experiments/full\_v1}; the cross-check analysis (Tables~\ref{tab:tv2-delta} and~\ref{tab:tv2-moderators}) and its results are in \texttt{code/experiments/tv2\_v5}.
+The scripts and results of every experiment, including the cross-check analysis, are in the source repository (Section~\ref{sec:conclusion}).

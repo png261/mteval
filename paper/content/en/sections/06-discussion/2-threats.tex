@@ -6,13 +6,14 @@
 % Cao 2013: the formulas in code/mteval/metrics/distance/_distances.py match Section II-B of the accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733); the Verification column of REGISTRY.md needs updating.
 \subsection{Threats to Validity}
+\label{sec:threats}
 
 \textit{Conclusion validity.}
-With \tvNsubj{} systems the pooled comparisons have low statistical power: for \texttt{MC\_line}, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
-The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of \texttt{MC\_line} at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
-The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the independent analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
-A pooled value in Table~\ref{tab:rq1} uses only the packages where the measure is defined, so two pooled values may rest on different packages (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 packages, TSDm 6).
-Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:intro}).
+With \tvNsubj{} systems the pooled comparisons have low statistical power: for MC$_{line}$, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
+The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of MC$_{line}$ at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
+The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the cross-check analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
+A pooled value in Table~\ref{tab:rq1} uses only the systems where the measure is defined, so two pooled values may rest on different systems (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 systems, TSDm 6).
+Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:metrics}).
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
@@ -22,8 +23,7 @@ The Docker images of the three large systems are not published, so rebuilding th
 \textit{Construct validity.}
 We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
 The SIR packages also contain seeded-fault versions and the SQLite package contains real bugs (Section~\ref{sec:kills}); we do not use them as ground truth because they exist only for the small SIR programs and one large system, so our conclusions concern mutants and do not extend to real faults.
-On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
-In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
+On the DBMSs, a substantial share of the mutants are killed only through runs with a crash, and most mutants are not reached by any pair (Section~\ref{sec:kills}); the ground truth therefore drops crash cells and counts only the mutants that at least one valid pair can kill (Section~\ref{sec:metrics}).
 
 \textit{External validity.}
 The benchmark contains only C/C++ programs; the medium tier contains only grep, the large tier only three systems, and there is no compiler yet (Table~\ref{tab:subjects}).

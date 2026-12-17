@@ -3,8 +3,10 @@
 %   (4) Section VI-B (crash-only kills 23%/35%, unreached mutants) + Section V-C (saturation).
 \subsection{Practical Recommendations}
 \begin{itemize}
-  \item \textit{Choosing a measure.} Once the test suite size is fixed, the data here are not sufficient to claim that any measure exceeds \covline, so \covline{} and \covbranch{} remain a reasonable default choice; the differential measures (mc\_hit, MC) are the best candidates when per-side coverage is already available, with a small advantage in the same direction in most systems, but their advantage varies by system (clear on replace, DuckDB and grep, absent on tot\_info), so it should be re-checked on one's own system.
+  \item \textit{Choosing a measure.} Once the test suite size is fixed, the data here are not sufficient to claim that any measure exceeds \covline, so \covline{} and \covbranch{} remain a reasonable default.
+        When per-side coverage is available, the differential measures (mc\_hit, MC) are the best candidates, but their advantage depends on the system (Section~\ref{sec:rq3}), so it should be re-checked on one's own system.
   \item \textit{Evaluation method.} When evaluating a criterion on test suites that mix several MRs, the test suite size should be fixed and the correlation computed within each MR combination; pooling all MRs creates a spurious correlation (Section~\ref{sec:rq2}).
-  \item \textit{Cost.} The coverage-based and differential measures can be computed in under 0.1 seconds for a test suite of 100 pairs (at most 0.4 seconds on the DBMSs). The input diversity measures are the cheapest because they do not require running the program, but they have a correlation close to 0 with the mutation score on the systems studied here, so they cannot yet replace execution-based measures.
-  \item \textit{Building a benchmark.} The proportion of kills that appear only with a crash and the number of unreached mutants should be reported separately, because both change the mutation score; for large test suites, coverage saturation should also be checked, because the score then no longer distinguishes the test suites.
+  \item \textit{Cost.} The coverage-based and differential measures take under 0.1 seconds for a test suite of 100 pairs (at most 0.4 seconds on the DBMSs).
+        The input diversity measures are the cheapest because they do not run the program, but their correlation with the mutation score is close to 0 here, so they cannot yet replace execution-based measures.
+  \item \textit{Building a benchmark.} The share of kills that appear only with a crash and the number of unreached mutants should be reported separately, because both change the mutation score; for large test suites, coverage saturation should also be checked.
 \end{itemize}

@@ -4,8 +4,10 @@
 %   (4) Mục VI-B (kill do crash 23%/35%, mutant không được chạy tới) + Mục V-C (bão hoà).
 \subsection{Khuyến nghị thực tiễn}
 \begin{itemize}
-  \item \textit{Chọn cách đo.} Khi đã cố định kích thước bộ test, dữ liệu ở đây chưa đủ để khẳng định cách đo nào vượt \covline, nên \covline{} và \covbranch{} vẫn là lựa chọn mặc định hợp lý; các cách đo vi sai (mc\_hit, MC) là ứng viên tốt nhất khi đã có độ phủ từng bên, với lợi thế nhỏ và cùng chiều ở phần lớn hệ thống, nhưng lợi thế của chúng thay đổi theo hệ thống (rõ trên replace, DuckDB và grep, không có trên tot\_info), nên cần kiểm tra lại trên hệ thống của mình.
+  \item \textit{Chọn cách đo.} Khi đã cố định kích thước bộ test, dữ liệu ở đây chưa đủ để khẳng định cách đo nào vượt \covline, nên \covline{} và \covbranch{} vẫn là lựa chọn mặc định hợp lý.
+        Khi đã có độ phủ từng bên, các cách đo vi sai (mc\_hit, MC) là ứng viên tốt nhất, nhưng lợi thế của chúng phụ thuộc hệ thống (Mục~\ref{sec:rq3}) nên cần kiểm tra lại trên hệ thống của mình.
   \item \textit{Cách đánh giá.} Khi đánh giá một tiêu chí trên bộ test trộn nhiều MR, cần cố định kích thước bộ test và tính tương quan trong từng tổ hợp MR; gộp mọi MR tạo ra tương quan giả (Mục~\ref{sec:rq2}).
-  \item \textit{Chi phí.} Các cách đo theo độ phủ và vi sai tính được trong dưới 0,1 giây cho một bộ test 100 cặp (tối đa 0,4 giây trên DBMS). Các cách đo đa dạng input rẻ nhất vì không cần chạy chương trình, nhưng có tương quan gần 0 với mutation score trên các hệ thống ở đây, nên chưa thể thay cho cách đo dựa trên thực thi.
-  \item \textit{Xây dựng benchmark.} Nên báo cáo riêng tỉ lệ kill chỉ xuất hiện khi có crash và số mutant không được chạy tới, vì cả hai làm thay đổi mutation score; với bộ test lớn, nên kiểm tra thêm độ bão hoà của độ phủ, vì khi đó điểm không còn phân biệt được các bộ test.
+  \item \textit{Chi phí.} Các cách đo theo độ phủ và vi sai tính được trong dưới 0,1 giây cho một bộ test 100 cặp (tối đa 0,4 giây trên DBMS).
+        Các cách đo đa dạng input rẻ nhất vì không cần chạy chương trình, nhưng tương quan gần 0 với mutation score ở đây nên chưa thay được cách đo dựa trên thực thi.
+  \item \textit{Xây dựng benchmark.} Nên báo cáo riêng tỉ lệ kill chỉ có khi crash và số mutant không được chạy tới, vì cả hai làm thay đổi mutation score; với bộ test lớn, nên kiểm tra độ bão hoà của độ phủ.
 \end{itemize}

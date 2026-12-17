@@ -1,8 +1,8 @@
 % 07-conclusion / 1-summary
 % Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
 % Số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-A, V-B. Không có thông tin mới ngoài các mục trước.
-Để lấp khoảng trống thiếu benchmark và framework dùng chung cho các tiêu chí đủ của MT, bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí đủ của MT với cùng đáp án và cùng kích thước bộ test.
-Với RQ1, các cách đo vi sai có tương quan gộp cao nhất với mutation score ($\tau_b$ 0,15--0,16 so với 0,07 của \covline), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm, và kết quả khác nhau nhiều giữa các hệ thống ($I^2$ từ 75\% đến 88\% với các cách đo vi sai).
-Với RQ2, số MR trong bộ test ảnh hưởng ít tới tương quan khi tính riêng trong từng tổ hợp MR, còn gộp các tổ hợp MR tạo ra tương quan giả.
-Với RQ3, không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt giữa các hệ thống.
+Để lấp khoảng trống thiếu benchmark và framework dùng chung cho các tiêu chí đủ của MT, bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí với cùng đáp án và cùng kích thước bộ test.
+Khi kích thước bộ test được cố định, chưa cách đo dành riêng cho MT nào tốt hơn độ phủ dòng một cách có ý nghĩa: các cách đo vi sai có tương quan gộp cao nhất ($\tau_b$ 0{,}15--0{,}16 so với 0{,}07), nhưng lợi thế nhỏ và phụ thuộc hệ thống, và không đặc trưng nào chúng tôi kiểm tra giải thích được sự phụ thuộc này.
+Tiêu chí cũng phải được đánh giá trong từng tổ hợp MR, vì gộp các tổ hợp tạo ra tương quan giả.
+Với người dùng MT, độ phủ truyền thống vẫn là lựa chọn mặc định hợp lý, còn một tiêu chí mới nên được kiểm tra trên dữ liệu dùng chung với kích thước bộ test cố định trước khi được dùng để đánh giá phương pháp kiểm thử.
 Trong thời gian tới, chúng tôi sẽ lấp các ô còn trống của ma trận thể loại và tầng quy mô (Bảng~\ref{tab:subjects}), nhất là trình biên dịch và tầng trung bình, bổ sung lỗi thật có kèm độ phủ, thêm các cách đo mới, và phân tích nguyên nhân của khác biệt giữa các hệ thống.

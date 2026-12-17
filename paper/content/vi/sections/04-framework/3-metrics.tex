@@ -12,18 +12,19 @@ Khả năng phát hiện lỗi của một bộ test $T$ được đo bằng mut
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash (\texttt{MS\_mt\_rel\_strict}).
-Để kiểm tra độ nhạy theo đáp án, chúng tôi tính lại với bản không bỏ crash (\texttt{MS\_mt\_rel}) và bản chỉ tính trên tập mutant tối thiểu (\texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
+trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash; trong mã, đáp án này là \texttt{MS\_mt\_rel\_strict}.
+Để kiểm tra độ nhạy theo đáp án, chúng tôi tính lại với bản không bỏ crash (MS$_{crash}$, \texttt{MS\_mt\_rel}) và bản chỉ tính trên tập mutant tối thiểu (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
 
 \textbf{Meta-metric.}
 Với mỗi cấu hình (gói, $m$, $k$), mỗi bộ test cho một điểm của cách đo $X$ và một giá trị MS.
 Chất lượng của $X$ là Kendall $\tau_b$ giữa hai dãy này; $\tau_b$ hiệu chỉnh cho giá trị hoà, vốn nhiều vì MS chỉ nhận ít giá trị khác nhau.
+$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.
 Khi điểm của $X$ hoặc MS không đổi trên mọi bộ test, $\tau_b$ không xác định và được ghi ``--'' (không thay bằng 0).
 Để so với độ phủ truyền thống, chúng tôi dùng
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covline, \mathrm{MS}),
 \]
-với khoảng tin cậy 95\% bằng paired bootstrap ($B = 1000$): lấy mẫu lại có hoàn lại các bộ test, rồi tính lại cả hai $\tau_b$ trên cùng mẫu.
+($\Delta\tau > 0$ nghĩa là $X$ xếp hạng bộ test theo MS tốt hơn \covline), với khoảng tin cậy 95\% bằng paired bootstrap ($B = 1000$): lấy mẫu lại có hoàn lại các bộ test, rồi tính lại cả hai $\tau_b$ trên cùng mẫu.
 Partial Kendall
 \[
 \tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
@@ -31,7 +32,18 @@ Partial Kendall
 với $Y = \mathrm{MS}$ và $Z = \covline$, cho biết $X$ có mang thông tin \emph{thêm} ngoài độ phủ dòng hay không: $\tau_{XY\cdot Z} \approx 0$ nghĩa là $X$ chỉ diễn đạt lại \covline.
 
 \textbf{Suy luận.}
-$p$-value của $\Delta\tau$ được hiệu chỉnh Holm \cite{holm1979simple} trong từng gói (mọi cách đo so với \covline).
-$\tau_b$ của các gói được gộp bằng random effects DerSimonian--Laird trên thang Fisher $z$ (xấp xỉ cho Kendall $\tau$), kèm CI 95\% và $I^2$ \cite{arcuri2014hitchhiker}.
+Vì nhiều cách đo cùng được so với \covline, $p$-value của $\Delta\tau$ được hiệu chỉnh Holm \cite{holm1979simple} trong từng hệ thống để tránh kết luận nhầm do so sánh nhiều lần.
+$\tau_b$ của các gói được gộp bằng random effects DerSimonian--Laird trên thang Fisher $z$ (xấp xỉ cho Kendall $\tau$), kèm CI 95\% và $I^2$ \cite{arcuri2014hitchhiker}; $I^2$ là tỷ lệ biến thiên giữa các hệ thống không do nhiễu lấy mẫu, nên $I^2$ cao nghĩa là kết quả thực sự khác nhau giữa các hệ thống.
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
-Mỗi cách đo được kiểm thử bằng unit test; các cách đo độ phủ, baseline và k-MR được đối chiếu với định nghĩa trong bài gốc, MC được đối chiếu với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm là bản chuyển từng dòng mã gốc của Feldt và cộng sự (chỉ đổi đơn vị thành một cặp test), còn các cách đo khoảng cách của Cao và cộng sự và các cách đo đa dạng văn bản không có mã gốc nên được cài theo công thức trong bài (sáu khoảng cách của Cao và cộng sự đã được đối chiếu với bản thảo được chấp nhận của bài gốc); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
+Mỗi cách đo có unit test và được đối chiếu với bài gốc, hoặc với mã gốc khi có (MC với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm chuyển từng dòng từ mã của Feldt và cộng sự); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against); chi tiết Cao et al.: Mục VI-B (tính hợp lệ nội tại)
+
+\textbf{Quy tắc kết luận.}
+Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
+\begin{itemize}
+  \item RQ1: một cách đo chỉ được coi là tốt hơn \covline{} nếu $\Delta\tau$ của nó có ý nghĩa sau hiệu chỉnh Holm.
+  \item RQ2: một tương quan được coi là giả khi việc tính $\tau_b$ trên các tổ hợp MR gộp chung, thay vì trong từng tổ hợp, làm nó thay đổi hơn 0{,}1.
+  \item RQ3: một đặc trưng chỉ được coi là giải thích được khác biệt nếu CI 95\% của hiệu ứng không chứa giá trị ứng với không có hiệu ứng (0 với hiệu số $\tau_b$, 1 với odds ratio).
+\end{itemize}
+Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau.
+% Triết lý khoa học (hướng dẫn IT5440, mục I.3); chuyển từ 01-introduction/4-research-questions.tex ngày 17/12.
+Đây là thực nghiệm có kiểm soát và có thể bác bỏ: hiệu chỉnh Holm của RQ1 được cố định trong giao thức đánh giá trước khi chạy thực nghiệm (ngưỡng của RQ2 và RQ3 được đặt sau khi có kết quả đầu tiên), và toàn bộ dữ liệu cùng mã nguồn được công bố để người khác kiểm tra lại.

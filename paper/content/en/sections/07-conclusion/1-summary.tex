@@ -1,7 +1,7 @@
 % 07-conclusion / 1-summary
 % Data: Table tab:rq1 (Pooled, k = 100), Sections V-A, V-B. No new information beyond the previous sections.
-To fill the lack of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, which consists of a benchmark at the level of individual test pairs for 11 C/C++ systems and a framework that compares MT adequacy criteria under the same ground truth and the same test suite size.
-For RQ1, the differential measures have the highest pooled correlation with the mutation score ($\tau_b$ 0.15--0.16 versus 0.07 for \covline), but this advantage is small and no longer statistically significant after Holm correction, and the results differ considerably across systems ($I^2$ from 75\% to 88\% for the differential measures).
-For RQ2, the number of MRs in the test suite has little effect on the correlation when it is computed separately within each MR combination, whereas pooling MR combinations creates a spurious correlation.
-For RQ3, none of the system characteristics we tested explains the differences between systems.
+To fill the lack of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, which consists of a per-pair benchmark for 11 C/C++ systems and a framework that compares criteria under the same ground truth and the same test suite size.
+Once the test suite size is fixed, no MT-specific measure is significantly better than line coverage: the differential measures have the highest pooled correlation ($\tau_b$ 0.15--0.16 versus 0.07), but their advantage is small and depends on the system, and none of the characteristics we tested explains this dependence.
+Criteria must also be evaluated within each MR combination, because pooling combinations creates a spurious correlation.
+For MT users, traditional coverage remains a reasonable default, and a new criterion should be checked on shared data with a fixed test suite size before it is used to evaluate testing approaches.
 In future work, we will fill the empty cells of the category and size tier matrix (Table~\ref{tab:subjects}), in particular compilers and the medium tier, add real faults with coverage, add new measures, and analyze the causes of the differences between systems.

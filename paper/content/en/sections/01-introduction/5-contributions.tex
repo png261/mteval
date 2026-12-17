@@ -4,10 +4,9 @@
 This paper makes two contributions.
 \begin{itemize}
   \item \textbf{The \mteval{} benchmark and framework.}
-        We build a per-pair dataset for 11 C/C++ systems in six categories and three size tiers, comprising 52,092 test pairs (49,604 valid pairs) and 44,403 mutants.
-        Coverage is recorded per line, branch and function, together with execution counts; everything is produced by a single six-step pipeline and its quality is checked automatically.
-        It comes with the \mteval{} framework, which supports registering new measures, computing meta-metrics and validating datasets; the source code is released on GitHub and the data on Zenodo.
+        A per-pair dataset for 11 C/C++ systems (52,092 test pairs, 44,403 mutants) with the line, branch and function coverage and execution counts of each side, built by one six-step pipeline and checked automatically.
+        The accompanying framework supports registering new measures, computing meta-metrics and validating datasets; the code is on GitHub and the data on Zenodo.
   \item \textbf{A controlled empirical comparison.}
-        We compare seven measures from five groups, taken from six published works, per system and per number of MRs in the test suite, to answer RQ1--RQ3.
+        We compare seven published measures per system and per number of MRs in the test suite to answer RQ1--RQ3.
         This is also the first independent re-assessment of Metamorphic Coverage on the very DBMSs used in the original paper.
 \end{itemize}

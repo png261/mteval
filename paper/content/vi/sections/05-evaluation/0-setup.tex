@@ -2,9 +2,9 @@
 % Người phụ trách: Nhóm 2 (TV1 Đức)
 % Script: code/experiments/full_v1/run_full.sh (chấm điểm), run_overnight.sh (Hình 2, chi phí), results/SUMMARY.md, results_combo/OVERNIGHT_SUMMARY.md (11 gói)
 % Dữ liệu: gói Zenodo 10.5281/zenodo.24424157 tải ngày 08/12/2026 (MANIFEST.sha256 đã kiểm). 16 CPU, Python 3.12.
-Chúng tôi chạy 3 baseline và các cách đo thuộc 5 nhóm (Bảng~\ref{tab:criteria}) trên cả 11 gói của \mteval{} (Bảng~\ref{tab:subjects}).
+Chúng tôi chạy hai mốc so sánh (Mục~\ref{sec:baselines}) và các cách đo thuộc 5 nhóm (Bảng~\ref{tab:criteria}) trên cả 11 hệ thống của \mteval{} (Bảng~\ref{tab:subjects}).
 Bộ test có kích thước cố định $k$ và được ghép từ $m = 1, \ldots, M_s$ MR theo Mục~\ref{sec:sampling}, với 3 seed.
-Mỗi cách đo được chấm bằng Kendall $\tau_b$ với \texttt{MS\_mt\_rel\_strict} và $\Delta\tau$ so với \covline{} (CI 95\%, Holm), rồi gộp qua các gói bằng random effects (Mục~\ref{sec:metrics}).
-Bảng~\ref{tab:rq1} cho kết quả ở cấu hình tất cả MR; Hình~\ref{fig:rq2} cho kết quả theo gói và số MR.
+Mỗi cách đo được chấm bằng Kendall $\tau_b$ với MS và $\Delta\tau$ so với \covline{} (CI 95\%, Holm), rồi gộp qua các hệ thống bằng random effects (Mục~\ref{sec:metrics}).
+Bảng~\ref{tab:rq1} cho kết quả ở cấu hình tất cả MR; Hình~\ref{fig:rq2} cho kết quả theo hệ thống và số MR.
 Các Mục~\ref{sec:rq1}, \ref{sec:rq2} và \ref{sec:rq3} lần lượt trả lời RQ1, RQ2 và RQ3.
-Toàn bộ thực nghiệm chạy lại được bằng script trong \texttt{code/experiments/full\_v1}; phân tích kiểm tra chéo (Bảng~\ref{tab:tv2-delta} và~\ref{tab:tv2-moderators}) cùng kết quả của nó nằm trong \texttt{code/experiments/tv2\_v5}.
+Script và kết quả của mọi thực nghiệm, gồm cả phân tích kiểm tra chéo, có trong kho mã nguồn (Mục~\ref{sec:conclusion}).

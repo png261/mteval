@@ -1,14 +1,17 @@
 % 01-introduction / 4-research-questions
 % Bằng chứng: RQ1 Mục V-A (Bảng IV, V, Hình 4); RQ2 Mục V-B (Hình 5); RQ3 Mục V-C (I², biến điều tiết, Mantel–Haenszel).
+% 17/12: quy tắc kết luận và câu "thực nghiệm có kiểm soát, có thể bác bỏ" (hướng dẫn IT5440, mục I.3) chuyển sang 04-framework/3-metrics.tex (PAPER_TODO_v1 mục 6).
 Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu.
 \begin{itemize}
   \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, cách đo nào xếp hạng bộ test MT theo mutation score tốt hơn độ phủ dòng?
   \item \RQ{2} (Cách ghép bộ test): Số MR trong bộ test, cách gộp các MR và kích thước bộ test $k$ thay đổi tương quan như thế nào?
   \item \RQ{3} (Khác biệt giữa các hệ thống): Tầng quy mô, số MR, $k$ hay vùng mã mà hai lần thực thi của một cặp khác nhau có giải thích được vì sao kết quả khác nhau giữa các hệ thống không?
 \end{itemize}
-Mỗi câu hỏi có một quy tắc kết luận.
-Với RQ1, một cách đo chỉ được coi là tốt hơn \covline{} nếu $\Delta\tau$ của nó có ý nghĩa sau hiệu chỉnh Holm.
-Với RQ2, một tương quan được coi là giả khi việc tính $\tau_b$ trên các tổ hợp MR gộp chung, thay vì trong từng tổ hợp, làm nó thay đổi hơn 0{,}1.
-Với RQ3, một đặc trưng chỉ được coi là giải thích được khác biệt nếu CI 95\% của hiệu ứng không chứa giá trị ứng với không có hiệu ứng (0 với hiệu số $\tau_b$, 1 với odds ratio).
-% Triết lý khoa học (hướng dẫn IT5440, mục I.3).
-Cách tiếp cận của chúng tôi là thực nghiệm có kiểm soát và có thể bác bỏ: hiệu chỉnh Holm của RQ1 được cố định trong giao thức đánh giá trước khi chạy thực nghiệm (ngưỡng của RQ2 và RQ3 được đặt sau khi có kết quả đầu tiên), và toàn bộ dữ liệu cùng mã nguồn được công bố để người khác kiểm tra lại.
+Mỗi câu hỏi có một quy tắc kết luận được nêu trước khi trình bày kết quả (Mục~\ref{sec:metrics}).
+% 17/12 (PAPER_TODO_v2 mục 1): kết quả chính; số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-B, V-C.
+Kết quả chính như sau.
+\begin{itemize}
+  \item \textit{RQ1.} Các cách đo vi sai (MC, mc\_hit) tương quan với mutation score cao nhất ($\tau_b$ gộp 0{,}15--0{,}16 so với 0{,}07 của độ phủ dòng), nhưng lợi thế nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm.
+  \item \textit{RQ2.} Số MR trong bộ test ảnh hưởng ít tới tương quan, nhưng gộp các tổ hợp MR khi tính tương quan tạo ra tương quan giả, nên tiêu chí phải được đánh giá trong từng tổ hợp MR.
+  \item \textit{RQ3.} Kết quả khác nhau nhiều giữa các hệ thống, và không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt này.
+\end{itemize}

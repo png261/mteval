@@ -6,13 +6,14 @@
 % Cao 2013: công thức trong code/mteval/metrics/distance/_distances.py khớp Mục II-B của bản accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733), đối chiếu 2026-12-09; REGISTRY.md cần cập nhật cột Verification.
 \subsection{Các mối đe doạ tính hợp lệ}
+\label{sec:threats}
 
 \textit{Tính hợp lệ của kết luận.}
-Với \tvNsubj{} hệ thống, các phép so sánh gộp có power thống kê thấp: với \texttt{MC\_line}, $\Delta\tau$ gộp nhỏ nhất phát hiện được với power 80\% ở bước Holm đầu tiên là \tvMClineXHdMde{}, lớn hơn ước lượng \tvMClineXHdD{} (power \tvMClineXHdPow{}), nên một kết quả không có ý nghĩa sau Holm không phân biệt được lợi thế nhỏ với không có lợi thế (Mục~\ref{sec:rq1}).
-Các bộ test của một cấu hình được lấy từ cùng một pool và dùng chung cặp, nên khoảng tin cậy bootstrap bị lạc quan; nhân đôi hoặc nhân ba sai số chuẩn thì CI gộp của \texttt{MC\_line} vẫn là [\tvSeInfTwoLo; \tvSeInfTwoHi] và [\tvSeInfThreeLo; \tvSeInfThreeHi].
-Phân tích chính gộp $\tau_b$ trên thang Fisher $z$, vốn chỉ là xấp xỉ cho Kendall $\tau$, bằng ước lượng DerSimonian--Laird, mà CI thường quá hẹp khi có ít nghiên cứu~\cite{inthout2014hksj}; phân tích độc lập dùng CI Hartung--Knapp--Sidik--Jonkman và đi đến cùng kết luận cho RQ1.
-Một giá trị gộp trong Bảng~\ref{tab:rq1} chỉ dùng các gói mà cách đo xác định được, nên hai giá trị gộp có thể dựa trên các tập gói khác nhau (\covline{} không có tcas, k-MR$_{k=2}$ có 8 gói, TSDm có 6 gói).
-Cuối cùng, kết quả đến từ nhiều lựa chọn phân tích (hai phân tích, ba đáp án, ba giá trị $k$); chúng tôi báo cáo tất cả, nhưng chỉ hiệu chỉnh Holm được cố định trước khi chạy thực nghiệm (Mục~\ref{sec:intro}).
+Với \tvNsubj{} hệ thống, các phép so sánh gộp có power thống kê thấp: với MC$_{line}$, $\Delta\tau$ gộp nhỏ nhất phát hiện được với power 80\% ở bước Holm đầu tiên là \tvMClineXHdMde{}, lớn hơn ước lượng \tvMClineXHdD{} (power \tvMClineXHdPow{}), nên một kết quả không có ý nghĩa sau Holm không phân biệt được lợi thế nhỏ với không có lợi thế (Mục~\ref{sec:rq1}).
+Các bộ test của một cấu hình được lấy từ cùng một pool và dùng chung cặp, nên khoảng tin cậy bootstrap bị lạc quan; nhân đôi hoặc nhân ba sai số chuẩn thì CI gộp của MC$_{line}$ vẫn là [\tvSeInfTwoLo; \tvSeInfTwoHi] và [\tvSeInfThreeLo; \tvSeInfThreeHi].
+Phân tích chính gộp $\tau_b$ trên thang Fisher $z$, vốn chỉ là xấp xỉ cho Kendall $\tau$, bằng ước lượng DerSimonian--Laird, mà CI thường quá hẹp khi có ít nghiên cứu~\cite{inthout2014hksj}; phân tích kiểm tra chéo dùng CI Hartung--Knapp--Sidik--Jonkman và đi đến cùng kết luận cho RQ1.
+Một giá trị gộp trong Bảng~\ref{tab:rq1} chỉ dùng các hệ thống mà cách đo xác định được, nên hai giá trị gộp có thể dựa trên các tập hệ thống khác nhau (\covline{} không có tcas, k-MR$_{k=2}$ có 8 hệ thống, TSDm có 6 hệ thống).
+Cuối cùng, kết quả đến từ nhiều lựa chọn phân tích (hai phân tích, ba đáp án, ba giá trị $k$); chúng tôi báo cáo tất cả, nhưng chỉ hiệu chỉnh Holm được cố định trước khi chạy thực nghiệm (Mục~\ref{sec:metrics}).
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).
@@ -22,8 +23,7 @@ Các cách đo được cài đặt lại từ bài gốc nên có thể sai kh�
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
 Các gói SIR còn kèm các phiên bản lỗi cài sẵn và gói SQLite kèm các lỗi thật (Mục~\ref{sec:kills}); chúng tôi không dùng chúng làm đáp án vì chúng chỉ có ở các chương trình SIR nhỏ và một hệ thống lớn, nên kết luận của bài là về mutant và không mở rộng sang lỗi thật.
-Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash (23\% trên SQLite và 35\% trên DuckDB), nên chúng tôi dùng kill matrix chỉ tính vi phạm MR không kèm crash.
-Ngoài ra, phần lớn mutant của DBMS không được cặp test nào chạy tới, nên mutation score được tính trên các mutant mà ít nhất một cặp hợp lệ trong pool kill được.
+Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}); đáp án vì vậy bỏ các ô crash và chỉ tính trên các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
 
 \textit{Tính hợp lệ ngoại tại.}
 Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).

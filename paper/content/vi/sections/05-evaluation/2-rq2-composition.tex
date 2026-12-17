@@ -6,16 +6,15 @@
 % Kiểm tra chéo: cùng phân tích trên bộ test của lần chạy chính cho trung vị gần như trùng (Spearman 0,925 trên 994 ô).
 \subsection{RQ2: Cách ghép và kích thước bộ test}
 \label{sec:rq2}
-Với mỗi gói và mỗi $m < M_s$, mỗi tổ hợp $m$ MR có riêng 50 bộ test $k = 100$ cho mỗi seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 tổ hợp; 8 gói còn lại: 3, 3); $m = M_s$ chỉ có một tổ hợp và dùng lại 300 bộ test của Bảng~\ref{tab:rq1}.
+\rqanswer{2}{Trong từng tổ hợp MR, số MR thay đổi $\tau_b$ ít (ví dụ MC$_{line}$ từ 0{,}14 xuống 0{,}10 trên các hệ thống 3 MR). Gộp các tổ hợp MR tạo ra tương quan giả vượt xa ngưỡng 0{,}1 (ở $m = 1$, MC$_{line}$ 0{,}35 so với 0{,}14 và BFHD 0{,}59 so với 0{,}09), nên tiêu chí phải được đánh giá trong từng tổ hợp MR. Bộ test lớn làm các cách đo theo độ phủ bão hoà, nhưng không ảnh hưởng tới các cách đo vi sai.}
+Với mỗi hệ thống và mỗi $m < M_s$, mỗi tổ hợp $m$ MR có riêng 50 bộ test $k = 100$ cho mỗi seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 tổ hợp; 8 hệ thống còn lại: 3, 3); $m = M_s$ chỉ có một tổ hợp và dùng lại 300 bộ test của Bảng~\ref{tab:rq1}.
 $\tau_b$ được tính trên từng tổ hợp (3 seed gộp, 150 bộ test), rồi lấy trung vị và khoảng tứ phân vị qua các tổ hợp (Hình~\ref{fig:rq2}).
 
 Khi tính trong từng tổ hợp, $\tau_b$ thay đổi ít theo $m$.
-Trung bình qua 8 gói 3 MR, MC$_{line}$ giảm nhẹ từ 0{,}14 ($m=1$) xuống 0{,}10 ($m=3$), mc\_hit giữ ở 0{,}13--0{,}14, còn \covline{} ở 0{,}05--0{,}08.
-Trên ba gói 6 MR, MC$_{line}$ tăng nhẹ từ 0{,}23 lên 0{,}27--0{,}29 và mc\_hit từ 0{,}18 lên 0{,}22--0{,}25, trong khi \covline{} giảm nhẹ từ 0{,}17 xuống 0{,}12; các cách đo khoảng cách theo tần suất là nhóm duy nhất yếu đi rõ khi trộn MR (BFHD từ 0{,}09--0{,}11 ở $m \le 2$ xuống khoảng 0 ở $m \ge 4$, từ $-0{,}01$ đến 0{,}04).
-Không có $\Delta\tau$ nào so với \covline{} có ý nghĩa sau hiệu chỉnh Holm trong từng gói (0 trên 887 kiểm định).
-Tuy vậy, cách gộp các tổ hợp MR ảnh hưởng tới kết luận: nếu tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo tổ hợp MR, khác biệt giữa các MR tạo ra tương quan giả (ở $m = 1$, MC$_{line}$ đạt 0{,}35 trên các gói 3 MR và BFHD đạt 0{,}59 trên các gói 6 MR); tính trong từng tổ hợp, hai giá trị này chỉ còn 0{,}14 và 0{,}09 (Hình~\ref{fig:rq2}). Đánh giá tiêu chí trên bộ test trộn nhiều MR vì vậy cần tách theo MR, đúng như nghịch lý Simpson cảnh báo.
-Trong phân tích độc lập (Mục~\ref{sec:rq1}), $\tau_b$ ở Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo.
-Theo kích thước bộ test, các cách đo theo độ phủ bão hoà khi bộ test lớn (\covline{} 0{,}13 ở $k = 25$ còn 0{,}07 ở $k = 100$, k-MR 0{,}14 còn 0{,}08), còn các cách đo vi sai giữ nguyên hoặc tăng (MC$_{line}$ 0{,}12 lên 0{,}15, mc\_hit 0{,}16 ở cả hai); trên tcas, \covline{} không đổi trên mọi bộ test, khớp với việc ở đó 93\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng (Mục~\ref{sec:collection}).
+Trung bình qua 8 hệ thống 3 MR, MC$_{line}$ giảm nhẹ từ 0{,}14 ($m=1$) xuống 0{,}10 ($m=3$), mc\_hit giữ ở 0{,}13--0{,}14, còn \covline{} ở 0{,}05--0{,}08.
+Trên ba hệ thống 6 MR, MC$_{line}$ tăng nhẹ từ 0{,}23 lên 0{,}27--0{,}29 và mc\_hit từ 0{,}18 lên 0{,}22--0{,}25, trong khi \covline{} giảm nhẹ từ 0{,}17 xuống 0{,}12; các cách đo khoảng cách theo tần suất là nhóm duy nhất yếu đi rõ khi trộn MR (BFHD từ 0{,}09--0{,}11 ở $m \le 2$ xuống khoảng 0 ở $m \ge 4$, từ $-0{,}01$ đến 0{,}04).
+Không có $\Delta\tau$ nào so với \covline{} có ý nghĩa sau hiệu chỉnh Holm trong từng hệ thống (0 trên 887 kiểm định).
+Tuy vậy, cách gộp các tổ hợp MR ảnh hưởng tới kết luận: nếu tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo tổ hợp MR, khác biệt giữa các MR tạo ra tương quan giả (ở $m = 1$, MC$_{line}$ đạt 0{,}35 trên các hệ thống 3 MR và BFHD đạt 0{,}59 trên các hệ thống 6 MR); tính trong từng tổ hợp, hai giá trị này chỉ còn 0{,}14 và 0{,}09 (Hình~\ref{fig:rq2}). Đánh giá tiêu chí trên bộ test trộn nhiều MR vì vậy cần tách theo MR, đúng như nghịch lý Simpson cảnh báo.
+Trong phân tích kiểm tra chéo (Mục~\ref{sec:rq1}), $\tau_b$ ở Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo.
+Theo kích thước bộ test, các cách đo theo độ phủ bão hoà khi bộ test lớn (\covline{} 0{,}13 ở $k = 25$ còn 0{,}07 ở $k = 100$, k-MR 0{,}14 còn 0{,}08), còn các cách đo vi sai giữ nguyên hoặc tăng (MC$_{line}$ 0{,}12 lên 0{,}15, mc\_hit 0{,}16 ở cả hai); trên tcas, \covline{} không đổi trên mọi bộ test vì hai bên của hầu hết các cặp chạy qua đúng cùng các dòng (Mục~\ref{sec:collection}).
 \input{figures/fig3-rq2-trend}
-
-\rqanswer{2}{Trong từng tổ hợp MR, số MR thay đổi $\tau_b$ ít (ví dụ MC$_{line}$ từ 0{,}14 xuống 0{,}10 trên các gói 3 MR). Gộp các tổ hợp MR tạo ra tương quan giả vượt xa ngưỡng 0{,}1 (ở $m = 1$, MC$_{line}$ 0{,}35 so với 0{,}14 và BFHD 0{,}59 so với 0{,}09), nên tiêu chí phải được đánh giá trong từng tổ hợp MR. Bộ test lớn làm các cách đo theo độ phủ bão hoà, nhưng không ảnh hưởng tới các cách đo vi sai.}

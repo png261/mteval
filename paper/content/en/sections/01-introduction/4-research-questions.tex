@@ -1,14 +1,17 @@
 % 01-introduction / 4-research-questions
 % Evidence: RQ1 Section V-A (Tables IV, V, Fig. 4); RQ2 Section V-B (Fig. 5); RQ3 Section V-C (I², moderators, Mantel–Haenszel).
+% 17/12: the decision rules and the "controlled, falsifiable experiment" sentence (course guide IT5440, I.3) moved to 04-framework/3-metrics.tex (PAPER_TODO_v1 item 6).
 On this benchmark we answer three research questions.
 \begin{itemize}
   \item \RQ{1} (Effectiveness): When the test suite size is fixed, which measures rank MT test suites by mutation score better than line coverage?
   \item \RQ{2} (Test suite composition): How do the number of MRs in a test suite, the way MRs are pooled and the test suite size $k$ change the correlation?
   \item \RQ{3} (Differences across systems): Do the size tier, the number of MRs, $k$, or the code where the two executions of a pair differ explain why the results differ across systems?
 \end{itemize}
-Each question has one decision rule.
-For RQ1, a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
-For RQ2, a correlation is called spurious when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
-For RQ3, a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for an odds ratio).
-% Scientific philosophy (course guide IT5440, I.3).
-Our approach is a controlled, falsifiable experiment: the Holm correction of RQ1 was fixed in the evaluation protocol before the experiments (the thresholds of RQ2 and RQ3 were set after the first results), and all data and code are released so that others can check the results.
+Each question has one decision rule, stated before the results (Section~\ref{sec:metrics}).
+% 17/12 (PAPER_TODO_v2 item 1): main findings; numbers: Table tab:rq1 (Pooled, k = 100), Sections V-B, V-C.
+Our main findings are as follows.
+\begin{itemize}
+  \item \textit{RQ1.} The differential measures (MC, mc\_hit) correlate best with the mutation score (pooled $\tau_b$ 0.15--0.16 versus 0.07 for line coverage), but the advantage is small and not significant after Holm correction.
+  \item \textit{RQ2.} The number of MRs in a test suite has little effect on the correlation, but pooling MR combinations when computing it creates a spurious correlation, so a criterion must be evaluated within each MR combination.
+  \item \textit{RQ3.} The results differ strongly across systems, and none of the characteristics we tested explains the differences.
+\end{itemize}
