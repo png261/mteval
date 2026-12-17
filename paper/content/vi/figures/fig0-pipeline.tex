@@ -6,7 +6,7 @@
   \begin{tikzpicture}[font=\footnotesize,
       hd/.style={draw=#1!65!black, fill=#1!30, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.75cm, font=\footnotesize\bfseries},
       st/.style={draw=#1!60!black, fill=#1!10, rounded corners=2pt, align=left, text width=5.1cm, minimum height=0.85cm, inner sep=3pt},
-      out/.style={draw=#1!70!black, fill=#1!55, text=white, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.7cm, font=\footnotesize\bfseries},
+      out/.style={draw=#1!70!black, fill=#1!60!black, text=white, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.7cm, font=\footnotesize\bfseries},
       arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=black!65},
       big/.style={-{Stealth[length=3mm]}, line width=1.6pt, draw=black!55}]
     % ---- panel 1
@@ -37,7 +37,7 @@
     \foreach \cx in {2.8,9.3,15.8}
       \draw[black!35, dashed, rounded corners=4pt] (\cx-2.85,0.55) rectangle (\cx+2.85,-6.05);
     \draw[big] (5.75,-2.8) -- node[above, font=\scriptsize, text=black!70, align=center] {dữ liệu} (6.35,-2.8);
-    \draw[big] (12.25,-2.8) -- node[above, font=\scriptsize, text=black!70, align=center] {điểm,\\$\tau_b$} (12.85,-2.8);
+    \draw[big] (12.25,-2.8) -- node[above, font=\scriptsize, text=black!70, align=center] {$\tau_b$} (12.85,-2.8);
   \end{tikzpicture}}
   \caption{Tổng quan về \mteval{}: (1) xây dựng benchmark ở mức từng cặp test, (2) framework chấm mọi cách đo theo cùng một giao thức, (3) dùng framework để trả lời RQ1--RQ3.}
   \label{fig:pipeline}
