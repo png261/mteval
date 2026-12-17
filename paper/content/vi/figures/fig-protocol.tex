@@ -6,12 +6,12 @@
       box/.style={draw=#1!60!black, fill=#1!12, rounded corners=1.5pt, align=center, inner sep=2.5pt, text width=7.6cm},
       half/.style={draw=#1!60!black, fill=#1!12, rounded corners=1.5pt, align=center, inner sep=2.5pt, text width=3.5cm},
       arr/.style={-{Stealth[length=1.6mm]}, line width=0.5pt}]
-    \node[box=blue] (data) {\textbf{Gói dữ liệu của một hệ thống}: cặp test hợp lệ gắn nhãn MR, độ phủ từng bên, kill matrix};
-    \node[box=green, below=of data] (samp) {\textbf{Lấy mẫu có kiểm soát}: $N = 100$ bộ test, mỗi bộ đúng $k$ cặp lấy từ $m$ MR, lặp với 3 seed};
-    \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\textbf{Điểm của cách đo} $X(T)$\\(chỉ dùng độ phủ hoặc input)};
-    \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\textbf{Đáp án} $\mathrm{MS}(T)$\\(mutation score từ kill matrix)};
-    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\textbf{Trong từng hệ thống}: Kendall $\tau_b(X, \mathrm{MS})$ trên các bộ test; $\Delta\tau$ so với \covline{} (bootstrap, Holm)};
-    \node[box=red, below=of tau] (pool) {\textbf{Gộp qua 11 hệ thống}: random effects, CI 95\%, $I^2$};
+    \node[box=blue] (data) {\faDatabase\ \textbf{Gói dữ liệu của một hệ thống}: cặp test hợp lệ gắn nhãn MR, độ phủ từng bên, kill matrix};
+    \node[box=green, below=of data] (samp) {\faRandom\ \textbf{Lấy mẫu có kiểm soát}: $N = 100$ bộ test, mỗi bộ đúng $k$ cặp lấy từ $m$ MR, lặp với 3 seed};
+    \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\faRuler\ \textbf{Điểm của cách đo} $X(T)$\\(chỉ dùng độ phủ hoặc input)};
+    \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\faBug\ \textbf{Đáp án} $\mathrm{MS}(T)$\\(mutation score từ kill matrix)};
+    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Trong từng hệ thống}: Kendall $\tau_b(X, \mathrm{MS})$ trên các bộ test; $\Delta\tau$ so với \covline{} (bootstrap, Holm)};
+    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Gộp qua 11 hệ thống}: random effects, CI 95\%, $I^2$};
     \draw[arr] (data) -- (samp);
     \draw[arr] (samp.south -| score) -- (score);
     \draw[arr] (samp.south -| ms) -- (ms);

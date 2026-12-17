@@ -16,6 +16,7 @@ Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05
 
 - Each folder has its own `AGENTS.md`; read the nearest one before editing there. `CLAUDE.md` files only import `AGENTS.md`: edit `AGENTS.md`, not `CLAUDE.md`.
 - Run Python commands from `code/` (CI does the same).
+- Build the PDFs (paper formats, report, slides) locally with `./build-pdf.sh` (tectonic); there is no CI build for them.
 - Never commit secrets. The `.githooks/pre-commit` hook runs gitleaks; enable it with `git config core.hooksPath .githooks`.
 - Do not work on `main` directly: use a branch and a pull request. Keep commits focused.
 - Binary files (PDF) are added, not edited; keep file names `FirstAuthor_ShortTitle_VenueYear.pdf`.

@@ -22,7 +22,9 @@ paper/
 | Elsevier (elsarticle) | – | [`elsevier/en`](elsevier/en/) | Journals: JSS, IST, ... |
 | arXiv preprint (one-column article) | – | [`arxiv/en`](arxiv/en/) | arXiv-only upload |
 
-To add a format or language: new folder `<type>/<language>/` with a `main.tex` that sets `\input@path` and `\graphicspath` to `../../content/<language>/`, `\input{macros}`, `\input{sections/00-abstract}`, `\input{body}` and `\bibliography{../../content/references}` (copy `acm/en/main.tex`), then add it to `.github/workflows/paper.yml`.
+To add a format or language: new folder `<type>/<language>/` with a `main.tex` that sets `\input@path` and `\graphicspath` to `../../content/<language>/`, `\input{macros}`, `\input{sections/00-abstract}`, `\input{body}` and `\bibliography{../../content/references}` (copy `acm/en/main.tex`), then add it to the default targets of [`../build-pdf.sh`](../build-pdf.sh).
+
+Build every format locally with `./build-pdf.sh` from the repository root (tectonic); there is no CI build for the PDFs.
 
 The course deliverables are elsewhere: the full report in [`../report/`](../report/), the slides in [`../slide/`](../slide/).
 
