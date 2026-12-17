@@ -16,7 +16,7 @@ vi/ and en/, each with:
 sections/
   00-abstract.tex
   01-introduction.tex        # wrapper: \section + \input of its parts
-  01-introduction/           #   1-context, 2-limitations, 3-research-questions, 4-contributions, 5-organization
+  01-introduction/           #   1-context, 2-limitations, 3-approach, 4-research-questions, 5-contributions, 6-organization
   02-background(.tex|/)      #   1-adequacy, 2-criteria, 3-benchmark-gaps
   03-benchmark(.tex|/)       #   0-overview, 1-subjects (thể loại × quy mô), 2-construction (quy trình 6 bước),
                              #   3-mrs-and-pairs, 4-trace-collection, 5-mutants-and-kills, 6-quality-and-format, 7-extensibility-license
@@ -44,8 +44,9 @@ Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and 
 | `sections/00-abstract.tex` | TODO |
 | `sections/01-introduction/1-context.tex` | TODO |
 | `sections/01-introduction/2-limitations.tex` | TODO |
-| `sections/01-introduction/3-research-questions.tex` | TODO |
-| `sections/01-introduction/4-contributions.tex` | TODO |
+| `sections/01-introduction/3-approach.tex` | TODO |
+| `sections/01-introduction/4-research-questions.tex` | TODO |
+| `sections/01-introduction/5-contributions.tex` | TODO |
 | `sections/02-background/1-adequacy.tex` | TODO |
 | `sections/02-background/2-criteria.tex` | TODO |
 | `sections/02-background/3-benchmark-gaps.tex` | TODO |
