@@ -2,14 +2,13 @@
 % Người phụ trách: TODO
 % Số liệu dataset: Bảng tab:subjects (tables/table2-subjects.tex) = Zenodo v1.0 10.5281/zenodo.24424157 (11 hệ thống, 52.092 cặp, 49.604 hợp lệ, 44.403 mutant).
 % Không nêu kết quả đánh giá ở đây; câu kết quả (nếu cần) thêm sau khi có Mục V.
-Để giải quyết các hạn chế trên, bài báo này có ba đóng góp.
+Để giải quyết các hạn chế trên, bài báo này có hai đóng góp.
 \begin{itemize}
-  \item \textbf{Benchmark \mteval.}
+  \item \textbf{Benchmark và framework \mteval.}
         Chúng tôi xây dựng bộ dữ liệu ở mức từng cặp test cho 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, gồm 52.092 cặp test (49.604 cặp hợp lệ) và 44.403 mutant.
         Mỗi cặp có input nguồn và follow-up gắn nhãn MR, độ phủ dòng, nhánh, hàm và số lần thực thi của \emph{từng bên}, cùng kill matrix cặp $\times$ mutant; toàn bộ được tạo theo một quy trình sáu bước thống nhất và được kiểm định chất lượng tự động.
+        Đi kèm là framework \mteval{}, cho phép đăng ký cách đo mới, tính meta-metric và kiểm định dataset; mã nguồn được công bố trên GitHub và dữ liệu trên Zenodo.
   \item \textbf{So sánh thực nghiệm có kiểm soát.}
         Chúng tôi so sánh bảy cách đo thuộc năm nhóm, lấy từ sáu công trình đã công bố, trên cùng dữ liệu, cùng đáp án và cùng kích thước bộ test, theo từng hệ thống và theo số MR trong bộ test, để trả lời RQ1--RQ3.
         Đây cũng là lần tái thẩm định độc lập đầu tiên của Metamorphic Coverage trên chính các DBMS mà bài gốc sử dụng.
-  \item \textbf{Công cụ mở.}
-        Framework \mteval{} cho phép đăng ký cách đo mới, tính meta-metric và kiểm định dataset; mã nguồn được công bố trên GitHub và dữ liệu trên Zenodo.
 \end{itemize}
