@@ -22,7 +22,7 @@ This folder (`code/`) holds all source code the team implemented. Papers, report
 | `tests/` | Test suite (`pytest`) |
 | `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility |
 | `tools/` | Maintainer scripts (build, publish, repro, docs generation) |
-| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`) |
+| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-factory:v1.0` |
 
 ---
 
@@ -111,7 +111,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 | **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
 | **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Scientific Computing Libraries** |
 
-> **Evaluating MTEval on Defect4MR.** The v1.0 table above lists only the MTEval packages: Defect4MR is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study), not part of that deposit. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
+> **Evaluating MTEval on Defect4MR.** The v1.0 table above lists only the MTEval packages: the full Defect4MR artifact is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study). The v1.0 deposit holds only `defect4mr_scientific.tar.gz`, an MTEval-format conversion of it, which is not one of the eleven packages. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
 
 > **Two-Arm Ground Truth**: For all 34 `verified_full` defects, the metamorphic relation oracle returns **PASS on the fixed arm** and **VIOLATED on the buggy arm**, with 0 false positives. For the complete per-defect ledger, commit links, and reproduction scripts, see [docs/DEFECT4MR_BENCHMARK.md](docs/DEFECT4MR_BENCHMARK.md).
 

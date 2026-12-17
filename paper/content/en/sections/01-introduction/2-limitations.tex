@@ -1,14 +1,13 @@
-% 01-introduction / 2-limitations: paragraph 2, limitations of existing studies + Table I
+% 01-introduction / 2-limitations: paragraph 2, the single gap (no shared benchmark and framework); the four former limitations are its consequences + Table I
 % Checked against the PDFs: Ba 2026 (compares only with line coverage and mutation score; mutation score complete only for SQLite, DuckDB),
 %   Inozemtseva 2014 (test suite size is a confounding variable).
 % Cao 2013, Srinivasan 2025 (arXiv version), Argus 2026: checked (see tables/table1-related.tex). Huang 2022 not checked, so it is left out of (i).
 % (i) does not say "small to medium programs": bash has 59,846 LOC (Cao) and BBMap ~100,000 LOC (Srinivasan).
-This question is hard to answer because each criterion has been evaluated on its own systems, MRs, ground truth and protocol, so the results cannot be compared with one another.
-Specifically, there are four limitations.
-\textit{(i)} The studies that compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs rather than test suites, and do not control for test suite size.
-\textit{(ii)} The only study on widely used industrial systems (DBMSs, SMT solvers, compilers)~\cite{ba2026mc} compares MC only with line coverage and mutation score (the mutation score is complete only for SQLite and DuckDB), and does not release per-pair data.
-\textit{(iii)} MC has already been used to evaluate testing approaches~\cite{mang2026argus} before being independently re-assessed.
-\textit{(iv)} Test suite size, a known confounding variable~\cite{inozemtseva2014coverage,chen2020revisiting}, has not been controlled.
+This question cannot yet be answered because MT has no \emph{shared benchmark and evaluation framework} for adequacy criteria: the existing artifacts provide neither the coverage of each side of a test pair nor a kill matrix (Section~\ref{sec:bg-benchmarks}), so each criterion has been evaluated on its own systems, MRs, ground truth and protocol, and the results cannot be compared with one another.
+The consequences are visible in existing studies.
+The studies that compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs rather than test suites.
+The only study on widely used industrial systems (DBMSs, SMT solvers, compilers)~\cite{ba2026mc} compares MC only with line coverage and mutation score (the mutation score is complete only for SQLite and DuckDB) and does not release per-pair data, so MC has already been used to evaluate testing approaches~\cite{mang2026argus} before being independently re-assessed.
+Test suite size, a known confounding variable~\cite{inozemtseva2014coverage,chen2020revisiting}, has not been controlled either.
 Table~\ref{tab:related} summarizes where \mteval{} stands relative to prior work.
 
 \input{tables/table1-related}

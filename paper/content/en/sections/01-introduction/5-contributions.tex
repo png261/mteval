@@ -1,13 +1,13 @@
 % 01-introduction / 5-contributions: paragraph 4, list of contributions
 % Dataset numbers: Table tab:subjects (tables/table2-subjects.tex) = Zenodo v1.0 10.5281/zenodo.24424157 (11 systems, 52,092 pairs, 49,604 valid, 44,403 mutants).
 % No evaluation results are stated here.
-To address these limitations, this paper makes two contributions.
+This paper makes two contributions.
 \begin{itemize}
   \item \textbf{The \mteval{} benchmark and framework.}
         We build a per-pair dataset for 11 C/C++ systems in six categories and three size tiers, comprising 52,092 test pairs (49,604 valid pairs) and 44,403 mutants.
-        Each pair has MR-labelled source and follow-up inputs, the line, branch and function coverage and the execution counts of \emph{each side}, and a pair $\times$ mutant kill matrix; everything is produced by a single six-step pipeline and its quality is checked automatically.
+        Coverage is recorded per line, branch and function, together with execution counts; everything is produced by a single six-step pipeline and its quality is checked automatically.
         It comes with the \mteval{} framework, which supports registering new measures, computing meta-metrics and validating datasets; the source code is released on GitHub and the data on Zenodo.
   \item \textbf{A controlled empirical comparison.}
-        We compare seven measures from five groups, taken from six published works, on the same data, with the same ground truth and the same test suite size, per system and per number of MRs in the test suite, to answer RQ1--RQ3.
+        We compare seven measures from five groups, taken from six published works, per system and per number of MRs in the test suite, to answer RQ1--RQ3.
         This is also the first independent re-assessment of Metamorphic Coverage on the very DBMSs used in the original paper.
 \end{itemize}
