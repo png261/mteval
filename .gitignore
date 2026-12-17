@@ -37,3 +37,12 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# PDFs built locally by build-pdf.sh (only the two IEEE snapshots are committed)
+paper/*/*/main.pdf
+!paper/ieee/vi/main.pdf
+!paper/ieee/en/main.pdf
+paper/ieee/vi/main-final.pdf
+report/main.pdf
+slide/main.pdf
+build.log
