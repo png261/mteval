@@ -5,7 +5,7 @@
 \label{sec:tv2-threats}
 \textbf{Tính hợp lệ của kết luận.}
 CI bootstrap của $\Delta\tau$ chỉ tính biến thiên theo bộ test; biến thiên giữa các MR và seed chỉ vào qua phần random effects giữa hệ thống.
-Với \tvNsubj{} hệ thống và $I^2\ge\tvIsqMin$, CI rộng nên phép so sánh có ít khả năng phát hiện chênh lệch dưới 0,1 so với \covline.
+Với \tvNsubj{} hệ thống và $I^2\ge\tvIsqMin$, CI rộng: $\Delta\tau$ nhỏ nhất phát hiện được với lực 80\% sau Holm là \tvMdeXHdMin{}--\tvMdeXHdMax{} (Bảng~\ref{tab:tv2-delta}), nên chênh lệch nhỏ hơn không thể kết luận.
 Các CI của hồi quy coi các ô là độc lập, nhưng chúng dùng chung cặp test và seed, nên hẹp hơn thực tế.
 \textbf{Đáp án.}
 $\mathrm{MS}_{mt}$ dựa trên mutant, không phải lỗi thật; Z3 và grep có rất ít mutant bị kill nên $\mathrm{MS}_{mt}$ chỉ có khoảng \tvDistinctZthree{} và \tvDistinctGrep{} giá trị khác nhau trong mỗi ô Within-MR, và $\tau_b$ ở hai hệ thống này nhiễu.

@@ -2,26 +2,24 @@
 % Người phụ trách: TV2 (A. Quang Anh)
 \begin{table}[t]
   \centering
-  \caption{$\Delta\tau=\tau(\text{cách đo})-\tau(\covline)$, gộp 11 hệ thống bằng random effects (CI 95\% kiểu Hartung--Knapp). Cross-MR ở $k=25$ và $k=100$;
-           cột cuối: trong từng MR, $k=100$. $p_{\text{Holm}}$ hiệu chỉnh trên 17 cách đo; ``\#$\Delta\tau>0$'': số hệ thống có $\Delta\tau>0$.}
+  \caption{$\Delta\tau=\tau(\text{cách đo})-\tau(\covline)$ của các cách đo đã công bố, gộp 11 hệ thống (random effects, CI Hartung--Knapp), Cross-MR.
+           Holm trên 17 cách đo; MDE: $\Delta\tau$ nhỏ nhất phát hiện được với lực 80\% ở bước Holm đầu tiên, $k=100$.}
   \label{tab:tv2-delta}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\linewidth}{!}{%
-  \begin{tabular}{lcccccc}
+  \begin{tabular}{lccccccc}
     \toprule
-    Cách đo & $\Delta\tau$ ($k{=}25$) & $\Delta\tau$ ($k{=}100$) [CI 95\%] & $p_{\text{Holm}}$ & \#$\Delta\tau{>}0$ & $\Delta\tau$ trong MR \\
+    Cách đo & $\Delta\tau$ ($k{=}25$) & $\Delta\tau$ ($k{=}100$) [CI 95\%] & $p_{\text{Holm}}$ & \#$\Delta\tau{>}0$ & MDE & $\Delta\tau$ trong MR \\
     \midrule
-    \texttt{MC\_line} & +0,10 & +0,17 [+0,06; +0,29] & 0,12 & 10/11 & +0,04 \\
-    \texttt{MC\_branch} & +0,11 & +0,18 [+0,04; +0,32] & 0,21 & 10/11 & +0,04 \\
-    \texttt{MC\_func} & +0,07 & +0,14 [+0,03; +0,25] & 0,21 & 10/11 & 0,00 \\
-    \texttt{C\_diff\_entropy} & +0,10 & +0,16 [+0,06; +0,26] & 0,07 & 10/11 & +0,06 \\
-    \texttt{C\_sub} & +0,11 & +0,15 [+0,05; +0,25] & 0,10 & 10/11 & +0,04 \\
-    \texttt{BFHD} & +0,09 & +0,08 [$-$0,05; +0,22] & 1,00 & 6/11 & $-$0,02 \\
-    \texttt{SFHD} & +0,08 & +0,08 [$-$0,05; +0,21] & 1,00 & 6/11 & $-$0,03 \\
-    \texttt{BFMD} & +0,07 & +0,10 [$-$0,02; +0,23] & 0,94 & 8/11 & $-$0,03 \\
-    \texttt{BCMD} & +0,04 & +0,05 [$-$0,10; +0,20] & 1,00 & 5/11 & $-$0,05 \\
-    \texttt{ED\_cosine} & +0,02 & +0,06 [$-$0,08; +0,19] & 1,00 & 7/11 & $-$0,07 \\
-    \texttt{C\_pair} & $-$0,01 & $-$0,05 [$-$0,10; +0,01] & 0,94 & 3/8 & $-$0,06 \\
+    \texttt{MC\_line} & +0,10 & +0,17 [+0,06; +0,29] & 0,12 & 10/11 & 0,26 & +0,04 \\
+    \texttt{MC\_branch} & +0,11 & +0,18 [+0,04; +0,32] & 0,21 & 10/11 & 0,30 & +0,04 \\
+    \texttt{MC\_func} & +0,07 & +0,14 [+0,03; +0,25] & 0,21 & 10/11 & 0,24 & 0,00 \\
+    \texttt{SCMD} & +0,05 & +0,06 [$-$0,09; +0,20] & 1,00 & 5/11 & 0,32 & $-$0,05 \\
+    \texttt{BCMD} & +0,04 & +0,05 [$-$0,10; +0,20] & 1,00 & 5/11 & 0,33 & $-$0,05 \\
+    \texttt{SFMD} & +0,07 & +0,10 [$-$0,03; +0,22] & 1,00 & 8/11 & 0,27 & $-$0,04 \\
+    \texttt{BFMD} & +0,07 & +0,10 [$-$0,02; +0,23] & 0,94 & 8/11 & 0,27 & $-$0,03 \\
+    \texttt{SFHD} & +0,08 & +0,08 [$-$0,05; +0,21] & 1,00 & 6/11 & 0,28 & $-$0,03 \\
+    \texttt{BFHD} & +0,09 & +0,08 [$-$0,05; +0,22] & 1,00 & 6/11 & 0,30 & $-$0,02 \\
     \bottomrule
   \end{tabular}}
 \end{table}

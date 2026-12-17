@@ -1,10 +1,37 @@
 % Section 5.4 of chapter 5.
+% Meta-metrics: Nguyễn Đình Quang Anh (TV2) for the decision / diagnostic / dispersion groups (code/mteval/meta_metrics/{decision,diagnostic,dispersion}/);
+% audit numbers: code/experiments/tv2_v5/results/tables/B_health.csv, A_calibration.csv (macros in paper/content/en/tables/tv2-numbers.tex).
 \subsection{Evaluation metrics}
 \label{sec:framework-evaluation-metrics}
-\owner{\TODO{name}}
+\owner{Nguyễn Đình Quang Anh (TV2); \TODO{name}: size control and binary-outcome meta-metrics}
 \begin{tomtat}
 \begin{itemize}
   \item Meta-metrics, $\Delta\tau$, statistical tests.
 \end{itemize}
 \end{tomtat}
-\TODO{write}
+A \emph{meta-metric} scores a measure: it takes the measure values of many suites of the same size and their ground truth (the MT mutation score on the reached, valid mutants, without kills in crash cells) and returns one number.
+The main meta-metric is Kendall $\tau_b$ (Equation~\ref{eq:taub}); the comparison with line coverage uses $\Delta\tau$ (Equation~\ref{eq:dtau}) with the inference of Section~\ref{sec:theory-statistical-methods}.
+The framework registers further meta-metrics in three groups:
+\begin{itemize}
+  \item \emph{Decision}: what a tester gains by picking suites with the measure. \texttt{concordance\_ratio} ($(1+D)/2$ with Somers' $D$), \texttt{auc\_roc} and \texttt{a12\_median\_split} (Vargha--Delaney $A_{12}$) treat ``above the median mutation score'' as the positive class; \texttt{top10\_precision} is the share of the top 10\% by measure that is also in the top 10\% by mutation score; \texttt{selection\_regret} is the best mutation score minus the mutation score of the suite the measure would pick; \texttt{fault\_revelation\_lift} is the gain in the probability of revealing a fault in the top 10\% of suites.
+  \item \emph{Diagnostic}: warnings of false comfort. \texttt{false\_security\_rate} is the share of suites with a measure value $\ge 0.8$ that reveal nothing, \texttt{saturation\_rate} the share of suites $\ge 0.99$ that still miss faults, \texttt{false\_alarm\_rate} the share of suites scored below the median that still reach the highest mutation score.
+  \item \emph{Dispersion}: \texttt{coeff\_of\_variation}, the spread of a measure across MRs, which Ba et al.\ use as a sensitivity indicator.
+\end{itemize}
+
+\subsubsection{Audit of the meta-metrics}
+A meta-metric is only useful if it can tell a good measure from a bad one.
+We test each meta-metric with three control measures on all \tvNcells{} cells (system, MR scenario, $k$, seed): an \emph{oracle} equal to the ground truth, \emph{noise} drawn at random, and an \emph{inverted} oracle.
+A sound meta-metric must be defined on most cells, rate the oracle above the noise and the noise above the inverted oracle, and give the same ranking of real measures for two seeds (Table~\ref{tab:tv2-meta}).
+
+The correlation-type meta-metrics pass all checks.
+$\tau_b$, \texttt{concordance\_ratio}, \texttt{auc\_roc} and \texttt{a12\_median\_split} rank the oracle above the noise in every cell, but \texttt{concordance\_ratio} is a rescaling of $\tau_b$ and \texttt{a12\_median\_split} repeats AUC, so we keep $\tau_b$ as the main meta-metric and AUC as a readable second.
+\texttt{top10\_precision}, \texttt{selection\_regret} and \texttt{false\_alarm\_rate} are noisy on 200 suites per cell (low reliability between seeds in the Cross-MR design).
+
+Three meta-metrics are degenerate on this data because of their input, not because of a bug in the code.
+\texttt{fault\_revelation\_lift} in the registry uses ``mutation score $>0$'' as the flag for ``the suite reveals a fault''; none of the \tvNsuites{} suites has a mutation score of 0 (\tvZeroMS{} suites), so the flag is always true and the lift is $1-1=0$.
+Computed per mutant instead (\texttt{lift\_per\_mutant}), as in the original definition by fault, it is informative and is the version we recommend.
+\texttt{saturation\_rate} and \texttt{false\_security\_rate} use fixed thresholds of 0.99 and 0.8 that assume values in $[0,1]$: only the six count-based distance measures, whose values are far above 1, and a few cells of \covline{} and \texttt{C\_pair} on small programs reach them, so the two are defined on only \tvSatCells{} and \tvFsCells{} of the cells, and every defined value is 1 or 0 because the highest mutation score of any suite is \tvMaxMS{}.
+Thresholds set on the percentiles of each measure would fix both.
+\texttt{coeff\_of\_variation} does not use the ground truth at all, so it describes sensitivity, not validity, and should only be used at MR level as Ba et al.\ do.
+
+\input{tables/table7-tv2-meta}

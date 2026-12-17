@@ -1,0 +1,21 @@
+% Sinh tự động bởi code/experiments/make_tv2_paper_assets.py từ experiments/outputs/tv2_eval_v5; KHÔNG sửa tay (chạy lại script).
+% Người phụ trách: TV2 (A. Quang Anh)
+\begin{table}[t]
+  \centering
+  \caption{RQ3: hồi quy meta của $\Delta\tau$ theo từng hệ thống của \texttt{MC\_line} (Cross-MR, $k=100$), mỗi lần một đặc trưng.}
+  \label{tab:tv2-moderators}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccc}
+    \toprule
+    Đặc trưng & Hệ số [CI 95\%] & $p$ & $p_{\text{Holm}}$ \\
+    \midrule
+    Cặp hai bên chạy cùng các dòng & $-$0,09 [$-$0,43; +0,25] & 0,57 & 1,00 \\
+    Mutant được chạy tới & $-$0,04 [$-$0,44; +0,35] & 0,81 & 1,00 \\
+    Mutant chỉ bị kill kèm crash & +0,13 [$-$0,95; +1,20] & 0,80 & 1,00 \\
+    Số MR & +0,04 [$-$0,04; +0,13] & 0,29 & 1,00 \\
+    $\log_{10}$ LOC & 0,00 [$-$0,10; +0,10] & 0,94 & 1,00 \\
+    Tầng Lớn & $-$0,03 [$-$0,31; +0,25] & 0,80 & 1,00 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

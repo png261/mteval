@@ -14,11 +14,14 @@ Kiểm tra phụ: tính $\tau_b$ riêng trong từng MR rồi lấy trung bình 
 \paragraph{So với độ phủ dòng (RQ1).}
 $\Delta\tau=\tau_b(\text{cách đo},\mathrm{MS}_{mt})-\tau_b(\covline,\mathrm{MS}_{mt})$ trên cùng các bộ test; CI 95\% bằng bootstrap phần trăm ghép cặp (\tvBoot{} lần, lấy lại mẫu theo bộ test).
 Gộp qua hệ thống bằng random effects (DerSimonian--Laird \cite{dersimonian1986meta}) với CI kiểu Hartung--Knapp--Sidik--Jonkman \cite{inthout2014hksj}, bậc tự do bằng số hệ thống trừ một; Holm \cite{holm1979simple} trên 17 cách đo cho mỗi $(k,\text{thiết kế})$.
+Lực của phép so sánh được báo bằng $\Delta\tau$ nhỏ nhất phát hiện được (MDE) với lực 80\% của kiểm định $t$ Hartung--Knapp (phân phối $t$ không trung tâm), ở $\alpha=0{,}05$ và ở bước Holm đầu tiên ($\alpha=0{,}05/\tvNholmFamily$).
 Điều kiện đặt trước: CI nằm trong $[-0{,}05;+0{,}05]$ thì kết luận không hơn \covline; CI dưới $>+0{,}05$ và $p_{\text{Holm}}<0{,}05$ thì hơn; CI trên $<-0{,}05$ và $p_{\text{Holm}}<0{,}05$ thì kém; còn lại là chưa kết luận.
 
 \paragraph{Khái quát (RQ2).}
 Hồi quy hỗn hợp với hệ số chặn ngẫu nhiên theo hệ thống, cho $\tau_b$ và cho $\Delta\tau$: (i) ở mức ô, theo số MR $m$, $k$ và $\log_{10}$ LOC; (ii) ở mức hệ thống, theo thiết kế (Cross so với Within), tầng quy mô, số MR của hệ thống và $k$.
 Một yếu tố là ổn định nếu CI 95\% của hệ số chứa 0.
+Để giải thích khác biệt giữa hệ thống (RQ3), $\Delta\tau$ theo từng hệ thống được hồi quy meta (random effects, $\tau^2$ phần dư DerSimonian--Laird, kiểm định Knapp--Hartung) theo từng đặc trưng một: tỷ lệ cặp có hai bên chạy cùng các dòng, tỷ lệ mutant được chạy tới, tỷ lệ mutant chỉ bị kill kèm crash, số MR, $\log_{10}$ LOC và tầng Lớn; Holm trên các đặc trưng.
+Một đặc trưng không giải thích được khác biệt nếu CI 95\% của hệ số chứa 0.
 
 \paragraph{Cơ chế (RQ3).}
 Dòng mã của mutant nằm ở \emph{vùng vi sai} của một cặp nếu đúng một bên chạy tới, ở \emph{vùng chung} nếu cả hai bên; kết quả là cặp có kill mutant hay không.

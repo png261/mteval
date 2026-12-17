@@ -156,6 +156,18 @@ k, m, ground truth, metric) and reports, per subject, rows that are missing, row
 rows whose tau or partial tau differs (tolerance 1e-9). `reproduce_all.sh` runs it at the end. On 13/12/2026 a tcas
 rerun matched all 6,480 committed rows exactly.
 
+### Cross-check analysis (Table V, Table VIII, Mantel–Haenszel odds ratio)
+
+The second analysis of Section V (Dirichlet MR shares, Δτ against `C_line` pooled with Hartung–Knapp CIs, MDE, Mantel–Haenszel
+odds ratio, meta-regression on system characteristics) is in `experiments/*tv2*.py`; its committed results are in
+`experiments/tv2_v5/results/` (see its [README](../experiments/tv2_v5/README.md) for every command and file).
+```bash
+python experiments/tv2_v5/check_tables.py          # seconds: recomputes Table V, MDE, pooled OR and Table VIII from the committed per-system CSVs
+python experiments/run_tv2_meta_eval.py --subjects tcas --out /tmp/tcas   # about 6 minutes: matches the tcas rows of results/meta.csv
+```
+On 15/12/2026 the tcas rerun matched all 704 committed rows and all 140,800 per-suite scores exactly. The per-suite file
+(`suites.csv.gz`, 19 MB) is not committed; `run_tv2_meta_eval.py` regenerates it with fixed seeds.
+
 ### Defect4MR controls
 
 The validity controls on the Defect4MR real-defect data (`experiments/outputs/dataset_controls.md`):

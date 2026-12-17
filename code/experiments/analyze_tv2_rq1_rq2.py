@@ -52,6 +52,8 @@ def groups_for(df, design):
     """df: suites of one (subject, k) in wide form; returns a list of index arrays (units sharing a tau)."""
     if design == "X":
         return [np.flatnonzero((df.scenario == "X:dirichlet").to_numpy())]
+    if design == "XU":  # all MRs, pairs drawn uniformly from the valid pairs of every MR (no Dirichlet shares)
+        return [np.flatnonzero((df.scenario == "X:all").to_numpy())]
     single = df.scenario.str.startswith("M1:")
     if design == "W":
         return [np.flatnonzero(single.to_numpy())]

@@ -15,3 +15,9 @@ Tầng quy mô, số MR của hệ thống và $k$ không đổi $\tau_b$ có ý
 tot\_info không xác định được OR vì hai bên chạy giống hệt nhau ở \tvMHidentTot{} cặp, nên không mutant nào có cặp ở cả hai vùng mà bị kill.
 Gộp lại, OR bằng \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi], $I^2=\tvMHIsq$) chứa 1, nên theo điều kiện đặt trước, giả thuyết ``vùng vi sai kill nhiều hơn'' bị bác bỏ ở mức chung; lý do là các hệ thống ngược chiều nhau chứ không phải OR gần 1.
 \input{tables/table6-tv2-mh}
+
+\textbf{Đặc trưng của hệ thống.}
+Hồi quy meta của $\Delta\tau$ theo từng hệ thống của \texttt{MC\_line} (Cross-MR, $k=100$), mỗi lần một đặc trưng (Bảng~\ref{tab:tv2-moderators}): không đặc trưng nào có CI 95\% loại trừ 0 (\tvModNexpl{}/\tvModN{}, $p$ nhỏ nhất \tvModPmin{}), cả ở $k=25$ (\tvModNexplTf{}/\tvModN{}) và khi bỏ tcas (\tvModNexplNoTcas{}/\tvModN{}).
+Tỷ lệ mutant được chạy tới thay đổi rất nhiều (từ \tvReachedMin{} đến \tvReachedMax{}) nhưng cũng không giải thích được.
+Bộ toán tử Mull trùng với tầng quy mô (các hệ thống Lớn dùng chung \tvNopsLarge{} toán tử), và với \tvNsubj{} hệ thống CI rộng, nên đây là ``không giải thích được'', chưa phải ``không có ảnh hưởng''.
+\input{tables/table8-tv2-moderators}
