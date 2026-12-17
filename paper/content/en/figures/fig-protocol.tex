@@ -6,12 +6,12 @@
       box/.style={draw=#1!60!black, fill=#1!12, rounded corners=1.5pt, align=center, inner sep=2.5pt, text width=7.6cm},
       half/.style={draw=#1!60!black, fill=#1!12, rounded corners=1.5pt, align=center, inner sep=2.5pt, text width=3.5cm},
       arr/.style={-{Stealth[length=1.6mm]}, line width=0.5pt}]
-    \node[box=blue] (data) {\textbf{Data package of one system}: valid test pairs labelled with their MR, per-side coverage, kill matrix};
-    \node[box=green, below=of data] (samp) {\textbf{Controlled sampling}: $N = 100$ test suites, each with exactly $k$ pairs drawn from $m$ MRs, repeated with 3 seeds};
-    \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\textbf{Measure score} $X(T)$\\(uses only coverage or inputs)};
-    \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\textbf{Ground truth} $\mathrm{MS}(T)$\\(mutation score from the kill matrix)};
-    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\textbf{Within each system}: Kendall $\tau_b(X, \mathrm{MS})$ over the test suites; $\Delta\tau$ against \covline{} (bootstrap, Holm)};
-    \node[box=red, below=of tau] (pool) {\textbf{Pooled over 11 systems}: random effects, 95\% CI, $I^2$};
+    \node[box=blue] (data) {\faDatabase\ \textbf{Data package of one system}: valid test pairs labelled with their MR, per-side coverage, kill matrix};
+    \node[box=green, below=of data] (samp) {\faRandom\ \textbf{Controlled sampling}: $N = 100$ test suites, each with exactly $k$ pairs drawn from $m$ MRs, repeated with 3 seeds};
+    \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\faRuler\ \textbf{Measure score} $X(T)$\\(uses only coverage or inputs)};
+    \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\faBug\ \textbf{Ground truth} $\mathrm{MS}(T)$\\(mutation score from the kill matrix)};
+    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Within each system}: Kendall $\tau_b(X, \mathrm{MS})$ over the test suites; $\Delta\tau$ against \covline{} (bootstrap, Holm)};
+    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Pooled over 11 systems}: random effects, 95\% CI, $I^2$};
     \draw[arr] (data) -- (samp);
     \draw[arr] (samp.south -| score) -- (score);
     \draw[arr] (samp.south -| ms) -- (ms);

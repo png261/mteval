@@ -4,32 +4,32 @@
   \centering
   \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[font=\footnotesize,
-      hd/.style={draw=#1!65!black, fill=#1!30, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.75cm, font=\footnotesize\bfseries},
+      hd/.style={draw=#1!65!black, fill=#1!30, rounded corners=2pt, align=center, text width=5.1cm, minimum height=1.0cm, font=\footnotesize\bfseries},
       st/.style={draw=#1!60!black, fill=#1!10, rounded corners=2pt, align=left, text width=5.1cm, minimum height=0.85cm, inner sep=3pt},
       out/.style={draw=#1!70!black, fill=#1!60!black, text=white, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.7cm, font=\footnotesize\bfseries},
       arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=black!65},
       big/.style={-{Stealth[length=3mm]}, line width=1.6pt, draw=black!55}]
     % ---- panel 1
-    \node[hd=blue] (h1) at (2.8,0) {(1) Xây dựng benchmark (Mục~\ref{sec:benchmark})};
-    \node[st=blue] (a1) at (2.8,-1.15) {11 hệ thống C/C++: 6 thể loại, 3 tầng quy mô (SIR, grep, SQLite, DuckDB, Z3)};
-    \node[st=blue] (a2) at (2.8,-2.25) {MR và cặp test $(t_a, t_b)$; loại các cặp không hợp lệ};
-    \node[st=blue] (a3) at (2.8,-3.35) {Độ phủ của \emph{từng bên}; mutant (Mull) và kill matrix cặp $\times$ mutant};
-    \node[st=blue] (a4) at (2.8,-4.45) {Kiểm tra theo 4 tiêu chí, đóng gói trong Docker cố định phiên bản};
-    \node[out=blue] (o1) at (2.8,-5.5) {11 gói trên Zenodo: 52.092 cặp, 44.403 mutant};
+    \node[hd=blue] (h1) at (2.8,0) {{\Large \faDatabase}\\ (1) Xây dựng benchmark (Mục~\ref{sec:benchmark})};
+    \node[st=blue] (a1) at (2.8,-1.15) {\figstep{\faServer}{11 hệ thống C/C++: 6 thể loại, 3 tầng quy mô (SIR, grep, SQLite, DuckDB, Z3)}};
+    \node[st=blue] (a2) at (2.8,-2.25) {\figstep{\faExchangeAlt}{MR và cặp test $(t_a, t_b)$; loại các cặp không hợp lệ}};
+    \node[st=blue] (a3) at (2.8,-3.35) {\figstep{\faBug}{Độ phủ của \emph{từng bên}; mutant (Mull) và kill matrix cặp $\times$ mutant}};
+    \node[st=blue] (a4) at (2.8,-4.45) {\figstep{\faDocker}{Kiểm tra theo 4 tiêu chí, đóng gói trong Docker cố định phiên bản}};
+    \node[out=blue] (o1) at (2.8,-5.5) {\faArchive\ 11 gói trên Zenodo: 52.092 cặp, 44.403 mutant};
     % ---- panel 2
-    \node[hd=green] (h2) at (9.3,0) {(2) Framework \mteval{} (Mục~\ref{sec:framework})};
-    \node[st=green] (b1) at (9.3,-1.15) {Registry cách đo: 5 nhóm tiêu chí + baseline (ngẫu nhiên, độ phủ dòng, nhánh)};
-    \node[st=green] (b2) at (9.3,-2.25) {Lấy mẫu bộ test cùng kích thước $k$, từ $m$ MR, 3 seed};
-    \node[st=green] (b3) at (9.3,-3.35) {Đáp án: mutation score (strict; kiểm tra độ nhạy với rel, min)};
-    \node[st=green] (b4) at (9.3,-4.45) {Meta-metric: Kendall $\tau_b$, $\Delta\tau$ (Holm), partial $\tau$; gộp random effects};
-    \node[out=green] (o2) at (9.3,-5.5) {Mọi cách đo, cùng một giao thức};
+    \node[hd=green] (h2) at (9.3,0) {{\Large \faCogs}\\ (2) Framework \mteval{} (Mục~\ref{sec:framework})};
+    \node[st=green] (b1) at (9.3,-1.15) {\figstep{\faListUl}{Registry cách đo: 5 nhóm tiêu chí + baseline (ngẫu nhiên, độ phủ dòng, nhánh)}};
+    \node[st=green] (b2) at (9.3,-2.25) {\figstep{\faRandom}{Lấy mẫu bộ test cùng kích thước $k$, từ $m$ MR, 3 seed}};
+    \node[st=green] (b3) at (9.3,-3.35) {\figstep{\faBullseye}{Đáp án: mutation score (strict; kiểm tra độ nhạy với rel, min)}};
+    \node[st=green] (b4) at (9.3,-4.45) {\figstep{\faCalculator}{Meta-metric: Kendall $\tau_b$, $\Delta\tau$ (Holm), partial $\tau$; gộp random effects}};
+    \node[out=green] (o2) at (9.3,-5.5) {\faGithub\ Mọi cách đo, cùng một giao thức};
     % ---- panel 3
-    \node[hd=orange] (h3) at (15.8,0) {(3) Đánh giá (Mục~\ref{sec:eval}--\ref{sec:discussion})};
-    \node[st=orange] (c1) at (15.8,-1.15) {\textbf{RQ1} Hiệu quả: cách đo nào xếp hạng bộ test tốt hơn độ phủ dòng?};
-    \node[st=orange] (c2) at (15.8,-2.25) {\textbf{RQ2} Cách ghép bộ test: số MR, cách gộp MR, kích thước $k$};
-    \node[st=orange] (c3) at (15.8,-3.35) {\textbf{RQ3} Khác biệt giữa các hệ thống: đặc trưng nào giải thích?};
-    \node[st=orange] (c4) at (15.8,-4.45) {Khuyến nghị thực hành và các mối đe doạ tính hợp lệ};
-    \node[out=orange] (o3) at (15.8,-5.5) {Bảng, hình, khuyến nghị};
+    \node[hd=orange] (h3) at (15.8,0) {{\Large \faChartBar}\\ (3) Đánh giá (Mục~\ref{sec:eval}--\ref{sec:discussion})};
+    \node[st=orange] (c1) at (15.8,-1.15) {\figstep{\faTrophy}{\textbf{RQ1} Hiệu quả: cách đo nào xếp hạng bộ test tốt hơn độ phủ dòng?}};
+    \node[st=orange] (c2) at (15.8,-2.25) {\figstep{\faLayerGroup}{\textbf{RQ2} Cách ghép bộ test: số MR, cách gộp MR, kích thước $k$}};
+    \node[st=orange] (c3) at (15.8,-3.35) {\figstep{\faBalanceScale}{\textbf{RQ3} Khác biệt giữa các hệ thống: đặc trưng nào giải thích?}};
+    \node[st=orange] (c4) at (15.8,-4.45) {\figstep{\faLightbulb}{Khuyến nghị thực hành và các mối đe doạ tính hợp lệ}};
+    \node[out=orange] (o3) at (15.8,-5.5) {\faTable\ Bảng, hình, khuyến nghị};
     % ---- arrows inside panels
     \foreach \x/\y in {h1/a1,a1/a2,a2/a3,a3/a4,a4/o1,h2/b1,b1/b2,b2/b3,b3/b4,b4/o2,h3/c1,c1/c2,c2/c3,c3/c4,c4/o3}
       \draw[arr] (\x) -- (\y);
