@@ -10,55 +10,55 @@
       panel/.style={draw=black!65, rounded corners=6pt, line width=0.8pt},
       hdr/.style={draw=#1!60!black, fill=#1!18, minimum width=6.6cm, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
       chip/.style={draw=#1!60!black, fill=#1!18, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
-      ybox/.style={draw=yellow!55!black, fill=yellow!22, minimum width=3.5cm, minimum height=0.62cm, font=\small\bfseries, align=center, inner sep=1pt},
+      ybox/.style={draw=yellow!55!black, fill=yellow!22, text width=3.75cm, minimum height=0.62cm, font=\small\bfseries, align=center, inner sep=1pt},
       rep/.style={draw=cyan!55!black, fill=cyan!30, minimum width=3.9cm, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
       ttl/.style={font=\normalsize\bfseries},
       pcap/.style={font=\normalsize\bfseries\itshape},
       harr/.style={draw=black, fill=white, line width=0.8pt}]
     % ================= benchmark =================
-    \draw[panel, fill=black!4] (0,0) rectangle (7.0,4.6);
-    \node[hdr=green] at (3.50,4.15) {\faServer\ Hệ thống thử nghiệm (C/C++)};
-    \node[chip=green, minimum width=1.224cm] at (0.812,3.5) {SIR (7)};
-    \node[chip=green, minimum width=1.224cm] at (2.156,3.5) {grep};
-    \node[chip=green, minimum width=1.224cm] at (3.500,3.5) {SQLite};
-    \node[chip=green, minimum width=1.224cm] at (4.844,3.5) {DuckDB};
-    \node[chip=green, minimum width=1.224cm] at (6.188,3.5) {Z3};
-    \node[hdr=orange] at (3.50,2.8) {\faRetweet\ Cặp test biến hình};
-    \node[chip=orange, minimum width=2.120cm] at (1.260,2.15) {Nguồn $t_a$};
-    \node[chip=orange, minimum width=2.120cm] at (3.500,2.15) {Follow-up $t_b$};
-    \node[chip=orange, minimum width=2.120cm] at (5.740,2.15) {Nhãn MR};
-    \node[hdr=violet] at (3.50,1.45) {\faBug\ Dữ liệu thực thi từng cặp};
-    \node[chip=violet, minimum width=2.120cm] at (1.260,0.8) {Độ phủ/bên};
-    \node[chip=violet, minimum width=2.120cm] at (3.500,0.8) {Mutant};
-    \node[chip=violet, minimum width=2.120cm] at (5.740,0.8) {Kill matrix};
+    \draw[panel, fill=black!4] (0,0) rectangle (7.0,4.75);
+    \node[hdr=green] at (3.50,4.30) {\faServer\ Hệ thống thử nghiệm (C/C++)};
+    \node[chip=green, minimum width=1.224cm] at (0.812,3.65) {SIR (7)};
+    \node[chip=green, minimum width=1.224cm] at (2.156,3.65) {grep};
+    \node[chip=green, minimum width=1.224cm] at (3.500,3.65) {SQLite};
+    \node[chip=green, minimum width=1.224cm] at (4.844,3.65) {DuckDB};
+    \node[chip=green, minimum width=1.224cm] at (6.188,3.65) {Z3};
+    \node[hdr=orange] at (3.50,2.95) {\faRetweet\ Cặp test biến hình};
+    \node[chip=orange, minimum width=2.120cm] at (1.260,2.30) {Nguồn $t_a$};
+    \node[chip=orange, minimum width=2.120cm] at (3.500,2.30) {Follow-up $t_b$};
+    \node[chip=orange, minimum width=2.120cm] at (5.740,2.30) {Nhãn MR};
+    \node[hdr=violet] at (3.50,1.60) {\faBug\ Dữ liệu thực thi từng cặp};
+    \node[chip=violet, minimum width=2.120cm] at (1.260,0.95) {Độ phủ/bên};
+    \node[chip=violet, minimum width=2.120cm] at (3.500,0.95) {Mutant};
+    \node[chip=violet, minimum width=2.120cm] at (5.740,0.95) {Kill matrix};
     \node[pcap] at (3.5,0.27) {Benchmark mức từng cặp};
-    \draw[harr, shift={(7.1,2.3)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \draw[harr, shift={(7.1,2.45)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
     % ================= framework =================
-    \draw[panel, fill=fwbg] (7.9,0) rectangle (18.6,4.6);
-    \node[font=\LARGE] at (8.5,3.45) {\faChartBar};
-    \node[font=\LARGE] at (8.5,2.4) {\faFileCode};
-    \node[font=\LARGE] at (8.5,1.35) {\faTh};
-    \node[draw=yellow!55!black, fill=yellow!22, minimum width=0.95cm, minimum height=3.0cm] at (9.45,2.35) {};
-    \node[rotate=90, font=\small\bfseries, align=center] at (9.45,2.35) {Lấy mẫu kiểm soát\\kích thước};
-    \node[ttl] at (12.15,4.2) {Các cách đo độ đủ};
-    \node[ybox] at (12.15,3.45) {Độ phủ truyền thống};
-    \node[ybox] at (12.15,2.7) {Độ phủ vi sai};
-    \node[ybox] at (12.15,1.95) {Tần suất thực thi};
-    \node[ybox] at (12.15,1.2) {Theo MR, đa dạng input};
-    \draw[harr, shift={(14.05,3.15)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
-    \draw[harr, shift={(14.05,1.5)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
-    \node[ttl] at (16.7,4.25) {Xếp hạng bộ test};
-    \node[draw=red!60!black, fill=red!12, line width=0.8pt, inner sep=0pt] at (16.7,3.3) {%
+    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.0,4.75);
+    \node[font=\LARGE] at (8.5,3.60) {\faChartBar};
+    \node[font=\LARGE] at (8.5,2.55) {\faFileCode};
+    \node[font=\LARGE] at (8.5,1.50) {\faTh};
+    \node[draw=yellow!55!black, fill=yellow!22, minimum width=0.95cm, minimum height=3.0cm] at (9.45,2.50) {};
+    \node[rotate=90, font=\small\bfseries, align=center] at (9.45,2.50) {Lấy mẫu kiểm soát\\kích thước};
+    \node[ttl] at (12.15,4.35) {Các cách đo độ đủ};
+    \node[ybox] at (12.15,3.60) {Độ phủ truyền thống};
+    \node[ybox] at (12.15,2.85) {Độ phủ vi sai};
+    \node[ybox] at (12.15,2.10) {Tần suất thực thi};
+    \node[ybox] at (12.15,1.35) {Theo MR, đa dạng input};
+    \draw[harr, shift={(14.2,3.30)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \draw[harr, shift={(14.2,1.65)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \node[ttl] at (17.05,4.40) {Xếp hạng bộ test};
+    \node[draw=red!60!black, fill=red!12, line width=0.8pt, inner sep=0pt] at (17.05,3.45) {%
       \small\bfseries\begin{tabular}{@{\,}l@{\hspace{6mm}}r@{\,}}
         \textit{Cách đo} & \textit{$\boldsymbol{\tau_b}$ gộp} \\ \hline
         mc\_hit & 0{,}16 \\[-1pt]
         MC$_{\mathbf{line}}$ & 0{,}15 \\[-1pt]
         cov\_line & 0{,}07 \\
       \end{tabular}};
-    \node[ttl] at (16.7,2.15) {Báo cáo meta-metric};
-    \node[rep] at (16.7,1.6) {Hiệu quả ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
-    \node[rep] at (16.7,0.95) {Chi phí (thời gian chạy)};
-    \node[pcap] at (13.25,0.27) {Framework đánh giá};
+    \node[ttl] at (17.05,2.30) {Báo cáo meta-metric};
+    \node[rep] at (17.05,1.75) {Hiệu quả ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
+    \node[rep] at (17.05,1.10) {Chi phí (thời gian chạy)};
+    \node[pcap] at (13.45,0.27) {Framework đánh giá};
   \end{tikzpicture}}
   \caption{Tổng quan về benchmark (Mục~\ref{sec:benchmark}) và framework đánh giá (Mục~\ref{sec:framework}) của \mteval{}. Bảng xếp hạng là $\tau_b$ gộp ở $k=100$ (Bảng~\ref{tab:rq1}).}
   \label{fig:pipeline}

@@ -10,55 +10,55 @@
       panel/.style={draw=black!65, rounded corners=6pt, line width=0.8pt},
       hdr/.style={draw=#1!60!black, fill=#1!18, minimum width=6.6cm, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
       chip/.style={draw=#1!60!black, fill=#1!18, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
-      ybox/.style={draw=yellow!55!black, fill=yellow!22, minimum width=3.5cm, minimum height=0.62cm, font=\small\bfseries, align=center, inner sep=1pt},
+      ybox/.style={draw=yellow!55!black, fill=yellow!22, text width=3.75cm, minimum height=0.62cm, font=\small\bfseries, align=center, inner sep=1pt},
       rep/.style={draw=cyan!55!black, fill=cyan!30, minimum width=3.9cm, minimum height=0.55cm, font=\small\bfseries, inner sep=1pt},
       ttl/.style={font=\normalsize\bfseries},
       pcap/.style={font=\normalsize\bfseries\itshape},
       harr/.style={draw=black, fill=white, line width=0.8pt}]
     % ================= benchmark =================
-    \draw[panel, fill=black!4] (0,0) rectangle (7.0,4.6);
-    \node[hdr=green] at (3.50,4.15) {\faServer\ Subject Systems (C/C++)};
-    \node[chip=green, minimum width=1.224cm] at (0.812,3.5) {SIR (7)};
-    \node[chip=green, minimum width=1.224cm] at (2.156,3.5) {grep};
-    \node[chip=green, minimum width=1.224cm] at (3.500,3.5) {SQLite};
-    \node[chip=green, minimum width=1.224cm] at (4.844,3.5) {DuckDB};
-    \node[chip=green, minimum width=1.224cm] at (6.188,3.5) {Z3};
-    \node[hdr=orange] at (3.50,2.8) {\faRetweet\ Metamorphic Test Pairs};
-    \node[chip=orange, minimum width=2.120cm] at (1.260,2.15) {Source $t_a$};
-    \node[chip=orange, minimum width=2.120cm] at (3.500,2.15) {Follow-up $t_b$};
-    \node[chip=orange, minimum width=2.120cm] at (5.740,2.15) {MR label};
-    \node[hdr=violet] at (3.50,1.45) {\faBug\ Per-pair Execution Data};
-    \node[chip=violet, minimum width=2.120cm] at (1.260,0.8) {Coverage/side};
-    \node[chip=violet, minimum width=2.120cm] at (3.500,0.8) {Mutants};
-    \node[chip=violet, minimum width=2.120cm] at (5.740,0.8) {Kill matrix};
+    \draw[panel, fill=black!4] (0,0) rectangle (7.0,4.75);
+    \node[hdr=green] at (3.50,4.30) {\faServer\ Subject Systems (C/C++)};
+    \node[chip=green, minimum width=1.224cm] at (0.812,3.65) {SIR (7)};
+    \node[chip=green, minimum width=1.224cm] at (2.156,3.65) {grep};
+    \node[chip=green, minimum width=1.224cm] at (3.500,3.65) {SQLite};
+    \node[chip=green, minimum width=1.224cm] at (4.844,3.65) {DuckDB};
+    \node[chip=green, minimum width=1.224cm] at (6.188,3.65) {Z3};
+    \node[hdr=orange] at (3.50,2.95) {\faRetweet\ Metamorphic Test Pairs};
+    \node[chip=orange, minimum width=2.120cm] at (1.260,2.30) {Source $t_a$};
+    \node[chip=orange, minimum width=2.120cm] at (3.500,2.30) {Follow-up $t_b$};
+    \node[chip=orange, minimum width=2.120cm] at (5.740,2.30) {MR label};
+    \node[hdr=violet] at (3.50,1.60) {\faBug\ Per-pair Execution Data};
+    \node[chip=violet, minimum width=2.120cm] at (1.260,0.95) {Coverage/side};
+    \node[chip=violet, minimum width=2.120cm] at (3.500,0.95) {Mutants};
+    \node[chip=violet, minimum width=2.120cm] at (5.740,0.95) {Kill matrix};
     \node[pcap] at (3.5,0.27) {Per-pair Benchmark};
-    \draw[harr, shift={(7.1,2.3)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \draw[harr, shift={(7.1,2.45)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
     % ================= framework =================
-    \draw[panel, fill=fwbg] (7.9,0) rectangle (18.6,4.6);
-    \node[font=\LARGE] at (8.5,3.45) {\faChartBar};
-    \node[font=\LARGE] at (8.5,2.4) {\faFileCode};
-    \node[font=\LARGE] at (8.5,1.35) {\faTh};
-    \node[draw=yellow!55!black, fill=yellow!22, minimum width=0.95cm, minimum height=3.0cm] at (9.45,2.35) {};
-    \node[rotate=90, font=\small\bfseries, align=center] at (9.45,2.35) {Size-controlled\\Sampling};
-    \node[ttl] at (12.15,4.2) {Adequacy Measures};
-    \node[ybox] at (12.15,3.45) {Traditional Coverage};
-    \node[ybox] at (12.15,2.7) {Differential Coverage};
-    \node[ybox] at (12.15,1.95) {Execution Frequency};
-    \node[ybox] at (12.15,1.2) {MR-aware, Input Diversity};
-    \draw[harr, shift={(14.05,3.15)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
-    \draw[harr, shift={(14.05,1.5)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
-    \node[ttl] at (16.7,4.25) {Test Suite Ranking};
-    \node[draw=red!60!black, fill=red!12, line width=0.8pt, inner sep=0pt] at (16.7,3.3) {%
+    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.0,4.75);
+    \node[font=\LARGE] at (8.5,3.60) {\faChartBar};
+    \node[font=\LARGE] at (8.5,2.55) {\faFileCode};
+    \node[font=\LARGE] at (8.5,1.50) {\faTh};
+    \node[draw=yellow!55!black, fill=yellow!22, minimum width=0.95cm, minimum height=3.0cm] at (9.45,2.50) {};
+    \node[rotate=90, font=\small\bfseries, align=center] at (9.45,2.50) {Size-controlled\\Sampling};
+    \node[ttl] at (12.15,4.35) {Adequacy Measures};
+    \node[ybox] at (12.15,3.60) {Traditional Coverage};
+    \node[ybox] at (12.15,2.85) {Differential Coverage};
+    \node[ybox] at (12.15,2.10) {Execution Frequency};
+    \node[ybox] at (12.15,1.35) {MR-aware, Input Diversity};
+    \draw[harr, shift={(14.2,3.30)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \draw[harr, shift={(14.2,1.65)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
+    \node[ttl] at (17.05,4.40) {Test Suite Ranking};
+    \node[draw=red!60!black, fill=red!12, line width=0.8pt, inner sep=0pt] at (17.05,3.45) {%
       \small\bfseries\begin{tabular}{@{\,}l@{\hspace{6mm}}r@{\,}}
         \textit{Measure} & \textit{Pooled $\boldsymbol{\tau_b}$} \\ \hline
         mc\_hit & 0.16 \\[-1pt]
         MC$_{\mathbf{line}}$ & 0.15 \\[-1pt]
         cov\_line & 0.07 \\
       \end{tabular}};
-    \node[ttl] at (16.7,2.15) {Meta-metric Reports};
-    \node[rep] at (16.7,1.6) {Effectiveness ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
-    \node[rep] at (16.7,0.95) {Efficiency (Runtime)};
-    \node[pcap] at (13.25,0.27) {Evaluation Framework};
+    \node[ttl] at (17.05,2.30) {Meta-metric Reports};
+    \node[rep] at (17.05,1.75) {Effectiveness ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
+    \node[rep] at (17.05,1.10) {Efficiency (Runtime)};
+    \node[pcap] at (13.45,0.27) {Evaluation Framework};
   \end{tikzpicture}}
   \caption{Overview of the \mteval{} benchmark (Section~\ref{sec:benchmark}) and evaluation framework (Section~\ref{sec:framework}). The ranking shows pooled $\tau_b$ at $k=100$ (Table~\ref{tab:rq1}).}
   \label{fig:pipeline}
