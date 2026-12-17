@@ -1,44 +1,70 @@
-% Figure fig0-pipeline — end-to-end overview of the paper (benchmark -> framework -> evaluation). Drawn inline with TikZ
-% (libraries positioning, arrows.meta, loaded by every format). Numbers: Table tab:subjects (11 packages); RQs: Section I.
+% Figure fig0-pipeline: overview of MTEval in the style of RCAEval's Fig. 1 (datasets on the left, evaluation framework on the right).
+% TikZ inline (libraries positioning, arrows.meta; fontawesome5 icons), loaded by every format.
+% Numbers: 11 systems, packages (Table tab:subjects); ranking table = pooled tau_b at k = 100 from Table tab:rq1
+%   (mc_hit 0.16, MC_line 0.15, cov_line 0.07; code/experiments/full_v1/results/meta/table4_pooled.csv). Update both if Table IV changes.
 \begin{figure*}[t]
   \centering
   \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[font=\footnotesize,
-      hd/.style={draw=#1!65!black, fill=#1!30, rounded corners=2pt, align=center, text width=5.1cm, minimum height=1.0cm, font=\footnotesize\bfseries},
-      st/.style={draw=#1!60!black, fill=#1!10, rounded corners=2pt, align=left, text width=5.1cm, minimum height=0.85cm, inner sep=3pt},
-      out/.style={draw=#1!70!black, fill=#1!60!black, text=white, rounded corners=2pt, align=center, text width=5.1cm, minimum height=0.7cm, font=\footnotesize\bfseries},
-      arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=black!65},
-      big/.style={-{Stealth[length=3mm]}, line width=1.6pt, draw=black!55}]
-    % ---- panel 1
-    \node[hd=blue] (h1) at (2.8,0) {{\Large \faDatabase}\ (1) Xây dựng benchmark (Mục~\ref{sec:benchmark})};
-    \node[st=blue] (a1) at (2.8,-1.3) {\figstep{\faServer}{11 hệ thống C/C++: 6 thể loại, 3 tầng quy mô (SIR, grep, SQLite, DuckDB, Z3)}};
-    \node[st=blue] (a2) at (2.8,-2.5) {\figstep{\faRetweet}{MR và cặp test $(t_a, t_b)$; loại các cặp không hợp lệ}};
-    \node[st=blue] (a3) at (2.8,-3.7) {\figstep{\faBug}{Độ phủ của \emph{từng bên}; mutant (Mull) và kill matrix cặp $\times$ mutant}};
-    \node[st=blue] (a4) at (2.8,-4.9) {\figstep{\faDocker}{Kiểm tra theo 4 tiêu chí, đóng gói trong Docker cố định phiên bản}};
-    \node[out=blue] (o1) at (2.8,-6.05) {\faArchive\ 11 gói trên Zenodo: 52.092 cặp, 44.403 mutant};
-    % ---- panel 2
-    \node[hd=green] (h2) at (9.3,0) {{\Large \faCogs}\ (2) Framework \mteval{} (Mục~\ref{sec:framework})};
-    \node[st=green] (b1) at (9.3,-1.3) {\figstep{\faListUl}{Registry cách đo: 5 nhóm tiêu chí + baseline (ngẫu nhiên, độ phủ dòng, nhánh)}};
-    \node[st=green] (b2) at (9.3,-2.5) {\figstep{\faRandom}{Lấy mẫu bộ test cùng kích thước $k$, từ $m$ MR, 3 seed}};
-    \node[st=green] (b3) at (9.3,-3.7) {\figstep{\faBullseye}{Đáp án: mutation score (strict; kiểm tra độ nhạy với rel, min)}};
-    \node[st=green] (b4) at (9.3,-4.9) {\figstep{\faCalculator}{Meta-metric: Kendall $\tau_b$, $\Delta\tau$ (Holm), partial $\tau$; gộp random effects}};
-    \node[out=green] (o2) at (9.3,-6.05) {\faGithub\ Mọi cách đo, cùng một giao thức};
-    % ---- panel 3
-    \node[hd=orange] (h3) at (15.8,0) {{\Large \faChartBar}\ (3) Đánh giá (Mục~\ref{sec:eval}--\ref{sec:discussion})};
-    \node[st=orange] (c1) at (15.8,-1.3) {\figstep{\faTrophy}{\textbf{RQ1} Hiệu quả: cách đo nào xếp hạng bộ test tốt hơn độ phủ dòng?}};
-    \node[st=orange] (c2) at (15.8,-2.5) {\figstep{\faLayerGroup}{\textbf{RQ2} Cách ghép bộ test: số MR, cách gộp MR, kích thước $k$}};
-    \node[st=orange] (c3) at (15.8,-3.7) {\figstep{\faBalanceScale}{\textbf{RQ3} Khác biệt giữa các hệ thống: đặc trưng nào giải thích?}};
-    \node[st=orange] (c4) at (15.8,-4.9) {\figstep{\faLightbulb}{Khuyến nghị thực hành và các mối đe doạ tính hợp lệ}};
-    \node[out=orange] (o3) at (15.8,-6.05) {\faTable\ Bảng, hình, khuyến nghị};
-    % ---- arrows inside panels
-    \foreach \x/\y in {h1/a1,a1/a2,a2/a3,a3/a4,a4/o1,h2/b1,b1/b2,b2/b3,b3/b4,b4/o2,h3/c1,c1/c2,c2/c3,c3/c4,c4/o3}
-      \draw[arr] (\x) -- (\y);
-    % ---- panel frames and arrows between panels
-    \foreach \cx in {2.8,9.3,15.8}
-      \draw[black!35, dashed, rounded corners=4pt] (\cx-2.85,0.6) rectangle (\cx+2.85,-6.6);
-    \draw[big] (5.75,-3.1) -- node[above, font=\scriptsize, text=black!70, align=center] {dữ liệu} (6.35,-3.1);
-    \draw[big] (12.25,-3.1) -- node[above, font=\scriptsize, text=black!70, align=center] {$\tau_b$} (12.85,-3.1);
+      panel/.style={draw=black!55, fill=black!4, rounded corners=4pt, line width=0.6pt},
+      grp/.style={draw=#1!60!black, fill=#1!12, rounded corners=2pt, minimum width=5.9cm, minimum height=1.05cm},
+      gt/.style={font=\footnotesize\bfseries},
+      chip/.style={draw=#1!65!black, fill=#1!28, rounded corners=1pt, font=\scriptsize\bfseries, minimum height=0.38cm, inner xsep=2pt},
+      mbox/.style={draw=blue!60!black, fill=blue!10, rounded corners=1pt, font=\scriptsize\bfseries, text width=3.0cm, align=center, minimum height=0.55cm},
+      rep/.style={draw=cyan!60!black, fill=cyan!18, rounded corners=1pt, font=\scriptsize\bfseries, text width=4.1cm, align=center, minimum height=0.42cm},
+      cap/.style={font=\footnotesize\bfseries\itshape},
+      harr/.style={draw=black!70, fill=white, line width=0.7pt}]
+    % ================= left panel: benchmark =================
+    \draw[panel] (0,-0.15) rectangle (6.2,4.15);
+    \node[grp=green] at (3.1,3.45) {};
+    \node[gt] at (3.1,3.75) {\faServer\ Hệ thống thử nghiệm (C/C++)};
+    \node[chip=green] at (0.75,3.25) {SIR (7)};
+    \node[chip=green] at (1.8,3.25) {grep};
+    \node[chip=green] at (2.85,3.25) {SQLite};
+    \node[chip=green] at (3.95,3.25) {DuckDB};
+    \node[chip=green] at (5.15,3.25) {Z3 (SMT)};
+    \node[grp=orange] at (3.1,2.25) {};
+    \node[gt] at (3.1,2.55) {\faRetweet\ Cặp test biến hình};
+    \node[chip=orange] at (1.05,2.05) {Input nguồn $t_a$};
+    \node[chip=orange] at (3.1,2.05) {Input follow-up $t_b$};
+    \node[chip=orange] at (5.0,2.05) {Nhãn MR};
+    \node[grp=violet] at (3.1,1.05) {};
+    \node[gt] at (3.1,1.35) {\faBug\ Dữ liệu thực thi từng cặp};
+    \node[chip=violet] at (1.05,0.85) {Độ phủ từng bên};
+    \node[chip=violet] at (3.1,0.85) {Mutant (Mull)};
+    \node[chip=violet] at (5.0,0.85) {Kill matrix};
+    \node[cap] at (3.1,0.1) {Benchmark \mteval{} (Mục~\ref{sec:benchmark})};
+    % ================= hollow arrow =================
+    \draw[harr, shift={(6.3,2.0)}] (0,-0.13) -- (0.32,-0.13) -- (0.32,-0.3) -- (0.62,0) -- (0.32,0.3) -- (0.32,0.13) -- (0,0.13) -- cycle;
+    % ================= right panel: framework =================
+    \draw[panel] (7.05,-0.15) rectangle (17.6,4.15);
+    \node[font=\LARGE] at (7.55,3.25) {\faCode};
+    \node[font=\LARGE] at (7.55,2.25) {\faTh};
+    \node[font=\LARGE] at (7.55,1.25) {\faBug};
+    \node[draw=yellow!60!black, fill=yellow!25, rounded corners=1pt, minimum width=0.6cm, minimum height=3.1cm,
+          font=\scriptsize\bfseries, align=center] (bar) at (8.35,2.2) {};
+    \node[rotate=90, font=\scriptsize\bfseries, align=center] at (8.35,2.2) {Lấy mẫu kiểm soát\\kích thước};
+    \node[gt] at (10.45,3.85) {Các cách đo độ đủ};
+    \node[mbox] at (10.45,3.25) {Độ phủ truyền thống (baseline)};
+    \node[mbox] at (10.45,2.55) {Độ phủ vi sai (MC, CMD)};
+    \node[mbox] at (10.45,1.85) {Tần suất thực thi (mc\_hit, FHD)};
+    \node[mbox] at (10.45,1.15) {Theo MR, đa dạng input};
+    \draw[harr, shift={(12.2,2.95)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
+    \draw[harr, shift={(12.2,1.3)}] (0,-0.1) -- (0.25,-0.1) -- (0.25,-0.22) -- (0.48,0) -- (0.25,0.22) -- (0.25,0.1) -- (0,0.1) -- cycle;
+    \node[gt] at (15.05,3.85) {Xếp hạng bộ test};
+    \node[draw=red!60!black, fill=red!12, rounded corners=1pt, inner sep=1.5pt] at (15.05,2.95) {%
+      \scriptsize\begin{tabular}{@{}lr@{}}
+        \textit{Cách đo} & \textit{$\tau_b$ gộp} \\ \hline
+        \textbf{mc\_hit} & \textbf{0{,}16} \\
+        \textbf{MC$_{line}$} & \textbf{0{,}15} \\
+        \textbf{cov\_line} & \textbf{0{,}07} \\
+      \end{tabular}};
+    \node[gt] at (15.05,1.95) {Báo cáo đánh giá};
+    \node[rep] at (15.05,1.45) {RQ1 Hiệu quả ($\tau_b$, $\Delta\tau$)};
+    \node[rep] at (15.05,0.95) {RQ2 Cách ghép bộ test};
+    \node[rep] at (15.05,0.45) {RQ3 Khác biệt giữa hệ thống};
+    \node[cap] at (12.3,0.1) {Framework đánh giá (Mục~\ref{sec:framework}--\ref{sec:eval})};
   \end{tikzpicture}}
-  \caption{Tổng quan về \mteval{}: (1) xây dựng benchmark ở mức từng cặp test, (2) framework chấm mọi cách đo theo cùng một giao thức, (3) dùng framework để trả lời RQ1--RQ3.}
+  \caption{Tổng quan về \mteval{}: benchmark ở mức từng cặp test của 11 hệ thống C/C++ (trái) và framework đánh giá lấy mẫu các bộ test cùng kích thước, chấm từng cách đo độ đủ và báo cáo tương quan của nó với mutation score để trả lời RQ1--RQ3 (phải). Bảng xếp hạng là $\tau_b$ gộp ở $k=100$ (Bảng~\ref{tab:rq1}).}
   \label{fig:pipeline}
 \end{figure*}
