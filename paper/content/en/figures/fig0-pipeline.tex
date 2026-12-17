@@ -10,34 +10,34 @@
       arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=black!65},
       big/.style={-{Stealth[length=3mm]}, line width=1.6pt, draw=black!55}]
     % ---- panel 1
-    \node[hd=blue] (h1) at (2.8,0) {{\Large \faDatabase}\\ (1) Building the benchmark (Section~\ref{sec:benchmark})};
-    \node[st=blue] (a1) at (2.8,-1.15) {\figstep{\faServer}{11 C/C++ systems: 6 categories, 3 size tiers (SIR, grep, SQLite, DuckDB, Z3)}};
-    \node[st=blue] (a2) at (2.8,-2.25) {\figstep{\faRetweet}{MRs and test pairs $(t_a, t_b)$; invalid pairs removed}};
-    \node[st=blue] (a3) at (2.8,-3.35) {\figstep{\faBug}{Coverage of \emph{each side}; mutants (Mull) and a pair $\times$ mutant kill matrix}};
-    \node[st=blue] (a4) at (2.8,-4.45) {\figstep{\faDocker}{Checked against 4 criteria, packaged in version-pinned Docker images}};
-    \node[out=blue] (o1) at (2.8,-5.5) {\faArchive\ 11 packages on Zenodo: 52,092 pairs, 44,403 mutants};
+    \node[hd=blue] (h1) at (2.8,0) {{\Large \faDatabase}\ (1) Building the benchmark (Section~\ref{sec:benchmark})};
+    \node[st=blue] (a1) at (2.8,-1.3) {\figstep{\faServer}{11 C/C++ systems: 6 categories, 3 size tiers (SIR, grep, SQLite, DuckDB, Z3)}};
+    \node[st=blue] (a2) at (2.8,-2.5) {\figstep{\faRetweet}{MRs and test pairs $(t_a, t_b)$; invalid pairs removed}};
+    \node[st=blue] (a3) at (2.8,-3.7) {\figstep{\faBug}{Coverage of \emph{each side}; mutants (Mull) and a pair $\times$ mutant kill matrix}};
+    \node[st=blue] (a4) at (2.8,-4.9) {\figstep{\faDocker}{Checked against 4 criteria, packaged in version-pinned Docker images}};
+    \node[out=blue] (o1) at (2.8,-6.05) {\faArchive\ 11 packages on Zenodo: 52,092 pairs, 44,403 mutants};
     % ---- panel 2
-    \node[hd=green] (h2) at (9.3,0) {{\Large \faCogs}\\ (2) The \mteval{} framework (Section~\ref{sec:framework})};
-    \node[st=green] (b1) at (9.3,-1.15) {\figstep{\faListUl}{Measure registry: 5 groups of criteria + baselines (random, line, branch coverage)}};
-    \node[st=green] (b2) at (9.3,-2.25) {\figstep{\faRandom}{Sampling of test suites of equal size $k$, from $m$ MRs, 3 seeds}};
-    \node[st=green] (b3) at (9.3,-3.35) {\figstep{\faBullseye}{Ground truth: mutation score (strict; sensitivity with rel, min)}};
-    \node[st=green] (b4) at (9.3,-4.45) {\figstep{\faCalculator}{Meta-metrics: Kendall $\tau_b$, $\Delta\tau$ (Holm), partial $\tau$; random-effects pooling}};
-    \node[out=green] (o2) at (9.3,-5.5) {\faGithub\ Every measure, one protocol};
+    \node[hd=green] (h2) at (9.3,0) {{\Large \faCogs}\ (2) The \mteval{} framework (Section~\ref{sec:framework})};
+    \node[st=green] (b1) at (9.3,-1.3) {\figstep{\faListUl}{Measure registry: 5 groups of criteria + baselines (random, line, branch coverage)}};
+    \node[st=green] (b2) at (9.3,-2.5) {\figstep{\faRandom}{Sampling of test suites of equal size $k$, from $m$ MRs, 3 seeds}};
+    \node[st=green] (b3) at (9.3,-3.7) {\figstep{\faBullseye}{Ground truth: mutation score (strict; sensitivity with rel, min)}};
+    \node[st=green] (b4) at (9.3,-4.9) {\figstep{\faCalculator}{Meta-metrics: Kendall $\tau_b$, $\Delta\tau$ (Holm), partial $\tau$; random-effects pooling}};
+    \node[out=green] (o2) at (9.3,-6.05) {\faGithub\ Every measure, one protocol};
     % ---- panel 3
-    \node[hd=orange] (h3) at (15.8,0) {{\Large \faChartBar}\\ (3) Evaluation (Sections~\ref{sec:eval}--\ref{sec:discussion})};
-    \node[st=orange] (c1) at (15.8,-1.15) {\figstep{\faTrophy}{\textbf{RQ1} Effectiveness: which measures rank test suites better than line coverage?}};
-    \node[st=orange] (c2) at (15.8,-2.25) {\figstep{\faLayerGroup}{\textbf{RQ2} Composition: number of MRs, pooling of MRs, size $k$}};
-    \node[st=orange] (c3) at (15.8,-3.35) {\figstep{\faBalanceScale}{\textbf{RQ3} Differences across systems: which characteristics explain them?}};
-    \node[st=orange] (c4) at (15.8,-4.45) {\figstep{\faLightbulb}{Practical recommendations and threats to validity}};
-    \node[out=orange] (o3) at (15.8,-5.5) {\faTable\ Tables, figures, recommendations};
+    \node[hd=orange] (h3) at (15.8,0) {{\Large \faChartBar}\ (3) Evaluation (Sections~\ref{sec:eval}--\ref{sec:discussion})};
+    \node[st=orange] (c1) at (15.8,-1.3) {\figstep{\faTrophy}{\textbf{RQ1} Effectiveness: which measures rank test suites better than line coverage?}};
+    \node[st=orange] (c2) at (15.8,-2.5) {\figstep{\faLayerGroup}{\textbf{RQ2} Composition: number of MRs, pooling of MRs, size $k$}};
+    \node[st=orange] (c3) at (15.8,-3.7) {\figstep{\faBalanceScale}{\textbf{RQ3} Differences across systems: which characteristics explain them?}};
+    \node[st=orange] (c4) at (15.8,-4.9) {\figstep{\faLightbulb}{Practical recommendations and threats to validity}};
+    \node[out=orange] (o3) at (15.8,-6.05) {\faTable\ Tables, figures, recommendations};
     % ---- arrows inside panels
     \foreach \x/\y in {h1/a1,a1/a2,a2/a3,a3/a4,a4/o1,h2/b1,b1/b2,b2/b3,b3/b4,b4/o2,h3/c1,c1/c2,c2/c3,c3/c4,c4/o3}
       \draw[arr] (\x) -- (\y);
     % ---- panel frames and arrows between panels
     \foreach \cx in {2.8,9.3,15.8}
-      \draw[black!35, dashed, rounded corners=4pt] (\cx-2.85,0.55) rectangle (\cx+2.85,-6.05);
-    \draw[big] (5.75,-2.8) -- node[above, font=\scriptsize, text=black!70, align=center] {data} (6.35,-2.8);
-    \draw[big] (12.25,-2.8) -- node[above, font=\scriptsize, text=black!70, align=center] {$\tau_b$} (12.85,-2.8);
+      \draw[black!35, dashed, rounded corners=4pt] (\cx-2.85,0.6) rectangle (\cx+2.85,-6.6);
+    \draw[big] (5.75,-3.1) -- node[above, font=\scriptsize, text=black!70, align=center] {data} (6.35,-3.1);
+    \draw[big] (12.25,-3.1) -- node[above, font=\scriptsize, text=black!70, align=center] {$\tau_b$} (12.85,-3.1);
   \end{tikzpicture}}
   \caption{Overview of \mteval{}: (1) building a per-pair benchmark, (2) a framework that scores every measure under one protocol, (3) using the framework to answer RQ1--RQ3.}
   \label{fig:pipeline}
