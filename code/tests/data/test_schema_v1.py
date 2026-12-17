@@ -205,3 +205,20 @@ def test_factory_status_name_is_accepted(pkg):
 def test_older_layout_is_not_held_to_schema_v1(tmp_path):
     from dataset_fixtures import make_package
     assert validate_subject_dataset(make_package(tmp_path / "old"), verify_hashes=True) == (True, [])
+
+
+def test_cell_status_from_lists_orders_timeout_crash_violated():
+    from mteval.dataset.schema_v1 import cell_status_from_lists
+    rec = {"kills": [0, 1, 3], "crashes": [1, 2], "timedout": [2, 3]}
+    assert cell_status_from_lists(rec) == {"0": "violated", "1": "crash", "2": "timeout", "3": "timeout"}
+
+
+def test_cell_status_agreeing_with_the_lists_passes_and_a_mismatch_is_reported(pkg):
+    def add(recs, status):
+        recs[0]["cell_status"], recs[1]["cell_status"] = {"0": "violated", "1": "violated"}, {"2": status}
+    _edit(pkg, "mutants_all.json", lambda r: add(r, "output_cap"))  # mutant 1: pair 2 in kills and crashes
+    assert check_schema_v1(pkg) == []
+    _edit(pkg, "mutants_all.json", lambda r: add(r, "violated"))
+    assert any("cell_status violated cells disagree" in e for e in check_schema_v1(pkg))
+    _edit(pkg, "mutants_all.json", lambda r: add(r, "oom"))
+    assert any("unknown values ['oom']" in e for e in check_schema_v1(pkg))

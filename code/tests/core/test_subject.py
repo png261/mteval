@@ -77,3 +77,20 @@ def test_timedout_key_counts_as_crash_and_strict_kill_view_excludes_crash_cells(
     assert tel["crash_matrix"][0].tolist() == [False, True, True]            # 'timedout' was ignored before
     assert tel["kill_matrix_strict"][0].tolist() == [True, False, False]     # pair 1 is kill AND crash
     assert tel["mutant_reached"].tolist() == [True, False]
+
+
+def test_cell_status_gives_the_same_matrices_as_the_lists(tmp_path):
+    """DATASET_TODO_v2 item 1: crash and strict kill matrices built from cell_status equal those built from the lists."""
+    lists = [{"id": 0, "kills": [0, 1], "crashes": [1], "timedout": [2], "reached": 1},
+             {"id": 1, "kills": [2], "crashes": [], "reached": 1}]
+    with_status = [dict(lists[0], cell_status={"0": "violated", "1": "output_cap", "2": "timeout"}),
+                   dict(lists[1], cell_status={"2": "violated"})]
+    pairs = [{"id": i, "mr": "m"} for i in range(3)]
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    a = _subject_with(tmp_path / "a", lists, pairs).telemetry
+    b = _subject_with(tmp_path / "b", with_status, pairs).telemetry
+    for key in ("kill_matrix", "crash_matrix", "kill_matrix_strict"):
+        assert np.array_equal(a[key], b[key]), key
+    assert a["cell_status"][0].tolist() == [1, 2, 3]   # violated, crash, timeout (lists cannot say output_cap)
+    assert b["cell_status"][0].tolist() == [1, 4, 3]
