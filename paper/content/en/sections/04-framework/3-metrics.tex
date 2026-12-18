@@ -29,6 +29,11 @@ Partial Kendall
 \]
 with $Y = \mathrm{MS}$ and $Z = \covline$, indicates whether $X$ carries \emph{additional} information beyond line coverage: $\tau_{XY\cdot Z} \approx 0$ means that $X$ merely restates \covline.
 
+\textbf{Robustness meta-metrics.}
+Kendall's $\tau_b$ is the main meta-metric; to check that the conclusions do not depend on it, the framework also computes the other meta-metrics in its registry on the same test suites: further correlation measures (Spearman's $\rho$, Pearson's $r$, distance correlation, mutual information), pairwise-ordering measures (concordance ratio, the Vargha--Delaney $A_{12}$ with a median split~\cite{arcuri2014hitchhiker}, AUC) and decision-oriented measures (precision of the top 10\% of test suites, selection regret, false-alarm rate).
+For each meta-metric, the measures are ranked by its median over packages, and this ranking is compared with the ranking by $\tau_b$ (Spearman correlation between the two rankings).
+To separate a measure from test suite size, we also compute $\tau_b$ on test suites of mixed size ($k \in \{25, 50, 100\}$, one seed) and compare it with $\tau_b$ at a fixed $k$. % data: results/meta/pooled_meta_report.md; code/docs/REGISTRY.md (definitions)
+
 \textbf{Inference.}
 The $p$-values of $\Delta\tau$ are adjusted with the Holm correction \cite{holm1979simple} within each package (every measure against \covline).
 The $\tau_b$ values of the packages are pooled with DerSimonian--Laird random effects on the Fisher $z$ scale (an approximation for Kendall's $\tau$), with a 95\% CI and $I^2$ \cite{arcuri2014hitchhiker}.

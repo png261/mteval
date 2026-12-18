@@ -1,0 +1,27 @@
+% Table IVb — robustness of the ranking to the meta-metric.
+% Data: code/experiments/full_v1/results/meta/rank_agreement.csv and pooled_meta_report.md (median over packages, k = 100, m = M_s, 3 seeds).
+% 14 measures of Table IV (k-MR on line coverage here). Reproduce: python pool_meta.py. Do NOT edit the numbers by hand.
+\begin{table}[t]
+  \centering
+  \caption{Robustness of the ranking of measures to the meta-metric ($k = 100$, all MRs, the 14 measures of Table~\ref{tab:rq1}). For each meta-metric the measures are ranked by its median over packages; $\rho_{\text{rank}}$: Spearman correlation with the ranking by Kendall $\tau_b$ (lower-is-better meta-metrics reversed). False-security and saturation rate are left out: they are undefined for most measures.}
+  \label{tab:meta-robust}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrl}
+  \toprule
+  Meta-metric & Kind & $\rho_{\text{rank}}$ & First measure \\
+  \midrule
+  Kendall $\tau_b$ (main) & correlation & 1 & MTcoverage \\
+  Spearman $\rho$ & correlation & 0.98 & MTcoverage \\
+  Pearson $r$ & correlation & 0.95 & MTcoverage \\
+  Distance correlation & correlation & 0.84 & MTcoverage \\
+  Mutual information & correlation & 0.30 & mc\_hit \\
+  Concordance ratio & pairwise & 0.95 & MTcoverage \\
+  $A_{12}$ (median split) & pairwise & 0.89 & MTcoverage \\
+  AUC & pairwise & 0.84 & MTcoverage \\
+  Top-10\% precision & decision & 0.61 & MC$_{line}$ \\
+  Selection regret & decision & 0.44 & mc\_hit \\
+  False-alarm rate & decision & 0.43 & \covbranch \\
+  \bottomrule
+  \end{tabular}
+\end{table}

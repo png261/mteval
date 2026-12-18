@@ -11,6 +11,7 @@
 With \tvNsubj{} systems the pooled comparisons have low statistical power: for \texttt{MC\_line}, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
 The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of \texttt{MC\_line} at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
 The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the independent analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
+The choice of Kendall's $\tau_b$ as meta-metric is checked with ten other meta-metrics; the rank-based ones give the same ranking of measures (Table~\ref{tab:meta-robust}).
 A pooled value in Table~\ref{tab:rq1} uses only the packages where the measure is defined, so two pooled values may rest on different packages (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 packages, TSDm 6).
 Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:intro}).
 
@@ -21,7 +22,8 @@ The Docker images of the three large systems are not published, so rebuilding th
 
 \textit{Construct validity.}
 We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
-The SIR packages also contain seeded-fault versions and the SQLite package contains real bugs (Section~\ref{sec:kills}); we do not use them as ground truth because they exist only for the small SIR programs and one large system, so our conclusions concern mutants and do not extend to real faults.
+The SIR packages also contain seeded faults and the SQLite package real bugs (Section~\ref{sec:kills}), but they are too few to serve as a second ground truth: at $k = 100$ only 62 of the 216 faults are detected by some but not all test suites (35 of them in tcas, one in SQLite, none in grep). % data: results/meta/real_fault_report_k100.md
+Against the fault detection rate, the pooled $\tau_b$ is small for every measure (MC$_{line}$ 0.03 [$-0.03$; 0.09], \covline{} 0.02, mc\_hit 0.05) and only 3 of 109 comparisons with \covline{} pass Holm, so this check is inconclusive; our conclusions concern mutants and do not extend to real faults.
 On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
 In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
 
