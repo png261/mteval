@@ -10,7 +10,7 @@ Một bộ test MT $T$ là một tập cặp test, có thể thuộc một hay n
 Một \emph{tiêu chí đủ} $C$ gán cho mỗi bộ test một điểm $C(T)$; tiêu chí được xem là hợp lệ nếu bộ test có điểm cao hơn thường phát hiện được nhiều lỗi hơn.
 
 Cách chuẩn để kiểm định tính hợp lệ là lấy mẫu nhiều bộ test, rồi đo tương quan giữa $C(T)$ và khả năng phát hiện lỗi, thường tính bằng mutation score.
-Vì cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, phép đo phải được thực hiện trên các bộ test \emph{cùng kích thước}; nếu không, tương quan quan sát được chủ yếu phản ánh kích thước bộ test~\cite{inozemtseva2014coverage,chen2020revisiting}.
+Vì cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, phép đo phải được thực hiện trên các bộ test \emph{cùng kích thước}; nếu không, tương quan quan sát được chủ yếu phản ánh kích thước bộ test~\xoa{\mbox{\cite{inozemtseva2014coverage,chen2020revisiting}}}\them{\cite{inozemtseva2014coverage,papadakis2018mutation}}.
 
 Gần nhất với chúng tôi, Fu và cộng sự~\cite{fu2024adequacy} đề xuất tiêu chí độ đủ cho MT dựa trên các tính chất cần thiết của chương trình và kiểm chứng trên bảy chương trình; Srinivasan~\cite{srinivasan2022thesis} so sánh năm tiêu chí xếp thứ tự MR trên chương trình học máy nhưng không đánh giá khả năng dự đoán lỗi của bộ test.
 Các công trình khác đề xuất hoặc tổng quan tiêu chí~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen} nhưng không so sánh thực nghiệm chúng với nhau.

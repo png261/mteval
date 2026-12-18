@@ -6,7 +6,8 @@
 \textbf{Size.}
 Every test suite has exactly $k$ pairs, $k \in \{25, 50, 100\}$ ($k=100$ for the main results); each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
 Only valid pairs (both sides run to completion, no infrastructure error) are sampled.
-Fixing $k$ is necessary: when $k$ varies, test suite size alone reaches $\tau_b = 0.67$ with the mutation score (averaged over the packages), and the $\tau_b$ of \covline{} drops from $0.43$ to $0.11$ when size is controlled for with partial Kendall, which is exactly the phenomenon reported in \cite{inozemtseva2014coverage,chen2020revisiting}.
+Fixing $k$ is necessary: when $k$ varies, test suite size alone reaches $\tau_b = 0.67$ with the mutation score (averaged over the packages), and the $\tau_b$ of \covline{} drops from $0.43$ to $0.11$ when size is controlled for with partial Kendall, which is exactly the phenomenon reported in \xoa{\mbox{\cite{inozemtseva2014coverage,chen2020revisiting}}}\them{\cite{inozemtseva2014coverage,papadakis2018mutation}}.
+\them{Chen et al.~\cite{chen2020revisiting} do not regard test suite size as a confounding variable and criticize random sampling at a fixed size; we still fix $k$ because we only compare measures with one another at the same number of pairs and draw no causal conclusion.}
 
 \textbf{Number of MRs.}
 For a package $s$ with $M_s$ MRs ($M_s = 6$ for SQLite, DuckDB and grep; $M_s = 3$ for the other 8 packages), we consider $m = 1, \ldots, M_s$.

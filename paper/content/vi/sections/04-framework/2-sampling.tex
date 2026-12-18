@@ -7,7 +7,8 @@
 \textbf{Kích thước.}
 Mọi bộ test có đúng $k$ cặp, $k \in \{25, 50, 100\}$ ($k=100$ cho kết quả chính); mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
 Chỉ cặp hợp lệ (hai bên chạy xong, không lỗi hạ tầng) được lấy.
-Cố định $k$ là cần thiết: khi $k$ thay đổi, riêng kích thước bộ test đã đạt $\tau_b = 0{,}67$ với mutation score (trung bình qua các gói), và $\tau_b$ của \covline{} giảm từ $0{,}43$ xuống $0{,}11$ khi kiểm soát kích thước bằng partial Kendall, đúng hiện tượng đã được chỉ ra trong \cite{inozemtseva2014coverage,chen2020revisiting}.
+Cố định $k$ là cần thiết: khi $k$ thay đổi, riêng kích thước bộ test đã đạt $\tau_b = 0{,}67$ với mutation score (trung bình qua các gói), và $\tau_b$ của \covline{} giảm từ $0{,}43$ xuống $0{,}11$ khi kiểm soát kích thước bằng partial Kendall, đúng hiện tượng đã được chỉ ra trong \xoa{\mbox{\cite{inozemtseva2014coverage,chen2020revisiting}}}\them{\cite{inozemtseva2014coverage,papadakis2018mutation}}.
+\them{Chen và cộng sự~\cite{chen2020revisiting} không coi kích thước bộ test là biến gây nhiễu và phê phán cách lấy mẫu ngẫu nhiên theo kích thước cố định; chúng tôi vẫn cố định $k$ vì chỉ so các cách đo với nhau ở cùng số cặp test, không suy ra quan hệ nhân quả.}
 
 \textbf{Số MR.}
 Với gói $s$ có $M_s$ MR ($M_s = 6$ cho SQLite, DuckDB và grep; $M_s = 3$ cho 8 gói còn lại), chúng tôi xét $m = 1, \ldots, M_s$.
