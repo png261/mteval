@@ -34,7 +34,7 @@ BASELINE = "C_line"               # Delta-tau and partial Kendall are taken agai
 N_BOOT = 1000
 
 HERE = Path(__file__).resolve().parent
-DATA_DIR = Path(os.environ.get("MTEVAL_DATA_DIR", "/home/intekcom/mteval_1/data_duc"))
+DATA_DIR = Path(os.environ.get("MTEVAL_DATA_DIR", Path(__file__).resolve().parents[3] / "data"))
 OUT_DIR = Path(os.environ.get("MTEVAL_OUT_DIR", str(HERE / "results")))
 
 

@@ -1,0 +1,13 @@
+meta_metric,n_metrics,spearman_with_kendall_ranking,top_metric
+spearman_rho,14,0.9780219780219781,MTcov_suite
+pearson_r,14,0.9516483516483516,MTcov_suite
+distance_corr,14,0.8373626373626375,MTcov_suite
+mutual_info,14,0.2992301040627792,C_hit_diff
+concordance_ratio,14,0.9516483516483516,MTcov_suite
+a12_median_split,14,0.8945054945054945,MTcov_suite
+auc_roc,14,0.8373626373626375,MTcov_suite
+top10_precision,14,0.6086031086423,MC_line
+selection_regret,14,0.43929787972282386,C_hit_diff
+false_security_rate,11,,MTcov_suite
+saturation_rate,7,,MTcov_suite
+false_alarm_rate,14,0.4266145801540308,C_branch

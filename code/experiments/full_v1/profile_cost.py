@@ -1,4 +1,4 @@
-"""Overnight step 0: time and memory of every adequacy metric (outline IV-C Đ3, VI-A "cost").
+"""Combo run, step 0: time and memory of every adequacy metric (outline IV-C Đ3, VI-A "cost").
 
 For one subject: takes N_PROFILE suites of the main run (k = MAIN_K, m = Ms, seed 42) and, for every
 metric, on a fresh copy of the telemetry (so no metric reuses another's cache):

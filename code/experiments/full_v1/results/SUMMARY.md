@@ -22,11 +22,11 @@ dirty files:
 ?? ../../mteval/metrics/fault/ms_mt_rel_strict.py
 ?? ../../tests/metrics/test_tv1_final.py
 python: Python 3.12.13
-host: localhost.localdomain  cpus: 16
+host: <host>  cpus: 16
 ```
-- Data dir: `/home/intekcom/mteval_1/data_duc`; manifest copy: `present`
+- Data dir: `$MTEVAL_DATA_DIR`; manifest copy: `present`
 - Key packages: `numpy==2.5.5`, `pandas==3.1.2`, `RapidFuzz==3.14.7`, `scipy==1.18.1`, `statsmodels==0.15.0`
-- Summary written: 2026-12-08 22:05:58 +0700
+- Summary written: 2026-12-18 11:58:13 +0700
 
 ## 2. Dataset (published v1 packages, as used)
 
@@ -60,19 +60,19 @@ host: localhost.localdomain  cpus: 16
 
 | subject | chunks | start | end | wall (h) | metric CPU (h) | max RSS (GB) | slowest metrics |
 |---|---|---|---|---|---|---|---|
-| tcas | 27 | 12-08 13:37 | 12-08 13:53 | 0.27 | 0.27 | 0.20 | C_sub 1m, A_comp 1m, TSDm 1m |
-| totinfo | 27 | 12-08 13:37 | 12-08 13:56 | 0.31 | 0.31 | 0.17 | TSDm 3m, C_sub 1m, A_comp 1m |
-| replace | 27 | 12-08 13:37 | 12-08 13:58 | 0.35 | 0.35 | 0.20 | TSDm 4m, C_sub 1m, A_comp 1m |
-| schedule | 27 | 12-07 12:34 | 12-07 12:59 | 0.41 | 0.43 | 0.22 | TSDm 4m, C_sub 1m, A_comp 1m |
-| schedule2 | 27 | 12-07 12:34 | 12-07 13:03 | 0.48 | 0.49 | 0.22 | TSDm 4m, C_sub 2m, A_comp 1m |
-| print_tokens | 27 | 12-07 12:34 | 12-07 12:58 | 0.39 | 0.40 | 0.22 | TSDm 3m, C_sub 1m, A_comp 1m |
-| print_tokens2 | 27 | 12-07 12:35 | 12-07 13:07 | 0.55 | 0.57 | 0.23 | TSDm 4m, C_sub 2m, A_comp 1m |
-| grep | 54 | 12-07 12:34 | 12-07 13:24 | 0.84 | 0.84 | 0.26 | C_sub 3m, A_comp 2m, A_kMR1_line 2m |
-| sqlite | 54 | 12-08 13:37 | 12-08 16:54 | 3.29 | 3.22 | 3.24 | D_exec 22m, D_dist 19m, MR_div 11m |
-| duckdb | 54 | 12-08 13:37 | 12-08 18:09 | 4.54 | 4.50 | 1.86 | D_exec 26m, D_dist 22m, A_kMR1_branch 15m |
-| z3 | 27 | 12-07 12:43 | 12-07 18:30 | 5.78 | 5.94 | 0.37 | D_exec 48m, D_dist 43m, C_kMR1_branch 26m |
+| tcas | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.27 | 0.20 | C_sub 1m, A_comp 1m, TSDm 1m |
+| totinfo | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.31 | 0.17 | TSDm 3m, C_sub 1m, A_comp 1m |
+| replace | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.35 | 0.20 | TSDm 4m, C_sub 1m, A_comp 1m |
+| schedule | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.43 | 0.22 | TSDm 4m, C_sub 1m, A_comp 1m |
+| schedule2 | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.49 | 0.22 | TSDm 4m, C_sub 2m, A_comp 1m |
+| print_tokens | 27 | 12-08 13:37 | 12-18 11:54 | 238.29 | 0.40 | 0.22 | TSDm 3m, C_sub 1m, A_comp 1m |
+| print_tokens2 | 27 | 12-08 13:37 | 12-18 11:55 | 238.29 | 0.57 | 0.23 | TSDm 4m, C_sub 2m, A_comp 1m |
+| grep | 54 | 12-08 13:37 | 12-18 11:55 | 238.29 | 0.84 | 0.26 | C_sub 3m, A_comp 2m, A_kMR1_line 2m |
+| sqlite | 54 | 12-08 13:37 | 12-18 11:55 | 238.30 | 3.22 | 3.24 | D_exec 22m, D_dist 19m, MR_div 11m |
+| duckdb | 54 | 12-08 13:37 | 12-18 11:56 | 238.31 | 4.50 | 1.86 | D_exec 26m, D_dist 22m, A_kMR1_branch 15m |
+| z3 | 27 | 12-08 13:37 | 12-18 11:56 | 238.31 | 5.94 | 0.37 | D_exec 48m, D_dist 43m, C_kMR1_branch 26m |
 
-- Total metric CPU time: 17.3 h; wall-clock of the scoring step ≈ 5.8 h (subjects in parallel).
+- Total metric CPU time: 17.3 h; wall-clock of the scoring step ≈ 238.3 h (subjects in parallel).
 
 Most expensive metrics (all subjects):
 
@@ -393,62 +393,62 @@ Mean τ over seeds and over subjects with the same Ms (Ms = 3: 8 subjects; Ms = 
 
 | metric | MS_mt | MS_mt_min | MS_mt_rel | MS_mt_rel_strict |
 |---|---|---|---|---|
-| A_comp | 0.156 | 0.094 | 0.156 | 0.153 |
-| A_kMR1_branch | 0.077 | 0.073 | 0.077 | 0.078 |
-| A_kMR1_func | 0.042 | 0.044 | 0.042 | 0.040 |
-| A_kMR1_line | 0.045 | 0.056 | 0.045 | 0.045 |
+| A_comp | 0.156 | 0.096 | 0.156 | 0.153 |
+| A_kMR1_branch | 0.077 | 0.078 | 0.077 | 0.078 |
+| A_kMR1_func | 0.042 | 0.048 | 0.042 | 0.040 |
+| A_kMR1_line | 0.045 | 0.060 | 0.045 | 0.045 |
 | A_kMR2_branch | 0.021 | 0.021 | 0.021 | 0.021 |
 | A_kMR2_func | 0.007 | 0.013 | 0.007 | 0.007 |
 | A_kMR2_line | 0.012 | 0.014 | 0.012 | 0.012 |
 | A_kMR3_branch | 0.024 | 0.025 | 0.024 | 0.024 |
 | A_kMR3_func | 0.014 | 0.020 | 0.014 | 0.014 |
 | A_kMR3_line | 0.017 | 0.021 | 0.017 | 0.017 |
-| BCMD | 0.063 | 0.025 | 0.063 | 0.058 |
-| BFHD | 0.090 | 0.075 | 0.090 | 0.087 |
+| BCMD | 0.063 | 0.030 | 0.063 | 0.058 |
+| BFHD | 0.090 | 0.076 | 0.090 | 0.087 |
 | BFMD | 0.075 | 0.049 | 0.075 | 0.071 |
-| C_branch | 0.098 | 0.086 | 0.098 | 0.094 |
-| C_common | 0.050 | 0.053 | 0.050 | 0.051 |
-| C_diff | 0.147 | 0.074 | 0.147 | 0.144 |
-| C_diff_entropy | 0.148 | 0.084 | 0.148 | 0.146 |
-| C_func | 0.123 | 0.088 | 0.123 | 0.117 |
-| C_gain | 0.126 | 0.058 | 0.126 | 0.122 |
-| C_hit_diff | 0.163 | 0.110 | 0.163 | 0.158 |
-| C_kMR1_branch | 0.077 | 0.073 | 0.077 | 0.078 |
-| C_kMR1_func | 0.042 | 0.044 | 0.042 | 0.040 |
-| C_kMR1_line | 0.045 | 0.056 | 0.045 | 0.045 |
+| C_branch | 0.098 | 0.088 | 0.098 | 0.094 |
+| C_common | 0.050 | 0.057 | 0.050 | 0.051 |
+| C_diff | 0.147 | 0.077 | 0.147 | 0.144 |
+| C_diff_entropy | 0.148 | 0.086 | 0.148 | 0.146 |
+| C_func | 0.123 | 0.102 | 0.123 | 0.117 |
+| C_gain | 0.126 | 0.056 | 0.126 | 0.122 |
+| C_hit_diff | 0.163 | 0.112 | 0.163 | 0.158 |
+| C_kMR1_branch | 0.077 | 0.078 | 0.077 | 0.078 |
+| C_kMR1_func | 0.042 | 0.048 | 0.042 | 0.040 |
+| C_kMR1_line | 0.045 | 0.060 | 0.045 | 0.045 |
 | C_kMR2_branch | 0.006 | 0.007 | 0.006 | 0.006 |
 | C_kMR2_func | 0.007 | 0.013 | 0.007 | 0.007 |
 | C_kMR2_line | 0.006 | 0.008 | 0.006 | 0.006 |
 | C_kMR3_branch | 0.042 | 0.035 | 0.042 | 0.042 |
 | C_kMR3_func | 0.041 | 0.035 | 0.041 | 0.041 |
 | C_kMR3_line | 0.042 | 0.035 | 0.042 | 0.042 |
-| C_line | 0.072 | 0.067 | 0.072 | 0.069 |
-| C_pair | 0.050 | 0.053 | 0.050 | 0.051 |
+| C_line | 0.072 | 0.070 | 0.072 | 0.069 |
+| C_pair | 0.050 | 0.057 | 0.050 | 0.051 |
 | C_random | -0.015 | -0.016 | -0.015 | -0.016 |
 | C_size | — | — | — | — |
-| C_sub | 0.119 | 0.070 | 0.119 | 0.117 |
-| D_dist | 0.034 | 0.026 | 0.034 | 0.033 |
-| D_exec | 0.104 | 0.078 | 0.104 | 0.102 |
-| D_info | 0.118 | 0.111 | 0.118 | 0.117 |
-| ED_cosine | 0.046 | 0.003 | 0.046 | 0.037 |
-| ED_cosine_max | 0.022 | 0.009 | 0.022 | 0.019 |
+| C_sub | 0.119 | 0.075 | 0.119 | 0.117 |
+| D_dist | 0.034 | 0.029 | 0.034 | 0.033 |
+| D_exec | 0.104 | 0.083 | 0.104 | 0.102 |
+| D_info | 0.118 | 0.120 | 0.118 | 0.117 |
+| ED_cosine | 0.046 | 0.007 | 0.046 | 0.037 |
+| ED_cosine_max | 0.022 | 0.011 | 0.022 | 0.019 |
 | ED_edit | — | — | — | — |
 | ED_edit_max | — | — | — | — |
-| ED_jaccard | 0.048 | 0.010 | 0.048 | 0.042 |
-| ED_jaccard_max | 0.049 | 0.012 | 0.049 | 0.045 |
-| ED_weighted | 0.051 | 0.016 | 0.051 | 0.044 |
-| ED_weighted_max | 0.038 | 0.008 | 0.038 | 0.033 |
-| MC_branch | 0.152 | 0.082 | 0.152 | 0.148 |
-| MC_func | 0.104 | 0.049 | 0.104 | 0.102 |
-| MC_line | 0.147 | 0.074 | 0.147 | 0.144 |
-| MC_pairmean | 0.055 | 0.019 | 0.055 | 0.049 |
-| MC_perMR | 0.150 | 0.074 | 0.150 | 0.141 |
-| MR_div | 0.087 | 0.046 | 0.087 | 0.085 |
+| ED_jaccard | 0.048 | 0.015 | 0.048 | 0.042 |
+| ED_jaccard_max | 0.049 | 0.007 | 0.049 | 0.045 |
+| ED_weighted | 0.051 | 0.017 | 0.051 | 0.044 |
+| ED_weighted_max | 0.038 | 0.001 | 0.038 | 0.033 |
+| MC_branch | 0.152 | 0.084 | 0.152 | 0.148 |
+| MC_func | 0.104 | 0.055 | 0.104 | 0.102 |
+| MC_line | 0.147 | 0.077 | 0.147 | 0.144 |
+| MC_pairmean | 0.055 | 0.023 | 0.055 | 0.049 |
+| MC_perMR | 0.150 | 0.070 | 0.150 | 0.141 |
+| MR_div | 0.087 | 0.042 | 0.087 | 0.085 |
 | MTcov | 0.136 | 0.092 | 0.136 | 0.130 |
 | MTcov_suite | 0.136 | 0.092 | 0.136 | 0.130 |
-| SCMD | 0.055 | 0.019 | 0.055 | 0.049 |
+| SCMD | 0.055 | 0.023 | 0.055 | 0.049 |
 | SFHD | 0.081 | 0.064 | 0.081 | 0.077 |
-| SFMD | 0.078 | 0.050 | 0.078 | 0.073 |
+| SFMD | 0.078 | 0.051 | 0.078 | 0.073 |
 | TD_levenshtein | -0.023 | -0.027 | -0.023 | -0.023 |
 | TD_lexical | 0.087 | 0.028 | 0.087 | 0.087 |
 | TD_tfidf | 0.038 | -0.072 | 0.038 | 0.038 |
@@ -702,6 +702,19 @@ Faults used (non-constant detection) / available:
 - `meta/fig2_tau_vs_m.pdf` (61 KB)
 - `meta/fig2_tau_vs_m.png` (383 KB)
 - `meta/k_sensitivity.csv` (45 KB)
+- `meta/pooled_binary.csv` (3 KB)
+- `meta/pooled_meta_report.md` (5 KB)
+- `meta/pooled_registered.csv` (12 KB)
+- `meta/pooled_size.csv` (4 KB)
+- `meta/rank_agreement.csv` (1 KB)
+- `meta/real_fault_gt_k100.csv` (17 KB)
+- `meta/real_fault_gt_k25.csv` (20 KB)
+- `meta/real_fault_info_k100.csv` (1 KB)
+- `meta/real_fault_info_k25.csv` (1 KB)
+- `meta/real_fault_pooled_k100.csv` (3 KB)
+- `meta/real_fault_pooled_k25.csv` (3 KB)
+- `meta/real_fault_report_k100.md` (3 KB)
+- `meta/real_fault_report_k25.md` (3 KB)
 - `meta/registered_meta.csv` (135 KB)
 - `meta/report.md` (15 KB)
 - `meta/size_control.csv` (59 KB)

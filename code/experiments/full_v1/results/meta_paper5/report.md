@@ -3,7 +3,7 @@
 - Subjects scored: tcas, totinfo, replace, sqlite, duckdb
 - Suites: 18900 (seeds [42, 1337, 2026], k [25, 50, 100], m = 1..Ms, N = 100)
 - Ground truth: MS_mt_rel_strict (checks: MS_mt_rel, MS_mt, MS_mt_min); baseline for Δτ / partial τ: C_line
-- Data manifest: `/home/intekcom/mteval_1/data_duc/manifests.sha256` (present)
+- Data manifest: `$MTEVAL_DATA_DIR/manifests.sha256` (present)
 - '—' = undefined (constant metric or constant ground truth), never 0.
 - ≡ = duplicate: ranks suites identically to the named metric on every subject (all results are kept).
 

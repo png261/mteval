@@ -1,4 +1,4 @@
-"""Overnight step 1: suites for Figure 2 by MR combination (outline V-B).
+"""Combo run, step 1: suites for Figure 2 by MR combination (outline V-B).
 
 The main run rotates the MR combinations inside N = 100 suites per (seed, k, m), so on 6-MR subjects a
 combination gets only ~5 suites per seed. Here every combination of m < Ms MRs gets its own

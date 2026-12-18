@@ -22,9 +22,9 @@ dirty files:
 ?? ../../mteval/metrics/fault/ms_mt_rel_strict.py
 ?? ../../tests/metrics/test_tv1_final.py
 python: Python 3.12.13
-host: localhost.localdomain  cpus: 16
+host: <host>  cpus: 16
 ```
-- Data dir: `/home/intekcom/mteval_1/data_duc`; manifest copy: `present`
+- Data dir: `$MTEVAL_DATA_DIR`; manifest copy: `present`
 - Key packages: `numpy==2.5.5`, `pandas==3.1.2`, `RapidFuzz==3.14.7`, `scipy==1.18.1`, `statsmodels==0.15.0`
 - Summary written: 2026-12-09 15:34:03 +0700
 

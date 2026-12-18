@@ -1,6 +1,6 @@
 # Overnight run — Figure 2 by MR combination, significance over m, metric cost
 
-Written 2026-12-09 02:43:18 +0700. Data: `/home/intekcom/mteval_1/data_duc`.
+Written 2026-12-09 02:43:18 +0700. Data: `$MTEVAL_DATA_DIR`.
 
 ## Provenance
 ```
@@ -24,7 +24,7 @@ dirty files:
 ?? ../../tests/metrics/test_tv1_final.py
 ?? ../../../overnight_run.zip
 python: Python 3.12.13
-host: localhost.localdomain  cpus: 16
+host: <host>  cpus: 16
 n_combo: 50
 metrics: C_random C_line C_branch C_func MC_line MC_branch MC_func MC_perMR BCMD SCMD C_hit_diff BFHD SFHD MTcov_suite TD_levenshtein TD_lexical TD_tfidf TSDm A_kMR2_line
 ```

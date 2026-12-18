@@ -1,0 +1,1930 @@
+[
+ {
+  "subject": "sqlite",
+  "dir": "$MTEVAL_DATA_DIR/subjects/sqlite",
+  "size_mb_extracted": 2631.1,
+  "manifest": "31349/31349 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "kill_verification",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "real_bugs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6000,
+   "valid_pairs": 6000,
+   "invalid_pairs": 0,
+   "mutants_population": 19361,
+   "mutants_run": 19328
+  },
+  "meta.mutants": "Mull 0.34 (cxx_default), whole population of 19,361 mutants less 33 excluded (population.json: their runs took over 6 h of one worker); the 6,112 run are those on lines the pairs cover, the others are executed by no pair and are not killed. Packages before 1.2.0 had a seeded sample of 2,000 (seed 2026): mutants k0-k1999 here, with the same records, except k1179 and k1886, now excluded by the 6 h rule",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 19328,
+   "killed_before": 968,
+   "killed_after": 960,
+   "crashed_after": 1324,
+   "kill_cells_removed": 0,
+   "mutants_changed": 147,
+   "kill_cells_not_reproduced": 18180
+  },
+  "meta.invalid_pairs": 0,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 195,
+   "outcomes": {
+    "killed->killed": 95,
+    "killed->survived": 5,
+    "survived->survived": 100
+   },
+   "disagreeing_cells": [
+    {
+     "mutant": 754,
+     "pair": 1177,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 754,
+     "pair": 5842,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 754,
+     "pair": 4963,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 754,
+     "pair": 2071,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 1003,
+     "pair": 5679,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    }
+   ],
+   "note": "re-run with the plain Mull binary (the stored kills used a fork-server), before kill_verification; the 5 disagreeing cells (k754 x4, k1003 pair 5679) are no longer in kills"
+  },
+  "meta.kill_verification": "kills were first run with a fork-server (prefix executed once, sides forked). On 28/11/2026 every stored kill was re-run with the plain Mull binary and the artifact harness (verify_kills.py, side timeout 60 s); kills not reproduced are removed from kills and listed in kills_not_reproduced (count: ground_truth.kill_cells_not_reproduced). k754 (cxx_mul_to_div shell.c:690, local_getline) hangs on the plain binary, so all its 2,391 fork-server kills are dropped. On 07/12/2026 the kills of the whole-population run (k2000 and above) were re-run the same way (side timeout 60 s; 10 s for k2903, k9218, k15727, which are slow on the plain binary)",
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "kills were run with a fork-server; every stored kill was re-run with the plain Mull binary and the artifact harness (k0-k1999 on 28/11/2026, the others on 07/12/2026), and the 18,180 of 387,407 kill cells it does not reproduce are removed (listed per mutant in kills_not_reproduced). k754 (shell.c:690) hangs on the plain binary and drops all 2,391 kills; 8 mutants lose all kills (k754, k1830, k5745, k6585, k10637, k12105, k13447, k18749), so 960 of the 968 killed mutants remain killed. Re-run side timeout 60 s; 10 s for the slowest mutants (45 of k0-k1999 on 28/11; k2903, k9218, k15727 on 07/12)",
+   "whole population run 04-07/12/2026: a mutant is excluded when its run needs more than 6 h of one worker (runtime.mutant_budget_s), whatever it reached; 33 are excluded this way and listed in population.json (k1179 and k1886 were in the earlier 2,000 sample and were killed there). Mutants k2000-k17609 ran on a second machine with the same Docker image and fork-server library (checked by hash); 20 sample mutants re-run there gave the stored kills",
+   "MC of MR distinct is below Table 4 of Ba et al. (mean of 10 suites 1.05 % against 2.14 %). The pool is one random SQLancer database without a fixed seed, as in the artifact; three pools from new seeds (28/11/2026, same generator, all 10 suites) gave 1.90 %, 1.59 % and 1.25 % (single suites up to 2.25 %), so the pool alone moves MC by this much and this package's pool is at the low end. Ba et al. do not publish their pool"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "108,196 of 369,227 kill cells are also in crashes (the MR is violated and a side crashed); for a crash-free mutation score drop pairs that are in crashes from kills"
+  ],
+  "pairs": 6000,
+  "pairs_valid": 6000,
+  "pair_status": {
+   "pass": 6000
+  },
+  "pairs_per_mr": {
+   "norec": 1000,
+   "where": 1000,
+   "having": 1000,
+   "groupby": 1000,
+   "distinct": 1000,
+   "aggregate": 1000
+  },
+  "mutants_all": 19328,
+  "mutant_status": {
+   "ok": 19328
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 6112,
+  "killed_any": 960,
+  "killed_valid_pairs": 960,
+  "killed_strict": 732,
+  "killed_or_crashed": 1938,
+  "killed_or_crashed_or_timeout": 2000,
+  "crashed_any": 1324,
+  "kill_cells": 369227,
+  "crash_cells": 5946197,
+  "status_killed": 0,
+  "mutants_dir_files": 19328,
+  "mutants_dir_killed": 960,
+  "population_keys": [
+   "excluded",
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 19361,
+  "realbugs": 84,
+  "realbugs_status": {
+   "ok": 83,
+   "build_fail:Command '['gcc', '-O0', '-DSQLITE_ENABLE_LOAD_EXTENSION=1', '-DSQLITE_ENABLE_COLUMN_METADATA', '-DSQLITE_ENABLE_FTS3', '-DSQLITE_ENABLE_FTS3_PARENTHESIS', '-DSQLITE_ENABLE_FTS4', '-DSQLITE_ENABLE_FTS5', '-DSQLITE_ENABLE_RTREE', '-DSQLITE_ENABLE_GEOPOLY', '-DSQLITE_ENABLE_STAT4', '-DSQLITE_ENABLE_DBSTAT_VTAB', '-DSQLITE_ENABLE_MATH_FUNCTIONS', '-DSQLITE_ENABLE_JSON1', '-DSQLITE_THREADSAFE=1', '-DSQLITE_DEFAULT_MEMSTATUS=0', '-DSQLITE_MAX_VARIABLE_NUMBER=250000', '-DSQLITE_MAX_LENGTH=2147483647', '-DSQLITE_MAX_COLUMN=32767', '-o', '/home/nguyendinhquy/chi/sqlite_realbugs/cache/db9acef14d492121/sqlite3', 'shell.c', 'sqlite3.c', '-lpthread', '-ldl', '-lm']' returned non-zero exit status 1.": 1
+  },
+  "realbugs_detected": 1,
+  "team1": {
+   "mutants": 19328,
+   "killed": 960,
+   "pairs": 6000,
+   "tar_gz_mb": 761.3
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files"
+  ],
+  "team1_values_found_in_json": [
+   "cov_meta.json[0].lines[7524] = 19328",
+   "pairs.json[960].id = 960",
+   "population.json.run_set.size = 19328",
+   "population.json.run_set.mids (list length) = 19328",
+   "population.json.run_set.mids[960] = 960",
+   "population.json.run_set.mids[19295] = 19328",
+   "subject_meta.json.ground_truth.mutants = 19328",
+   "subject_meta.json.ground_truth.killed_after = 960",
+   "subject_meta.json.counts.mutants_run = 19328"
+  ]
+ },
+ {
+  "subject": "duckdb",
+  "dir": "$MTEVAL_DATA_DIR/subjects/duckdb",
+  "size_mb_extracted": 1526.2,
+  "manifest": "26345/26345 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6000,
+   "valid_pairs": 5990,
+   "invalid_pairs": 10,
+   "mutants_population": 14363,
+   "mutants_run": 14328
+  },
+  "meta.mutants": "Mull 0.34 (cxx_default), whole population of 14,363 mutants less 35 excluded (population.json: 5 hang, k11118 exhausts the 8 GB container, 29 ran over 6 h); the 4,053 run are those on lines the pairs cover, the others are executed by no pair and are not killed. Packages before 1.2.0 had a seeded sample of 2,000 (seed 2026): mutants k0-k1999 here, with the same records, except k195, k1309 and k1323, now excluded by the 6 h rule (none of them was killed on a valid pair)",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 14328,
+   "killed_before": 2114,
+   "killed_after": 940,
+   "crashed_after": 1322,
+   "kill_cells_removed": 14823,
+   "mutants_changed": 1962
+  },
+  "meta.invalid_pairs": 10,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 196,
+   "outcomes": {
+    "killed->killed": 96,
+    "killed->survived": 4,
+    "survived->survived": 100
+   },
+   "disagreeing_cells": [
+    {
+     "mutant": 1019,
+     "pair": 497,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 1159,
+     "pair": 426,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "survived"
+     ]
+    },
+    {
+     "mutant": 181,
+     "pair": 2683,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "survived",
+      "killed"
+     ]
+    },
+    {
+     "mutant": 1292,
+     "pair": 5607,
+     "stored": "killed",
+     "rerun_3x": [
+      "survived",
+      "killed",
+      "survived"
+     ]
+    }
+   ],
+   "note": "6 cores, as the original run; k181 and k1292 also differ between the 3 repeats; the stored kill of k1019 has both sides ending with signal 11"
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "the test pool was regenerated (one random SQLancer database, no fixed seed); line coverage is above Table 4 of Ba et al. for every suite. Two pools from new seeds (27/11/2026) gave 27.2 % and 24.3 % line for suite 1 against 20.0-21.8 % in Ba et al., so the seed does not explain the gap. The pool is generated with the artifact's SQLancer commit, patch and options, coverage counts src/ only as in the artifact's gcovr.cfg, and an independent rebuild on another machine gives the same suite-1 line coverage for all 6 MRs; the remaining difference is the test pool, which Ba et al. do not publish",
+   "mutants ran with 6 CPU cores visible to DuckDB, and some kills depend on it: re-running 200 stored cells (seed 2026) on 6 cores agreed on 196, on 1 core on 183 (k1582, expression_binder.cpp:184, kills only with 6 cores). Re-runs need the same core count (runtime.cores_per_run)",
+   "whole population run 04-06/12/2026: a mutant is excluded when its run needs more than 6 h of one worker (runtime.mutant_budget_s), whatever it reached; 29 are excluded this way (k195, k1309, k1323 were in the earlier 2,000 sample), plus the 5 that hang and k11118, which runs the 8 GB container out of memory. population.json lists all 35. Many other mutants make a side use 5-8 GB; a side killed for memory counts as a crash"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "17,228 of 60,901 kill cells are also in crashes (the MR is violated and a side crashed); for a crash-free mutation score drop pairs that are in crashes from kills"
+  ],
+  "pairs": 6000,
+  "pairs_valid": 5990,
+  "pair_status": {
+   "pass": 5990,
+   "fail": 10
+  },
+  "pairs_per_mr": {
+   "norec": 1000,
+   "where": 1000,
+   "having": 1000,
+   "groupby": 1000,
+   "distinct": 1000,
+   "aggregate": 1000
+  },
+  "mutants_all": 14328,
+  "mutant_status": {
+   "ok": 14328
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 4053,
+  "killed_any": 940,
+  "killed_valid_pairs": 940,
+  "killed_strict": 613,
+  "killed_or_crashed": 1740,
+  "killed_or_crashed_or_timeout": 1750,
+  "crashed_any": 1322,
+  "kill_cells": 60901,
+  "crash_cells": 2554499,
+  "status_killed": 0,
+  "mutants_dir_files": 14328,
+  "mutants_dir_killed": 940,
+  "population_keys": [
+   "excluded",
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 14363,
+  "team1": {
+   "mutants": 14328,
+   "killed": 940,
+   "pairs": 6000,
+   "tar_gz_mb": 753.7
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files"
+  ],
+  "team1_values_found_in_json": [
+   "cov_meta.json[49].flines[453] = 940",
+   "cov_meta.json[49].flines[454] = 940",
+   "cov_meta.json[49].flines[455] = 940",
+   "cov_meta.json[49].flines[456] = 940",
+   "cov_meta.json[49].flines[457] = 940",
+   "cov_meta.json[49].flines[458] = 940",
+   "cov_meta.json[49].flines[459] = 940",
+   "cov_meta.json[49].flines[460] = 940",
+   "cov_meta.json[49].flines[461] = 940",
+   "cov_meta.json[49].flines[462] = 940",
+   "cov_meta.json[49].flines[463] = 940",
+   "cov_meta.json[49].flines[464] = 940",
+   "cov_meta.json[49].flines[465] = 940",
+   "cov_meta.json[49].lines[342] = 940",
+   "cov_meta.json[104].lines[624] = 940",
+   "cov_meta.json[105].lines[676] = 940",
+   "cov_meta.json[157].lines[432] = 940",
+   "cov_meta.json[182].lines[447] = 940",
+   "cov_meta.json[190].lines[555] = 940",
+   "cov_meta.json[349].lines[562] = 940",
+   "cov_meta.json[897].lines[613] = 940",
+   "cov_meta.json[955].lines[524] = 940",
+   "cov_meta.json[1334].lines[572] = 940",
+   "cov_meta.json[1362].lines[590] = 940",
+   "pairs.json[940].id = 940",
+   "population.json.run_set.size = 14328",
+   "population.json.run_set.mids (list length) = 14328",
+   "population.json.run_set.mids[939] = 940",
+   "population.json.run_set.mids[14293] = 14328",
+   "subject_meta.json.ground_truth.mutants = 14328",
+   "subject_meta.json.ground_truth.killed_after = 940",
+   "subject_meta.json.counts.mutants_run = 14328"
+  ]
+ },
+ {
+  "subject": "z3",
+  "dir": "$MTEVAL_DATA_DIR/subjects/z3",
+  "size_mb_extracted": 901.4,
+  "manifest": "12642/12642 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 3000,
+   "valid_pairs": 2138,
+   "invalid_pairs": 862,
+   "mutants_population": 6628,
+   "mutants_run": 6628
+  },
+  "meta.mutants": "Mull 0.34 (cxx_default), whole population: all 6,628 mutants; the 1,306 on lines the pairs cover were run, the others are executed by no pair and are not killed. Packages before 1.2.0 had a seeded sample of 2,000 (seed 2026, 380 covered); those are mutants k0-k1999 here, with the same records",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 6628,
+   "killed_before": 1002,
+   "killed_after": 125,
+   "crashed_after": 413,
+   "kill_cells_removed": 139824,
+   "mutants_changed": 1219
+  },
+  "meta.invalid_pairs": 862,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "pairs whose gcov run hit the 5 s timeout have an empty coverage side and are marked cov_empty",
+   "line coverage, MC and mutation score differ from Table 4 of Ba et al.; their Z3 test pool is not published"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "58 of 7,874 kill cells are also in crashes (the MR is violated and a side crashed); for a crash-free mutation score drop pairs that are in crashes from kills"
+  ],
+  "pairs": 3000,
+  "pairs_valid": 2138,
+  "pair_status": {
+   "pass": 2138,
+   "nondet_or_status": 154,
+   "cov_empty": 2,
+   "fail": 706
+  },
+  "pairs_per_mr": {
+   "fusion_sat": 1000,
+   "fusion_unsat": 1000,
+   "sae": 1000
+  },
+  "mutants_all": 6628,
+  "mutant_status": {
+   "ok": 6628
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 1306,
+  "killed_any": 125,
+  "killed_valid_pairs": 125,
+  "killed_strict": 125,
+  "killed_or_crashed": 480,
+  "killed_or_crashed_or_timeout": 934,
+  "crashed_any": 413,
+  "kill_cells": 7874,
+  "crash_cells": 191229,
+  "status_killed": 0,
+  "mutants_dir_files": 6628,
+  "mutants_dir_killed": 125,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 6628,
+  "team1": {
+   "mutants": 6628,
+   "killed": 125,
+   "pairs": 3000,
+   "tar_gz_mb": 595.5
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "cov_meta.json[6].lines[49] = 125",
+   "cov_meta.json[8].lines[62] = 125",
+   "cov_meta.json[9].lines[67] = 125",
+   "cov_meta.json[16].lines[85] = 125",
+   "cov_meta.json[20].lines[75] = 125",
+   "cov_meta.json[22].lines[75] = 125",
+   "cov_meta.json[23].flines[594] = 125",
+   "cov_meta.json[23].lines[104] = 125",
+   "cov_meta.json[25].lines[51] = 125",
+   "cov_meta.json[29].lines[61] = 125",
+   "cov_meta.json[30].lines[77] = 125",
+   "cov_meta.json[31].lines[72] = 125",
+   "cov_meta.json[33].lines[62] = 125",
+   "cov_meta.json[34].lines[120] = 125",
+   "cov_meta.json[36].flines[25] = 125",
+   "cov_meta.json[36].lines[70] = 125",
+   "cov_meta.json[38].lines[68] = 125",
+   "cov_meta.json[39].lines[65] = 125",
+   "cov_meta.json[40].lines[59] = 125",
+   "cov_meta.json[41].lines[63] = 125",
+   "cov_meta.json[47].lines[72] = 125",
+   "cov_meta.json[48].lines[80] = 125",
+   "cov_meta.json[49].lines[62] = 125",
+   "cov_meta.json[52].lines[71] = 125",
+   "cov_meta.json[54].lines[56] = 125",
+   "cov_meta.json[58].lines[12] = 125",
+   "cov_meta.json[61].lines[48] = 125",
+   "cov_meta.json[65].lines[57] = 125",
+   "cov_meta.json[70].nb[530] = 125",
+   "cov_meta.json[71].lines[61] = 125",
+   "cov_meta.json[73].lines[58] = 125",
+   "cov_meta.json[76].lines[68] = 125",
+   "cov_meta.json[78].lines[80] = 125",
+   "cov_meta.json[82].lines[67] = 125",
+   "cov_meta.json[84].lines[45] = 125",
+   "cov_meta.json[87].lines[70] = 125",
+   "cov_meta.json[88].lines[28] = 125",
+   "cov_meta.json[89].lines[67] = 125",
+   "cov_meta.json[91].lines[82] = 125",
+   "cov_meta.json[93].lines[81] = 125"
+  ]
+ },
+ {
+  "subject": "grep",
+  "dir": "$MTEVAL_DATA_DIR/subjects/grep",
+  "size_mb_extracted": 37.4,
+  "manifest": "3000/3000 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 3000,
+   "valid_pairs": 3000,
+   "invalid_pairs": 0,
+   "mutants_population": 2986,
+   "mutants_run": 2986
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all): whole population: all 2,986 mutants; the 1,586 on lines the pairs cover were run, the other 1,400 are executed by no pair and are not killed (packages before 06/12/2026 held only the 1,586). From 27/11/2026 the stdout of each run is capped at 16 MB and a side over the cap counts as a crash; mutant k2947 (fwrite length lim+beg) wrote enough to run the old in-memory runner out of memory. The first 1,564 mutants ran before the cap, which only matters for sides writing more than 16 MB",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 2986,
+   "killed_before": 368,
+   "killed_after": 368,
+   "crashed_after": 321,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 79
+  },
+  "meta.invalid_pairs": 0,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "stdout of each run is capped at 16 MB (over the cap = crash) for the mutants run after 27/11/2026 06:15; the first 1,564 mutants ran with stdout read into memory, which differs only for sides writing more than 16 MB",
+   "pairs use grep v5 (2.4.2), not the grep 1.2 of Xie et al."
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "79 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 3000,
+  "pairs_valid": 3000,
+  "pair_status": {
+   "pass": 3000
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 500,
+   "xie_mr2": 500,
+   "xie_mr3": 500,
+   "cao_mr1": 500,
+   "cao_mr3": 500,
+   "cao_mr6": 500
+  },
+  "mutants_all": 2986,
+  "mutant_status": {
+   "ok": 2986
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 1586,
+  "killed_any": 368,
+  "killed_valid_pairs": 368,
+  "killed_strict": 368,
+  "killed_or_crashed": 607,
+  "killed_or_crashed_or_timeout": 663,
+  "crashed_any": 321,
+  "kill_cells": 69599,
+  "crash_cells": 401475,
+  "status_killed": 0,
+  "mutants_dir_files": 2986,
+  "mutants_dir_killed": 368,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 2986,
+  "faults": 1,
+  "faults_built": 1,
+  "faults_detected_any_pair": 0,
+  "faults_detected_valid_strict": 0,
+  "team1": {
+   "mutants": 2986,
+   "killed": 368,
+   "pairs": 3000,
+   "tar_gz_mb": 23.0
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 2986",
+   "mutants_all.json[14].kills[290] = 368",
+   "mutants_all.json[15].kills[290] = 368",
+   "mutants_all.json[17].kills[1046] = 2986",
+   "mutants_all.json[23].kills[1409] = 2986",
+   "mutants_all.json[26].kills[290] = 368",
+   "mutants_all.json[28].kills[270] = 368",
+   "mutants_all.json[29].kills[290] = 368",
+   "mutants_all.json[30].kills[290] = 368",
+   "mutants_all.json[31].kills[290] = 368",
+   "mutants_all.json[32].kills[290] = 368",
+   "mutants_all.json[42].timedout[36] = 368",
+   "mutants_all.json[45].crashes[368] = 368",
+   "mutants_all.json[45].crashes[2986] = 2986",
+   "mutants_all.json[53].crashes[161] = 368",
+   "mutants_all.json[53].crashes[1641] = 2986",
+   "mutants_all.json[57].crashes[368] = 368",
+   "mutants_all.json[57].crashes[2397] = 2986",
+   "mutants_all.json[66].crashes[209] = 368",
+   "mutants_all.json[66].crashes[1429] = 2986",
+   "mutants_all.json[84].crashes[320] = 368",
+   "mutants_all.json[84].crashes[2674] = 2986",
+   "mutants_all.json[85].crashes[320] = 368",
+   "mutants_all.json[85].crashes[2674] = 2986",
+   "mutants_all.json[86].crashes[320] = 368",
+   "mutants_all.json[86].crashes[2674] = 2986",
+   "mutants_all.json[87].crashes[320] = 368",
+   "mutants_all.json[87].crashes[2674] = 2986",
+   "mutants_all.json[101].crashes[237] = 368",
+   "mutants_all.json[101].crashes[1941] = 2986",
+   "mutants_all.json[103].crashes[237] = 368",
+   "mutants_all.json[103].crashes[1941] = 2986",
+   "mutants_all.json[104].crashes[260] = 368",
+   "mutants_all.json[104].crashes[2220] = 2986",
+   "mutants_all.json[116].crashes[229] = 368",
+   "mutants_all.json[116].crashes[1862] = 2986",
+   "mutants_all.json[117].crashes[252] = 368",
+   "mutants_all.json[117].crashes[2150] = 2986",
+   "mutants_all.json[139].kills[182] = 368",
+   "mutants_all.json[142].kills[182] = 368"
+  ]
+ },
+ {
+  "subject": "tcas",
+  "dir": "$MTEVAL_DATA_DIR/subjects/tcas",
+  "size_mb_extracted": 12.9,
+  "manifest": "140/140 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 4089,
+   "valid_pairs": 4082,
+   "invalid_pairs": 7,
+   "mutants_population": 87,
+   "mutants_run": 87
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 87,
+   "killed_before": 49,
+   "killed_after": 49,
+   "crashed_after": 1,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 0
+  },
+  "meta.invalid_pairs": 7,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun"
+  ],
+  "pairs": 4089,
+  "pairs_valid": 4082,
+  "pair_status": {
+   "pass": 4082,
+   "fail": 7
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 1559,
+   "xie_mr2": 1474,
+   "xie_mr3": 1056
+  },
+  "mutants_all": 87,
+  "mutant_status": {
+   "ok": 87
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 80,
+  "killed_any": 49,
+  "killed_valid_pairs": 49,
+  "killed_strict": 49,
+  "killed_or_crashed": 50,
+  "killed_or_crashed_or_timeout": 50,
+  "crashed_any": 1,
+  "kill_cells": 5234,
+  "crash_cells": 4082,
+  "status_killed": 0,
+  "mutants_dir_files": 87,
+  "mutants_dir_killed": 49,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 87,
+  "faults": 41,
+  "faults_built": 41,
+  "faults_detected_any_pair": 38,
+  "faults_detected_valid_strict": 38,
+  "team1": {
+   "mutants": 87,
+   "killed": 49,
+   "pairs": 4089,
+   "tar_gz_mb": 0.8
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 87",
+   "mutants_all.json[44].mid = 49",
+   "mutants_all.json[60].crashes[49] = 49",
+   "mutants_all.json[60].crashes[87] = 87",
+   "mutants_all.json[77].kills (list length) = 49",
+   "pairs.json[49].id = 49",
+   "pairs.json[87].id = 87",
+   "pairs.json[125].src_test = 49",
+   "pairs.json[126].src_test = 49",
+   "pairs.json[127].src_test = 49",
+   "pairs.json[223].src_test = 87",
+   "pairs.json[224].src_test = 87",
+   "pairs.json[225].src_test = 87",
+   "population.json.population = 87",
+   "population.json.run_set.size = 87",
+   "population.json.run_set.mids (list length) = 87",
+   "population.json.run_set.mids[49] = 49",
+   "subject_meta.json.ground_truth.mutants = 87",
+   "subject_meta.json.ground_truth.killed_before = 49",
+   "subject_meta.json.ground_truth.killed_after = 49",
+   "subject_meta.json.counts.mutants_population = 87",
+   "subject_meta.json.counts.mutants_run = 87"
+  ]
+ },
+ {
+  "subject": "schedule",
+  "dir": "$MTEVAL_DATA_DIR/subjects/schedule",
+  "size_mb_extracted": 26.4,
+  "manifest": "6137/6137 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6033,
+   "valid_pairs": 5551,
+   "invalid_pairs": 482,
+   "mutants_population": 83,
+   "mutants_run": 83
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 83,
+   "killed_before": 49,
+   "killed_after": 49,
+   "crashed_after": 20,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 6
+  },
+  "meta.invalid_pairs": 482,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "MR1 and MR2 use ratio 0.999 where Xie et al. give 1.00 (1.00 points past the end of the queue in SIR schedule, so the follow-up command did nothing)"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "6 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 6033,
+  "pairs_valid": 5551,
+  "pair_status": {
+   "pass": 5551,
+   "fail": 482
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 2050,
+   "xie_mr2": 1923,
+   "xie_mr3": 2060
+  },
+  "mutants_all": 83,
+  "mutant_status": {
+   "ok": 83
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 83,
+  "killed_any": 49,
+  "killed_valid_pairs": 49,
+  "killed_strict": 49,
+  "killed_or_crashed": 59,
+  "killed_or_crashed_or_timeout": 65,
+  "crashed_any": 20,
+  "kill_cells": 18083,
+  "crash_cells": 67928,
+  "status_killed": 0,
+  "mutants_dir_files": 83,
+  "mutants_dir_killed": 49,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 83,
+  "faults": 9,
+  "faults_built": 9,
+  "faults_detected_any_pair": 5,
+  "faults_detected_valid_strict": 5,
+  "team1": {
+   "mutants": 83,
+   "killed": 49,
+   "pairs": 6033,
+   "tar_gz_mb": 4.9
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutant_reached",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 83",
+   "mutants_all.json[0].kills[9] = 49",
+   "mutants_all.json[0].kills[19] = 83",
+   "mutants_all.json[8].crashes[48] = 49",
+   "mutants_all.json[8].crashes[79] = 83",
+   "mutants_all.json[10].timedout[48] = 49",
+   "mutants_all.json[13].crashes[47] = 49",
+   "mutants_all.json[13].crashes[77] = 83",
+   "mutants_all.json[15].crashes[32] = 49",
+   "mutants_all.json[15].crashes[58] = 83",
+   "mutants_all.json[16].kills[6] = 49",
+   "mutants_all.json[16].kills[11] = 83",
+   "mutants_all.json[17].crashes[46] = 49",
+   "mutants_all.json[17].crashes[77] = 83",
+   "mutants_all.json[18].crashes[42] = 49",
+   "mutants_all.json[18].crashes[71] = 83",
+   "mutants_all.json[19].crashes[45] = 49",
+   "mutants_all.json[19].crashes[74] = 83",
+   "mutants_all.json[25].crashes[16] = 49",
+   "mutants_all.json[26].kills[4] = 49",
+   "mutants_all.json[26].kills[9] = 83",
+   "mutants_all.json[33].kills[12] = 49",
+   "mutants_all.json[33].kills[23] = 83",
+   "mutants_all.json[34].crashes[48] = 49",
+   "mutants_all.json[34].crashes[79] = 83",
+   "mutants_all.json[36].timedout[22] = 49",
+   "mutants_all.json[38].kills[9] = 49",
+   "mutants_all.json[38].kills[20] = 83",
+   "mutants_all.json[43].crashes[45] = 49",
+   "mutants_all.json[43].crashes[74] = 83",
+   "mutants_all.json[44].mid = 49",
+   "mutants_all.json[45].kills[4] = 49",
+   "mutants_all.json[45].kills[9] = 83",
+   "mutants_all.json[46].crashes[45] = 49",
+   "mutants_all.json[46].crashes[74] = 83",
+   "mutants_all.json[47].crashes[48] = 49",
+   "mutants_all.json[47].crashes[79] = 83",
+   "mutants_all.json[49].timedout[45] = 49",
+   "mutants_all.json[52].timedout[48] = 49",
+   "mutants_all.json[56].kills[4] = 49"
+  ]
+ },
+ {
+  "subject": "schedule2",
+  "dir": "$MTEVAL_DATA_DIR/subjects/schedule2",
+  "size_mb_extracted": 27.1,
+  "manifest": "6322/6322 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6176,
+   "valid_pairs": 5936,
+   "invalid_pairs": 240,
+   "mutants_population": 124,
+   "mutants_run": 124
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 124,
+   "killed_before": 42,
+   "killed_after": 42,
+   "crashed_after": 12,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 5
+  },
+  "meta.invalid_pairs": 240,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 199,
+   "outcomes": {
+    "killed->killed": 99,
+    "killed->survived": 1,
+    "survived->survived": 100
+   },
+   "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "5 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 6176,
+  "pairs_valid": 5936,
+  "pair_status": {
+   "pass": 5936,
+   "fail": 240
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 2106,
+   "xie_mr2": 1972,
+   "xie_mr3": 2098
+  },
+  "mutants_all": 124,
+  "mutant_status": {
+   "ok": 124
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 124,
+  "killed_any": 42,
+  "killed_valid_pairs": 42,
+  "killed_strict": 42,
+  "killed_or_crashed": 52,
+  "killed_or_crashed_or_timeout": 58,
+  "crashed_any": 12,
+  "kill_cells": 13876,
+  "crash_cells": 41386,
+  "status_killed": 0,
+  "mutants_dir_files": 124,
+  "mutants_dir_killed": 42,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 124,
+  "faults": 10,
+  "faults_built": 10,
+  "faults_detected_any_pair": 5,
+  "faults_detected_valid_strict": 5,
+  "team1": {
+   "mutants": 124,
+   "killed": 42,
+   "pairs": 6176,
+   "tar_gz_mb": 5.4
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutant_reached",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 124",
+   "mutants_all.json[16].timedout[41] = 42",
+   "mutants_all.json[28].kills[9] = 42",
+   "mutants_all.json[35].kills[4] = 42",
+   "mutants_all.json[39].crashes[41] = 42",
+   "mutants_all.json[39].crashes[120] = 124",
+   "mutants_all.json[56].crashes[41] = 42",
+   "mutants_all.json[56].crashes[120] = 124",
+   "mutants_all.json[59].timedout[41] = 42",
+   "mutants_all.json[61].mid = 42",
+   "mutants_all.json[74].crashes[31] = 42",
+   "mutants_all.json[74].crashes[98] = 124",
+   "mutants_all.json[75].crashes[36] = 42",
+   "mutants_all.json[75].crashes[96] = 124",
+   "mutants_all.json[76].crashes[31] = 42",
+   "mutants_all.json[76].crashes[98] = 124",
+   "mutants_all.json[77].crashes[36] = 42",
+   "mutants_all.json[77].crashes[96] = 124",
+   "mutants_all.json[96].timedout[38] = 42",
+   "mutants_all.json[97].kills[0] = 42",
+   "mutants_all.json[98].kills[2] = 42",
+   "mutants_all.json[99].crashes[41] = 42",
+   "mutants_all.json[99].crashes[120] = 124",
+   "mutants_all.json[100].timedout[41] = 42",
+   "mutants_all.json[102].kills[3] = 42",
+   "mutants_all.json[109].crashes[34] = 42",
+   "mutants_all.json[109].crashes[109] = 124",
+   "mutants_all.json[121].kills[1] = 42",
+   "pairs.json[42].id = 42",
+   "pairs.json[100].src_test = 42",
+   "pairs.json[101].src_test = 42",
+   "pairs.json[102].src_test = 42",
+   "pairs.json[124].id = 124",
+   "pairs.json[308].src_test = 124",
+   "pairs.json[309].src_test = 124",
+   "pairs.json[310].src_test = 124",
+   "population.json.population = 124",
+   "population.json.run_set.size = 124",
+   "population.json.run_set.mids (list length) = 124",
+   "population.json.run_set.mids[42] = 42"
+  ]
+ },
+ {
+  "subject": "print_tokens",
+  "dir": "$MTEVAL_DATA_DIR/subjects/print_tokens",
+  "size_mb_extracted": 26.1,
+  "manifest": "6850/6850 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6673,
+   "valid_pairs": 6384,
+   "invalid_pairs": 289,
+   "mutants_population": 158,
+   "mutants_run": 158
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 158,
+   "killed_before": 72,
+   "killed_after": 72,
+   "crashed_after": 8,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 28
+  },
+  "meta.invalid_pairs": 289,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 199,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->crash": 1,
+    "survived->survived": 99
+   },
+   "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "xie_mr1 (upper-case the input) is implemented as Xie et al. state it; it does not hold for keywords without letters such as '=>', so 258 of the 259 invalid xie_mr1 pairs fail on the original program for this reason and are excluded from the valid pairs"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "28 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 6673,
+  "pairs_valid": 6384,
+  "pair_status": {
+   "pass": 6384,
+   "fail": 289
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 2550,
+   "xie_mr3": 2911,
+   "xie_mr2": 1212
+  },
+  "mutants_all": 158,
+  "mutant_status": {
+   "ok": 158
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 149,
+  "killed_any": 72,
+  "killed_valid_pairs": 72,
+  "killed_strict": 72,
+  "killed_or_crashed": 76,
+  "killed_or_crashed_or_timeout": 99,
+  "crashed_any": 8,
+  "kill_cells": 57750,
+  "crash_cells": 18150,
+  "status_killed": 0,
+  "mutants_dir_files": 158,
+  "mutants_dir_killed": 72,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 158,
+  "faults": 7,
+  "faults_built": 7,
+  "faults_detected_any_pair": 3,
+  "faults_detected_valid_strict": 3,
+  "team1": {
+   "mutants": 158,
+   "killed": 72,
+   "pairs": 6673,
+   "tar_gz_mb": 5.2
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 158",
+   "mutants_all.json[0].kills[41] = 72",
+   "mutants_all.json[0].kills[91] = 158",
+   "mutants_all.json[1].kills[48] = 72",
+   "mutants_all.json[1].kills[109] = 158",
+   "mutants_all.json[22].kills[41] = 72",
+   "mutants_all.json[22].kills[91] = 158",
+   "mutants_all.json[25].timedout[41] = 72",
+   "mutants_all.json[33].kills[4] = 72",
+   "mutants_all.json[33].kills[8] = 158",
+   "mutants_all.json[63].line = 72",
+   "mutants_all.json[70].kills[16] = 72",
+   "mutants_all.json[70].crashes[105] = 158",
+   "mutants_all.json[81].kills[7] = 72",
+   "mutants_all.json[94].timedout[41] = 72",
+   "mutants_all.json[102].crashes[63] = 72",
+   "mutants_all.json[102].crashes[142] = 158",
+   "mutants_all.json[103].timedout[41] = 72",
+   "mutants_all.json[104].timedout[41] = 72",
+   "mutants_all.json[112].kills[41] = 72",
+   "mutants_all.json[112].kills[91] = 158",
+   "mutants_all.json[121].timedout[13] = 72",
+   "mutants_all.json[124].timedout[13] = 72",
+   "mutants_all.json[128].mid = 72",
+   "mutants_all.json[134].crashes[134] = 158",
+   "mutants_all.json[142].crashes[71] = 72",
+   "mutants_all.json[142].crashes[157] = 158",
+   "pairs.json[72].id = 72",
+   "pairs.json[119].src_test = 72",
+   "pairs.json[120].src_test = 72",
+   "pairs.json[158].id = 158",
+   "pairs.json[260].src_test = 158",
+   "pairs.json[261].src_test = 158",
+   "population.json.population = 158",
+   "population.json.run_set.size = 158",
+   "population.json.run_set.mids (list length) = 158",
+   "population.json.run_set.mids[72] = 72",
+   "subject_meta.json.ground_truth.mutants = 158",
+   "subject_meta.json.ground_truth.killed_before = 72",
+   "subject_meta.json.ground_truth.killed_after = 72"
+  ]
+ },
+ {
+  "subject": "print_tokens2",
+  "dir": "$MTEVAL_DATA_DIR/subjects/print_tokens2",
+  "size_mb_extracted": 28.9,
+  "manifest": "6830/6830 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 6651,
+   "valid_pairs": 6067,
+   "invalid_pairs": 584,
+   "mutants_population": 157,
+   "mutants_run": 157
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 157,
+   "killed_before": 64,
+   "killed_after": 64,
+   "crashed_after": 17,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 4
+  },
+  "meta.invalid_pairs": 584,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [
+   "xie_mr1 (upper-case the input) is implemented as Xie et al. state it; it does not hold for keywords without letters such as '=>', so all 227 invalid xie_mr1 pairs fail on the original program for this reason and are excluded from the valid pairs"
+  ],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "4 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 6651,
+  "pairs_valid": 6067,
+  "pair_status": {
+   "pass": 6067,
+   "fail": 573,
+   "cov_corrupt": 11
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 2543,
+   "xie_mr3": 2903,
+   "xie_mr2": 1205
+  },
+  "mutants_all": 157,
+  "mutant_status": {
+   "ok": 157
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 151,
+  "killed_any": 64,
+  "killed_valid_pairs": 64,
+  "killed_strict": 64,
+  "killed_or_crashed": 76,
+  "killed_or_crashed_or_timeout": 78,
+  "crashed_any": 17,
+  "kill_cells": 95080,
+  "crash_cells": 55462,
+  "status_killed": 0,
+  "mutants_dir_files": 157,
+  "mutants_dir_killed": 64,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 157,
+  "faults": 10,
+  "faults_built": 10,
+  "faults_detected_any_pair": 6,
+  "faults_detected_valid_strict": 6,
+  "team1": {
+   "mutants": 157,
+   "killed": 64,
+   "pairs": 6651,
+   "tar_gz_mb": 6.0
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 157",
+   "mutants_all.json[8].crashes[50] = 64",
+   "mutants_all.json[10].kills[56] = 64",
+   "mutants_all.json[10].kills[125] = 157",
+   "mutants_all.json[12].kills[27] = 64",
+   "mutants_all.json[13].crashes[56] = 64",
+   "mutants_all.json[13].crashes[125] = 157",
+   "mutants_all.json[14].kills[27] = 64",
+   "mutants_all.json[15].kills[27] = 64",
+   "mutants_all.json[16].kills[21] = 64",
+   "mutants_all.json[19].kills[27] = 64",
+   "mutants_all.json[63].crashes[56] = 64",
+   "mutants_all.json[63].crashes[125] = 157",
+   "mutants_all.json[66].crashes[53] = 64",
+   "mutants_all.json[68].kills[27] = 64",
+   "mutants_all.json[71].crashes[56] = 64",
+   "mutants_all.json[71].crashes[125] = 157",
+   "mutants_all.json[81].crashes[42] = 64",
+   "mutants_all.json[81].crashes[88] = 157",
+   "mutants_all.json[90].crashes[36] = 64",
+   "mutants_all.json[91].crashes[56] = 64",
+   "mutants_all.json[91].crashes[125] = 157",
+   "mutants_all.json[96].kills[21] = 64",
+   "mutants_all.json[97].kills[10] = 64",
+   "mutants_all.json[98].kills[11] = 64",
+   "mutants_all.json[99].kills[11] = 64",
+   "mutants_all.json[100].kills[13] = 64",
+   "mutants_all.json[101].kills[27] = 64",
+   "mutants_all.json[103].kills[56] = 64",
+   "mutants_all.json[103].kills[125] = 157",
+   "mutants_all.json[105].kills[29] = 64",
+   "mutants_all.json[106].kills[27] = 64",
+   "mutants_all.json[107].kills[27] = 64",
+   "mutants_all.json[108].kills[19] = 64",
+   "mutants_all.json[112].kills[27] = 64",
+   "mutants_all.json[113].crashes[56] = 64",
+   "mutants_all.json[113].crashes[125] = 157",
+   "mutants_all.json[118].mid = 64",
+   "mutants_all.json[120].line = 64",
+   "mutants_all.json[122].crashes[56] = 64"
+  ]
+ },
+ {
+  "subject": "replace",
+  "dir": "$MTEVAL_DATA_DIR/subjects/replace",
+  "size_mb_extracted": 13.4,
+  "manifest": "350/350 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 3007,
+   "valid_pairs": 2997,
+   "invalid_pairs": 10,
+   "mutants_population": 303,
+   "mutants_run": 303
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 303,
+   "killed_before": 121,
+   "killed_after": 121,
+   "crashed_after": 56,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 43
+  },
+  "meta.invalid_pairs": 10,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 196,
+   "outcomes": {
+    "killed->crash": 2,
+    "killed->killed": 96,
+    "killed->survived": 1,
+    "killed->timeout": 1,
+    "survived->survived": 100
+   },
+   "disagreeing_cells": "not recorded per cell (SIR re-run script keeps counts only)"
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun",
+   "43 mutants have aborted_after_timeouts: they were stopped after 50 timeouts and the remaining pairs were not run, so their kills, crashes and timedout lists are lower bounds"
+  ],
+  "pairs": 3007,
+  "pairs_valid": 2997,
+  "pair_status": {
+   "pass": 2997,
+   "fail": 10
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 1308,
+   "xie_mr2": 1149,
+   "xie_mr3": 550
+  },
+  "mutants_all": 303,
+  "mutant_status": {
+   "ok": 303
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 292,
+  "killed_any": 121,
+  "killed_valid_pairs": 121,
+  "killed_strict": 121,
+  "killed_or_crashed": 139,
+  "killed_or_crashed_or_timeout": 169,
+  "crashed_any": 56,
+  "kill_cells": 34384,
+  "crash_cells": 27863,
+  "status_killed": 0,
+  "mutants_dir_files": 303,
+  "mutants_dir_killed": 121,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 303,
+  "faults": 32,
+  "faults_built": 32,
+  "faults_detected_any_pair": 7,
+  "faults_detected_valid_strict": 7,
+  "team1": {
+   "mutants": 303,
+   "killed": 121,
+   "pairs": 3007,
+   "tar_gz_mb": 3.8
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 303",
+   "mutants_all.json[3].crashes[6] = 121",
+   "mutants_all.json[4].crashes[5] = 121",
+   "mutants_all.json[21].crashes[10] = 121",
+   "mutants_all.json[24].timedout[39] = 303",
+   "mutants_all.json[26].mid = 121",
+   "mutants_all.json[27].kills[92] = 121",
+   "mutants_all.json[27].kills[236] = 303",
+   "mutants_all.json[31].kills[128] = 303",
+   "mutants_all.json[39].crashes[15] = 303",
+   "mutants_all.json[56].crashes[62] = 121",
+   "mutants_all.json[58].crashes[34] = 121",
+   "mutants_all.json[60].crashes[26] = 121",
+   "mutants_all.json[61].crashes[54] = 121",
+   "mutants_all.json[61].crashes[167] = 303",
+   "mutants_all.json[62].crashes[115] = 303",
+   "mutants_all.json[90].timedout[24] = 303",
+   "mutants_all.json[101].crashes[53] = 303",
+   "mutants_all.json[106].timedout[8] = 303",
+   "mutants_all.json[113].crashes[44] = 121",
+   "mutants_all.json[113].crashes[150] = 303",
+   "mutants_all.json[143].crashes[42] = 121",
+   "mutants_all.json[145].crashes[46] = 303",
+   "mutants_all.json[170].crashes[113] = 303",
+   "mutants_all.json[171].crashes[52] = 121",
+   "mutants_all.json[171].crashes[164] = 303",
+   "mutants_all.json[180].crashes[65] = 121",
+   "mutants_all.json[203].crashes[8] = 121",
+   "mutants_all.json[221].crashes[21] = 121",
+   "mutants_all.json[221].crashes[75] = 303",
+   "mutants_all.json[222].crashes[80] = 303",
+   "mutants_all.json[226].crashes[62] = 303",
+   "mutants_all.json[240].crashes[101] = 303",
+   "mutants_all.json[242].crashes[6] = 121",
+   "mutants_all.json[250].kills[9] = 121",
+   "mutants_all.json[288].timedout[48] = 121",
+   "mutants_all.json[290].kills[41] = 121",
+   "mutants_all.json[290].kills[94] = 303",
+   "mutants_all.json[296].reached = 121",
+   "mutants_all.json[297].kills[67] = 303"
+  ]
+ },
+ {
+  "subject": "totinfo",
+  "dir": "$MTEVAL_DATA_DIR/subjects/totinfo",
+  "size_mb_extracted": 8.7,
+  "manifest": "1719/1719 files OK",
+  "meta_keys": [
+   "counts",
+   "cov_empty_pairs",
+   "coverage_counts",
+   "data_license",
+   "deviations",
+   "fields",
+   "ground_truth",
+   "invalid_pairs",
+   "kill_stability",
+   "limitations",
+   "mr_labels",
+   "mrs",
+   "mrs_text",
+   "mutants",
+   "name",
+   "package_version",
+   "pairs",
+   "release",
+   "requires",
+   "runtime",
+   "schema_version",
+   "seeded_faults",
+   "subject",
+   "system",
+   "tier",
+   "toolchain",
+   "valid_pairs"
+  ],
+  "meta.counts": {
+   "pairs": 1463,
+   "valid_pairs": 1459,
+   "invalid_pairs": 4,
+   "mutants_population": 221,
+   "mutants_run": 221
+  },
+  "meta.mutants": "Mull 0.34 (cxx_all), full population; field cxx_default marks the cxx_default subset where present",
+  "meta.ground_truth": {
+   "kill": "the MR is violated on the mutant (both sides run on the mutant, outputs checked with the MR relation)",
+   "restricted_to_valid_pairs": true,
+   "mutants": 221,
+   "killed_before": 89,
+   "killed_after": 89,
+   "crashed_after": 20,
+   "kill_cells_removed": 0,
+   "mutants_changed": 0,
+   "aborted_after_timeouts": 0
+  },
+  "meta.invalid_pairs": 4,
+  "meta.kill_stability": {
+   "what": "a seeded sample (seed 2026) of stored cells, half killed and half survived, re-run with the same binary, harness and timeout; outcomes are stored -> re-run",
+   "cells": 200,
+   "agree": 200,
+   "outcomes": {
+    "killed->killed": 100,
+    "survived->survived": 100
+   }
+  },
+  "meta.package_version": "1.2.0",
+  "meta.release": "MTEval v1 (2026-11-24)",
+  "meta.deviations": [],
+  "meta.limitations": [
+   "no equivalent-mutant filter has run (mutant field `equivalent` is null)",
+   "no program outputs are included (outputs.jsonl is optional in the schema); checking validity or kills again needs a rerun"
+  ],
+  "pairs": 1463,
+  "pairs_valid": 1459,
+  "pair_status": {
+   "pass": 1459,
+   "fail": 4
+  },
+  "pairs_per_mr": {
+   "xie_mr1": 517,
+   "xie_mr2": 432,
+   "xie_mr3": 514
+  },
+  "mutants_all": 221,
+  "mutant_status": {
+   "ok": 221
+  },
+  "mutant_equivalent": 0,
+  "mutant_reached": 212,
+  "killed_any": 89,
+  "killed_valid_pairs": 89,
+  "killed_strict": 89,
+  "killed_or_crashed": 101,
+  "killed_or_crashed_or_timeout": 101,
+  "crashed_any": 20,
+  "kill_cells": 82769,
+  "crash_cells": 14340,
+  "status_killed": 0,
+  "mutants_dir_files": 221,
+  "mutants_dir_killed": 89,
+  "population_keys": [
+   "mull",
+   "population",
+   "run_set"
+  ],
+  "population": 221,
+  "faults": 23,
+  "faults_built": 23,
+  "faults_detected_any_pair": 11,
+  "faults_detected_valid_strict": 11,
+  "team1": {
+   "mutants": 221,
+   "killed": 89,
+   "pairs": 1463,
+   "tar_gz_mb": 1.4
+  },
+  "team1_killed_matches": [
+   "killed_any",
+   "killed_valid_pairs",
+   "killed_strict",
+   "mutants_dir_killed"
+  ],
+  "team1_mutants_matches": [
+   "mutants_all",
+   "mutants_dir_files",
+   "population"
+  ],
+  "team1_values_found_in_json": [
+   "mutants_all.json (list length) = 221",
+   "mutants_all.json[1].kills[30] = 89",
+   "mutants_all.json[14].kills[89] = 89",
+   "mutants_all.json[14].kills[221] = 221",
+   "mutants_all.json[15].kills[89] = 89",
+   "mutants_all.json[15].kills[221] = 221",
+   "mutants_all.json[16].kills[89] = 89",
+   "mutants_all.json[16].kills[221] = 221",
+   "mutants_all.json[17].kills[147] = 221",
+   "mutants_all.json[18].kills[145] = 221",
+   "mutants_all.json[20].kills[87] = 89",
+   "mutants_all.json[20].kills[218] = 221",
+   "mutants_all.json[21].kills[145] = 221",
+   "mutants_all.json[22].kills[66] = 89",
+   "mutants_all.json[22].kills[183] = 221",
+   "mutants_all.json[23].kills[89] = 89",
+   "mutants_all.json[23].kills[217] = 221",
+   "mutants_all.json[34].kills[92] = 221",
+   "mutants_all.json[36].kills[55] = 89",
+   "mutants_all.json[40].kills[130] = 221",
+   "mutants_all.json[42].kills[79] = 89",
+   "mutants_all.json[42].kills[207] = 221",
+   "mutants_all.json[43].kills[89] = 89",
+   "mutants_all.json[43].kills[221] = 221",
+   "mutants_all.json[54].line = 221",
+   "mutants_all.json[63].kills[29] = 89",
+   "mutants_all.json[63].kills[80] = 221",
+   "mutants_all.json[64].crashes[80] = 89",
+   "mutants_all.json[64].crashes[197] = 221",
+   "mutants_all.json[65].crashes[52] = 89",
+   "mutants_all.json[65].crashes[137] = 221",
+   "mutants_all.json[66].kills[87] = 89",
+   "mutants_all.json[66].kills[217] = 221",
+   "mutants_all.json[70].kills[89] = 89",
+   "mutants_all.json[70].kills[221] = 221",
+   "mutants_all.json[71].kills[71] = 89",
+   "mutants_all.json[72].kills[89] = 89",
+   "mutants_all.json[72].kills[221] = 221",
+   "mutants_all.json[73].kills[89] = 89",
+   "mutants_all.json[73].kills[221] = 221"
+  ]
+ }
+]
