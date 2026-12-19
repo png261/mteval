@@ -13,8 +13,8 @@ For two of them, the 95\% confidence interval (CI) excludes a gain of 0.10 or mo
 Metamorphic Coverage (MC) is inconclusive: its mean gain is \vDMC{}, and a gain of up to \vHiMC{} cannot be ruled out, because it helps a lot on three systems but not on the others.
 How a criterion is evaluated matters as much as which criterion is used.
 Without fixing size, branch coverage reaches $\tau_b = 0.51$, but only 0.13 once size is partialled out.
-Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, though not significantly, which may explain part of the stronger results of the original papers.
-MC tends to help less where the two sides of a pair often execute identically, but this trend is not significant with 11 systems.
+Pooling MR combinations shifts the $\tau_b$ of MC, BCMD and Test Set Diameter by 0.12 to 0.19, though no CI excludes 0, which may explain part of the stronger results of the original papers.
+The advantage of a measure varies widely across systems, but the share of pairs whose two sides execute identically predicts it for none of the measures.
 Code: \url{https://github.com/mteval-bench/mteval}.
 Data: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

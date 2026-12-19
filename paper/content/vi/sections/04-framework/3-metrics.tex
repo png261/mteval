@@ -42,7 +42,7 @@ Với các cách đo vi sai, $I^2$, tỷ lệ phương sai do khác biệt giữ
 Vì vậy tăng số bộ test trong một hệ thống gần như không thu hẹp CI; chỉ thêm hệ thống mới làm được điều đó.
 $p$-value được hiệu chỉnh Holm~\cite{holm1979simple} với $\alpha = 0{,}05$ trên bốn cách đo có ở ít nhất ba hệ thống.
 TD có ở ít hệ thống hơn, nên được báo cáo nhưng không kiểm định.
-Các cột TB RE của Bảng~\ref{tab:rq1} lấy trung bình $\tau_b$ qua các hệ thống bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta}; phép gộp này chỉ để mô tả. Phân tích bổ sung của RQ3 về vùng lỗi dùng odds ratio Mantel--Haenszel phân tầng theo mutant, với CI bootstrap qua các mutant; vì vậy đơn vị lấy mẫu lại ở đây là mutant, không phải hệ thống.
+Các cột TB RE của Bảng~\ref{tab:rq1} lấy trung bình $\tau_b$ qua các hệ thống bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta}; phép gộp này chỉ để mô tả. Phân tích bổ sung về vùng lỗi ở Mục~\ref{sec:discussion} dùng odds ratio Mantel--Haenszel phân tầng theo mutant, với CI bootstrap qua các mutant; vì vậy đơn vị lấy mẫu lại ở đây là mutant, không phải hệ thống.
 
 \textbf{Cài đặt và chi phí.}
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói.
@@ -56,7 +56,7 @@ Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
   \item RQ1: mỗi cách đo xác định trên ít nhất ba hệ thống nhận một nhãn theo CI 95\% của $\Delta\tau$ trung bình. Nhãn là \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm, và \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$. Nếu không, nhãn là \emph{không tốt hơn} khi cận trên của CI dưới $0{,}10$, và \emph{chưa kết luận} trong trường hợp còn lại. Cách đo xác định trên ít hệ thống hơn là \emph{không kiểm định được}. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép. Một hệ thống được tính là \emph{dương} nếu $\Delta\tau > 0$ trước khi làm tròn.
   \item RQ2: một lựa chọn trong giao thức làm thay đổi kết quả đáng kể nếu ước lượng điểm của mức thay đổi trung bình của $\tau_b$ qua các hệ thống vượt 0{,}1 về trị tuyệt đối; CI của nó cũng được báo cáo. Một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh.
-  \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt, tức chạy cùng tập dòng, dự báo được lợi thế của MC nếu CI 95\% của hệ số góc không chứa 0. Hệ số góc lấy từ hồi quy bình phương tối thiểu của $\Delta\tau$ từng hệ thống của MC theo tỷ lệ này. Để mô tả, MC được coi là \emph{giúp ích} ở một hệ thống khi $\Delta\tau$ của nó từ +0{,}10 trở lên, và \emph{kém hơn} khi từ $-0{,}10$ trở xuống.
+  \item RQ3: với mỗi cách đo tính được trên ít nhất năm hệ thống, tỷ lệ cặp có hai bên chạy giống hệt, tức chạy cùng tập dòng, dự báo được lợi thế của nó nếu CI 95\% của hệ số góc không chứa 0. Hệ số góc lấy từ hồi quy bình phương tối thiểu của $\Delta\tau$ từng hệ thống của cách đo theo tỷ lệ này; bốn CI không được hiệu chỉnh cho so sánh bội. Để mô tả, một cách đo được coi là \emph{giúp ích} ở một hệ thống khi $\Delta\tau$ của nó từ +0{,}10 trở lên, và \emph{kém hơn} khi từ $-0{,}10$ trở xuống; độ lệch chuẩn của $\Delta\tau$ theo hệ thống cho thấy nó phụ thuộc vào hệ thống đến đâu.
 \end{itemize}
 Kết quả không có ý nghĩa thống kê không phải bằng chứng là như nhau, nên nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.

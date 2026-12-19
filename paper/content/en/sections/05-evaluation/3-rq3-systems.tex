@@ -1,28 +1,20 @@
 % 05-evaluation / 3-rq3-systems. English version of ../vi; 18/12 (PAPER_TODO_v3): one characteristic measurable without mutants; post hoc.
 % Numbers: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
 %   identical-arm share and Mantel–Haenszel OR: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; pooled OR: tables/tv2-numbers.tex.
-\subsection{RQ3 (Exploratory): When MC May Help}
+% 19/12: RQ3 generalised to the four measures defined on several systems (user request: no RQ about one measure); the MC odds-ratio analysis moved to Section VI-A.
+\subsection{RQ3 (Exploratory): Where the Measures Help}
 \label{sec:rq3}
-\rqanswer{3}{MC helps a lot on replace, grep and DuckDB. It is worse than branch coverage on tot\_info, where 96\% of pairs execute identically on both sides. Its advantage tends to shrink as the share of identical pairs grows, with a slope of \vRslopeX{} per 10 percentage points. With 11 systems this trend is not significant, so it is a hypothesis, not a conclusion.}
+\rqanswer{3}{Yes, the advantage depends on the system, most for MC and BCMD. The per-system $\Delta\tau$ of MC ranges from \vRminMC{} to \vRmaxMC{}, and that of BCMD from \vRminBCMD{} to \vRmaxBCMD{}; k-MR and TSDm vary less and never help. The share of identical pairs predicts the advantage of none of the four measures: every slope CI contains 0.}
 \input{tables/table6-rq3-identical}
-We test one characteristic that users could check beforehand from traces, without mutants: the share of pairs whose two sides execute exactly the same lines.
-The hypothesis we test: if an MR mostly exposes faults where the two executions differ, MC can beat coverage only when the two sides of a pair execute differently.
-This test is post hoc (Section~\ref{sec:threats}).
+RQ3 asks whether the mean advantages of RQ1 hide large differences between systems, and whether users could tell beforehand where a measure helps.
+We test one characteristic that users can measure from traces, without mutants: the share of pairs whose two sides execute exactly the same lines. The test is post hoc (Section~\ref{sec:threats}).
 
-Table~\ref{tab:rq3-identical} orders the systems by this share.
-On the \vRlown{} systems with fewer than 50\% identical pairs, the mean advantage of MC is \vRlowmean{}, positive on \vRlowpos/\vRlown.
-On the other \vRhighn{} systems, it is \vRhighmean{}, positive on \vRhighpos/\vRhighn.
-An ordinary least-squares regression of the 11 per-system $\Delta\tau$ on this share gives \vRslopeX{} per 10 percentage points, with 95\% CI [\vRslopeXlo; \vRslopeXhi] and $p = \vRp$.
-The direction is as expected, but the CI contains 0.
-A low share alone does not guarantee an advantage: SQLite and Z3 have 0\% identical pairs, yet MC barely differs from \covbranch{} there (+0.00 and +0.01).
-Nor does the category: the two DBMSs disagree (DuckDB +0.21).
+Table~\ref{tab:rq3-identical} gives $\Delta\tau$ per system, ordered by this share.
+MC helps on \vRhelpsMC{} systems (replace, grep and DuckDB) and is worse on \vRworseMC{} (tot\_info).
+BCMD helps on \vRhelpsBCMD{} system (Z3) and is worse on \vRworseBCMD{} (grep, print\_tokens and tot\_info).
+The same system can favour one measure and not another: on Z3, BCMD gains +0.16 while MC gains +0.01, and on grep, MC gains +0.21 while BCMD loses 0.15.
 
-The mechanism behind this hypothesis also holds only on some systems.
-For a mutant, a pair is in the \emph{differential region} if it executes the mutant's line on exactly one side, and in the \emph{common region} otherwise.
-We compare the odds of killing the mutant in the two regions with the Mantel--Haenszel odds ratio (OR)~\cite{mantel1959statistical}, stratified by mutant.
-A mutant is informative when it has pairs in both regions.
-The bootstrap CI of the OR, from 300 resamples of mutants, is above 1 on \tvMHgt{} systems and below 1 on \tvMHlt{} (Table~\ref{tab:rq3-identical}).
-Pooled with random effects on $\log\mathrm{OR}$ over the 10 systems where it is defined, the OR is \tvMHor{} with 95\% CI [\tvMHlo; \tvMHhi], which contains 1.
-The three systems where MC helps a lot all have an OR above 1, but so do SQLite, schedule and schedule2, where MC does not help.
-With 11 systems, the share of identical pairs also coincides with the size tier and the source of the MRs: all three large systems have 0\%.
-Their effects therefore cannot be separated.
+The least-squares slope of $\Delta\tau$ on the share of identical pairs is \vRslopeMC{} per 10 percentage points for MC, with 95\% CI [\vRslopeLoMC; \vRslopeHiMC], and \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] for BCMD.
+For k-MR and TSDm it is close to 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] and \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. All four CIs contain 0.
+A low share alone does not guarantee an advantage: on SQLite, with 0\%, no measure gains more than +0.03.
+With 11 systems, this share also coincides with the size tier and the source of the MRs: all three large systems have 0\%, so their effects cannot be separated.

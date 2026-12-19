@@ -4,7 +4,7 @@
 %   (X:dirichlet minus X:all, k = 100; tv2 scored no C_branch, k-MR, TSDm); size = results/meta/table4_rq1.csv; size not fixed: results/SUMMARY.md §10 (C_size 0.67; C_line 0.43 -> 0.11).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51, but 0.13 with size partialled out, a drop seen on all 11 systems. Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, above the threshold, but the CI contains 0, and the rise is positive on only \vPoolMCpos/\vPoolMCn{} systems. Random Dirichlet MR shares raise it by \vAllocMC{}, below the threshold, while line coverage barely changes. The number of MRs changes $\tau_b$ little, and so does $k$, except for k-MR and line coverage.}
+\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51, but 0.13 with size partialled out, a drop seen on all 11 systems. Pooling MR combinations changes the mean $\tau_b$ of MC (\vPoolMC), BCMD (\vPoolBCMD) and TSDm ($-0.12$) above the threshold, but every CI contains 0. Random MR shares change it by less than 0.1. The number of MRs changes $\tau_b$ little, and so does $k$, except for k-MR and line coverage.}
 \input{tables/table-rq2-factors}
 
 \textit{Not fixing size.}
@@ -19,8 +19,8 @@ Table~\ref{tab:rq2-factors} gives the other choices as per-system changes of $\t
 Pooling raises the $\tau_b$ of MC by \vPoolMC{} on average and that of BCMD by \vPoolBCMD{}.
 We take test suites within one MR ($m = 1$) and compute $\tau_b$ over all of them, instead of within each MR.
 Pooled $\tau_b$ then partly measures differences between MRs, a case of Simpson's paradox.
-Branch coverage rises by only \vPoolCbr; TSDm drops by 0.12, also above the threshold in absolute value, with a CI containing 0.
-For MC, the CI contains 0 because the rise is concentrated on some systems.
+Branch coverage rises by only \vPoolCbr.
+For MC and BCMD, the CI contains 0 because the rise is concentrated on some systems.
 On the 3-MR systems, MC$_{line}$ reaches 0.35 pooled versus 0.14 separated.
 This may explain part of the higher correlations of the original papers, which compare across MRs (Table~\ref{tab:criteria}); we did not test this on their data.
 

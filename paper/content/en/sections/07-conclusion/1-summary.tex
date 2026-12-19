@@ -5,9 +5,7 @@ We used it to compare five published measures with branch coverage.
 None of them is reliably better than branch coverage, so branch coverage remains a sensible default.
 BCMD, k-MR and TSDm are not better.
 The advantage of MC is inconclusive, and MC is not better with minimal mutants.
-MC helps a lot on some systems.
-A characteristic that may explain this can be measured without mutants: how often the two sides of a pair execute differently.
-This link is a hypothesis worth testing.
+The advantage of MC and BCMD depends strongly on the system, and the share of identical pairs does not predict it for any measure.
 Most importantly, not fixing test suite size changes the results a lot, by +0.38 [+0.32; +0.44].
 Pooling MR combinations also changes them on the point estimate, though its CI contains 0.
 These two choices may help explain why the original papers report stronger results.

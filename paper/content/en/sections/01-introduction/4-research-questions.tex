@@ -3,11 +3,11 @@ On this benchmark, we answer three research questions, each tied to a limitation
 \begin{itemize}
   \item \RQ{1} (Effectiveness): With test suite size fixed, do five published adequacy measures rank MT test suites by mutation score better than branch coverage, and by how much at most?
   \item \RQ{2} (Evaluation protocol): How much do evaluation choices, such as pooling MR combinations, random MR shares or not fixing test suite size, change the measured effectiveness of a criterion?
-  \item \RQ{3} (When it helps, exploratory): On which systems does MC help, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
+  \item \RQ{3} (Where they help, exploratory): Does the advantage of each measure depend on the system, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
 \end{itemize}
 Section~\ref{sec:metrics} gives a decision rule for each question. The main findings are as follows.
 \begin{itemize}
   \item \textit{RQ1.} No. None of the five measures beats branch coverage reliably. The branch coverage Manhattan distance (BCMD) and the MR-aware measure k-MR gain at most \vHiBCMD{} and \vHiKMR{}, Test Set Diameter tends to be worse, and MC is inconclusive: its mean gain is \vDMC{}, but a gain of up to \vHiMC{} cannot be ruled out.
-  \item \textit{RQ2.} A lot. Not fixing size has the largest effect: the correlation of branch coverage rises from 0.13 to 0.51. Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, but its 95\% CI contains 0 and the rise is not seen on every system.
-  \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB and is worse on tot\_info, where 96\% of pairs execute identically. Its advantage tends to shrink as this share grows, but with 11 systems this remains a hypothesis.
+  \item \textit{RQ2.} A lot. Not fixing size has the largest effect: the correlation of branch coverage rises from 0.13 to 0.51. Pooling MR combinations shifts the mean $\tau_b$ of MC, BCMD and TSDm by 0.12 to 0.19, but every 95\% CI contains 0.
+  \item \textit{RQ3.} Yes, most for MC and BCMD: MC helps on three systems and is worse on one, BCMD helps on one and is worse on three. The share of identical pairs predicts the advantage of none of the four measures tested.
 \end{itemize}

@@ -2,28 +2,20 @@
 % Người phụ trách: Nhóm 2 (TV1 Đức), TV2 (A. Quang Anh). 18/12 (PAPER_TODO_v3): một đặc điểm, đo được không cần mutant; phân tích hậu kiểm.
 % Số liệu: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
 %   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
-\subsection{RQ3 (khám phá): Khi nào MC có thể hữu ích}
+% 19/12: RQ3 mở rộng cho bốn cách đo tính được trên nhiều hệ thống (yêu cầu: không RQ nào chỉ về một cách đo); phân tích odds ratio của MC chuyển sang Mục VI-A.
+\subsection{RQ3 (khám phá): Các cách đo hữu ích ở đâu}
 \label{sec:rq3}
-\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB. Nó kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng, với hệ số góc \vRslopeX{} cho mỗi 10 điểm phần trăm. Với 11 hệ thống, xu hướng này chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
+\rqanswer{3}{Có, lợi thế phụ thuộc vào hệ thống, nhiều nhất với MC và BCMD. $\Delta\tau$ theo hệ thống của MC trải từ \vRminMC{} đến \vRmaxMC{}, của BCMD từ \vRminBCMD{} đến \vRmaxBCMD{}; k-MR và TSDm dao động ít hơn và không giúp ích ở đâu. Tỷ lệ cặp giống hệt không dự báo được lợi thế của cách đo nào trong bốn cách đo: mọi CI của hệ số góc đều chứa 0.}
 \input{tables/table6-rq3-identical}
-Chúng tôi kiểm tra một đặc điểm mà người dùng có thể đo trước từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng.
-Giả thuyết được kiểm tra là: nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau.
-Phép kiểm này là hậu nghiệm (post hoc, Mục~\ref{sec:threats}).
+RQ3 hỏi liệu lợi thế trung bình ở RQ1 có che giấu khác biệt lớn giữa các hệ thống không, và người dùng có biết trước được một cách đo giúp ích ở đâu không.
+Chúng tôi kiểm tra một đặc điểm mà người dùng đo được từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng. Phép kiểm này là hậu nghiệm (Mục~\ref{sec:threats}).
 
-Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
-Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{}, dương ở \vRlowpos/\vRlown.
-Ở \vRhighn{} hệ thống còn lại, nó là \vRhighmean{}, dương ở \vRhighpos/\vRhighn.
-Hồi quy bình phương tối thiểu của 11 giá trị $\Delta\tau$ theo hệ thống trên tỷ lệ này cho \vRslopeX{} cho mỗi 10 điểm phần trăm, với CI 95\% [\vRslopeXlo; \vRslopeXhi] và $p = \vRp$.
-Hướng đúng như dự kiến, nhưng CI chứa 0.
-Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC gần như không khác \covbranch{} (+0{,}00 và +0{,}01).
-Thể loại hệ thống cũng không đủ: hai DBMS trái ngược nhau (DuckDB +0{,}21).
+Bảng~\ref{tab:rq3-identical} cho $\Delta\tau$ theo từng hệ thống, xếp theo tỷ lệ này.
+MC giúp ích ở \vRhelpsMC{} hệ thống (replace, grep và DuckDB) và kém hơn ở \vRworseMC{} (tot\_info).
+BCMD giúp ích ở \vRhelpsBCMD{} hệ thống (Z3) và kém hơn ở \vRworseBCMD{} (grep, print\_tokens và tot\_info).
+Cùng một hệ thống có thể có lợi cho cách đo này mà không có lợi cho cách đo khác: ở Z3, BCMD hơn +0{,}16 trong khi MC chỉ hơn +0{,}01; ở grep, MC hơn +0{,}21 trong khi BCMD kém 0{,}15.
 
-Cơ chế đằng sau giả thuyết này cũng chỉ đúng ở một số hệ thống.
-Với một mutant, cặp thuộc \emph{vùng vi sai} nếu nó chạy qua dòng của mutant ở đúng một bên, ngược lại thuộc \emph{vùng chung}.
-Chúng tôi so sánh khả năng kill mutant ở hai vùng bằng odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical}, phân tầng theo mutant.
-Một mutant cho thông tin khi có cặp ở cả hai vùng.
-CI bootstrap của OR, từ 300 lần lấy lại mẫu theo mutant, trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}).
-Gộp bằng random effects trên $\log\mathrm{OR}$ qua 10 hệ thống mà nó xác định, OR là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
-Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite, schedule và schedule2 cũng vậy mà MC không giúp.
-Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR: cả ba hệ thống lớn đều có 0\%.
-Vì vậy không tách được ảnh hưởng của chúng.
+Hệ số góc bình phương tối thiểu của $\Delta\tau$ theo tỷ lệ cặp giống hệt là \vRslopeMC{} cho mỗi 10 điểm phần trăm với MC, CI 95\% [\vRslopeLoMC; \vRslopeHiMC], và \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] với BCMD.
+Với k-MR và TSDm nó gần bằng 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] và \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. Cả bốn CI đều chứa 0.
+Riêng tỷ lệ thấp không bảo đảm có lợi thế: ở SQLite, với 0\%, không cách đo nào hơn quá +0{,}03.
+Với 11 hệ thống, tỷ lệ này còn trùng với tầng quy mô và nguồn của các MR: cả ba hệ thống lớn đều có 0\%, nên không tách được ảnh hưởng của chúng.

@@ -4,7 +4,7 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: tương quan của \covbranch{} là 0{,}51, nhưng chỉ 0{,}13 khi đã loại kích thước, và mức giảm này có trên cả 11 hệ thống. Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, vượt ngưỡng, nhưng CI chứa 0 và mức tăng chỉ dương ở \vPoolMCpos/\vPoolMCn{} hệ thống. Tỷ lệ MR ngẫu nhiên theo Dirichlet làm nó tăng \vAllocMC{}, dưới ngưỡng, còn độ phủ dòng gần như không đổi. Số MR thay đổi $\tau_b$ ít, $k$ cũng vậy, trừ k-MR và độ phủ dòng.}
+\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: tương quan của \covbranch{} là 0{,}51, nhưng chỉ 0{,}13 khi đã loại kích thước, và mức giảm này có trên cả 11 hệ thống. Gộp các tổ hợp MR làm $\tau_b$ trung bình của MC (\vPoolMC), BCMD (\vPoolBCMD) và TSDm ($-0{,}12$) thay đổi vượt ngưỡng, nhưng mọi CI đều chứa 0. Tỷ lệ MR ngẫu nhiên làm nó thay đổi dưới 0{,}1. Số MR thay đổi $\tau_b$ ít, $k$ cũng vậy, trừ k-MR và độ phủ dòng.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
@@ -19,8 +19,8 @@ Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng m�
 Gộp làm $\tau_b$ của MC tăng trung bình \vPoolMC{} và của BCMD tăng \vPoolBCMD{}.
 Chúng tôi lấy các bộ test trong một MR ($m = 1$) và tính $\tau_b$ trên tất cả chúng, thay vì trong từng MR.
 Khi đó $\tau_b$ gộp một phần đo khác biệt giữa các MR, một trường hợp của nghịch lý Simpson.
-Độ phủ nhánh chỉ tăng \vPoolCbr, còn TSDm giảm 0{,}12, trị tuyệt đối cũng vượt ngưỡng và CI chứa 0.
-Với MC, CI chứa 0 vì mức tăng tập trung ở một số hệ thống.
+Độ phủ nhánh chỉ tăng \vPoolCbr.
+Với MC và BCMD, CI chứa 0 vì mức tăng tập trung ở một số hệ thống.
 Trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}35 khi gộp so với 0{,}14 khi tách.
 Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}), nhưng chúng tôi chưa kiểm chứng trên dữ liệu của họ.
 

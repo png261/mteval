@@ -4,11 +4,11 @@ Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu, mỗi
 \begin{itemize}
   \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, năm cách đo độ đủ đã công bố có xếp hạng bộ test theo mutation score tốt hơn độ phủ nhánh không, và tốt hơn nhiều nhất bao nhiêu?
   \item \RQ{2} (Giao thức đánh giá): Các lựa chọn khi đánh giá, như gộp các tổ hợp MR, tỷ lệ MR ngẫu nhiên hay không cố định kích thước bộ test, làm thay đổi hiệu quả đo được của một tiêu chí đến mức nào?
-  \item \RQ{3} (Khi nào hữu ích, khám phá): MC giúp ích ở những hệ thống nào, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được điều đó không?
+  \item \RQ{3} (Hữu ích ở đâu, khám phá): Lợi thế của từng cách đo có phụ thuộc vào hệ thống không, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được nó không?
 \end{itemize}
 Mục~\ref{sec:metrics} nêu quy tắc kết luận cho từng câu hỏi. Kết quả chính như sau.
 \begin{itemize}
   \item \textit{RQ1.} Không. Không cách đo nào trong năm cách đo tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách Manhattan theo độ phủ nhánh (BCMD) và cách đo gắn với MR k-MR hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, Test Set Diameter có xu hướng kém hơn, còn MC chưa kết luận được: mức lợi trung bình là \vDMC{}, nhưng chưa loại được mức lợi tới \vHiMC{}.
-  \item \textit{RQ2.} Rất nhiều. Không cố định kích thước có ảnh hưởng lớn nhất: tương quan của độ phủ nhánh tăng từ 0{,}13 lên 0{,}51. Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, nhưng CI 95\% chứa 0 và mức tăng không có ở mọi hệ thống.
-  \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB và kém hơn ở tot\_info, nơi 96\% cặp chạy giống hệt nhau. Lợi thế của nó có xu hướng giảm khi tỷ lệ này tăng, nhưng với 11 hệ thống đây vẫn là giả thuyết.
+  \item \textit{RQ2.} Rất nhiều. Không cố định kích thước có ảnh hưởng lớn nhất: tương quan của độ phủ nhánh tăng từ 0{,}13 lên 0{,}51. Gộp các tổ hợp MR làm $\tau_b$ của MC, BCMD và TSDm thay đổi trung bình từ 0{,}12 đến 0{,}19, nhưng mọi CI 95\% đều chứa 0.
+  \item \textit{RQ3.} Có, nhiều nhất với MC và BCMD: MC giúp ích ở ba hệ thống và kém hơn ở một, BCMD giúp ích ở một và kém hơn ở ba. Tỷ lệ cặp giống hệt không dự báo được lợi thế của cách đo nào trong bốn cách đo được kiểm tra.
 \end{itemize}
