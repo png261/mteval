@@ -3,13 +3,9 @@
 %   Inozemtseva 2014 (test suite size is a confounding variable).
 % Cao 2013, Srinivasan 2025 (arXiv version), Argus 2026: checked (see tables/table1-related.tex). Huang 2022 not checked, so it is left out of (i).
 % (i) does not say "small to medium programs": bash has 59,846 LOC (Cao) and BBMap ~100,000 LOC (Srinivasan).
-This question cannot yet be answered because MT has no \emph{shared benchmark and evaluation framework} for adequacy criteria: the existing artifacts provide neither the coverage of each side of a test pair nor a kill matrix (Section~\ref{sec:bg-benchmarks}), so each criterion has been evaluated on its own systems, MRs, ground truth and protocol, and the results cannot be compared with one another.
-The consequences are visible in existing studies.
+This question cannot yet be answered because MT has no \emph{shared benchmark and evaluation framework} for adequacy criteria. As Section~\ref{sec:bg-benchmarks} shows, existing artifacts provide neither the coverage of each side of a pair nor a kill matrix. Each criterion has therefore been evaluated on its own systems, MRs, ground truth and protocol, and the results cannot be compared.
 The studies that compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs rather than test suites.
-The only study on widely used industrial systems (DBMSs, SMT solvers, compilers)~\cite{ba2026mc} compares MC \xoa{only} with line coverage and mutation score (the mutation score is complete only for SQLite and DuckDB) and does not release per-pair data, so MC has already been used to evaluate testing approaches~\cite{mang2026argus} before being independently re-assessed.
-Test suite size, a known confounding variable~\xoa{\mbox{\cite{inozemtseva2014coverage,chen2020revisiting}}}\them{\cite{inozemtseva2014coverage,papadakis2018mutation}}, has not been controlled either.
-\them{The effect of the number of MRs has been studied on fault detection~\cite{fu2024adequacy}, but not on the correlation between a criterion and fault detection.}
-\them{Fu et al.~\cite{fu2024adequacy} use only small programs and Ba et al.~\cite{ba2026mc} only industrial systems, so it is unclear whether the conclusions hold across types of systems.}
-Table~\ref{tab:related} summarizes where \mteval{} stands relative to prior work.
+The only study on large industrial systems~\cite{ba2026mc} compares MC only with line coverage and the mutation score (MS); it reports a complete MS only for SQLite and DuckDB and does not release per-pair data. Meanwhile, MC is already used to evaluate testing approaches~\cite{mang2026argus}, although no one has re-assessed it independently.
+Test suite size, a known confounding variable~\cite{inozemtseva2014coverage,chen2020revisiting}, has been controlled only partly; Table~\ref{tab:related} compares \mteval{} with prior work.
 
 \input{tables/table1-related}

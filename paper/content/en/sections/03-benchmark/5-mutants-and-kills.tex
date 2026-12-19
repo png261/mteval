@@ -7,20 +7,30 @@
 %   Operator sets: cxx_default (large systems) / cxx_all (SIR, grep); SQLite 960->735, DuckDB 940->615, Z3 125->96; also without timeout cells (12/12): SQLite 732, DuckDB 613, Z3 96.
 %   Minimal mutants (one mutant per kill set that is not strictly contained in another kill set; kills without crash cells and without SAE): SQLite 135/735, DuckDB 87/615; also without timeout cells (12/12): SQLite 133/732, DuckDB 88/613,
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
-\subsection{Mutants and kill matrix (Steps 4--5)}
+\subsection{Mutants and Kill Matrix (Steps 4--5)}
 \label{sec:kills}
+Steps 4--5 provide requirement (c): the kill matrix that serves as ground truth.
 Mutants are generated with Mull~\cite{denisov2018mull} for the full population of every system.
-The three large systems use Mull's default operator set (\texttt{cxx\_default}) as in Ba et al.~\cite{ba2026mc}; in SQLite and DuckDB, 33 of 19,361 and 35 of 14,363 mutants are excluded because they hang the program, run out of memory or run for more than 6 hours, leaving 19,328 and 14,328. SIR and grep use the full operator set (\texttt{cxx\_all}), so comparisons across size tiers must take the two different operator sets into account.
-For a fixed operator set, Mull enumerates all first-order mutants, so the mutant population is finite and well defined.
-A mutant that no pair reaches cannot be killed, so only the reached mutants need to be actually run, and the rest are recorded as not killed; in SQLite, DuckDB, Z3 and grep, the numbers of reached mutants are 6,112, 4,053, 1,306 and 1,586, respectively.
-
-Each valid pair is run on each mutant; a (mutant, pair) cell is a \emph{kill} when the MR is violated, while crashes and timeouts are recorded separately.
-The default ground truth does not count cells with a crash or a timeout: when one side crashes or runs out of time, the two results differ even though the MR was never really checked; for crashes alone, 23\% (SQLite) and 35\% (DuckDB) of the killed mutants are killed only through these cells.
-The number of killed mutants therefore drops from 960 to 732 (SQLite) and from 940 to 613 (DuckDB). In Z3, the ground truth also does not count the SAE pairs, which are used only for the coverage and MC analyses as in Ba et al.~\cite{ba2026mc}: 29 of the 125 killed mutants of Z3 are killed only on SAE pairs, so Z3 has 96 left.
-On the large systems only 20--32\% of the mutants are reached by some pair (SIR: 92--100\%, grep: 53\%), so the mutation score is computed over the mutants that at least one valid pair in the pool can kill (Section~\ref{sec:metrics}).
+The three large systems use Mull's default operator set, \texttt{cxx\_default}, as in Ba et al.~\cite{ba2026mc}.
+We exclude 68 mutants of SQLite and DuckDB that hang the program, run out of memory or run for more than 6 hours.
+SIR and grep use the full operator set, \texttt{cxx\_all}, so comparisons across size tiers must take the two operator sets into account.
+Each valid pair is run on each mutant.
+A (mutant, pair) cell is a \emph{kill} when the MR is violated; crashes and timeouts are recorded separately.
+The default ground truth does not count cells with a crash or a timeout.
+When one side crashes or times out, the two results differ even though the MR was never really checked.
+In SQLite and DuckDB, 23\% and 35\% of the killed mutants are killed only through crash cells (225 of 960 and 325 of 940); a further 3 and 2 are killed only through timeout cells.
+Without crash and timeout cells, the killed mutants drop from 960 to 732 in SQLite and from 940 to 613 in DuckDB.
+In Z3, the ground truth also leaves out the kills of the SAE pairs, as in Ba et al.~\cite{ba2026mc}; these pairs still enter the measure scores.
+Of the 125 killed mutants of Z3, 29 are killed only on SAE pairs, so 96 remain.
+On the large systems, only 20--32\% of the mutants are reached by some pair, against 92--100\% in SIR and 53\% in grep.
+The mutation score is therefore computed over the mutants that at least one valid pair in the pool can kill (Section~\ref{sec:metrics}).
 
 \emph{Redundant mutants.} Many killed mutants are redundant: their kill set equals or contains the kill set of another mutant.
-Only 14--73\% of the killed mutants are minimal mutants~\cite{papadakis2016threats} (e.g.\ grep 53/368, tcas 36/49), so one fault may be counted several times and the ranking of the criteria may change.
+Only 14--73\% of the killed mutants are minimal mutants~\cite{papadakis2016threats}, for example 53 of 368 in grep and 36 of 49 in tcas.
+One fault may thus be counted several times, which may change the ranking of the criteria.
+RQ1 therefore re-checks the results with a ground truth of minimal mutants only (Section~\ref{sec:metrics}).
 % 14/12 (second review, item 11): seeded faults and real bugs from code/experiments/full_v1/results/SUMMARY.md section 1 (faults, faults detectable):
 %   SIR 41+23+32+9+10+7+10 = 132, detected 38+11+7+5+5+3+6 = 75; grep 1/0; SQLite (realbugs.json, status ok) 83/1.
-The packages of the seven SIR programs also include the 132 seeded faults shipped with SIR, 75 of which are detected by at least one valid pair (the grep package has one more seeded fault, which no pair detects); the SQLite package includes 83 real bugs, of which the valid pairs detect only one.
+The seven SIR packages also include the 132 seeded faults shipped with SIR, and at least one valid pair detects 75 of them.
+The grep package has one more seeded fault, which no pair detects.
+The SQLite package includes 83 real bugs, of which the valid pairs detect only one.

@@ -5,16 +5,21 @@
 \subsection{Giao thức lấy mẫu có kiểm soát kích thước}
 \label{sec:sampling}
 \textbf{Kích thước.}
-Mọi bộ test có đúng $k$ cặp, $k \in \{25, 50, 100\}$ ($k=100$ cho kết quả chính); mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
-Chỉ cặp hợp lệ (hai bên chạy xong, không lỗi hạ tầng) được lấy.
-Cố định $k$ là cần thiết: khi $k$ thay đổi, riêng kích thước bộ test đã đạt $\tau_b = 0{,}67$ với mutation score (trung bình qua các gói), và $\tau_b$ của \covline{} giảm từ $0{,}43$ xuống $0{,}11$ khi kiểm soát kích thước bằng partial Kendall, đúng hiện tượng đã được chỉ ra trong \xoa{\mbox{\cite{inozemtseva2014coverage,chen2020revisiting}}}\them{\cite{inozemtseva2014coverage,papadakis2018mutation}}.
-\them{Chen và cộng sự~\cite{chen2020revisiting} không coi kích thước bộ test là biến gây nhiễu và phê phán cách lấy mẫu ngẫu nhiên theo kích thước cố định; chúng tôi vẫn cố định $k$ vì chỉ so các cách đo với nhau ở cùng số cặp test, không suy ra quan hệ nhân quả.}
+Mọi bộ test có đúng $k$ cặp, với $k \in \{25, 50, 100\}$; kết quả chính dùng $k=100$.
+Mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
+Chỉ cặp hợp lệ (Mục~\ref{sec:mrs}) được lấy.
+Ở Z3, cặp SAE vẫn được lấy và tính vào $k$, nhưng kill của chúng không tính vào MS (Mục~\ref{sec:kills}).
 
 \textbf{Số MR.}
-Với gói $s$ có $M_s$ MR ($M_s = 6$ cho SQLite, DuckDB và grep; $M_s = 3$ cho 8 gói còn lại), chúng tôi xét $m = 1, \ldots, M_s$.
-Mỗi bộ test cho mức $m$ được ghép từ một tổ hợp $m$ MR, lần lượt xoay vòng qua cả $\binom{M_s}{m}$ tổ hợp; mỗi MR góp $\lfloor k/m \rfloor$ cặp, phần dư chia cho các MR chọn ngẫu nhiên trong tổ hợp.
-$m = 1$ ứng với bộ test trong một MR (\emph{Within-MR}), $m = M_s$ là bộ test trộn đủ MR (\emph{Cross-MR}); tách theo $m$ tránh việc gộp mọi MR che khuất xu hướng trong từng MR (nghịch lý Simpson).
+Gói $s$ có $M_s$ MR: $M_s = 6$ cho SQLite, DuckDB và grep, và $M_s = 3$ cho 8 gói còn lại.
+Chúng tôi xét $m = 1, \ldots, M_s$.
+Mỗi bộ test ở mức $m$ được ghép từ một tổ hợp $m$ MR, xoay vòng qua cả $\binom{M_s}{m}$ tổ hợp.
+Mỗi MR góp $\lfloor k/m \rfloor$ cặp, phần dư chia cho các MR chọn ngẫu nhiên trong tổ hợp.
+Với $m = 1$, bộ test lấy từ một MR; với $m = M_s$, bộ test trộn đủ MR.
+Tách theo $m$ tránh việc gộp mọi MR che khuất xu hướng trong từng MR, tức nghịch lý Simpson.
 Tổng cộng có 37.800 bộ test cho 11 gói.
-Để so sánh theo $m$ (Mục~\ref{sec:rq2}), mỗi tổ hợp $m < M_s$ MR có thêm 50 bộ test $k = 100$ cho mỗi seed (35.100 bộ test), và $\tau_b$ được tính riêng trong từng tổ hợp.
+Để so sánh theo $m$ (Mục~\ref{sec:rq2}), mỗi tổ hợp $m < M_s$ MR có thêm 50 bộ test $k = 100$ cho mỗi seed, tổng cộng 35.100.
+Khi đó, $\tau_b$ được tính riêng trong từng tổ hợp.
+Phân tích kích thước ở RQ2 gộp các bộ test của cả ba kích thước tại $m = M_s$, chỉ từ seed 42.
 % Quy ước thích nghi: MTcoverage (bản suite, MTcov_suite) = trung bình nhân trên các MR có mặt trong bộ test, nên xác định cả khi m = 1;
 % bản gốc MTcov chỉ có giá trị khi m = M_s. Đa dạng text: TD_* chỉ tính được trên gói có input dạng văn bản (xem "--" ở Bảng IV).

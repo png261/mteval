@@ -21,21 +21,28 @@
 %   the old runner), print_tokens2 153/157 (4 mutants that crash on every pair hang when re-run). pairs, clean, coverage arrays and
 %   kills/crashes/timedout of the 7 current SIR packages have the same content as the rebuilt version (mteval_release/out_schema_v1); the new packages only add
 %   line_count, branch_count and the aborted_after_timeouts field.
-\subsection{Checking and packaging (Step 6)}
+% 17/12 (PAPER_TODO_v1 item 5): criteria (1)-(4) moved to Table tab:checks (tables/table-checks.tex); file names (pairs.json, mr_spec.json, clean.json, elements.npz, mutants_all.json, subject_meta.json: deviations, limitations) and the sentence "Adding a system amounts to packaging its data in this format and running the check" removed from the body; see code/docs/PACKAGE_SCHEMA_v1.md.
+\subsection{Checking and Packaging (Step 6)}
 \label{sec:quality}
-Each package is checked automatically: every file matches \texttt{MANIFEST.sha256}, every kill cell lies on a valid pair, and in the SIR packages the original program is not killed; all 11 packages pass.
-The check also reports \emph{warnings}, i.e.\ properties of the data that bias the results if ignored: kills only through crash cells in the DBMSs, a low ratio of reached mutants, and pairs whose two sides have the same coverage in tcas.
+Every package is checked automatically.
+The automatic checks confirm that every file matches \texttt{MANIFEST.sha256}, that every kill cell lies on a valid pair and, in the SIR packages, that the original program is not killed.
+All 11 packages pass.
+The check also reports \emph{warnings}: properties of the data that bias the results if ignored.
+They are kills only through crash cells in the DBMSs, a low share of reached mutants, and pairs in tcas whose two sides have the same coverage.
 This check only confirms consistency; it does not certify that the data were generated correctly.
-The SQLite kills were run with a fork-server (the common prefix of the two sides runs once, then the process is forked for each side), so every kill cell was re-run with plain Mull, and 18,180 of 387,407 cells that could not be reproduced were removed.
+The SQLite kill cells were first run with a fork-server to save time, then re-run with plain Mull.
+Of the 387,407 re-run cells, 18,180 (5\%) could not be reproduced and were removed.
 
-Because there is not yet a standard set of criteria for data used to evaluate adequacy criteria in MT, the packages are additionally validated against four criteria with thresholds that we set, based on the practice of fault datasets such as Defects4J~\cite{just2014defects4j}.
-(1)~\emph{Kill labels are correct}: the test-running scripts of the three large systems give exactly the results expected by the artifact of Ba et al.\ (66/66 cases in each DBMS, 33/33 in Z3), the SIR builds reproduce the fault matrix published by SIR (99.85--100\%), no kill cell lies on an invalid pair or on a pair that does not execute the mutant's line, the original program is not killed, the valid pairs detect 75 of the 132 seeded faults of SIR, and re-running 200 random cells per package gives the same result in at least 195 cells (threshold 190; 2,185/2,200 in total).
-(2)~\emph{The ground truth distinguishes test suites}, with the thresholds being the full mutant population or at least 1,000 mutants, at least 30 killed mutants, no test suite with an MS of 0 or 100\%, and at least 3 distinct MS values among the 10 test suites of each MR: all 11 packages pass, and the package with the fewest has 42 killed mutants.
-(3)~\emph{Agreement with the original papers}, with the thresholds being a deviation of at most 15\% in line coverage, at most 50\% in MC and an MS within a factor of 2 of the published numbers, or a deviation with a clear cause: the numbers of source tests of the seven SIR programs match Xie et al.~\cite{xie2013slice}; the mean line coverage per MR of the three large systems deviates by about 2--4 percentage points from Table~4 of Ba et al.~\cite{ba2026mc}; Z3 exceeds the thresholds for MC and MS, because the test-pair pool of Ba et al.\ is not published and the two sides of a pair make Z3 run different engines; the MS of NoREC (0.6\%) is about 2.5 times lower than the lowest value of Ba et al.\ (1.6\%), and the cause is not yet known.
-(4)~\emph{Reproducible}, with the threshold being that the package has all files required by the schema, passes the check and can be recomputed on another machine: all 11 packages were re-checked from copies whose MD5 matches Zenodo, every file matches \texttt{MANIFEST.sha256}, the reference metrics (coverage, MC, MS of each test suite) recomputed from the data match exactly, and the script shipped with the package downloads all inputs of SIR and grep; the coverage rebuilt on another server is identical for every pair of SIR and grep, and differs by at most 9 lines on the checked test suites of the large systems; the seven SIR packages rebuilt from source on another server are byte-identical in pairs and coverage (schedule2 after fixing one constant in the pair-generation script), the kills match in 97.75--100\% of the cells, except that print\_tokens and print\_tokens2 match in 135/158 and 153/157 mutants.
+There is not yet a standard set of criteria for data used to evaluate MT adequacy criteria.
+We therefore validate the packages against four criteria in Table~\ref{tab:checks}, with thresholds we set following fault datasets such as Defects4J~\cite{just2014defects4j}.
+We report three misses of the agreement criterion.
+Z3 exceeds the thresholds for MC and MS, because the pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines.
+The MS of the NoREC pairs is 0.6\% on both SQLite and DuckDB, below the lowest value of Ba et al., 1.6\%; the cause is not yet known.
+\input{tables/table-checks}
 
-Each package contains the pairs with their MR labels (\texttt{pairs.json}, \texttt{mr\_spec.json}), the validity of each pair (\texttt{clean.json}), per-side coverage (\texttt{elements.npz}), per-mutant results (\texttt{mutants\_all.json}) and metadata on provenance and tools (\texttt{subject\_meta.json}); the source code of SIR and grep is downloaded by a script shipped with the package and checked against SHA-256, because the packages do not redistribute the original code.
-A full description of every field is given in the schema document and the datasheet in the source repository.
-Differences from published numbers and known limitations are recorded in the two fields \texttt{deviations} and \texttt{limitations} of \texttt{subject\_meta.json}.
-Adding a system amounts to packaging its data in this format and running the check above.
-The source code is licensed under Apache-2.0; the data are released on Zenodo~\cite{mteval2026dataset} under CC-BY-4.0, with one DOI per version.
+Each package contains the pairs with their MR labels, the validity of each pair, per-side coverage and per-mutant results.
+It also holds metadata on provenance, tools, deviations from published numbers and known limitations.
+The schema document and the datasheet in the source repository describe every field.
+The packages do not redistribute the source code of SIR and grep; a shipped script downloads it and checks its SHA-256.
+The \mteval{} framework code is licensed under Apache-2.0.
+The data are released on Zenodo~\cite{mteval2026dataset} under CC-BY-4.0, with one DOI per version.

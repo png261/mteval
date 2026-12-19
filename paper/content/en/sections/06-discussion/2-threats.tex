@@ -1,32 +1,58 @@
 % 06-discussion / 2-threats
 % k, seeds, B: code/experiments/full_v1/common.py; mutant counts of Ba et al.: Section 4 of the original paper.
-% Conclusion validity: power/MDE and SE inflation from tables/tv2-numbers.tex (tv2_v5); package counts from Table IV;
+% Conclusion validity (18/12, PAPER_TODO_v3): systems needed (80% power, normal approximation) from paper_v3.py; reproduction of 7 systems: Section V (0-setup);
 %   decision-rule dates: Holm in code/docs/PROTOCOL.md (2026-11-28), RQ2/RQ3 thresholds added 2026-12-14 (results 2026-12-09).
 % The other paragraphs list only threats that do not depend on the results. Crash/reached figures: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
 % Cao 2013: the formulas in code/mteval/metrics/distance/_distances.py match Section II-B of the accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733); the Verification column of REGISTRY.md needs updating.
 \subsection{Threats to Validity}
+\label{sec:threats}
 
 \textit{Conclusion validity.}
-With \tvNsubj{} systems the pooled comparisons have low statistical power: for \texttt{MC\_line}, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
-The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of \texttt{MC\_line} at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
-The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the independent analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
-A pooled value in Table~\ref{tab:rq1} uses only the packages where the measure is defined, so two pooled values may rest on different packages (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 packages, TSDm 6).
-Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:intro}).
+With 11 systems, the comparisons have low power.
+Given the observed spread across systems, about \vNeedMC{} systems would be needed for the CI of the mean MC advantage, \vDMC{}, to exclude 0 with 80\% power.
+The ``inconclusive'' verdict of RQ1 is thus mainly due to too few systems, not too few test suites.
+Each mean uses only the systems where the measure is defined: 8 for k-MR with $q = 3$, 6 for TSDm and 1 for TD.
+So the measures are not compared on the same systems.
+Seven of the 11 systems are SIR programs whose MRs come from one paper~\cite{xie2013slice}.
+They weigh heavily in the unweighted mean and may not be independent.
+The design of the main analysis was fixed after preliminary results were available.
+This design covers the baseline, the five measures, the thresholds of the RQ1 and RQ2 decision rules, and the RQ3 test, which is post hoc.
+To limit bias, the measures and baseline follow the original papers or work against the new measures (Section~\ref{sec:metrics}), and we report all variants (Table~\ref{tab:rq1}).
+The reproduction status differs by system (Table~\ref{tab:checks}).
+On the checked test suites, reference metrics were recomputed and coverage rebuilt.
+Kills were rebuilt from source for five SIR programs and re-run with plain Mull for SQLite, which removed 5\% of cells.
+The other five systems were only spot-checked.
+The analysis of random MR shares uses a separate implementation without \covbranch.
 
 \textit{Internal validity.}
-The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
-The measures are re-implemented from the original papers and may therefore deviate; each measure is tested with the examples of the original paper when available, and the six distances of Cao et al. (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) have been checked against the definitions in the accepted manuscript of the original paper.
-The Docker images of the three large systems are not published, so rebuilding their packages from scratch requires rebuilding the images from the Dockerfiles of the original artifact; the published data can still be checked and recomputed with the framework.
+The results may depend on the test suite size $k$ and the sampling seed.
+We use three values of $k$ (25, 50, 100) and three seeds (one seed for the size analysis of RQ2), and take the system as the unit of inference, so the CIs reflect differences between systems.
+The measures are re-implemented from the original papers and may deviate from them; we check each one against the original paper or code (Section~\ref{sec:metrics}).
+For TD, we reproduce only two of the six components, and the original paper uses TD to order MRs, not to measure test suite adequacy.
+BCMD, the other distances and TD were defined per MR or pair, so our verdicts on them concern our mean-over-pairs aggregation.
+The Docker images of the three large systems are not published and must be rebuilt from the Dockerfiles of the original artifact.
+The large systems use the default operator set of Mull, and the other systems the full set (Section~\ref{sec:kills}).
+In RQ3, this difference coincides with the size tier.
 
 \textit{Construct validity.}
-We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
-The SIR packages also contain seeded-fault versions and the SQLite package contains real bugs (Section~\ref{sec:kills}); we do not use them as ground truth because they exist only for the small SIR programs and one large system, so our conclusions concern mutants and do not extend to real faults.
-On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
-In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
+We use mutants in place of real faults.
+Mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}.
+However, the strength of the relation varies by operator~\cite{gay2023operators}, and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
+Seeded faults (SIR) and real bugs (SQLite) exist only for some systems, so we do not use them as ground truth (Section~\ref{sec:kills}).
+Our conclusions therefore concern mutants, not real faults.
+Agreement with Ba et al.\ is missed for the MC and MS of Z3 and for the MS of the NoREC pairs on SQLite and DuckDB (Section~\ref{sec:quality}).
+The ground truth of Z3 and of the NoREC pairs may therefore differ from that of the original paper.
+On the DBMSs, a substantial share of the mutants are killed only through runs with a crash, and most mutants are not reached by any pair (Section~\ref{sec:kills}).
+The ground truth therefore drops crash cells, which changes which mutants count as killed.
+Of the killed mutants, 23\% on SQLite and 35\% on DuckDB are killed only through such cells.
+The ground truth also counts only mutants that at least one valid pair can kill (Section~\ref{sec:metrics}).
 
 \textit{External validity.}
-The benchmark contains only C/C++ programs; the medium tier contains only grep, the large tier only three systems, and there is no compiler yet (Table~\ref{tab:subjects}).
-CVC4, the fourth large system of Ba et al.~\cite{ba2026mc}, is not included because running all of its 21,181 mutants takes about 2,800 hours on a single process.
-The number of mutants Mull generates in our build differs slightly from the numbers reported by Ba et al. (SQLite 19,361 versus 19,360, CVC4 21,181 versus 21,068; DuckDB and Z3 match exactly), and we have not yet identified the cause.
+The benchmark contains only C/C++ programs.
+The medium tier contains only grep, the large tier only three systems, and there is no compiler yet (Table~\ref{tab:subjects}).
+TVM of Ba et al.\ is not packaged in v1.
+CVC4, the fourth large system of Ba et al.~\cite{ba2026mc}, is excluded because its 21,181 mutants need about 2,800 single-process hours.
+Our Mull build yields slightly different mutant counts from Ba et al., for a cause not yet identified.
+Before the exclusions of Section~\ref{sec:kills}, SQLite has 19,361 mutants versus 19,360; DuckDB and Z3 match.
 The DBMS MRs are taken from SQLancer, so the conclusions may not apply to other MR families.

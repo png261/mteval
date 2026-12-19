@@ -1,9 +1,14 @@
 % 04-framework / 1-baselines
-% Người phụ trách: Nhóm 2 (TV1 Đức)
-% Code: C_random = mteval/metrics/baselines/c_random.py (seeded_uniform: sha256(seed + chỉ số cặp) -> U(0,1));
-%       C_line, C_branch = mteval/metrics/coverage/.
+% Người phụ trách: Nhóm 2 (TV1 Đức); 18/12 (PAPER_TODO_v3): baseline chính là C_branch (mạnh hơn C_line; C_line không đổi trên tcas).
+% Code: C_random = mteval/metrics/baselines/c_random.py; C_line, C_branch = mteval/metrics/coverage/.
 \subsection{Baseline}
 \label{sec:baselines}
-Để biết một cách đo có thật sự mang thông tin về khả năng phát hiện lỗi hay không, mọi kết quả được so với hai mốc.
-\textit{Ngẫu nhiên:} mỗi bộ test nhận một điểm đều trên $[0,1]$, sinh tất định từ seed và tập chỉ số cặp của bộ test; điểm này không phụ thuộc nội dung bộ test nên $\tau_b \approx 0$, là mức sàn.
-\textit{Độ phủ truyền thống:} \covline{} và \covbranch{}, tức hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test, tính trên cùng các bộ test theo cùng giao thức (Mục~\ref{sec:sampling}); một cách đo dành riêng cho MT chỉ đáng dùng khi vượt được mốc này.
+Mọi cách đo được so với độ phủ truyền thống, tức hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test.
+Cả hai được tính trên cùng các bộ test, theo cùng giao thức (Mục~\ref{sec:sampling}).
+Baseline chính là \covbranch.
+Nó mạnh hơn \covline{} và xác định trên mọi hệ thống, còn \covline{} không đổi trên tcas.
+Kết quả so với \covline{} được báo cáo kèm.
+Một cách đo dành riêng cho MT chỉ đáng dùng khi vượt được mốc này.
+Một điểm ngẫu nhiên, \emph{Random}, cho mức sàn $\tau_b \approx 0$.
+Điểm này phân phối đều trên $[0,1]$ và sinh tất định từ seed và tập chỉ số cặp của bộ test.
+Nó chỉ dùng để kiểm tra pipeline, không dùng để so sánh.

@@ -10,8 +10,8 @@
     \node[box=green, below=of data] (samp) {\faRandom\ \textbf{Lấy mẫu có kiểm soát}: $N = 100$ bộ test, mỗi bộ đúng $k$ cặp lấy từ $m$ MR, lặp với 3 seed};
     \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\faRuler\ \textbf{Điểm của cách đo} $X(T)$\\(chỉ dùng độ phủ hoặc input)};
     \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\faBug\ \textbf{Đáp án} $\mathrm{MS}(T)$\\(mutation score từ kill matrix)};
-    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Trong từng hệ thống}: Kendall $\tau_b(X, \mathrm{MS})$ trên các bộ test; $\Delta\tau$ so với \covline{} (bootstrap, Holm)};
-    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Gộp qua 11 hệ thống}: random effects, CI 95\%, $I^2$};
+    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Trong từng hệ thống}: Kendall $\tau_b(X, \mathrm{MS})$ trên các bộ test; $\Delta\tau$ so với \covbranch{}};
+    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Qua 11 hệ thống}: $\Delta\tau$ trung bình, CI 95\%, Holm trên các cách đo có ở $\ge 3$ hệ thống};
     \draw[arr] (data) -- (samp);
     \draw[arr] (samp.south -| score) -- (score);
     \draw[arr] (samp.south -| ms) -- (ms);
