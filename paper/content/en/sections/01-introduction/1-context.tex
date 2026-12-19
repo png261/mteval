@@ -7,7 +7,7 @@ As MT becomes widely used, a natural question arises: how can we measure the \em
 Both traditional measures have limitations when applied to MT.
 Code coverage is only weakly to moderately correlated with fault detection when test suite size is controlled~\cite{inozemtseva2014coverage}.
 MT adds a problem of its own: when both sides of a pair execute the same code in the same way, the two executions do not differ there, so the MR is less likely to expose a fault in that code, yet coverage still counts it as covered~\cite{ba2026mc}.
-Mutation score is closer to fault detection but very expensive: Metamorphic Coverage (MC) takes 359 times less time than mutation testing on the same systems~\cite{ba2026mc}.
+Mutation score is closer to fault detection but very expensive: Metamorphic Coverage (MC) is up to 359 times faster than mutation testing on the same systems~\cite{ba2026mc}.
 Many MT-specific criteria have therefore been proposed, based on the difference between the two executions of a test pair~\cite{cao2013correlation,ba2026mc}, on per-MR coverage~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy}, or on input diversity~\cite{giramata2025fairness,feldt2016diameter}.
 This problem suggests that criteria counting only the code where the two executions differ (\emph{differential measures}), such as MC, should beat coverage.
 However, no independent evaluation has checked this intuition, and it remains unclear which criterion actually predicts fault detection, especially on large systems.

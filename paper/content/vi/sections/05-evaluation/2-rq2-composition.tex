@@ -7,7 +7,7 @@
 % Kiểm tra chéo: cùng phân tích trên bộ test của lần chạy chính cho trung vị gần như trùng (Spearman 0,925 trên 994 ô).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Có. Gộp các tổ hợp MR khi tính tương quan làm $\tau_b$ tăng 2,5--6,5 lần, vượt xa ngưỡng 0{,}1 (ở $m = 1$, MC$_{line}$ 0{,}35 so với 0{,}14 và BFHD 0{,}59 so với 0{,}09); không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$. Phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng ít hơn (\vUniform{} lên \vDirichlet), dưới ngưỡng, nhưng đủ để CI của nó chuyển sang không chứa 0. Khi tính trong từng tổ hợp MR, số MR trong bộ test thay đổi $\tau_b$ ít.}
+\rqanswer{2}{Đáng kể. Gộp các tổ hợp MR khi tính tương quan làm $\tau_b$ tăng 2,5--6,5 lần, vượt xa ngưỡng 0{,}1 (ở $m = 1$, MC$_{line}$ 0{,}35 so với 0{,}14 và BFHD 0{,}59 so với 0{,}09); không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$. Phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng ít hơn (\vUniform{} lên \vDirichlet), dưới ngưỡng, nhưng đủ để CI của nó chuyển sang không chứa 0. Khi tính trong từng tổ hợp MR, số MR trong bộ test thay đổi $\tau_b$ ít.}
 Với mỗi hệ thống và mỗi $m < M_s$, mỗi tổ hợp $m$ MR có riêng 50 bộ test $k = 100$ cho mỗi seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 tổ hợp; 8 hệ thống còn lại: 3, 3); $m = M_s$ chỉ có một tổ hợp và dùng lại 300 bộ test của Bảng~\ref{tab:rq1}.
 $\tau_b$ được tính trên từng tổ hợp (3 seed gộp, 150 bộ test), rồi lấy trung vị và khoảng tứ phân vị qua các tổ hợp (Hình~\ref{fig:rq2}).
 

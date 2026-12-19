@@ -11,17 +11,17 @@
 Bảng~\ref{tab:rq1-primary} cho kết quả chính.
 Ba cách đo có kết luận rõ.
 Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống; tiêu chí k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
-Cận trên CI của chúng (\vHiBCMD{} và \vHiKMR) là lợi ích lớn nhất mà dữ liệu còn cho phép, nhỏ hơn mức có ý nghĩa thực tế.
+Cận trên CI của chúng (\vHiBCMD{} và \vHiKMR) là lợi ích lớn nhất mà dữ liệu còn cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
 TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống (\vDTSD{} [\vLoTSD; \vHiTSD]), dù sau Holm chưa có ý nghĩa ($p_{\mathrm{Holm}} = \vPHTSD$).
 TD~\cite{giramata2025fairness} chỉ tính được trên replace, hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên không kiểm định được qua các hệ thống.
 
 MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình \vDMC{} với CI [\vLoMC; \vHiMC], dương ở \vPosMC/\vNMC{} hệ thống.
-CI rộng vì kết quả rất khác nhau giữa các hệ thống: MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21), nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống còn lại trừ tot\_info, nơi MC kém hơn nhiều ($-0{,}28$; Bảng~\ref{tab:rq3-identical}).
+CI rộng vì kết quả rất khác nhau giữa các hệ thống: MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21), nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác, và kém hơn nhiều trên tot\_info ($-0{,}28$; Bảng~\ref{tab:rq3-identical}).
 Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB (0{,}39 so với 0{,}18) nhưng bằng trên SQLite (0{,}12 so với 0{,}12).
 So với \covline, baseline yếu hơn, lợi thế trung bình của MC lớn hơn (\vDMCLine{} [\vLoMCLine; \vHiMCLine]) nhưng vẫn chưa kết luận được.
 
-Các kết luận trên bền với lựa chọn đáp án, kích thước bộ test và biến thể (Bảng~\ref{tab:rq1}).
-Với MS$_{crash}$ kết quả gần như không đổi; với MS$_{min}$ và với $k = 25$, ước lượng của MC giảm về khoảng 0 ($-0{,}01$ và $-0{,}03$), nên lợi thế của MC không bền theo đáp án và kích thước.
+Các nhãn trên không đổi khi thay đáp án, kích thước bộ test hay biến thể (Bảng~\ref{tab:rq1}).
+Với MS$_{crash}$ kết quả gần như không đổi; với MS$_{min}$ và với $k = 25$, ước lượng của MC còn giảm về khoảng 0 ($-0{,}01$ và $-0{,}03$), càng cho thấy lợi thế của MC không ổn định.
 Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$; các khoảng cách khác của Cao (SCMD, SFHD, BFHD) từ $-0{,}05$ đến $-0{,}01$; k-MR với $k = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn.
 MTcoverage, cách đo do chúng tôi định nghĩa phỏng theo~\cite{liu2024mtcoverage} vì chưa đối chiếu được định nghĩa gốc, dương ở 9/11 hệ thống nhưng chỉ hơn \covbranch{} +0{,}03 [$-0{,}01$; +0{,}08].
 \input{tables/table4-rq1}

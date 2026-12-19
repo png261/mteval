@@ -6,7 +6,7 @@
 \label{sec:rq3}
 \rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
 \input{tables/table6-rq3-identical}
-Trực giác ở Mục~\ref{sec:intro} cho một dự đoán cụ thể: nếu MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau, thì MC chỉ hơn độ phủ khi hai bên của cặp thực sự chạy khác nhau.
+Trực giác ở Mục~\ref{sec:intro} cho một dự đoán cụ thể: nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, thì MC chỉ hơn độ phủ khi hai bên của cặp thực sự chạy khác nhau.
 Tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên nếu nó dự báo được lợi thế của MC thì người dùng có thể kiểm tra trước trên hệ thống của mình.
 Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu kiểm.
 
@@ -17,5 +17,5 @@ Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0
 
 Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
 Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung có CI trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
-Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite và schedule cũng vậy mà MC không giúp.
+Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite, schedule và schedule2 cũng vậy mà MC không giúp.
 Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR (cả ba hệ thống lớn đều có 0\%), nên không tách được ảnh hưởng của chúng.

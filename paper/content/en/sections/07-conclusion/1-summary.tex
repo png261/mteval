@@ -1,6 +1,6 @@
 % 07-conclusion / 1-summary. English version of ../vi; 18/12 (PAPER_TODO_v3). No information beyond the previous sections.
 To fill the gap of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, a pair-level benchmark of 11 C/C++ systems and a framework that compares criteria with the same ground truth and the same test suite size.
-The paper tests the intuition that differential measures should beat coverage because an MR validates only the code where the two executions differ.
+The paper tests the intuition that differential measures should beat coverage because an MR mostly exposes faults in the code where the two executions differ.
 We found no MT-specific criterion that is reliably better than branch coverage, so branch coverage remains a sensible default; BCMD, k-MR and TSDm are not better, and the advantage of MC is inconclusive.
 MC helps a lot on some systems; the characteristic that may explain this, the two sides of a pair often executing differently, can be measured without mutants and is a hypothesis worth testing.
 Most importantly, evaluating a criterion without fixing the test suite size, or without separating MR combinations inflates the results, and not fixing the MR shares shifts them, which may explain why the original papers report stronger results.

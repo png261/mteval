@@ -6,7 +6,7 @@
 % Cross-check: the same analysis on the test suites of the main run gives almost identical medians (Spearman 0.925 over 994 cells).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Yes. Pooling MR combinations when computing the correlation inflates $\tau_b$ 2.5--6.5 times, well above the 0.1 threshold (at $m = 1$, MC$_{line}$ 0.35 versus 0.14 and BFHD 0.59 versus 0.09); without fixing size, size alone reaches $\tau_b = 0.67$. Allocating pairs to MRs at random raises the advantage of MC less (from \vUniform{} to \vDirichlet), below the threshold, but enough to move its CI away from 0. Within each MR combination, the number of MRs changes $\tau_b$ little.}
+\rqanswer{2}{Considerably. Pooling MR combinations when computing the correlation inflates $\tau_b$ 2.5--6.5 times, well above the 0.1 threshold (at $m = 1$, MC$_{line}$ 0.35 versus 0.14 and BFHD 0.59 versus 0.09); without fixing size, size alone reaches $\tau_b = 0.67$. Allocating pairs to MRs at random raises the advantage of MC less (from \vUniform{} to \vDirichlet), below the threshold, but enough to move its CI away from 0. Within each MR combination, the number of MRs changes $\tau_b$ little.}
 For each system and each $m < M_s$, every combination of $m$ MRs has its own 50 test suites of size $k = 100$ per seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 combinations; the other 8 systems: 3, 3); $m = M_s$ has a single combination and reuses the 300 test suites of Table~\ref{tab:rq1}.
 $\tau_b$ is computed on each combination (3 seeds pooled, 150 test suites), and then the median and interquartile range are taken over the combinations (Fig.~\ref{fig:rq2}).
 

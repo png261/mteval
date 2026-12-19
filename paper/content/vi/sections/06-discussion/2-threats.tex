@@ -16,7 +16,7 @@ Thiết kế của phân tích chính (baseline, năm cách đo, nhãn của RQ1
 Kết quả của bảy hệ thống SIR đã được tái hiện từ gói dữ liệu công bố đến bốn chữ số; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập.
 
 \textit{Tính hợp lệ nội tại.}
-Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).
+Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026), và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
 Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
 Ảnh Docker của ba hệ lớn chưa được công bố, nên dựng lại gói của chúng từ đầu cần dựng lại ảnh từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn kiểm tra và tính lại được bằng framework.
 
