@@ -33,7 +33,7 @@ The unit of analysis is the system.
 For each measure, we average $\Delta\tau$ over the systems where the measure is defined, with a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
 This suits our data because the differences between systems are much larger than the error within a system ($I^2$, the share of the variance due to differences between systems, is 75--88\% for the differential measures): more test suites per system barely narrow the CI; only more systems do.
 The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} over the measures defined on at least three systems; a measure defined on fewer systems (here TD) is reported but not tested, so four tests enter the correction.
-The pooled $\tau_b$ of each measure (Section~\ref{sec:rq1}) pools $\tau_b$ with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta} and is descriptive only.
+Where $\tau_b$ is pooled across systems (the Pooled columns of the per-system table in Section~\ref{sec:rq1}), we use DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only.
 
 \textbf{Implementation and cost.}
 The computation cost is measured on 20 test suites with $k = 100$ per package: the set-based measures (coverage, MC, mc\_hit, k-MR) typically need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
