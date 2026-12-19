@@ -1,12 +1,11 @@
 % 05-evaluation / 0-setup — thiết lập thực nghiệm
-% Người phụ trách: Nhóm 2 (TV1 Đức)
-% Script: code/experiments/full_v1/run_full.sh (chấm điểm), run_overnight.sh (Hình 2, chi phí), results/SUMMARY.md, results_combo/OVERNIGHT_SUMMARY.md (11 gói)
-% Dữ liệu: gói Zenodo 10.5281/zenodo.24424157 tải ngày 08/12/2026 (MANIFEST.sha256 đã kiểm). 16 CPU, Python 3.12.
-Chúng tôi chạy hai mốc so sánh (Mục~\ref{sec:baselines}) và các cách đo thuộc 5 nhóm (Bảng~\ref{tab:criteria}) trên cả 11 hệ thống của \mteval{} (Bảng~\ref{tab:subjects}).
-Bộ test có kích thước cố định $k$ và được ghép từ $m = 1, \ldots, M_s$ MR theo Mục~\ref{sec:sampling}, với 3 seed.
-Mỗi cách đo được chấm bằng Kendall $\tau_b$ với MS và $\Delta\tau$ so với \covline{} (CI 95\%, Holm), rồi gộp qua các hệ thống bằng random effects (Mục~\ref{sec:metrics}).
-Bảng~\ref{tab:rq1} cho kết quả ở cấu hình tất cả MR; Hình~\ref{fig:rq2} cho kết quả theo hệ thống và số MR.
-Một phân tích thứ hai, cài đặt độc lập, kiểm tra chéo kết quả RQ1 và cung cấp các phép kiểm cho RQ3; nó được mô tả ở cuối Mục~\ref{sec:rq1}.
-Ngoài bảy cách đo đã công bố, Bảng~\ref{tab:rq1} báo cáo riêng MTcoverage, cách đo do chúng tôi định nghĩa phỏng theo~\cite{liu2024mtcoverage} vì chưa đối chiếu được định nghĩa gốc.
-Các Mục~\ref{sec:rq1}, \ref{sec:rq2} và \ref{sec:rq3} lần lượt trả lời RQ1, RQ2 và RQ3.
-Script và kết quả của mọi thực nghiệm, gồm cả phân tích kiểm tra chéo, có trong kho mã nguồn (Mục~\ref{sec:conclusion}).
+% Người phụ trách: Nhóm 2 (TV1 Đức); 18/12 (PAPER_TODO_v3): một phân tích chính.
+% Script: code/experiments/full_v1/ (make_suites.py, score_metrics.py, meta_eval.py: tau_b từng hệ thống; paper_v3.py: suy luận, Bảng tab:rq1-primary, tab:rq3-identical).
+% Kiểm tra lại dữ liệu ngày 18/12: chạy lại từ gói Zenodo v1 trên 7 hệ thống (tcas, tot_info, replace, schedule, schedule2, print_tokens, print_tokens2) cho đúng
+%   tau_b đã commit đến 4 chữ số với mọi cách đo kiểm tra; 4 hệ thống lớn chưa chạy lại.
+Chúng tôi chấm độ phủ truyền thống và các cách đo ở Bảng~\ref{tab:criteria} trên cả 11 hệ thống của \mteval{} (Bảng~\ref{tab:subjects}).
+Bộ test có kích thước cố định $k$ và được ghép từ $m = 1, \ldots, M_s$ MR theo Mục~\ref{sec:sampling}, với 3 seed; kết quả chính dùng $k = 100$ và bộ test gồm tất cả MR ($m = M_s$, 300 bộ test mỗi hệ thống).
+Với mỗi hệ thống, mỗi cách đo được chấm bằng Kendall $\tau_b$ với MS, rồi $\Delta\tau$ so với \covbranch{} được lấy trung bình qua các hệ thống (Mục~\ref{sec:metrics}).
+Bảng~\ref{tab:rq1-primary} là kết quả chính của RQ1; Bảng~\ref{tab:rq1} cho $\tau_b$ của mọi cách đo và biến thể trên từng hệ thống.
+Để kiểm tra dữ liệu, chúng tôi chạy lại toàn bộ quy trình từ gói dữ liệu đã công bố trên bảy hệ thống không thuộc tầng lớn; $\tau_b$ thu được trùng với kết quả báo cáo đến bốn chữ số thập phân với mọi cách đo được kiểm tra.
+Các Mục~\ref{sec:rq1}, \ref{sec:rq2} và \ref{sec:rq3} lần lượt trả lời RQ1, RQ2 và RQ3; script và kết quả có trong kho mã nguồn (Mục~\ref{sec:conclusion}).

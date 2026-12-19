@@ -1,6 +1,6 @@
 % 06-discussion / 2-threats
 % Người phụ trách: Nguyễn Hữu Phương (k, seed, B: code/experiments/full_v1/common.py; số mutant của Ba: Mục 4 bài gốc)
-% Tính hợp lệ của kết luận: power/MDE và SE nhân đôi/ba từ tables/tv2-numbers.tex (tv2_v5); số gói từ Bảng IV;
+% Tính hợp lệ của kết luận (18/12, PAPER_TODO_v3): số hệ thống cần (power 80%, xấp xỉ chuẩn) từ paper_v3.py; tái hiện 7 hệ thống: Mục V (0-setup);
 %   ngày của quy tắc kết luận: Holm trong code/docs/PROTOCOL.md (2026-11-28), ngưỡng RQ2/RQ3 thêm ngày 2026-12-14 (kết quả 2026-12-09).
 % Các đoạn còn lại chỉ nêu các mối đe doạ không phụ thuộc kết quả. Số liệu crash/reached: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
 % Cao 2013: công thức trong code/mteval/metrics/distance/_distances.py khớp Mục II-B của bản accepted manuscript
@@ -9,15 +9,15 @@
 \label{sec:threats}
 
 \textit{Tính hợp lệ của kết luận.}
-Với \tvNsubj{} hệ thống, các phép so sánh gộp có power thống kê thấp: với MC$_{line}$, $\Delta\tau$ gộp nhỏ nhất phát hiện được với power 80\% ở bước Holm đầu tiên là \tvMClineXHdMde{}, lớn hơn ước lượng \tvMClineXHdD{} (power \tvMClineXHdPow{}), nên một kết quả không có ý nghĩa sau Holm không phân biệt được lợi thế nhỏ với không có lợi thế (Mục~\ref{sec:rq1}).
-Các bộ test của một cấu hình được lấy từ cùng một pool và dùng chung cặp, nên khoảng tin cậy bootstrap bị lạc quan; nhân đôi hoặc nhân ba sai số chuẩn thì CI gộp của MC$_{line}$ vẫn là [\tvSeInfTwoLo; \tvSeInfTwoHi] và [\tvSeInfThreeLo; \tvSeInfThreeHi].
-Phân tích chính gộp $\tau_b$ trên thang Fisher $z$, vốn chỉ là xấp xỉ cho Kendall $\tau$, bằng ước lượng DerSimonian--Laird, mà CI thường quá hẹp khi có ít nghiên cứu~\cite{inthout2014hksj}; phân tích kiểm tra chéo dùng CI Hartung--Knapp--Sidik--Jonkman và đi đến cùng kết luận cho RQ1.
-Một giá trị gộp trong Bảng~\ref{tab:rq1} chỉ dùng các hệ thống mà cách đo xác định được, nên hai giá trị gộp có thể dựa trên các tập hệ thống khác nhau (\covline{} không có tcas, k-MR$_{k=2}$ có 8 hệ thống, TSDm có 6 hệ thống).
-Cuối cùng, kết quả đến từ nhiều lựa chọn phân tích (hai phân tích, ba đáp án, ba giá trị $k$); chúng tôi báo cáo tất cả, nhưng chỉ hiệu chỉnh Holm được cố định trước khi chạy thực nghiệm (Mục~\ref{sec:metrics}).
+Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC (\vDMC) loại được 0 với power 80\%, nên ``chưa kết luận'' ở RQ1 là do thiếu hệ thống, không phải thiếu bộ test.
+Vì vậy chúng tôi báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
+Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống.
+Thiết kế của phân tích chính (baseline, năm cách đo, nhãn của RQ1, phép kiểm của RQ3) được chốt sau khi đã có kết quả sơ bộ, và phép kiểm của RQ3 là hậu kiểm; để hạn chế thiên lệch, các lựa chọn đều theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
+Kết quả của bảy hệ thống không thuộc tầng lớn đã được tái hiện từ gói dữ liệu công bố đến bốn chữ số; bốn hệ thống lớn chưa được chạy lại độc lập.
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).
-Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
+Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
 Ảnh Docker của ba hệ lớn chưa được công bố, nên dựng lại gói của chúng từ đầu cần dựng lại ảnh từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn kiểm tra và tính lại được bằng framework.
 
 \textit{Tính hợp lệ cấu trúc.}

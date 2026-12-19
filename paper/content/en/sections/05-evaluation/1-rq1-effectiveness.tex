@@ -1,41 +1,29 @@
-% 05-evaluation / 1-rq1-effectiveness — RQ1
-% Data: results/SUMMARY.md §5 (Table IV, partial τ), §8 (ground truth) — 11 packages;
-%       cross-check: tables/tv2-numbers.tex (TV2, Table V); data: code/experiments/tv2_v5/results (check: python experiments/tv2_v5/check_tables.py)
-% 17/12 (PAPER_TODO_v1 item 3): cross-check shortened; details removed from the body, kept here:
-%   Eight own measures: MC_perMR, MC_pairmean, C_pair, C_sub, C_diff_entropy (hand-picked constants 0.6 and 0.4), ED_*.
-%   Power: MDE of MC_line \tvMClineXHdMdeu (uncorrected) and \tvMClineXHdMde (first Holm step); MDE column \tvMdeXHdMin--\tvMdeXHdMax; power \tvMClineXHdPow. SE x2/x3: now in Section VI-B.
-%   Table IV vs Table V: MC_line +0.17 (V) and +0.08 (IV). Without tcas (\covline constant, tau set to \tvTcasCline) -> +0.15; even MR shares instead of Dirichlet -> +0.11;
-%   estimator of Table IV (difference of two pooled tau) -> +0.11. Dirichlet shares make tau_b partly measure MR differences, which favours MC
-%   (tau \tvDecGapMC vs \tvDecGapCl for \covline on the 10 common systems). The remaining ~0.03 (timeout cells, floor(k/m) split) was not separated.
-\subsection{RQ1: Effectiveness at a Fixed Test Suite Size}
+% 05-evaluation / 1-rq1-effectiveness. English version of ../vi; 18/12 (PAPER_TODO_v3): one main analysis (system as the unit, baseline C_branch, five original measures).
+% Numbers: tables/v3-numbers.tex, tables/table5-rq1-primary.tex (paper_v3.py -> results/meta_v3/); Table IV: results/meta/table4_rq1.csv, table4_pooled.csv.
+% Robustness (rq1_robustness.csv): MS_crash MC +0.05 [-0.07; +0.17]; MS_min MC -0.01 [-0.09; +0.07]; k = 25 MC -0.03 [-0.18; +0.12]; variants vs C_branch:
+%   MC_branch +0.05, mc_hit +0.06 [-0.05; +0.17], BFHD -0.01, SFHD -0.02, SCMD -0.05, k-MR k=1 -0.02 [-0.06; +0.02], TD_lev -0.12 (6 systems), MTcoverage +0.03 [-0.01; +0.08].
+\subsection{RQ1: Effectiveness at Fixed Test Suite Size}
 \label{sec:rq1}
-\rqanswer{1}{No measure is significantly better than \covline{} after Holm correction, in any system and in either analysis. The differential measures (mc\_hit, MC) have the highest pooled $\tau_b$ (0.15--0.16 versus 0.07 for \covline) and are the best candidates, but their advantage is small, every pooled $\tau_b$ at $k = 100$ is below 0.2, and the advantage of MC drops by about half when minimal mutants are the ground truth.}
-Table~\ref{tab:rq1} and Fig.~\ref{fig:pooled} show that the differential measures rank first when pooled across the 11 systems: mc\_hit reaches $\tau_b = 0.16$ [0.08; 0.24], MC$_{branch}$ and MC$_{line}$ 0.15, whereas \covbranch{} reaches 0.10, k-MR 0.08 (with $k = 1$; 0.02 with $k = 2$ on the 8 systems where it can be computed), \covline{} 0.07 and the random baseline $-0.02$.
-The results vary strongly across systems ($I^2 = 75$--$88\%$ for the differential measures): MC$_{line}$ reaches 0.43 on replace and 0.39 on DuckDB but $-0.10$ on tot\_info.
-On exactly the two DBMSs used by Ba et al.~\cite{ba2026mc}, MC$_{line}$ exceeds \covline{} on DuckDB (0.39 versus 0.18) but equals it on SQLite (0.12 versus 0.12), so the conclusion that MC correlates with fault-detection capability better than line coverage holds only in part when the test suite size is fixed.
+\rqanswer{1}{None of the five published measures is reliably better than \covbranch. BCMD and k-MR are better by at most \vHiBCMD{} and \vHiKMR{}, so they are not worth using instead of coverage; TSDm is worse (CI below 0, but not significant after Holm); TD can be computed on one system only. MC is inconclusive: \vDMC{} on average [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
+\input{tables/table5-rq1-primary}
+Table~\ref{tab:rq1-primary} gives the main result.
+Three measures have a clear verdict.
+The BCMD distance of Cao et al.~\cite{cao2013correlation} has a mean $\Delta\tau$ of \vDBCMD{} and is positive on only \vPosBCMD/\vNBCMD{} systems; the k-MR criterion of Fu et al.~\cite{fu2024adequacy} has \vDKMR{} and is positive on only \vPosKMR/\vNKMR{} systems.
+Their upper CI bounds (\vHiBCMD{} and \vHiKMR) are the largest benefit the data still allow, below any practically relevant level.
+TSDm~\cite{feldt2016diameter} is worse than \covbranch{} on 5 of 6 systems (\vDTSD{} [\vLoTSD; \vHiTSD]), although not significantly after Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
+TD~\cite{giramata2025fairness} can be computed only on replace, the only system whose inputs are text suitable for the two components we could reproduce, so it cannot be tested across systems.
 
-However, no measure has a significant $\Delta\tau$ relative to \covline{} in any system after Holm correction.
-This does not mean that the measures are equivalent to \covline: the test is performed separately within each system, and in terms of point estimates MC$_{line}$ and mc\_hit are higher than \covline{} in 7 of the 10 comparable systems (MC$_{branch}$: 8 of 10).
-The information beyond line coverage exists but is small: the partial Kendall correlation given \covline{} averages 0.14 for mc\_hit, 0.13 for MC$_{branch}$ and MC$_{line}$, and only 0.05 for k-MR ($k = 1$).
+MC~\cite{ba2026mc} is the only inconclusive case: a mean $\Delta\tau$ of \vDMC{} with CI [\vLoMC; \vHiMC], positive on \vPosMC/\vNMC{} systems.
+The CI is wide because the results differ greatly across systems: MC beats \covbranch{} by far on replace (+0.45), DuckDB and grep (+0.21), and lies between $-0.08$ and +0.03 on the seven other systems except tot\_info, where it is much worse ($-0.28$; Table~\ref{tab:rq3-identical}).
+On the two DBMSs that Ba et al.\ used, MC beats \covbranch{} on DuckDB (0.39 versus 0.18) but ties on SQLite (0.12 versus 0.12).
+Against \covline, the weaker baseline, the mean advantage of MC is larger (\vDMCLine{} [\vLoMCLine; \vHiMCLine]) but still inconclusive.
 
-The distance measures of Cao et al.~\cite{cao2013correlation} are only on par with \covline{} when pooled ($\tau_b$ from 0.05 for SCMD to 0.09 for BFHD, versus 0.07); BFHD and SFHD have a weak positive correlation with a CI that excludes 0 ([0.04; 0.13] and [0.03; 0.13]).
-The input diversity measures~\cite{giramata2025fairness,feldt2016diameter} are close to 0 (TSDm 0.01 on 6 systems, TD$_{lev}$ $-0.02$; TD$_{lex}$ and TD$_{tfidf}$ are defined only on replace).
-Since no measure in these two groups significantly exceeds \covline, the original conclusions in Table~\ref{tab:criteria} hold only in direction when the test suite size is fixed. % data: results/SUMMARY.md §5 (11 packages)
-The k-MR criterion~\cite{fu2024adequacy} does not exceed traditional coverage either: with $k = 1$ it is the coverage of the source inputs alone and is therefore close to \covbranch{} (0.08 versus 0.10), and with $k \ge 2$ the pooled $\tau_b$ is close to 0.
-
-With respect to the ground truth, MS$_{crash}$ leaves $\tau_b$ almost unchanged, whereas with MS$_{min}$ the MC measures drop by about half (MC$_{line}$: from 0.14 to 0.07, averaged over systems) while \covline{} stays the same.
-MTcoverage, an MR-aware measure that we defined ourselves following~\cite{liu2024mtcoverage} because we could not check it against the original paper, reaches 0.13 at $k = 100$ and 0.19 at $k = 25$ but does not significantly exceed \covline{} either; it is reported only at the bottom of Table~\ref{tab:rq1}.
+These conclusions are robust to the choice of ground truth, test suite size and variant (Table~\ref{tab:rq1}).
+With MS$_{crash}$ the results barely change; with MS$_{min}$ and with $k = 25$, the estimate for MC drops to about 0 ($-0.01$ and $-0.03$), so the advantage of MC does not survive changes of ground truth and size.
+The variants lead to the same conclusions: MC$_{branch}$ (+0.05) and mc\_hit (+0.06 [$-0.05$; +0.17]) behave like MC$_{line}$; Cao's other distances (SCMD, SFHD, BFHD) range from $-0.05$ to $-0.01$; k-MR with $k = 1$ ($-0.02$ [$-0.06$; +0.02]) is essentially the coverage of the source inputs alone.
+MTcoverage, our own measure following~\cite{liu2024mtcoverage} because its original definition could not be checked, is positive on 9 of 11 systems but beats \covbranch{} by only +0.03 [$-0.01$; +0.08].
 \input{tables/table4-rq1}
-\input{figures/fig-pooled}
-
-\textit{Cross-check analysis.}
-A second, separately implemented analysis re-scores the differential and distance measures with three differences: Cross-MR test suites distribute the $k$ pairs over the MRs according to a Dirichlet distribution instead of evenly, the ground truth is computed on the reached mutants, and $\Delta\tau$ is pooled directly across systems with random effects~\cite{dersimonian1986meta} and a Hartung--Knapp--Sidik--Jonkman CI~\cite{inthout2014hksj}.
-On \tvNsubj{} systems, with $k\in\{25,100\}$, Within-MR and Cross-MR, \textbf{no measure is significantly better than \covline{} after Holm} (\tvNholm{}/\tvNcmp{} comparisons; Table~\ref{tab:tv2-delta}).
-The MC group has the best direction: at Cross-MR, $k=100$, MC$_{line}$ exceeds \covline{} by \tvMClineXHdD{} (95\% CI [\tvMClineXHdLo; \tvMClineXHdHi]), positive in \tvMClineXHdNp{}/\tvMClineXHdNs{} systems, but $p_{\text{Holm}}=\tvMClineXHdP$ because the test has low power (Section~\ref{sec:threats}); within each MR the advantage almost disappears ($\Delta\tau$ from \tvMCwmrMin{} to \tvMCwmrMax{}).
-The two analyses reach the same conclusion; the advantage of MC$_{line}$ is larger here (\tvDecA{} versus \tvDecE{} in Table~\ref{tab:rq1}) mainly because of the Dirichlet split and the way $\Delta\tau$ is pooled.
-Eight measures that we defined stay in the Holm family of \tvNholmFamily{} measures but are not reported because they have no original paper; none passes Holm.
-\input{tables/table5-tv2-delta}
 
 The RQ1 results raise two questions.
-First, the original papers report much stronger correlations (Table~\ref{tab:criteria}) but mostly score per MR, whereas RQ1 uses test suites that mix all MRs; RQ2 examines how the composition of MRs changes the correlation.
-Second, the advantage of the differential measures is clear on DuckDB but absent on SQLite and tot\_info; RQ3 looks for the cause.
+First, the original papers report much stronger correlations (Table~\ref{tab:criteria}); RQ2 examines how much the evaluation protocol changes the results.
+Second, MC helps a lot on replace, DuckDB and grep but not on the other systems; RQ3 looks for a characteristic that predicts this.

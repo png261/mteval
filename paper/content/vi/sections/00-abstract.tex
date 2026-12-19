@@ -1,17 +1,14 @@
 % ---------------------------------------------------------------------
 % Tóm tắt (Abstract) — viết CUỐI CÙNG, sau khi có kết quả thực nghiệm sơ bộ (Mục V).
-% Tương ứng RCAEval: Abstract (khoảng trống → benchmark → framework → kết quả sơ bộ → link).
 % ---------------------------------------------------------------------
 \begin{abstract}
-% 17/12: rút gọn theo code/docs/PAPER_TODO_v1.md mục 2 (≤ 200 từ, thêm RQ3). Số liệu: Bảng tab:subjects, tab:rq1 (Gộp, k = 100), Mục V-B, V-C.
+% 18/12 (PAPER_TODO_v3): một phân tích chính, hệ thống là đơn vị, baseline \covbranch, năm cách đo đã công bố. Số liệu: tables/v3-numbers.tex (code/experiments/full_v1/paper_v3.py).
 Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, nên cần đo độ đủ của bộ test MT, tức bộ test phát hiện lỗi tốt đến đâu.
-Tuy nhiên, MT chưa có benchmark và framework dùng chung để đánh giá các tiêu chí độ đủ: mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test, nên chưa biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
-Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR, độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant; mọi gói dữ liệu được tạo bằng cùng một quy trình và được kiểm chứng theo bốn tiêu chí chất lượng.
-Framework \mteval{} so sánh bảy cách đo thuộc năm nhóm với cùng đáp án và cùng kích thước bộ test, bằng tương quan Kendall với mutation score.
-Với bộ test 100 cặp, các cách đo dựa trên khác biệt giữa hai lần chạy có tương quan gộp cao nhất (0,15--0,16, so với 0,07 của độ phủ dòng), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm.
-Khi tính trong từng tổ hợp MR, tương quan thay đổi ít theo số MR; gộp các MR mà không tách tạo ra tương quan giả.
-Kết quả khác nhau nhiều giữa các hệ thống, và không đặc trưng nào chúng tôi kiểm tra (tầng quy mô, số MR, kích thước bộ test) giải thích được khác biệt này.
-% Liên kết artifact: luôn hiển thị (như RCAEval đặt link trong abstract).
+Nhiều tiêu chí riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test, nên chưa biết tiêu chí nào thực sự tốt hơn độ phủ mã.
+Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR, độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant, cùng một framework so sánh các tiêu chí với cùng đáp án và cùng kích thước bộ test.
+So với độ phủ nhánh, không cách đo nào trong năm cách đo đã công bố tốt hơn một cách đáng tin: lợi thế trung bình qua các hệ thống nhiều nhất là \vHiBCMD{} với khoảng cách CMD và \vHiKMR{} với k-MR, Test Set Diameter kém hơn, còn Metamorphic Coverage (MC) chưa kết luận được (\vDMC{}, CI 95\% [\vLoMC; \vHiMC]) vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
+Giao thức đánh giá làm thay đổi kết luận: gộp các tổ hợp MR làm tương quan tăng 2,5--6,5 lần, và phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng từ \vUniform{} lên \vDirichlet{}, điều có thể giải thích vì sao các bài gốc báo kết quả mạnh hơn.
+Lợi thế của MC có xu hướng giảm ở các hệ thống mà hai bên của cặp thường chạy giống hệt nhau, nhưng với 11 hệ thống xu hướng này chưa có ý nghĩa.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

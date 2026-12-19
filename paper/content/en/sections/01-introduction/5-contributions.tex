@@ -1,12 +1,13 @@
-% 01-introduction / 5-contributions: paragraph 4, list of contributions
-% Dataset numbers: Table tab:subjects (tables/table2-subjects.tex) = Zenodo v1.0 10.5281/zenodo.24424157 (11 systems, 52,092 pairs, 49,604 valid, 44,403 mutants).
-% No evaluation results are stated here.
-This paper makes two contributions.
+% 01-introduction / 5-contributions. English version of ../vi.
+% Dataset numbers: Table tab:subjects = Zenodo v1.0 10.5281/zenodo.24424157 (11 systems, 52,092 pairs, 49,604 valid, 44,403 mutants).
+This paper makes three contributions.
 \begin{itemize}
   \item \textbf{The \mteval{} benchmark and framework.}
-        A per-pair dataset for 11 C/C++ systems (52,092 test pairs, 44,403 mutants) with the line, branch and function coverage and execution counts of each side, built by one six-step pipeline and checked automatically.
-        The accompanying framework supports registering new measures, computing meta-metrics and validating datasets; the code is on GitHub and the data on Zenodo.
-  \item \textbf{A controlled empirical comparison.}
-        We compare seven published measures per system and per number of MRs in the test suite to answer RQ1--RQ3.
-        This is also the first independent re-assessment of Metamorphic Coverage on the very DBMSs used in the original paper.
+        A pair-level dataset for 11 C/C++ systems (52,092 test pairs, 44,403 mutants) with the line, branch and function coverage and the execution counts of each side, built by a six-step process and checked automatically.
+        The accompanying framework lets users register new measures, compute meta-metrics and check datasets; the code is on GitHub and the data on Zenodo.
+  \item \textbf{A controlled re-evaluation.}
+        We compare five published measures, one per original paper, with branch coverage on the same ground truth and test suite size, and report the largest benefit the data still allow.
+        This is also the first independent re-evaluation of Metamorphic Coverage on the very DBMSs used in the original paper.
+  \item \textbf{Evidence on the evaluation protocol.}
+        We measure how much common choices in evaluating MT criteria inflate the results, and propose a protocol that avoids them.
 \end{itemize}

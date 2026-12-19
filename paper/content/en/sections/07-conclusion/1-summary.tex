@@ -1,8 +1,7 @@
-% 07-conclusion / 1-summary
-% Data: Table tab:rq1 (Pooled, k = 100), Sections V-A, V-B. No new information beyond the previous sections.
-To fill the lack of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, which consists of a per-pair benchmark for 11 C/C++ systems and a framework that compares criteria under the same ground truth and the same test suite size.
-The paper tests the intuition that differential measures should beat coverage because the MR checks only the code where the two executions differ.
-The intuition is reasonable but not sufficient: once the test suite size is fixed, the differential measures have the highest pooled correlation ($\tau_b$ 0.15--0.16 versus 0.07) but are not significantly better than line coverage, their advantage depends on the system, and the mechanism behind the intuition holds only in some systems.
-Criteria must also be evaluated within each MR combination, because pooling combinations creates a spurious correlation.
-For MT users, traditional coverage remains a reasonable default, and a new criterion should be checked on shared data with a fixed test suite size before it is used to evaluate testing approaches.
-In future work, we will fill the empty cells of the category and size tier matrix (Table~\ref{tab:subjects}), in particular compilers and the medium tier, add real faults with coverage, add new measures, and analyze the causes of the differences between systems.
+% 07-conclusion / 1-summary. English version of ../vi; 18/12 (PAPER_TODO_v3). No information beyond the previous sections.
+To fill the gap of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, a pair-level benchmark of 11 C/C++ systems and a framework that compares criteria with the same ground truth and the same test suite size.
+The paper tests the intuition that differential measures should beat coverage because an MR validates only the code where the two executions differ.
+We found no MT-specific criterion that is reliably better than branch coverage, so branch coverage remains a sensible default; BCMD, k-MR and TSDm are not better, and the advantage of MC is inconclusive.
+MC helps a lot on some systems; the characteristic that may explain this, the two sides of a pair often executing differently, can be measured without mutants and is a hypothesis worth testing.
+Most importantly, evaluating a criterion without fixing the test suite size, without separating MR combinations or without fixing the MR shares inflates the results, which may explain why the original papers report stronger results.
+In future work, we will extend the benchmark to enough systems to settle the question for MC (more than 100 by our estimate) and to several systems per genre, fill the empty cells of the genre and scale matrix (Table~\ref{tab:subjects}), especially compilers, and add real faults with coverage.

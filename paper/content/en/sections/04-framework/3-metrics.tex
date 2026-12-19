@@ -1,6 +1,5 @@
 % 04-framework / 3-metrics
-% Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py
-%       (kendall_tau, partial_kendall, paired_delta_tau B = 1000, Holm per package, DerSimonian–Laird).
+% Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py (per-system tau_b); experiments/full_v1/paper_v3.py (inference, 18/12).
 \subsection{Ground truth and meta-metrics}
 \label{sec:metrics}
 
@@ -21,28 +20,31 @@ $\tau_b = 0$ means that the ranking by $X$ is unrelated to the ranking by MS and
 When the score of $X$ or MS is constant over all test suites, $\tau_b$ is undefined and is reported as ``--'' (not replaced by 0).
 To compare with traditional coverage, we use
 \[
-\Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covline, \mathrm{MS}),
+\Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
 \]
-($\Delta\tau > 0$ means that $X$ ranks test suites by MS better than \covline), with a 95\% confidence interval from a paired bootstrap ($B = 1000$): the test suites are resampled with replacement, and both $\tau_b$ values are recomputed on the same sample.
+on each system; $\Delta\tau > 0$ means that on that system $X$ ranks test suites by MS better than \covbranch.
 Partial Kendall
 \[
 \tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
 \]
-with $Y = \mathrm{MS}$ and $Z = \covline$, indicates whether $X$ carries \emph{additional} information beyond line coverage: $\tau_{XY\cdot Z} \approx 0$ means that $X$ merely restates \covline.
+with $Y = \mathrm{MS}$ and $Z$ the coverage, indicates whether $X$ carries \emph{additional} information beyond coverage: $\tau_{XY\cdot Z} \approx 0$ means that $X$ merely restates coverage.
 
 \textbf{Inference.}
-Because many measures are compared with \covline, the $p$-values of $\Delta\tau$ are adjusted with the Holm correction \cite{holm1979simple} within each system, to avoid false conclusions from multiple comparisons.
-The $\tau_b$ values of the packages are pooled with DerSimonian--Laird random effects on the Fisher $z$ scale (an approximation for Kendall's $\tau$), with a 95\% CI and $I^2$ \cite{arcuri2014hitchhiker}; $I^2$ is the share of the variation between systems that is not due to sampling noise, so a high $I^2$ means that the results truly differ across systems.
+The unit of analysis is the system.
+For each measure, we average $\Delta\tau$ over the systems where the measure is defined, with a 95\% CI from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
+This suits our data because the differences between systems are much larger than the error within a system ($I^2 = 75$--$88\%$ for the differential measures): more test suites per system barely narrow the CI; only more systems do.
+The $p$-values of the five measures are adjusted with the Holm correction~\cite{holm1979simple}; a measure defined on fewer than three systems is reported but not tested.
+The Pooled column of Table~\ref{tab:rq1} pools $\tau_b$ with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{arcuri2014hitchhiker} and is descriptive only.
 The computation cost is measured on 20 test suites with $k = 100$ per package: the coverage-based and differential measures need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the distance measures precompute a distance matrix for the whole package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
-Each measure has unit tests and is checked against the original paper, or against the original code when available (MC against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm as a line-by-line port of the code of Feldt et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against); Cao et al. details: Section VI-B (internal validity)
+Each measure has unit tests and is checked against the original paper, or against the original code when available (MC against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm as a line-by-line port of the code of Feldt et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
 
 \textbf{Decision rules.}
 Each research question has one decision rule:
 \begin{itemize}
-  \item RQ1: a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
-  \item RQ2: a correlation is called spurious (driven by differences between MRs rather than between test suites) when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
-  \item RQ3: a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for the odds ratio of the mechanism test in Section~\ref{sec:rq3}).
+  \item RQ1: each measure gets one of four verdicts from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}. The upper CI bound is reported as the largest benefit the data still allow.
+  \item RQ2: a protocol choice is said to inflate the results when it changes $\tau_b$ or $\Delta\tau$ by more than 0.1; a smaller change that moves the CI of $\Delta\tau$ from containing 0 to excluding it is reported separately.
+  \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
 \end{itemize}
-A non-significant result means insufficient evidence, not evidence that two measures are equivalent.
-% Scientific philosophy (course guide IT5440, I.3); moved from 01-introduction/4-research-questions.tex on 17/12.
-This is a controlled, falsifiable experiment: the Holm correction of RQ1 was fixed in the evaluation protocol before the experiments (the thresholds of RQ2 and RQ3 were set after the first results), and all data and code are released so that others can check the results.
+A non-significant result means insufficient evidence, not evidence that two measures are equivalent; this is why the verdict \emph{equivalent} requires the whole CI inside the margin.
+% Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.
+This is a controlled, falsifiable experiment, but not a fully pre-registered one: the rules above were fixed on 18/12/2026, after preliminary results were available; to limit bias, the measure of each paper is chosen by that paper and the baseline is the stronger one, both of which work against the new measures. All data and code are released so that others can check the results.

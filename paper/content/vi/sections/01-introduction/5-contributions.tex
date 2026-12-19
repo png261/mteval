@@ -1,13 +1,13 @@
 % 01-introduction / 5-contributions — Đoạn 4: danh sách đóng góp
-% Người phụ trách: TODO
 % Số liệu dataset: Bảng tab:subjects (tables/table2-subjects.tex) = Zenodo v1.0 10.5281/zenodo.24424157 (11 hệ thống, 52.092 cặp, 49.604 hợp lệ, 44.403 mutant).
-% Không nêu kết quả đánh giá ở đây; câu kết quả (nếu cần) thêm sau khi có Mục V.
-Bài báo này có hai đóng góp.
+Bài báo này có ba đóng góp.
 \begin{itemize}
   \item \textbf{Benchmark và framework \mteval.}
         Bộ dữ liệu ở mức từng cặp test cho 11 hệ thống C/C++ (52.092 cặp test, 44.403 mutant), có độ phủ dòng, nhánh, hàm và số lần thực thi của từng bên, được tạo bằng một quy trình sáu bước và kiểm định tự động.
         Framework đi kèm cho phép đăng ký cách đo mới, tính meta-metric và kiểm định dataset; mã nguồn có trên GitHub, dữ liệu trên Zenodo.
-  \item \textbf{So sánh thực nghiệm có kiểm soát.}
-        Chúng tôi so sánh bảy cách đo đã công bố theo từng hệ thống và theo số MR trong bộ test, để trả lời RQ1--RQ3.
+  \item \textbf{Đánh giá lại có kiểm soát.}
+        Chúng tôi so sánh năm cách đo đã công bố, mỗi bài gốc một cách đo, với độ phủ nhánh trên cùng đáp án và cùng kích thước bộ test, và báo cáo lợi ích lớn nhất mà dữ liệu còn cho phép.
         Đây cũng là lần tái thẩm định độc lập đầu tiên của Metamorphic Coverage trên chính các DBMS mà bài gốc sử dụng.
+  \item \textbf{Bằng chứng về giao thức đánh giá.}
+        Chúng tôi đo mức thổi phồng do các lựa chọn khi đánh giá tiêu chí MT, và đề xuất một giao thức tránh được chúng.
 \end{itemize}

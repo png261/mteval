@@ -10,8 +10,8 @@
     \node[box=green, below=of data] (samp) {\faRandom\ \textbf{Controlled sampling}: $N = 100$ test suites, each with exactly $k$ pairs drawn from $m$ MRs, repeated with 3 seeds};
     \node[half=orange, below=of samp, xshift=-2.05cm] (score) {\faRuler\ \textbf{Measure score} $X(T)$\\(uses only coverage or inputs)};
     \node[half=orange, below=of samp, xshift=2.05cm] (ms) {\faBug\ \textbf{Ground truth} $\mathrm{MS}(T)$\\(mutation score from the kill matrix)};
-    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Within each system}: Kendall $\tau_b(X, \mathrm{MS})$ over the test suites; $\Delta\tau$ against \covline{} (bootstrap, Holm)};
-    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Pooled over 11 systems}: random effects, 95\% CI, $I^2$};
+    \node[box=purple, below=of score, xshift=2.05cm] (tau) {\faChartLine\ \textbf{Within each system}: Kendall $\tau_b(X, \mathrm{MS})$ over the test suites; $\Delta\tau$ against \covbranch{}};
+    \node[box=red, below=of tau] (pool) {\faLayerGroup\ \textbf{Over 11 systems}: mean $\Delta\tau$, 95\% CI, Holm over five measures};
     \draw[arr] (data) -- (samp);
     \draw[arr] (samp.south -| score) -- (score);
     \draw[arr] (samp.south -| ms) -- (ms);

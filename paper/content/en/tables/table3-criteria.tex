@@ -13,7 +13,7 @@
 %   Feldt 2016: references/Feldt_TestSetDiameter_ICST2016.pdf, Section IV-D: Spearman 0.40--0.82 (one lower exception).
 \begin{table*}[t]
   \centering
-  \caption{Adequacy criteria evaluated in \mteval. The original conclusions were drawn on different systems and protocols, so they cannot be compared directly.}
+  \caption{Adequacy criteria evaluated in \mteval. Bold: the measure tested for each original paper. The original conclusions were drawn on different systems and protocols, so they cannot be compared directly.}
   \label{tab:criteria}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright}p{2.1cm} >{\raggedright}p{2.6cm} >{\raggedright}p{4.2cm} l >{\raggedright\arraybackslash}X}
@@ -21,12 +21,12 @@
     Group & Measure & What it measures & Source & Conclusion of the original paper \\
     \midrule
     1. Traditional & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{asrafi2011testing} & The coverage of an MR has a certain degree of correlation with fault detection, but the correlation is not strong for every program \\
-    2. Differential coverage & MC (\textit{mc\_*}) & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{ba2026mc} & The code measured by MC overlaps the fix locations of 50/64 bugs; stronger correlation with the number of bugs than line coverage; 4 times more sensitive than line coverage \\
-                     & CMD distance & Per-pair difference (lines, branches), averaged & \cite{cao2013correlation} & BCMD is the best of the six distances: mean Pearson correlation of 0.75 with the fault detection rate of an MR \\
-    3. Execution frequency & \textit{mc\_hit} & Elements whose hit count differs between the two sides in at least one pair & \cite{ba2026mcartifact,cao2013correlation} & Only an option in Ba's artifact, not evaluated; Cao's similar frequency distance (BFHD) reaches a mean correlation of 0.52 \\
-    4. MR-aware & k-MR & Degree to which each coverage requirement (lines, branches) is satisfied by a source input associated with at least $k$ MRs, averaged over all requirements & \cite{fu2024adequacy} & Test suites with higher k-MR adequacy tend to detect faults better (seven programs, five coverage criteria) \\
-    5. Input diversity & In-pair text diversity & Sum of diversity metrics between the source and follow-up inputs & \cite{giramata2025fairness} & Prioritizing MRs by diversity detects 22\% more faults than random order and 12\% more than distance-based order \\
-                     & Test Set Diameter & Input diversity of the whole test suite & \cite{feldt2016diameter} & Spearman correlation of 0.40--0.82 with coverage; test suites selected by TSDm have higher coverage and fault detection than randomly selected ones \\
+    2. Differential coverage & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{ba2026mc} & The code measured by MC overlaps the fix locations of 50/64 bugs; stronger correlation with the number of bugs than line coverage; 4 times more sensitive than line coverage \\
+                     & CMD distance (\textbf{BCMD}) & Per-pair difference (lines, branches), averaged & \cite{cao2013correlation} & BCMD is the best of the six distances: mean Pearson correlation of 0.75 with the fault detection rate of an MR \\
+    3. Execution frequency & \textit{mc\_hit}, FHD (variants) & Elements whose hit count differs between the two sides & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit is only an option in Ba's artifact, not evaluated; FHD is one of Cao's six distances, mean correlation 0.52 (BFHD) \\
+    4. MR-aware & \textbf{k-MR} ($k=3$, branch) & Degree to which each coverage requirement (lines, branches) is satisfied by a source input associated with at least $k$ MRs, averaged over all requirements & \cite{fu2024adequacy} & Test suites with higher k-MR adequacy tend to detect faults better (seven programs, five coverage criteria) \\
+    5. Input diversity & \textbf{TD} (2 of 6 components) & Sum of text diversity metrics between the source and follow-up inputs & \cite{giramata2025fairness} & Prioritizing MRs by diversity detects 22\% more faults than random order and 12\% more than distance-based order \\
+                     & \textbf{TSDm} & Input diversity of the whole test suite & \cite{feldt2016diameter} & Spearman correlation of 0.40--0.82 with coverage; test suites selected by TSDm have higher coverage and fault detection than randomly selected ones \\
     \bottomrule
   \end{tabularx}
 \end{table*}

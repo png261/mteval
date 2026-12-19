@@ -1,20 +1,21 @@
 % 05-evaluation / 3-rq3-systems — RQ3
-% Người phụ trách: Nhóm 2 (TV1 Đức), TV2 (A. Quang Anh)
-% Số liệu: results/SUMMARY.md §5 (I², từng gói); results_combo/OVERNIGHT_SUMMARY.md §2; tables/tv2-numbers.tex (biến điều tiết, Mantel–Haenszel)
-\subsection{RQ3: Khác biệt giữa các hệ thống}
+% Người phụ trách: Nhóm 2 (TV1 Đức), TV2 (A. Quang Anh). 18/12 (PAPER_TODO_v3): một đặc điểm, đo được không cần mutant; phân tích hậu kiểm.
+% Số liệu: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
+%   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
+\subsection{RQ3: Khi nào độ phủ vi sai hữu ích}
 \label{sec:rq3}
-\rqanswer{3}{Không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt giữa các hệ thống: tầng quy mô, số MR, $k$ và các đặc trưng ở Bảng~\ref{tab:tv2-moderators} đều không có ảnh hưởng có ý nghĩa, và trực giác rằng mutant ở vùng vi sai dễ bị kill hơn chỉ đúng ở một số hệ thống (odds ratio gộp có CI 95\% chứa 1). Việc một cách đo vi sai có giúp ích hay không vì vậy phụ thuộc từng hệ thống và cần được kiểm tra lại trên hệ thống của mình.}
-\input{tables/table8-tv2-moderators}
-RQ1 và RQ2 cho thấy kết quả phụ thuộc hệ thống: MC$_{line}$ và mc\_hit cao trên replace và DuckDB nhưng quanh 0 trên schedule, schedule2 và tot\_info, và khác biệt giữa các hệ thống lớn hơn khác biệt giữa các mức $m$ (Hình~\ref{fig:rq2}).
-Bằng phân tích kiểm tra chéo ở Mục~\ref{sec:rq1}, chúng tôi kiểm tra trước hết trực giác đã nêu ở Mục~\ref{sec:intro}, rồi đến các đặc trưng của hệ thống.
+\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
+\input{tables/table6-rq3-identical}
+Trực giác ở Mục~\ref{sec:intro} cho một dự đoán cụ thể: nếu MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau, thì MC chỉ hơn độ phủ khi hai bên của cặp thực sự chạy khác nhau.
+Tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên nếu nó dự báo được lợi thế của MC thì người dùng có thể kiểm tra trước trên hệ thống của mình.
+Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu kiểm.
 
-\textit{Trực giác ban đầu.}
-Nếu cách đo vi sai tốt hơn vì MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau, thì một mutant nằm ở vùng vi sai của một cặp phải dễ bị cặp đó kill hơn mutant ở vùng chung.
-Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi]), chứa 1: các hệ thống ngược chiều nhau (OR $>1$ ở \tvMHgt{}, $<1$ ở \tvMHlt{} hệ thống).
-Trực giác vì vậy chỉ đúng ở một số hệ thống, không đúng một cách chung.
+Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
+Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
+Hồi quy $\Delta\tau$ theo tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
+Tỷ lệ thấp là cần nhưng chưa đủ: SQLite và Z3 có 0\% cặp giống hệt mà MC vẫn không hơn \covbranch.
 
-\textit{Đặc trưng của hệ thống.}
-Tầng quy mô, số MR và $k$ không làm $\tau_b$ thay đổi có ý nghĩa với \tvNsubj{} hệ thống.
-Hồi quy meta (random effects, Knapp--Hartung) của $\Delta\tau$ theo từng hệ thống của MC$_{line}$ (Cross-MR, $k=100$), mỗi lần một đặc trưng (Bảng~\ref{tab:tv2-moderators}), cũng không cho đặc trưng nào có CI 95\% loại trừ 0 (\tvModNexpl{}/\tvModN{}, $p$ nhỏ nhất \tvModPmin{}), cả ở $k=25$ và khi bỏ tcas.
-Hiện tượng bão hoà giải thích vì sao \covline{} không xếp hạng được các bộ test của tcas (Mục~\ref{sec:rq2}), nhưng tự nó không giải thích vì sao các cách đo vi sai mạnh trên replace và DuckDB nhưng yếu trên tot\_info.
-Bộ toán tử Mull trùng với tầng quy mô (các hệ thống Lớn dùng chung \tvNopsLarge{} toán tử), và với \tvNsubj{} hệ thống CI rộng, nên đây là ``không giải thích được'', chưa phải ``không có ảnh hưởng''.
+Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
+Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung lớn hơn 1 ở \tvMHgt{} hệ thống và nhỏ hơn 1 ở \tvMHlt{} hệ thống, nên OR gộp (\tvMHor, CI 95\% [\tvMHlo; \tvMHhi]) chứa 1.
+Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite và schedule cũng vậy mà MC không giúp.
+Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR (cả ba hệ thống lớn đều có 0\%), nên không tách được ảnh hưởng của chúng.

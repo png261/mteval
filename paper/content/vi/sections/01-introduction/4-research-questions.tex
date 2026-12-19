@@ -1,17 +1,15 @@
 % 01-introduction / 4-research-questions
-% Bằng chứng: RQ1 Mục V-A (Bảng IV, V, Hình 4); RQ2 Mục V-B (Hình 5); RQ3 Mục V-C (I², biến điều tiết, Mantel–Haenszel).
-% 17/12: quy tắc kết luận và câu "thực nghiệm có kiểm soát, có thể bác bỏ" (hướng dẫn IT5440, mục I.3) chuyển sang 04-framework/3-metrics.tex (PAPER_TODO_v1 mục 6).
-Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu: RQ1 kiểm trực giác trên, còn RQ2 và RQ3 tìm hiểu vì sao kết quả có thể khác với các bài gốc và khác giữa các hệ thống.
+% 18/12 (PAPER_TODO_v3): RQ viết lại để mỗi câu hỏi có câu trả lời dứt khoát. Bằng chứng: RQ1 Mục V-A (Bảng tab:rq1-primary), RQ2 Mục V-B, RQ3 Mục V-C (Bảng tab:rq3-identical).
+Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu: RQ1 kiểm tra trực giác trên, RQ2 hỏi vì sao các bài gốc báo kết quả mạnh hơn, và RQ3 hỏi khi nào trực giác đó đúng.
 \begin{itemize}
-  \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, cách đo nào xếp hạng bộ test MT theo mutation score tốt hơn độ phủ dòng?
-  \item \RQ{2} (Cách ghép bộ test): Số MR trong bộ test, cách gộp các MR và kích thước bộ test $k$ thay đổi tương quan như thế nào?
-  \item \RQ{3} (Khác biệt giữa các hệ thống): Tầng quy mô, số MR, $k$ hay vùng mã mà hai lần thực thi của một cặp khác nhau có giải thích được vì sao kết quả khác nhau giữa các hệ thống không?
+  \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, các tiêu chí dành riêng cho MT đã công bố có xếp hạng bộ test theo mutation score tốt hơn độ phủ nhánh không, và tốt hơn nhiều nhất bao nhiêu?
+  \item \RQ{2} (Giao thức đánh giá): Các lựa chọn khi đánh giá (gộp các tổ hợp MR, phân bổ cặp cho các MR, không cố định kích thước bộ test) thổi phồng hiệu quả đo được của một tiêu chí đến mức nào?
+  \item \RQ{3} (Khi nào hữu ích): Độ phủ vi sai giúp ích ở những hệ thống nào, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được điều đó không?
 \end{itemize}
 Mỗi câu hỏi có một quy tắc kết luận được nêu trước khi trình bày kết quả (Mục~\ref{sec:metrics}).
-% 17/12 (PAPER_TODO_v2 mục 1): kết quả chính; số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-B, V-C.
 Kết quả chính như sau.
 \begin{itemize}
-  \item \textit{RQ1.} Các cách đo vi sai (MC, mc\_hit) tương quan với mutation score cao nhất ($\tau_b$ gộp 0{,}15--0{,}16 so với 0{,}07 của độ phủ dòng), nhưng lợi thế nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm.
-  \item \textit{RQ2.} Số MR trong bộ test ảnh hưởng ít tới tương quan, nhưng gộp các tổ hợp MR khi tính tương quan tạo ra tương quan giả, nên tiêu chí phải được đánh giá trong từng tổ hợp MR.
-  \item \textit{RQ3.} Kết quả khác nhau nhiều giữa các hệ thống, và không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt này.
+  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách CMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{} (cận trên CI 95\% của $\Delta\tau$), Test Set Diameter kém hơn, còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
+  \item \textit{RQ2.} Có, và đáng kể: gộp các tổ hợp MR làm $\tau_b$ tăng 2,5--6,5 lần, phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng từ \vUniform{} lên \vDirichlet{}, và nếu không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$.
+  \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB nhưng kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế có xu hướng giảm khi tỷ lệ này tăng, nhưng với 11 hệ thống xu hướng chưa có ý nghĩa; đây là giả thuyết cần kiểm chứng.
 \end{itemize}

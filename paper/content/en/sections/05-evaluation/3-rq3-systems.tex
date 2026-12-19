@@ -1,19 +1,20 @@
-% 05-evaluation / 3-rq3-systems — RQ3
-% Data: results/SUMMARY.md §5 (I², per package); results_combo/OVERNIGHT_SUMMARY.md §2; tables/tv2-numbers.tex (moderators, Mantel–Haenszel)
-\subsection{RQ3: Differences Across Systems}
+% 05-evaluation / 3-rq3-systems. English version of ../vi; 18/12 (PAPER_TODO_v3): one characteristic measurable without mutants; post hoc.
+% Numbers: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
+%   identical-arm share and Mantel–Haenszel OR: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; pooled OR: tables/tv2-numbers.tex.
+\subsection{RQ3: When Differential Coverage Helps}
 \label{sec:rq3}
-\rqanswer{3}{None of the characteristics we tested explains the differences between systems: size tier, number of MRs, $k$ and the characteristics of Table~\ref{tab:tv2-moderators} have no significant effect, and the intuition that mutants in the differential region are killed more often holds only in some systems (the pooled odds ratio has a 95\% CI that contains 1). Whether a differential measure helps is therefore specific to the system and should be re-checked on one's own system.}
-\input{tables/table8-tv2-moderators}
-RQ1 and RQ2 show that the results depend on the system: MC$_{line}$ and mc\_hit are high on replace and DuckDB but around 0 on schedule, schedule2 and tot\_info, and the differences between systems are larger than those between values of $m$ (Fig.~\ref{fig:rq2}).
-With the cross-check analysis of Section~\ref{sec:rq1}, we first test the intuition stated in Section~\ref{sec:intro} and then the characteristics of the systems.
+\rqanswer{3}{MC helps a lot on replace, grep and DuckDB, and is worse than branch coverage on tot\_info, where 96\% of pairs execute identically on both sides. The advantage of MC tends to shrink as the share of identical pairs grows (\vRslopeX{} per 10 percentage points, 95\% CI [\vRslopeXlo; \vRslopeXhi]), but with 11 systems the trend is not significant, so it is a hypothesis, not a conclusion.}
+\input{tables/table6-rq3-identical}
+The intuition of Section~\ref{sec:intro} makes a concrete prediction: if an MR validates only the code where the two executions differ, MC can beat coverage only when the two sides of a pair actually execute differently.
+The share of pairs whose two sides execute exactly the same lines is measured from the traces, without mutants, so if it predicts the advantage of MC, users can check it beforehand on their own system.
+We defined this test after seeing the RQ1 results, so it is a post hoc analysis.
 
-\textit{The initial intuition.}
-If differential measures are better because the MR checks only the code where the two executions differ, a mutant in the differential region of a pair should be killed by that pair more often than a mutant in the common region.
-The Mantel--Haenszel odds ratio~\cite{mantel1959statistical} of a kill in the differential region versus the common region is \tvMHor{} (95\% CI [\tvMHlo; \tvMHhi]), which contains 1: the systems point in opposite directions (OR $>1$ in \tvMHgt{}, $<1$ in \tvMHlt{} systems).
-The intuition therefore holds in some systems, not in general.
+Table~\ref{tab:rq3-identical} orders the systems by this share.
+On the \vRlown{} systems with fewer than 50\% identical pairs, the mean advantage of MC is \vRlowmean{} (positive on \vRlowpos/\vRlown); on the other \vRhighn{} systems it is \vRhighmean{} (positive on \vRhighpos/\vRhighn).
+A regression of $\Delta\tau$ on this share gives a coefficient of \vRslopeX{} per 10 percentage points (95\% CI [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): the expected direction, but the CI contains 0.
+A low share is necessary but not sufficient: SQLite and Z3 have 0\% identical pairs, yet MC does not beat \covbranch{} there.
 
-\textit{Characteristics of the systems.}
-Size tier, number of MRs and $k$ do not change $\tau_b$ significantly with \tvNsubj{} systems.
-A meta-regression (random effects, Knapp--Hartung) of the per-system $\Delta\tau$ of MC$_{line}$ (Cross-MR, $k=100$) on one characteristic at a time (Table~\ref{tab:tv2-moderators}) also finds no characteristic whose 95\% CI excludes 0 (\tvModNexpl{}/\tvModN{}, smallest $p$ = \tvModPmin{}), also at $k=25$ and without tcas.
-Coverage saturation explains why \covline{} cannot rank the test suites of tcas (Section~\ref{sec:rq2}), but it does not by itself explain why the differential measures are strong on replace and DuckDB but weak on tot\_info.
-The Mull operator set is confounded with the tier (the Large systems share \tvNopsLarge{} operators), and with \tvNsubj{} systems the CIs are wide, so this means ``not explained'', not ``no effect''.
+The mechanism behind the intuition also holds only on some systems.
+The Mantel--Haenszel odds ratio~\cite{mantel1959statistical} of killing a mutant in the differential versus the common region is above 1 on \tvMHgt{} systems and below 1 on \tvMHlt{}, so the pooled OR (\tvMHor, 95\% CI [\tvMHlo; \tvMHhi]) contains 1.
+The three systems where MC helps a lot all have an OR above 1, but so do SQLite and schedule, where MC does not help.
+With 11 systems, the share of identical pairs also coincides with the scale tier and the source of the MRs (all three large systems have 0\%), so their effects cannot be separated.
