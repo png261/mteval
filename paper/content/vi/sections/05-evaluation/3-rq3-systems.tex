@@ -13,9 +13,9 @@ Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, n�
 Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
 Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
 Hồi quy $\Delta\tau$ theo tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
-Tỷ lệ thấp là cần nhưng chưa đủ: SQLite và Z3 có 0\% cặp giống hệt mà MC vẫn không hơn \covbranch.
+Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC vẫn không hơn \covbranch.
 
 Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
-Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung lớn hơn 1 ở \tvMHgt{} hệ thống và nhỏ hơn 1 ở \tvMHlt{} hệ thống, nên OR gộp (\tvMHor, CI 95\% [\tvMHlo; \tvMHhi]) chứa 1.
+Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung có CI trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
 Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite và schedule cũng vậy mà MC không giúp.
 Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR (cả ba hệ thống lớn đều có 0\%), nên không tách được ảnh hưởng của chúng.

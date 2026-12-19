@@ -113,6 +113,8 @@ def robustness(t4: pd.DataFrame) -> pd.DataFrame:
     ms = ta.groupby("subject")["m"].max()
     ta = ta[ta["m"] == ta["subject"].map(ms)]
     rows = []
+    # Alternative ground truths: tau_all.csv holds per-seed tau only, so tau is averaged over the 3 seeds here
+    # (the primary analysis pools the 300 suites); with MS_mt_rel_strict the two differ by < 0.004 for MC_line.
     for gt in ("MS_mt_rel", "MS_mt_min"):
         g = ta[(ta["gt"] == gt) & (ta["k"] == 100)].groupby(["subject", "metric"])["tau"].mean().reset_index()
         g["k"] = 100

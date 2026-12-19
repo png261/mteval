@@ -9,7 +9,7 @@ Fig.~\ref{fig:example} illustrates, on one test pair, the code that the executio
 \input{figures/fig-example}
 \begin{itemize}
   \item \textit{Traditional coverage} (group 1, the baseline) takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
-        Its weakness: code is still counted as covered when both sides follow the same path, even though the MR validates nothing there.
+        Its weakness: code is still counted as covered when both sides follow the same path, even though the two executions do not differ there.
   \item \textit{Differential coverage} (group 2) counts only the code executed by exactly one side.
         MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}; the CMD distance counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
   \item \textit{Execution frequency} (group 3) also counts elements that both sides execute with different execution counts. This group has no original measure of its own: the frequency-based Hamming distance (FHD) is one of the six distances of the same paper~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}; both are reported as variants.

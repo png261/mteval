@@ -2,7 +2,7 @@
 \subsection{Practical Recommendations}
 The recommendations are ordered by the strength of the evidence.
 \begin{itemize}
-  \item \textit{When evaluating a criterion (high certainty).} Fix the test suite size, compute the correlation within each MR combination and keep the share of pairs of each MR fixed, because each opposite choice inflates the results (RQ2). Compare against branch coverage, not only line coverage.
+  \item \textit{When evaluating a criterion (high certainty).} Fix the test suite size, compute the correlation within each MR combination and keep the share of pairs of each MR fixed, because pooling MR combinations and varying size inflate the results, and varying the MR shares shifts the advantage of MC (RQ2). Compare against branch coverage, not only line coverage.
   \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD, k-MR and TSDm are not better and cost more (RQ1).
   \item \textit{When to add MC (hypothesis).} Use MC only alongside coverage, not instead of it, and only when the two sides of a pair often execute differently; the share of identical pairs can be measured from traces without mutants (RQ3). On tot\_info, using MC instead of coverage lowers $\tau_b$ by 0.28.
   \item \textit{Cost.} The coverage-based and differential measures take less than 0.1 seconds for a test suite of 100 pairs (at most 0.4 seconds on the DBMSs); the input diversity measures are cheaper because they need no execution, but they are not better here.

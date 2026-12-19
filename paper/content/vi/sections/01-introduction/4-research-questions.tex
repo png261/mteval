@@ -9,7 +9,7 @@ Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu: RQ1 k
 Mỗi câu hỏi có một quy tắc kết luận được nêu trước khi trình bày kết quả (Mục~\ref{sec:metrics}).
 Kết quả chính như sau.
 \begin{itemize}
-  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách CMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{} (cận trên CI 95\% của $\Delta\tau$), Test Set Diameter kém hơn, còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
+  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách CMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{} (cận trên CI 95\% của $\Delta\tau$), Test Set Diameter có xu hướng kém hơn (không qua Holm), còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
   \item \textit{RQ2.} Có, và đáng kể: gộp các tổ hợp MR làm $\tau_b$ tăng 2,5--6,5 lần, phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng từ \vUniform{} lên \vDirichlet{}, và nếu không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$.
   \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB nhưng kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế có xu hướng giảm khi tỷ lệ này tăng, nhưng với 11 hệ thống xu hướng chưa có ý nghĩa; đây là giả thuyết cần kiểm chứng.
 \end{itemize}

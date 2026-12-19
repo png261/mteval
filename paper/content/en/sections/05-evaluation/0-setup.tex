@@ -5,5 +5,5 @@ We score traditional coverage and the measures in Table~\ref{tab:criteria} on al
 Test suites have a fixed size $k$ and are assembled from $m = 1, \ldots, M_s$ MRs as described in Section~\ref{sec:sampling}, with 3 seeds; the main results use $k = 100$ and test suites containing all MRs ($m = M_s$, 300 test suites per system).
 On each system, each measure is scored by Kendall's $\tau_b$ with MS, and $\Delta\tau$ relative to \covbranch{} is then averaged over the systems (Section~\ref{sec:metrics}).
 Table~\ref{tab:rq1-primary} gives the main result of RQ1; Table~\ref{tab:rq1} gives $\tau_b$ of every measure and variant on each system.
-To check the data, we reran the whole pipeline from the published packages on the seven systems outside the large tier; the resulting $\tau_b$ match the reported values to four decimal places for every measure checked.
+To check the data, we reran the whole pipeline from the published packages on the seven SIR systems; the resulting $\tau_b$ match the reported values to four decimal places for every measure checked.
 Sections~\ref{sec:rq1}, \ref{sec:rq2} and~\ref{sec:rq3} answer RQ1, RQ2 and RQ3; scripts and results are in the code repository (Section~\ref{sec:conclusion}).

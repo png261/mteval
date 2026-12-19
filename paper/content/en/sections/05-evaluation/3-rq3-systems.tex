@@ -12,9 +12,9 @@ We defined this test after seeing the RQ1 results, so it is a post hoc analysis.
 Table~\ref{tab:rq3-identical} orders the systems by this share.
 On the \vRlown{} systems with fewer than 50\% identical pairs, the mean advantage of MC is \vRlowmean{} (positive on \vRlowpos/\vRlown); on the other \vRhighn{} systems it is \vRhighmean{} (positive on \vRhighpos/\vRhighn).
 A regression of $\Delta\tau$ on this share gives a coefficient of \vRslopeX{} per 10 percentage points (95\% CI [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): the expected direction, but the CI contains 0.
-A low share is necessary but not sufficient: SQLite and Z3 have 0\% identical pairs, yet MC does not beat \covbranch{} there.
+A low share alone does not guarantee an advantage: SQLite and Z3 have 0\% identical pairs, yet MC does not beat \covbranch{} there.
 
 The mechanism behind the intuition also holds only on some systems.
-The Mantel--Haenszel odds ratio~\cite{mantel1959statistical} of killing a mutant in the differential versus the common region is above 1 on \tvMHgt{} systems and below 1 on \tvMHlt{}, so the pooled OR (\tvMHor, 95\% CI [\tvMHlo; \tvMHhi]) contains 1.
+The Mantel--Haenszel odds ratio~\cite{mantel1959statistical} of killing a mutant in the differential versus the common region has a CI above 1 on \tvMHgt{} systems and below 1 on \tvMHlt{} (Table~\ref{tab:rq3-identical}); the pooled OR is \tvMHor{} with 95\% CI [\tvMHlo; \tvMHhi], which contains 1.
 The three systems where MC helps a lot all have an OR above 1, but so do SQLite and schedule, where MC does not help.
 With 11 systems, the share of identical pairs also coincides with the scale tier and the source of the MRs (all three large systems have 0\%), so their effects cannot be separated.

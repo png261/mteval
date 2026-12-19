@@ -13,7 +13,7 @@ With 11 systems the comparisons have low power: given the observed spread across
 This is why we report the upper CI bound rather than only ``not significant''.
 A mean uses only the systems where the measure is defined (k-MR with $k = 3$: 8 systems, TSDm: 6, TD: 1), so the measures are not compared on the same set of systems.
 The design of the main analysis (baseline, five measures, RQ1 verdicts, RQ3 test) was fixed after preliminary results were available, and the RQ3 test is post hoc; to limit bias, every choice follows the original paper or works against the new measures (Section~\ref{sec:metrics}), and all variants are reported (Table~\ref{tab:rq1}).
-The results of the seven systems outside the large tier were reproduced from the published packages to four digits; the four large systems have not been rerun independently.
+The results of the seven SIR systems were reproduced from the published packages to four digits; grep, SQLite, DuckDB and Z3 have not been rerun independently.
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).

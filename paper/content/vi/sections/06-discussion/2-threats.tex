@@ -13,7 +13,7 @@ Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch 
 Vì vậy chúng tôi báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
 Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống.
 Thiết kế của phân tích chính (baseline, năm cách đo, nhãn của RQ1, phép kiểm của RQ3) được chốt sau khi đã có kết quả sơ bộ, và phép kiểm của RQ3 là hậu kiểm; để hạn chế thiên lệch, các lựa chọn đều theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
-Kết quả của bảy hệ thống không thuộc tầng lớn đã được tái hiện từ gói dữ liệu công bố đến bốn chữ số; bốn hệ thống lớn chưa được chạy lại độc lập.
+Kết quả của bảy hệ thống SIR đã được tái hiện từ gói dữ liệu công bố đến bốn chữ số; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập.
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).

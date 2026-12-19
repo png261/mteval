@@ -34,7 +34,7 @@ với $Y = \mathrm{MS}$ và $Z$ là độ phủ, cho biết $X$ có mang thông 
 Đơn vị phân tích là hệ thống.
 Với mỗi cách đo, chúng tôi lấy trung bình của $\Delta\tau$ qua các hệ thống mà cách đo xác định được, kèm CI 95\% theo phân phối $t$ với $n - 1$ bậc tự do và $p$-value của kiểm định $t$.
 Cách này phù hợp vì khác biệt giữa các hệ thống lớn hơn hẳn sai số trong từng hệ thống ($I^2 = 75$--$88\%$ với các cách đo vi sai): tăng số bộ test trong một hệ thống gần như không thu hẹp CI, chỉ thêm hệ thống mới làm được điều đó.
-$p$-value của năm cách đo được hiệu chỉnh Holm~\cite{holm1979simple}; một cách đo chỉ có ở dưới ba hệ thống được báo cáo nhưng không kiểm định.
+$p$-value được hiệu chỉnh Holm~\cite{holm1979simple} trên các cách đo có ở ít nhất ba hệ thống; cách đo có ở ít hệ thống hơn (ở đây là TD) được báo cáo nhưng không kiểm định, nên bốn phép kiểm định đi vào hiệu chỉnh.
 Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{arcuri2014hitchhiker} và chỉ để mô tả.
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
 Mỗi cách đo có unit test và được đối chiếu với bài gốc, hoặc với mã gốc khi có (MC với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm chuyển từng dòng từ mã của Feldt và cộng sự); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
