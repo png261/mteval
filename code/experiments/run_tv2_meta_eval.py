@@ -12,7 +12,7 @@ MR scenarios (suites are drawn uniformly from the valid pairs, clean.json status
 Within-MR as in the week-2 report = one Kendall tau over the pooled suites of all m = 1 cells of a (subject, k, seed);
 it is computed in analyze_tv2_meta_eval.py from suites.csv.gz (the per-MR average is kept as a sensitivity check).
 Suite sizes --k (default 25 100), seeds --seeds (default 0 1), --suites suites per cell (default 200).
-Ground truth (--gt, default strict-reached as agreed with nhóm 1): MS_mt on kill_matrix_strict (an MR violation that is
+Ground truth (--gt, default strict-reached as agreed in the team): MS_mt on kill_matrix_strict (an MR violation that is
 not also a crash), counting only valid mutants that some pair reaches. --gt kill reproduces the runs before 03/12.
 
 Besides the TV2 metrics, three control "metrics" calibrate the meta-metrics:
@@ -194,7 +194,7 @@ def main():
                     help="run only scenarios with index %% N == I (0-based); start N processes with I = 0..N-1 and combine with merge_tv2_runs.py")
     ap.add_argument("--metrics", nargs="+", choices=TV2_METRICS + BASELINES, default=None,
                     help="compute only these metrics (plus the CTRL_* controls); merge into a full run with merge_tv2_runs.py --patch")
-    ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
+    ap.add_argument("--gt", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/tv2_meta_eval"))
     args = ap.parse_args()
     shard = tuple(int(x) for x in args.shard.split("/")) if args.shard else None

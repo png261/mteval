@@ -5,7 +5,7 @@ decision / diagnostic / dispersion meta-metrics (plus Kendall tau for the rankin
 
 Shared group setup (report Bang 2): k = 25 pairs per suite, 100 random suites per subject,
 seed = 0, ground truth = MS_mt (MR-violation kills on valid mutants).
---k 100 is the robustness check used in the report. --gt picks the kill matrix (default strict-reached, agreed with nhóm 1
+--k 100 is the robustness check used in the report. --gt picks the kill matrix (default strict-reached, agreed in the team
 on 03/12; --gt kill reproduces the runs before that date).
 
 Run from code/:
@@ -100,7 +100,7 @@ def main() -> None:
     ap.add_argument("--suites", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gt", default="MS_mt")
-    ap.add_argument("--gt-matrix", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, nhóm 1, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
+    ap.add_argument("--gt-matrix", choices=GT_CHOICES, default="strict-reached", help="ground truth: strict-reached = kill_matrix_strict on valid mutants that some pair reaches (group convention, 03/12); strict = kill_matrix_strict on valid mutants; kill = kill_matrix on valid mutants (runs before 03/12)")
     ap.add_argument("--out", type=Path, default=Path("experiments/outputs/q1q3_tv2"))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

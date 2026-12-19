@@ -16,7 +16,7 @@ vi/ and en/, each with:
 sections/
   00-abstract.tex
   01-introduction.tex        # wrapper: \section + \input of its parts
-  01-introduction/           #   1-context, 2-limitations, 3-approach, 4-research-questions, 5-contributions, 6-organization
+  01-introduction/           #   1-context, 2-limitations, 3-approach, 4-research-questions, 5-contributions
   02-background(.tex|/)      #   1-adequacy, 2-criteria, 3-benchmark-gaps
   03-benchmark(.tex|/)       #   0-overview, 1-subjects (thể loại × quy mô), 2-construction (quy trình 6 bước),
                              #   3-mrs-and-pairs, 4-trace-collection, 5-mutants-and-kills, 6-quality-and-format, 7-extensibility-license
@@ -30,52 +30,6 @@ figures/                     # fig1-overview (tổng quan + quy trình), fig3-rq
 ```
 
 Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and the `\input` lines. The text lives in the small files inside the matching folder: one subsection (or one paragraph group) per file.
-
-## Assignment (phân công)
-
-- **Nhóm 1:** Mục III (Bộ dữ liệu MTEval), bảng hệ thống, Hình 1. Giới hạn ≤ 1 trang kể cả bảng/hình.
-- **Nhóm 2:** Mục IV (Khung đánh giá) và Mục V (Đánh giá thực nghiệm), bảng kết quả, Hình 3. Giới hạn ≤ 1 trang cho cả IV + V, kể cả bảng/hình.
-- Các phần còn lại: chưa phân công.
-
-| File | Owner |
-|:---|:---|
-| `figures/fig1-overview.tex` | Nhóm 1 |
-| `figures/fig3-rq2-trend.tex` | Nhóm 2 |
-| `sections/00-abstract.tex` | unassigned |
-| `sections/01-introduction/1-context.tex` | unassigned |
-| `sections/01-introduction/2-limitations.tex` | unassigned |
-| `sections/01-introduction/3-approach.tex` | unassigned |
-| `sections/01-introduction/4-research-questions.tex` | unassigned |
-| `sections/01-introduction/5-contributions.tex` | unassigned |
-| `sections/02-background/1-adequacy.tex` | unassigned |
-| `sections/02-background/2-criteria.tex` | unassigned |
-| `sections/02-background/3-benchmark-gaps.tex` | unassigned |
-| `sections/03-benchmark/0-overview.tex` | Nhóm 1 |
-| `sections/03-benchmark/1-subjects.tex` | Nhóm 1 |
-| `sections/03-benchmark/2-construction.tex` | Nhóm 1 |
-| `sections/03-benchmark/3-mrs-and-pairs.tex` | Nhóm 1 |
-| `sections/03-benchmark/4-trace-collection.tex` | Nhóm 1 |
-| `sections/03-benchmark/5-mutants-and-kills.tex` | Nhóm 1 |
-| `sections/03-benchmark/6-quality-and-format.tex` | Nhóm 1 |
-| `sections/03-benchmark/7-extensibility-license.tex` | Nhóm 1 |
-| `sections/04-framework/1-baselines.tex` | Nhóm 2 |
-| `sections/04-framework/2-sampling.tex` | Nhóm 2 |
-| `sections/04-framework/3-metrics.tex` | Nhóm 2 |
-| `sections/05-evaluation/0-setup.tex` | Nhóm 2 |
-| `sections/05-evaluation/1-rq1-effectiveness.tex` | Nhóm 2, TV2 (kiểm tra chéo) |
-| `sections/05-evaluation/2-rq2-composition.tex` | Nhóm 2 |
-| `sections/05-evaluation/3-rq3-systems.tex` | Nhóm 2, TV2 |
-| `sections/06-discussion/1-guidelines.tex` | unassigned |
-| `sections/06-discussion/2-threats.tex` | unassigned |
-| `sections/07-conclusion/1-summary.tex` | unassigned |
-| `sections/07-conclusion/2-availability.tex` | unassigned |
-| `tables/table1-related.tex` | unassigned |
-| `tables/table2-subjects.tex` | Nhóm 1 |
-| `tables/table3-criteria.tex` | unassigned |
-| `tables/table4-rq1.tex` | Nhóm 2 |
-| `tables/table5-tv2-delta.tex`, `tables/table8-tv2-moderators.tex`, `tables/tv2-numbers.tex` | TV2 (sinh bởi `code/experiments/make_tv2_paper_assets.py`) |
-
-Also write the owner in the `% Người phụ trách:` line at the top of each file.
 
 ## Thuật ngữ (glossary)
 
