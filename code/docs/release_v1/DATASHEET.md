@@ -9,7 +9,7 @@ Follows "Datasheets for Datasets" (Gebru et al., CACM 64(12), 2021). Package for
   running the programs; nothing is synthesized.
 * **Gap it fills.** Studies of MT adequacy rarely publish their test pairs, per-pair coverage and kill matrices
   together, so their results cannot be recomputed or compared.
-* **Who.** Group 1 of the MTEval project (HUST); built on the artifact of Ba et al. (ISSTA 2026), the SIR Siemens
+* **Who.** The MTEval project team (HUST); built on the artifact of Ba et al. (ISSTA 2026), the SIR Siemens
   programs and the MRs of Xie et al. (IST 2013) and Cao et al. (QSIC 2013).
 
 ## Composition

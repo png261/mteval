@@ -2,7 +2,7 @@
 """
 Download the subjects used by the TV2 evaluation straight from the Zenodo record, verifying each tarball against the
 md5 that Zenodo publishes for it (the md5s and some tarball names in mteval/data/catalog.json are out of date while
-nhóm 1 re-uploads the packages, so `mteval dataset download` fails). Needs ZENODO_TOKEN (the record is a draft).
+the packages are re-uploaded, so `mteval dataset download` fails). Needs ZENODO_TOKEN (the record is a draft).
 
 Run from code/:
     ZENODO_TOKEN=... python experiments/fetch_tv2_subjects.py [--subjects tcas ...] [--force]

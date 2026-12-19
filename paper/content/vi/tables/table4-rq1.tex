@@ -3,7 +3,7 @@
 % Cột "Gộp k=25": cùng cấu hình, k = 25. "--" = không xác định. 18/12: bảng chỉ mô tả; kiểm định ở Bảng tab:rq1-primary (paper_v3.py).
 % 10/12: nhóm 4 đổi từ MTcoverage sang k-MR (A_kMR1_branch, A_kMR2_branch; số từ results/meta/table4_rq1.csv, table4_pooled.csv); MTcoverage chuyển xuống cuối bảng.
 % 10/12 (đối chiếu lại với table4_rq1.csv, table4_pooled.csv): sửa 8 ô lệch 0,01 do làm tròn hai lần (từ 3 chữ số trong SUMMARY.md).
-% Tái tạo: python meta_eval.py → results/meta/table4_rq1.csv. Thứ tự cột theo thể loại rồi quy mô: Nhóm 1 chốt theo Bảng III.
+% Tái tạo: python meta_eval.py → results/meta/table4_rq1.csv. Thứ tự cột theo thể loại rồi quy mô, theo Bảng III.
 \begin{table*}[t]
   \centering
   \caption{Kendall $\tau_b$ giữa từng cách đo và MS trên từng hệ thống ($m=M_s$, 300 bộ test mỗi gói, 3 seed); cột cuối: $\tau_b$ trung bình random effects (TB RE) ở $k = 25$, không kèm CI. $^{\star}$: cách đo chính (Bảng~\ref{tab:rq1-primary}; TD không có hàng riêng, xem dưới); các hàng khác là biến thể, chỉ để kiểm tra độ bền. TB RE: random effects DerSimonian--Laird, CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. \mbox{--:}~không xác định (điểm không đổi; không có định danh input nguồn nên không tính k-MR với $q \ge 2$; hoặc input không phù hợp cho TD và TSDm; TD$_{lex}$ và TD$_{tfidf}$ cần input phù hợp với hai thành phần tái hiện được, chỉ replace có). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR dùng độ phủ nhánh. TD theo Giramata và cộng sự là TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ dùng khoảng cách Levenshtein. ``Không kiểm định'': không phải cách đo chính. $\ddagger$: trung bình nhân độ phủ dòng từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}

@@ -11,4 +11,3 @@ make arxiv                     # self-contained source tarball for arXiv (conten
 
 The bibliography uses `IEEEtran-vi.bst` (IEEEtran.bst with "và cộng sự" instead of "et al.") and `bstctl.bib` (more than 3 authors → first author + "và cộng sự"), as the course guide (III.1.3) asks.
 
-`tv2-preview.tex` previews only the TV2 part; see [`../../content/vi/README_TV2.md`](../../content/vi/README_TV2.md).
