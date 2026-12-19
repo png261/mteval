@@ -5,7 +5,7 @@
 \label{sec:sampling}
 \textbf{Size.}
 Every test suite has exactly $k$ pairs, $k \in \{25, 50, 100\}$ ($k=100$ for the main results); each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
-Only valid pairs (Section~\ref{sec:mrs}) are sampled.
+Only valid pairs (Section~\ref{sec:mrs}) are sampled; in Z3, the SAE pairs are sampled and count toward $k$, but their kills do not count in MS (Section~\ref{sec:kills}).
 \textbf{Number of MRs.}
 For a package $s$ with $M_s$ MRs ($M_s = 6$ for SQLite, DuckDB and grep; $M_s = 3$ for the other 8 packages), we consider $m = 1, \ldots, M_s$.
 Each test suite at level $m$ is assembled from one combination of $m$ MRs, cycling in turn through all $\binom{M_s}{m}$ combinations; each MR contributes $\lfloor k/m \rfloor$ pairs, and the remainder is distributed to MRs chosen at random within the combination.

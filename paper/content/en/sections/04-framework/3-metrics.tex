@@ -10,13 +10,13 @@ Kill cells that also have a crash or a timeout are excluded, because a crash on 
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-where $\mathrm{kill}^{s}$ is the kill matrix with the crash cells removed; in the code, this ground truth is \texttt{MS\_mt\_rel\_strict}.
-To check sensitivity to the ground truth, we recompute the results with the version that keeps crashes (MS$_{crash}$, \texttt{MS\_mt\_rel}) and the version computed only on the set of minimal mutants (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
+where $\mathrm{kill}^{s}$ is the kill matrix with the crash and timeout cells removed; in the code, this ground truth is \texttt{MS\_mt\_rel\_strict}.
+To check sensitivity to the ground truth, we recompute the results with the version that keeps the crash and timeout cells (MS$_{crash}$, \texttt{MS\_mt\_rel}) and the version computed only on the set of minimal mutants (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
 
 \textbf{Meta-metrics.}
 For each configuration (package, $m$, $k$), each test suite yields one score of the measure $X$ and one MS value.
 The quality of $X$ is Kendall's $\tau_b$ between these two sequences; $\tau_b$ corrects for ties, which are frequent because MS takes only a few distinct values.
-$\tau_b = 0$ means that the ranking by $X$ is unrelated to the ranking by MS and $\tau_b = 1$ that they agree completely; without ties, $\tau_b = 0.15$ means that of two randomly chosen test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
+Without ties, $\tau_b = 0.15$ means that of two randomly chosen test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
 To compare with traditional coverage, we use
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
@@ -43,10 +43,10 @@ Each measure has unit tests and is checked against the original paper, or agains
 Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}; a measure defined on fewer systems is \emph{not testable}. A count of \emph{positive} systems uses $\Delta\tau > 0$ before rounding. The upper CI bound is reported as the largest benefit the data still allow.
-  \item RQ2: a protocol choice is said to change the results considerably when the mean change of $\tau_b$ over the systems (point estimate) exceeds 0.1, and its CI is reported; a smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiplicity; for size, which was analyzed with one seed, no CI is available.
+  \item RQ2: a protocol choice is said to change the results considerably when the absolute mean change of $\tau_b$ over the systems (point estimate) exceeds 0.1, and its CI is reported; a smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiplicity; for size, which was analyzed with one seed, no CI is available.
   \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
 \end{itemize}
-A non-significant result means insufficient evidence, not evidence that two measures are equivalent; this is why the verdict \emph{equivalent} requires the whole CI inside the margin.
+A non-significant result is not evidence of equivalence, hence the margin required for \emph{equivalent}.
 % Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.
 This is a controlled, falsifiable experiment, but not a pre-registered one: the rules above were fixed on 18 December 2026, after preliminary results were available; to limit bias, the measure of each paper is chosen by that paper, not by us, and the baseline is the stronger one, which works against the new measures.
 \textbf{Proposed protocol.}

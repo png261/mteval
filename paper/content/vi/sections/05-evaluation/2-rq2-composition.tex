@@ -4,14 +4,14 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: $\tau_b$ của \covbranch{} là 0{,}51 thay vì 0{,}13 (+0{,}38; một seed, không có CI). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR ngẫu nhiên (Dirichlet) làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng, còn độ phủ dòng gần như không đổi. Số MR và $k$ thay đổi $\tau_b$ ít.}
+\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: $\tau_b$ của \covbranch{} là 0{,}51 thay vì 0{,}13 (+0{,}38; một seed, không có CI). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, vượt ngưỡng theo ước lượng điểm (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR ngẫu nhiên (Dirichlet) làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng, còn độ phủ dòng gần như không đổi. Số MR và $k$ thay đổi $\tau_b$ ít.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
 Khi gộp các bộ test có $k = 25$, 50 và 100 ($m = M_s$, một seed, trung bình qua các hệ thống), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi 0{,}38, vượt xa 0{,}1 và lớn nhất (không có CI vì chỉ một seed). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
 
 \textit{Gộp các tổ hợp MR.}
-Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr.
+Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr, còn TSDm giảm 0{,}12 (trị tuyệt đối cũng vượt ngưỡng, CI chứa 0).
 Mức tăng vượt ngưỡng 0{,}1 nhưng CI chứa 0 vì nó tập trung ở một số hệ thống: trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}35 khi gộp so với 0{,}14 khi tách.
 Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}; chưa kiểm chứng trên dữ liệu của họ).
 
@@ -21,6 +21,5 @@ Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] 
 Mức tăng dưới ngưỡng 0{,}1, nhưng vì MC tăng (CI không chứa 0) còn độ phủ dòng thì không, lợi thế của MC so với độ phủ dòng sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
 
 \textit{Số MR và kích thước $k$.}
-Khi tính trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}).
-Tăng $k$ từ 25 lên 100 cũng thay đổi ít, trừ k-MR ($-0{,}09$) và độ phủ dòng, vốn bão hoà khi bộ test lớn (\vSizeCli{} [\vSizeClilo; \vSizeClihi]); vì vậy lợi thế của một cách đo so với độ phủ dòng phụ thuộc vào $k$ được chọn.
+Trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}); tăng $k$ từ 25 lên 100 thay đổi ít, trừ k-MR ($-0{,}09$) và độ phủ dòng, vốn bão hoà (\vSizeCli{} [\vSizeClilo; \vSizeClihi]), nên lợi thế so với độ phủ dòng phụ thuộc vào $k$.
 \input{figures/fig3-rq2-trend}

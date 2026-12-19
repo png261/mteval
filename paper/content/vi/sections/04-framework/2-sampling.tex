@@ -6,7 +6,7 @@
 \label{sec:sampling}
 \textbf{Kích thước.}
 Mọi bộ test có đúng $k$ cặp, $k \in \{25, 50, 100\}$ ($k=100$ cho kết quả chính); mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
-Chỉ cặp hợp lệ (Mục~\ref{sec:mrs}) được lấy.
+Chỉ cặp hợp lệ (Mục~\ref{sec:mrs}) được lấy; ở Z3, cặp SAE vẫn được lấy và tính vào $k$, nhưng kill của chúng không tính vào MS (Mục~\ref{sec:kills}).
 \textbf{Số MR.}
 Với gói $s$ có $M_s$ MR ($M_s = 6$ cho SQLite, DuckDB và grep; $M_s = 3$ cho 8 gói còn lại), chúng tôi xét $m = 1, \ldots, M_s$.
 Mỗi bộ test cho mức $m$ được ghép từ một tổ hợp $m$ MR, lần lượt xoay vòng qua cả $\binom{M_s}{m}$ tổ hợp; mỗi MR góp $\lfloor k/m \rfloor$ cặp, phần dư chia cho các MR chọn ngẫu nhiên trong tổ hợp.

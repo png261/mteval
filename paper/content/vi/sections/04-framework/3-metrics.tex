@@ -11,13 +11,13 @@ Khả năng phát hiện lỗi của một bộ test $T$ được đo bằng mut
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash; trong mã, đáp án này là \texttt{MS\_mt\_rel\_strict}.
-Để kiểm tra độ nhạy theo đáp án, chúng tôi tính lại với bản không bỏ crash (MS$_{crash}$, \texttt{MS\_mt\_rel}) và bản chỉ tính trên tập mutant tối thiểu (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
+trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash hoặc timeout; trong mã, đáp án này là \texttt{MS\_mt\_rel\_strict}.
+Để kiểm tra độ nhạy theo đáp án, chúng tôi tính lại với bản giữ các ô crash và timeout (MS$_{crash}$, \texttt{MS\_mt\_rel}) và bản chỉ tính trên tập mutant tối thiểu (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
 
 \textbf{Meta-metric.}
 Với mỗi cấu hình (gói, $m$, $k$), mỗi bộ test cho một điểm của cách đo $X$ và một giá trị MS.
 Chất lượng của $X$ là Kendall $\tau_b$ giữa hai dãy này; $\tau_b$ hiệu chỉnh cho giá trị hoà, vốn nhiều vì MS chỉ nhận ít giá trị khác nhau.
-$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.
+Khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.
 Để so với độ phủ truyền thống, chúng tôi dùng
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
@@ -44,10 +44,10 @@ Mỗi cách đo có unit test và được đối chiếu với bài gốc, ho�
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
   \item RQ1: mỗi cách đo xác định trên ít nhất ba hệ thống nhận một nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}; cách đo xác định trên ít hệ thống hơn là \emph{không kiểm định được}. Số hệ thống \emph{dương} đếm $\Delta\tau > 0$ trước khi làm tròn. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
-  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi mức thay đổi trung bình của $\tau_b$ qua các hệ thống (ước lượng điểm) vượt 0{,}1, kèm báo cáo CI; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh; với kích thước, vốn chỉ phân tích với một seed, không có CI.
+  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi trị tuyệt đối của mức thay đổi trung bình của $\tau_b$ qua các hệ thống (ước lượng điểm) vượt 0{,}1, kèm báo cáo CI; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh; với kích thước, vốn chỉ phân tích với một seed, không có CI.
   \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt được coi là dự báo được lợi thế của MC nếu CI 95\% của hệ số hồi quy không chứa 0.
 \end{itemize}
-Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau; vì vậy nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
+Kết quả không có ý nghĩa thống kê không phải bằng chứng là như nhau, nên nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.
 Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài do chính bài gốc chọn, không phải chúng tôi, và baseline là baseline mạnh hơn, điều này bất lợi cho các cách đo mới.
 \textbf{Giao thức đề xuất.}
