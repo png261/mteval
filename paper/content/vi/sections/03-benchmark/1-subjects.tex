@@ -1,10 +1,15 @@
 % 03-benchmark / 1-subjects — phân loại hệ thống theo thể loại × quy mô
 % Người phụ trách: Nhóm 1
-\subsection{Phân loại hệ thống: thể loại và quy mô}
+\subsection{Phân loại hệ thống: Thể loại và quy mô}
 \label{sec:subjects}
-Hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương trình chứ không chỉ vào số dòng mã, nên hệ thống được xếp theo hai trục.
-Trục \emph{thể loại} gồm sáu nhóm, phân theo dạng input: DBMS (câu lệnh SQL), SMT solver (công thức logic), xử lý văn bản (mẫu tìm kiếm và văn bản), lập lịch (chuỗi lệnh trên hàng đợi tiến trình), tính toán số (bảng số) và logic điều khiển (vector số đi qua nhiều điều kiện lồng nhau).
-Trục \emph{quy mô} gồm Nhỏ ($<$1k LOC, bảy chương trình Siemens của SIR~\cite{do2005sir}), Trung bình (1k--100k, grep) và Lớn ($>$100k).
-Ba hệ thống lớn dùng đúng các phiên bản của Ba và cộng sự~\cite{ba2026mc}: SQLite (check-in \texttt{c66c77} trên nhánh 3.40), DuckDB~0.5.1 và Z3~4.13.0; các chương trình SIR dùng bản~2.0 (replace bản~2.1) và grep bản~2.4.2.
-Không tập hệ thống nào đại diện được cho mọi phần mềm, nhưng 11 hệ thống ở đây trải từ 135 đến khoảng 508 nghìn dòng mã và gồm cả chương trình nhỏ quen dùng trong nghiên cứu kiểm thử lẫn phần mềm đang được dùng thực tế.
+Hệ thống được xếp theo hai trục, vì hiệu quả của một tiêu chí có thể phụ thuộc vào loại chương trình chứ không chỉ vào số dòng mã.
+Trục \emph{thể loại} gồm sáu nhóm, phân theo dạng input.
+DBMS nhận câu lệnh SQL, SMT solver nhận công thức logic, còn xử lý văn bản nhận mẫu tìm kiếm và văn bản.
+Lập lịch nhận chuỗi lệnh trên hàng đợi tiến trình, tính toán số nhận bảng số, còn logic điều khiển nhận vector số đi qua nhiều điều kiện lồng nhau.
+Trục \emph{quy mô} gồm ba tầng: Nhỏ ($<$1k LOC), Trung bình (1k--100k) và Lớn ($>$100k).
+Tầng Nhỏ gồm bảy chương trình SIR~\cite{do2005sir}, tầng Trung bình gồm grep.
+Ba hệ thống lớn dùng đúng các phiên bản của Ba và cộng sự~\cite{ba2026mc}: SQLite check-in \texttt{c66c77} trên nhánh 3.40, DuckDB~0.5.1 và Z3~4.13.0.
+Các chương trình SIR dùng bản~2.0, riêng replace dùng bản~2.1, còn grep dùng bản~2.4.2.
+Không tập hệ thống nào đại diện được cho mọi phần mềm.
+11 hệ thống ở đây trải từ 135 dòng đến khoảng 508.000 dòng mã, gồm cả chương trình nhỏ quen dùng trong nghiên cứu kiểm thử lẫn phần mềm đang được dùng thực tế.
 \input{tables/table2-subjects}

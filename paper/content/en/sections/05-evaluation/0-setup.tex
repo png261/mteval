@@ -1,9 +1,7 @@
-% 05-evaluation / 0-setup — experimental setup
-% Scripts: code/experiments/full_v1/run_full.sh (scoring), run_combo.sh (Fig. 2, cost), results/SUMMARY.md, results_combo/COMBO_SUMMARY.md (11 packages)
-% Data: Zenodo package 10.5281/zenodo.24424157, downloaded on 2026-12-08 (MANIFEST.sha256 checked). 16 CPUs, Python 3.12.
-We run 3 baselines and the measures of 5 groups (Table~\ref{tab:criteria}) on all 11 packages of \mteval{} (Table~\ref{tab:subjects}).
-Test suites have a fixed size $k$ and are composed from $m = 1, \ldots, M_s$ MRs as described in Section~\ref{sec:sampling}, with 3 seeds.
-Each measure is scored by Kendall $\tau_b$ against \texttt{MS\_mt\_rel\_strict} and by $\Delta\tau$ relative to \covline{} (95\% CI, Holm), and then pooled across packages with random effects (Section~\ref{sec:metrics}).
-Table~\ref{tab:rq1} gives the results for the all-MR configuration; Fig.~\ref{fig:rq2} gives the results by package and number of MRs.
-Sections~\ref{sec:rq1}, \ref{sec:rq2} and \ref{sec:rq3} answer RQ1, RQ2 and RQ3.
-All experiments can be re-run with the scripts in \texttt{code/experiments/full\_v1}; the cross-check analysis (Tables~\ref{tab:tv2-delta} and~\ref{tab:tv2-moderators}) and its results are in \texttt{code/experiments/tv2\_v5}.
+% 05-evaluation / 0-setup. English version of ../vi; 18/12 (PAPER_TODO_v3): one main analysis.
+% Scripts: code/experiments/full_v1/ (make_suites.py, score_metrics.py, meta_eval.py: per-system tau_b; paper_v3.py: inference, tables tab:rq1-primary, tab:rq3-identical).
+% Data check on 18/12: rerunning from the Zenodo v1 packages on 7 systems reproduced the committed tau_b to 4 digits for every measure checked; the 4 large systems were not rerun.
+We score traditional coverage and the measures of Table~\ref{tab:criteria} on all 11 systems of \mteval{} (Table~\ref{tab:subjects}).
+Each test suite has a fixed size $k$ and is assembled from $m = 1, \ldots, M_s$ MRs with 3 seeds, as described in Section~\ref{sec:sampling}.
+The main results use $k = 100$ and test suites with all MRs ($m = M_s$), giving 300 test suites per system.
+On each system, each measure is scored by its Kendall $\tau_b$ with MS, and its $\Delta\tau$ relative to \covbranch{} is averaged over the systems (Section~\ref{sec:metrics}).

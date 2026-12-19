@@ -29,6 +29,6 @@
     \node[anchor=center] at (4.55,-8.5) {$2/8$};
     \node[anchor=center] at (5.8,-8.5) {$3/8$};
   \end{tikzpicture}
-  \caption{Illustrative example: one test pair on an 8-line program; the number in each cell is the execution count of the line on the source side ($t_a$) and on the follow-up side ($t_b$). Traditional coverage counts every line executed by at least one side, differential coverage counts only the lines executed by exactly one side (lines 4 and 5), and the execution-frequency group additionally counts line 3, which both sides execute but with different counts. Lines 1, 2 and 6 are executed identically on both sides: they increase traditional coverage even though the MR cannot distinguish the two executions on this code.}
+  \caption{Illustrative example: one test pair on an 8-line program; the number in each cell is the execution count of the line on the source side ($t_a$) and on the follow-up side ($t_b$). Traditional coverage counts every line executed by at least one side, differential coverage counts only the lines executed by exactly one side (lines 4 and 5), and the execution-frequency group additionally counts line 3, which both sides execute but with different counts. Lines 1, 2 and 6 are executed with the same count on both sides: they increase traditional coverage even though the MR cannot distinguish the two executions on this code.}
   \label{fig:example}
 \end{figure}

@@ -1,10 +1,21 @@
-% 06-discussion / 1-guidelines
-% Each recommendation rests on a result of Section V: (1) Table tab:rq1 + Section V-A; (2) Sections V-B, V-C (MR combinations, k); (3) Section IV-C (cost) + Table tab:rq1 (group 5);
-%   (4) Section VI-B (crash-only kills 23%/35%, unreached mutants) + Section V-C (saturation).
+% 06-discussion / 1-guidelines. English version of ../vi; 18/12 (PAPER_TODO_v3): three recommendations ordered by certainty.
 \subsection{Practical Recommendations}
+Each recommendation states how strong its evidence is.
 \begin{itemize}
-  \item \textit{Choosing a measure.} Once the test suite size is fixed, the data here are not sufficient to claim that any measure exceeds \covline, so \covline{} and \covbranch{} remain a reasonable default choice; the differential measures (mc\_hit, MC) are the best candidates when per-side coverage is already available, with a small advantage in the same direction in most systems, but their advantage varies by system (clear on replace, DuckDB and grep, absent on tot\_info), so it should be re-checked on one's own system.
-  \item \textit{Evaluation method.} When evaluating a criterion on test suites that mix several MRs, the test suite size should be fixed and the correlation computed within each MR combination; pooling all MRs creates a spurious correlation (Section~\ref{sec:rq2}).
-  \item \textit{Cost.} The coverage-based and differential measures can be computed in under 0.1 seconds for a test suite of 100 pairs (at most 0.4 seconds on the DBMSs). The input diversity measures are the cheapest because they do not require running the program, but they have a correlation close to 0 with the mutation score on the systems studied here, so they cannot yet replace execution-based measures.
-  \item \textit{Building a benchmark.} The proportion of kills that appear only with a crash and the number of unreached mutants should be reported separately, because both change the mutation score; for large test suites, coverage saturation should also be checked, because the score then no longer distinguishes the test suites.
+  \item \textit{Evaluating a criterion (strong for size, weak for the rest).} Not fixing size adds +0.38 [+0.32; +0.44] to the correlation of branch coverage. Pooling and random MR shares change the $\tau_b$ of the measures by less than 0.1 or with a CI containing 0 (RQ2).
+  Based on RQ2, we propose five steps:
+  \begin{enumerate}
+    \item fix the test suite size $k$ and report results for several values of $k$;
+    \item compute the correlation within each MR combination, without pooling the combinations;
+    \item keep the share of pairs of each MR fixed across test suites: RQ2 suggests that random shares raise the $\tau_b$ of MC and BCMD slightly, below the 0.1 threshold, but fixed shares were not compared directly;
+    \item compare against branch coverage, not only line coverage;
+    \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
+  \end{enumerate}
+  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive (RQ1).  \item \textit{Checking a measure on one's own system (fairly certain).} The advantage of MC and BCMD varies widely across systems, and the share of identical pairs does not predict it (RQ3). Check a measure against branch coverage on the target system before relying on it.
+  \item \textit{Building benchmarks (descriptive).} Report two numbers separately: the share of kills that occur only with a crash, and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}
+
+\textit{Why the advantage varies.}
+For a mutant, a pair is in the \emph{differential region} if it executes the mutant's line on exactly one side, and in the \emph{common region} otherwise.
+The Mantel--Haenszel odds ratio (OR)~\cite{mantel1959statistical} of killing the mutant in the differential versus the common region, stratified by mutant, has a bootstrap CI (300 resamples of mutants) above 1 on \tvMHgt{} systems and below 1 on \tvMHlt; the CI of tcas contains 1, and tot\_info has no informative mutant. Pooled with random effects over the other 10 systems, it is \tvMHor{} [\tvMHlo; \tvMHhi], which contains 1.
+The three systems where MC helps all have an OR above 1, but so do SQLite, schedule and schedule2, so where the MRs expose faults explains the variation only in part.

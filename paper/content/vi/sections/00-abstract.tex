@@ -1,19 +1,20 @@
 % ---------------------------------------------------------------------
 % Tóm tắt (Abstract) — viết CUỐI CÙNG, sau khi có kết quả thực nghiệm sơ bộ (Mục V).
-% Tương ứng RCAEval: Abstract (khoảng trống → benchmark → framework → kết quả sơ bộ → link).
 % ---------------------------------------------------------------------
 \begin{abstract}
-% Câu 1 — Bối cảnh; Câu 2 — Khoảng trống. (Abstract không trích dẫn.)
-Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, kéo theo nhu cầu đo độ đủ của bộ test MT, tức là bộ test có khả năng phát hiện lỗi tốt đến đâu.
-Tuy nhiên, MT chưa có benchmark và framework dùng chung để đánh giá các tiêu chí này: mỗi tiêu chí được đánh giá riêng rẽ trên dữ liệu và giao thức riêng, phần lớn trên chương trình nhỏ và không kiểm soát kích thước bộ test, nên chưa thể biết tiêu chí nào thực sự dự đoán được khả năng phát hiện lỗi.
-% Câu 3--4 — Đóng góp dataset (số liệu: Bảng~\ref{tab:subjects}, Zenodo v1.0; quần thể mutant, sáu bước, bốn tiêu chí: Mục III, 0-overview và 6-quality-and-format); Câu 5 — Đóng góp framework.
-Chúng tôi giới thiệu \mteval{}, bộ benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn MR (49.604 cặp hợp lệ), độ phủ của từng bên trong cặp và kill matrix giữa cặp test và 44.403 mutant.
-Mỗi hệ thống dùng toàn bộ quần thể mutant do Mull sinh ra (trừ 68 mutant vượt giới hạn thời gian hoặc bộ nhớ), và mọi gói dữ liệu được tạo theo cùng một quy trình sáu bước trong các ảnh Docker cố định phiên bản, rồi được kiểm chứng theo bốn tiêu chí: nhãn kill đúng, đáp án phân biệt được các bộ test, khớp với số liệu của bài gốc và tái lập được trên máy khác, kèm báo cáo các chỗ chưa đạt (như MC và MS của Z3 so với bài gốc).
-Trên bộ dữ liệu này, framework \mteval{} so sánh bảy cách đo thuộc năm nhóm, lấy từ sáu công trình đã công bố, với cùng đáp án và cùng kích thước bộ test, bằng tương quan Kendall giữa giá trị cách đo và mutation score.
-Với bộ test 100 cặp, các cách đo dựa trên khác biệt giữa hai lần chạy có tương quan gộp cao nhất (0,16 với cách đo theo số lần thực thi và 0,15 với Metamorphic Coverage, so với 0,07 của độ phủ dòng), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm, và kết quả khác nhau nhiều giữa các hệ thống.
-Khi tính riêng trong từng tổ hợp MR, tương quan thay đổi ít theo số MR trong bộ test; nếu gộp các MR mà không tách, khác biệt giữa các MR tạo ra tương quan giả.
-% Số liệu: Bảng tab:rq1 (cột Gộp, k = 100) và Mục V-B, V-C. Abstract trên form arXiv phải là tiếng Anh (tối đa 1.920 ký tự): dịch sau khi chốt.
-% Liên kết artifact: giữ ngoài khung tomtat để luôn hiển thị (như RCAEval đặt link trong abstract).
+Kiểm thử biến hình (MT) được dùng rộng rãi cho các hệ thống không có oracle, như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver.
+Để tin một bộ test MT, cần biết nó phát hiện lỗi tốt đến đâu.
+Nhiều tiêu chí đủ riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test.
+Vì vậy chưa rõ tiêu chí nào thực sự tốt hơn độ phủ mã thông thường.
+Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ với 52.092 cặp test (49.604 cặp hợp lệ) gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant.
+Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
+Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
+Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên về Kendall $\tau_b$ với mutation score (MS), còn Test Set Diameter có xu hướng kém hơn.
+Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình là \vDMC{} và chưa loại được mức lợi tới \vHiMC{}, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
+Giao thức đánh giá làm thay đổi tương quan nhiều hơn việc chọn cách đo.
+Không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
+Gộp các tổ hợp MR làm $\tau_b$ của MC, BCMD và Test Set Diameter thay đổi từ 0{,}12 đến 0{,}19, dù không CI nào loại được 0, điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
+Lợi thế của một cách đo dao động mạnh giữa các hệ thống, nhưng tỷ lệ cặp có hai bên chạy giống hệt nhau không dự báo được lợi thế của cách đo nào.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

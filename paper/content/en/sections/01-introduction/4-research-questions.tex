@@ -1,14 +1,13 @@
-% 01-introduction / 4-research-questions
-% Evidence: RQ1 Section V-A (Tables IV, V, Fig. 4); RQ2 Section V-B (Fig. 5); RQ3 Section V-C (I², moderators, Mantel–Haenszel).
-On this benchmark we answer three research questions.
+% 01-introduction / 4-research-questions. English version of ../vi; 18/12 (PAPER_TODO_v3).
+On this benchmark, we answer three research questions, each tied to a limitation above.
 \begin{itemize}
-  \item \RQ{1} (Effectiveness): When the test suite size is fixed, which measures rank MT test suites by mutation score better than line coverage?
-  \item \RQ{2} (Test suite composition): How do the number of MRs in a test suite, the way MRs are pooled and the test suite size $k$ change the correlation?
-  \item \RQ{3} (Differences across systems): Do the size tier, the number of MRs, $k$, or the code where the two executions of a pair differ explain why the results differ across systems?
+  \item \RQ{1} (Effectiveness): With test suite size fixed, do five published adequacy measures rank MT test suites by mutation score better than branch coverage, and by how much at most?
+  \item \RQ{2} (Evaluation protocol): How much do evaluation choices, such as pooling MR combinations, random MR shares or not fixing test suite size, change the measured effectiveness of a criterion?
+  \item \RQ{3} (Where they help, exploratory): Does the advantage of each measure depend on the system, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
 \end{itemize}
-Each question has one decision rule.
-For RQ1, a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
-For RQ2, a correlation is called spurious when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
-For RQ3, a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for an odds ratio).
-% Scientific philosophy (course guide IT5440, I.3).
-Our approach is a controlled, falsifiable experiment: the Holm correction of RQ1 was fixed in the evaluation protocol before the experiments (the thresholds of RQ2 and RQ3 were set after the first results), and all data and code are released so that others can check the results.
+Section~\ref{sec:metrics} gives a decision rule for each question. The main findings are as follows.
+\begin{itemize}
+  \item \textit{RQ1.} No. None of the five measures beats branch coverage reliably. The branch coverage Manhattan distance (BCMD) and the MR-aware measure k-MR gain at most \vHiBCMD{} and \vHiKMR{}, Test Set Diameter (TSDm) tends to be worse, and MC is inconclusive: its mean gain is \vDMC{}, but a gain of up to \vHiMC{} cannot be ruled out.
+  \item \textit{RQ2.} A lot. Not fixing size has the largest effect: the correlation of branch coverage rises from 0.13 to 0.51. Pooling MR combinations shifts the mean $\tau_b$ of MC, BCMD and TSDm by 0.12 to 0.19, but every 95\% CI contains 0.
+  \item \textit{RQ3.} For MC and BCMD, yes: MC helps on three systems and is worse on one, BCMD helps on one and is worse on three. The share of identical pairs predicts the advantage of none of the four measures tested.
+\end{itemize}

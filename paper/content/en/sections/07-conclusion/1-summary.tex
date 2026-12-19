@@ -1,7 +1,14 @@
-% 07-conclusion / 1-summary
-% Data: Table tab:rq1 (Pooled, k = 100), Sections V-A, V-B. No new information beyond the previous sections.
-To fill the lack of a shared benchmark and framework for MT adequacy criteria, this paper presents \mteval{}, which consists of a benchmark at the level of individual test pairs for 11 C/C++ systems and a framework that compares MT adequacy criteria under the same ground truth and the same test suite size.
-For RQ1, the differential measures have the highest pooled correlation with the mutation score ($\tau_b$ 0.15--0.16 versus 0.07 for \covline), but this advantage is small and no longer statistically significant after Holm correction, and the results differ considerably across systems ($I^2$ from 75\% to 88\% for the differential measures); the same ranking holds under six other rank-based meta-metrics, and the advantage of MC roughly halves when minimal mutants are the ground truth.
-For RQ2, the number of MRs in the test suite has little effect on the correlation when it is computed separately within each MR combination, whereas pooling MR combinations creates a spurious correlation.
-For RQ3, none of the system characteristics we tested explains the differences between systems.
-In future work, we will fill the empty cells of the category and size tier matrix (Table~\ref{tab:subjects}), in particular compilers and the medium tier, add real faults with coverage, add new measures, and analyze the causes of the differences between systems.
+% 07-conclusion / 1-summary. English version of ../vi; 18/12 (PAPER_TODO_v3). No information beyond the previous sections.
+This paper presents \mteval{}, a pair-level benchmark of 11 C/C++ systems.
+Its framework compares MT adequacy criteria under one ground truth and test suite size.
+We used it to compare five published measures with branch coverage.
+None of them is reliably better than branch coverage, so branch coverage remains a sensible default.
+BCMD, k-MR and TSDm are not better.
+The advantage of MC is inconclusive, and MC is not better with minimal mutants.
+The advantage of MC and BCMD depends strongly on the system, and the share of identical pairs does not predict it for any measure.
+Most importantly, not fixing test suite size changes the correlation of branch coverage a lot, by +0.38 [+0.32; +0.44].
+Pooling MR combinations also changes them on the point estimate, though its CI contains 0.
+These two choices may help explain why the original papers report stronger results.
+We propose a five-step protocol intended to avoid these effects.
+Next, we will extend the benchmark to enough systems to settle the question for MC, about \vNeedMC{} by our estimate (Section~\ref{sec:threats}).
+It will add more systems per category, compilers and real faults.

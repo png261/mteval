@@ -53,6 +53,7 @@ MTEVAL_OUT_DIR=$PWD/results_combo python meta_combo.py --source combo && python 
 |---|---|
 | `results/SUMMARY.md`, `results/meta/` | 11 subjects: Table IV (`table4_rq1.csv`, `table4-rq1*.tex`), pooled τ, k-sensitivity, ground-truth sensitivity, size control, binary outcome, duplicate metrics, `registered_meta.csv` (all registered meta-metrics), `tau_all.csv` |
 | `results/SUMMARY_paper5.md`, `results/meta_paper5/` | the same for the paper's 5 subjects |
+| `results/meta_v3/` | main analysis of the paper (v3): Δτ vs C_branch per system, mean + t CI, Holm over the measures defined on ≥ 3 systems (`rq1_primary*.csv`), robustness (`rq1_robustness.csv`; the alternative ground truths average τ_b over the 3 seeds, as `table4_rq1.csv` holds only the primary one), RQ3 (`rq3_identical.csv`, `rq3_regression.csv`), RQ2 protocol factors (`rq2_factors.csv`: change of τ_b per system, mean + t CI); from `paper_v3.py` (`--paper ../../../paper/content` also writes the paper tables). TD_giramata on replace comes from `results/meta/extra_tau.csv` |
 | `results/meta/pooled_*.csv`, `pooled_meta_report.md`, `rank_agreement.csv` | registered meta-metrics pooled over subjects (median, IQR) and agreement of their metric rankings with Kendall τ_b |
 | `results/meta/real_fault_*` | seeded SIR faults and SQLite real bugs as a second ground truth (k = 100 and 25) |
 | `results_combo/COMBO_SUMMARY.md`, `results_combo/meta/` | 11 subjects: τ per MR combination (median/IQR), Δτ vs C_line per m with Holm, Figure 2 (`fig3_rq2_trend_combo.pdf`) |

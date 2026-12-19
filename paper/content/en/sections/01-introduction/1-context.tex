@@ -1,11 +1,13 @@
 % 01-introduction / 1-context: paragraph 1, context
 % Sources checked against the PDFs in references/: Chen 1998, Rigger & Su 2020 (NoREC, TLP), Ba 2026, Inozemtseva 2014.
 Metamorphic testing (MT) addresses the oracle problem by checking, instead of each output on its own, a \emph{metamorphic relation} (MR) between the output of a source input and that of a follow-up input derived from it~\cite{chen1998metamorphic}.
-As a result, MT has become the leading approach for testing systems whose correct results are hard to specify, such as database management systems~\cite{rigger2020norec,rigger2020tlp}, compilers and SMT solvers~\cite{ba2026mc}.
+As a result, MT has become a widely used approach for testing systems whose correct results are hard to specify, such as database management systems (DBMSs)~\cite{rigger2020norec,rigger2020tlp}, compilers and SMT solvers~\cite{ba2026mc}.
 
-As MT becomes widely used, a natural question arises: how can we measure the \emph{test adequacy} of an MT test suite, i.e., how well that set of test pairs can detect faults?
+How, then, can we measure the \emph{test adequacy} of an MT test suite, i.e., how well that set of test pairs can detect faults?
 Both traditional measures have limitations when applied to MT.
-Code coverage is only weakly to moderately correlated with fault detection when test suite size is controlled~\cite{inozemtseva2014coverage}, and for MT it also fails to reflect the code that is actually validated by the relation between the two executions~\cite{ba2026mc}.
-Mutation score is closer to fault detection but very expensive: Metamorphic Coverage (MC) takes 359 times less time than mutation testing on the same systems~\cite{ba2026mc}.
-Many MT-specific criteria have therefore been proposed, based on the difference between the two executions of a test pair~\cite{cao2013correlation,ba2026mc}, on per-MR coverage~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy}, or on input diversity~\cite{giramata2025fairness,feldt2016diameter}.
-However, it remains unclear which criterion actually predicts fault detection, especially on large systems.
+Code coverage is only weakly to moderately correlated with fault detection when test suite size is controlled~\cite{inozemtseva2014coverage}.
+MT adds a problem of its own. When both sides of a pair run the same code in the same way, an MR is unlikely to expose a fault there, yet coverage still counts that code as covered~\cite{ba2026mc}.
+Mutation score is closer to fault detection but very expensive: Metamorphic Coverage (MC) is up to 359 times faster than mutation testing on the same systems~\cite{ba2026mc}.
+Many MT-specific criteria have therefore been proposed. They use the difference between the two executions of a pair~\cite{cao2013correlation,ba2026mc}, per-MR coverage~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy} or input diversity~\cite{giramata2025fairness}; the general Test Set Diameter~\cite{feldt2016diameter} can also be applied to MT test suites.
+Each of these measures was evaluated in its own paper, on its own systems and with its own protocol.
+To our knowledge, no independent evaluation has compared them under one ground truth and one test suite size. It is therefore still unclear which measure predicts fault detection best, especially on large systems.

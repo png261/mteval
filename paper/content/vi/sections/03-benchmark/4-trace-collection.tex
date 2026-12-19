@@ -5,6 +5,7 @@
 % Cặp có tập dòng hai bên giống hệt (cặp hợp lệ, elements.npz): tcas 3.788/4.082 (92,8%), tot_info 1.405/1.459 (96,3%); schedule, schedule2 ~70%.
 \subsection{Độ phủ từng bên (Bước 3)}
 \label{sec:collection}
-Hai bên $t_a$, $t_b$ của mỗi cặp được chạy riêng trên bản build có gcov, ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi của từng dòng.
+Bước 3 tạo ra điều kiện (b): độ phủ của từng bên.
+Hai bên $t_a$ và $t_b$ của mỗi cặp được chạy riêng trên bản build có gcov.
+Mỗi lần chạy ghi lại dòng, nhánh, hàm được thực thi và số lần thực thi của từng dòng.
 Vì độ phủ được lưu cho \emph{từng bên} của \emph{từng cặp}, mọi cách đo ở Mục~\ref{sec:bg-criteria} đều tính được mà không phải chạy lại chương trình.
-Dữ liệu cũng cho thấy giới hạn của các cách đo vi sai: ở tcas và tot\_info, 93\% và 96\% cặp hợp lệ có hai bên chạy qua đúng cùng các dòng, nên MC theo dòng bằng 0 trên các cặp này dù độ phủ truyền thống vẫn tăng.

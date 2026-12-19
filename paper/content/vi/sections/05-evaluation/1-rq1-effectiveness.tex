@@ -1,32 +1,45 @@
 % 05-evaluation / 1-rq1-effectiveness — RQ1
-% Người phụ trách: Nhóm 2 (TV1 Đức; số liệu của mọi cách đo từ lần chạy chung); kiểm tra chéo: TV2 (A. Quang Anh)
-% Số liệu: results/SUMMARY.md §5 (Bảng IV, partial τ), §8 (đáp án) — 11 gói; kiểm tra chéo: tables/tv2-numbers.tex (Bảng V); dữ liệu: code/experiments/tv2_v5/results (kiểm: python experiments/tv2_v5/check_tables.py)
+% Người phụ trách: Nhóm 2 (TV1 Đức). 18/12 (PAPER_TODO_v3): viết lại theo một phân tích chính (hệ thống là đơn vị, baseline C_branch, năm cách đo gốc).
+% Số liệu: tables/v3-numbers.tex, tables/table5-rq1-primary.tex (paper_v3.py -> results/meta_v3/rq1_primary.csv, rq1_primary_cline.csv, rq1_robustness.csv);
+%   Bảng IV: results/meta/table4_rq1.csv, table4_pooled.csv. Phân tích kiểm tra chéo cũ (TV2, Dirichlet, Bảng V cũ) không còn trong thân bài; xem code/experiments/tv2_v5.
+% Độ bền (rq1_robustness.csv): MS_crash MC +0,05 [-0,07; +0,17]; MS_min MC -0,01 [-0,09; +0,07]; k = 25 MC -0,03 [-0,18; +0,12]; biến thể so với C_branch:
+%   MC_branch +0,05, mc_hit +0,06 [-0,05; +0,17], BFHD -0,01, SFHD -0,02, SCMD -0,05, k-MR k=1 -0,02 [-0,06; +0,02], TD_lev -0,12 (6 hệ thống), MTcoverage +0,03 [-0,01; +0,08].
 \subsection{RQ1: Hiệu quả khi cố định kích thước bộ test}
 \label{sec:rq1}
-Bảng~\ref{tab:rq1} và Hình~\ref{fig:pooled} cho thấy các cách đo vi sai đứng đầu khi gộp qua 11 gói: mc\_hit đạt $\tau_b = 0{,}16$ [0{,}08; 0{,}24], MC$_{branch}$ và MC$_{line}$ 0{,}15, trong khi \covbranch{} đạt 0{,}10, k-MR 0{,}08 (với $k = 1$; 0{,}02 với $k = 2$ trên 8 gói tính được), \covline{} 0{,}07 và baseline ngẫu nhiên $-0{,}02$.
-Tuy vậy, không cách đo nào có $\Delta\tau$ so với \covline{} có ý nghĩa trong bất kỳ gói nào sau hiệu chỉnh Holm, và độ biến thiên giữa các gói rất lớn ($I^2 = 75$--$88\%$ với các cách đo vi sai): MC$_{line}$ đạt 0{,}43 trên replace và 0{,}39 trên DuckDB nhưng $-0{,}10$ trên tot\_info.
-Không có ý nghĩa thống kê ở đây không có nghĩa là các cách đo tương đương với \covline: kiểm định được làm riêng trong từng gói, và về ước lượng điểm MC$_{line}$ và mc\_hit cao hơn \covline{} ở 7 trong 10 gói so sánh được (MC$_{branch}$: 8 trong 10); khi $\Delta\tau$ được gộp qua các hệ thống trong phân tích độc lập ở cuối mục này, lợi thế của nhóm MC có CI 95\% không chứa 0 trước hiệu chỉnh.
-Phần thông tin vượt độ phủ dòng là có nhưng nhỏ: partial Kendall theo \covline{} trung bình 0{,}14 với mc\_hit, 0{,}13 với MC$_{branch}$ và MC$_{line}$, và chỉ 0{,}05 với k-MR ($k = 1$).
-Trên đúng hai DBMS mà Ba và cộng sự dùng \cite{ba2026mc}, MC$_{line}$ vượt \covline{} trên DuckDB (0{,}39 so với 0{,}18) nhưng ngang \covline{} trên SQLite (0{,}12 so với 0{,}12), nên kết luận MC tương quan với khả năng phát hiện lỗi tốt hơn độ phủ dòng chỉ đúng một phần khi kích thước bộ test được cố định.
-Các cách đo khoảng cách của Cao và cộng sự \cite{cao2013correlation} chỉ ngang \covline{} khi gộp ($\tau_b$ từ 0{,}05 với SCMD đến 0{,}09 với BFHD, so với 0{,}07), và các cách đo đa dạng input \cite{giramata2025fairness,feldt2016diameter} gần 0 (TSDm 0{,}01 trên 6 gói, TD$_{lev}$ $-0{,}02$; TD$_{lex}$ và TD$_{tfidf}$ chỉ xác định trên replace); BFHD và SFHD có tương quan dương yếu với CI không chứa 0 ([0{,}04; 0{,}13] và [0{,}03; 0{,}13]), nhưng không cách đo nào trong hai nhóm vượt \covline{} có ý nghĩa, nên các kết luận gốc ở Bảng~\ref{tab:criteria} chỉ đứng vững về hướng khi kích thước bộ test được cố định. % số liệu: results/SUMMARY.md §5 (11 gói)
-Theo đáp án, dùng \texttt{MS\_mt\_rel} cho $\tau_b$ gần như không đổi, còn với \texttt{MS\_mt\_min} các cách đo MC giảm khoảng một nửa (MC$_{line}$: 0{,}14 xuống 0{,}08, trung bình qua gói) trong khi \covline{} giữ nguyên.
-Tiêu chí k-MR \cite{fu2024adequacy} không vượt độ phủ truyền thống: với $k = 1$ nó là độ phủ của riêng các input nguồn nên gần với \covbranch{} (0{,}08 so với 0{,}10), và với $k \ge 2$ $\tau_b$ gộp gần 0.
-MTcoverage, một cách đo gắn với MR do chúng tôi tự định nghĩa phỏng theo \cite{liu2024mtcoverage} vì chưa đối chiếu được với bài gốc, đạt 0{,}13 ở $k = 100$ và 0{,}19 ở $k = 25$ (cao nhất bảng), nhưng cũng không vượt \covline{} có ý nghĩa; nó được báo cáo riêng ở cuối Bảng~\ref{tab:rq1} và không được tính là kết quả của bài gốc.
+\rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ tính được trên một hệ thống. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
+\input{tables/table5-rq1-primary}
+Ba cách đo có kết luận rõ (Bảng~\ref{tab:rq1-primary}).
+Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống.
+Cách đo k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
+Cả hai cận trên CI, tức lợi ích lớn nhất mà dữ liệu cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
+TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
+TD~\cite{giramata2025fairness} chỉ tính được trên replace.
+Đây là hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên TD không kiểm định được qua các hệ thống.
+
+MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình là \vDMC{}, dương ở \vPosMC/\vNMC{} hệ thống.
+CI rộng vì kết quả rất khác nhau giữa các hệ thống (Bảng~\ref{tab:rq1}).
+MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21).
+Nó nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác và kém hơn nhiều trên tot\_info ($-0{,}28$).
+Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB, 0{,}39 so với 0{,}18, nhưng bằng nhau trên SQLite ở mức 0{,}12.
+So với baseline yếu hơn \covline, lợi thế trung bình của MC trên 10 hệ thống mà \covline{} thay đổi (nó không đổi trên tcas) lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
+
+Hầu hết kết luận vẫn giữ với các đáp án khác trong kho mã nguồn (xem phần Tính sẵn có của dữ liệu).
+BCMD và k-MR vẫn có cận trên CI dưới 0{,}10, nhiều nhất +0{,}05, và TSDm vẫn có CI dưới 0.
+MC vẫn chưa kết luận được với MS$_{crash}$, ở +0{,}05 [$-0{,}07$; +0{,}17].
+Tuy nhiên, với MS$_{min}$, MC giảm còn $-0{,}01$ [$-0{,}09$; +0{,}07], nên nhãn của nó thành \emph{không tốt hơn}.
+Với $k = 25$, $\Delta\tau$ trung bình của MC giảm còn $-0{,}03$ [$-0{,}18$; $+0{,}12$], vẫn chưa kết luận được.
+Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (+0{,}01) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$.
+Các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1}, gồm SCMD, SFHD và BFHD, từ $-0{,}05$ đến $-0{,}01$.
+k-MR với $q = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn.
+MTcoverage (+0{,}03 [$-0{,}01$; +0{,}08]) không được kiểm định.
+% Meta-metric khác: code/experiments/full_v1/results/meta/rank_agreement.csv, pooled_meta_report.md (pool_meta.py; trung vị qua gói, k = 100, m = M_s).
+Thứ hạng của các cách đo cũng ít phụ thuộc vào việc chọn $\tau_b$ (Bảng~\ref{tab:meta-robust}).
+Xếp 14 cách đo của Bảng~\ref{tab:rq1} theo từng meta-metric khác, các meta-metric tương quan và so sánh theo cặp cho thứ hạng gần với thứ hạng theo $\tau_b$ (Spearman giữa hai thứ hạng 0{,}84--0{,}98).
+Các meta-metric theo quyết định khớp kém hơn (0{,}43--0{,}61), và mutual information khớp kém nhất (0{,}30).
+Phép kiểm tra này so thứ hạng của $\tau_b$, không so $\Delta\tau$ với \covbranch.
+\input{tables/table4b-meta-robust}
 \input{tables/table4-rq1}
-\input{figures/fig-pooled}
 
-\textit{Kiểm tra chéo bằng một phân tích độc lập.}
-Một quy trình phân tích thứ hai, cài đặt riêng, chấm lại các cách đo vi sai và khoảng cách: bộ test Cross-MR chia $k$ cặp cho các MR theo phân phối Dirichlet thay vì chia đều, đáp án tính trên các mutant được chạy tới, và $\Delta\tau$ so với \covline{} được gộp trực tiếp qua các hệ thống bằng random effects~\cite{dersimonian1986meta} với CI kiểu Hartung--Knapp--Sidik--Jonkman~\cite{inthout2014hksj}.
-Trên \tvNsubj{} hệ thống, \tvNsuitesCell{} bộ test mỗi ô, $k\in\{25,100\}$, Within-MR và Cross-MR, \textbf{không cách đo nào hơn \covline{} có ý nghĩa sau Holm} (\tvNholm{}/\tvNcmp{} phép so sánh; Bảng~\ref{tab:tv2-delta}).
-Nhóm MC có hướng tốt nhất: ở Cross-MR, $k=100$, \texttt{MC\_line} hơn \covline{} \tvMClineXHdD{} (CI 95\% [\tvMClineXHdLo; \tvMClineXHdHi]), dương ở \tvMClineXHdNp{}/\tvMClineXHdNs{} hệ thống, nhưng $p_{\text{Holm}}=\tvMClineXHdP$; trong từng MR lợi thế gần như biến mất ($\Delta\tau$ từ \tvMCwmrMin{} đến \tvMCwmrMax{}).
-Bảng~\ref{tab:tv2-delta} chỉ gồm cách đo của bài đã công bố~\cite{ba2026mc,cao2013correlation}; tám cách đo do nhóm tự đặt (\texttt{MC\_perMR}, \texttt{MC\_pairmean}, \texttt{C\_pair}, \texttt{C\_sub}, \texttt{C\_diff\_entropy}, \texttt{ED\_*}) không có bài gốc và, với \texttt{C\_diff\_entropy}, có hằng số tự chọn (0{,}6 và 0{,}4), nên vẫn nằm trong họ Holm \tvNholmFamily{} cách đo nhưng không được báo cáo; không cách đo nào trong số này qua Holm.
-\textit{Lực.} $\Delta\tau$ gộp nhỏ nhất mà kiểm định Hartung--Knapp phát hiện được với lực 80\% cho \texttt{MC\_line} là \tvMClineXHdMdeu{} khi chưa hiệu chỉnh và \tvMClineXHdMde{} ở bước Holm đầu tiên (cột MDE: \tvMdeXHdMin{}--\tvMdeXHdMax{}).
-Ước lượng \tvMClineXHdD{} nằm giữa hai mức này (lực \tvMClineXHdPow{}), nên kết quả âm sau Holm là do thiếu lực, không phải do MC tương đương \covline.
-Các bộ test dùng chung cặp nên SE bootstrap lạc quan, nhưng nhân SE lên 2 hoặc 3 lần thì CI gộp vẫn là [\tvSeInfTwoLo; \tvSeInfTwoHi] và [\tvSeInfThreeLo; \tvSeInfThreeHi]: độ rộng CI do khác biệt giữa các hệ thống quyết định.
-\textit{Bảng~\ref{tab:rq1} và Bảng~\ref{tab:tv2-delta}.} Hai phân tích cùng kết luận, nhưng \texttt{MC\_line} hơn \covline{} \tvDecA{} ở đây nhưng \tvDecE{} ở Bảng~\ref{tab:rq1}.
-Bỏ tcas (ở đó \covline{} không đổi nên $\tau_b$ của nó được gán \tvTcasCline) còn \tvDecB{}; chia đều các MR thay cho tỷ lệ Dirichlet còn \tvDecC{}; dùng cách ước lượng của Bảng~\ref{tab:rq1} (hiệu của hai $\tau_b$ gộp) vẫn là \tvDecDd{}.
-Tỷ lệ Dirichlet thay đổi giữa các bộ test nên $\tau_b$ một phần đo chênh lệch giữa các MR (như ở RQ2), và MC hưởng lợi nhiều hơn ($\tau_b$ \tvDecGapMC{} so với \tvDecGapCl{} của \covline{} trên 10 hệ thống chung).
-Phần còn lại khoảng 0{,}03 (các ô timeout, cách chia $\lfloor k/m\rfloor$) chưa được tách riêng.
-\input{tables/table5-tv2-delta}
-
-\rqanswer{1}{Không cách đo nào tốt hơn \covline{} có ý nghĩa sau hiệu chỉnh Holm, ở bất kỳ hệ thống nào và trong cả hai phân tích. Các cách đo vi sai (mc\_hit, MC) có $\tau_b$ gộp cao nhất (0{,}15--0{,}16 so với 0{,}07 của \covline) và là ứng viên tốt nhất, nhưng lợi thế nhỏ, mọi $\tau_b$ gộp ở $k = 100$ đều dưới 0{,}2, và lợi thế của MC giảm khoảng một nửa khi dùng mutant tối thiểu làm đáp án.}
+Từ đây có hai câu hỏi.
+RQ2 hỏi giao thức đánh giá làm thay đổi các tương quan này bao nhiêu, điều có thể giải thích một phần khoảng cách với kết quả mạnh hơn nhiều của các bài gốc (Bảng~\ref{tab:criteria}).
+RQ3 hỏi lợi thế của từng cách đo có phụ thuộc vào hệ thống không, và điều gì dự báo được nó.
