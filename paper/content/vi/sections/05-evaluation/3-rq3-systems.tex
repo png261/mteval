@@ -4,7 +4,7 @@
 %   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
 \subsection{RQ3 (khám phá): Khi nào MC có thể hữu ích}
 \label{sec:rq3}
-\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB. Nó kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng, \vRslopeX{} cho mỗi 10 điểm phần trăm. Với 11 hệ thống, xu hướng này chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
+\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB. Nó kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng, với hệ số góc \vRslopeX{} cho mỗi 10 điểm phần trăm. Với 11 hệ thống, xu hướng này chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
 \input{tables/table6-rq3-identical}
 Chúng tôi kiểm tra một đặc điểm mà người dùng có thể đo trước từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng.
 Trực giác là: nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau.

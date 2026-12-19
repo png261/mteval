@@ -16,8 +16,8 @@ Fig.~\ref{fig:example} shows, on one test pair, the code that the execution-base
         The coverage Manhattan distance (CMD) counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
         BCMD computes it on branches and SCMD on statements, which we measure as lines.
   \item \textit{Execution frequency}, group 3, also counts elements that both sides execute with different execution counts.
-        This group has no original measure of its own, so we report its two measures as variants.
-        The frequency-based Hamming distance (FHD) is one of the six distances of the same paper~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}.
+        No original paper makes a measure of this group its primary measure, so we report these measures as variants.
+        The frequency-based Hamming distance (FHD) is one of the six distances of Cao et al.~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}.
   \item \textit{MR-aware}, group 4: the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $q$ MRs.
         The original paper calls this parameter $k$; we use $q = 3$ on branch coverage, as it recommends.
         For $q \ge 2$, k-MR can only be computed when one source input is used for several MRs.

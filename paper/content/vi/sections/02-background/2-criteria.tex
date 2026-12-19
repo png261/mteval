@@ -18,8 +18,8 @@ Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nh
         Khoảng cách Manhattan theo độ phủ (CMD) đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
         BCMD tính nó trên nhánh, SCMD trên câu lệnh, ở đây đo theo dòng.
   \item \textit{Tần suất thực thi}, nhóm 3, tính thêm phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau.
-        Nhóm này không có cách đo gốc riêng, nên hai cách đo của nó được báo cáo như biến thể.
-        Khoảng cách Hamming theo tần suất (FHD) là một trong sáu khoảng cách của cùng bài~\cite{cao2013correlation}, còn \textit{mc\_hit} chỉ là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}.
+        Không bài gốc nào lấy một cách đo của nhóm này làm cách đo chính, nên các cách đo này được báo cáo như biến thể.
+        Khoảng cách Hamming theo tần suất (FHD) là một trong sáu khoảng cách của Cao và cộng sự~\cite{cao2013correlation}, còn \textit{mc\_hit} chỉ là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}.
   \item \textit{Gắn với MR}, nhóm 4: tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $q$ MR.
         Bài gốc gọi tham số này là $k$; chúng tôi dùng $q = 3$ trên độ phủ nhánh như bài gốc khuyến nghị.
         Với $q \ge 2$, k-MR chỉ tính được khi một input nguồn được dùng cho nhiều MR.
