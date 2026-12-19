@@ -1,0 +1,19 @@
+% Table — bốn tiêu chí kiểm chứng gói dữ liệu (Mục III-F). Tạo 17/12 từ văn bản cũ của 03-benchmark/6-quality-and-format.tex;
+% nguồn từng số: comment đầu tệp đó (báo cáo kiểm chứng 27/11, kiểm tra lại 08/12 trên 11 tarball MD5 = Zenodo).
+\begin{table}[t]
+  \centering
+  \caption{Bốn tiêu chí kiểm chứng gói dữ liệu, ngưỡng do chúng tôi đặt và kết quả trên 11 gói. Hai chỗ chưa đạt (Z3, NoREC) thuộc tiêu chí khớp bài gốc.}
+  \label{tab:checks}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{>{\raggedright}p{1.6cm} >{\raggedright}X >{\raggedright\arraybackslash}X}
+    \toprule
+    Tiêu chí & Ngưỡng & Kết quả \\
+    \midrule
+    (1) Nhãn kill đúng & Script chạy test khớp kỳ vọng của artifact gốc; ma trận lỗi SIR khớp; không ô kill trên cặp không hợp lệ hay không chạy qua dòng của mutant; chạy lại 200 ô ngẫu nhiên mỗi gói, $\ge$190 ô trùng & 66/66 (mỗi DBMS), 33/33 (Z3); SIR 99,85--100\%; 75/132 lỗi cài sẵn của SIR được phát hiện; 2.185/2.200 ô trùng, mỗi gói $\ge$195 \\
+    (2) Đáp án phân biệt được bộ test & Toàn quần thể hoặc $\ge$1.000 mutant; $\ge$30 mutant bị kill; không bộ test nào có MS 0 hay 100\%; $\ge$3 giá trị MS trong 10 bộ test của mỗi MR & 11/11 gói đạt; gói ít nhất có 42 mutant bị kill \\
+    (3) Khớp bài gốc & Độ phủ dòng lệch $\le$15\%, MC $\le$50\%, MS trong khoảng 2 lần, hoặc lệch có nguyên nhân rõ & Số test nguồn của SIR trùng~\cite{xie2013slice}; độ phủ dòng của hệ lớn lệch 2--4 điểm \%~\cite{ba2026mc}; chưa đạt: MC và MS của Z3, MS của NoREC \\
+    (4) Tái lập được & Đủ file theo schema, qua bước kiểm tra, tính lại được trên máy khác & Chỉ số tham chiếu tính lại khớp tuyệt đối; trên các bộ test được kiểm tra, độ phủ dựng lại trùng ở SIR, grep, lệch $\le$9 dòng ở hệ lớn; kill dựng lại trùng 97,75--100\% ô ở tcas, tot\_info, replace, schedule, schedule2; print\_tokens 135/158 và print\_tokens2 153/157 mutant với runner cũ (tỷ lệ ô \TODO{chưa dựng lại}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

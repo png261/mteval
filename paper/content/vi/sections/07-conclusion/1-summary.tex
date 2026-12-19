@@ -1,8 +1,8 @@
 % 07-conclusion / 1-summary
-% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
-% Số liệu: Bảng tab:rq1 (Gộp, k = 100), Mục V-A, V-B. Không có thông tin mới ngoài các mục trước.
-Để lấp khoảng trống thiếu benchmark và framework dùng chung cho các tiêu chí đủ của MT, bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí đủ của MT với cùng đáp án và cùng kích thước bộ test.
-Với RQ1, các cách đo vi sai có tương quan gộp cao nhất với mutation score ($\tau_b$ 0,15--0,16 so với 0,07 của \covline), nhưng lợi thế này nhỏ và không còn ý nghĩa thống kê sau hiệu chỉnh Holm, và kết quả khác nhau nhiều giữa các hệ thống ($I^2$ từ 75\% đến 88\% với các cách đo vi sai).
-Với RQ2, số MR trong bộ test ảnh hưởng ít tới tương quan khi tính riêng trong từng tổ hợp MR, còn gộp các tổ hợp MR tạo ra tương quan giả.
-Với RQ3, không đặc trưng nào chúng tôi kiểm tra giải thích được khác biệt giữa các hệ thống.
-Trong thời gian tới, chúng tôi sẽ lấp các ô còn trống của ma trận thể loại và tầng quy mô (Bảng~\ref{tab:subjects}), nhất là trình biên dịch và tầng trung bình, bổ sung lỗi thật có kèm độ phủ, thêm các cách đo mới, và phân tích nguyên nhân của khác biệt giữa các hệ thống.
+% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10; 18/12 theo PAPER_TODO_v3). Không có thông tin mới ngoài các mục trước.
+Để lấp khoảng trống thiếu benchmark và framework dùng chung cho các tiêu chí đủ của MT, bài báo giới thiệu \mteval{}, gồm một bộ benchmark ở mức từng cặp test cho 11 hệ thống C/C++ và một framework so sánh các tiêu chí với cùng đáp án và cùng kích thước bộ test.
+Bài báo kiểm tra trực giác rằng cách đo vi sai phải tốt hơn độ phủ vì MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau.
+Chúng tôi chưa tìm thấy tiêu chí dành riêng cho MT nào tốt hơn độ phủ nhánh một cách đáng tin, nên độ phủ nhánh vẫn là lựa chọn mặc định hợp lý; BCMD, k-MR và TSDm không tốt hơn nó, còn lợi thế của MC chưa kết luận được.
+MC giúp nhiều ở một số hệ thống; đặc điểm có thể giải thích điều này, hai bên của cặp thường chạy khác nhau, đo được mà không cần mutant và là giả thuyết đáng kiểm chứng.
+Quan trọng nhất, đánh giá tiêu chí mà không cố định kích thước bộ test, không tách theo tổ hợp MR hoặc không cố định tỷ lệ MR sẽ phóng đại kết quả, điều có thể giải thích vì sao các bài gốc báo kết quả mạnh hơn.
+Trong thời gian tới, chúng tôi sẽ mở rộng benchmark lên đủ số hệ thống để kết luận về MC (ước tính hơn 100 hệ thống) và để mỗi thể loại có nhiều hệ thống, lấp các ô còn trống của ma trận thể loại và tầng quy mô (Bảng~\ref{tab:subjects}), nhất là trình biên dịch, và bổ sung lỗi thật có kèm độ phủ.

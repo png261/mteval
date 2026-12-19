@@ -1,18 +1,25 @@
-% 02-background / 2-criteria
-% Source of each conclusion: header comment of tables/table3-criteria.tex. Measure names in the code: group 1 C_line, C_branch;
-%   group 2 MC_line, MC_branch, MC_func and BCMD, SCMD; group 3 mc_hit (C_hit_diff) and BFHD, SFHD; group 4 A_kMR1_branch, A_kMR2_branch (k-MR); group 5 TD_*, TSDm.
-% The definition of MTcoverage (Liu 2024, paywalled) could not be checked, so k-MR of Fu 2024 (checked against the PDF) is the measure of group 4.
+% 02-background / 2-criteria. English version of ../vi; 18/12 (PAPER_TODO_v3): one original measure per paper.
+% Code names: MC_line (Ba), BCMD (Cao), A_kMR3_branch (Fu, k = 3 for branch coverage: references/Fu_kMR_arXiv2024.pdf Section V-A),
+%   TD_lexical + TD_tfidf (Giramata, 2 of 6 FDS components), TSDm (Feldt). Variants: MC_branch, MC_func, SCMD, SFHD, BFHD, A_kMR1/2_branch, TD_levenshtein; mc_hit = C_hit_diff.
 \subsection{Evaluated Criteria}
 \label{sec:bg-criteria}
-We evaluate seven measures from five groups, taken from six works (Table~\ref{tab:criteria}); $\mathrm{Cov}(t)$ denotes the set of code elements (lines, branches or functions) executed by input $t$.
-Fig.~\ref{fig:example} illustrates, on one test pair, the code that the first three groups count.
+We evaluate five measures, each taken from one published paper, against traditional coverage as the baseline (Table~\ref{tab:criteria}).
+Here a \emph{criterion} is an idea (e.g., differential coverage) and a \emph{measure} is one concrete way to compute it (e.g., MC$_{line}$); $\mathrm{Cov}(t)$ denotes the set of code elements (lines, branches or functions) executed by input $t$.
+Fig.~\ref{fig:example} illustrates, on one test pair, the code that the execution-based groups count.
 \input{figures/fig-example}
-
-\textit{Group 1, traditional coverage}, takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}; its weakness is that code is still counted as covered when both sides follow the same path, even though the MR validates nothing on that code.
-\textit{Group 2, differential coverage}, counts only the code executed by exactly one side: MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}, whereas the CMD distance counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
-\textit{Group 3, execution frequency}, also counts elements that both sides execute but with different execution counts (\textit{mc\_hit}, an option in the MC artifact~\cite{ba2026mcartifact}, the same idea as the frequency-based Hamming distance~\cite{cao2013correlation}).
-\textit{Group 4, MR-aware}, places requirements on both the source input and the MRs: the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $k$ MRs, so for $k \ge 2$ it can only be computed when one source input is used for several MRs.
-\textit{Group 5, input diversity}, does not need to run the program: the textual diversity between the source input and the follow-up input~\cite{giramata2025fairness}, and Test Set Diameter, the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
-
+\begin{itemize}
+  \item \textit{Traditional coverage} (group 1, the baseline) takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
+        Its weakness: code is still counted as covered when both sides follow the same path, even though the two executions do not differ there.
+  \item \textit{Differential coverage} (group 2) counts only the code executed by exactly one side.
+        MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}; the CMD distance counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
+  \item \textit{Execution frequency} (group 3) also counts elements that both sides execute with different execution counts. This group has no original measure of its own: the frequency-based Hamming distance (FHD) is one of the six distances of the same paper~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}; both are reported as variants.
+  \item \textit{MR-aware} (group 4): the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $k$ MRs; we use $k = 3$ on branch coverage, as the original paper recommends.
+        For $k \ge 2$ it can only be computed when one source input is used for several MRs (this $k$ differs from the test suite size $k$ of Section~\ref{sec:sampling}).
+  \item \textit{Input diversity} (group 5) does not need to run the program: the textual diversity between the source and follow-up inputs (TD)~\cite{giramata2025fairness}, and Test Set Diameter (TSDm), the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
+        For TD, we could reproduce only two of the six components of the original (TF-IDF and lexical diversity); the others need language models.
+\end{itemize}
+Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
+Each original paper has one tested measure (MC$_{line}$, BCMD, k-MR, TD, TSDm), chosen by the default or recommendation of that paper; the other variants (line, branch and function units; Cao's other distances; mc\_hit) serve only as robustness checks.
+Cao et al.\ and Giramata et al.\ evaluated their measures per MR or per pair; the aggregation to the test suite level is ours.
 The conclusions of the original papers in Table~\ref{tab:criteria} were drawn on different systems, ground truths and protocols, mostly per MR and without fixing the test suite size, so they cannot be compared directly with one another.
 \input{tables/table3-criteria}

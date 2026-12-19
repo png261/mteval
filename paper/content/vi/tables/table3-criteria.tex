@@ -1,4 +1,4 @@
-% Table — 5 nhóm / 7 cách đo. Cột "Kết luận của bài gốc" đối chiếu 2026-12-09:
+% Table — 5 nhóm; 5 cách đo được kiểm định (in đậm, một cho mỗi bài gốc; 18/12 theo PAPER_TODO_v3), mc_hit và FHD là biến thể. Cột "Kết luận của bài gốc" đối chiếu 2026-12-09:
 %   Asrafi 2011: bài SSIRI không truy cập được; đọc luận văn ThS của Asrafi (Swinburne, doi 10.25916/sut.26257475,
 %     Phụ lục C liệt kê bài SSIRI): "a certain degree of correlation"; Pearson r (dòng/nhánh) TCAS 0,68/0,56,
 %     KNAPSACK 0,93/0,92; "do not show a strong correlation for TCAS and QAP".
@@ -13,7 +13,7 @@
 %   Feldt 2016: references/Feldt_TestSetDiameter_ICST2016.pdf, Mục IV-D: Spearman 0,40--0,82 (một ngoại lệ thấp hơn).
 \begin{table*}[t]
   \centering
-  \caption{Các tiêu chí đủ được đánh giá trong \mteval.}
+  \caption{Các tiêu chí đủ được đánh giá trong \mteval. In đậm: cách đo được kiểm định cho mỗi bài gốc. Kết luận của bài gốc được rút ra trên hệ thống và giao thức khác nhau, nên không so sánh trực tiếp với nhau được.}
   \label{tab:criteria}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright}p{2.1cm} >{\raggedright}p{2.6cm} >{\raggedright}p{4.2cm} l >{\raggedright\arraybackslash}X}
@@ -21,12 +21,12 @@
     Nhóm & Cách đo & Đo cái gì & Nguồn & Kết luận của bài gốc \\
     \midrule
     1. Truyền thống & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{asrafi2011testing} & Độ phủ của MR có tương quan nhất định với khả năng phát hiện lỗi, nhưng không mạnh ở mọi chương trình \\
-    2. Độ phủ vi sai & MC (\textit{mc\_*}) & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & Mã MC đo trùng vị trí sửa của 50/64 lỗi; tương quan với số lỗi mạnh hơn line coverage; nhạy hơn line coverage 4 lần \\
-                     & Khoảng cách CMD & Khác biệt từng cặp (dòng, nhánh), lấy trung bình & \cite{cao2013correlation} & BCMD tốt nhất trong sáu khoảng cách: tương quan Pearson trung bình 0,75 với tỉ lệ phát hiện lỗi của MR \\
-    3. Tần suất thực thi & \textit{mc\_hit} & Phần tử có hit count khác nhau giữa hai bên trong ít nhất một cặp & \cite{ba2026mcartifact,cao2013correlation} & Chỉ là tùy chọn trong artifact của Ba, chưa được đánh giá; khoảng cách tần suất tương tự (BFHD) của Cao đạt tương quan trung bình 0,52 \\
-    4. Gắn với MR & k-MR & Mức độ mỗi yêu cầu độ phủ (dòng, nhánh) được thỏa bởi một input nguồn gắn với ít nhất $k$ MR, trung bình trên mọi yêu cầu & \cite{fu2024adequacy} & Bộ test có độ đủ k-MR cao hơn thường phát hiện lỗi tốt hơn (bảy chương trình, năm tiêu chí độ phủ) \\
-    5. Đa dạng input & Đa dạng text trong cặp & Tổng các độ đo đa dạng giữa input nguồn và follow-up & \cite{giramata2025fairness} & Ưu tiên MR theo độ đa dạng phát hiện lỗi nhiều hơn 22\% so với thứ tự ngẫu nhiên và 12\% so với thứ tự theo khoảng cách \\
-                     & Test Set Diameter & Đa dạng input của cả bộ test & \cite{feldt2016diameter} & Tương quan Spearman 0,40--0,82 với độ phủ; bộ test chọn theo TSDm có độ phủ và khả năng phát hiện lỗi cao hơn chọn ngẫu nhiên \\
+    2. Độ phủ vi sai & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & Mã MC đo trùng vị trí sửa của 50/64 lỗi; tương quan với số lỗi mạnh hơn line coverage; nhạy hơn line coverage 4 lần \\
+                     & Khoảng cách CMD (\textbf{BCMD}) & Khác biệt từng cặp (dòng, nhánh), lấy trung bình & \cite{cao2013correlation} & BCMD tốt nhất trong sáu khoảng cách: tương quan Pearson trung bình 0,75 với tỉ lệ phát hiện lỗi của MR \\
+    3. Tần suất thực thi & \textit{mc\_hit}, FHD (biến thể) & Phần tử có hit count khác nhau giữa hai bên & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit chỉ là tùy chọn trong artifact của Ba, chưa được đánh giá; FHD là một trong sáu khoảng cách của Cao, tương quan trung bình 0,52 (BFHD) \\
+    4. Gắn với MR & \textbf{k-MR} ($k=3$, nhánh) & Mức độ mỗi yêu cầu độ phủ (dòng, nhánh) được thỏa bởi một input nguồn gắn với ít nhất $k$ MR, trung bình trên mọi yêu cầu & \cite{fu2024adequacy} & Bộ test có độ đủ k-MR cao hơn thường phát hiện lỗi tốt hơn (bảy chương trình, năm tiêu chí độ phủ) \\
+    5. Đa dạng input & \textbf{TD} (2/6 thành phần) & Tổng các độ đo đa dạng văn bản giữa input nguồn và follow-up & \cite{giramata2025fairness} & Ưu tiên MR theo độ đa dạng phát hiện lỗi nhiều hơn 22\% so với thứ tự ngẫu nhiên và 12\% so với thứ tự theo khoảng cách \\
+                     & \textbf{TSDm} & Đa dạng input của cả bộ test & \cite{feldt2016diameter} & Tương quan Spearman 0,40--0,82 với độ phủ; bộ test chọn theo TSDm có độ phủ và khả năng phát hiện lỗi cao hơn chọn ngẫu nhiên \\
     \bottomrule
   \end{tabularx}
 \end{table*}

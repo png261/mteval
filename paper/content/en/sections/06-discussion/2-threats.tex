@@ -1,29 +1,29 @@
 % 06-discussion / 2-threats
 % k, seeds, B: code/experiments/full_v1/common.py; mutant counts of Ba et al.: Section 4 of the original paper.
-% Conclusion validity: power/MDE and SE inflation from tables/tv2-numbers.tex (tv2_v5); package counts from Table IV;
+% Conclusion validity (18/12, PAPER_TODO_v3): systems needed (80% power, normal approximation) from paper_v3.py; reproduction of 7 systems: Section V (0-setup);
 %   decision-rule dates: Holm in code/docs/PROTOCOL.md (2026-11-28), RQ2/RQ3 thresholds added 2026-12-14 (results 2026-12-09).
 % The other paragraphs list only threats that do not depend on the results. Crash/reached figures: audit v1-preview (code/README.md, QUALITY_GATE.md G5, G9);
 % Cao 2013: the formulas in code/mteval/metrics/distance/_distances.py match Section II-B of the accepted manuscript
 %   (Swinburne, doi 10.25916/sut.26215733); the Verification column of REGISTRY.md needs updating.
 \subsection{Threats to Validity}
+\label{sec:threats}
 
 \textit{Conclusion validity.}
-With \tvNsubj{} systems the pooled comparisons have low statistical power: for \texttt{MC\_line}, the smallest pooled $\Delta\tau$ detectable with 80\% power at the first Holm step is \tvMClineXHdMde{}, larger than the estimate \tvMClineXHdD{} (power \tvMClineXHdPow{}), so a non-significant result after Holm cannot tell a small advantage from no advantage (Section~\ref{sec:rq1}).
-The test suites of one configuration are drawn from the same pool and share pairs, so the bootstrap intervals are optimistic; doubling or tripling the standard error leaves the pooled CI of \texttt{MC\_line} at [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi].
-The main analysis pools $\tau_b$ on the Fisher $z$ scale, an approximation for Kendall's $\tau$, with the DerSimonian--Laird estimator, whose CI tends to be too narrow when there are few studies~\cite{inthout2014hksj}; the independent analysis uses the Hartung--Knapp--Sidik--Jonkman CI instead and reaches the same conclusion for RQ1.
-A pooled value in Table~\ref{tab:rq1} uses only the packages where the measure is defined, so two pooled values may rest on different packages (\covline{} leaves out tcas, k-MR$_{k=2}$ covers 8 packages, TSDm 6).
-Finally, the results come from several analysis choices (two analyses, three ground truths, three values of $k$); we report all of them, but only the Holm correction was fixed before the experiments (Section~\ref{sec:intro}).
+With 11 systems the comparisons have low power: given the observed spread across systems, about \vNeedMC{} systems would be needed for the CI of the mean advantage of MC (\vDMC) to exclude 0 with 80\% power, so the ``inconclusive'' verdict of RQ1 is due to too few systems, not too few test suites.
+This is why we report the upper CI bound rather than only ``not significant''.
+A mean uses only the systems where the measure is defined (k-MR with $k = 3$: 8 systems, TSDm: 6, TD: 1), so the measures are not compared on the same set of systems.
+The design of the main analysis (baseline, five measures, RQ1 verdicts, RQ3 test) was fixed after preliminary results were available, and the RQ3 test is post hoc; to limit bias, every choice follows the original paper or works against the new measures (Section~\ref{sec:metrics}), and all variants are reported (Table~\ref{tab:rq1}).
+The results of the seven SIR systems were reproduced from the published packages to four digits; grep, SQLite, DuckDB and Z3 have not been rerun independently.
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed; we mitigate this with three values of $k$ (25, 50, 100), three seeds (42, 1337, 2026) and bootstrap confidence intervals ($B = 1000$).
-The measures are re-implemented from the original papers and may therefore deviate; each measure is tested with the examples of the original paper when available, and the six distances of Cao et al. (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) have been checked against the definitions in the accepted manuscript of the original paper.
+The measures are re-implemented from the original papers and may therefore deviate; for TD we reproduce only two of the six components, and the original paper uses TD to order MRs, not to measure test suite adequacy; each measure is tested with the examples of the original paper when available, and the six distances of Cao et al. (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) have been checked against the definitions in the accepted manuscript of the original paper.
 The Docker images of the three large systems are not published, so rebuilding their packages from scratch requires rebuilding the images from the Dockerfiles of the original artifact; the published data can still be checked and recomputed with the framework.
 
 \textit{Construct validity.}
 We use mutants in place of real faults; mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
 The SIR packages also contain seeded-fault versions and the SQLite package contains real bugs (Section~\ref{sec:kills}); we do not use them as ground truth because they exist only for the small SIR programs and one large system, so our conclusions concern mutants and do not extend to real faults.
-On the DBMSs, a substantial share of the mutants are killed only through runs with a crash (23\% on SQLite and 35\% on DuckDB), so we use a kill matrix that counts only MR violations without a crash.
-In addition, most DBMS mutants are not reached by any test pair, so the mutation score is computed over the mutants that at least one valid pair in the pool can kill.
+On the DBMSs, a substantial share of the mutants are killed only through runs with a crash, and most mutants are not reached by any pair (Section~\ref{sec:kills}); the ground truth therefore drops crash cells and counts only the mutants that at least one valid pair can kill (Section~\ref{sec:metrics}).
 
 \textit{External validity.}
 The benchmark contains only C/C++ programs; the medium tier contains only grep, the large tier only three systems, and there is no compiler yet (Table~\ref{tab:subjects}).

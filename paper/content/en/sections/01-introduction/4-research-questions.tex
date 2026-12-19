@@ -1,14 +1,14 @@
-% 01-introduction / 4-research-questions
-% Evidence: RQ1 Section V-A (Tables IV, V, Fig. 4); RQ2 Section V-B (Fig. 5); RQ3 Section V-C (I², moderators, Mantel–Haenszel).
-On this benchmark we answer three research questions.
+% 01-introduction / 4-research-questions. English version of ../vi; 18/12 (PAPER_TODO_v3).
+On this benchmark, we answer three research questions: RQ1 tests the intuition above, RQ2 asks why the original papers report stronger results, and RQ3 asks when the intuition holds.
 \begin{itemize}
-  \item \RQ{1} (Effectiveness): When the test suite size is fixed, which measures rank MT test suites by mutation score better than line coverage?
-  \item \RQ{2} (Test suite composition): How do the number of MRs in a test suite, the way MRs are pooled and the test suite size $k$ change the correlation?
-  \item \RQ{3} (Differences across systems): Do the size tier, the number of MRs, $k$, or the code where the two executions of a pair differ explain why the results differ across systems?
+  \item \RQ{1} (Effectiveness): With test suite size fixed, do published MT-specific criteria rank MT test suites by mutation score better than branch coverage, and by how much at most?
+  \item \RQ{2} (Evaluation protocol): How much do evaluation choices (pooling MR combinations, allocating pairs to MRs, not fixing test suite size) inflate the measured effectiveness of a criterion?
+  \item \RQ{3} (When it helps): On which systems does differential coverage help, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
 \end{itemize}
-Each question has one decision rule.
-For RQ1, a measure counts as better than \covline{} only if its $\Delta\tau$ is significant after Holm correction.
-For RQ2, a correlation is called spurious when computing $\tau_b$ over pooled MR combinations, instead of within each combination, changes it by more than 0.1.
-For RQ3, a characteristic explains the differences only if the 95\% CI of its effect excludes the value of no effect (0 for a difference in $\tau_b$, 1 for an odds ratio).
-% Scientific philosophy (course guide IT5440, I.3).
-Our approach is a controlled, falsifiable experiment: the Holm correction of RQ1 was fixed in the evaluation protocol before the experiments (the thresholds of RQ2 and RQ3 were set after the first results), and all data and code are released so that others can check the results.
+Each question has a decision rule stated before the results (Section~\ref{sec:metrics}).
+The main findings are as follows.
+\begin{itemize}
+  \item \textit{RQ1.} None of five published measures is reliably better than branch coverage. The CMD distance and k-MR are better by at most \vHiBCMD{} and \vHiKMR{} (upper bound of the 95\% CI of $\Delta\tau$), Test Set Diameter tends to be worse (not significant after Holm), and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]).
+  \item \textit{RQ2.} Yes, considerably: pooling MR combinations inflates $\tau_b$ 2.5--6.5 times, allocating pairs to MRs at random raises the advantage of MC from \vUniform{} to \vDirichlet{}, and without fixing size, size alone reaches $\tau_b = 0.67$.
+  \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB but is worse than branch coverage on tot\_info, where 96\% of pairs execute identically on both sides. The advantage tends to shrink as this share grows, but with 11 systems the trend is not significant; it is a hypothesis to test.
+\end{itemize}

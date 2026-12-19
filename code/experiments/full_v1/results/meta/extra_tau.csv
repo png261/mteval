@@ -1,0 +1,2 @@
+subject,k,metric,tau,source
+replace,100,TD_giramata,0.08718346122870468,"TD_lexical + TD_tfidf per suite (Giramata et al., 2 of 6 components); m = 3, seeds pooled, MS_mt_rel_strict; scored 18/12/2026 on the v1 package (MANIFEST md5 bdb32579802804cf6701a625160b8509) with paper_v3 check"

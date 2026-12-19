@@ -1,6 +1,6 @@
 % Figure fig0-pipeline: overview of MTEval drawn after RCAEval's Fig. 1 (benchmark panel on the left, evaluation framework on the right; no RQs).
 % TikZ inline (libraries positioning, arrows.meta; fontawesome5 icons), loaded by every format.
-% Ranking = pooled tau_b at k = 100 from Table tab:rq1 (mc_hit 0.16, MC_line 0.15, cov_line 0.07; code/experiments/full_v1/results/meta/table4_pooled.csv).
+% Ranking = mean Δτ vs C_branch at k = 100 from Table tab:rq1-primary (code/experiments/full_v1/paper_v3.py; 18/12/2026).
 % Reports = the meta-metrics of Section IV-C (tau_b, Delta tau) and the computation cost. Update the numbers if Table IV changes.
 \definecolor{fwbg}{HTML}{F8F5EE}
 \begin{figure*}[t]
@@ -50,16 +50,16 @@
     \node[ttl] at (17.05,4.40) {Test Suite Ranking};
     \node[draw=red!60!black, fill=red!12, line width=0.8pt, inner sep=0pt] at (17.05,3.45) {%
       \small\bfseries\begin{tabular}{@{\,}l@{\hspace{6mm}}r@{\,}}
-        \textit{Measure} & \textit{Pooled $\boldsymbol{\tau_b}$} \\ \hline
-        mc\_hit & 0.16 \\[-1pt]
-        MC$_{\mathbf{line}}$ & 0.15 \\[-1pt]
-        cov\_line & 0.07 \\
+        \textit{Measure} & \textit{Mean $\boldsymbol{\Delta\tau}$} \\ \hline
+        MC$_{\mathbf{line}}$ & +0.05 \\[-1pt]
+        BCMD & $-$0.04 \\[-1pt]
+        k-MR & $-$0.06 \\
       \end{tabular}};
     \node[ttl] at (17.05,2.30) {Meta-metric Reports};
     \node[rep] at (17.05,1.75) {Effectiveness ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
     \node[rep] at (17.05,1.10) {Efficiency (Runtime)};
     \node[pcap] at (13.45,0.27) {Evaluation Framework};
   \end{tikzpicture}}
-  \caption{Overview of the \mteval{} benchmark (Section~\ref{sec:benchmark}) and evaluation framework (Section~\ref{sec:framework}). The ranking shows pooled $\tau_b$ at $k=100$ (Table~\ref{tab:rq1}).}
+  \caption{Overview of the \mteval{} benchmark (Section~\ref{sec:benchmark}) and evaluation framework (Section~\ref{sec:framework}). The ranking shows the mean $\Delta\tau$ against \covbranch{} at $k=100$ (Table~\ref{tab:rq1-primary}).}
   \label{fig:pipeline}
 \end{figure*}

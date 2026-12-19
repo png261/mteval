@@ -1,11 +1,12 @@
 % 06-discussion / 1-guidelines
-% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10)
-% Mỗi khuyến nghị dựa trên một kết quả ở Mục V: (1) Bảng tab:rq1 + Mục V-A; (2) Mục V-B, V-C (tổ hợp MR, k); (3) Mục IV-C (chi phí) + Bảng tab:rq1 (nhóm 5);
-%   (4) Mục VI-B (kill do crash 23%/35%, mutant không được chạy tới) + Mục V-C (bão hoà).
+% Người phụ trách: Nguyễn Hữu Phương (viết 2026-12-10; 18/12 theo PAPER_TODO_v3: ba khuyến nghị theo mức chắc chắn).
+% (1) Mục V-B (RQ2); (2) Bảng tab:rq1-primary (RQ1); (3) Mục V-C (RQ3, giả thuyết); (4) Mục IV-C (chi phí); (5) Mục VI-B, kill do crash.
 \subsection{Khuyến nghị thực tiễn}
+Các khuyến nghị được sắp theo mức chắc chắn của bằng chứng.
 \begin{itemize}
-  \item \textit{Chọn cách đo.} Khi đã cố định kích thước bộ test, dữ liệu ở đây chưa đủ để khẳng định cách đo nào vượt \covline, nên \covline{} và \covbranch{} vẫn là lựa chọn mặc định hợp lý; các cách đo vi sai (mc\_hit, MC) là ứng viên tốt nhất khi đã có độ phủ từng bên, với lợi thế nhỏ và cùng chiều ở phần lớn hệ thống, nhưng lợi thế của chúng thay đổi theo hệ thống (rõ trên replace, DuckDB và grep, không có trên tot\_info), nên cần kiểm tra lại trên hệ thống của mình.
-  \item \textit{Cách đánh giá.} Khi đánh giá một tiêu chí trên bộ test trộn nhiều MR, cần cố định kích thước bộ test và tính tương quan trong từng tổ hợp MR; gộp mọi MR tạo ra tương quan giả (Mục~\ref{sec:rq2}).
-  \item \textit{Chi phí.} Các cách đo theo độ phủ và vi sai tính được trong dưới 0,1 giây cho một bộ test 100 cặp (tối đa 0,4 giây trên DBMS). Các cách đo đa dạng input rẻ nhất vì không cần chạy chương trình, nhưng có tương quan gần 0 với mutation score trên các hệ thống ở đây, nên chưa thể thay cho cách đo dựa trên thực thi.
-  \item \textit{Xây dựng benchmark.} Nên báo cáo riêng tỉ lệ kill chỉ xuất hiện khi có crash và số mutant không được chạy tới, vì cả hai làm thay đổi mutation score; với bộ test lớn, nên kiểm tra thêm độ bão hoà của độ phủ, vì khi đó điểm không còn phân biệt được các bộ test.
+  \item \textit{Khi đánh giá một tiêu chí (chắc chắn cao).} Cố định kích thước bộ test, tính tương quan trong từng tổ hợp MR và giữ cố định tỷ lệ cặp của các MR, vì gộp tổ hợp MR và để kích thước thay đổi thổi phồng kết quả, còn để tỷ lệ MR thay đổi làm lệch lợi thế của MC (RQ2). So với độ phủ nhánh, không chỉ độ phủ dòng.
+  \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD, k-MR và TSDm không tốt hơn nó mà tốn công hơn (RQ1).
+  \item \textit{Khi nào thêm MC (giả thuyết).} Chỉ dùng MC bên cạnh độ phủ, không thay thế nó, và chỉ khi hai bên của cặp thường chạy khác nhau; tỷ lệ cặp giống hệt đo được từ trace mà không cần mutant (RQ3). Trên tot\_info, dùng MC thay độ phủ làm $\tau_b$ giảm 0{,}28.
+  \item \textit{Chi phí.} Các cách đo theo độ phủ và vi sai tính được trong dưới 0,1 giây cho một bộ test 100 cặp (tối đa 0,4 giây trên DBMS); các cách đo đa dạng input rẻ hơn vì không cần chạy chương trình nhưng không tốt hơn ở đây.
+  \item \textit{Xây dựng benchmark.} Báo cáo riêng tỉ lệ kill chỉ có khi crash và số mutant không được chạy tới, vì chúng làm thay đổi đáp án (Mục~\ref{sec:kills}).
 \end{itemize}
