@@ -19,8 +19,8 @@ A (mutant, pair) cell is a \emph{kill} when the MR is violated; crashes and time
 The default ground truth does not count cells with a crash or a timeout.
 When one side crashes or times out, the two results differ even though the MR was never really checked.
 In SQLite and DuckDB, 23\% and 35\% of the killed mutants are killed only through crash cells.
-Without these cells, the killed mutants drop from 960 to 732 in SQLite and from 940 to 613 in DuckDB.
-In Z3, the ground truth also leaves out the SAE pairs, which are used only for the coverage and MC analyses, as in Ba et al.~\cite{ba2026mc}.
+Without crash and timeout cells, the killed mutants drop from 960 to 732 in SQLite and from 940 to 613 in DuckDB.
+In Z3, the ground truth also leaves out the kills of the SAE pairs, as in Ba et al.~\cite{ba2026mc}; these pairs still enter the measure scores.
 Of the 125 killed mutants of Z3, 29 are killed only on SAE pairs, so 96 remain.
 On the large systems, only 20--32\% of the mutants are reached by some pair, against 92--100\% in SIR and 53\% in grep.
 The mutation score is therefore computed over the mutants that at least one valid pair in the pool can kill (Section~\ref{sec:metrics}).

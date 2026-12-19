@@ -1,7 +1,7 @@
 % 04-framework / 3-metrics
 % Người phụ trách: Nhóm 2 (TV1 Đức)
 % Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py (tau_b từng hệ thống); experiments/full_v1/paper_v3.py (suy luận, 18/12).
-\subsection{Đáp án và meta-metric}
+\subsection{Đáp án, meta-metric và suy luận}
 \label{sec:metrics}
 
 \textbf{Đáp án.}
@@ -63,12 +63,3 @@ Kết quả không có ý nghĩa thống kê không phải bằng chứng là nh
 Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước.
 Các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ.
 Để hạn chế thiên lệch, cách đo của mỗi bài do chính bài gốc chọn, không phải chúng tôi, và baseline là baseline mạnh hơn, điều này bất lợi cho các cách đo mới.
-\textbf{Giao thức đề xuất.}
-Dựa trên các lựa chọn trên và kết quả của RQ2 (Mục~\ref{sec:rq2}), được nêu trước ở đây, chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
-\begin{enumerate}
-  \item cố định kích thước bộ test $k$ và báo cáo kết quả ở nhiều giá trị $k$;
-  \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;
-  \item giữ cố định tỷ lệ cặp của các MR trong bộ test: RQ2 gợi ý rằng tỷ lệ ngẫu nhiên làm $\tau_b$ của MC tăng nhẹ, dưới ngưỡng 0{,}1, nhưng tỷ lệ cố định chưa được so sánh trực tiếp;
-  \item so với độ phủ nhánh, không chỉ độ phủ dòng;
-  \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
-\end{enumerate}

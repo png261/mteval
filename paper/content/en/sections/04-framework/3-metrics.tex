@@ -1,6 +1,6 @@
 % 04-framework / 3-metrics
 % Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py (per-system tau_b); experiments/full_v1/paper_v3.py (inference, 18/12).
-\subsection{Ground Truth and Meta-Metrics}
+\subsection{Ground Truth, Meta-Metrics and Inference}
 \label{sec:metrics}
 
 \textbf{Ground truth.}
@@ -62,12 +62,3 @@ A non-significant result is not evidence of equivalence, so \emph{equivalent} re
 This is a controlled, falsifiable experiment, but it was not pre-registered.
 We fixed the rules above on 18 December 2026, after preliminary results were available.
 To limit bias, the measure of each paper is the one chosen by that paper, not by us, and the baseline is the stronger one, which works against the new measures.
-\textbf{Proposed protocol.}
-Based on these choices and on the results of RQ2 (Section~\ref{sec:rq2}), which we anticipate here, we propose five steps for evaluating an MT adequacy criterion:
-\begin{enumerate}
-  \item fix the test suite size $k$ and report results for several values of $k$;
-  \item compute the correlation within each MR combination, without pooling the combinations;
-  \item keep the share of pairs of each MR fixed across test suites: RQ2 suggests that random shares raise the $\tau_b$ of MC slightly, below the 0.1 threshold, but fixed shares were not compared directly;
-  \item compare against branch coverage, not only line coverage;
-  \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
-\end{enumerate}

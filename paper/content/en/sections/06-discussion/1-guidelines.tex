@@ -2,7 +2,15 @@
 \subsection{Practical Recommendations}
 Each recommendation states how strong its evidence is.
 \begin{itemize}
-  \item \textit{Evaluating a criterion (strong for size, weak for the rest).} Follow the five-step protocol of Section~\ref{sec:metrics}. Not fixing size adds +0.38 [+0.32; +0.44] to the correlation of branch coverage. Pooling and random MR shares raise the $\tau_b$ of MC only by less than 0.1 or with a CI containing 0 (RQ2).
+  \item \textit{Evaluating a criterion (strong for size, weak for the rest).} Not fixing size adds +0.38 [+0.32; +0.44] to the correlation of branch coverage. Pooling and random MR shares raise the $\tau_b$ of MC only by less than 0.1 or with a CI containing 0 (RQ2).
+  Based on RQ2, we propose five steps:
+  \begin{enumerate}
+    \item fix the test suite size $k$ and report results for several values of $k$;
+    \item compute the correlation within each MR combination, without pooling the combinations;
+    \item keep the share of pairs of each MR fixed across test suites: RQ2 suggests that random shares raise the $\tau_b$ of MC slightly, below the 0.1 threshold, but fixed shares were not compared directly;
+    \item compare against branch coverage, not only line coverage;
+    \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
+  \end{enumerate}
   \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, and TSDm tends to be worse (RQ1). Section~\ref{sec:metrics} gives the cost of each measure.
   \item \textit{When to add MC (hypothesis).} Consider MC only when the two sides of a pair often execute differently (RQ3). The share of identical pairs can be measured from traces, without mutants.
   \item \textit{Building benchmarks (descriptive).} Report two numbers separately: the share of kills that occur only with a crash, and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:kills}).
