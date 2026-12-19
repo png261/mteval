@@ -4,11 +4,12 @@
 %   (X:dirichlet minus X:all, k = 100; tv2 scored no C_branch, k-MR, TSDm); size = results/meta/table4_rq1.csv; size not fixed: results/SUMMARY.md §10 (C_size 0.67; C_line 0.43 -> 0.11).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51 instead of 0.13 with size partialled out (+0.38; one seed). Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, above the threshold on the point estimate (positive on \vPoolMCpos/\vPoolMCn{} systems, CI containing 0); random (Dirichlet) MR shares raise it by \vAllocMC{} [\vAllocMClo; \vAllocMChi], below the threshold, while line coverage barely changes. The number of MRs and $k$ change $\tau_b$ little.}
+\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51 instead of 0.13 with size partialled out (+0.38 [+0.32; +0.44], positive on all 11 systems). Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, above the threshold on the point estimate (positive on \vPoolMCpos/\vPoolMCn{} systems, CI containing 0); random (Dirichlet) MR shares raise it by \vAllocMC{} [\vAllocMClo; \vAllocMChi], below the threshold, while line coverage barely changes. The number of MRs and $k$ change $\tau_b$ little.}
 \input{tables/table-rq2-factors}
 
 \textit{Not fixing size.}
-When test suites of $k = 25$, 50 and 100 are pooled ($m = M_s$, one seed, mean over systems), size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covbranch{} drops from 0.51 to 0.13 (\covline: 0.43 to 0.11) once size is controlled with partial Kendall: a change of 0.38, far above 0.1 and the largest of all (no CI, one seed). Table~\ref{tab:rq2-factors} gives the other choices as per-system changes of $\tau_b$.
+% size CI: code/experiments/full_v1/size_ci.py -> results/meta_v3/size_ci.csv (C_branch 0.505 -> 0.126, change 0.379 [0.317; 0.441], 11/11)
+When test suites of $k = 25$, 50 and 100 are pooled ($m = M_s$, one seed, mean over systems), size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covbranch{} drops from 0.51 to 0.13 (\covline: 0.43 to 0.11) once size is controlled with partial Kendall: a change of 0.38, far above 0.1 and the largest of all (95\% $t$ CI [+0.32; +0.44]). Table~\ref{tab:rq2-factors} gives the other choices as per-system changes of $\tau_b$.
 
 \textit{Pooling MR combinations.}
 For test suites within one MR ($m = 1$), computing $\tau_b$ over all test suites of that level without separating them by MR raises the $\tau_b$ of MC by \vPoolMC{} [\vPoolMClo; \vPoolMChi] on average and that of BCMD by \vPoolBCMD{}, compared with computing it within each MR, because pooled $\tau_b$ partly measures differences between MRs (Simpson's paradox); branch coverage rises by only \vPoolCbr, and TSDm drops by 0.12 (also above the threshold in absolute value, CI containing 0).

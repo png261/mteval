@@ -13,7 +13,7 @@ Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nh
   \item \textit{Độ phủ truyền thống} (nhóm 1, baseline) lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}.
         Điểm yếu: hai bên chạy cùng một đường vẫn được tính là phủ, dù hai lần chạy không khác nhau trên phần mã đó.
   \item \textit{Độ phủ vi sai} (nhóm 2) chỉ tính phần mã mà đúng một bên chạy qua.
-        MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}; khoảng cách Manhattan theo độ phủ (CMD; BCMD trên nhánh, SCMD trên câu lệnh) đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
+        MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}; khoảng cách Manhattan theo độ phủ (CMD; BCMD trên nhánh, SCMD trên câu lệnh, ở đây đo theo dòng) đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
   \item \textit{Tần suất thực thi} (nhóm 3) tính thêm phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau. Nhóm này không có cách đo gốc riêng: khoảng cách Hamming theo tần suất (FHD) là một trong sáu khoảng cách của cùng bài~\cite{cao2013correlation}, còn \textit{mc\_hit} chỉ là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}; cả hai được báo cáo như biến thể.
   \item \textit{Gắn với MR} (nhóm 4): tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $k$ MR; chúng tôi dùng $k = 3$ trên độ phủ nhánh như bài gốc khuyến nghị.
         Với $k \ge 2$, nó chỉ tính được khi một input nguồn được dùng cho nhiều MR ($k$ ở đây khác với kích thước bộ test $k$ ở Mục~\ref{sec:sampling}).

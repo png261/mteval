@@ -37,14 +37,14 @@ $p$-value được hiệu chỉnh Holm~\cite{holm1979simple} trên các cách đ
 Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta} và chỉ để mô tả.
 
 \textbf{Cài đặt và chi phí.}
-Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo dựa trên tập (độ phủ, MC, mc\_hit, k-MR) thường cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách theo cặp (BCMD, SCMD, SFHD, BFHD) tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
+Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo dựa trên tập (độ phủ, MC, mc\_hit, k-MR) thường cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách theo cặp (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
 Mỗi cách đo có unit test và được đối chiếu với bài gốc, hoặc với mã gốc khi có (vd.\ MC với artifact của Ba và cộng sự); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
 
 \textbf{Quy tắc kết luận.}
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
   \item RQ1: mỗi cách đo xác định trên ít nhất ba hệ thống nhận một nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}; cách đo xác định trên ít hệ thống hơn là \emph{không kiểm định được}. Số hệ thống \emph{dương} đếm $\Delta\tau > 0$ trước khi làm tròn. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
-  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi trị tuyệt đối của mức thay đổi trung bình của $\tau_b$ qua các hệ thống (ước lượng điểm) vượt 0{,}1, kèm báo cáo CI; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh; với kích thước, vốn chỉ phân tích với một seed, không có CI.
+  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi trị tuyệt đối của mức thay đổi trung bình của $\tau_b$ qua các hệ thống (ước lượng điểm) vượt 0{,}1, kèm báo cáo CI; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh.
   \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt được coi là dự báo được lợi thế của MC nếu CI 95\% của hệ số hồi quy không chứa 0.
 \end{itemize}
 Kết quả không có ý nghĩa thống kê không phải bằng chứng là như nhau, nên nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
