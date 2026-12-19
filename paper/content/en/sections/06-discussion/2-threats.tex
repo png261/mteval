@@ -27,7 +27,7 @@ The analysis of random MR shares uses a separate implementation without \covbran
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed.
-We use three values of $k$ (25, 50, 100) and three seeds, and take the system as the unit of inference, so the CIs reflect differences between systems.
+We use three values of $k$ (25, 50, 100) and three seeds (one seed for the size analysis of RQ2), and take the system as the unit of inference, so the CIs reflect differences between systems.
 The measures are re-implemented from the original papers and may deviate from them; we check each one against the original paper or code (Section~\ref{sec:metrics}).
 For TD, we reproduce only two of the six components, and the original paper uses TD to order MRs, not to measure test suite adequacy.
 BCMD, the other distances and TD were defined per MR or pair, so our verdicts on them concern our mean-over-pairs aggregation.

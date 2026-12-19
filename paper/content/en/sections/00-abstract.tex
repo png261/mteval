@@ -11,7 +11,7 @@ Its framework compares criteria against the same ground truth at the same test s
 None of five published measures is reliably better than branch coverage.
 For two of them, the 95\% confidence interval (CI) excludes a gain of 0.10 or more in Kendall $\tau_b$ with the mutation score (MS), and Test Set Diameter tends to be worse.
 Metamorphic Coverage (MC) is inconclusive: its mean gain is \vDMC{}, and a gain of up to \vHiMC{} cannot be ruled out, because it helps a lot on three systems but not on the others.
-How a criterion is evaluated matters as much as which criterion is used.
+The evaluation protocol changes the correlations more than the choice of measure does.
 Without fixing size, branch coverage reaches $\tau_b = 0.51$, but only 0.13 once size is partialled out.
 Pooling MR combinations shifts the $\tau_b$ of MC, BCMD and Test Set Diameter by 0.12 to 0.19, though no CI excludes 0, which may explain part of the stronger results of the original papers.
 The advantage of a measure varies widely across systems, but the share of pairs whose two sides execute identically predicts it for none of the measures.

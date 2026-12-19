@@ -4,17 +4,15 @@
 % 19/12: RQ3 generalised to the four measures defined on several systems (user request: no RQ about one measure); the MC odds-ratio analysis moved to Section VI-A.
 \subsection{RQ3 (Exploratory): Where the Measures Help}
 \label{sec:rq3}
-\rqanswer{3}{Yes, the advantage depends on the system, most for MC and BCMD. The per-system $\Delta\tau$ of MC ranges from \vRminMC{} to \vRmaxMC{}, and that of BCMD from \vRminBCMD{} to \vRmaxBCMD{}; k-MR and TSDm vary less and never help. The share of identical pairs predicts the advantage of none of the four measures: every slope CI contains 0.}
+\rqanswer{3}{For MC and BCMD, yes: each helps on some systems and is worse on others. k-MR and TSDm vary less and never help. The share of identical pairs predicts the advantage of none of the four measures: every slope CI contains 0.}
 \input{tables/table6-rq3-identical}
 RQ3 asks whether the mean advantages of RQ1 hide large differences between systems, and whether users could tell beforehand where a measure helps.
 We test one characteristic that users can measure from traces, without mutants: the share of pairs whose two sides execute exactly the same lines. The test is post hoc (Section~\ref{sec:threats}).
 
-Table~\ref{tab:rq3-identical} gives $\Delta\tau$ per system, ordered by this share.
-MC helps on \vRhelpsMC{} systems (replace, grep and DuckDB) and is worse on \vRworseMC{} (tot\_info).
+In Table~\ref{tab:rq3-identical}, MC ranges from \vRminMC{} to \vRmaxMC{}: it helps on \vRhelpsMC{} systems (replace, grep and DuckDB) and is worse on \vRworseMC{} (tot\_info).
 BCMD helps on \vRhelpsBCMD{} system (Z3) and is worse on \vRworseBCMD{} (grep, print\_tokens and tot\_info).
 The same system can favour one measure and not another: on Z3, BCMD gains +0.16 while MC gains +0.01, and on grep, MC gains +0.21 while BCMD loses 0.15.
 
 The least-squares slope of $\Delta\tau$ on the share of identical pairs is \vRslopeMC{} per 10 percentage points for MC, with 95\% CI [\vRslopeLoMC; \vRslopeHiMC], and \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] for BCMD.
 For k-MR and TSDm it is close to 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] and \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. All four CIs contain 0.
-A low share alone does not guarantee an advantage: on SQLite, with 0\%, no measure gains more than +0.03.
 With 11 systems, this share also coincides with the size tier and the source of the MRs: all three large systems have 0\%, so their effects cannot be separated.

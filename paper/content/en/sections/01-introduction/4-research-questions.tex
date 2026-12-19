@@ -7,7 +7,7 @@ On this benchmark, we answer three research questions, each tied to a limitation
 \end{itemize}
 Section~\ref{sec:metrics} gives a decision rule for each question. The main findings are as follows.
 \begin{itemize}
-  \item \textit{RQ1.} No. None of the five measures beats branch coverage reliably. The branch coverage Manhattan distance (BCMD) and the MR-aware measure k-MR gain at most \vHiBCMD{} and \vHiKMR{}, Test Set Diameter tends to be worse, and MC is inconclusive: its mean gain is \vDMC{}, but a gain of up to \vHiMC{} cannot be ruled out.
+  \item \textit{RQ1.} No. None of the five measures beats branch coverage reliably. The branch coverage Manhattan distance (BCMD) and the MR-aware measure k-MR gain at most \vHiBCMD{} and \vHiKMR{}, Test Set Diameter (TSDm) tends to be worse, and MC is inconclusive: its mean gain is \vDMC{}, but a gain of up to \vHiMC{} cannot be ruled out.
   \item \textit{RQ2.} A lot. Not fixing size has the largest effect: the correlation of branch coverage rises from 0.13 to 0.51. Pooling MR combinations shifts the mean $\tau_b$ of MC, BCMD and TSDm by 0.12 to 0.19, but every 95\% CI contains 0.
-  \item \textit{RQ3.} Yes, most for MC and BCMD: MC helps on three systems and is worse on one, BCMD helps on one and is worse on three. The share of identical pairs predicts the advantage of none of the four measures tested.
+  \item \textit{RQ3.} For MC and BCMD, yes: MC helps on three systems and is worse on one, BCMD helps on one and is worse on three. The share of identical pairs predicts the advantage of none of the four measures tested.
 \end{itemize}

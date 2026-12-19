@@ -13,12 +13,11 @@ Mỗi khuyến nghị nêu mức chắc chắn của bằng chứng.
     \item so với độ phủ nhánh, không chỉ độ phủ dòng;
     \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
   \end{enumerate}
-  \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn nó, và TSDm có xu hướng kém hơn (RQ1). Mục~\ref{sec:metrics} nêu chi phí tính các cách đo dựa trên tập và các cách đo khoảng cách.
-  \item \textit{Kiểm tra cách đo trên hệ thống của mình (khá chắc chắn).} Lợi thế của MC và BCMD dao động mạnh giữa các hệ thống, và tỷ lệ cặp giống hệt không dự báo được nó (RQ3). Hãy so cách đo với độ phủ nhánh trên chính hệ thống cần kiểm thử trước khi dựa vào nó.
+  \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn nó, TSDm có xu hướng kém hơn, còn MC chưa kết luận được (RQ1).  \item \textit{Kiểm tra cách đo trên hệ thống của mình (khá chắc chắn).} Lợi thế của MC và BCMD dao động mạnh giữa các hệ thống, và tỷ lệ cặp giống hệt không dự báo được nó (RQ3). Hãy so cách đo với độ phủ nhánh trên chính hệ thống cần kiểm thử trước khi dựa vào nó.
   \item \textit{Xây dựng benchmark (mô tả).} Báo cáo riêng hai con số: tỷ lệ kill chỉ có khi crash và số mutant không được chạy tới. Cả hai đều làm thay đổi đáp án (Mục~\ref{sec:kills}).
 \end{itemize}
 
 \textit{Vì sao lợi thế dao động.}
 Với một mutant, cặp thuộc \emph{vùng vi sai} nếu nó chạy qua dòng của mutant ở đúng một bên, ngược lại thuộc \emph{vùng chung}.
-Odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung, phân tầng theo mutant, nằm trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} (CI bootstrap, 300 lần lấy mẫu lại các mutant); gộp bằng random effects qua 10 hệ thống, OR là \tvMHor{} [\tvMHlo; \tvMHhi], chứa 1.
+Odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical} của việc kill mutant ở vùng vi sai so với vùng chung, phân tầng theo mutant, có CI bootstrap (300 lần lấy mẫu lại các mutant) nằm trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt; CI của tcas chứa 1, còn tot\_info không có mutant nào cho thông tin. Gộp bằng random effects qua 10 hệ thống còn lại, OR là \tvMHor{} [\tvMHlo; \tvMHhi], chứa 1.
 Cả ba hệ thống mà MC giúp ích đều có OR trên 1, nhưng SQLite, schedule và schedule2 cũng vậy, nên nơi các MR làm lộ lỗi chỉ giải thích được một phần sự dao động.
