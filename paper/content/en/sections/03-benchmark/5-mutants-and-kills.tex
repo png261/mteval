@@ -7,7 +7,7 @@
 %   Operator sets: cxx_default (large systems) / cxx_all (SIR, grep); SQLite 960->735, DuckDB 940->615, Z3 125->96; also without timeout cells (12/12): SQLite 732, DuckDB 613, Z3 96.
 %   Minimal mutants (one mutant per kill set that is not strictly contained in another kill set; kills without crash cells and without SAE): SQLite 135/735, DuckDB 87/615; also without timeout cells (12/12): SQLite 133/732, DuckDB 88/613,
 %   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
-\subsection{Mutants and kill matrix (Steps 4--5)}
+\subsection{Mutants and Kill Matrix (Steps 4--5)}
 \label{sec:kills}
 Steps 4--5 provide requirement (c), the kill matrix that serves as ground truth; this subsection describes which mutants are used and when a mutant counts as killed.
 Mutants are generated with Mull~\cite{denisov2018mull} for the full population of every system.

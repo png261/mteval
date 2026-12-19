@@ -6,13 +6,13 @@
 \label{sec:sampling}
 \textbf{Kích thước.}
 Mọi bộ test có đúng $k$ cặp, $k \in \{25, 50, 100\}$ ($k=100$ cho kết quả chính); mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
-Chỉ cặp hợp lệ (hai bên chạy xong, không lỗi hạ tầng) được lấy.
+Chỉ cặp hợp lệ (Mục~\ref{sec:mrs}) được lấy.
 Cố định $k$ là cần thiết vì khi $k$ thay đổi, riêng kích thước bộ test đã tương quan mạnh với mutation score (Mục~\ref{sec:rq2}), đúng hiện tượng đã được chỉ ra trong \cite{inozemtseva2014coverage,chen2020revisiting}.
 
 \textbf{Số MR.}
 Với gói $s$ có $M_s$ MR ($M_s = 6$ cho SQLite, DuckDB và grep; $M_s = 3$ cho 8 gói còn lại), chúng tôi xét $m = 1, \ldots, M_s$.
 Mỗi bộ test cho mức $m$ được ghép từ một tổ hợp $m$ MR, lần lượt xoay vòng qua cả $\binom{M_s}{m}$ tổ hợp; mỗi MR góp $\lfloor k/m \rfloor$ cặp, phần dư chia cho các MR chọn ngẫu nhiên trong tổ hợp.
-$m = 1$ ứng với bộ test trong một MR (\emph{Within-MR}), $m = M_s$ là bộ test trộn đủ MR (\emph{Cross-MR}); tách theo $m$ tránh việc gộp mọi MR che khuất xu hướng trong từng MR (nghịch lý Simpson).
+$m = 1$ ứng với bộ test trong một MR, $m = M_s$ là bộ test trộn đủ MR; tách theo $m$ tránh việc gộp mọi MR che khuất xu hướng trong từng MR (nghịch lý Simpson).
 Tổng cộng có 37.800 bộ test cho 11 gói.
 Để so sánh theo $m$ (Mục~\ref{sec:rq2}), mỗi tổ hợp $m < M_s$ MR có thêm 50 bộ test $k = 100$ cho mỗi seed (35.100 bộ test), và $\tau_b$ được tính riêng trong từng tổ hợp.
 % Quy ước thích nghi: MTcoverage (bản suite, MTcov_suite) = trung bình nhân trên các MR có mặt trong bộ test, nên xác định cả khi m = 1;

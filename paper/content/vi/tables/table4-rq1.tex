@@ -6,10 +6,11 @@
 % Tái tạo: python meta_eval.py → results/meta/table4_rq1.csv. Thứ tự cột theo thể loại rồi quy mô: Nhóm 1 chốt theo Bảng III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ giữa từng cách đo và mutation score (MS) trên từng hệ thống, bộ test gồm tất cả MR ($m=M_s$), 300 bộ test mỗi gói (3 seed). $^{\star}$: cách đo được kiểm định ở Bảng~\ref{tab:rq1-primary}; các hàng khác là biến thể (dòng, nhánh, \ldots) và chỉ để kiểm tra độ bền. Gộp: random effects (DerSimonian--Laird) kèm CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi trên mọi bộ test, hoặc gói không có định danh input nguồn nên không tính được k-MR với $k \ge 2$). k-MR tính trên độ phủ nhánh. TD theo Giramata và cộng sự là tổng TD$_{lex}$ và TD$_{tfidf}$ ($\tau_b = 0.09$ trên replace). $\ddagger$: trung bình nhân độ phủ dòng của từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
+  \caption{Kendall $\tau_b$ giữa từng cách đo và mutation score (MS) trên từng hệ thống, bộ test gồm tất cả MR ($m=M_s$), 300 bộ test mỗi gói (3 seed). $^{\star}$: cách đo được kiểm định ở Bảng~\ref{tab:rq1-primary}; các hàng khác là biến thể (dòng, nhánh, \ldots) và chỉ để kiểm tra độ bền. Gộp: random effects (DerSimonian--Laird) kèm CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi trên mọi bộ test, hoặc gói không có định danh input nguồn nên không tính được k-MR với $k \ge 2$). k-MR tính trên độ phủ nhánh. TD theo Giramata và cộng sự là tổng TD$_{lex}$ và TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ là biến thể dùng khoảng cách Levenshtein. Nhóm ``ngoài các cách đo đã công bố'': không thuộc năm cách đo được kiểm định nên không được kiểm định. $\Delta\tau$ ở các bảng khác được tính trước khi làm tròn. $\ddagger$: trung bình nhân độ phủ dòng của từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrrrrrrrrrcr}
   \toprule
   & \multicolumn{12}{c}{$k = 100$} & $k=25$ \\
@@ -46,5 +47,5 @@
   \multicolumn{14}{l}{\textit{Ngoài các cách đo đã công bố}} \\
   MTcoverage$^{\ddagger}$ & \textbf{0.24} & 0.22 & 0.18 & 0.11 & 0.00 & \textbf{0.26} & \textbf{0.23} & -0.01 & 0.02 & \textbf{0.18} & 0.02 & 0.13 [0.07; 0.19] & \textbf{0.19} \\  % MTcov_suite
   \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table*}

@@ -4,7 +4,7 @@
 % 19/12/2026 (paper v3): redrawn with the baselines and the tested original measures (MC_line, BCMD, k-MR k=3, TSDm); run with MTEVAL_OUT_DIR=results_combo.
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig3-rq2-trend.pdf}
-  \caption{Kendall $\tau_b$ by number of MRs in the test suite ($m$), per system, $k = 100$, for the tested measures and the two baselines. Within each MR combination, $\tau_b$ changes little with $m$; the differences between systems are larger than those between values of $m$. Lines: median over the combinations of $m$ MRs (150 test suites per combination, 3 seeds); bands: interquartile range (at $m = M_s$, a single combination: over the 3 seeds). \covbranch{} (baseline) in black, \covline{} dashed. k-MR with $k = 3$ needs all 3 MRs, so it has a single point at $m = M_s$.}
+  \includegraphics[width=0.82\textwidth]{figures/fig3-rq2-trend.pdf}
+  \caption{Kendall $\tau_b$ by number of MRs in the test suite ($m$), per system, $k = 100$, for the tested measures and the two baselines. Within each MR combination, $\tau_b$ changes little with $m$; the differences between systems are larger than those between values of $m$. Lines: median over the combinations of $m$ MRs (150 test suites per combination, 3 seeds); bands: interquartile range (at $m = M_s$, a single combination: over the 3 seeds). \covbranch{} (baseline) in black, \covline{} dashed. k-MR with $k = 3$ needs at least 3 MRs in the test suite and is shown only at $m = M_s$.}
   \label{fig:rq2}
 \end{figure*}

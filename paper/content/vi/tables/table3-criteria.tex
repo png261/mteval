@@ -16,7 +16,7 @@
   \caption{Các tiêu chí đủ được đánh giá trong \mteval. In đậm: cách đo được kiểm định cho mỗi bài gốc. Kết luận của bài gốc được rút ra trên hệ thống và giao thức khác nhau, nên không so sánh trực tiếp với nhau được.}
   \label{tab:criteria}
   \small
-  \begin{tabularx}{\textwidth}{>{\raggedright}p{2.1cm} >{\raggedright}p{2.6cm} >{\raggedright}p{4.2cm} l >{\raggedright\arraybackslash}X}
+  \sbox0{\begin{tabularx}{\textwidth}{>{\raggedright}p{0.13\textwidth} >{\raggedright}p{0.14\textwidth} >{\raggedright}p{0.24\textwidth} l >{\raggedright\arraybackslash}X}
     \toprule
     Nhóm & Cách đo & Đo cái gì & Nguồn & Kết luận của bài gốc \\
     \midrule
@@ -28,5 +28,6 @@
     5. Đa dạng input & \textbf{TD} (2/6 thành phần) & Tổng các độ đo đa dạng văn bản giữa input nguồn và follow-up & \cite{giramata2025fairness} & Ưu tiên MR theo độ đa dạng phát hiện lỗi nhiều hơn 22\% so với thứ tự ngẫu nhiên và 12\% so với thứ tự theo khoảng cách \\
                      & \textbf{TSDm} & Đa dạng input của cả bộ test & \cite{feldt2016diameter} & Tương quan Spearman 0,40--0,82 với độ phủ; bộ test chọn theo TSDm có độ phủ và khả năng phát hiện lỗi cao hơn chọn ngẫu nhiên \\
     \bottomrule
-  \end{tabularx}
+  \end{tabularx}}%
+  \ifdim\dimexpr\ht0+\dp0\relax>0.8\textheight\resizebox*{!}{0.8\textheight}{\usebox0}\else\usebox0\fi
 \end{table*}

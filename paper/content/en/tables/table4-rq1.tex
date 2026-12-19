@@ -5,10 +5,11 @@
 % Reproduce: python meta_eval.py → results/meta/table4_rq1.csv. Columns are ordered by category, then size, as in Table III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ between each measure and the mutation score (MS) on each system, test suites containing all MRs ($m=M_s$), 300 test suites per package (3 seeds). $^{\star}$: measure tested in Table~\ref{tab:rq1-primary}; the other rows are variants (line, branch, \ldots) and serve only as robustness checks. Pooled: random effects (DerSimonian--Laird) with 95\% CI, descriptive only. Bold: highest in each column. --: undefined (the score is constant over all test suites, or the package has no source input identifiers so k-MR cannot be computed with $k \ge 2$). k-MR is computed on branch coverage. TD of Giramata et al.\ is the sum of TD$_{lex}$ and TD$_{tfidf}$ ($\tau_b = 0.09$ on replace). $\ddagger$: geometric mean of the line coverage of each MR, our own definition following \cite{liu2024mtcoverage}, not yet checked against the original paper.}
+  \caption{Kendall $\tau_b$ between each measure and the mutation score (MS) on each system, test suites containing all MRs ($m=M_s$), 300 test suites per package (3 seeds). $^{\star}$: measure tested in Table~\ref{tab:rq1-primary}; the other rows are variants (line, branch, \ldots) and serve only as robustness checks. Pooled: random effects (DerSimonian--Laird) with 95\% CI, descriptive only. Bold: highest in each column. --: undefined (the score is constant over all test suites, or the package has no source input identifiers so k-MR cannot be computed with $k \ge 2$). k-MR is computed on branch coverage. TD of Giramata et al.\ is the sum of TD$_{lex}$ and TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ is a variant with the Levenshtein distance. Group ``Outside the published measures'': not one of the five tested measures, so not tested. $\Delta\tau$ in the other tables is computed before rounding. $\ddagger$: geometric mean of the line coverage of each MR, our own definition following \cite{liu2024mtcoverage}, not yet checked against the original paper.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrrrrrrrrrcr}
   \toprule
   & \multicolumn{12}{c}{$k = 100$} & $k=25$ \\
@@ -45,5 +46,5 @@
   \multicolumn{14}{l}{\textit{Outside the published measures}} \\
   MTcoverage$^{\ddagger}$ & \textbf{0.24} & 0.22 & 0.18 & 0.11 & 0.00 & \textbf{0.26} & \textbf{0.23} & -0.01 & 0.02 & \textbf{0.18} & 0.02 & 0.13 [0.07; 0.19] & \textbf{0.19} \\  % MTcov_suite
   \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table*}

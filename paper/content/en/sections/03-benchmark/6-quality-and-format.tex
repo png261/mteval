@@ -22,7 +22,7 @@
 %   kills/crashes/timedout of the 7 current SIR packages have the same content as the rebuilt version (mteval_release/out_schema_v1); the new packages only add
 %   line_count, branch_count and the aborted_after_timeouts field.
 % 17/12 (PAPER_TODO_v1 item 5): criteria (1)-(4) moved to Table tab:checks (tables/table-checks.tex); file names (pairs.json, mr_spec.json, clean.json, elements.npz, mutants_all.json, subject_meta.json: deviations, limitations) and the sentence "Adding a system amounts to packaging its data in this format and running the check" removed from the body; see code/docs/PACKAGE_SCHEMA_v1.md.
-\subsection{Checking and packaging (Step 6)}
+\subsection{Checking and Packaging (Step 6)}
 \label{sec:quality}
 This subsection shows why the data can be trusted: every package is checked automatically and validated against four criteria.
 Each package is checked automatically: every file matches \texttt{MANIFEST.sha256}, every kill cell lies on a valid pair, and in the SIR packages the original program is not killed; all 11 packages pass.
@@ -31,7 +31,7 @@ This check only confirms consistency; it does not certify that the data were gen
 The SQLite kill cells, first run with a fork-server to save time, were re-run with plain Mull; 18,180 cells (5\%) that could not be reproduced were removed.
 
 Because there is not yet a standard set of criteria for data used to evaluate MT adequacy criteria, the packages are additionally validated against four criteria with thresholds that we set, based on the practice of fault datasets such as Defects4J~\cite{just2014defects4j} (Table~\ref{tab:checks}).
-Two misses of the agreement criterion are reported: Z3 exceeds the thresholds for MC and MS, because the test-pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines; the MS of NoREC (0.6\%) is about 2.5 times lower than the lowest value of Ba et al.\ (1.6\%), and the cause is not yet known.
+Two misses of the agreement criterion are reported: Z3 exceeds the thresholds for MC and MS, because the test-pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines; the MS of NoREC (0.6\%) is lower than the lowest value of Ba et al.\ (1.6\%), and the cause is not yet known.
 \input{tables/table-checks}
 
 Each package contains the pairs with their MR labels, the validity of each pair, per-side coverage, per-mutant results and metadata on provenance, tools, deviations from published numbers and known limitations; the schema document and the datasheet in the source repository describe every field.

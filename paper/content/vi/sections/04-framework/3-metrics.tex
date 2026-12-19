@@ -17,9 +17,7 @@ trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash; tron
 \textbf{Meta-metric.}
 Với mỗi cấu hình (gói, $m$, $k$), mỗi bộ test cho một điểm của cách đo $X$ và một giá trị MS.
 Chất lượng của $X$ là Kendall $\tau_b$ giữa hai dãy này; $\tau_b$ hiệu chỉnh cho giá trị hoà, vốn nhiều vì MS chỉ nhận ít giá trị khác nhau.
-$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.
-Khi điểm của $X$ hoặc MS không đổi trên mọi bộ test, $\tau_b$ không xác định và được ghi ``--'' (không thay bằng 0).
-Để so với độ phủ truyền thống, chúng tôi dùng
+$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.Để so với độ phủ truyền thống, chúng tôi dùng
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
 \]
@@ -33,9 +31,9 @@ với $Y = \mathrm{MS}$ và $Z$ là kích thước bộ test, là tương quan c
 \textbf{Suy luận.}
 Đơn vị phân tích là hệ thống.
 Với mỗi cách đo, chúng tôi lấy trung bình của $\Delta\tau$ qua các hệ thống mà cách đo xác định được, kèm CI 95\% theo phân phối $t$ với $n - 1$ bậc tự do và $p$-value của kiểm định $t$.
-Cách này phù hợp vì khác biệt giữa các hệ thống lớn hơn hẳn sai số trong từng hệ thống ($I^2 = 75$--$88\%$ với các cách đo vi sai): tăng số bộ test trong một hệ thống gần như không thu hẹp CI, chỉ thêm hệ thống mới làm được điều đó.
+Cách này phù hợp vì khác biệt giữa các hệ thống lớn hơn hẳn sai số trong từng hệ thống ($I^2$, tỷ lệ phương sai do khác biệt giữa các hệ thống, là 75--88\% với các cách đo vi sai): tăng số bộ test trong một hệ thống gần như không thu hẹp CI, chỉ thêm hệ thống mới làm được điều đó.
 $p$-value được hiệu chỉnh Holm~\cite{holm1979simple} trên các cách đo có ở ít nhất ba hệ thống; cách đo có ở ít hệ thống hơn (ở đây là TD) được báo cáo nhưng không kiểm định, nên bốn phép kiểm định đi vào hiệu chỉnh.
-Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{arcuri2014hitchhiker} và chỉ để mô tả.
+Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta} và chỉ để mô tả.
 
 \textbf{Cài đặt và chi phí.}
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
@@ -44,20 +42,19 @@ Mỗi cách đo có unit test và được đối chiếu với bài gốc, ho�
 \textbf{Quy tắc kết luận.}
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
-  \item RQ1: mỗi cách đo nhận một trong bốn nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
+  \item RQ1: mỗi cách đo xác định trên ít nhất ba hệ thống nhận một nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}; cách đo xác định trên ít hệ thống hơn là \emph{không kiểm định được}. Số hệ thống \emph{dương} đếm $\Delta\tau > 0$ trước khi làm tròn. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
   \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi nó làm $\tau_b$ thay đổi trung bình hơn 0{,}1 qua các hệ thống; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng.
   \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt được coi là dự báo được lợi thế của MC nếu CI 95\% của hệ số hồi quy không chứa 0.
 \end{itemize}
 Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau; vì vậy nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.
-Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước hoàn toàn: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới. Toàn bộ dữ liệu và mã nguồn được công bố để người khác kiểm tra lại.
-
+Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước hoàn toàn: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới.
 \textbf{Giao thức đề xuất.}
 Từ các lựa chọn trên và kết quả của RQ2 (Mục~\ref{sec:rq2}), chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
 \begin{enumerate}
   \item cố định kích thước bộ test $k$ và báo cáo kết quả ở nhiều giá trị $k$;
   \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;
-  \item giữ cố định tỷ lệ cặp của các MR trong bộ test;
+  \item giữ cố định tỷ lệ cặp của các MR trong bộ test (RQ2 cho thấy tỷ lệ ngẫu nhiên thiên về MC; tỷ lệ cố định chưa được so sánh trực tiếp);
   \item so với độ phủ nhánh, không chỉ độ phủ dòng;
   \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
 \end{enumerate}

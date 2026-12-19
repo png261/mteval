@@ -2,8 +2,7 @@
 \subsection{Practical Recommendations}
 The recommendations are ordered by the strength of the evidence.
 \begin{itemize}
-  \item \textit{When evaluating a criterion (high certainty).} Follow the five-step protocol of Section~\ref{sec:metrics}: not fixing size and pooling MR combinations change the results most, and varying the MR shares favours MC (RQ2).
-  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better and cost more, and TSDm tends to be worse (RQ1); the cost of each measure is given in Section~\ref{sec:metrics}.
-  \item \textit{When to add MC (hypothesis).} Use MC only alongside coverage, not instead of it, and only when the two sides of a pair often execute differently; the share of identical pairs can be measured from traces without mutants (RQ3). On tot\_info, using MC instead of coverage lowers $\tau_b$ by 0.28.
-  \item \textit{Building benchmarks.} Report separately the share of kills that occur only with a crash and the number of unreached mutants, because they change the ground truth (Section~\ref{sec:kills}).
+  \item \textit{When evaluating a criterion.} Follow the five-step protocol of Section~\ref{sec:metrics}. Fixing the size is certain to matter ($\tau_b = 0.67$ from size alone); pooling MR combinations and Dirichlet MR shares raise the $\tau_b$ of MC on average, but with a CI containing 0 or a change below 0.1 (RQ2).
+  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, BCMD costs more to compute, and TSDm tends to be worse (RQ1); the cost of each measure is given in Section~\ref{sec:metrics}.
+  \item \textit{When to add MC (hypothesis).} Use MC only alongside coverage, not instead of it, and only when the two sides of a pair often execute differently; the share of identical pairs can be measured from traces without mutants (RQ3).  \item \textit{Building benchmarks.} Report separately the share of kills that occur only with a crash and the number of unreached mutants, because they change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}
