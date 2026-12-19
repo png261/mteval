@@ -41,7 +41,7 @@ For the differential measures, $I^2$, the share of the variance due to differenc
 More test suites per system therefore barely narrow the CI; only more systems do.
 The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} at $\alpha = 0.05$ over the four measures defined on at least three systems.
 TD is defined on fewer systems, so it is reported but not tested.
-The Pooled columns of Table~\ref{tab:rq1} pool $\tau_b$ across systems with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only.
+The Pooled columns of Table~\ref{tab:rq1} pool $\tau_b$ across systems with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only. The supplementary RQ3 analysis of fault regions uses Mantel--Haenszel odds ratios stratified by mutant, with bootstrap CIs over mutants; its resampling unit is therefore the mutant, not the system.
 
 \textbf{Implementation and cost.}
 We measured the computation cost on 20 test suites with $k = 100$ per package.

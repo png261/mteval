@@ -6,7 +6,7 @@
 % (i) trước ghi "chương trình nhỏ đến vừa": sai với bash 59.846 LOC (Cao) và BBMap ~100.000 LOC (Srinivasan).
 Câu hỏi trên chưa trả lời được vì MT chưa có một \emph{benchmark và framework đánh giá dùng chung} cho các tiêu chí độ đủ. Như Mục~\ref{sec:bg-benchmarks} cho thấy, các artifact hiện có không có độ phủ của từng bên trong cặp hay kill matrix. Vì vậy mỗi tiêu chí được đánh giá trên hệ thống, MR, đáp án và giao thức riêng, và kết quả không so sánh được với nhau.
 Các nghiên cứu so sánh nhiều cách đo~\cite{cao2013correlation,srinivasan2025aitest} chấm theo từng MR chứ không theo bộ test.
-Nghiên cứu duy nhất trên các hệ thống công nghiệp lớn~\cite{ba2026mc} chỉ so MC với độ phủ dòng và mutation score (MS), vốn chỉ đầy đủ cho SQLite và DuckDB, và không công bố dữ liệu từng cặp. Trong khi đó, MC đã được dùng để đánh giá các phương pháp kiểm thử~\cite{mang2026argus}, dù chưa ai tái thẩm định nó một cách độc lập.
+Nghiên cứu duy nhất trên các hệ thống công nghiệp lớn~\cite{ba2026mc} chỉ so MC với độ phủ dòng và mutation score (MS); nghiên cứu này chỉ báo MS đầy đủ cho SQLite và DuckDB và không công bố dữ liệu từng cặp. Trong khi đó, MC đã được dùng để đánh giá các phương pháp kiểm thử~\cite{mang2026argus}, dù chưa ai tái thẩm định nó một cách độc lập.
 Kích thước bộ test, một biến gây nhiễu đã biết~\cite{inozemtseva2014coverage,chen2020revisiting}, cũng mới được kiểm soát một phần; Bảng~\ref{tab:related} so sánh \mteval{} với các công trình trước.
 
 \input{tables/table1-related}

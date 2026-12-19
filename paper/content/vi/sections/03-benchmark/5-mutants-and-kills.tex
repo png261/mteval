@@ -27,7 +27,7 @@ Mỗi cặp hợp lệ được chạy trên từng mutant.
 Ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm; crash và timeout được ghi riêng.
 Đáp án mặc định không tính ô có crash hoặc timeout.
 Khi một bên crash hoặc chạy quá thời gian, kết quả hai bên khác nhau dù MR chưa thực sự được kiểm tra.
-Ở SQLite và DuckDB, lần lượt 23\% và 35\% số mutant bị kill chỉ nhờ ô crash (225 trên 960 và 325 trên 940).
+Ở SQLite và DuckDB, lần lượt 23\% và 35\% số mutant bị kill chỉ nhờ ô crash (225 trên 960 và 325 trên 940); thêm 3 và 2 mutant chỉ bị kill nhờ ô timeout.
 Khi bỏ các ô crash và timeout, số mutant bị kill giảm từ 960 xuống 732 ở SQLite và từ 940 xuống 613 ở DuckDB.
 Ở Z3, đáp án cũng không tính kill của cặp SAE, như ở Ba và cộng sự~\cite{ba2026mc}; các cặp này vẫn được dùng khi chấm các cách đo.
 Trong 125 mutant bị kill của Z3, 29 mutant chỉ bị kill trên cặp SAE, nên còn 96.

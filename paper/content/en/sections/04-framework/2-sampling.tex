@@ -8,6 +8,7 @@ Every test suite has exactly $k$ pairs, with $k \in \{25, 50, 100\}$; the main r
 Each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
 Only valid pairs (Section~\ref{sec:mrs}) are sampled.
 In Z3, SAE pairs are sampled and count toward $k$, but their kills do not count in MS (Section~\ref{sec:kills}).
+
 \textbf{Number of MRs.}
 A package $s$ has $M_s$ MRs: $M_s = 6$ for SQLite, DuckDB and grep, and $M_s = 3$ for the other 8 packages.
 We consider $m = 1, \ldots, M_s$.
