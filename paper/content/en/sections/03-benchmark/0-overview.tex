@@ -6,4 +6,5 @@
 \mteval{} comprises 11 C/C++ systems spanning six categories and three size tiers, with 52,092 test pairs (49,604 valid pairs) and 44,403 mutants, shipped as 11 data packages (Table~\ref{tab:subjects}) and published on Zenodo~\cite{mteval2026dataset}.
 A system is selected when it has published MRs, builds with gcc/clang and runs deterministically.
 Every package goes through the same six steps (Fig.~\ref{fig:overview}), each described in a subsection below; only Steps~1--2 depend on the individual system, while the remaining steps share the same tools (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34) in version-pinned Docker images.
-% 17/12 (PAPER_TODO_v2 item 5): image name ghcr.io/mteval-bench/mteval-factory:v1.0, digest sha256:ae33fa33... moved out of the body (see code/factory/release_v1/README.md).\input{figures/fig1-overview}
+% 17/12 (PAPER_TODO_v2 item 5): image name ghcr.io/mteval-bench/mteval-factory:v1.0, digest sha256:ae33fa33... moved out of the body (see code/factory/release_v1/README.md).
+\input{figures/fig1-overview}
