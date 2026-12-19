@@ -9,7 +9,7 @@
 \subsection{Quan hệ biến hình và cặp test (Bước 1--2)}
 \label{sec:mrs}
 Bước 1--2 tạo ra điều kiện (a) ở Mục~\ref{sec:bg-benchmarks}: cặp test gắn nhãn MR. Mọi MR đều lấy từ công trình đã công bố; chúng tôi không tự đặt MR nào.
-Ba hệ thống lớn dùng cặp test và script chạy test từ artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
+Ba hệ thống lớn sinh cặp test bằng mã MR và script chạy test trong artifact của Ba và cộng sự~\cite{ba2026mcartifact} (pool cặp gốc không được công bố).
 SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR.
 NoREC (Non-optimizing Reference Engine Construction)~\cite{rigger2020norec} so một truy vấn với dạng tương đương mà DBMS không tối ưu được.
 Năm biến thể TLP (Ternary Logic Partitioning)~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$ và $p$~\texttt{IS NULL} rồi so kết quả gộp với kết quả gốc.

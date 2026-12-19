@@ -8,7 +8,7 @@
 \subsection{Metamorphic Relations and Test Pairs (Steps 1--2)}
 \label{sec:mrs}
 Steps 1--2 provide requirement (a) of Section~\ref{sec:bg-benchmarks}: MR-labeled test pairs. All MRs come from published work; we define no MR of our own.
-The three large systems use the test pairs and test-running scripts from the artifact of Ba et al.~\cite{ba2026mcartifact}.
+The three large systems generate their test pairs with the MR code and test-running scripts of the artifact of Ba et al.~\cite{ba2026mcartifact} (the original pair pool is not published).
 SQLite and DuckDB have 6 SQLancer MRs with 1,000 pairs per MR.
 NoREC (Non-optimizing Reference Engine Construction)~\cite{rigger2020norec} compares a query with an equivalent form that the DBMS cannot optimize.
 Five variants of TLP (Ternary Logic Partitioning)~\cite{rigger2020tlp} partition a query by $p$, \texttt{NOT}~$p$ and $p$~\texttt{IS NULL} and compare the combined result with the original one.

@@ -13,7 +13,7 @@ Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
 Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
 Hồi quy bình phương tối thiểu của 11 giá trị $\Delta\tau$ theo hệ thống trên tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
 Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC gần như không khác \covbranch{} (+0{,}00 và +0{,}01).
-Thể loại hệ thống cũng không đủ để dự báo: hai DBMS cho kết quả trái ngược (SQLite +0{,}00, DuckDB +0{,}21).
+Thể loại hệ thống cũng không đủ: hai DBMS trái ngược nhau (DuckDB +0{,}21).
 
 Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
 Với một mutant nằm trên dòng mà cặp chạy qua ở đúng một bên, cặp thuộc \emph{vùng vi sai}, ngược lại thuộc \emph{vùng chung}; odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung, phân tầng theo mutant (một mutant cho thông tin khi có cặp ở cả hai vùng), có CI bootstrap (300 lần lấy lại mẫu theo mutant) trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp bằng random effects trên $\log\mathrm{OR}$ qua 10 hệ thống mà nó xác định là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
