@@ -6,22 +6,36 @@
 \subsection{Các tiêu chí được đánh giá}
 \label{sec:bg-criteria}
 Chúng tôi đánh giá năm cách đo, mỗi cách đo lấy từ một bài đã công bố, so với độ phủ truyền thống làm baseline (Bảng~\ref{tab:criteria}).
-Ở đây \emph{tiêu chí} là một ý tưởng (ví dụ độ phủ vi sai), còn \emph{cách đo} là một cách tính cụ thể của nó (ví dụ MC$_{line}$); $\mathrm{Cov}(t)$ là tập phần tử mã (dòng, nhánh hoặc hàm) mà input $t$ chạy qua.
+\emph{Tiêu chí} là một ý tưởng, ví dụ độ phủ vi sai; \emph{cách đo} là một cách tính cụ thể của nó, ví dụ MC$_{line}$.
+$\mathrm{Cov}(t)$ là tập phần tử mã, tức dòng, nhánh hoặc hàm, mà input $t$ chạy qua.
 Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nhóm dựa trên thực thi tính tới.
 \input{figures/fig-example}
 \begin{itemize}
-  \item \textit{Độ phủ truyền thống} (nhóm 1, baseline) lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}.
-        Điểm yếu: hai bên chạy cùng một đường vẫn được tính là phủ, dù hai lần chạy không khác nhau trên phần mã đó.
-  \item \textit{Độ phủ vi sai} (nhóm 2) chỉ tính phần mã mà đúng một bên chạy qua.
-        MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}; khoảng cách CMD đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
-  \item \textit{Tần suất thực thi} (nhóm 3) tính thêm phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau. Nhóm này không có cách đo gốc riêng: khoảng cách Hamming theo tần suất (FHD) là một trong sáu khoảng cách của cùng bài~\cite{cao2013correlation}, còn \textit{mc\_hit} chỉ là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}; cả hai được báo cáo như biến thể.
-  \item \textit{Gắn với MR} (nhóm 4): tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $k$ MR; chúng tôi dùng $k = 3$ trên độ phủ nhánh như bài gốc khuyến nghị.
-        Với $k \ge 2$, nó chỉ tính được khi một input nguồn được dùng cho nhiều MR ($k$ ở đây khác với kích thước bộ test $k$ ở Mục~\ref{sec:sampling}).
-  \item \textit{Đa dạng input} (nhóm 5) không cần chạy chương trình: độ đa dạng văn bản giữa input nguồn và input follow-up (TD)~\cite{giramata2025fairness}, và Test Set Diameter (TSDm), độ đa dạng của cả bộ test tính bằng khoảng cách nén~\cite{feldt2016diameter}.
-        Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần của bài gốc (TF-IDF và độ đa dạng từ vựng); các thành phần còn lại cần mô hình ngôn ngữ.
+  \item \textit{Độ phủ truyền thống}, nhóm 1 và là baseline, lấy hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ trên cả bộ test~\cite{asrafi2011testing}.
+        Điểm yếu: nó vẫn tính phần mã mà hai bên chạy cùng một đường, dù hai lần chạy không khác nhau ở đó.
+  \item \textit{Độ phủ vi sai}, nhóm 2, chỉ tính phần mã mà đúng một bên chạy qua.
+        MC lấy hiệu đối xứng $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ rồi hợp trên bộ test~\cite{ba2026mc}.
+        Khoảng cách Manhattan theo độ phủ (CMD) đếm số phần tử khác nhau trong từng cặp rồi lấy trung bình~\cite{cao2013correlation}.
+        BCMD tính nó trên nhánh, SCMD trên câu lệnh, ở đây đo theo dòng.
+  \item \textit{Tần suất thực thi}, nhóm 3, tính thêm phần tử mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau.
+        Không bài gốc nào lấy một cách đo của nhóm này làm cách đo chính, nên các cách đo này được báo cáo như biến thể.
+        Khoảng cách Hamming theo tần suất (FHD) là một trong sáu khoảng cách của Cao và cộng sự~\cite{cao2013correlation}, còn \textit{mc\_hit} chỉ là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}.
+  \item \textit{Gắn với MR}, nhóm 4: tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $q$ MR.
+        Bài gốc gọi tham số này là $k$; chúng tôi dùng $q = 3$ trên độ phủ nhánh như bài gốc khuyến nghị.
+        Với $q \ge 2$, k-MR chỉ tính được khi một input nguồn được dùng cho nhiều MR.
+  \item \textit{Đa dạng input}, nhóm 5, không cần chạy chương trình.
+        TD là độ đa dạng văn bản giữa input nguồn và input follow-up~\cite{giramata2025fairness}.
+        Test Set Diameter (TSDm) là độ đa dạng của cả bộ test, tính bằng khoảng cách nén~\cite{feldt2016diameter}.
+        Cả hai cần văn bản của input trong cặp, vốn không gói nào cũng có, nên chúng xác định trên ít hệ thống hơn.
+        Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần gốc là TF-IDF và độ đa dạng từ vựng; các thành phần còn lại cần mô hình ngôn ngữ.
 \end{itemize}
-Nhóm 2 và nhóm 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên phần sau gọi chung chúng là \emph{các cách đo vi sai}.
-Mỗi bài gốc có một cách đo được kiểm định (MC$_{line}$, BCMD, k-MR, TD, TSDm), chọn theo mặc định hoặc khuyến nghị của chính bài đó; các biến thể khác (đơn vị dòng, nhánh, hàm; các khoảng cách khác của Cao; mc\_hit) chỉ dùng để kiểm tra độ bền.
+Nhóm 2 và 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên chúng tôi gọi chung chúng là \emph{các cách đo vi sai}.
+Mỗi bài gốc có một cách đo chính, chọn theo mặc định hoặc khuyến nghị của bài đó: MC$_{line}$, BCMD, k-MR, TD và TSDm.
+Mọi biến thể khác chỉ dùng để kiểm tra độ bền.
+Đó là các đơn vị dòng, nhánh, hàm, mc\_hit, TD$_{lev}$ và các khoảng cách khác của Cao, gồm khoảng cách Hamming theo tần suất trên câu lệnh và nhánh SFHD, BFHD.
+MTcoverage của Liu và cộng sự~\cite{liu2024mtcoverage} không phải cách đo chính, vì cài đặt của chúng tôi chưa được đối chiếu với định nghĩa gốc.
+Chúng tôi chỉ báo cáo nó như một kết quả thêm ở Mục~\ref{sec:rq1}.
 Cao và Giramata đánh giá cách đo của họ theo từng MR hoặc từng cặp; việc gộp lên mức bộ test là của chúng tôi.
-Các kết luận của bài gốc ở Bảng~\ref{tab:criteria} được rút ra trên hệ thống, đáp án và giao thức khác nhau, phần lớn theo từng MR và không cố định kích thước bộ test, nên không so sánh trực tiếp với nhau được.
+Các bài gốc ở Bảng~\ref{tab:criteria} rút ra kết luận trên hệ thống, đáp án và giao thức khác nhau.
+Phần lớn đánh giá theo từng MR và không cố định kích thước bộ test, nên các kết luận này không so sánh trực tiếp với nhau được.
 \input{tables/table3-criteria}

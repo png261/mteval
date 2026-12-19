@@ -1,50 +1,64 @@
 % 04-framework / 3-metrics
 % Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py (per-system tau_b); experiments/full_v1/paper_v3.py (inference, 18/12).
-\subsection{Ground truth and meta-metrics}
+\subsection{Ground Truth, Meta-Metrics and Inference}
 \label{sec:metrics}
 
 \textbf{Ground truth.}
-The fault-detection capability of a test suite $T$ is measured by the MT mutation score: a mutant $\mu$ is \emph{killed} by a pair $p$ when running $p$ on $\mu$ violates the MR of $p$.
-Kill cells that also have a crash or a timeout are excluded, because a crash on one side changes the output and looks like an MR violation; the denominator contains only the mutants that at least one valid pair in the pool $P$ can kill \cite{inozemtseva2014coverage}:
+The fault-detection effectiveness of a test suite $T$ is its MT mutation score.
+A mutant $\mu$ is \emph{killed} by a pair $p$ when running $p$ on $\mu$ violates the MR of $p$.
+Kill cells that also have a crash or a timeout are excluded, because a crash on one side changes the output and looks like an MR violation.
+The denominator contains only the mutants that at least one valid pair in the pool $P$ can kill \cite{inozemtseva2014coverage}:
 \begin{gather*}
 \mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
 M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
 \end{gather*}
-where $\mathrm{kill}^{s}$ is the kill matrix with the crash cells removed; in the code, this ground truth is \texttt{MS\_mt\_rel\_strict}.
-To check sensitivity to the ground truth, we recompute the results with the version that keeps crashes (MS$_{crash}$, \texttt{MS\_mt\_rel}) and the version computed only on the set of minimal mutants (MS$_{min}$, \texttt{MS\_mt\_min}) \cite{papadakis2016threats}.
+where $\mathrm{kill}^{s}$ is the kill matrix without the crash and timeout cells; the code calls this ground truth \texttt{MS\_mt\_rel\_strict}.
+To check sensitivity to the ground truth, we recompute the results with two other versions.
+MS$_{crash}$ (\texttt{MS\_mt\_rel}) keeps the crash and timeout cells, and MS$_{min}$ (\texttt{MS\_mt\_min}) uses only the minimal mutants \cite{papadakis2016threats}.
 
 \textbf{Meta-metrics.}
-For each configuration (package, $m$, $k$), each test suite yields one score of the measure $X$ and one MS value.
-The quality of $X$ is Kendall's $\tau_b$ between these two sequences; $\tau_b$ corrects for ties, which are frequent because MS takes only a few distinct values.
-$\tau_b = 0$ means that the ranking by $X$ is unrelated to the ranking by MS and $\tau_b = 1$ that they agree completely; without ties, $\tau_b = 0.15$ means that of two randomly chosen test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
-When the score of $X$ or MS is constant over all test suites, $\tau_b$ is undefined and is reported as ``--'' (not replaced by 0).
-To compare with traditional coverage, we use
+For each configuration of package, $m$ and $k$, each test suite gets one score of the measure $X$ and one MS value.
+The quality of $X$ is Kendall's $\tau_b$ between the two.
+$\tau_b$ corrects for ties, which are frequent because MS takes only a few distinct values.
+Without ties, $\tau_b = 0.15$ means that of two random test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
+To compare with traditional coverage, we use, on each system,
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
 \]
-on each system; $\Delta\tau > 0$ means that on that system $X$ ranks test suites by MS better than \covbranch.
-Partial Kendall
+so $\Delta\tau > 0$ means that $X$ ranks test suites by MS better than \covbranch{} on that system.
+When test suite size varies (Section~\ref{sec:rq2}), we remove its effect with partial Kendall:
 \[
 \tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
 \]
-with $Y = \mathrm{MS}$ and $Z$ the coverage, indicates whether $X$ carries \emph{additional} information beyond coverage: $\tau_{XY\cdot Z} \approx 0$ means that $X$ merely restates coverage.
+where $Y = \mathrm{MS}$ and $Z$ is the test suite size.
 
 \textbf{Inference.}
 The unit of analysis is the system.
-For each measure, we average $\Delta\tau$ over the systems where the measure is defined, with a 95\% CI from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
-This suits our data because the differences between systems are much larger than the error within a system ($I^2 = 75$--$88\%$ for the differential measures): more test suites per system barely narrow the CI; only more systems do.
-The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} over the measures defined on at least three systems; a measure defined on fewer systems (here TD) is reported but not tested, so four tests enter the correction.
-The Pooled column of Table~\ref{tab:rq1} pools $\tau_b$ with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{arcuri2014hitchhiker} and is descriptive only.
-The computation cost is measured on 20 test suites with $k = 100$ per package: the coverage-based and differential measures need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the distance measures precompute a distance matrix for the whole package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
-Each measure has unit tests and is checked against the original paper, or against the original code when available (MC against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm as a line-by-line port of the code of Feldt et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
+For each measure, we average $\Delta\tau$ over the systems where it is defined (Table~\ref{tab:rq1-primary}).
+We report a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom, where $n$ is the number of systems on which the measure is defined, and the $p$-value of the $t$ test.
+This suits our data, because differences between systems are much larger than the error within a system.
+For the differential measures, $I^2$, the share of the variance due to differences between systems, is 75--88\%.
+More test suites per system therefore barely narrow the CI; only more systems do.
+The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} at $\alpha = 0.05$ over the four measures defined on at least three systems.
+TD is defined on fewer systems, so it is reported but not tested.
+The RE mean columns of Table~\ref{tab:rq1} average $\tau_b$ across systems with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only. The supplementary analysis of fault regions in Section~\ref{sec:discussion} uses Mantel--Haenszel odds ratios stratified by mutant, with bootstrap CIs over mutants; its resampling unit is therefore the mutant, not the system.
+
+\textbf{Implementation and cost.}
+We measured the computation cost on 20 test suites with $k = 100$ per package.
+The set-based measures (coverage, MC, mc\_hit, k-MR) typically need 10--75\,ms per test suite, and at most 0.4\,s on the DBMSs.
+The pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package, up to 77\,s and 230\,MB, and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
+Each measure has unit tests and is checked against the original paper, or against the original code when available, e.g., MC against the artifact of Ba et al.
+The framework's registry records the source and fidelity of each measure. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
 
 \textbf{Decision rules.}
 Each research question has one decision rule:
 \begin{itemize}
-  \item RQ1: each measure gets one of four verdicts from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}. The upper CI bound is reported as the largest benefit the data still allow.
-  \item RQ2: a protocol choice is said to inflate the results when it changes $\tau_b$ or $\Delta\tau$ by more than 0.1; a smaller change that moves the CI of $\Delta\tau$ from containing 0 to excluding it is reported separately.
-  \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
+  \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$. It is \emph{better} or \emph{worse} if significant after Holm, and \emph{equivalent} if the whole CI lies within $\pm 0.05$. Otherwise it is \emph{not better} if the upper CI bound is below $0.10$, and \emph{inconclusive} if not. A measure defined on fewer systems is \emph{not testable}. The upper CI bound is reported as the largest benefit the data still allow. A system counts as \emph{positive} if $\Delta\tau > 0$ before rounding.
+  \item RQ2: a protocol choice changes the results considerably if the point estimate of the mean change of $\tau_b$ over the systems exceeds 0.1 in absolute value; its CI is reported too. A smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiple comparisons.
+  \item RQ3: for each measure defined on at least five systems, the share of pairs whose two sides execute identically, that is, run the same set of lines, predicts its advantage if the 95\% CI of the slope excludes 0. The slope comes from a least-squares regression of the per-system $\Delta\tau$ of the measure on this share; the four CIs are not adjusted for multiple comparisons. Descriptively, a measure \emph{helps} on a system when its $\Delta\tau$ is at least +0.10 and is \emph{worse} when it is at most $-0.10$; its advantage depends on the system if it helps on at least one system and is worse on at least one.
 \end{itemize}
-A non-significant result means insufficient evidence, not evidence that two measures are equivalent; this is why the verdict \emph{equivalent} requires the whole CI inside the margin.
+A non-significant result is not evidence of equivalence, so \emph{equivalent} requires the whole CI to lie within the margin.
 % Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.
-This is a controlled, falsifiable experiment, but not a fully pre-registered one: the rules above were fixed on 18/12/2026, after preliminary results were available; to limit bias, the measure of each paper is chosen by that paper and the baseline is the stronger one, both of which work against the new measures. All data and code are released so that others can check the results.
+This is a controlled, falsifiable experiment, but it was not pre-registered.
+We fixed the rules above on 18 December 2026, after preliminary results were available.
+To limit bias, the measure of each paper is the one chosen by that paper, not by us, and the baseline is the stronger one, which works against the new measures.

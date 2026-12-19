@@ -1,15 +1,14 @@
 % 01-introduction / 4-research-questions
 % 18/12 (PAPER_TODO_v3): RQ viết lại để mỗi câu hỏi có câu trả lời dứt khoát. Bằng chứng: RQ1 Mục V-A (Bảng tab:rq1-primary), RQ2 Mục V-B, RQ3 Mục V-C (Bảng tab:rq3-identical).
-Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu: RQ1 kiểm tra trực giác trên, RQ2 hỏi vì sao các bài gốc báo kết quả mạnh hơn, và RQ3 hỏi khi nào trực giác đó đúng.
+Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu, mỗi câu ứng với một hạn chế ở trên.
 \begin{itemize}
-  \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, các tiêu chí dành riêng cho MT đã công bố có xếp hạng bộ test theo mutation score tốt hơn độ phủ nhánh không, và tốt hơn nhiều nhất bao nhiêu?
-  \item \RQ{2} (Giao thức đánh giá): Các lựa chọn khi đánh giá (gộp các tổ hợp MR, phân bổ cặp cho các MR, không cố định kích thước bộ test) thổi phồng hiệu quả đo được của một tiêu chí đến mức nào?
-  \item \RQ{3} (Khi nào hữu ích): Độ phủ vi sai giúp ích ở những hệ thống nào, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được điều đó không?
+  \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, năm cách đo độ đủ đã công bố có xếp hạng bộ test theo mutation score tốt hơn độ phủ nhánh không, và tốt hơn nhiều nhất bao nhiêu?
+  \item \RQ{2} (Giao thức đánh giá): Các lựa chọn khi đánh giá, như gộp các tổ hợp MR, tỷ lệ MR ngẫu nhiên hay không cố định kích thước bộ test, làm thay đổi hiệu quả đo được của một tiêu chí đến mức nào?
+  \item \RQ{3} (Hữu ích ở đâu, khám phá): Lợi thế của từng cách đo có phụ thuộc vào hệ thống không, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được nó không?
 \end{itemize}
-Mỗi câu hỏi có một quy tắc kết luận được nêu trước khi trình bày kết quả (Mục~\ref{sec:metrics}).
-Kết quả chính như sau.
+Mục~\ref{sec:metrics} nêu quy tắc kết luận cho từng câu hỏi. Kết quả chính như sau.
 \begin{itemize}
-  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách CMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{} (cận trên CI 95\% của $\Delta\tau$), Test Set Diameter có xu hướng kém hơn (không qua Holm), còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
-  \item \textit{RQ2.} Có, và đáng kể: gộp các tổ hợp MR làm $\tau_b$ tăng 2,5--6,5 lần, phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng từ \vUniform{} lên \vDirichlet{}, và nếu không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$.
-  \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB nhưng kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế có xu hướng giảm khi tỷ lệ này tăng, nhưng với 11 hệ thống xu hướng chưa có ý nghĩa; đây là giả thuyết cần kiểm chứng.
+  \item \textit{RQ1.} Không. Không cách đo nào trong năm cách đo tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách Manhattan theo độ phủ nhánh (BCMD) và cách đo gắn với MR k-MR hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, Test Set Diameter (TSDm) có xu hướng kém hơn, còn MC chưa kết luận được: mức lợi trung bình là \vDMC{}, nhưng chưa loại được mức lợi tới \vHiMC{}.
+  \item \textit{RQ2.} Rất nhiều. Không cố định kích thước có ảnh hưởng lớn nhất: tương quan của độ phủ nhánh tăng từ 0{,}13 lên 0{,}51. Gộp các tổ hợp MR làm $\tau_b$ của MC, BCMD và TSDm thay đổi trung bình từ 0{,}12 đến 0{,}19, nhưng mọi CI 95\% đều chứa 0.
+  \item \textit{RQ3.} Với MC và BCMD thì có: MC giúp ích ở ba hệ thống và kém hơn ở một, BCMD giúp ích ở một và kém hơn ở ba. Tỷ lệ cặp giống hệt không dự báo được lợi thế của cách đo nào trong bốn cách đo được kiểm tra.
 \end{itemize}

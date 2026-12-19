@@ -2,7 +2,7 @@
 % source of every number: header comment of that file.
 \begin{table}[t]
   \centering
-  \caption{The four validation criteria of the data packages, our thresholds and the results on the 11 packages. The two misses (Z3, NoREC) concern agreement with the original papers.}
+  \caption{The four validation criteria of the data packages, our thresholds and the results on the 11 packages. In criterion (1), 66/66 and 33/33 count the checks of the original test harness that pass. The misses (MC and MS of Z3, MS of the NoREC pairs) concern agreement with the original papers.}
   \label{tab:checks}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -11,9 +11,10 @@
     Criterion & Threshold & Result \\
     \midrule
     (1) Kill labels are correct & Test-running scripts give the results expected by the original artifact; SIR fault matrix reproduced; no kill cell on an invalid pair or on a pair that does not execute the mutant's line; 200 random cells re-run per package, $\ge$190 agree & 66/66 (each DBMS), 33/33 (Z3); SIR 99.85--100\%; 75/132 SIR seeded faults detected; 2,185/2,200 cells agree, $\ge$195 per package \\
-    (2) Ground truth distinguishes test suites & Full population or $\ge$1,000 mutants; $\ge$30 killed mutants; no test suite with an MS of 0 or 100\%; $\ge$3 distinct MS values among the 10 test suites of each MR & 11/11 packages pass; the smallest has 42 killed mutants \\
-    (3) Agreement with the original papers & Line coverage within 15\%, MC within 50\%, MS within a factor of 2, or a deviation with a clear cause & SIR source-test counts match~\cite{xie2013slice}; line coverage of the large systems within 2--4 points~\cite{ba2026mc}; missed: MC and MS of Z3, MS of NoREC \\
-    (4) Reproducible & All files required by the schema, passes the check, recomputable on another machine & Reference metrics recomputed exactly; on the checked test suites, rebuilt coverage identical for SIR and grep, within 9 lines for the large systems; rebuilt kills agree in 97.75--100\% of cells for tcas, tot\_info, replace, schedule and schedule2; print\_tokens 135/158 and print\_tokens2 153/157 mutants with the old runner (cell rate \TODO{not rebuilt}) \\
+    (2) Ground truth distinguishes test suites & Full population or $\ge$1,000 mutants; $\ge$30 killed mutants; no test suite with an MS of 0 or 100\%; $\ge$3 distinct MS values among 10 test suites sampled per MR for this check & 11/11 packages pass; the smallest has 42 killed mutants \\
+    (3) Agreement with the original papers & Line coverage within 15 percentage points, MC within 50\%, MS within a factor of 2, or a deviation with a clear cause & SIR source-test counts match~\cite{xie2013slice}; line coverage of the large systems within 2--4 percentage points~\cite{ba2026mc}; missed: MC and MS of Z3, MS of the NoREC pairs \\
+    % 19/12: print_tokens 135/158 and print_tokens2 153/157 killed mutants with the old runner; no cell-level rebuild yet, so no rate is reported.
+    (4) Reproducible & All files required by the schema, passes the check, recomputable on another machine & Reference metrics recomputed exactly; on the checked test suites, rebuilt coverage identical for SIR and grep, within 9 lines for the large systems; rebuilt kills agree in 97.75--100\% of cells for tcas, tot\_info, replace, schedule and schedule2; SQLite re-run with plain Mull; other systems spot-checked only \\
     \bottomrule
   \end{tabularx}
 \end{table}

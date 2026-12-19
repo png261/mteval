@@ -9,24 +9,50 @@
 \label{sec:threats}
 
 \textit{Tính hợp lệ của kết luận.}
-Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC (\vDMC) loại được 0 với power 80\%, nên ``chưa kết luận'' ở RQ1 là do thiếu hệ thống, không phải thiếu bộ test.
-Vì vậy chúng tôi báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
-Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống.
-Thiết kế của phân tích chính (baseline, năm cách đo, nhãn của RQ1, phép kiểm của RQ3) được chốt sau khi đã có kết quả sơ bộ, và phép kiểm của RQ3 là hậu kiểm; để hạn chế thiên lệch, các lựa chọn đều theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
-Kết quả của bảy hệ thống SIR đã được tái hiện từ gói dữ liệu công bố đến bốn chữ số; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập.
+Với 11 hệ thống, các phép so sánh có power thấp.
+Với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC, \vDMC{}, loại được 0 với power 80\%.
+Vì vậy, ``chưa kết luận'' ở RQ1 chủ yếu là do thiếu hệ thống, không phải thiếu bộ test.
+Mỗi giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được: 8 với k-MR khi $q = 3$, 6 với TSDm và 1 với TD.
+Vì vậy, các cách đo không được so trên cùng các hệ thống.
+Bảy trong 11 hệ thống là chương trình SIR có MR lấy từ cùng một bài~\cite{xie2013slice}.
+Chúng chiếm tỷ trọng lớn trong trung bình không trọng số và có thể không độc lập.
+Thiết kế của phân tích chính được chốt sau khi đã có kết quả sơ bộ.
+Thiết kế này gồm baseline, năm cách đo, ngưỡng của quy tắc kết luận RQ1 và RQ2, và phép kiểm của RQ3, vốn là hậu nghiệm (post hoc).
+Để hạn chế thiên lệch, việc chọn cách đo và baseline theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
+Trạng thái tái lập khác nhau theo hệ thống (Bảng~\ref{tab:checks}).
+Trên các bộ test được kiểm tra, chỉ số tham chiếu được tính lại và độ phủ được dựng lại.
+Kill được dựng lại từ mã nguồn cho năm chương trình SIR và chạy lại bằng Mull thường cho SQLite, với 5\% ô bị loại.
+Năm hệ thống còn lại chỉ được kiểm tra mẫu.
+Phân tích tỷ lệ MR ngẫu nhiên dùng một cài đặt riêng không có \covbranch.
 
 \textit{Tính hợp lệ nội tại.}
-Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026) và khoảng tin cậy bootstrap ($B = 1000$).
-Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test; mỗi cách đo được kiểm thử bằng ví dụ trong bài gốc khi có, và sáu khoảng cách của Cao và cộng sự (SCMD, SFMD, SFHD, BCMD, BFMD, BFHD) đã được đối chiếu với định nghĩa trong bản thảo được chấp nhận của bài gốc.
-Ảnh Docker của ba hệ lớn chưa được công bố, nên dựng lại gói của chúng từ đầu cần dựng lại ảnh từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn kiểm tra và tính lại được bằng framework.
+Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu.
+Chúng tôi dùng ba giá trị $k$ (25, 50, 100) và ba seed (một seed cho phân tích kích thước ở RQ2), và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
+Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; mỗi cách đo được đối chiếu với bài gốc hoặc mã gốc (Mục~\ref{sec:metrics}).
+Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test.
+BCMD, các khoảng cách khác và TD được định nghĩa theo MR hoặc cặp, nên kết luận về chúng chỉ áp dụng cho cách gộp trung bình qua cặp của chúng tôi.
+Ảnh Docker của ba hệ lớn chưa được công bố và phải dựng lại từ Dockerfile của artifact gốc.
+Ba hệ thống lớn dùng tập toán tử mặc định của Mull, còn các hệ thống khác dùng tập đầy đủ (Mục~\ref{sec:kills}).
+Ở RQ3, khác biệt này trùng với tầng quy mô.
 
 \textit{Tính hợp lệ cấu trúc.}
-Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
-Các gói SIR còn kèm các phiên bản lỗi cài sẵn và gói SQLite kèm các lỗi thật (Mục~\ref{sec:kills}); chúng tôi không dùng chúng làm đáp án vì chúng chỉ có ở các chương trình SIR nhỏ và một hệ thống lớn, nên kết luận của bài là về mutant và không mở rộng sang lỗi thật.
-Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}); đáp án vì vậy bỏ các ô crash và chỉ tính trên các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
+Chúng tôi dùng mutant thay cho lỗi thật.
+Mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}.
+Tuy vậy, mức liên hệ khác nhau theo toán tử~\cite{gay2023operators}, và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
+Lỗi cài sẵn (SIR) và lỗi thật (SQLite) chỉ có ở một số hệ thống nên không được dùng làm đáp án (Mục~\ref{sec:kills}).
+Vì vậy, kết luận của bài là về mutant, không phải lỗi thật.
+Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và ở MS của các cặp NoREC trên SQLite và DuckDB (Mục~\ref{sec:quality}).
+Vì vậy, đáp án của Z3 và của các cặp NoREC có thể khác đáp án của bài gốc.
+Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash, và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}).
+Vì vậy, đáp án bỏ các ô crash, điều làm thay đổi mutant nào được tính là bị kill.
+Trong số mutant bị kill, 23\% ở SQLite và 35\% ở DuckDB chỉ bị kill qua các ô này.
+Đáp án cũng chỉ tính các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
 
 \textit{Tính hợp lệ ngoại tại.}
-Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
-CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, không được đưa vào vì chạy toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ trên một tiến trình.
-Số mutant Mull sinh ra trong bản build của chúng tôi lệch nhẹ so với số Ba và cộng sự báo cáo (SQLite 19.361 so với 19.360, CVC4 21.181 so với 21.068; DuckDB và Z3 trùng khớp), và chúng tôi chưa xác định được nguyên nhân.
+Benchmark chỉ gồm chương trình C/C++.
+Tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống, và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
+TVM của Ba và cộng sự chưa được đóng gói trong v1.
+CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, bị loại vì 21.181 mutant của nó cần khoảng 2.800 giờ chạy trên một tiến trình.
+Bản build Mull của chúng tôi sinh số mutant lệch nhẹ so với Ba và cộng sự, chưa rõ nguyên nhân.
+Trước khi loại như ở Mục~\ref{sec:kills}, SQLite có 19.361 mutant so với 19.360; DuckDB và Z3 trùng khớp.
 Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.

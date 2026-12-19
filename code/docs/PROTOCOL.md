@@ -31,3 +31,4 @@ Fixed on 2026-12-18, **after** preliminary per-system results were available (no
 - **RQ3 (post hoc)**: OLS of Δτ(MC_line) on the share of identical-arm pairs; predictive if the 95% CI of the slope excludes 0.
 - **Robustness only (no Holm)**: MC_branch/func, mc_hit, SCMD/SFHD/BFHD, k-MR k = 1/2, TD_levenshtein, MTcoverage, MS_crash, MS_min, k = 25.
 - **Data check**: τ_b of 7 systems (SIR) reproduced to 4 decimals from the Zenodo v1 packages on 2026-12-18; grep, SQLite, DuckDB, Z3 not rerun.
+- **RQ2 revised 2026-12-19**: every protocol factor (pooling MR combinations at m = 1, Dirichlet vs uniform MR allocation, number of MRs, k = 25 vs 100) is measured as the per-system change of τ_b of each measure (baseline-free), mean over systems with a t CI (same inference as RQ1). Considerable change: |mean| > 0.1; a smaller change whose CI excludes 0 is reported separately. Output: `results/meta_v3/rq2_factors.csv`, paper table `table-rq2-factors.tex`.

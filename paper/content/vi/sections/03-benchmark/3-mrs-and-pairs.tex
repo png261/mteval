@@ -8,14 +8,19 @@
 %   Bỏ câu "chia thành 10 bộ test" của bản review: trường suite trong pairs.json của tcas có 11 giá trị (suite 0: 559 cặp), giao thức lấy mẫu ở Mục IV.
 \subsection{Quan hệ biến hình và cặp test (Bước 1--2)}
 \label{sec:mrs}
-Bước 1--2 tạo ra điều kiện (a) ở Mục~\ref{sec:bg-benchmarks}: cặp test gắn nhãn MR. Mọi MR đều lấy từ công trình đã công bố; chúng tôi không tự đặt MR nào.
-Ba hệ thống lớn dùng cặp test và script chạy test từ artifact của Ba và cộng sự~\cite{ba2026mcartifact}.
+Bước 1--2 tạo ra điều kiện (a) ở Mục~\ref{sec:bg-benchmarks}: cặp test gắn nhãn MR.
+Mọi MR đều lấy từ công trình đã công bố; chúng tôi không tự đặt MR nào.
+Ba hệ thống lớn sinh cặp test bằng mã MR và script chạy test trong artifact của Ba và cộng sự~\cite{ba2026mcartifact}, vì pool cặp gốc không được công bố.
 SQLite và DuckDB có 6 MR của SQLancer, 1.000 cặp mỗi MR.
 NoREC (Non-optimizing Reference Engine Construction)~\cite{rigger2020norec} so một truy vấn với dạng tương đương mà DBMS không tối ưu được.
-Năm biến thể TLP (Ternary Logic Partitioning)~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$, $p$~\texttt{IS NULL}, gộp kết quả ba phần (hợp các tập kết quả, hoặc gộp giá trị với biến thể aggregate) rồi so với kết quả gốc.
+Năm biến thể TLP (Ternary Logic Partitioning)~\cite{rigger2020tlp} tách truy vấn theo $p$, \texttt{NOT}~$p$ và $p$~\texttt{IS NULL}, rồi so kết quả gộp với kết quả gốc.
 % 17/12: bỏ khỏi thân bài: truy vấn SQLancer không có seed cố định (như artifact) nên gói lưu nguyên văn truy vấn của mọi cặp (thư mục sql/).
-Z3 có 3 MR: hai MR \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang} ghép hai công thức cùng thỏa được (hoặc cùng không thỏa được) thành một công thức có cùng kết quả, và MR thứ ba (tên SAE trong artifact) thêm ngẫu nhiên giả thiết vào lệnh kiểm tra.
+Z3 có 3 MR.
+Hai MR là \emph{semantic fusion} của YinYang~\cite{winterer2020yinyang}: chúng ghép hai công thức cùng thỏa được, hoặc cùng không thỏa được, thành một công thức có cùng kết quả.
+MR thứ ba, tên SAE trong artifact, thêm ngẫu nhiên giả thiết vào lệnh kiểm tra.
 Bảy chương trình SIR có 3 MR mỗi chương trình~\cite{xie2013slice}.
-Chương trình grep có 3 MR của Xie và cộng sự~\cite{xie2013slice} và 3 MR của Cao và cộng sự~\cite{cao2013correlation}, chọn trong 10 MR của bài này những MR là phép biến đổi tương đương trong cú pháp grep và chỉ cần một cặp test.
-Cặp test của grep được sinh từ các test có sẵn của SIR, bằng cách viết lại input thành dạng tương đương (vd.\ mẫu \texttt{[0-9]} thành \texttt{[0123456789]}) hoặc biến đổi input để đầu ra đổi theo cách biết trước.
-Cặp bị loại khi vi phạm MR ngay trên chương trình gốc, chạy không tất định hoặc thiếu độ phủ; có 2.488 cặp như vậy, phần lớn ở Z3 và các chương trình SIR.
+Chương trình grep có 3 MR của Xie và cộng sự~\cite{xie2013slice} và 3 MR của Cao và cộng sự~\cite{cao2013correlation}.
+3 MR này là những MR trong 10 MR của bài đó là phép biến đổi tương đương trong cú pháp grep và chỉ cần một cặp test.
+Cặp test của grep được sinh từ các test có sẵn của SIR: input được viết lại thành dạng tương đương hoặc được biến đổi để đầu ra đổi theo cách biết trước.
+Cặp bị loại khi vi phạm MR ngay trên chương trình gốc, chạy không tất định hoặc thiếu độ phủ.
+Có 2.488 cặp bị loại, phần lớn ở Z3 và các chương trình SIR.

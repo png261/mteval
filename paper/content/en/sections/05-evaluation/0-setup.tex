@@ -1,9 +1,7 @@
 % 05-evaluation / 0-setup. English version of ../vi; 18/12 (PAPER_TODO_v3): one main analysis.
 % Scripts: code/experiments/full_v1/ (make_suites.py, score_metrics.py, meta_eval.py: per-system tau_b; paper_v3.py: inference, tables tab:rq1-primary, tab:rq3-identical).
 % Data check on 18/12: rerunning from the Zenodo v1 packages on 7 systems reproduced the committed tau_b to 4 digits for every measure checked; the 4 large systems were not rerun.
-We score traditional coverage and the measures in Table~\ref{tab:criteria} on all 11 systems of \mteval{} (Table~\ref{tab:subjects}).
-Test suites have a fixed size $k$ and are assembled from $m = 1, \ldots, M_s$ MRs as described in Section~\ref{sec:sampling}, with 3 seeds; the main results use $k = 100$ and test suites containing all MRs ($m = M_s$, 300 test suites per system).
-On each system, each measure is scored by Kendall's $\tau_b$ with MS, and $\Delta\tau$ relative to \covbranch{} is then averaged over the systems (Section~\ref{sec:metrics}).
-Table~\ref{tab:rq1-primary} gives the main result of RQ1; Table~\ref{tab:rq1} gives $\tau_b$ of every measure and variant on each system.
-To check the data, we reran the whole pipeline from the published packages on the seven SIR systems; the resulting $\tau_b$ match the reported values to four decimal places for every measure checked.
-Sections~\ref{sec:rq1}, \ref{sec:rq2} and~\ref{sec:rq3} answer RQ1, RQ2 and RQ3; scripts and results are in the code repository (Section~\ref{sec:conclusion}).
+We score traditional coverage and the measures of Table~\ref{tab:criteria} on all 11 systems of \mteval{} (Table~\ref{tab:subjects}).
+Each test suite has a fixed size $k$ and is assembled from $m = 1, \ldots, M_s$ MRs with 3 seeds, as described in Section~\ref{sec:sampling}.
+The main results use $k = 100$ and test suites with all MRs ($m = M_s$), giving 300 test suites per system.
+On each system, each measure is scored by its Kendall $\tau_b$ with MS, and its $\Delta\tau$ relative to \covbranch{} is averaged over the systems (Section~\ref{sec:metrics}).

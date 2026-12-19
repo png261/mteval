@@ -2,20 +2,18 @@
 % Người phụ trách: Nhóm 2 (TV1 Đức), TV2 (A. Quang Anh). 18/12 (PAPER_TODO_v3): một đặc điểm, đo được không cần mutant; phân tích hậu kiểm.
 % Số liệu: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
 %   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
-\subsection{RQ3: Khi nào độ phủ vi sai hữu ích}
+% 19/12: RQ3 mở rộng cho bốn cách đo tính được trên nhiều hệ thống (yêu cầu: không RQ nào chỉ về một cách đo); phân tích odds ratio của MC chuyển sang Mục VI-A.
+\subsection{RQ3 (khám phá): Các cách đo hữu ích ở đâu}
 \label{sec:rq3}
-\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
+\rqanswer{3}{Với MC và BCMD thì có: mỗi cách đo giúp ích ở một số hệ thống và kém hơn ở một số khác. k-MR và TSDm dao động ít hơn và không giúp ích ở đâu. Tỷ lệ cặp giống hệt không dự báo được lợi thế của cách đo nào trong bốn cách đo: mọi CI của hệ số góc đều chứa 0.}
 \input{tables/table6-rq3-identical}
-Trực giác ở Mục~\ref{sec:intro} cho một dự đoán cụ thể: nếu MR chỉ kiểm chứng phần mã mà hai lần chạy khác nhau, thì MC chỉ hơn độ phủ khi hai bên của cặp thực sự chạy khác nhau.
-Tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên nếu nó dự báo được lợi thế của MC thì người dùng có thể kiểm tra trước trên hệ thống của mình.
-Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu kiểm.
+RQ3 hỏi liệu lợi thế trung bình ở RQ1 có che giấu khác biệt lớn giữa các hệ thống không, và người dùng có biết trước được một cách đo giúp ích ở đâu không.
+Chúng tôi kiểm tra một đặc điểm mà người dùng đo được từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng. Phép kiểm này là hậu nghiệm (Mục~\ref{sec:threats}).
 
-Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
-Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
-Hồi quy $\Delta\tau$ theo tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
-Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC vẫn không hơn \covbranch.
+Ở Bảng~\ref{tab:rq3-identical}, $\Delta\tau$ của MC trải từ \vRminMC{} đến \vRmaxMC{}: nó giúp ích ở \vRhelpsMC{} hệ thống (replace, grep và DuckDB) và kém hơn ở \vRworseMC{} (tot\_info).
+BCMD giúp ích ở \vRhelpsBCMD{} hệ thống (Z3) và kém hơn ở \vRworseBCMD{} (grep, print\_tokens và tot\_info).
+Cùng một hệ thống có thể có lợi cho cách đo này mà không có lợi cho cách đo khác: ở Z3, BCMD hơn +0{,}16 trong khi MC chỉ hơn +0{,}01; ở grep, MC hơn +0{,}21 trong khi BCMD kém 0{,}15.
 
-Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
-Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung có CI trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
-Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite và schedule cũng vậy mà MC không giúp.
-Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR (cả ba hệ thống lớn đều có 0\%), nên không tách được ảnh hưởng của chúng.
+Hệ số góc bình phương tối thiểu của $\Delta\tau$ theo tỷ lệ cặp giống hệt là \vRslopeMC{} cho mỗi 10 điểm phần trăm với MC, CI 95\% [\vRslopeLoMC; \vRslopeHiMC], và \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] với BCMD.
+Với k-MR và TSDm nó gần bằng 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] và \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. Cả bốn CI đều chứa 0.
+Với 11 hệ thống, tỷ lệ này còn trùng với tầng quy mô và nguồn của các MR: cả ba hệ thống lớn đều có 0\%, nên không tách được ảnh hưởng của chúng.
