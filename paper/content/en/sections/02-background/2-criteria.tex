@@ -16,7 +16,7 @@ Fig.~\ref{fig:example} illustrates, on one test pair, the code that the executio
   \item \textit{MR-aware} (group 4): the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $k$ MRs; we use $k = 3$ on branch coverage, as the original paper recommends.
         For $k \ge 2$ it can only be computed when one source input is used for several MRs (this $k$ differs from the test suite size $k$ of Section~\ref{sec:sampling}).
   \item \textit{Input diversity} (group 5) does not need to run the program: the textual diversity between the source and follow-up inputs (TD)~\cite{giramata2025fairness}, and Test Set Diameter (TSDm), the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
-        For TD, we could reproduce only two of the six components of the original (TF-IDF and lexical diversity); the others need language models.
+        Both need the text of the pair inputs, which not every package contains, so they are defined on fewer systems. For TD, we could reproduce only two of the six components of the original (TF-IDF and lexical diversity); the others need language models.
 \end{itemize}
 Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
 Each original paper has one tested measure (MC$_{line}$, BCMD, k-MR, TD, TSDm), chosen by the default or recommendation of that paper; the other variants (line, branch and function units; the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD; mc\_hit; TD$_{lev}$) serve only as robustness checks.

@@ -18,7 +18,7 @@ Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nh
   \item \textit{Gắn với MR} (nhóm 4): tiêu chí k-MR~\cite{fu2024adequacy} đòi hỏi mỗi yêu cầu độ phủ được thỏa bởi một input nguồn gắn với ít nhất $k$ MR; chúng tôi dùng $k = 3$ trên độ phủ nhánh như bài gốc khuyến nghị.
         Với $k \ge 2$, nó chỉ tính được khi một input nguồn được dùng cho nhiều MR ($k$ ở đây khác với kích thước bộ test $k$ ở Mục~\ref{sec:sampling}).
   \item \textit{Đa dạng input} (nhóm 5) không cần chạy chương trình: độ đa dạng văn bản giữa input nguồn và input follow-up (TD)~\cite{giramata2025fairness}, và Test Set Diameter (TSDm), độ đa dạng của cả bộ test tính bằng khoảng cách nén~\cite{feldt2016diameter}.
-        Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần của bài gốc (TF-IDF và độ đa dạng từ vựng); các thành phần còn lại cần mô hình ngôn ngữ.
+        Cả hai cần văn bản của input trong cặp, vốn không gói nào cũng có, nên chúng xác định trên ít hệ thống hơn. Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần của bài gốc (TF-IDF và độ đa dạng từ vựng); các thành phần còn lại cần mô hình ngôn ngữ.
 \end{itemize}
 Nhóm 2 và nhóm 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên phần sau gọi chung chúng là \emph{các cách đo vi sai}.
 Mỗi bài gốc có một cách đo được kiểm định (MC$_{line}$, BCMD, k-MR, TD, TSDm), chọn theo mặc định hoặc khuyến nghị của chính bài đó; các biến thể khác (đơn vị dòng, nhánh, hàm; các khoảng cách khác của Cao, gồm khoảng cách Hamming theo tần suất trên câu lệnh và nhánh SFHD, BFHD; mc\_hit; TD$_{lev}$) chỉ dùng để kiểm tra độ bền.

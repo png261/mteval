@@ -24,7 +24,7 @@ Ba hệ thống lớn dùng tập toán tử mặc định của Mull còn các 
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
 Các gói SIR còn kèm các phiên bản lỗi cài sẵn và gói SQLite kèm các lỗi thật (Mục~\ref{sec:kills}); chúng tôi không dùng chúng làm đáp án vì chúng chỉ có ở các chương trình SIR nhỏ và một hệ thống lớn, nên kết luận của bài là về mutant và không mở rộng sang lỗi thật.
 Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và MS của NoREC (Mục~\ref{sec:quality}), nên đáp án của các hệ thống này có thể khác bài gốc.
-Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}); đáp án vì vậy bỏ các ô crash (5\% số ô kill của SQLite), điều có thể làm thay đổi mutant nào được tính là bị kill, và chỉ tính trên các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
+Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}); đáp án vì vậy bỏ các ô crash (23\% mutant bị kill của SQLite và 35\% của DuckDB chỉ bị kill qua các ô này), điều làm thay đổi mutant nào được tính là bị kill, và chỉ tính trên các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
 
 \textit{Tính hợp lệ ngoại tại.}
 Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).

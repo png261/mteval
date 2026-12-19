@@ -27,7 +27,7 @@ Partial Kendall
 \[
 \tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
 \]
-với $Y = \mathrm{MS}$ và $Z$ là kích thước bộ test, là tương quan còn lại sau khi loại ảnh hưởng của kích thước; nó chỉ dùng cho bộ test có kích thước thay đổi (Mục~\ref{sec:sampling}).
+với $Y = \mathrm{MS}$ và $Z$ là kích thước bộ test, là tương quan còn lại sau khi loại ảnh hưởng của kích thước; nó chỉ dùng cho bộ test có kích thước thay đổi (Mục~\ref{sec:rq2}).
 
 \textbf{Suy luận.}
 Đơn vị phân tích là hệ thống.
@@ -49,9 +49,9 @@ Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \end{itemize}
 Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau; vì vậy nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.
-Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới.
+Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài do chính bài gốc chọn, không phải chúng tôi, và baseline là baseline mạnh hơn, điều này bất lợi cho các cách đo mới.
 \textbf{Giao thức đề xuất.}
-Từ các lựa chọn trên và kết quả của RQ2 (Mục~\ref{sec:rq2}), chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
+Từ các lựa chọn trên và, trình bày trước ở đây, kết quả của RQ2 (Mục~\ref{sec:rq2}), chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
 \begin{enumerate}
   \item cố định kích thước bộ test $k$ và báo cáo kết quả ở nhiều giá trị $k$;
   \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;

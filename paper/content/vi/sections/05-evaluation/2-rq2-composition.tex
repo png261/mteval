@@ -4,7 +4,7 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Không cố định kích thước làm sai lệch kết quả nhiều nhất (riêng kích thước đã cho $\tau_b = 0{,}67$). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR theo Dirichlet làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng nhưng chỉ có ở MC. Số MR và $k$ thay đổi $\tau_b$ ít.}
+\rqanswer{2}{Không cố định kích thước làm sai lệch kết quả nhiều nhất (riêng kích thước đã cho $\tau_b = 0{,}67$). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR theo Dirichlet làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng; BCMD cũng tăng (+0{,}08, CI chứa 0) còn độ phủ dòng thì không. Số MR và $k$ thay đổi $\tau_b$ ít.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
@@ -18,7 +18,7 @@ Hiện tượng này có thể góp phần giải thích vì sao các bài gốc
 \textit{Phân bổ cặp cho các MR.}
 Một phân tích phụ với cài đặt riêng rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet, hoặc rút đều từ mọi cặp hợp lệ.
 Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống), còn \covline{} gần như không đổi (\vAllocCli).
-Mức tăng dưới ngưỡng 0{,}1, nhưng vì nó chỉ có ở MC, lợi thế của MC so với độ phủ sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
+Mức tăng dưới ngưỡng 0{,}1, nhưng vì MC tăng (CI không chứa 0) còn độ phủ dòng thì không, lợi thế của MC so với độ phủ dòng sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
 
 \textit{Số MR và kích thước $k$.}
 Khi tính trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}).

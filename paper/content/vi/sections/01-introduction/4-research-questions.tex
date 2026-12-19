@@ -9,7 +9,7 @@ Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu, mỗi
 Mỗi câu hỏi có một quy tắc kết luận, nêu ở Mục~\ref{sec:metrics}.
 Kết quả chính như sau.
 \begin{itemize}
-  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{} (cận trên CI 95\% của $\Delta\tau$), Test Set Diameter có xu hướng kém hơn (không qua Holm), còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
+  \item \textit{RQ1.} Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin: cận trên CI là \vHiBCMD{} (BCMD) và \vHiKMR{} (k-MR), Test Set Diameter có xu hướng kém hơn, còn MC chưa kết luận được (\vDMC{} [\vLoMC; \vHiMC]).
   \item \textit{RQ2.} Đáng kể: riêng kích thước đã cho $\tau_b = 0{,}67$; gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (CI chứa 0); tỷ lệ MR ngẫu nhiên thiên về MC (\vAllocMC).
-  \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB nhưng kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế có xu hướng giảm khi tỷ lệ này tăng, nhưng với 11 hệ thống xu hướng chưa có ý nghĩa; đây là giả thuyết cần kiểm chứng.
+  \item \textit{RQ3.} MC giúp nhiều ở replace, grep và DuckDB nhưng kém hơn ở tot\_info, nơi 96\% cặp chạy giống hệt nhau; lợi thế có xu hướng giảm khi tỷ lệ này tăng, một giả thuyết chưa có ý nghĩa với 11 hệ thống.
 \end{itemize}
