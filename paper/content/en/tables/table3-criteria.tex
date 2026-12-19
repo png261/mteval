@@ -20,7 +20,7 @@
     \toprule
     Group & Measure & What it measures & Source & Conclusion of the original paper \\
     \midrule
-    1. Traditional & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{asrafi2011testing} & The coverage of an MR has a certain degree of correlation with fault detection\xoa{, but the correlation is not strong for every program} \\
+    1. Traditional & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{asrafi2011testing} & The coverage of an MR has a certain degree of correlation with fault detection, but the correlation is not strong for every program \\
     2. Differential coverage & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{ba2026mc} & The code measured by MC overlaps the fix locations of 50/64 bugs; stronger correlation with the number of bugs than line coverage; 4 times more sensitive than line coverage \\
                      & CMD (\textbf{BCMD}) & Per-pair difference (lines, branches), averaged & \cite{cao2013correlation} & BCMD is the best of the six distances: mean Pearson correlation of 0.75 with the fault detection rate of an MR \\
     3. Execution frequency & \textit{mc\_hit}, FHD (variants) & Elements whose hit count differs between the two sides & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit is only an option in Ba's artifact, not evaluated; FHD is one of Cao's six distances, mean correlation 0.52 (BFHD) \\
