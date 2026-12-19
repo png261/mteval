@@ -4,13 +4,20 @@
 \subsection{Size-Controlled Sampling Protocol}
 \label{sec:sampling}
 \textbf{Size.}
-Every test suite has exactly $k$ pairs, $k \in \{25, 50, 100\}$ ($k=100$ for the main results); each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
-Only valid pairs (Section~\ref{sec:mrs}) are sampled; in Z3, the SAE pairs are sampled and count toward $k$, but their kills do not count in MS (Section~\ref{sec:kills}).
+Every test suite has exactly $k$ pairs, with $k \in \{25, 50, 100\}$; the main results use $k=100$.
+Each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
+Only valid pairs (Section~\ref{sec:mrs}) are sampled.
+In Z3, SAE pairs are sampled and count toward $k$, but their kills do not count in MS (Section~\ref{sec:kills}).
 \textbf{Number of MRs.}
-For a package $s$ with $M_s$ MRs ($M_s = 6$ for SQLite, DuckDB and grep; $M_s = 3$ for the other 8 packages), we consider $m = 1, \ldots, M_s$.
-Each test suite at level $m$ is assembled from one combination of $m$ MRs, cycling in turn through all $\binom{M_s}{m}$ combinations; each MR contributes $\lfloor k/m \rfloor$ pairs, and the remainder is distributed to MRs chosen at random within the combination.
-$m = 1$ corresponds to test suites within a single MR, and $m = M_s$ to test suites that mix all MRs; separating by $m$ prevents the pooling of all MRs from masking the trend within each MR (Simpson's paradox).
+A package $s$ has $M_s$ MRs: $M_s = 6$ for SQLite, DuckDB and grep, and $M_s = 3$ for the other 8 packages.
+We consider $m = 1, \ldots, M_s$.
+Each test suite at level $m$ is built from one combination of $m$ MRs, cycling through all $\binom{M_s}{m}$ combinations.
+Each MR contributes $\lfloor k/m \rfloor$ pairs, and the remainder goes to MRs chosen at random within the combination.
+At $m = 1$ a test suite comes from a single MR; at $m = M_s$ it mixes all MRs.
+Separating by $m$ keeps the pooling of all MRs from masking the trend within each MR, a case of Simpson's paradox.
 In total there are 37,800 test suites for the 11 packages.
-For the comparison across $m$ (Section~\ref{sec:rq2}), each combination of $m < M_s$ MRs has 50 additional test suites with $k = 100$ per seed (35,100 test suites), and $\tau_b$ is computed separately within each combination. The size analysis of RQ2 pools the test suites of the three sizes ($m = M_s$) from seed 42 only.
+For the comparison across $m$ (Section~\ref{sec:rq2}), each combination of $m < M_s$ MRs gets 50 extra test suites with $k = 100$ per seed, 35,100 in total.
+There, $\tau_b$ is computed separately within each combination.
+The size analysis of RQ2 pools the test suites of all three sizes at $m = M_s$, from seed 42 only.
 % Adaptation convention: MTcoverage (suite version, MTcov_suite) = geometric mean over the MRs present in the test suite, so it is defined even when m = 1;
 % the original MTcov is defined only when m = M_s. Text diversity: TD_* can be computed only on packages with textual input (see "--" in Table IV).

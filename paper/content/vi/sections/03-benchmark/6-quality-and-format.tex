@@ -27,16 +27,25 @@
 % 17/12 (PAPER_TODO_v1 mục 5): bốn tiêu chí (1)-(4) chuyển thành Bảng tab:checks (tables/table-checks.tex); bỏ khỏi thân bài tên file (pairs.json, mr_spec.json, clean.json, elements.npz, mutants_all.json, subject_meta.json: deviations, limitations) và câu "Thêm hệ thống là đóng gói dữ liệu theo định dạng này rồi chạy bước kiểm tra"; xem code/docs/PACKAGE_SCHEMA_v1.md.
 \subsection{Kiểm tra và đóng gói (Bước 6)}
 \label{sec:quality}
-Tiểu mục này mô tả cách dữ liệu được kiểm tra: mọi gói được kiểm tra tự động và được kiểm chứng theo bốn tiêu chí.
-Các kiểm tra tự động gồm: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
-Bước kiểm tra cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
+Mọi gói được kiểm tra tự động, rồi được kiểm chứng theo bốn tiêu chí.
+Các kiểm tra tự động xác nhận rằng mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill.
+Cả 11 gói đều đạt.
+Bước kiểm tra cũng báo các \emph{cảnh báo}: đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua.
+Đó là kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp ở tcas có hai bên giống nhau về độ phủ.
 Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
-Các ô kill của SQLite, vốn được chạy bằng fork-server để tiết kiệm thời gian, được chạy lại bằng Mull thường; 18.180 trong 387.407 ô chạy lại (5\%) không tái hiện được và bị loại.
+Các ô kill của SQLite ban đầu được chạy bằng fork-server để tiết kiệm thời gian, sau đó được chạy lại bằng Mull thường.
+Trong 387.407 ô chạy lại, 18.180 ô (5\%) không tái hiện được và bị loại.
 
-Vì chưa có bộ tiêu chí chuẩn cho dữ liệu dùng để đánh giá tiêu chí độ đủ trong MT, các gói còn được kiểm chứng theo bốn tiêu chí với ngưỡng do chúng tôi đặt, dựa trên cách làm của các bộ dữ liệu lỗi như Defects4J~\cite{just2014defects4j} (Bảng~\ref{tab:checks}).
-Ba chỗ chưa đạt tiêu chí khớp bài gốc được báo cáo: Z3 vượt ngưỡng ở MC và MS, do pool cặp test của Ba và cộng sự~\cite{ba2026mc} không được công bố và hai bên của cặp khiến Z3 chạy các engine khác nhau; MS của các cặp NoREC (0,6\% trên cả SQLite và DuckDB) thấp hơn mức thấp nhất của Ba và cộng sự (1,6\%) và chưa rõ nguyên nhân.
+Hiện chưa có bộ tiêu chí chuẩn cho dữ liệu dùng để đánh giá tiêu chí độ đủ trong MT.
+Vì vậy các gói còn được kiểm chứng theo bốn tiêu chí ở Bảng~\ref{tab:checks}, với ngưỡng do chúng tôi đặt theo cách làm của các bộ dữ liệu lỗi như Defects4J~\cite{just2014defects4j}.
+Chúng tôi báo cáo ba chỗ chưa đạt tiêu chí khớp bài gốc.
+Z3 vượt ngưỡng ở MC và MS, do pool cặp test của Ba và cộng sự~\cite{ba2026mc} không được công bố và hai bên của cặp khiến Z3 chạy các engine khác nhau.
+MS của các cặp NoREC là 0,6\% trên cả SQLite và DuckDB, thấp hơn mức thấp nhất của Ba và cộng sự là 1,6\%; nguyên nhân chưa rõ.
 \input{tables/table-checks}
 
-Mỗi gói gồm các cặp kèm nhãn MR, tính hợp lệ của cặp, độ phủ từng bên, kết quả từng mutant và metadata về nguồn gốc, công cụ, chỗ lệch so với số đã công bố và giới hạn đã biết; schema và datasheet trong kho mã nguồn mô tả từng trường.
+Mỗi gói gồm các cặp kèm nhãn MR, tính hợp lệ của cặp, độ phủ từng bên và kết quả từng mutant.
+Gói cũng có metadata về nguồn gốc, công cụ, chỗ lệch so với số đã công bố và giới hạn đã biết.
+Schema và datasheet trong kho mã nguồn mô tả từng trường.
 Gói không phân phối lại mã nguồn SIR và grep mà kèm script tải về và kiểm tra SHA-256.
-Mã nguồn theo giấy phép Apache-2.0; dữ liệu được phát hành trên Zenodo~\cite{mteval2026dataset} theo giấy phép CC-BY-4.0, mỗi phiên bản một DOI.
+Mã nguồn theo giấy phép Apache-2.0.
+Dữ liệu được phát hành trên Zenodo~\cite{mteval2026dataset} theo giấy phép CC-BY-4.0, mỗi phiên bản một DOI.

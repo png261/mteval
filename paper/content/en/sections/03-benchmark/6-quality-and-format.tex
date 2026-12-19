@@ -24,16 +24,25 @@
 % 17/12 (PAPER_TODO_v1 item 5): criteria (1)-(4) moved to Table tab:checks (tables/table-checks.tex); file names (pairs.json, mr_spec.json, clean.json, elements.npz, mutants_all.json, subject_meta.json: deviations, limitations) and the sentence "Adding a system amounts to packaging its data in this format and running the check" removed from the body; see code/docs/PACKAGE_SCHEMA_v1.md.
 \subsection{Checking and Packaging (Step 6)}
 \label{sec:quality}
-This subsection describes how the data were checked: every package is checked automatically and validated against four criteria.
-The automatic checks are: every file matches \texttt{MANIFEST.sha256}, every kill cell lies on a valid pair, and in the SIR packages the original program is not killed; all 11 packages pass.
-The check also reports \emph{warnings}, i.e.\ properties of the data that bias the results if ignored: kills only through crash cells in the DBMSs, a low ratio of reached mutants, and pairs whose two sides have the same coverage in tcas.
+Every package is checked automatically and then validated against four criteria.
+The automatic checks confirm that every file matches \texttt{MANIFEST.sha256}, that every kill cell lies on a valid pair and, in the SIR packages, that the original program is not killed.
+All 11 packages pass.
+The check also reports \emph{warnings}: properties of the data that bias the results if ignored.
+They are kills only through crash cells in the DBMSs, a low share of reached mutants, and pairs in tcas whose two sides have the same coverage.
 This check only confirms consistency; it does not certify that the data were generated correctly.
-The SQLite kill cells, first run with a fork-server to save time, were re-run with plain Mull; 18,180 of the 387,407 re-run cells (5\%) could not be reproduced and were removed.
+The SQLite kill cells were first run with a fork-server to save time, then re-run with plain Mull.
+Of the 387,407 re-run cells, 18,180 (5\%) could not be reproduced and were removed.
 
-Because there is not yet a standard set of criteria for data used to evaluate MT adequacy criteria, the packages are additionally validated against four criteria with thresholds that we set, based on the practice of fault datasets such as Defects4J~\cite{just2014defects4j} (Table~\ref{tab:checks}).
-Three misses of the agreement criterion are reported: Z3 exceeds the thresholds for MC and MS, because the test-pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines; the MS of the NoREC pairs (0.6\% on both SQLite and DuckDB) is lower than the lowest value of Ba et al.\ (1.6\%), and the cause is not yet known.
+There is not yet a standard set of criteria for data used to evaluate MT adequacy criteria.
+We therefore also validate the packages against four criteria in Table~\ref{tab:checks}, with thresholds we set following fault datasets such as Defects4J~\cite{just2014defects4j}.
+We report three misses of the agreement criterion.
+Z3 exceeds the thresholds for MC and MS, because the pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines.
+The MS of the NoREC pairs is 0.6\% on both SQLite and DuckDB, below the lowest value of Ba et al., 1.6\%; the cause is not yet known.
 \input{tables/table-checks}
 
-Each package contains the pairs with their MR labels, the validity of each pair, per-side coverage, per-mutant results and metadata on provenance, tools, deviations from published numbers and known limitations; the schema document and the datasheet in the source repository describe every field.
+Each package contains the pairs with their MR labels, the validity of each pair, per-side coverage and per-mutant results.
+It also holds metadata on provenance, tools, deviations from published numbers and known limitations.
+The schema document and the datasheet in the source repository describe every field.
 The packages do not redistribute the source code of SIR and grep; a shipped script downloads it and checks its SHA-256.
-The source code is licensed under Apache-2.0; the data are released on Zenodo~\cite{mteval2026dataset} under CC-BY-4.0, with one DOI per version.
+The source code is licensed under Apache-2.0.
+The data are released on Zenodo~\cite{mteval2026dataset} under CC-BY-4.0, with one DOI per version.

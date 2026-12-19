@@ -5,8 +5,11 @@
 %   Z3: ~/chi/fullpop/pkg_0412): 52.092 cặp, 49.604 hợp lệ (clean.json status pass), 44.403 mutant (mutants_all.json; DuckDB toàn quần thể ~/chi/fullpop/pkg_0612,
 %   SQLite toàn quần thể ~/chi/fullpop/pkg_0712, grep toàn quần thể ~/chi/grepfull_0612). CVC4 bỏ 07/12.
 % TODO: only dc_sqlite is confirmed built from the artifact's Dockerfile (code/factory/release_v1/README.md); dc_duckdb and dc_z3 assumed from mc-validity build_images.sh, not checked.
-\mteval{} gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test (49.604 cặp hợp lệ) và 44.403 mutant, đóng thành 11 gói dữ liệu (Bảng~\ref{tab:subjects}) và công bố trên Zenodo~\cite{mteval2026dataset}.
+\mteval{} gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô (Bảng~\ref{tab:subjects}).
+Bộ dữ liệu có 52.092 cặp test, trong đó 49.604 cặp hợp lệ, và 44.403 mutant, đóng thành 11 gói dữ liệu và công bố trên Zenodo~\cite{mteval2026dataset}.
 Hệ thống được chọn khi đã có MR được công bố, build được bằng gcc/clang và chạy tất định.
-Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}), mỗi bước được mô tả ở một tiểu mục dưới đây; chỉ Bước~1--2 phụ thuộc vào từng hệ thống, các bước còn lại dùng chung công cụ (gcc~11.4, gcovr~6.0, clang~15, Mull~0.34) trong các ảnh Docker cố định phiên bản.
+Mọi gói đi qua cùng sáu bước (Hình~\ref{fig:overview}), mỗi bước được mô tả ở một tiểu mục dưới đây.
+Chỉ Bước~1--2 phụ thuộc vào từng hệ thống.
+Các bước còn lại dùng chung công cụ gcc~11.4, gcovr~6.0, clang~15 và Mull~0.34 trong các ảnh Docker cố định phiên bản.
 % 17/12 (PAPER_TODO_v2 mục 5): tên ảnh ghcr.io/mteval-bench/mteval-factory:v1.0, digest sha256:ae33fa33... chuyển khỏi thân bài (xem code/factory/release_v1/README.md).
 \input{figures/fig1-overview}

@@ -4,23 +4,36 @@
 \subsection{Evaluated Criteria}
 \label{sec:bg-criteria}
 We evaluate five measures, each taken from one published paper, against traditional coverage as the baseline (Table~\ref{tab:criteria}).
-Here a \emph{criterion} is an idea (e.g., differential coverage) and a \emph{measure} is one concrete way to compute it (e.g., MC$_{line}$); $\mathrm{Cov}(t)$ denotes the set of code elements (lines, branches or functions) executed by input $t$.
-Fig.~\ref{fig:example} illustrates, on one test pair, the code that the execution-based groups count.
+A \emph{criterion} is an idea, such as differential coverage; a \emph{measure} is one concrete way to compute it, such as MC$_{line}$.
+$\mathrm{Cov}(t)$ denotes the set of code elements, that is lines, branches or functions, executed by input $t$.
+Fig.~\ref{fig:example} shows, on one test pair, the code that the execution-based groups count.
 \input{figures/fig-example}
 \begin{itemize}
-  \item \textit{Traditional coverage} (group 1, the baseline) takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
-        Its weakness: code is still counted as covered when both sides follow the same path, even though the two executions do not differ there.
-  \item \textit{Differential coverage} (group 2) counts only the code executed by exactly one side.
-        MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}; the coverage Manhattan distance (CMD; BCMD on branches, SCMD on statements, which we measure as lines) counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
-  \item \textit{Execution frequency} (group 3) also counts elements that both sides execute with different execution counts. This group has no original measure of its own: the frequency-based Hamming distance (FHD) is one of the six distances of the same paper~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}; both are reported as variants.
-  \item \textit{MR-aware} (group 4): the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $q$ MRs ($k$ in the original paper); we use $q = 3$ on branch coverage, as the original paper recommends.
-        For $q \ge 2$ it can only be computed when one source input is used for several MRs.
-  \item \textit{Input diversity} (group 5) does not need to run the program: the textual diversity between the source and follow-up inputs (TD)~\cite{giramata2025fairness}, and Test Set Diameter (TSDm), the diversity of the whole test suite computed with a compression distance~\cite{feldt2016diameter}.
-        Both need the text of the pair inputs, which not every package contains, so they are defined on fewer systems. For TD, we could reproduce only two of the six components of the original (TF-IDF and lexical diversity); the others need language models.
+  \item \textit{Traditional coverage}, group 1 and the baseline, takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
+        Its weakness: it still counts code on which both sides follow the same path, although the two executions do not differ there.
+  \item \textit{Differential coverage}, group 2, counts only the code executed by exactly one side.
+        MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}.
+        The coverage Manhattan distance (CMD) counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
+        BCMD computes it on branches and SCMD on statements, which we measure as lines.
+  \item \textit{Execution frequency}, group 3, also counts elements that both sides execute with different execution counts.
+        This group has no original measure of its own, so we report its two measures as variants.
+        The frequency-based Hamming distance (FHD) is one of the six distances of the same paper~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}.
+  \item \textit{MR-aware}, group 4: the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $q$ MRs.
+        The original paper calls this parameter $k$; we use $q = 3$ on branch coverage, as it recommends.
+        For $q \ge 2$, k-MR can only be computed when one source input is used for several MRs.
+  \item \textit{Input diversity}, group 5, does not need to run the program.
+        TD is the textual diversity between the source and follow-up inputs~\cite{giramata2025fairness}.
+        Test Set Diameter (TSDm) is the diversity of the whole test suite, computed with a compression distance~\cite{feldt2016diameter}.
+        Both need the text of the pair inputs, which not every package contains, so they are defined on fewer systems.
+        For TD, we could reproduce only two of the six original components, TF-IDF and lexical diversity; the others need language models.
 \end{itemize}
 Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
-Each original paper has one primary measure (MC$_{line}$, BCMD, k-MR, TD, TSDm), chosen by the default or recommendation of that paper; the other variants (line, branch and function units; the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD; mc\_hit; TD$_{lev}$) serve only as robustness checks.
-MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not one of the primary measures, because our implementation has not yet been checked against the original definition; it is reported only as an extra result (Section~\ref{sec:rq1}).
+Each original paper has one primary measure, chosen by its default or recommendation: MC$_{line}$, BCMD, k-MR, TD and TSDm.
+All other variants serve only as robustness checks.
+They are the line, branch and function units, mc\_hit, TD$_{lev}$ and the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD.
+MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not a primary measure, because our implementation has not yet been checked against the original definition.
+We report it only as an extra result in Section~\ref{sec:rq1}.
 Cao et al.\ and Giramata et al.\ evaluated their measures per MR or per pair; the aggregation to the test suite level is ours.
-The conclusions of the original papers in Table~\ref{tab:criteria} were drawn on different systems, ground truths and protocols, mostly per MR and without fixing the test suite size, so they cannot be compared directly with one another.
+The original papers in Table~\ref{tab:criteria} drew their conclusions on different systems, ground truths and protocols.
+Most worked per MR and did not fix test suite size, so their conclusions cannot be compared directly with one another.
 \input{tables/table3-criteria}

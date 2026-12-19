@@ -4,6 +4,7 @@
 % Pairs whose two sides have identical line sets (valid pairs, elements.npz): tcas 3,788/4,082 (92.8%), tot_info 1,405/1,459 (96.3%); schedule, schedule2 ~70%.
 \subsection{Per-Side Coverage (Step 3)}
 \label{sec:collection}
-Step 3 provides requirement (b), the coverage of each side.
-The two sides $t_a$, $t_b$ of each pair are run separately on a gcov-instrumented build, recording the executed lines, branches and functions and the execution count of each line.
+Step 3 provides requirement (b): the coverage of each side.
+The two sides $t_a$ and $t_b$ of each pair run separately on a gcov-instrumented build.
+Each run records the executed lines, branches and functions, and the execution count of each line.
 Because coverage is stored for \emph{each side} of \emph{each pair}, every measure in Section~\ref{sec:bg-criteria} can be computed without re-running the program.

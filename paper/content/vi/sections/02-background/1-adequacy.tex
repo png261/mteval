@@ -5,9 +5,12 @@
 \label{sec:bg-adequacy}
 
 Xét chương trình $P$ và một MR $R$.
-Một \emph{cặp test} $t = (t_a, t_b)$ gồm input nguồn $t_a$ và input follow-up $t_b$ được sinh từ $t_a$ theo $R$; cặp test \emph{phát hiện lỗi} khi kết quả $P(t_a)$ và $P(t_b)$ vi phạm $R$~\cite{chen1998metamorphic}.
-Một bộ test MT $T$ là một tập cặp test, có thể thuộc một hay nhiều MR.
-Một \emph{tiêu chí đủ} $C$ gán cho mỗi bộ test một điểm $C(T)$; tiêu chí được xem là hợp lệ nếu bộ test có điểm cao hơn thường phát hiện được nhiều lỗi hơn.
+Một \emph{cặp test} $t = (t_a, t_b)$ gồm input nguồn $t_a$ và input follow-up $t_b$ được sinh từ $t_a$ theo $R$.
+Cặp test \emph{phát hiện lỗi} khi kết quả $P(t_a)$ và $P(t_b)$ vi phạm $R$~\cite{chen1998metamorphic}.
+Một bộ test MT $T$ là một tập cặp test thuộc một hay nhiều MR.
+Một \emph{tiêu chí đủ} $C$ gán cho mỗi bộ test một điểm $C(T)$.
+Tiêu chí hợp lệ nếu bộ test có điểm cao hơn thường phát hiện được nhiều lỗi hơn.
 
-Cách chuẩn để kiểm định tính hợp lệ là lấy mẫu nhiều bộ test, rồi đo tương quan giữa $C(T)$ và khả năng phát hiện lỗi, thường tính bằng mutation score.
-Vì cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, phép đo phải được thực hiện trên các bộ test \emph{cùng kích thước}; nếu không, tương quan quan sát được chủ yếu phản ánh kích thước bộ test~\cite{inozemtseva2014coverage,chen2020revisiting}.
+Cách chuẩn để kiểm định tính hợp lệ là lấy mẫu nhiều bộ test rồi đo tương quan giữa $C(T)$ và khả năng phát hiện lỗi, thường tính bằng mutation score.
+Các bộ test này phải có \emph{cùng kích thước}.
+Cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, nên nếu không, tương quan chủ yếu phản ánh kích thước bộ test~\cite{inozemtseva2014coverage,chen2020revisiting}.

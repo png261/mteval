@@ -4,17 +4,26 @@
 %   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
 \subsection{RQ3 (khám phá): Khi nào MC có thể hữu ích}
 \label{sec:rq3}
-\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
+\rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB. Nó kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng, \vRslopeX{} cho mỗi 10 điểm phần trăm. Với 11 hệ thống, xu hướng này chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
 \input{tables/table6-rq3-identical}
-Nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau; tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên người dùng có thể kiểm tra trước. Phép kiểm này là hậu nghiệm (post hoc, Mục~\ref{sec:threats}).
+Chúng tôi kiểm tra một đặc điểm mà người dùng có thể đo trước từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng.
+Trực giác là: nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau.
+Phép kiểm này là hậu nghiệm (post hoc, Mục~\ref{sec:threats}).
 
 Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
-Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
-Hồi quy bình phương tối thiểu của 11 giá trị $\Delta\tau$ theo hệ thống trên tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
+Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{}, dương ở \vRlowpos/\vRlown.
+Ở \vRhighn{} hệ thống còn lại, nó là \vRhighmean{}, dương ở \vRhighpos/\vRhighn.
+Hồi quy bình phương tối thiểu của 11 giá trị $\Delta\tau$ theo hệ thống trên tỷ lệ này cho \vRslopeX{} cho mỗi 10 điểm phần trăm, với CI 95\% [\vRslopeXlo; \vRslopeXhi] và $p = \vRp$.
+Hướng đúng như dự kiến, nhưng CI chứa 0.
 Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC gần như không khác \covbranch{} (+0{,}00 và +0{,}01).
 Thể loại hệ thống cũng không đủ: hai DBMS trái ngược nhau (DuckDB +0{,}21).
 
 Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
-Với một mutant nằm trên dòng mà cặp chạy qua ở đúng một bên, cặp thuộc \emph{vùng vi sai}, ngược lại thuộc \emph{vùng chung}; odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung, phân tầng theo mutant (một mutant cho thông tin khi có cặp ở cả hai vùng), có CI bootstrap (300 lần lấy lại mẫu theo mutant) trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp bằng random effects trên $\log\mathrm{OR}$ qua 10 hệ thống mà nó xác định là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
+Với một mutant, cặp thuộc \emph{vùng vi sai} nếu nó chạy qua dòng của mutant ở đúng một bên, ngược lại thuộc \emph{vùng chung}.
+Chúng tôi so sánh khả năng kill mutant ở hai vùng bằng odds ratio (OR) Mantel--Haenszel~\cite{mantel1959statistical}, phân tầng theo mutant.
+Một mutant cho thông tin khi có cặp ở cả hai vùng.
+CI bootstrap của OR, từ 300 lần lấy lại mẫu theo mutant, trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}).
+Gộp bằng random effects trên $\log\mathrm{OR}$ qua 10 hệ thống mà nó xác định, OR là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.
 Ba hệ thống mà MC giúp nhiều đều có OR lớn hơn 1, nhưng SQLite, schedule và schedule2 cũng vậy mà MC không giúp.
-Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR (cả ba hệ thống lớn đều có 0\%), nên không tách được ảnh hưởng của chúng.
+Với 11 hệ thống, tỷ lệ cặp giống hệt còn trùng với tầng quy mô và nguồn MR: cả ba hệ thống lớn đều có 0\%.
+Vì vậy không tách được ảnh hưởng của chúng.

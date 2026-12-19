@@ -6,22 +6,34 @@
 %   MC_branch +0,05, mc_hit +0,06 [-0,05; +0,17], BFHD -0,01, SFHD -0,02, SCMD -0,05, k-MR k=1 -0,02 [-0,06; +0,02], TD_lev -0,12 (6 hệ thống), MTcoverage +0,03 [-0,01; +0,08].
 \subsection{RQ1: Hiệu quả khi cố định kích thước bộ test}
 \label{sec:rq1}
-\rqanswer{1}{Không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, tức CI 95\% loại lợi ích từ 0{,}10 trở lên; TSDm có xu hướng kém hơn (CI dưới 0, nhưng không qua Holm nên được xếp là không tốt hơn); TD chỉ tính được trên một hệ thống. MC chưa kết luận được: trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
+\rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ tính được trên một hệ thống. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
 \input{tables/table5-rq1-primary}
 Ba cách đo có kết luận rõ (Bảng~\ref{tab:rq1-primary}).
-Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống; tiêu chí k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
-Cận trên CI của chúng (\vHiBCMD{} và \vHiKMR) là lợi ích lớn nhất mà dữ liệu còn cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
-TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống (\vDTSD{} [\vLoTSD; \vHiTSD]), dù sau Holm chưa có ý nghĩa ($p_{\mathrm{Holm}} = \vPHTSD$).
-TD~\cite{giramata2025fairness} chỉ tính được trên replace, hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên không kiểm định được qua các hệ thống.
+Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống.
+Tiêu chí k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
+Cả hai cận trên CI, tức lợi ích lớn nhất mà dữ liệu cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
+TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
+TD~\cite{giramata2025fairness} chỉ tính được trên replace.
+Đây là hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên TD không kiểm định được qua các hệ thống.
 
-MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình \vDMC{} với CI [\vLoMC; \vHiMC], dương ở \vPosMC/\vNMC{} hệ thống.
-CI rộng vì kết quả rất khác nhau giữa các hệ thống: MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21), nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác, và kém hơn nhiều trên tot\_info ($-0{,}28$; Bảng~\ref{tab:rq1}).
-Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB (0{,}39 so với 0{,}18) nhưng bằng trên SQLite (0{,}12 so với 0{,}12).
-So với \covline, baseline yếu hơn, lợi thế trung bình của MC lớn hơn (\vDMCLine{} [\vLoMCLine; \vHiMCLine]) nhưng vẫn chưa kết luận được.
+MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình là \vDMC{}, dương ở \vPosMC/\vNMC{} hệ thống.
+CI rộng vì kết quả rất khác nhau giữa các hệ thống (Bảng~\ref{tab:rq1}).
+MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21).
+Nó nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác và kém hơn nhiều trên tot\_info ($-0{,}28$).
+Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB, 0{,}39 so với 0{,}18, nhưng bằng nhau trên SQLite ở mức 0{,}12.
+So với baseline yếu hơn \covline, lợi thế trung bình của MC lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
 
-Với các đáp án khác (trong kho mã nguồn, xem phần Tính sẵn có của dữ liệu), BCMD và k-MR vẫn có cận trên CI dưới 0{,}10 (nhiều nhất +0{,}05), TSDm vẫn có CI dưới 0, và MC vẫn chưa kết luận được với MS$_{crash}$ (+0{,}05 [$-0{,}07$; +0{,}17]); tuy nhiên với MS$_{min}$, MC giảm còn $-0{,}01$ [$-0{,}09$; +0{,}07], nên nhãn của nó thành \emph{không tốt hơn}.
-Với $k = 25$, ước lượng của MC cũng giảm ($-0{,}03$).
-Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (+0{,}01) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$; các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1} (SCMD, SFHD, BFHD) từ $-0{,}05$ đến $-0{,}01$; k-MR với $q = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn; MTcoverage (+0{,}03 [$-0{,}01$; +0{,}08]) không được kiểm định.
+Hầu hết kết luận vẫn giữ với các đáp án khác trong kho mã nguồn (xem phần Tính sẵn có của dữ liệu).
+BCMD và k-MR vẫn có cận trên CI dưới 0{,}10, nhiều nhất +0{,}05, và TSDm vẫn có CI dưới 0.
+MC vẫn chưa kết luận được với MS$_{crash}$, ở +0{,}05 [$-0{,}07$; +0{,}17].
+Tuy nhiên, với MS$_{min}$, MC giảm còn $-0{,}01$ [$-0{,}09$; +0{,}07], nên nhãn của nó thành \emph{không tốt hơn}.
+Với $k = 25$, MC cũng giảm ($-0{,}03$).
+Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (+0{,}01) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$.
+Các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1}, gồm SCMD, SFHD và BFHD, từ $-0{,}05$ đến $-0{,}01$.
+k-MR với $q = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn.
+MTcoverage (+0{,}03 [$-0{,}01$; +0{,}08]) không được kiểm định.
 \input{tables/table4-rq1}
 
-Từ đây có hai câu hỏi: vì sao các bài gốc báo tương quan mạnh hơn nhiều (Bảng~\ref{tab:criteria}; RQ2), và điều gì dự báo nơi MC có ích (RQ3).
+Từ đây có hai câu hỏi.
+RQ2 hỏi vì sao các bài gốc báo tương quan mạnh hơn nhiều (Bảng~\ref{tab:criteria}).
+RQ3 hỏi điều gì dự báo nơi MC có ích.
