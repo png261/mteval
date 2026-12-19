@@ -21,7 +21,7 @@
     Nhóm & Cách đo & Đo cái gì & Nguồn & Kết luận của bài gốc \\
     \midrule
     1. Truyền thống & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{asrafi2011testing} & Độ phủ của MR có tương quan nhất định với khả năng phát hiện lỗi, nhưng không mạnh ở mọi chương trình \\
-    2. Độ phủ vi sai & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & Mã MC đo trùng vị trí sửa của 50/64 lỗi; tương quan với số lỗi mạnh hơn line coverage; nhạy hơn line coverage 4 lần \\
+    2. Độ phủ vi sai & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & Mã MC đo trùng vị trí sửa của 50/64 lỗi; tương quan với số lỗi mạnh hơn độ phủ dòng; nhạy hơn độ phủ dòng 4 lần \\
                      & CMD (\textbf{BCMD}) & Khác biệt từng cặp (dòng, nhánh), lấy trung bình & \cite{cao2013correlation} & BCMD tốt nhất trong sáu khoảng cách: tương quan Pearson trung bình 0,75 với tỷ lệ phát hiện lỗi của MR \\
     3. Tần suất thực thi & \textit{mc\_hit}, FHD (biến thể) & Phần tử có hit count khác nhau giữa hai bên & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit chỉ là tùy chọn trong artifact của Ba, chưa được đánh giá; FHD là một trong sáu khoảng cách của Cao, tương quan trung bình 0,52 (BFHD) \\
     4. Gắn với MR & \textbf{k-MR} ($k=3$, nhánh) & Mức độ mỗi yêu cầu độ phủ (dòng, nhánh) được thỏa bởi một input nguồn gắn với ít nhất $k$ MR, trung bình trên mọi yêu cầu & \cite{fu2024adequacy} & Bộ test có độ đủ k-MR cao hơn thường phát hiện lỗi tốt hơn (bảy chương trình, năm tiêu chí độ phủ) \\

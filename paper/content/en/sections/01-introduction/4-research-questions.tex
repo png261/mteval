@@ -7,7 +7,7 @@ On this benchmark, we answer three research questions, each tied to a limitation
 \end{itemize}
 Each question has a decision rule (Section~\ref{sec:metrics}); the main findings are as follows.
 \begin{itemize}
-  \item \textit{RQ1.} None of five published measures is reliably better than branch coverage: the upper CI bounds are \vHiBCMD{} (BCMD) and \vHiKMR{} (k-MR), Test Set Diameter tends to be worse, and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]).
-  \item \textit{RQ2.} Considerably for size (branch coverage: 0.51 instead of 0.13 after partial Kendall on size, CI of the change [+0.32; +0.44]) and, on the point estimate, for pooling MR combinations (MC \vPoolMC{}, CI containing 0); random MR shares also favor MC (\vAllocMC).
+  \item \textit{RQ1.} None of five published measures is reliably better than branch coverage: the upper CI bounds are \vHiBCMD{} (BCMD) and \vHiKMR{} (k-MR), Test Set Diameter tends to be worse, and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]; not better with minimal mutants).
+  \item \textit{RQ2.} Considerably for size (branch coverage: 0.51 instead of 0.13 after partial Kendall on size, change [+0.32; +0.44]) and, on the point estimate, for pooling MR combinations (MC \vPoolMC{}, CI containing 0); random MR shares raise it only below the threshold (\vAllocMC).
   \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB but is worse on tot\_info, where 96\% of pairs execute identically; its advantage tends to shrink as this share grows, a hypothesis that is not significant with 11 systems.
 \end{itemize}

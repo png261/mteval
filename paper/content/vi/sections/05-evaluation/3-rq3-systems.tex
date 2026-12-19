@@ -6,8 +6,7 @@
 \label{sec:rq3}
 \rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
 \input{tables/table6-rq3-identical}
-Nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau; tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên người dùng có thể kiểm tra trước.
-Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu nghiệm (post hoc).
+Nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, MC chỉ hơn độ phủ khi hai bên của cặp chạy khác nhau; tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên người dùng có thể kiểm tra trước. Phép kiểm này là hậu nghiệm (post hoc, Mục~\ref{sec:threats}).
 
 Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
 Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).

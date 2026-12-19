@@ -15,9 +15,9 @@ Thiết kế của phân tích chính (baseline, năm cách đo, ngưỡng của
 Trạng thái tái lập khác nhau theo hệ thống (Bảng~\ref{tab:checks}): phân tích SIR được tính lại khớp từ gói dữ liệu; kill được dựng lại từ mã nguồn cho năm chương trình SIR, chạy lại bằng Mull thường cho SQLite (loại 5\% ô), và chỉ được kiểm tra mẫu ở năm hệ thống còn lại. Phân tích tỷ lệ MR ngẫu nhiên dùng một cài đặt riêng không có \covbranch.
 
 \textit{Tính hợp lệ nội tại.}
-Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026), và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
+Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed, và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
 Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test; BCMD, các khoảng cách khác và TD được định nghĩa theo MR hoặc cặp, nên kết luận về chúng chỉ áp dụng cho cách gộp trung bình qua cặp của chúng tôi; mỗi cách đo được đối chiếu với bài gốc hoặc mã gốc (Mục~\ref{sec:metrics}).
-Ảnh Docker của ba hệ lớn chưa được công bố và phải dựng lại từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn tính lại được bằng framework.
+Ảnh Docker của ba hệ lớn chưa được công bố và phải dựng lại từ Dockerfile của artifact gốc.
 Ba hệ thống lớn dùng tập toán tử mặc định của Mull còn các hệ thống khác dùng tập đầy đủ (Mục~\ref{sec:kills}); ở RQ3, khác biệt này trùng với tầng quy mô.
 
 \textit{Tính hợp lệ cấu trúc.}

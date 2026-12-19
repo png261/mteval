@@ -9,7 +9,7 @@
 
 \textit{Không cố định kích thước.}
 % size CI: code/experiments/full_v1/size_ci.py -> results/meta_v3/size_ci.csv (C_branch 0.505 -> 0.126, change 0.379 [0.317; 0.441], 11/11)
-Khi gộp các bộ test có $k = 25$, 50 và 100 ($m = M_s$, một seed, trung bình qua các hệ thống), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi 0{,}38, vượt xa 0{,}1 và lớn nhất (CI $t$ 95\% [+0{,}32; +0{,}44]). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
+Khi gộp các bộ test của ba kích thước (Mục~\ref{sec:sampling}), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi 0{,}38, vượt xa 0{,}1 và lớn nhất (CI $t$ 95\% [+0{,}32; +0{,}44]). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
 
 \textit{Gộp các tổ hợp MR.}
 Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr, còn TSDm giảm 0{,}12 (trị tuyệt đối cũng vượt ngưỡng, CI chứa 0).
@@ -17,9 +17,9 @@ Mức tăng vượt ngưỡng 0{,}1 nhưng CI chứa 0 vì nó tập trung ở m
 Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}; chưa kiểm chứng trên dữ liệu của họ).
 
 \textit{Tỷ lệ MR ngẫu nhiên.}
-Một phân tích phụ với cài đặt riêng rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet$(1,\ldots,1)$, hoặc rút đều từ mọi cặp hợp lệ.
+Một phân tích phụ (cài đặt riêng) lấy bộ test $k = 100$ từ tất cả MR, với tỷ lệ MR rút từ phân phối Dirichlet$(1,\ldots,1)$ hoặc lấy cặp đều.
 Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống) và của BCMD tăng +0{,}08 (CI chứa 0), còn \covline{} gần như không đổi (\vAllocCli).
-Mức tăng dưới ngưỡng 0{,}1, nhưng vì MC tăng (CI không chứa 0) còn độ phủ dòng thì không, lợi thế của MC so với độ phủ dòng sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
+Mức tăng dưới ngưỡng 0{,}1; vì vậy lợi thế của MC so với độ phủ dòng có thể trông lớn hơn khi tỷ lệ MR thay đổi (chưa kiểm định trực tiếp).
 
 \textit{Số MR và kích thước $k$.}
 Trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}); tăng $k$ từ 25 lên 100 thay đổi ít, trừ k-MR ($-0{,}09$) và độ phủ dòng, vốn bão hoà (\vSizeCli{} [\vSizeClilo; \vSizeClihi]), nên lợi thế so với độ phủ dòng phụ thuộc vào $k$.

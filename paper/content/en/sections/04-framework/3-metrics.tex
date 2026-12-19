@@ -30,10 +30,10 @@ with $Y = \mathrm{MS}$ and $Z$ the test suite size, is the correlation that rema
 
 \textbf{Inference.}
 The unit of analysis is the system.
-For each measure, we average $\Delta\tau$ over the systems where the measure is defined, with a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
+For each measure, we average $\Delta\tau$ over the systems where the measure is defined (Table~\ref{tab:rq1-primary}), with a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
 This suits our data because the differences between systems are much larger than the error within a system ($I^2$, the share of the variance due to differences between systems, is 75--88\% for the differential measures): more test suites per system barely narrow the CI; only more systems do.
 The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} over the measures defined on at least three systems; a measure defined on fewer systems (here TD) is reported but not tested, so four tests enter the correction.
-Where $\tau_b$ is pooled across systems (the Pooled columns of the per-system table in Section~\ref{sec:rq1}), we use DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only.
+Where $\tau_b$ is pooled across systems (the Pooled columns of Table~\ref{tab:rq1}), we use DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only.
 
 \textbf{Implementation and cost.}
 The computation cost is measured on 20 test suites with $k = 100$ per package: the set-based measures (coverage, MC, mc\_hit, k-MR) typically need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
@@ -44,7 +44,7 @@ Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}; a measure defined on fewer systems is \emph{not testable}. A count of \emph{positive} systems uses $\Delta\tau > 0$ before rounding. The upper CI bound is reported as the largest benefit the data still allow.
   \item RQ2: a protocol choice is said to change the results considerably when the absolute mean change of $\tau_b$ over the systems (point estimate) exceeds 0.1, and its CI is reported; a smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiplicity.
-  \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
+  \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC (least-squares regression of the per-system $\Delta\tau$ of MC on the share; identical means the same set of executed lines) if the 95\% CI of the regression coefficient excludes 0.
 \end{itemize}
 A non-significant result is not evidence of equivalence, hence the margin required for \emph{equivalent}.
 % Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.

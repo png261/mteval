@@ -5,8 +5,7 @@
 \label{sec:rq3}
 \rqanswer{3}{MC helps a lot on replace, grep and DuckDB, and is worse than branch coverage on tot\_info, where 96\% of pairs execute identically on both sides. The advantage of MC tends to shrink as the share of identical pairs grows (\vRslopeX{} per 10 percentage points, 95\% CI [\vRslopeXlo; \vRslopeXhi]), but with 11 systems the trend is not significant, so it is a hypothesis, not a conclusion.}
 \input{tables/table6-rq3-identical}
-If an MR mostly exposes faults where the two executions differ, MC can beat coverage only when the two sides of a pair execute differently; the share of pairs whose two sides execute exactly the same lines is measured from traces, without mutants, so users could check it beforehand.
-We defined this test after seeing the RQ1 results, so it is a post hoc analysis.
+If an MR mostly exposes faults where the two executions differ, MC can beat coverage only when the two sides of a pair execute differently; the share of pairs whose two sides execute exactly the same lines is measured from traces, without mutants, so users could check it beforehand. The test is post hoc (Section~\ref{sec:threats}).
 
 Table~\ref{tab:rq3-identical} orders the systems by this share.
 On the \vRlown{} systems with fewer than 50\% identical pairs, the mean advantage of MC is \vRlowmean{} (positive on \vRlowpos/\vRlown); on the other \vRhighn{} systems it is \vRhighmean{} (positive on \vRhighpos/\vRhighn).

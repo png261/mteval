@@ -11,6 +11,6 @@ For a package $s$ with $M_s$ MRs ($M_s = 6$ for SQLite, DuckDB and grep; $M_s = 
 Each test suite at level $m$ is assembled from one combination of $m$ MRs, cycling in turn through all $\binom{M_s}{m}$ combinations; each MR contributes $\lfloor k/m \rfloor$ pairs, and the remainder is distributed to MRs chosen at random within the combination.
 $m = 1$ corresponds to test suites within a single MR, and $m = M_s$ to test suites that mix all MRs; separating by $m$ prevents the pooling of all MRs from masking the trend within each MR (Simpson's paradox).
 In total there are 37,800 test suites for the 11 packages.
-For the comparison across $m$ (Section~\ref{sec:rq2}), each combination of $m < M_s$ MRs has 50 additional test suites with $k = 100$ per seed (35,100 test suites), and $\tau_b$ is computed separately within each combination.
+For the comparison across $m$ (Section~\ref{sec:rq2}), each combination of $m < M_s$ MRs has 50 additional test suites with $k = 100$ per seed (35,100 test suites), and $\tau_b$ is computed separately within each combination. The size analysis of RQ2 pools the test suites of the three sizes ($m = M_s$) from seed 42 only.
 % Adaptation convention: MTcoverage (suite version, MTcov_suite) = geometric mean over the MRs present in the test suite, so it is defined even when m = 1;
 % the original MTcov is defined only when m = M_s. Text diversity: TD_* can be computed only on packages with textual input (see "--" in Table IV).

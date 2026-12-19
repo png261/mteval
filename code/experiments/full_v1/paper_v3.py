@@ -244,7 +244,7 @@ def table(main: pd.DataFrame, rob: pd.DataFrame, lang: str) -> str:
     for r in main.to_dict("records"):
         ci = f"[{num(r['lo'])}; {num(r['hi'])}]" if r["n"] >= 2 else ("(chỉ replace)" if vi else "(replace only)")
         ph = fmt(r["p_holm"], False).replace(".", "{,}") if vi else fmt(r["p_holm"], False)
-        rows.append(f"    {r['label_tex']} & {r['paper']} & {r['n']} & {num(r['mean'])} {ci} & {r['pos']}/{r['n']} & {ph} & "
+        rows.append(f"    {r['label_tex']} & {r['paper'].replace(' et al.', ' và cộng sự') if vi else r['paper']} & {r['n']} & {num(r['mean'])} {ci} & {r['pos']}/{r['n']} & {ph} & "
                     f"{verdict[r['verdict']][0 if vi else 1]} \\\\")
     if vi:
         head = "Cách đo & Bài gốc & Số hệ thống & $\\Delta\\tau$ trung bình [95\\% CI] & Dương & $p_{\\mathrm{Holm}}$ & Kết luận"
@@ -321,14 +321,14 @@ def table_rq2(f: pd.DataFrame, lang: str) -> str:
     kmr = g.loc[("size_k", "A_kMR3_branch"), "mean"] if ("size_k", "A_kMR3_branch") in g.index else np.nan
     if vi:
         head = "Lựa chọn & " + " & ".join(head_cols)
-        cap = ("Mức thay đổi của $\\tau_b$ do từng lựa chọn trong giao thức đánh giá: trung bình qua các hệ thống [CI 95\\% theo $t$]. "
+        cap = ("Mức thay đổi của $\\tau_b$ do các lựa chọn còn lại của giao thức (kích thước: Mục~\\ref{sec:rq2}): trung bình qua các hệ thống [CI 95\\% theo $t$]. "
                "Gộp tổ hợp MR: gộp so với tách, ở $m=1$; "
                "tỷ lệ MR ngẫu nhiên: Dirichlet so với rút đều, từ mọi MR; số MR: $m=M_s$ so với $m=1$, trong từng tổ hợp; "
                f"kích thước: $k=100$ so với $k=25$ (k-MR với $k=3$, chỉ tính ở $m=M_s$: {fmt(kmr).replace('.', '{,}')}). "
                "--: không tính được (phân tích tỷ lệ MR ngẫu nhiên không chấm TSDm và \\covbranch).")
     else:
         head = "Choice & " + " & ".join(head_cols)
-        cap = ("Change of $\\tau_b$ caused by each choice in the evaluation protocol: mean over systems [95\\% $t$ CI]. "
+        cap = ("Change of $\\tau_b$ caused by the other protocol choices (size: Section~\\ref{sec:rq2}): mean over systems [95\\% $t$ CI]. "
                "Pooling: pooled vs.\\ separated, at $m=1$; "
                "random MR shares: Dirichlet vs.\\ uniform, drawn from all MRs; number of MRs: $m=M_s$ vs.\\ $m=1$, within each combination; "
                f"size: $k=100$ vs.\\ $k=25$ (k-MR with $k=3$, evaluated only at $m=M_s$: {fmt(kmr)}). "

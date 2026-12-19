@@ -4,7 +4,7 @@
 %   MC_branch +0.05, mc_hit +0.06 [-0.05; +0.17], BFHD -0.01, SFHD -0.02, SCMD -0.05, k-MR k=1 -0.02 [-0.06; +0.02], TD_lev -0.12 (6 systems), MTcoverage +0.03 [-0.01; +0.08].
 \subsection{RQ1: Effectiveness at Fixed Test Suite Size}
 \label{sec:rq1}
-\rqanswer{1}{None of the five published measures is reliably better than \covbranch. BCMD and k-MR are better by at most \vHiBCMD{} and \vHiKMR{}, so the data rule out a benefit of 0.10 or more; TSDm tends to be worse (CI below 0, but not significant after Holm, so it is labeled not better); TD can be computed on one system only. MC is inconclusive: \vDMC{} on average [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
+\rqanswer{1}{None of the five published measures is reliably better than \covbranch. BCMD and k-MR are better by at most \vHiBCMD{} and \vHiKMR{}, so the 95\% CI excludes a benefit of 0.10 or more; TSDm tends to be worse (CI below 0, but not significant after Holm, so it is labeled not better); TD can be computed on one system only. MC is inconclusive: \vDMC{} on average [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
 \input{tables/table5-rq1-primary}
 Three measures have a clear verdict (Table~\ref{tab:rq1-primary}).
 The BCMD distance of Cao et al.~\cite{cao2013correlation} has a mean $\Delta\tau$ of \vDBCMD{} and is positive on only \vPosBCMD/\vNBCMD{} systems; the k-MR criterion of Fu et al.~\cite{fu2024adequacy} has \vDKMR{} and is positive on only \vPosKMR/\vNKMR{} systems.
