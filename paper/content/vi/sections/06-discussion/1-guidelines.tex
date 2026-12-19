@@ -4,7 +4,7 @@
 \subsection{Khuyến nghị thực tiễn}
 Mỗi khuyến nghị nêu mức chắc chắn của bằng chứng.
 \begin{itemize}
-  \item \textit{Khi đánh giá một tiêu chí (chắc chắn với kích thước, yếu với phần còn lại).} Theo giao thức năm bước ở Mục~\ref{sec:metrics}. Cố định kích thước rõ ràng là cần thiết (riêng kích thước đã cho $\tau_b = 0{,}67$); gộp các tổ hợp MR và tỷ lệ MR ngẫu nhiên (Dirichlet) làm $\tau_b$ của MC tăng trung bình, nhưng CI chứa 0 hoặc mức thay đổi dưới 0{,}1 (RQ2).
+  \item \textit{Khi đánh giá một tiêu chí (chắc chắn với kích thước, yếu với phần còn lại).} Theo giao thức năm bước ở Mục~\ref{sec:metrics}. Cố định kích thước rõ ràng là cần thiết (+0{,}38 với $\tau_b$ của độ phủ nhánh); gộp các tổ hợp MR và tỷ lệ MR ngẫu nhiên (Dirichlet) làm $\tau_b$ của MC tăng trung bình, nhưng CI chứa 0 hoặc mức thay đổi dưới 0{,}1 (RQ2).
   \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn nó, BCMD còn tốn công tính hơn, và TSDm có xu hướng kém hơn (RQ1); chi phí tính các cách đo được nêu ở Mục~\ref{sec:metrics}.
   \item \textit{Khi nào thêm MC (giả thuyết).} Chỉ dùng MC bên cạnh độ phủ, không thay thế nó, và chỉ khi hai bên của cặp thường chạy khác nhau; tỷ lệ cặp giống hệt đo được từ trace mà không cần mutant (RQ3).
   \item \textit{Xây dựng benchmark (mô tả).} Báo cáo riêng tỷ lệ kill chỉ có khi crash và số mutant không được chạy tới, vì chúng làm thay đổi đáp án (Mục~\ref{sec:kills}).

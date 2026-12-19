@@ -4,20 +4,20 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Không cố định kích thước làm sai lệch kết quả nhiều nhất (riêng kích thước đã cho $\tau_b = 0{,}67$). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR ngẫu nhiên (Dirichlet) làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng; BCMD cũng tăng (+0{,}08, CI chứa 0) còn độ phủ dòng thì không. Số MR và $k$ thay đổi $\tau_b$ ít.}
+\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: $\tau_b$ của \covbranch{} là 0{,}51 thay vì 0{,}13 (+0{,}38; một seed, không có CI). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR ngẫu nhiên (Dirichlet) làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng, còn độ phủ dòng gần như không đổi. Số MR và $k$ thay đổi $\tau_b$ ít.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
-Khi gộp các bộ test có $k = 25$, 50 và 100 ($m = M_s$, một seed, trung bình qua các hệ thống), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi vượt xa 0{,}1, sai lệch lớn nhất (không có CI vì chỉ một seed). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
+Khi gộp các bộ test có $k = 25$, 50 và 100 ($m = M_s$, một seed, trung bình qua các hệ thống), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi 0{,}38, vượt xa 0{,}1 và lớn nhất (không có CI vì chỉ một seed). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
 
 \textit{Gộp các tổ hợp MR.}
 Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr.
 Mức tăng vượt ngưỡng 0{,}1 nhưng CI chứa 0 vì nó tập trung ở một số hệ thống: trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}35 khi gộp so với 0{,}14 khi tách.
-Hiện tượng này có thể góp phần giải thích vì sao các bài gốc, vốn so sánh giữa các MR, báo tương quan cao hơn ở đây (Bảng~\ref{tab:criteria}); chúng tôi chưa kiểm chứng điều này trên dữ liệu của các bài đó.
+Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}; chưa kiểm chứng trên dữ liệu của họ).
 
 \textit{Tỷ lệ MR ngẫu nhiên.}
 Một phân tích phụ với cài đặt riêng rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet$(1,\ldots,1)$, hoặc rút đều từ mọi cặp hợp lệ.
-Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống), còn \covline{} gần như không đổi (\vAllocCli).
+Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống) và của BCMD tăng +0{,}08 (CI chứa 0), còn \covline{} gần như không đổi (\vAllocCli).
 Mức tăng dưới ngưỡng 0{,}1, nhưng vì MC tăng (CI không chứa 0) còn độ phủ dòng thì không, lợi thế của MC so với độ phủ dòng sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
 
 \textit{Số MR và kích thước $k$.}

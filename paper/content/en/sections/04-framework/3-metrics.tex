@@ -37,13 +37,13 @@ The Pooled column of Table~\ref{tab:rq1} pools $\tau_b$ with DerSimonian--Laird 
 
 \textbf{Implementation and cost.}
 The computation cost is measured on 20 test suites with $k = 100$ per package: the coverage-based and differential measures typically need 10--75\,ms per test suite (at most 0.4\,s on the DBMSs), whereas the distance measures (BCMD and the other distances) precompute a distance matrix for the whole package (up to 77\,s, 230\,MB) and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
-Each measure has unit tests and is checked against the original paper, or against the original code when available (MC against the \texttt{diff\_cov()} function in the artifact of Ba et al., TSDm as a line-by-line port of the code of Feldt et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
+Each measure has unit tests and is checked against the original paper, or against the original code when available (e.g., MC against the artifact of Ba et al.); the source and fidelity of each measure are recorded in the framework's registry. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
 
 \textbf{Decision rules.}
 Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}; a measure defined on fewer systems is \emph{not testable}. A count of \emph{positive} systems uses $\Delta\tau > 0$ before rounding. The upper CI bound is reported as the largest benefit the data still allow.
-  \item RQ2: a protocol choice is said to change the results considerably when the mean change of $\tau_b$ over the systems (point estimate) exceeds 0.1, and its CI is reported; a smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiplicity.
+  \item RQ2: a protocol choice is said to change the results considerably when the mean change of $\tau_b$ over the systems (point estimate) exceeds 0.1, and its CI is reported; a smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiplicity; for size, which was analyzed with one seed, no CI is available.
   \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
 \end{itemize}
 A non-significant result means insufficient evidence, not evidence that two measures are equivalent; this is why the verdict \emph{equivalent} requires the whole CI inside the margin.

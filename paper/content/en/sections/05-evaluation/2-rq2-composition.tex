@@ -4,20 +4,20 @@
 %   (X:dirichlet minus X:all, k = 100; tv2 scored no C_branch, k-MR, TSDm); size = results/meta/table4_rq1.csv; size not fixed: results/SUMMARY.md §10 (C_size 0.67; C_line 0.43 -> 0.11).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Not fixing size distorts the results most (size alone reaches $\tau_b = 0.67$). Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average (positive on \vPoolMCpos/\vPoolMCn{} systems, CI containing 0); random (Dirichlet) MR shares raise it by \vAllocMC{} [\vAllocMClo; \vAllocMChi], below the threshold; BCMD also gains (+0.08, CI containing 0) while line coverage does not. The number of MRs and $k$ change $\tau_b$ little.}
+\rqanswer{2}{Not fixing size changes the results most: the $\tau_b$ of \covbranch{} is 0.51 instead of 0.13 (+0.38; one seed, no CI). Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average (positive on \vPoolMCpos/\vPoolMCn{} systems, CI containing 0); random (Dirichlet) MR shares raise it by \vAllocMC{} [\vAllocMClo; \vAllocMChi], below the threshold, while line coverage barely changes. The number of MRs and $k$ change $\tau_b$ little.}
 \input{tables/table-rq2-factors}
 
 \textit{Not fixing size.}
-When test suites of $k = 25$, 50 and 100 are pooled ($m = M_s$, one seed, mean over systems), size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covbranch{} drops from 0.51 to 0.13 (\covline: 0.43 to 0.11) once size is controlled with partial Kendall: a change far above 0.1, the largest distortion (no CI, one seed). Table~\ref{tab:rq2-factors} gives the other choices as per-system changes of $\tau_b$.
+When test suites of $k = 25$, 50 and 100 are pooled ($m = M_s$, one seed, mean over systems), size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covbranch{} drops from 0.51 to 0.13 (\covline: 0.43 to 0.11) once size is controlled with partial Kendall: a change of 0.38, far above 0.1 and the largest of all (no CI, one seed). Table~\ref{tab:rq2-factors} gives the other choices as per-system changes of $\tau_b$.
 
 \textit{Pooling MR combinations.}
 For test suites within one MR ($m = 1$), computing $\tau_b$ over all test suites of that level without separating them by MR raises the $\tau_b$ of MC by \vPoolMC{} [\vPoolMClo; \vPoolMChi] on average and that of BCMD by \vPoolBCMD{}, compared with computing it within each MR, because pooled $\tau_b$ partly measures differences between MRs (Simpson's paradox); branch coverage rises by only \vPoolCbr.
 The increase is above the 0.1 threshold, but its CI contains 0 because it is concentrated on some systems: on the 3-MR systems, MC$_{line}$ reaches 0.35 pooled versus 0.14 separated.
-This may help explain why the original papers, which compare across MRs, report higher correlations than we find (Table~\ref{tab:criteria}); we have not tested this on their data.
+This may explain part of the higher correlations of the original papers, which compare across MRs (Table~\ref{tab:criteria}; not tested on their data).
 
 \textit{Random MR shares.}
 A secondary analysis with a separate implementation draws test suites of $k = 100$ from the pool of all MRs (a test suite may miss some MRs) in two ways: the share of pairs of each MR is drawn at random from a Dirichlet$(1,\ldots,1)$ distribution, or the pairs are drawn uniformly from all valid pairs.
-With Dirichlet shares, the $\tau_b$ of MC rises by \vAllocMC{} [\vAllocMClo; \vAllocMChi] (positive on \vAllocMCpos/\vAllocMCn{} systems), while \covline{} barely changes (\vAllocCli).
+With Dirichlet shares, the $\tau_b$ of MC rises by \vAllocMC{} [\vAllocMClo; \vAllocMChi] (positive on \vAllocMCpos/\vAllocMCn{} systems) and that of BCMD by +0.08 (CI containing 0), while \covline{} barely changes (\vAllocCli).
 The increase is below the 0.1 threshold, but because MC gains (CI excluding 0) while line coverage does not, its advantage over line coverage looks larger when the MR shares vary between test suites.
 
 \textit{Number of MRs and size $k$.}

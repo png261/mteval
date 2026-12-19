@@ -9,7 +9,7 @@
 \label{sec:threats}
 
 \textit{Tính hợp lệ của kết luận.}
-Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC (\vDMC) loại được 0 với power 80\%, nên ``chưa kết luận'' ở RQ1 là do thiếu hệ thống, không phải thiếu bộ test.
+Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC (\vDMC) loại được 0 với power 80\%, nên ``chưa kết luận'' ở RQ1 chủ yếu là do thiếu hệ thống, không phải thiếu bộ test.
 Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống; bảy trong 11 hệ thống là chương trình SIR có MR lấy từ cùng một bài~\cite{xie2013slice}, nên chúng chiếm tỷ trọng lớn trong trung bình không trọng số và có thể không độc lập.
 Thiết kế của phân tích chính (baseline, năm cách đo, ngưỡng của quy tắc kết luận RQ1 và RQ2, phép kiểm của RQ3) được chốt sau khi đã có kết quả sơ bộ, và phép kiểm của RQ3 là hậu nghiệm (post hoc); để hạn chế thiên lệch, việc chọn cách đo và baseline theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
 Kết quả của bảy chương trình SIR đã được tính lại từ gói dữ liệu công bố đến bốn chữ số thập phân; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập và kill của chúng chỉ được kiểm tra mẫu (200 ô mỗi hệ thống, Bảng~\ref{tab:checks}), kill của print\_tokens và print\_tokens2 chưa được dựng lại (Bảng~\ref{tab:checks}), và phân tích tỷ lệ MR ngẫu nhiên của RQ2 dùng một cài đặt riêng không chấm \covbranch.
@@ -17,13 +17,13 @@ Kết quả của bảy chương trình SIR đã được tính lại từ gói 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026), và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
 Các cách đo được cài đặt lại từ bài gốc nên có thể sai khác; với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần, và bài gốc dùng TD để sắp thứ tự MR chứ không để đo độ đủ của bộ test; mỗi cách đo được đối chiếu với bài gốc hoặc mã gốc (Mục~\ref{sec:metrics}).
-Ảnh Docker của ba hệ lớn chưa được công bố, nên dựng lại gói của chúng từ đầu cần dựng lại ảnh từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn kiểm tra và tính lại được bằng framework.
+Ảnh Docker của ba hệ lớn chưa được công bố và phải dựng lại từ Dockerfile của artifact gốc; dữ liệu đã công bố vẫn tính lại được bằng framework.
 Ba hệ thống lớn dùng tập toán tử mặc định của Mull còn các hệ thống khác dùng tập đầy đủ (Mục~\ref{sec:kills}); ở RQ3, khác biệt này trùng với tầng quy mô.
 
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật; mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
 Các gói SIR còn kèm các phiên bản lỗi cài sẵn và gói SQLite kèm các lỗi thật (Mục~\ref{sec:kills}); chúng tôi không dùng chúng làm đáp án vì chúng chỉ có ở các chương trình SIR nhỏ và một hệ thống lớn, nên kết luận của bài là về mutant và không mở rộng sang lỗi thật.
-Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và MS của NoREC (Mục~\ref{sec:quality}), nên đáp án của các hệ thống này có thể khác bài gốc.
+Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và MS của các cặp NoREC trên SQLite và DuckDB (Mục~\ref{sec:quality}), nên đáp án của Z3 và của các cặp NoREC có thể khác bài gốc.
 Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần chạy có crash và phần lớn mutant không được cặp nào chạy tới (Mục~\ref{sec:kills}); đáp án vì vậy bỏ các ô crash (23\% mutant bị kill của SQLite và 35\% của DuckDB chỉ bị kill qua các ô này), điều làm thay đổi mutant nào được tính là bị kill, và chỉ tính trên các mutant mà ít nhất một cặp hợp lệ kill được (Mục~\ref{sec:metrics}).
 
 \textit{Tính hợp lệ ngoại tại.}
