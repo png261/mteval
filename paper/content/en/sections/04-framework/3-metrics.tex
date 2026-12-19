@@ -32,7 +32,7 @@ with $Y = \mathrm{MS}$ and $Z$ the test suite size, is the correlation that rema
 The unit of analysis is the system.
 For each measure, we average $\Delta\tau$ over the systems where the measure is defined (Table~\ref{tab:rq1-primary}), with a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom and the $p$-value of the $t$ test.
 This suits our data because the differences between systems are much larger than the error within a system ($I^2$, the share of the variance due to differences between systems, is 75--88\% for the differential measures): more test suites per system barely narrow the CI; only more systems do.
-The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} over the measures defined on at least three systems; a measure defined on fewer systems (here TD) is reported but not tested, so four tests enter the correction.
+The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} over the measures defined on at least three systems; a measure defined on fewer systems (here TD) is reported but not tested, so four tests enter the correction, at $\alpha = 0.05$.
 Where $\tau_b$ is pooled across systems (the Pooled columns of Table~\ref{tab:rq1}), we use DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only.
 
 \textbf{Implementation and cost.}

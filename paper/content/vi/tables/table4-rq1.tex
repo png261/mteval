@@ -6,7 +6,7 @@
 % Tái tạo: python meta_eval.py → results/meta/table4_rq1.csv. Thứ tự cột theo thể loại rồi quy mô: Nhóm 1 chốt theo Bảng III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ giữa từng cách đo và MS trên từng hệ thống ($m=M_s$, 300 bộ test mỗi gói, 3 seed); cột cuối: $\tau_b$ gộp ở $k = 25$, không kèm CI. $^{\star}$: cách đo chính (Bảng~\ref{tab:rq1-primary}; TD không có hàng riêng, xem dưới); các hàng khác là biến thể, chỉ để kiểm tra độ bền. Gộp: random effects DerSimonian--Laird, CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi; không có định danh input nguồn nên không tính k-MR với $k \ge 2$; hoặc input không phù hợp cho TD và TSDm; TD$_{lex}$ và TD$_{tfidf}$ cần input phù hợp với hai thành phần tái hiện được, chỉ replace có). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR dùng độ phủ nhánh. TD theo Giramata và cộng sự là TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ dùng khoảng cách Levenshtein. ``Không kiểm định'': không phải cách đo chính. $\ddagger$: trung bình nhân độ phủ dòng từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
+  \caption{Kendall $\tau_b$ giữa từng cách đo và MS trên từng hệ thống ($m=M_s$, 300 bộ test mỗi gói, 3 seed); cột cuối: $\tau_b$ gộp ở $k = 25$, không kèm CI. $^{\star}$: cách đo chính (Bảng~\ref{tab:rq1-primary}; TD không có hàng riêng, xem dưới); các hàng khác là biến thể, chỉ để kiểm tra độ bền. Gộp: random effects DerSimonian--Laird, CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi; không có định danh input nguồn nên không tính k-MR với $q \ge 2$; hoặc input không phù hợp cho TD và TSDm; TD$_{lex}$ và TD$_{tfidf}$ cần input phù hợp với hai thành phần tái hiện được, chỉ replace có). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR dùng độ phủ nhánh. TD theo Giramata và cộng sự là TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ dùng khoảng cách Levenshtein. ``Không kiểm định'': không phải cách đo chính. $\ddagger$: trung bình nhân độ phủ dòng từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -35,8 +35,8 @@
   SFHD & 0{,}15 & 0{,}05 & 0{,}24 & $-$0{,}06 & 0{,}12 & 0{,}09 & 0{,}02 & 0{,}05 & \textbf{0{,}17} & 0{,}01 & 0{,}02 & 0{,}08 [0{,}03; 0{,}13] & 0{,}12 \\  % SFHD
   \midrule
   \multicolumn{14}{l}{\textit{4. Gắn với MR}} \\
-  k-MR$_{k=1}$ & $-$0{,}02 & 0{,}10 & 0{,}07 & 0{,}04 & $-$0{,}02 & 0{,}26 & 0{,}13 & 0{,}09 & 0{,}02 & 0{,}18 & 0{,}05 & 0{,}08 [0{,}03; 0{,}13] & 0{,}14 \\  % A_kMR1_branch
-  k-MR$_{k=3}^{\star}$ & -- & -- & -- & 0{,}02 & $-$0{,}04 & 0{,}06 & $-$0{,}07 & 0{,}04 & 0{,}08 & 0{,}13 & $-$0{,}03 & 0{,}02 [$-$0{,}02; 0{,}07] & 0{,}12 \\  % A_kMR3_branch (8 gói có source id; 18/12 thay hàng k=2, gần như trùng: k=2 0.02 [-0.02; 0.07])
+  k-MR$_{q=1}$ & $-$0{,}02 & 0{,}10 & 0{,}07 & 0{,}04 & $-$0{,}02 & 0{,}26 & 0{,}13 & 0{,}09 & 0{,}02 & 0{,}18 & 0{,}05 & 0{,}08 [0{,}03; 0{,}13] & 0{,}14 \\  % A_kMR1_branch
+  k-MR$_{q=3}^{\star}$ & -- & -- & -- & 0{,}02 & $-$0{,}04 & 0{,}06 & $-$0{,}07 & 0{,}04 & 0{,}08 & 0{,}13 & $-$0{,}03 & 0{,}02 [$-$0{,}02; 0{,}07] & 0{,}12 \\  % A_kMR3_branch (8 gói có source id; 18/12 thay hàng k=2, gần như trùng: k=2 0.02 [-0.02; 0.07])
   \midrule
   \multicolumn{14}{l}{\textit{5. Đa dạng input}} \\
   TD$_{lev}$ & -- & -- & -- & -- & 0{,}09 & $-$0{,}10 & $-$0{,}02 & 0{,}00 & 0{,}06 & $-$0{,}18 & -- & $-$0{,}02 [$-$0{,}11; 0{,}06] & $-$0{,}05 \\  % TD_levenshtein

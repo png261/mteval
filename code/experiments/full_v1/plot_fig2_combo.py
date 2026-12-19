@@ -27,7 +27,7 @@ STYLE = {  # 19/12 (paper v3): baselines and the tested original measures only
     "C_branch":      ("cov_branch (baseline)", "black", "-"),
     "MC_line":       (r"MC$_{\mathrm{line}}$", "tab:blue", "-"),
     "BCMD":          ("BCMD", "tab:orange", "-"),
-    "A_kMR3_branch": (r"k-MR ($k$ = 3)", "tab:green", "-"),
+    "A_kMR3_branch": (r"k-MR ($q$ = 3)", "tab:green", "-"),
     "TSDm":          ("TSDm", "tab:purple", "-"),
 }
 

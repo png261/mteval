@@ -19,7 +19,7 @@ Against \covline, the weaker baseline, the mean advantage of MC is larger (\vDMC
 
 With the other ground truths (in the repository, see Data Availability), BCMD and k-MR keep upper CI bounds below 0.10 (at most +0.05), TSDm keeps a CI below 0, and MC stays inconclusive with MS$_{crash}$ (+0.05 [$-0.07$; +0.17]); with MS$_{min}$, however, MC drops to $-0.01$ [$-0.09$; +0.07], so its verdict becomes \emph{not better}.
 With $k = 25$ the estimate for MC also drops ($-0.03$).
-The variants lead to the same conclusions: MC$_{branch}$ (+0.05), MC$_{func}$ (+0.01) and mc\_hit (+0.06 [$-0.05$; +0.17]) behave like MC$_{line}$; the other distances of Cao et al.\ in Table~\ref{tab:rq1} (SCMD, SFHD, BFHD) range from $-0.05$ to $-0.01$; k-MR with $k = 1$ ($-0.02$ [$-0.06$; +0.02]) is essentially the coverage of the source inputs alone; MTcoverage (+0.03 [$-0.01$; +0.08]) is not tested.
+The variants lead to the same conclusions: MC$_{branch}$ (+0.05), MC$_{func}$ (+0.01) and mc\_hit (+0.06 [$-0.05$; +0.17]) behave like MC$_{line}$; the other distances of Cao et al.\ in Table~\ref{tab:rq1} (SCMD, SFHD, BFHD) range from $-0.05$ to $-0.01$; k-MR with $q = 1$ ($-0.02$ [$-0.06$; +0.02]) is essentially the coverage of the source inputs alone; MTcoverage (+0.03 [$-0.01$; +0.08]) is not tested.
 \input{tables/table4-rq1}
 
 Two questions follow: why the original papers report much stronger correlations (Table~\ref{tab:criteria}; RQ2), and what predicts where MC helps (RQ3).

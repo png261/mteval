@@ -5,7 +5,7 @@
 % Reproduce: python meta_eval.py → results/meta/table4_rq1.csv. Columns are ordered by category, then size, as in Table III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ between each measure and MS per system ($m=M_s$, 300 test suites per package, 3 seeds); last column: pooled $\tau_b$ at $k = 25$, without CI. $^{\star}$: primary measure (Table~\ref{tab:rq1-primary}; TD has no row, see below); other rows are variants for robustness only. Pooled: DerSimonian--Laird random effects, 95\% CI, descriptive. Bold: column maximum. --: undefined (constant score; no source input identifiers, so no k-MR with $k \ge 2$; or inputs unsuitable for TD and TSDm; TD$_{lex}$ and TD$_{tfidf}$ need inputs suitable for the two reproduced components, which only replace has). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR uses branch coverage. TD of Giramata et al.\ is TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ uses the Levenshtein distance. ``Not tested'': not a primary measure. $\ddagger$: geometric mean of per-MR line coverage, our definition after \cite{liu2024mtcoverage}, not yet checked against the original.}
+  \caption{Kendall $\tau_b$ between each measure and MS per system ($m=M_s$, 300 test suites per package, 3 seeds); last column: pooled $\tau_b$ at $k = 25$, without CI. $^{\star}$: primary measure (Table~\ref{tab:rq1-primary}; TD has no row, see below); other rows are variants for robustness only. Pooled: DerSimonian--Laird random effects, 95\% CI, descriptive. Bold: column maximum. --: undefined (constant score; no source input identifiers, so no k-MR with $q \ge 2$; or inputs unsuitable for TD and TSDm; TD$_{lex}$ and TD$_{tfidf}$ need inputs suitable for the two reproduced components, which only replace has). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR uses branch coverage. TD of Giramata et al.\ is TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ uses the Levenshtein distance. ``Not tested'': not a primary measure. $\ddagger$: geometric mean of per-MR line coverage, our definition after \cite{liu2024mtcoverage}, not yet checked against the original.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -34,8 +34,8 @@
   SFHD & 0.15 & 0.05 & 0.24 & $-$0.06 & 0.12 & 0.09 & 0.02 & 0.05 & \textbf{0.17} & 0.01 & 0.02 & 0.08 [0.03; 0.13] & 0.12 \\  % SFHD
   \midrule
   \multicolumn{14}{l}{\textit{4. MR-aware}} \\
-  k-MR$_{k=1}$ & $-$0.02 & 0.10 & 0.07 & 0.04 & $-$0.02 & 0.26 & 0.13 & 0.09 & 0.02 & 0.18 & 0.05 & 0.08 [0.03; 0.13] & 0.14 \\  % A_kMR1_branch
-  k-MR$_{k=3}^{\star}$ & -- & -- & -- & 0.02 & $-$0.04 & 0.06 & $-$0.07 & 0.04 & 0.08 & 0.13 & $-$0.03 & 0.02 [$-$0.02; 0.07] & 0.12 \\  % A_kMR3_branch (8 packages with source ids; 18/12 replaces the k=2 row, almost identical: k=2 0.02 [-0.02; 0.07])
+  k-MR$_{q=1}$ & $-$0.02 & 0.10 & 0.07 & 0.04 & $-$0.02 & 0.26 & 0.13 & 0.09 & 0.02 & 0.18 & 0.05 & 0.08 [0.03; 0.13] & 0.14 \\  % A_kMR1_branch
+  k-MR$_{q=3}^{\star}$ & -- & -- & -- & 0.02 & $-$0.04 & 0.06 & $-$0.07 & 0.04 & 0.08 & 0.13 & $-$0.03 & 0.02 [$-$0.02; 0.07] & 0.12 \\  % A_kMR3_branch (8 packages with source ids; 18/12 replaces the k=2 row, almost identical: k=2 0.02 [-0.02; 0.07])
   \midrule
   \multicolumn{14}{l}{\textit{5. Input diversity}} \\
   TD$_{lev}$ & -- & -- & -- & -- & 0.09 & $-$0.10 & $-$0.02 & 0.00 & 0.06 & $-$0.18 & -- & $-$0.02 [$-$0.11; 0.06] & $-$0.05 \\  % TD_levenshtein
