@@ -11,7 +11,7 @@ Each recommendation states how strong its evidence is.
     \item compare against branch coverage, not only line coverage;
     \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
   \end{enumerate}
-  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, and TSDm tends to be worse (RQ1). Section~\ref{sec:metrics} gives the cost of each measure.
+  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, and TSDm tends to be worse (RQ1). Section~\ref{sec:metrics} gives the cost of the set-based and distance measures.
   \item \textit{When to add MC (hypothesis).} Consider MC only when the two sides of a pair often execute differently (RQ3). The share of identical pairs can be measured from traces, without mutants.
   \item \textit{Building benchmarks (descriptive).} Report two numbers separately: the share of kills that occur only with a crash, and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}

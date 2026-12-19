@@ -1,11 +1,11 @@
 % Table IV — generated from results/SUMMARY.md (11 packages; meta_eval.py, run of 2026-12-08).
-% τ_b vs MS_mt_rel_strict, k = 100, m = M_s, 3 seeds pooled (300 test suites per package). Pooled: DerSimonian–Laird (Fisher z), 95% CI.
+% τ_b vs MS_mt_rel_strict, k = 100, m = M_s, 3 seeds pooled (300 test suites per package). RE mean: DerSimonian–Laird (Fisher z), 95% CI.
 % Column "Pooled k=25": same configuration, k = 25. "--" = undefined. 18/12 (PAPER_TODO_v3): descriptive only; tests in Table tab:rq1-primary (paper_v3.py).
 % Group 4 is k-MR (A_kMR1_branch, A_kMR2_branch; numbers from results/meta/table4_rq1.csv, table4_pooled.csv); MTcoverage is at the bottom of the table.
 % Reproduce: python meta_eval.py → results/meta/table4_rq1.csv. Columns are ordered by category, then size, as in Table III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ between each measure and MS per system ($m=M_s$, 300 test suites per package, 3 seeds); last column: pooled $\tau_b$ at $k = 25$, without CI. $^{\star}$: primary measure (Table~\ref{tab:rq1-primary}; TD has no row, see below); other rows are variants for robustness only. Pooled: DerSimonian--Laird random effects, 95\% CI, descriptive. Bold: column maximum. \mbox{--:}~undefined (constant score; no source input identifiers, so no k-MR with $q \ge 2$; or inputs unsuitable for TD and TSDm; TD$_{lex}$ and TD$_{tfidf}$ need inputs suitable for the two reproduced components, which only replace has). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR uses branch coverage. TD of Giramata et al.\ is TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ uses the Levenshtein distance. ``Not tested'': not a primary measure. $\ddagger$: geometric mean of per-MR line coverage, our definition after \cite{liu2024mtcoverage}, not yet checked against the original.}
+  \caption{Kendall $\tau_b$ between each measure and MS per system ($m=M_s$, 300 test suites per package, 3 seeds); last column: random-effects (RE) mean $\tau_b$ at $k = 25$, without CI. $^{\star}$: primary measure (Table~\ref{tab:rq1-primary}; TD has no row, see below); other rows are variants for robustness only. Pooled: DerSimonian--Laird random effects, 95\% CI, descriptive. Bold: column maximum. \mbox{--:}~undefined (constant score; no source input identifiers, so no k-MR with $q \ge 2$; or inputs unsuitable for TD and TSDm; TD$_{lex}$ and TD$_{tfidf}$ need inputs suitable for the two reproduced components, which only replace has). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR uses branch coverage. TD of Giramata et al.\ is TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ uses the Levenshtein distance. ``Not tested'': not a primary measure. $\ddagger$: geometric mean of per-MR line coverage, our definition after \cite{liu2024mtcoverage}, not yet checked against the original.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -14,9 +14,9 @@
   \toprule
   & \multicolumn{12}{c}{$k = 100$} & $k=25$ \\
   \cmidrule(lr){2-13}\cmidrule(lr){14-14}
-  Measure & SQLite & DuckDB & Z3 & grep & replace & pr\_tok & pr\_tok2 & sched & sched2 & tot\_info & tcas & Pooled [95\% CI] & Pooled \\
+  Measure & SQLite & DuckDB & Z3 & grep & replace & pr\_tok & pr\_tok2 & sched & sched2 & tot\_info & tcas & RE mean [95\% CI] & RE mean \\
   \midrule
-  \multicolumn{14}{l}{\textit{Baseline}} \\
+  \multicolumn{14}{l}{\textit{Baselines and random floor}} \\
   Random & 0.02 & $-$0.05 & $-$0.08 & $-$0.08 & 0.02 & 0.00 & 0.06 & $-$0.03 & $-$0.02 & $-$0.03 & 0.03 & $-$0.02 [$-$0.05; 0.02] & 0.00 \\  % C_random
   \covline & 0.12 & 0.18 & 0.11 & 0.05 & $-$0.02 & 0.11 & 0.09 & 0.02 & $-$0.06 & 0.13 & -- & 0.07 [0.03; 0.12] & 0.13 \\  % C_line
   \covbranch & 0.12 & 0.18 & 0.12 & 0.06 & $-$0.02 & 0.15 & 0.13 & \textbf{0.10} & 0.02 & \textbf{0.18} & 0.05 & 0.10 [0.06; 0.14] & 0.15 \\  % C_branch
