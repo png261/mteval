@@ -6,7 +6,7 @@ Kiểm thử biến hình (MT) được dùng rộng rãi cho các hệ thống 
 Để tin một bộ test MT, cần biết nó phát hiện lỗi tốt đến đâu.
 Nhiều tiêu chí đủ riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test.
 Vì vậy chưa rõ tiêu chí nào thực sự tốt hơn độ phủ mã thông thường.
-Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ với 52.092 cặp test gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant.
+Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ với 52.092 cặp test (49.604 cặp hợp lệ) gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant.
 Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
 Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
 Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên về Kendall $\tau_b$ với mutation score (MS), còn Test Set Diameter có xu hướng kém hơn.
