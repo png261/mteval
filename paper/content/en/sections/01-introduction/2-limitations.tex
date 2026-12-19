@@ -5,7 +5,7 @@
 % (i) does not say "small to medium programs": bash has 59,846 LOC (Cao) and BBMap ~100,000 LOC (Srinivasan).
 This question cannot yet be answered because MT has no \emph{shared benchmark and evaluation framework} for adequacy criteria: the existing artifacts provide neither the coverage of each side of a test pair nor a kill matrix (Section~\ref{sec:bg-benchmarks}), so each criterion has been evaluated on its own systems, MRs, ground truth and protocol, and the results cannot be compared with one another.
 The studies that compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs rather than test suites.
-The only study on widely used industrial systems (DBMSs, SMT solvers, compilers)~\cite{ba2026mc} compares MC only with line coverage and the mutation score (MS), the latter reported only for SQLite and DuckDB, and does not release per-pair data; meanwhile, MC has already been used to evaluate testing approaches~\cite{mang2026argus} before being independently re-assessed.
+The only study on widely used industrial systems (DBMSs, SMT solvers, compilers)~\cite{ba2026mc} compares MC only with line coverage and the mutation score (MS), the latter complete only for SQLite and DuckDB, and does not release per-pair data; meanwhile, MC has already been used to evaluate testing approaches~\cite{mang2026argus} before being independently re-assessed.
 Test suite size, a known confounding variable~\cite{inozemtseva2014coverage,chen2020revisiting}, has been controlled only partly; Table~\ref{tab:related} compares \mteval{} with prior work.
 
 \input{tables/table1-related}

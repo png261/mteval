@@ -305,7 +305,7 @@ def table_rq2(f: pd.DataFrame, lang: str) -> str:
     labels = {"pooling": ("Gộp tổ hợp MR", "Pooling MR comb."),
               "allocation": ("Tỷ lệ MR ngẫu nhiên", "Random MR shares"),
               "n_mrs": ("Số MR", "Number of MRs"),
-              "size_k": ("Kích thước $k$", "Size $k$")}
+              "size_k": ("Kích thước bộ test $k$ (25 $\\to$ 100)", "Test suite size $k$ (25 $\\to$ 100)")}
     g = f.set_index(["factor", "metric"])
     rows = []
     for fac in ("pooling", "allocation", "n_mrs", "size_k"):
@@ -321,14 +321,14 @@ def table_rq2(f: pd.DataFrame, lang: str) -> str:
     kmr = g.loc[("size_k", "A_kMR3_branch"), "mean"] if ("size_k", "A_kMR3_branch") in g.index else np.nan
     if vi:
         head = "Lựa chọn & " + " & ".join(head_cols)
-        cap = ("Mức thay đổi của $\\tau_b$ do các lựa chọn còn lại của giao thức (kích thước: Mục~\\ref{sec:rq2}): trung bình qua các hệ thống [CI 95\\% theo $t$]. "
+        cap = ("Mức thay đổi của $\\tau_b$ do các lựa chọn còn lại của giao thức (không cố định kích thước: Mục~\\ref{sec:rq2}): trung bình qua các hệ thống [CI 95\\% theo $t$]. "
                "Gộp tổ hợp MR: gộp so với tách, ở $m=1$; "
                "tỷ lệ MR ngẫu nhiên: Dirichlet so với rút đều, từ mọi MR; số MR: $m=M_s$ so với $m=1$, trong từng tổ hợp; "
                f"kích thước: $k=100$ so với $k=25$ (k-MR với $k=3$, chỉ tính ở $m=M_s$: {fmt(kmr).replace('.', '{,}')}). "
                "--: không tính được (phân tích tỷ lệ MR ngẫu nhiên không chấm TSDm và \\covbranch).")
     else:
         head = "Choice & " + " & ".join(head_cols)
-        cap = ("Change of $\\tau_b$ caused by the other protocol choices (size: Section~\\ref{sec:rq2}): mean over systems [95\\% $t$ CI]. "
+        cap = ("Change of $\\tau_b$ caused by the other protocol choices (not fixing size: Section~\\ref{sec:rq2}): mean over systems [95\\% $t$ CI]. "
                "Pooling: pooled vs.\\ separated, at $m=1$; "
                "random MR shares: Dirichlet vs.\\ uniform, drawn from all MRs; number of MRs: $m=M_s$ vs.\\ $m=1$, within each combination; "
                f"size: $k=100$ vs.\\ $k=25$ (k-MR with $k=3$, evaluated only at $m=M_s$: {fmt(kmr)}). "
