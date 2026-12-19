@@ -2,13 +2,19 @@
 % Tóm tắt (Abstract) — viết CUỐI CÙNG, sau khi có kết quả thực nghiệm sơ bộ (Mục V).
 % ---------------------------------------------------------------------
 \begin{abstract}
-% 18/12 (PAPER_TODO_v3): một phân tích chính, hệ thống là đơn vị, baseline \covbranch, năm cách đo đã công bố. Số liệu: tables/v3-numbers.tex (code/experiments/full_v1/paper_v3.py).
-Kiểm thử biến hình (MT) được dùng rộng rãi để kiểm thử các hệ thống không có oracle như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver, nên cần đo độ đủ của bộ test MT, tức bộ test phát hiện lỗi tốt đến đâu.
-Nhiều tiêu chí riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test, nên chưa biết tiêu chí nào thực sự tốt hơn độ phủ mã.
-Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ thuộc sáu thể loại và ba tầng quy mô, với 52.092 cặp test gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant, cùng một framework so sánh các tiêu chí với cùng đáp án và cùng kích thước bộ test.
-So với độ phủ nhánh, không cách đo nào trong năm cách đo đã công bố tốt hơn một cách đáng tin: cận trên khoảng tin cậy (CI) 95\% của lợi thế trung bình qua các hệ thống là \vHiBCMD{} với khoảng cách Manhattan theo độ phủ nhánh (BCMD) và \vHiKMR{} với k-MR, Test Set Diameter có xu hướng kém hơn (không qua Holm), còn Metamorphic Coverage (MC) chưa kết luận được (\vDMC{}, CI 95\% [\vLoMC; \vHiMC]; không tốt hơn khi dùng mutant tối thiểu) vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
-Giao thức đánh giá làm thay đổi kết quả: không cố định kích thước thì độ phủ nhánh đạt Kendall $\tau_b = 0{,}51$ với mutation score (MS), so với 0{,}13 khi đã loại kích thước, và gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (CI chứa 0), điều có thể góp phần giải thích vì sao các bài gốc báo kết quả mạnh hơn; tỷ lệ MR ngẫu nhiên chỉ làm $\tau_b$ của MC tăng dưới ngưỡng 0{,}1 (\vAllocMC{}).
-Lợi thế của MC có xu hướng giảm ở các hệ thống mà hai bên của cặp thường chạy giống hệt nhau, nhưng với 11 hệ thống xu hướng này chưa có ý nghĩa.
+Kiểm thử biến hình (MT) được dùng rộng rãi cho các hệ thống không có oracle, như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver.
+Để tin một bộ test MT, cần biết nó phát hiện lỗi tốt đến đâu.
+Nhiều tiêu chí đủ riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test.
+Vì vậy chưa rõ tiêu chí nào thực sự tốt hơn độ phủ mã thông thường.
+Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ với 52.092 cặp test gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant.
+Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
+Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
+Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên về Kendall $\tau_b$ với mutation score (MS), còn Test Set Diameter có xu hướng kém hơn.
+Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình \vDMC{} có CI chứa 0, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
+Cách đánh giá một tiêu chí quan trọng không kém việc chọn tiêu chí nào.
+Không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
+Gộp các bộ test của nhiều tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, dù chưa có ý nghĩa thống kê, điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
+MC có xu hướng giúp ít hơn ở những hệ thống mà hai bên của cặp thường chạy giống hệt nhau, nhưng với 11 hệ thống xu hướng này chưa có ý nghĩa.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

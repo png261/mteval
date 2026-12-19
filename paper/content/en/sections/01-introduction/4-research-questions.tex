@@ -1,13 +1,13 @@
 % 01-introduction / 4-research-questions. English version of ../vi; 18/12 (PAPER_TODO_v3).
-On this benchmark, we answer three research questions, each tied to a limitation above: RQ1 re-evaluates the published criteria, MC included, on the same ground truth and test suite size; RQ2 measures how much evaluation choices, such as pooling MR combinations or not controlling size, change the results; RQ3 asks when the intuition about differential measures holds.
+On this benchmark, we answer three research questions, each tied to a limitation above.
 \begin{itemize}
-  \item \RQ{1} (Effectiveness): With test suite size fixed, do five published adequacy measures (four MT-specific, plus test set diameter) rank MT test suites by mutation score better than branch coverage, and by how much at most?
-  \item \RQ{2} (Evaluation protocol): How much do evaluation choices (pooling MR combinations, random MR shares, not fixing test suite size) change the measured effectiveness of a criterion?
+  \item \RQ{1} (Effectiveness): With test suite size fixed, do five published adequacy measures rank MT test suites by mutation score better than branch coverage, and by how much at most?
+  \item \RQ{2} (Evaluation protocol): How much do evaluation choices, such as pooling MR combinations, random MR shares or not fixing test suite size, change the measured effectiveness of a criterion?
   \item \RQ{3} (When it helps, exploratory): On which systems does MC help, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
 \end{itemize}
-Each question has a decision rule (Section~\ref{sec:metrics}); the main findings are as follows.
+Section~\ref{sec:metrics} gives a decision rule for each question. The main findings are as follows.
 \begin{itemize}
-  \item \textit{RQ1.} None of five published measures is reliably better than branch coverage: the upper CI bounds are \vHiBCMD{} (BCMD) and \vHiKMR{} (k-MR), Test Set Diameter tends to be worse, and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]; not better with minimal mutants).
-  \item \textit{RQ2.} Considerably for size (branch coverage: 0.51 instead of 0.13 after partial Kendall on size, change [+0.32; +0.44]) and, on the point estimate, for pooling MR combinations (MC \vPoolMC{}, CI containing 0); random MR shares raise it only below the threshold (\vAllocMC).
-  \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB but is worse on tot\_info, where 96\% of pairs execute identically; its advantage tends to shrink as this share grows, a trend that is not significant with 11 systems, so it remains a hypothesis.
+  \item \textit{RQ1.} No. None of the five measures beats branch coverage reliably. BCMD and k-MR gain at most \vHiBCMD{} and \vHiKMR{}, Test Set Diameter tends to be worse, and MC is inconclusive: its mean gain of \vDMC{} has a CI that contains 0.
+  \item \textit{RQ2.} A lot. Not fixing size has the largest effect: the correlation of branch coverage rises from 0.13 to 0.51. Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, but not on every system.
+  \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB and is worse on tot\_info, where 96\% of pairs execute identically. Its advantage tends to shrink as this share grows, but with 11 systems this remains a hypothesis.
 \end{itemize}
