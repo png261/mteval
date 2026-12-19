@@ -32,13 +32,18 @@ STYLE = {  # 19/12 (paper v3): baselines and the tested original measures only
 }
 
 
+TITLES = {"totinfo": "tot_info", "print_tokens": "print_tokens", "print_tokens2": "print_tokens2"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", choices=["combo", "main"], default="combo")
+    ap.add_argument("--lang", choices=["en", "vi"], default="en", help="vi: decimal comma on the axes")
     a = ap.parse_args()
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker  # noqa: F401
 
     meta = C.OUT_DIR / getattr(C, "META_NAME", "meta")
     f = pd.read_csv(meta / f"fig2_combo_summary_{a.source}.csv")
@@ -60,7 +65,9 @@ def main():
             ax.plot(h["m"], h["median"], color=col, ls=ls, marker="o", ms=2, lw=0.9, label=label)
             ax.fill_between(h["m"], h["q1"], h["q3"], color=col, alpha=0.12, lw=0)
         ax.axhline(0, color="grey", lw=0.5)
-        ax.set_title(s, fontsize=8, pad=2)
+        ax.set_title(TITLES.get(s, s), fontsize=8, pad=2)
+        if a.lang == "vi":
+            ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
         ax.set_xticks(sorted(g["m"].unique()))
         ax.tick_params(labelsize=6, pad=1)
     free = list(axes.flat)[len(subjects):]
@@ -81,7 +88,7 @@ def main():
         fig.tight_layout(h_pad=0.6, w_pad=0.4)
         free[0].legend(handles, order, loc="center", fontsize=6, frameon=False, ncol=1)
     for ext in ("pdf", "png"):
-        fig.savefig(meta / f"fig3_rq2_trend_{a.source}.{ext}", dpi=200)
+        fig.savefig(meta / f"fig3_rq2_trend_{a.source}{'_vi' if a.lang == 'vi' else ''}.{ext}", dpi=200)
     plt.close(fig)
     print(f"[plot] wrote {meta}/fig3_rq2_trend_{a.source}.pdf/.png ({len(subjects)} subjects)", flush=True)
 

@@ -17,7 +17,8 @@ trong đó $\mathrm{kill}^{s}$ là kill matrix đã bỏ các ô có crash; tron
 \textbf{Meta-metric.}
 Với mỗi cấu hình (gói, $m$, $k$), mỗi bộ test cho một điểm của cách đo $X$ và một giá trị MS.
 Chất lượng của $X$ là Kendall $\tau_b$ giữa hai dãy này; $\tau_b$ hiệu chỉnh cho giá trị hoà, vốn nhiều vì MS chỉ nhận ít giá trị khác nhau.
-$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.Để so với độ phủ truyền thống, chúng tôi dùng
+$\tau_b = 0$ nghĩa là thứ hạng theo $X$ không liên quan tới thứ hạng theo MS, $\tau_b = 1$ là trùng hoàn toàn; khi không có giá trị hoà, $\tau_b = 0{,}15$ nghĩa là trong hai bộ test chọn ngẫu nhiên, bộ có điểm $X$ cao hơn cũng có MS cao hơn với xác suất khoảng 58\%.
+Để so với độ phủ truyền thống, chúng tôi dùng
 \[
 \Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
 \]
@@ -36,19 +37,19 @@ $p$-value được hiệu chỉnh Holm~\cite{holm1979simple} trên các cách đ
 Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta} và chỉ để mô tả.
 
 \textbf{Cài đặt và chi phí.}
-Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
+Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo theo độ phủ và vi sai thường cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách (BCMD và các khoảng cách khác) tính trước ma trận khoảng cách cho cả gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
 Mỗi cách đo có unit test và được đối chiếu với bài gốc, hoặc với mã gốc khi có (MC với hàm \texttt{diff\_cov()} trong artifact của Ba và cộng sự, TSDm chuyển từng dòng từ mã của Feldt và cộng sự); nguồn và mức độ trung thành của từng cách đo được ghi trong registry của framework. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
 
 \textbf{Quy tắc kết luận.}
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
   \item RQ1: mỗi cách đo xác định trên ít nhất ba hệ thống nhận một nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}; cách đo xác định trên ít hệ thống hơn là \emph{không kiểm định được}. Số hệ thống \emph{dương} đếm $\Delta\tau > 0$ trước khi làm tròn. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
-  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi nó làm $\tau_b$ thay đổi trung bình hơn 0{,}1 qua các hệ thống; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng.
+  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi mức thay đổi trung bình của $\tau_b$ qua các hệ thống (ước lượng điểm) vượt 0{,}1, kèm báo cáo CI; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng. Các CI này không hiệu chỉnh cho nhiều phép so sánh.
   \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt được coi là dự báo được lợi thế của MC nếu CI 95\% của hệ số hồi quy không chứa 0.
 \end{itemize}
 Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau; vì vậy nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.
-Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước hoàn toàn: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới.
+Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới.
 \textbf{Giao thức đề xuất.}
 Từ các lựa chọn trên và kết quả của RQ2 (Mục~\ref{sec:rq2}), chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
 \begin{enumerate}

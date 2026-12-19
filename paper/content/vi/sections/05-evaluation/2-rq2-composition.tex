@@ -4,11 +4,11 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Hai lựa chọn làm thay đổi kết quả nhiều nhất. Không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$; gộp các tổ hợp MR khi tính tương quan làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (vượt ngưỡng 0{,}1, dương ở \vPoolMCpos/\vPoolMCn{} hệ thống), nhưng mức tăng rất khác nhau giữa các hệ thống. Lấy ngẫu nhiên tỷ lệ của từng MR (Dirichlet) thay vì rút đều các cặp làm $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] trong khi độ phủ dòng gần như không đổi: dưới ngưỡng nhưng thiên về MC. Số MR trong một tổ hợp và kích thước $k$ thay đổi $\tau_b$ ít.}
+\rqanswer{2}{Không cố định kích thước làm sai lệch kết quả nhiều nhất (riêng kích thước đã cho $\tau_b = 0{,}67$). Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (dương ở \vPoolMCpos/\vPoolMCn{} hệ thống, CI chứa 0); tỷ lệ MR theo Dirichlet làm nó tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng nhưng chỉ có ở MC. Số MR và $k$ thay đổi $\tau_b$ ít.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
-Khi kích thước thay đổi, $\tau_b$ của \covline{} giảm từ 0{,}43 xuống 0{,}11 sau khi kiểm soát kích thước bằng partial Kendall: đây là sai lệch lớn nhất (Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống).
+Khi gộp các bộ test có $k = 25$, 50 và 100 ($m = M_s$, một seed, trung bình qua các hệ thống), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13 (\covline: 0{,}43 xuống 0{,}11) sau khi kiểm soát kích thước bằng partial Kendall: mức thay đổi vượt xa 0{,}1, sai lệch lớn nhất (không có CI vì chỉ một seed). Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
 
 \textit{Gộp các tổ hợp MR.}
 Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr.
@@ -16,11 +16,11 @@ Mức tăng vượt ngưỡng 0{,}1 nhưng CI chứa 0 vì nó tập trung ở m
 Hiện tượng này có thể góp phần giải thích vì sao các bài gốc, vốn so sánh giữa các MR, báo tương quan cao hơn ở đây (Bảng~\ref{tab:criteria}); chúng tôi chưa kiểm chứng điều này trên dữ liệu của các bài đó.
 
 \textit{Phân bổ cặp cho các MR.}
-Một phân tích phụ do nhóm cài đặt riêng rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet, hoặc rút đều từ mọi cặp hợp lệ.
+Một phân tích phụ với cài đặt riêng rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet, hoặc rút đều từ mọi cặp hợp lệ.
 Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống), còn \covline{} gần như không đổi (\vAllocCli).
 Mức tăng dưới ngưỡng 0{,}1, nhưng vì nó chỉ có ở MC, lợi thế của MC so với độ phủ sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
 
 \textit{Số MR và kích thước $k$.}
 Khi tính trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}).
-Tăng $k$ từ 25 lên 100 cũng thay đổi ít, trừ độ phủ dòng, vốn bão hoà khi bộ test lớn (\vSizeCli{} [\vSizeClilo; \vSizeClihi]); vì vậy lợi thế của một cách đo so với độ phủ dòng phụ thuộc vào $k$ được chọn.
+Tăng $k$ từ 25 lên 100 cũng thay đổi ít, trừ k-MR ($-0{,}09$) và độ phủ dòng, vốn bão hoà khi bộ test lớn (\vSizeCli{} [\vSizeClilo; \vSizeClihi]); vì vậy lợi thế của một cách đo so với độ phủ dòng phụ thuộc vào $k$ được chọn.
 \input{figures/fig3-rq2-trend}

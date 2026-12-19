@@ -6,7 +6,7 @@
 % Tái tạo: python meta_eval.py → results/meta/table4_rq1.csv. Thứ tự cột theo thể loại rồi quy mô: Nhóm 1 chốt theo Bảng III.
 \begin{table*}[t]
   \centering
-  \caption{Kendall $\tau_b$ giữa từng cách đo và mutation score (MS) trên từng hệ thống, bộ test gồm tất cả MR ($m=M_s$), 300 bộ test mỗi gói (3 seed). $^{\star}$: cách đo được kiểm định ở Bảng~\ref{tab:rq1-primary}; các hàng khác là biến thể (dòng, nhánh, \ldots) và chỉ để kiểm tra độ bền. Gộp: random effects (DerSimonian--Laird) kèm CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi trên mọi bộ test, hoặc gói không có định danh input nguồn nên không tính được k-MR với $k \ge 2$). k-MR tính trên độ phủ nhánh. TD theo Giramata và cộng sự là tổng TD$_{lex}$ và TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ là biến thể dùng khoảng cách Levenshtein. Nhóm ``ngoài các cách đo đã công bố'': không thuộc năm cách đo được kiểm định nên không được kiểm định. $\Delta\tau$ ở các bảng khác được tính trước khi làm tròn. $\ddagger$: trung bình nhân độ phủ dòng của từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
+  \caption{Kendall $\tau_b$ giữa từng cách đo và mutation score (MS) trên từng hệ thống, bộ test gồm tất cả MR ($m=M_s$), 300 bộ test mỗi gói (3 seed). $^{\star}$: cách đo được kiểm định ở Bảng~\ref{tab:rq1-primary}; các hàng khác là biến thể (dòng, nhánh, \ldots) và chỉ để kiểm tra độ bền. Gộp: random effects (DerSimonian--Laird) kèm CI 95\%, chỉ để mô tả. In đậm: cao nhất mỗi cột. --: không xác định (điểm không đổi trên mọi bộ test, hoặc gói không có định danh input nguồn nên không tính được k-MR với $k \ge 2$). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR tính trên độ phủ nhánh. TD theo Giramata và cộng sự là tổng TD$_{lex}$ và TD$_{tfidf}$ ($\tau_b = 0{,}09$ trên replace); TD$_{lev}$ là biến thể dùng khoảng cách Levenshtein. Nhóm ``ngoài các cách đo đã công bố'': không thuộc năm cách đo được kiểm định nên không được kiểm định. $\Delta\tau$ ở các bảng khác được tính trước khi làm tròn. $\ddagger$: trung bình nhân độ phủ dòng của từng MR, định nghĩa của nhóm phỏng theo \cite{liu2024mtcoverage}, chưa đối chiếu với bài gốc.}
   \label{tab:rq1}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -18,34 +18,34 @@
   Cách đo & SQLite & DuckDB & Z3 & grep & replace & pr\_tok & pr\_tok2 & sched & sched2 & tot\_info & tcas & Gộp [CI 95\%] & Gộp \\
   \midrule
   \multicolumn{14}{l}{\textit{Baseline}} \\
-  Random & 0.02 & -0.05 & -0.08 & -0.08 & 0.02 & 0.00 & 0.06 & -0.03 & -0.02 & -0.03 & 0.03 & -0.02 [-0.05; 0.02] & 0.00 \\  % C_random
-  \covline & 0.12 & 0.18 & 0.11 & 0.05 & -0.02 & 0.11 & 0.09 & 0.02 & -0.06 & 0.13 & -- & 0.07 [0.03; 0.12] & 0.13 \\  % C_line
-  \covbranch & 0.12 & 0.18 & 0.12 & 0.06 & -0.02 & 0.15 & 0.13 & 0.10 & 0.02 & 0.18 & 0.05 & 0.10 [0.06; 0.14] & 0.15 \\  % C_branch
+  Random & 0{,}02 & -0{,}05 & -0{,}08 & -0{,}08 & 0{,}02 & 0{,}00 & 0{,}06 & -0{,}03 & -0{,}02 & -0{,}03 & 0{,}03 & -0{,}02 [-0{,}05; 0{,}02] & 0{,}00 \\  % C_random
+  \covline & 0{,}12 & 0{,}18 & 0{,}11 & 0{,}05 & -0{,}02 & 0{,}11 & 0{,}09 & 0{,}02 & -0{,}06 & 0{,}13 & -- & 0{,}07 [0{,}03; 0{,}12] & 0{,}13 \\  % C_line
+  \covbranch & 0{,}12 & 0{,}18 & 0{,}12 & 0{,}06 & -0{,}02 & 0{,}15 & 0{,}13 & 0{,}10 & 0{,}02 & 0{,}18 & 0{,}05 & 0{,}10 [0{,}06; 0{,}14] & 0{,}15 \\  % C_branch
   \midrule
   \multicolumn{14}{l}{\textit{2. Độ phủ vi sai}} \\
-  MC$_{line}^{\star}$ & 0.12 & 0.39 & 0.14 & 0.27 & 0.43 & 0.10 & 0.06 & 0.08 & 0.03 & -0.10 & 0.08 & 0.15 [0.05; 0.24] & 0.12 \\  % MC_line
-  MC$_{branch}$ & 0.12 & 0.37 & 0.16 & \textbf{0.30} & 0.40 & 0.12 & 0.05 & 0.04 & 0.01 & -0.10 & \textbf{0.17} & 0.15 [0.06; 0.24] & 0.13 \\  % MC_branch
-  MC$_{func}$ & 0.09 & \textbf{0.39} & 0.11 & -0.01 & 0.34 & -- & 0.10 & 0.05 & 0.00 & -0.12 & 0.08 & 0.11 [0.01; 0.20] & 0.07 \\  % MC_func
-  BCMD$^{\star}$ & 0.15 & 0.15 & \textbf{0.28} & -0.09 & 0.02 & -0.03 & 0.06 & 0.09 & 0.09 & -0.13 & 0.04 & 0.06 [-0.01; 0.13] & 0.08 \\  % BCMD
-  SCMD & 0.15 & 0.15 & 0.26 & -0.09 & -0.01 & -0.03 & 0.05 & \textbf{0.10} & 0.07 & -0.12 & 0.02 & 0.05 [-0.02; 0.12] & 0.08 \\  % SCMD
+  MC$_{line}^{\star}$ & 0{,}12 & 0{,}39 & 0{,}14 & 0{,}27 & 0{,}43 & 0{,}10 & 0{,}06 & 0{,}08 & 0{,}03 & -0{,}10 & 0{,}08 & 0{,}15 [0{,}05; 0{,}24] & 0{,}12 \\  % MC_line
+  MC$_{branch}$ & 0{,}12 & 0{,}37 & 0{,}16 & \textbf{0{,}30} & 0{,}40 & 0{,}12 & 0{,}05 & 0{,}04 & 0{,}01 & -0{,}10 & \textbf{0{,}17} & 0{,}15 [0{,}06; 0{,}24] & 0{,}13 \\  % MC_branch
+  MC$_{func}$ & 0{,}09 & \textbf{0{,}39} & 0{,}11 & -0{,}01 & 0{,}34 & -- & 0{,}10 & 0{,}05 & 0{,}00 & -0{,}12 & 0{,}08 & 0{,}11 [0{,}01; 0{,}20] & 0{,}07 \\  % MC_func
+  BCMD$^{\star}$ & 0{,}15 & 0{,}15 & \textbf{0{,}28} & -0{,}09 & 0{,}02 & -0{,}03 & 0{,}06 & 0{,}09 & 0{,}09 & -0{,}13 & 0{,}04 & 0{,}06 [-0{,}01; 0{,}13] & 0{,}08 \\  % BCMD
+  SCMD & 0{,}15 & 0{,}15 & 0{,}26 & -0{,}09 & -0{,}01 & -0{,}03 & 0{,}05 & \textbf{0{,}10} & 0{,}07 & -0{,}12 & 0{,}02 & 0{,}05 [-0{,}02; 0{,}12] & 0{,}08 \\  % SCMD
   \midrule
   \multicolumn{14}{l}{\textit{3. Tần suất thực thi}} \\
-  mc\_hit & 0.09 & 0.28 & 0.12 & 0.26 & \textbf{0.47} & 0.12 & 0.04 & 0.10 & 0.04 & 0.13 & 0.08 & \textbf{0.16} [0.08; 0.24] & 0.16 \\  % C_hit_diff
-  BFHD & 0.15 & 0.04 & 0.21 & -0.05 & 0.13 & 0.10 & 0.02 & 0.04 & 0.17 & 0.09 & 0.04 & 0.09 [0.04; 0.13] & 0.12 \\  % BFHD
-  SFHD & 0.15 & 0.05 & 0.24 & -0.06 & 0.12 & 0.09 & 0.02 & 0.05 & \textbf{0.17} & 0.01 & 0.02 & 0.08 [0.03; 0.13] & 0.12 \\  % SFHD
+  mc\_hit & 0{,}09 & 0{,}28 & 0{,}12 & 0{,}26 & \textbf{0{,}47} & 0{,}12 & 0{,}04 & 0{,}10 & 0{,}04 & 0{,}13 & 0{,}08 & \textbf{0{,}16} [0{,}08; 0{,}24] & 0{,}16 \\  % C_hit_diff
+  BFHD & 0{,}15 & 0{,}04 & 0{,}21 & -0{,}05 & 0{,}13 & 0{,}10 & 0{,}02 & 0{,}04 & 0{,}17 & 0{,}09 & 0{,}04 & 0{,}09 [0{,}04; 0{,}13] & 0{,}12 \\  % BFHD
+  SFHD & 0{,}15 & 0{,}05 & 0{,}24 & -0{,}06 & 0{,}12 & 0{,}09 & 0{,}02 & 0{,}05 & \textbf{0{,}17} & 0{,}01 & 0{,}02 & 0{,}08 [0{,}03; 0{,}13] & 0{,}12 \\  % SFHD
   \midrule
   \multicolumn{14}{l}{\textit{4. Gắn với MR}} \\
-  k-MR$_{k=1}$ & -0.02 & 0.10 & 0.07 & 0.04 & -0.02 & 0.26 & 0.13 & 0.09 & 0.02 & 0.18 & 0.05 & 0.08 [0.03; 0.13] & 0.14 \\  % A_kMR1_branch
-  k-MR$_{k=3}^{\star}$ & -- & -- & -- & 0.02 & -0.04 & 0.06 & -0.07 & 0.04 & 0.08 & 0.13 & -0.03 & 0.02 [-0.02; 0.07] & 0.12 \\  % A_kMR3_branch (8 gói có source id; 18/12 thay hàng k=2, gần như trùng: k=2 0.02 [-0.02; 0.07])
+  k-MR$_{k=1}$ & -0{,}02 & 0{,}10 & 0{,}07 & 0{,}04 & -0{,}02 & 0{,}26 & 0{,}13 & 0{,}09 & 0{,}02 & 0{,}18 & 0{,}05 & 0{,}08 [0{,}03; 0{,}13] & 0{,}14 \\  % A_kMR1_branch
+  k-MR$_{k=3}^{\star}$ & -- & -- & -- & 0{,}02 & -0{,}04 & 0{,}06 & -0{,}07 & 0{,}04 & 0{,}08 & 0{,}13 & -0{,}03 & 0{,}02 [-0{,}02; 0{,}07] & 0{,}12 \\  % A_kMR3_branch (8 gói có source id; 18/12 thay hàng k=2, gần như trùng: k=2 0.02 [-0.02; 0.07])
   \midrule
   \multicolumn{14}{l}{\textit{5. Đa dạng input}} \\
-  TD$_{lev}$ & -- & -- & -- & -- & 0.09 & -0.10 & -0.02 & 0.00 & 0.06 & -0.18 & -- & -0.02 [-0.11; 0.06] & -0.05 \\  % TD_levenshtein
-  TD$_{lex}$ & -- & -- & -- & -- & 0.09 & -- & -- & -- & -- & -- & -- & 0.09 (1 gói) & -0.03 \\  % TD_lexical
-  TD$_{tfidf}$ & -- & -- & -- & -- & 0.04 & -- & -- & -- & -- & -- & -- & 0.04 (1 gói) & -0.03 \\  % TD_tfidf
-  TSDm$^{\star}$ & -- & -- & -- & -- & -0.02 & 0.00 & 0.04 & 0.00 & 0.02 & 0.05 & -- & 0.01 [-0.03; 0.06] & 0.02 \\  % TSDm
+  TD$_{lev}$ & -- & -- & -- & -- & 0{,}09 & -0{,}10 & -0{,}02 & 0{,}00 & 0{,}06 & -0{,}18 & -- & -0{,}02 [-0{,}11; 0{,}06] & -0{,}05 \\  % TD_levenshtein
+  TD$_{lex}$ & -- & -- & -- & -- & 0{,}09 & -- & -- & -- & -- & -- & -- & 0{,}09 (1 gói) & -0{,}03 \\  % TD_lexical
+  TD$_{tfidf}$ & -- & -- & -- & -- & 0{,}04 & -- & -- & -- & -- & -- & -- & 0{,}04 (1 gói) & -0{,}03 \\  % TD_tfidf
+  TSDm$^{\star}$ & -- & -- & -- & -- & -0{,}02 & 0{,}00 & 0{,}04 & 0{,}00 & 0{,}02 & 0{,}05 & -- & 0{,}01 [-0{,}03; 0{,}06] & 0{,}02 \\  % TSDm
   \midrule
   \multicolumn{14}{l}{\textit{Ngoài các cách đo đã công bố}} \\
-  MTcoverage$^{\ddagger}$ & \textbf{0.24} & 0.22 & 0.18 & 0.11 & 0.00 & \textbf{0.26} & \textbf{0.23} & -0.01 & 0.02 & \textbf{0.18} & 0.02 & 0.13 [0.07; 0.19] & \textbf{0.19} \\  % MTcov_suite
+  MTcoverage$^{\ddagger}$ & \textbf{0{,}24} & 0{,}22 & 0{,}18 & 0{,}11 & 0{,}00 & \textbf{0{,}26} & \textbf{0{,}23} & -0{,}01 & 0{,}02 & \textbf{0{,}18} & 0{,}02 & 0{,}13 [0{,}07; 0{,}19] & \textbf{0{,}19} \\  % MTcov_suite
   \bottomrule
   \end{tabular}}
 \end{table*}

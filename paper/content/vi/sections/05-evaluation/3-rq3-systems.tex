@@ -8,11 +8,11 @@
 \input{tables/table6-rq3-identical}
 Trực giác ở Mục~\ref{sec:intro} cho một dự đoán cụ thể: nếu MR chủ yếu lộ lỗi ở phần mã mà hai lần chạy khác nhau, thì MC chỉ hơn độ phủ khi hai bên của cặp thực sự chạy khác nhau.
 Tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng đo được từ trace, không cần mutant, nên nếu nó dự báo được lợi thế của MC thì người dùng có thể kiểm tra trước trên hệ thống của mình.
-Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu kiểm.
+Chúng tôi đặt ra phép kiểm này sau khi thấy kết quả của RQ1, nên đây là phân tích hậu nghiệm (post hoc).
 
 Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
 Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
-Hồi quy $\Delta\tau$ theo tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
+Hồi quy bình phương tối thiểu của 11 giá trị $\Delta\tau$ theo hệ thống trên tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
 Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC gần như không khác \covbranch{} (+0{,}00 và +0{,}01).
 Thể loại hệ thống cũng không đủ để dự báo: hai DBMS cho kết quả trái ngược (SQLite +0{,}00, DuckDB +0{,}21).
 

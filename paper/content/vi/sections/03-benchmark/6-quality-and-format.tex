@@ -28,7 +28,7 @@
 \subsection{Kiểm tra và đóng gói (Bước 6)}
 \label{sec:quality}
 Tiểu mục này cho biết vì sao dữ liệu đáng tin: mọi gói được kiểm tra tự động và được kiểm chứng theo bốn tiêu chí.
-Mỗi gói được kiểm tra tự động: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
+Các kiểm tra tự động gồm: mọi file khớp \texttt{MANIFEST.sha256}, mọi ô kill nằm trên cặp hợp lệ, và ở các gói SIR, chương trình gốc không bị kill; cả 11 gói đều đạt.
 Bước kiểm tra cũng báo các \emph{cảnh báo}, tức đặc điểm của dữ liệu làm lệch kết quả nếu bị bỏ qua: kill chỉ nhờ ô crash ở DBMS, tỷ lệ mutant được chạy tới thấp, và cặp có hai bên giống nhau về độ phủ ở tcas.
 Kiểm tra này chỉ xác nhận tính nhất quán, không chứng nhận dữ liệu được sinh đúng.
 Các ô kill của SQLite, vốn được chạy bằng fork-server để tiết kiệm thời gian, được chạy lại bằng Mull thường; 18.180 ô (5\%) không tái hiện được bị loại.

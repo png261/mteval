@@ -11,7 +11,7 @@ We defined this test after seeing the RQ1 results, so it is a post hoc analysis.
 
 Table~\ref{tab:rq3-identical} orders the systems by this share.
 On the \vRlown{} systems with fewer than 50\% identical pairs, the mean advantage of MC is \vRlowmean{} (positive on \vRlowpos/\vRlown); on the other \vRhighn{} systems it is \vRhighmean{} (positive on \vRhighpos/\vRhighn).
-A regression of $\Delta\tau$ on this share gives a coefficient of \vRslopeX{} per 10 percentage points (95\% CI [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): the expected direction, but the CI contains 0.
+An ordinary least-squares regression of the 11 per-system $\Delta\tau$ on this share gives a coefficient of \vRslopeX{} per 10 percentage points (95\% CI [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): the expected direction, but the CI contains 0.
 A low share alone does not guarantee an advantage: SQLite and Z3 have 0\% identical pairs, yet MC barely differs from \covbranch{} there (+0.00 and +0.01).
 Nor does the category suffice: the two DBMSs disagree (SQLite +0.00, DuckDB +0.21).
 

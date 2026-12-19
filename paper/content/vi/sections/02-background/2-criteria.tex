@@ -21,7 +21,8 @@ Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nh
         Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần của bài gốc (TF-IDF và độ đa dạng từ vựng); các thành phần còn lại cần mô hình ngôn ngữ.
 \end{itemize}
 Nhóm 2 và nhóm 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên phần sau gọi chung chúng là \emph{các cách đo vi sai}.
-Mỗi bài gốc có một cách đo được kiểm định (MC$_{line}$, BCMD, k-MR, TD, TSDm), chọn theo mặc định hoặc khuyến nghị của chính bài đó; các biến thể khác (đơn vị dòng, nhánh, hàm; các khoảng cách khác của Cao, gồm khoảng cách Manhattan và Hamming theo tần suất SFHD, BFHD; mc\_hit; TD$_{lev}$) chỉ dùng để kiểm tra độ bền.
+Mỗi bài gốc có một cách đo được kiểm định (MC$_{line}$, BCMD, k-MR, TD, TSDm), chọn theo mặc định hoặc khuyến nghị của chính bài đó; các biến thể khác (đơn vị dòng, nhánh, hàm; các khoảng cách khác của Cao, gồm khoảng cách Hamming theo tần suất trên câu lệnh và nhánh SFHD, BFHD; mc\_hit; TD$_{lev}$) chỉ dùng để kiểm tra độ bền.
+MTcoverage của Liu và cộng sự~\cite{liu2024mtcoverage} không nằm trong các cách đo được kiểm định vì cài đặt của chúng tôi chưa được đối chiếu với định nghĩa gốc; nó chỉ được báo cáo như một hàng thêm ở Bảng~\ref{tab:rq1}.
 Cao và Giramata đánh giá cách đo của họ theo từng MR hoặc từng cặp; việc gộp lên mức bộ test là của chúng tôi.
 Các kết luận của bài gốc ở Bảng~\ref{tab:criteria} được rút ra trên hệ thống, đáp án và giao thức khác nhau, phần lớn theo từng MR và không cố định kích thước bộ test, nên không so sánh trực tiếp với nhau được.
 \input{tables/table3-criteria}

@@ -12,9 +12,6 @@
 Steps 4--5 provide requirement (c), the kill matrix that serves as ground truth; this subsection describes which mutants are used and when a mutant counts as killed.
 Mutants are generated with Mull~\cite{denisov2018mull} for the full population of every system.
 The three large systems use Mull's default operator set (\texttt{cxx\_default}) as in Ba et al.~\cite{ba2026mc}; 68 mutants of SQLite and DuckDB are excluded because they hang the program, run out of memory or run for more than 6 hours. SIR and grep use the full operator set (\texttt{cxx\_all}), so comparisons across size tiers must take the two different operator sets into account.
-For a fixed operator set, Mull enumerates all first-order mutants, so the mutant population is finite and well defined.
-A mutant that no pair reaches cannot be killed, so only the reached mutants need to be actually run, and the rest are recorded as not killed.
-
 Each valid pair is run on each mutant; a (mutant, pair) cell is a \emph{kill} when the MR is violated, while crashes and timeouts are recorded separately.
 The default ground truth does not count cells with a crash or a timeout: when one side crashes or runs out of time, the two results differ even though the MR was never really checked; for crashes alone, 23\% (SQLite) and 35\% (DuckDB) of the killed mutants are killed only through these cells.
 The number of killed mutants therefore drops from 960 to 732 (SQLite) and from 940 to 613 (DuckDB). In Z3, the ground truth also does not count the SAE pairs, which are used only for the coverage and MC analyses as in Ba et al.~\cite{ba2026mc}: 29 of the 125 killed mutants of Z3 are killed only on SAE pairs, so Z3 has 96 left.

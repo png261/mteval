@@ -9,6 +9,6 @@ Each question has a decision rule, given in Section~\ref{sec:metrics}.
 The main findings are as follows.
 \begin{itemize}
   \item \textit{RQ1.} None of five published measures is reliably better than branch coverage. BCMD and k-MR are better by at most \vHiBCMD{} and \vHiKMR{} (upper bound of the 95\% CI of $\Delta\tau$), Test Set Diameter tends to be worse (not significant after Holm), and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]).
-  \item \textit{RQ2.} Considerably: without fixing size, size alone reaches $\tau_b = 0.67$; pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, with large differences between systems; drawing the share of each MR at random (Dirichlet) rather than drawing pairs uniformly raises the $\tau_b$ of MC by \vAllocMC{} while line coverage barely changes.
+  \item \textit{RQ2.} Considerably: size alone reaches $\tau_b = 0.67$; pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average (CI containing 0); random MR shares favor MC (\vAllocMC).
   \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB but is worse than branch coverage on tot\_info, where 96\% of pairs execute identically on both sides. The advantage tends to shrink as this share grows, but with 11 systems the trend is not significant; it is a hypothesis to test.
 \end{itemize}
