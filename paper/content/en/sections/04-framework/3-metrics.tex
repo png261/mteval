@@ -35,7 +35,7 @@ where $Y = \mathrm{MS}$ and $Z$ is the test suite size.
 \textbf{Inference.}
 The unit of analysis is the system.
 For each measure, we average $\Delta\tau$ over the systems where it is defined (Table~\ref{tab:rq1-primary}).
-We report a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom, and the $p$-value of the $t$ test.
+We report a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom, where $n$ is the number of systems on which the measure is defined, and the $p$-value of the $t$ test.
 This suits our data, because differences between systems are much larger than the error within a system.
 For the differential measures, $I^2$, the share of the variance due to differences between systems, is 75--88\%.
 More test suites per system therefore barely narrow the CI; only more systems do.
@@ -55,7 +55,7 @@ Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$. It is \emph{better} or \emph{worse} if significant after Holm, and \emph{equivalent} if the whole CI lies within $\pm 0.05$. Otherwise it is \emph{not better} if the upper CI bound is below $0.10$, and \emph{inconclusive} if not. A measure defined on fewer systems is \emph{not testable}. The upper CI bound is reported as the largest benefit the data still allow. A system counts as \emph{positive} if $\Delta\tau > 0$ before rounding.
   \item RQ2: a protocol choice changes the results considerably if the point estimate of the mean change of $\tau_b$ over the systems exceeds 0.1 in absolute value; its CI is reported too. A smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiple comparisons.
-  \item RQ3: the share of pairs whose two sides execute identically, that is, run the same set of lines, predicts the advantage of MC if the 95\% CI of the slope excludes 0. The slope comes from a least-squares regression of the per-system $\Delta\tau$ of MC on this share.
+  \item RQ3: the share of pairs whose two sides execute identically, that is, run the same set of lines, predicts the advantage of MC if the 95\% CI of the slope excludes 0. The slope comes from a least-squares regression of the per-system $\Delta\tau$ of MC on this share. Descriptively, MC \emph{helps} on a system when its $\Delta\tau$ is at least +0.10 and is \emph{worse} when it is at most $-0.10$.
 \end{itemize}
 A non-significant result is not evidence of equivalence, so \emph{equivalent} requires the whole CI to lie within the margin.
 % Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.

@@ -10,10 +10,10 @@ Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ vớ
 Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
 Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
 Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên về Kendall $\tau_b$ với mutation score (MS), còn Test Set Diameter có xu hướng kém hơn.
-Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình \vDMC{} có CI chứa 0, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
+Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình là \vDMC{} và chưa loại được mức lợi tới \vHiMC{}, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
 Cách đánh giá một tiêu chí quan trọng không kém việc chọn tiêu chí nào.
 Không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
-Gộp các bộ test của nhiều tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, dù chưa có ý nghĩa thống kê, điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
+Gộp các tổ hợp MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{}, dù chưa có ý nghĩa thống kê, điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
 MC có xu hướng giúp ít hơn ở những hệ thống mà hai bên của cặp thường chạy giống hệt nhau, nhưng với 11 hệ thống xu hướng này chưa có ý nghĩa.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.

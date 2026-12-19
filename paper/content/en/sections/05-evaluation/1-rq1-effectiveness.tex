@@ -19,7 +19,7 @@ The CI is wide because the results differ greatly across systems (Table~\ref{tab
 MC beats \covbranch{} by far on replace (+0.45), DuckDB and grep (+0.21).
 It lies between $-0.08$ and +0.03 on seven other systems and is much worse on tot\_info ($-0.28$).
 On the two DBMSs that Ba et al.\ used, MC beats \covbranch{} on DuckDB, 0.39 versus 0.18, but ties on SQLite at 0.12.
-Against the weaker baseline \covline, MC has a larger mean advantage, \vDMCLine{} [\vLoMCLine; \vHiMCLine], but still inconclusive.
+Against the weaker baseline \covline, MC has a larger mean advantage over the 10 systems where \covline{} varies (it is constant on tcas), \vDMCLine{} [\vLoMCLine; \vHiMCLine], but is still inconclusive.
 
 Most verdicts hold with the other ground truths in the repository (see Data Availability).
 BCMD and k-MR keep upper CI bounds below 0.10, at most +0.05, and TSDm keeps a CI below 0.

@@ -10,10 +10,10 @@ We present \mteval{}, a benchmark of 11 C/C++ systems with 52,092 test pairs lab
 Its framework compares criteria against the same ground truth at the same test suite size.
 None of five published measures is reliably better than branch coverage.
 For two of them, the 95\% confidence interval (CI) excludes a gain of 0.10 or more in Kendall $\tau_b$ with the mutation score (MS), and Test Set Diameter tends to be worse.
-Metamorphic Coverage (MC) is inconclusive: its mean gain of \vDMC{} has a CI that contains 0, because it helps a lot on three systems but not on the others.
+Metamorphic Coverage (MC) is inconclusive: its mean gain is \vDMC{}, and a gain of up to \vHiMC{} cannot be ruled out, because it helps a lot on three systems but not on the others.
 How a criterion is evaluated matters as much as which criterion is used.
 Without fixing size, branch coverage reaches $\tau_b = 0.51$, but only 0.13 once size is partialled out.
-Mixing test suites of different MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, though not significantly, which may explain part of the stronger results of the original papers.
+Pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average, though not significantly, which may explain part of the stronger results of the original papers.
 MC tends to help less where the two sides of a pair often execute identically, but this trend is not significant with 11 systems.
 Code: \url{https://github.com/mteval-bench/mteval}.
 Data: \url{https://doi.org/10.5281/zenodo.24424157}.
