@@ -128,6 +128,55 @@ def robustness(t4: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+
+# ---------------------------------------------------------------- RQ2 (v3, 19/12): protocol factors, baseline-free
+RQ2_MEASURES = ["MC_line", "BCMD", "A_kMR3_branch", "TSDm", "C_branch", "C_line"]
+COMBO = HERE / "results_combo" / "meta"
+
+
+def _mean_ci(d: pd.Series) -> dict:
+    """Mean change over systems with a t-based 95% CI (system = unit, as in RQ1)."""
+    d = d.dropna()
+    n = len(d)
+    if n < 2:
+        return {"n": n, "mean": d.mean() if n else np.nan, "lo": np.nan, "hi": np.nan}
+    q = stats.t.ppf(0.975, n - 1)
+    se = d.std(ddof=1) / np.sqrt(n)
+    return {"n": n, "mean": d.mean(), "lo": d.mean() - q * se, "hi": d.mean() + q * se, "pos": int((d > 0).sum())}
+
+
+def rq2(t4: pd.DataFrame) -> pd.DataFrame:
+    """Change of tau_b(X, MS) caused by each protocol choice, per system, then mean + t CI over systems.
+
+    pooling: m = 1, tau over all suites of the level (MR combinations pooled; results/meta/fig2_tau_vs_m.csv, seed mean)
+             minus the median over combinations of the within-combination tau (results_combo/meta/fig2_combo_combo.csv).
+    allocation: all-MR suites, k = 100, Dirichlet MR shares minus uniform draws (tv2_v5/results/meta.csv, seed mean;
+             the tv2 run scored no C_branch, k-MR or TSDm).
+    n_mrs:   within-combination median tau at m = M_s minus at m = 1.
+    size_k:  tau at k = 100 minus at k = 25 (table4_rq1.csv, m = M_s).
+    """
+    rows = []
+    cc = pd.read_csv(COMBO / "fig2_combo_combo.csv")
+    cc = cc[cc["part"] == "pooled"]
+    within = cc.groupby(["subject", "m", "metric"])["tau"].median()
+    pooled = pd.read_csv(META / "fig2_tau_vs_m.csv").set_index(["subject", "m", "metric"])["mean"]
+    ms = cc.groupby("subject")["Ms"].first()
+    tv = pd.read_csv(TV2.parent / "meta.csv")
+    tv = tv[(tv["k"] == 100) & tv["scenario"].isin(["X:dirichlet", "X:all"])]
+    tvm = tv.groupby(["scenario", "subject", "metric"])["kendall_tau"].mean()
+    t4i = t4.set_index(["subject", "k", "metric"])["tau"]
+    for m in RQ2_MEASURES:
+        f = {}
+        f["pooling"] = pd.Series({s: pooled.get((s, 1, m), np.nan) - within.get((s, 1, m), np.nan) for s in ms.index})
+        f["allocation"] = pd.Series({s: tvm.get(("X:dirichlet", s, m), np.nan) - tvm.get(("X:all", s, m), np.nan)
+                                     for s in ms.index})
+        f["n_mrs"] = pd.Series({s: within.get((s, int(ms[s]), m), np.nan) - within.get((s, 1, m), np.nan) for s in ms.index})
+        f["size_k"] = pd.Series({s: t4i.get((s, 100, m), np.nan) - t4i.get((s, 25, m), np.nan) for s in ms.index})
+        for name, d in f.items():
+            rows.append({"factor": name, "metric": m, **_mean_ci(d)})
+    return pd.DataFrame(rows)
+
+
 def rq3(t4: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     ident = pd.read_csv(TV2 / "RQ3_mh_subject.csv").set_index("subject")["share_pairs_identical_arms"]
     d = deltas(t4, "MC_line", BASE, 100)
@@ -152,6 +201,8 @@ def systems_needed(r: dict) -> float:
 def fmt(v: float, sign: bool = True, nd: int = 2) -> str:
     if not np.isfinite(v):
         return "--"
+    if sign and abs(v) < 0.5 * 10 ** -nd:
+        v = 0.0  # no "-0.00"
     s = f"{v:+.{nd}f}" if sign else f"{v:.{nd}f}"
     return s.replace("-", "$-$")
 
@@ -246,6 +297,63 @@ def table_rq3(r3df: pd.DataFrame, lang: str) -> str:
             "    \\midrule\n" + "\n".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
 
 
+def table_rq2(f: pd.DataFrame, lang: str) -> str:
+    """Change of tau_b per protocol factor (mean over systems [95% t CI]; positive systems)."""
+    vi = lang == "vi"
+    cols = ["MC_line", "BCMD", "TSDm", "C_branch", "C_line"]  # k-MR (k=3) is defined only at m = M_s: one cell, given in the caption
+    head_cols = ["MC$_{line}$", "BCMD", "TSDm", "\\covbranch", "\\covline"]
+    labels = {"pooling": ("Gộp tổ hợp MR", "Pooling MR comb."),
+              "allocation": ("Phân bổ MR", "MR allocation"),
+              "n_mrs": ("Số MR", "Number of MRs"),
+              "size_k": ("Kích thước $k$", "Size $k$")}
+    g = f.set_index(["factor", "metric"])
+    rows = []
+    for fac in ("pooling", "allocation", "n_mrs", "size_k"):
+        cells = [labels[fac][0 if vi else 1]]
+        for m in cols:
+            if (fac, m) not in g.index or not np.isfinite(g.loc[(fac, m), "lo"]):
+                cells.append("--")
+                continue
+            r = g.loc[(fac, m)]
+            c = f"{fmt(r['mean'])} [{fmt(r['lo'])}; {fmt(r['hi'])}]"
+            cells.append(c.replace(".", "{,}") if vi else c)
+        rows.append("    " + " & ".join(cells) + " \\\\")
+    kmr = g.loc[("size_k", "A_kMR3_branch"), "mean"] if ("size_k", "A_kMR3_branch") in g.index else np.nan
+    if vi:
+        head = "Lựa chọn & " + " & ".join(head_cols)
+        cap = ("Mức thay đổi của $\\tau_b$ do từng lựa chọn trong giao thức đánh giá: trung bình qua các hệ thống [CI 95\\% theo $t$], "
+               "ngưỡng của quy tắc kết luận là 0{,}1. Gộp tổ hợp MR: gộp so với tách, ở $m=1$; "
+               "phân bổ MR: Dirichlet so với rút đều, $m=M_s$; số MR: $m=M_s$ so với $m=1$, trong từng tổ hợp; "
+               f"kích thước: $k=100$ so với $k=25$ (k-MR với $k=3$, chỉ xác định ở $m=M_s$: {fmt(kmr).replace('.', '{,}')}). "
+               "--: không tính được (phân tích phân bổ MR không chấm TSDm và \\covbranch).")
+    else:
+        head = "Choice & " + " & ".join(head_cols)
+        cap = ("Change of $\\tau_b$ caused by each choice in the evaluation protocol: mean over systems [95\\% $t$ CI], "
+               "the threshold of the decision rule is 0.1. Pooling: pooled vs.\\ separated, at $m=1$; "
+               "MR allocation: Dirichlet vs.\\ uniform, $m=M_s$; number of MRs: $m=M_s$ vs.\\ $m=1$, within each combination; "
+               f"size: $k=100$ vs.\\ $k=25$ (k-MR with $k=3$, defined only at $m=M_s$: {fmt(kmr)}). "
+               "--: not available (the MR-allocation analysis did not score TSDm or \\covbranch).")
+    return ("% Generated by code/experiments/full_v1/paper_v3.py (rq2_factors.csv); do not edit by hand.\n\\begin{table*}[t]\n  \\centering\n"
+            f"  \\caption{{{cap}}}\n  \\label{{tab:rq2-factors}}\n  \\footnotesize\n  \\setlength{{\\tabcolsep}}{{3pt}}\n"
+            "  \\begin{tabular}{llllll}\n    \\toprule\n" f"    {head} \\\\\n    \\midrule\n" + "\n".join(rows) +
+            "\n    \\bottomrule\n  \\end{tabular}\n\\end{table*}\n")
+
+
+def macros_rq2(f: pd.DataFrame, comma: bool) -> str:
+    def num(v: float, sign: bool = True) -> str:
+        s = fmt(v, sign)
+        return s.replace(".", "{,}") if comma else s
+    tags = {"pooling": "Pool", "allocation": "Alloc", "n_mrs": "Nmr", "size_k": "Size"}
+    names = {"MC_line": "MC", "BCMD": "BCMD", "TSDm": "TSD", "C_branch": "Cbr", "C_line": "Cli", "A_kMR3_branch": "KMR"}
+    out = []
+    for r in f.dropna(subset=["lo"]).to_dict("records"):
+        n = tags[r["factor"]] + names[r["metric"]]
+        out += [f"\\newcommand{{\\v{n}}}{{{num(r['mean'])}}}", f"\\newcommand{{\\v{n}lo}}{{{num(r['lo'])}}}",
+                f"\\newcommand{{\\v{n}hi}}{{{num(r['hi'])}}}", f"\\newcommand{{\\v{n}pos}}{{{int(r['pos'])}}}",
+                f"\\newcommand{{\\v{n}n}}{{{int(r['n'])}}}"]
+    return "\n".join(out) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--extra", type=Path, default=META / "extra_tau.csv")
@@ -262,6 +370,8 @@ def main() -> None:
     line.to_csv(OUT / "rq1_primary_cline.csv", index=False)
     rob.to_csv(OUT / "rq1_robustness.csv", index=False)
     r3df.to_csv(OUT / "rq3_identical.csv", index=False)
+    r2 = rq2(t4)
+    r2.to_csv(OUT / "rq2_factors.csv", index=False)
     pd.DataFrame([r3]).to_csv(OUT / "rq3_regression.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(main_.drop(columns=["per_system"]).round(3).to_string(index=False))
@@ -271,8 +381,9 @@ def main() -> None:
         print("systems needed for MC:", systems_needed(main_.set_index("metric").loc["MC_line"].to_dict()))
     if a.paper:
         for lang in ("vi", "en"):
-            (a.paper / lang / "tables" / "v3-numbers.tex").write_text(macros(main_, line, rob, r3, decomp, lang == "vi"), encoding="utf-8")
+            (a.paper / lang / "tables" / "v3-numbers.tex").write_text(macros(main_, line, rob, r3, decomp, lang == "vi") + macros_rq2(r2, lang == "vi"), encoding="utf-8")
             (a.paper / lang / "tables" / "table5-rq1-primary.tex").write_text(table(main_, rob, lang), encoding="utf-8")
+            (a.paper / lang / "tables" / "table-rq2-factors.tex").write_text(table_rq2(r2, lang), encoding="utf-8")
             (a.paper / lang / "tables" / "table6-rq3-identical.tex").write_text(table_rq3(r3df, lang), encoding="utf-8")
 
 

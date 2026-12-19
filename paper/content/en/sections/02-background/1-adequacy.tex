@@ -10,7 +10,3 @@ An \emph{adequacy criterion} $C$ assigns each test suite a score $C(T)$; the cri
 
 The standard way to check validity is to sample many test suites and measure the correlation between $C(T)$ and fault detection, usually computed as the mutation score.
 Because both the criterion score and the number of detected faults grow with the number of tests, the measurement must be made on test suites of the \emph{same size}; otherwise, the observed correlation mainly reflects test suite size~\cite{inozemtseva2014coverage,chen2020revisiting}.
-
-Closest to our work, Fu et al.~\cite{fu2024adequacy} propose an adequacy criterion for MT based on necessary properties of the program and validate it on seven programs; Srinivasan~\cite{srinivasan2022thesis} compares five MR prioritization criteria on machine learning programs but does not evaluate how well they predict the fault detection of a test suite.
-Other works propose or survey criteria~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen} but do not compare them empirically with one another.
-To the best of our knowledge, no prior work compares several MT criteria on the same per-pair data with test suite size controlled.

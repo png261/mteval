@@ -45,9 +45,19 @@ Mỗi cách đo có unit test và được đối chiếu với bài gốc, ho�
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận:
 \begin{itemize}
   \item RQ1: mỗi cách đo nhận một trong bốn nhãn theo CI 95\% của $\Delta\tau$ trung bình: \emph{tốt hơn} hoặc \emph{kém hơn} nếu có ý nghĩa sau Holm; \emph{tương đương} nếu cả CI nằm trong $\pm 0{,}05$; \emph{không tốt hơn} nếu cận trên của CI dưới $0{,}10$; còn lại là \emph{chưa kết luận}. Cận trên của CI được báo cáo như lợi ích lớn nhất mà dữ liệu còn cho phép.
-  \item RQ2: một lựa chọn trong giao thức được coi là thổi phồng kết quả khi nó làm $\tau_b$ hoặc $\Delta\tau$ thay đổi hơn 0{,}1; một thay đổi nhỏ hơn nhưng làm CI của $\Delta\tau$ chuyển từ chứa 0 sang không chứa 0 được báo cáo riêng.
+  \item RQ2: một lựa chọn trong giao thức được coi là làm thay đổi kết quả đáng kể khi nó làm $\tau_b$ thay đổi trung bình hơn 0{,}1 qua các hệ thống; một thay đổi nhỏ hơn nhưng có CI không chứa 0 được báo cáo riêng.
   \item RQ3: tỷ lệ cặp có hai bên chạy giống hệt được coi là dự báo được lợi thế của MC nếu CI 95\% của hệ số hồi quy không chứa 0.
 \end{itemize}
 Một kết quả không có ý nghĩa thống kê nghĩa là chưa đủ bằng chứng, không phải bằng chứng rằng hai cách đo như nhau; vì vậy nhãn \emph{tương đương} đòi hỏi cả CI nằm trong biên.
 % Triết lý khoa học (hướng dẫn IT5440, mục I.3). Ngày: Holm trong code/docs/PROTOCOL.md (2026-11-28); thiết kế v3 (baseline, năm cách đo, nhãn, RQ3) ghi ngày 2026-12-18.
 Đây là thực nghiệm có kiểm soát và có thể bác bỏ, nhưng không được đăng ký trước hoàn toàn: các quy tắc trên được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ; để hạn chế thiên lệch, cách đo của mỗi bài được chọn theo chính bài gốc và baseline là baseline mạnh hơn, cả hai đều bất lợi cho các cách đo mới. Toàn bộ dữ liệu và mã nguồn được công bố để người khác kiểm tra lại.
+
+\textbf{Giao thức đề xuất.}
+Từ các lựa chọn trên và kết quả của RQ2 (Mục~\ref{sec:rq2}), chúng tôi đề xuất năm bước khi đánh giá một tiêu chí độ đủ cho MT:
+\begin{enumerate}
+  \item cố định kích thước bộ test $k$ và báo cáo kết quả ở nhiều giá trị $k$;
+  \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;
+  \item giữ cố định tỷ lệ cặp của các MR trong bộ test;
+  \item so với độ phủ nhánh, không chỉ độ phủ dòng;
+  \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
+\end{enumerate}

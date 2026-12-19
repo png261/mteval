@@ -18,10 +18,9 @@ The CI is wide because the results differ greatly across systems: MC beats \covb
 On the two DBMSs that Ba et al.\ used, MC beats \covbranch{} on DuckDB (0.39 versus 0.18) but ties on SQLite (0.12 versus 0.12).
 Against \covline, the weaker baseline, the mean advantage of MC is larger (\vDMCLine{} [\vLoMCLine; \vHiMCLine]) but still inconclusive.
 
-These verdicts do not change with the ground truth, the test suite size or the variant (Table~\ref{tab:rq1}).
+These verdicts do not change with the ground truth, the test suite size or the variant (Table~\ref{tab:rq1} for the variants and $k = 25$; the other ground truths are in the code repository).
 With MS$_{crash}$ the results barely change; with MS$_{min}$ and with $k = 25$, the estimate for MC even drops to about 0 ($-0.01$ and $-0.03$), a further sign that the advantage of MC is not stable.
 The variants lead to the same conclusions: MC$_{branch}$ (+0.05) and mc\_hit (+0.06 [$-0.05$; +0.17]) behave like MC$_{line}$; Cao's other distances (SCMD, SFHD, BFHD) range from $-0.05$ to $-0.01$; k-MR with $k = 1$ ($-0.02$ [$-0.06$; +0.02]) is essentially the coverage of the source inputs alone.
-MTcoverage, our own measure following~\cite{liu2024mtcoverage} because its original definition could not be checked, is positive on 9 of 11 systems but beats \covbranch{} by only +0.03 [$-0.01$; +0.08].
 \input{tables/table4-rq1}
 
 The RQ1 results raise two questions.

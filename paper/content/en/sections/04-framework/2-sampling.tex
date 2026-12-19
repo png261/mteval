@@ -6,7 +6,7 @@
 \textbf{Size.}
 Every test suite has exactly $k$ pairs, $k \in \{25, 50, 100\}$ ($k=100$ for the main results); each configuration has $N = 100$ test suites, repeated with three seeds $\{42, 1337, 2026\}$.
 Only valid pairs (both sides run to completion, no infrastructure error) are sampled.
-Fixing $k$ is necessary: when $k$ varies, test suite size alone reaches $\tau_b = 0.67$ with the mutation score (averaged over the packages), and the $\tau_b$ of \covline{} drops from $0.43$ to $0.11$ when size is controlled for with partial Kendall, which is exactly the phenomenon reported in \cite{inozemtseva2014coverage,chen2020revisiting}.
+Fixing $k$ is necessary because, when $k$ varies, test suite size alone correlates strongly with the mutation score (Section~\ref{sec:rq2}), which is exactly the phenomenon reported in \cite{inozemtseva2014coverage,chen2020revisiting}.
 
 \textbf{Number of MRs.}
 For a package $s$ with $M_s$ MRs ($M_s = 6$ for SQLite, DuckDB and grep; $M_s = 3$ for the other 8 packages), we consider $m = 1, \ldots, M_s$.

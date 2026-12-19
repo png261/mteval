@@ -2,7 +2,7 @@
 % Người phụ trách: Nhóm 2 (TV1 Đức), TV2 (A. Quang Anh). 18/12 (PAPER_TODO_v3): một đặc điểm, đo được không cần mutant; phân tích hậu kiểm.
 % Số liệu: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
 %   tỷ lệ cặp giống hệt và OR Mantel–Haenszel: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; OR gộp: tables/tv2-numbers.tex.
-\subsection{RQ3: Khi nào độ phủ vi sai hữu ích}
+\subsection{RQ3 (khám phá): Khi nào độ phủ vi sai có thể hữu ích}
 \label{sec:rq3}
 \rqanswer{3}{MC giúp nhiều ở replace, grep và DuckDB, và kém độ phủ nhánh ở tot\_info, nơi 96\% cặp có hai bên chạy giống hệt nhau. Lợi thế của MC có xu hướng giảm khi tỷ lệ cặp giống hệt tăng (\vRslopeX{} cho mỗi 10 điểm phần trăm, CI 95\% [\vRslopeXlo; \vRslopeXhi]), nhưng với 11 hệ thống xu hướng chưa có ý nghĩa, nên đây là một giả thuyết, chưa phải kết luận.}
 \input{tables/table6-rq3-identical}
@@ -14,6 +14,7 @@ Bảng~\ref{tab:rq3-identical} xếp các hệ thống theo tỷ lệ này.
 Ở \vRlown{} hệ thống có dưới 50\% cặp giống hệt, lợi thế trung bình của MC là \vRlowmean{} (dương ở \vRlowpos/\vRlown); ở \vRhighn{} hệ thống còn lại là \vRhighmean{} (dương ở \vRhighpos/\vRhighn).
 Hồi quy $\Delta\tau$ theo tỷ lệ này cho hệ số \vRslopeX{} cho mỗi 10 điểm phần trăm (CI 95\% [\vRslopeXlo; \vRslopeXhi], $p = \vRp$): đúng hướng, nhưng CI chứa 0.
 Riêng tỷ lệ thấp không bảo đảm có lợi thế: SQLite và Z3 có 0\% cặp giống hệt mà MC vẫn không hơn \covbranch.
+Thể loại hệ thống cũng không đủ để dự báo: hai DBMS cho kết quả trái ngược (SQLite +0{,}00, DuckDB +0{,}21).
 
 Cơ chế đằng sau trực giác cũng chỉ đúng ở một số hệ thống.
 Odds ratio Mantel--Haenszel~\cite{mantel1959statistical} của việc kill một mutant ở vùng vi sai so với vùng chung có CI trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{} hệ thống (Bảng~\ref{tab:rq3-identical}); OR gộp là \tvMHor{} với CI 95\% [\tvMHlo; \tvMHhi], chứa 1.

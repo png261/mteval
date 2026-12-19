@@ -44,9 +44,19 @@ Each measure has unit tests and is checked against the original paper, or agains
 Each research question has one decision rule:
 \begin{itemize}
   \item RQ1: each measure gets one of four verdicts from the 95\% CI of its mean $\Delta\tau$: \emph{better} or \emph{worse} if significant after Holm; \emph{equivalent} if the whole CI lies within $\pm 0.05$; \emph{not better} if the upper CI bound is below $0.10$; otherwise \emph{inconclusive}. The upper CI bound is reported as the largest benefit the data still allow.
-  \item RQ2: a protocol choice is said to inflate the results when it changes $\tau_b$ or $\Delta\tau$ by more than 0.1; a smaller change that moves the CI of $\Delta\tau$ from containing 0 to excluding it is reported separately.
+  \item RQ2: a protocol choice is said to change the results considerably when it changes $\tau_b$ by more than 0.1 on average over the systems; a smaller change whose CI excludes 0 is reported separately.
   \item RQ3: the share of pairs whose two sides execute identically is said to predict the advantage of MC if the 95\% CI of the regression coefficient excludes 0.
 \end{itemize}
 A non-significant result means insufficient evidence, not evidence that two measures are equivalent; this is why the verdict \emph{equivalent} requires the whole CI inside the margin.
 % Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.
 This is a controlled, falsifiable experiment, but not a fully pre-registered one: the rules above were fixed on 18/12/2026, after preliminary results were available; to limit bias, the measure of each paper is chosen by that paper and the baseline is the stronger one, both of which work against the new measures. All data and code are released so that others can check the results.
+
+\textbf{Proposed protocol.}
+From the choices above and the results of RQ2 (Section~\ref{sec:rq2}), we propose five steps for evaluating an MT adequacy criterion:
+\begin{enumerate}
+  \item fix the test suite size $k$ and report results for several values of $k$;
+  \item compute the correlation within each MR combination, without pooling the combinations;
+  \item keep the share of pairs of each MR fixed across test suites;
+  \item compare against branch coverage, not only line coverage;
+  \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
+\end{enumerate}

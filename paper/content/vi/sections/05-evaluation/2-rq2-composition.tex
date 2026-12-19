@@ -1,25 +1,27 @@
-% 05-evaluation / 2-rq2-composition — RQ2
-% Người phụ trách: Nhóm 2 (TV1 Đức)
-% Số liệu: results_combo/OVERNIGHT_SUMMARY.md §2 (source combo, 11 gói); chi tiết từng gói + IQR:
-%          results_combo/meta/fig2_combo_summary_combo.csv; Δτ: fig2_delta_combo.csv
-%          gộp mọi tổ hợp: results/SUMMARY.md §6; k: §7; Cross-MR so với Within-MR: tables/tv2-numbers.tex
-% Phân bổ Dirichlet: code/experiments/tv2_v5/results/tables/FU_decomposition.csv (bước b: Dirichlet, 10 hệ thống không có tcas, +0,15 [0,03; 0,27]; bước c: rút đều từ mọi MR, +0,11 [-0,02; 0,23]; Δτ so với C_line). 
-% Kiểm tra chéo: cùng phân tích trên bộ test của lần chạy chính cho trung vị gần như trùng (Spearman 0,925 trên 994 ô).
+% 05-evaluation / 2-rq2-composition — RQ2. Viết lại 19/12: mọi yếu tố đo bằng mức thay đổi của tau_b, trung bình qua hệ thống + CI t (cùng suy luận RQ1).
+% Số liệu: tables/table-rq2-factors.tex, v3-numbers.tex (\vPool*, \vAlloc*, \vNmr*, \vSize*) do code/experiments/full_v1/paper_v3.py sinh (results/meta_v3/rq2_factors.csv).
+%   Nguồn: gộp tổ hợp = results/meta/fig2_tau_vs_m.csv (trung bình seed) trừ trung vị trong tổ hợp results_combo/meta/fig2_combo_combo.csv; phân bổ MR = tv2_v5/results/meta.csv
+%   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Đáng kể. Gộp các tổ hợp MR khi tính tương quan làm $\tau_b$ tăng 2,5--6,5 lần, vượt xa ngưỡng 0{,}1 (ở $m = 1$, MC$_{line}$ 0{,}35 so với 0{,}14 và BFHD 0{,}59 so với 0{,}09); không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$. Phân bổ cặp ngẫu nhiên cho các MR làm lợi thế của MC tăng ít hơn (\vUniform{} lên \vDirichlet), dưới ngưỡng, nhưng đủ để CI của nó chuyển sang không chứa 0. Khi tính trong từng tổ hợp MR, số MR trong bộ test thay đổi $\tau_b$ ít.}
-Với mỗi hệ thống và mỗi $m < M_s$, mỗi tổ hợp $m$ MR có riêng 50 bộ test $k = 100$ cho mỗi seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 tổ hợp; 8 hệ thống còn lại: 3, 3); $m = M_s$ chỉ có một tổ hợp và dùng lại 300 bộ test của Bảng~\ref{tab:rq1}.
-$\tau_b$ được tính trên từng tổ hợp (3 seed gộp, 150 bộ test), rồi lấy trung vị và khoảng tứ phân vị qua các tổ hợp (Hình~\ref{fig:rq2}).
+\rqanswer{2}{Hai lựa chọn làm thay đổi kết quả nhiều nhất. Không cố định kích thước thì riêng kích thước đã cho $\tau_b = 0{,}67$; gộp các tổ hợp MR khi tính tương quan làm $\tau_b$ của MC tăng trung bình \vPoolMC{} (vượt ngưỡng 0{,}1, dương ở \vPoolMCpos/\vPoolMCn{} hệ thống), nhưng mức tăng rất khác nhau giữa các hệ thống. Phân bổ cặp ngẫu nhiên cho các MR làm $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] trong khi độ phủ gần như không đổi: dưới ngưỡng nhưng thiên về MC. Số MR trong một tổ hợp và kích thước $k$ thay đổi $\tau_b$ ít.}
+\input{tables/table-rq2-factors}
+Bảng~\ref{tab:rq2-factors} đo tác động của từng lựa chọn như một hiệu $\tau_b$ của chính từng cách đo trên từng hệ thống (nên không phụ thuộc baseline), rồi lấy trung bình qua các hệ thống như ở RQ1.
 
-Khi tính trong từng tổ hợp, $\tau_b$ thay đổi ít theo $m$.
-Trung bình qua 8 hệ thống 3 MR, MC$_{line}$ giảm nhẹ từ 0{,}14 ($m=1$) xuống 0{,}10 ($m=3$), mc\_hit giữ ở 0{,}13--0{,}14, còn \covline{} ở 0{,}05--0{,}08.
-Trên ba hệ thống 6 MR, MC$_{line}$ tăng nhẹ từ 0{,}23 lên 0{,}27--0{,}29 và mc\_hit từ 0{,}18 lên 0{,}22--0{,}25, trong khi \covline{} giảm nhẹ từ 0{,}17 xuống 0{,}12; các cách đo khoảng cách theo tần suất là nhóm duy nhất yếu đi rõ khi trộn MR (BFHD từ 0{,}09--0{,}11 ở $m \le 2$ xuống khoảng 0 ở $m \ge 4$, từ $-0{,}01$ đến 0{,}04).
-Tuy vậy, cách gộp các tổ hợp MR ảnh hưởng tới kết luận: nếu tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo tổ hợp MR, khác biệt giữa các MR tạo ra tương quan giả (ở $m = 1$, MC$_{line}$ đạt 0{,}35 trên các hệ thống 3 MR và BFHD đạt 0{,}59 trên các hệ thống 6 MR); tính trong từng tổ hợp, hai giá trị này chỉ còn 0{,}14 và 0{,}09 (Hình~\ref{fig:rq2}). Đánh giá tiêu chí trên bộ test trộn nhiều MR vì vậy cần tách theo MR, đúng như nghịch lý Simpson cảnh báo.
-Hiện tượng này có thể giải thích một phần vì sao các bài gốc, vốn so sánh giữa các MR, báo tương quan cao hơn nhiều so với ở đây (Bảng~\ref{tab:criteria}); chúng tôi chưa kiểm chứng giả thuyết này trên dữ liệu của các bài đó.
-Cách phân bổ $k$ cặp cho các MR cũng ảnh hưởng tới kết luận.
-Một phân tích phụ của nhóm, cài đặt riêng, rút bộ test từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet, hoặc rút đều từ mọi cặp hợp lệ.
-Trên cùng 10 hệ thống (trừ tcas), gộp bằng random effects với CI Hartung--Knapp như trong phân tích đó chứ không phải trung bình thường của Mục~\ref{sec:metrics}, lợi thế của MC$_{line}$ so với \covline{} là \vDirichlet{} (CI 95\% [0{,}03; 0{,}27]) với Dirichlet và \vUniform{} ([$-0{,}02$; 0{,}23]) khi rút đều: khi tỷ lệ MR thay đổi giữa các bộ test, $\tau_b$ một phần đo khác biệt giữa các MR, và MC hưởng lợi.
-Mức tăng nhỏ hơn ngưỡng 0{,}1, nhưng đủ để biến một kết quả chưa kết luận thành một kết quả có vẻ có ý nghĩa.
-Theo kích thước bộ test, các cách đo theo độ phủ bão hoà khi bộ test lớn (\covline{} 0{,}13 ở $k = 25$ còn 0{,}07 ở $k = 100$, k-MR 0{,}14 còn 0{,}08), còn các cách đo vi sai giữ nguyên hoặc tăng (MC$_{line}$ 0{,}12 lên 0{,}15, mc\_hit 0{,}16 ở cả hai); trên tcas, \covline{} không đổi trên mọi bộ test.
-Cuối cùng, nếu không cố định kích thước bộ test, riêng kích thước đã cho $\tau_b = 0{,}67$ với MS và $\tau_b$ của \covline{} giảm từ 0{,}43 xuống 0{,}11 khi kiểm soát kích thước (Mục~\ref{sec:sampling}).
+\textit{Không cố định kích thước.}
+Khi các bộ test có kích thước khác nhau, riêng kích thước đã cho $\tau_b = 0{,}67$ với MS, và $\tau_b$ của \covline{} giảm từ 0{,}43 xuống 0{,}11 khi kiểm soát kích thước bằng partial Kendall (Mục~\ref{sec:sampling}); đây là lựa chọn làm sai lệch kết quả nhiều nhất.
+
+\textit{Gộp các tổ hợp MR.}
+Với bộ test trong một MR ($m = 1$), tính $\tau_b$ trên mọi bộ test cùng $m$ mà không tách theo MR làm $\tau_b$ của MC tăng trung bình \vPoolMC{} [\vPoolMClo; \vPoolMChi] và của BCMD tăng \vPoolBCMD{}, so với tính trong từng MR, vì khi gộp $\tau_b$ một phần đo khác biệt giữa các MR (nghịch lý Simpson); độ phủ nhánh chỉ tăng \vPoolCbr.
+Mức tăng vượt ngưỡng 0{,}1 nhưng CI chứa 0 vì nó tập trung ở một số hệ thống: trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}35 khi gộp so với 0{,}14 khi tách, và trên các hệ thống 6 MR, BFHD đạt 0{,}59 so với 0{,}09 (Hình~\ref{fig:rq2}).
+Hiện tượng này có thể góp phần giải thích vì sao các bài gốc, vốn so sánh giữa các MR, báo tương quan cao hơn ở đây (Bảng~\ref{tab:criteria}); chúng tôi chưa kiểm chứng điều này trên dữ liệu của các bài đó.
+
+\textit{Phân bổ cặp cho các MR.}
+Một phân tích phụ của nhóm, cài đặt riêng, rút bộ test $k = 100$ từ tập mọi MR (một bộ test có thể thiếu vài MR) theo hai cách: tỷ lệ cặp của từng MR lấy ngẫu nhiên theo phân phối Dirichlet, hoặc rút đều từ mọi cặp hợp lệ.
+Với Dirichlet, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] (dương ở \vAllocMCpos/\vAllocMCn{} hệ thống), còn \covline{} gần như không đổi (\vAllocCli).
+Mức tăng dưới ngưỡng 0{,}1, nhưng vì nó chỉ có ở MC, lợi thế của MC so với độ phủ sẽ trông lớn hơn khi tỷ lệ MR thay đổi giữa các bộ test.
+
+\textit{Số MR và kích thước $k$.}
+Khi tính trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ của mọi cách đo không quá 0{,}02 (Hình~\ref{fig:rq2}).
+Tăng $k$ từ 25 lên 100 cũng thay đổi ít, trừ độ phủ dòng, vốn bão hoà khi bộ test lớn (\vSizeCli{} [\vSizeClilo; \vSizeClihi]); vì vậy lợi thế của một cách đo so với độ phủ dòng phụ thuộc vào $k$ được chọn.
 \input{figures/fig3-rq2-trend}

@@ -1,24 +1,27 @@
-% 05-evaluation / 2-rq2-composition — RQ2
-% Data: results_combo/OVERNIGHT_SUMMARY.md §2 (source combo, 11 packages); per-package details + IQR:
-%       results_combo/meta/fig2_combo_summary_combo.csv; Δτ: fig2_delta_combo.csv
-%       pooled over all combinations: results/SUMMARY.md §6; k: §7; Cross-MR vs Within-MR: tables/tv2-numbers.tex
-% Dirichlet allocation: code/experiments/tv2_v5/results/tables/FU_decomposition.csv (step b: Dirichlet, 10 systems without tcas, +0.15 [0.03; 0.27]; step c: drawn uniformly from all MRs, +0.11 [-0.02; 0.23]; Δτ vs C_line).
-% Cross-check: the same analysis on the test suites of the main run gives almost identical medians (Spearman 0.925 over 994 cells).
+% 05-evaluation / 2-rq2-composition — RQ2. English version of ../vi; rewritten 19/12: every factor is a change of tau_b, mean over systems + t CI (same inference as RQ1).
+% Numbers: tables/table-rq2-factors.tex, v3-numbers.tex (\vPool*, \vAlloc*, \vNmr*, \vSize*) from code/experiments/full_v1/paper_v3.py (results/meta_v3/rq2_factors.csv).
+%   Sources: pooling = results/meta/fig2_tau_vs_m.csv (seed mean) minus the within-combination median of results_combo/meta/fig2_combo_combo.csv; MR allocation = tv2_v5/results/meta.csv
+%   (X:dirichlet minus X:all, k = 100; tv2 scored no C_branch, k-MR, TSDm); size = results/meta/table4_rq1.csv; size not fixed: results/SUMMARY.md §10 (C_size 0.67; C_line 0.43 -> 0.11).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Considerably. Pooling MR combinations when computing the correlation inflates $\tau_b$ 2.5--6.5 times, well above the 0.1 threshold (at $m = 1$, MC$_{line}$ 0.35 versus 0.14 and BFHD 0.59 versus 0.09); without fixing size, size alone reaches $\tau_b = 0.67$. Allocating pairs to MRs at random raises the advantage of MC less (from \vUniform{} to \vDirichlet), below the threshold, but enough to move its CI away from 0. Within each MR combination, the number of MRs changes $\tau_b$ little.}
-For each system and each $m < M_s$, every combination of $m$ MRs has its own 50 test suites of size $k = 100$ per seed (SQLite, DuckDB, grep: 6, 15, 20, 15, 6 combinations; the other 8 systems: 3, 3); $m = M_s$ has a single combination and reuses the 300 test suites of Table~\ref{tab:rq1}.
-$\tau_b$ is computed on each combination (3 seeds pooled, 150 test suites), and then the median and interquartile range are taken over the combinations (Fig.~\ref{fig:rq2}).
+\rqanswer{2}{Two choices change the results most. Without fixing size, size alone reaches $\tau_b = 0.67$; pooling MR combinations when computing the correlation raises the $\tau_b$ of MC by \vPoolMC{} on average (above the 0.1 threshold, positive on \vPoolMCpos/\vPoolMCn{} systems), but the increase differs widely across systems. Allocating pairs to MRs at random raises the $\tau_b$ of MC by \vAllocMC{} [\vAllocMClo; \vAllocMChi] while coverage barely changes: below the threshold, but in favour of MC. The number of MRs within a combination and the size $k$ change $\tau_b$ little.}
+\input{tables/table-rq2-factors}
+Table~\ref{tab:rq2-factors} measures the effect of each choice as a difference of the $\tau_b$ of each measure itself on each system (so it does not depend on the baseline), averaged over the systems as in RQ1.
 
-When computed within each combination, $\tau_b$ changes little with $m$.
-Averaged over the 8 systems with 3 MRs, MC$_{line}$ decreases slightly from 0.14 ($m=1$) to 0.10 ($m=3$), mc\_hit stays at 0.13--0.14, and \covline{} at 0.05--0.08.
-On the three systems with 6 MRs, MC$_{line}$ increases slightly from 0.23 to 0.27--0.29 and mc\_hit from 0.18 to 0.22--0.25, while \covline{} decreases slightly from 0.17 to 0.12; the frequency-based distance measures are the only group that clearly weakens when MRs are mixed (BFHD from 0.09--0.11 at $m \le 2$ to about 0 at $m \ge 4$, between $-0.01$ and 0.04).
-Pooling the MR combinations, however, changes the conclusion: if $\tau_b$ is computed over all test suites with the same $m$ without separating them by MR combination, the differences between MRs create a spurious correlation (at $m = 1$, MC$_{line}$ reaches 0.35 on the 3-MR systems and BFHD reaches 0.59 on the 6-MR systems); computed within each combination, these two values are only 0.14 and 0.09 (Fig.~\ref{fig:rq2}). Evaluating a criterion on test suites that mix several MRs therefore requires separating by MR, exactly as Simpson's paradox warns.
-This effect may partly explain why the original papers, which compare across MRs, report much stronger correlations than we find (Table~\ref{tab:criteria}); we have not tested this hypothesis on their data.
-How the $k$ pairs are allocated to the MRs also affects the conclusion.
-A secondary analysis of our team, implemented separately, draws test suites from the pool of all MRs (a test suite may miss some MRs) in two ways: the share of pairs of each MR is drawn at random from a Dirichlet distribution, or the pairs are drawn uniformly from all valid pairs.
-On the same 10 systems (all but tcas), pooled with random effects and a Hartung--Knapp CI as in that analysis rather than the plain mean of Section~\ref{sec:metrics}, the advantage of MC$_{line}$ over \covline{} is \vDirichlet{} (95\% CI [0.03; 0.27]) with Dirichlet shares and \vUniform{} ([$-0.02$; 0.23]) with uniform draws: when the MR shares vary between test suites, $\tau_b$ partly measures differences between MRs, and MC benefits.
-The increase is below the 0.1 threshold but enough to turn an inconclusive result into one that looks significant.
-With respect to test suite size, the coverage-based measures saturate when the test suite is large (\covline{} from 0.13 at $k = 25$ to 0.07 at $k = 100$, k-MR from 0.14 to 0.08), whereas the differential measures stay the same or increase (MC$_{line}$ from 0.12 to 0.15, mc\_hit 0.16 at both); on tcas, \covline{} is constant over all test suites.
-Finally, without fixing test suite size, size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covline{} drops from 0.43 to 0.11 when size is controlled for (Section~\ref{sec:sampling}).
+\textit{Not fixing size.}
+When test suites have different sizes, size alone reaches $\tau_b = 0.67$ with MS, and the $\tau_b$ of \covline{} drops from 0.43 to 0.11 when size is controlled for with partial Kendall (Section~\ref{sec:sampling}); this is the choice that distorts the results most.
+
+\textit{Pooling MR combinations.}
+For test suites within one MR ($m = 1$), computing $\tau_b$ over all test suites of that level without separating them by MR raises the $\tau_b$ of MC by \vPoolMC{} [\vPoolMClo; \vPoolMChi] on average and that of BCMD by \vPoolBCMD{}, compared with computing it within each MR, because pooled $\tau_b$ partly measures differences between MRs (Simpson's paradox); branch coverage rises by only \vPoolCbr.
+The increase is above the 0.1 threshold, but its CI contains 0 because it is concentrated on some systems: on the 3-MR systems, MC$_{line}$ reaches 0.35 pooled versus 0.14 separated, and on the 6-MR systems BFHD reaches 0.59 versus 0.09 (Fig.~\ref{fig:rq2}).
+This may help explain why the original papers, which compare across MRs, report higher correlations than we find (Table~\ref{tab:criteria}); we have not tested this on their data.
+
+\textit{Allocating pairs to MRs.}
+A secondary analysis of our team, implemented separately, draws test suites of $k = 100$ from the pool of all MRs (a test suite may miss some MRs) in two ways: the share of pairs of each MR is drawn at random from a Dirichlet distribution, or the pairs are drawn uniformly from all valid pairs.
+With Dirichlet shares, the $\tau_b$ of MC rises by \vAllocMC{} [\vAllocMClo; \vAllocMChi] (positive on \vAllocMCpos/\vAllocMCn{} systems), while \covline{} barely changes (\vAllocCli).
+The increase is below the 0.1 threshold, but because only MC gains, its advantage over coverage looks larger when the MR shares vary between test suites.
+
+\textit{Number of MRs and size $k$.}
+Computed within each MR combination, going from $m = 1$ to $m = M_s$ changes the $\tau_b$ of every measure by at most 0.02 (Fig.~\ref{fig:rq2}).
+Raising $k$ from 25 to 100 also changes little, except for line coverage, which saturates when the test suite is large (\vSizeCli{} [\vSizeClilo; \vSizeClihi]); the advantage of a measure over line coverage therefore depends on the chosen $k$.
 \input{figures/fig3-rq2-trend}

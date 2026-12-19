@@ -22,16 +22,13 @@ import common as C
 ORDER = ["sqlite", "duckdb", "z3", "grep", "replace", "print_tokens", "print_tokens2",
          "schedule", "schedule2", "totinfo", "tcas"]
 # metric: (label, group colour, linestyle)
-STYLE = {
-    "C_random":    ("Random", "0.6", ":"),
-    "C_line":      ("cov_line", "black", "--"),
-    "C_branch":    ("cov_branch", "0.35", "-"),
-    "MC_line":     ("MC_line (2)", "tab:blue", "-"),
-    "SCMD":        ("SCMD (2)", "tab:blue", "--"),
-    "C_hit_diff":  ("mc_hit (3)", "tab:orange", "-"),
-    "BFHD":        ("BFHD (3)", "tab:orange", "--"),
-    "A_kMR1_branch": ("k-MR, k=1 (4)", "tab:green", "-"),
-    "TSDm":        ("TSDm (5)", "tab:purple", "-"),
+STYLE = {  # 19/12 (paper v3): baselines and the tested original measures only
+    "C_line":        ("cov_line", "0.45", "--"),
+    "C_branch":      ("cov_branch (baseline)", "black", "-"),
+    "MC_line":       ("MC_line", "tab:blue", "-"),
+    "BCMD":          ("BCMD", "tab:orange", "-"),
+    "A_kMR3_branch": ("k-MR, k=3", "tab:green", "-"),
+    "TSDm":          ("TSDm", "tab:purple", "-"),
 }
 
 
