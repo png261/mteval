@@ -37,8 +37,8 @@ In RQ3, this difference coincides with the size tier.
 
 \textit{Construct validity.}
 We use mutants in place of real faults.
-Mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}.
-However, the strength of the relation varies by operator~\cite{gay2023operators}, and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
+Mutants have been shown to be related to real faults~\xoa{\mbox{\cite{just2014mutants,papadakis2018mutation}}}\them{\cite{just2014mutants}, but this relation is weak when test suite size is controlled~\cite{papadakis2018mutation}}.
+\xoa{However, the}\them{The} strength of the relation \them{also} varies by operator~\cite{gay2023operators}, and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
 Seeded faults (SIR) and real bugs (SQLite) exist only for some systems, so we do not use them as ground truth (Section~\ref{sec:kills}).
 Our conclusions therefore concern mutants, not real faults.
 Agreement with Ba et al.\ is missed for the MC and MS of Z3 and for the MS of the NoREC pairs on SQLite and DuckDB (Section~\ref{sec:quality}).
