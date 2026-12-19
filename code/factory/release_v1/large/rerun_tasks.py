@@ -1,9 +1,9 @@
-"""Unit lists for rerun_cells.py from a published large-system package (DATASET_TODO_v2 items 1, 5, 15).
-usage: dtodo_tasks.py PKG_SUBJECT_DIR SUBJ OUT_DIR      (PKG_SUBJECT_DIR holds clean.json, pairs.json, mutants/m<mid>.json)
-  <subj>_d1.jsonl   item 1 (DuckDB only): crash cells on valid pairs whose first run took >= 0.5 s (a side cannot reach the
+"""Unit lists for rerun_cells.py from a published large-system package.
+usage: rerun_tasks.py PKG_SUBJECT_DIR SUBJ OUT_DIR      (PKG_SUBJECT_DIR holds clean.json, pairs.json, mutants/m<mid>.json)
+  <subj>_d1.jsonl   d1 (DuckDB only): crash cells on valid pairs whose first run took >= 0.5 s (a side cannot reach the
                     8 GB limit faster; the rest are kept as crash), one run, units of <= 50 cells or ~30 min, longest first
-  <subj>_d5.jsonl   item 5: 500 strict kill cells (kill, no crash, no timeout, valid pair), spread evenly over the MRs, 3 runs
-  <subj>_d15.jsonl  item 15: 500 valid pairs on the original program, spread evenly over the MRs, 5 runs
+  <subj>_d5.jsonl   d5: 500 strict kill cells (kill, no crash, no timeout, valid pair), spread evenly over the MRs, 3 runs
+  <subj>_d15.jsonl  d15: 500 valid pairs on the original program, spread evenly over the MRs, 5 runs
 Seed 2026. Standard library only (runs on the build server).
 """
 import glob

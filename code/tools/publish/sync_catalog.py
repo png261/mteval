@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the counts of published packages into mteval/data/catalog.json (DATASET_TODO_v2 item 2).
+"""Write the counts of published packages into mteval/data/catalog.json.
 
 usage: python tools/publish/sync_catalog.py [--check] [--catalog PATH] PACKAGE.tar.gz ...
 

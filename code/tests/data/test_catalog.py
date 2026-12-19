@@ -42,7 +42,7 @@ if __name__ == "__main__":
 
 
 def test_released_catalog_counts_match_summary():
-    """Catalog counts of the published packages equal the per-subject table of the full_v1 run (DATASET_TODO_v2 item 2)."""
+    """Catalog counts of the published packages equal the per-subject table of the full_v1 run."""
     from pathlib import Path
     summary = Path(__file__).resolve().parents[2] / "experiments" / "full_v1" / "results" / "SUMMARY.md"
     rows = {}
@@ -75,7 +75,7 @@ def test_catalog_empty_dict_is_respected_and_packaged_wins(tmp_path, monkeypatch
 
 
 def test_shipped_minimal_set_equals_the_one_subject_computes():
-    """tools/publish/make_subsumption.py (DATASET_TODO_v2 item 6) keeps MS_mt_min unchanged: same rule as Subject."""
+    """tools/publish/make_subsumption.py keeps MS_mt_min unchanged: same rule as Subject."""
     import importlib.util
     from pathlib import Path
     import numpy as np

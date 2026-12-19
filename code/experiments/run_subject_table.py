@@ -5,7 +5,7 @@ Per package: size tier, category, version, executable lines (gcov line universe,
 number of MRs, test pairs (valid), mutants run, killed mutants in the strict kill matrix
 (kill cells that are also crash or timeout cells removed, as in the loader's kill_matrix_strict).
 
-Category is not stored in the packages; it is set in CATEGORY below (team proposal, see paper TODO).
+Category is not stored in the packages; it is set in CATEGORY below (team proposal).
 
 Usage (from code/):
   python experiments/run_subject_table.py <dir>/mteval_{sqlite,duckdb,replace,totinfo,tcas}_v1

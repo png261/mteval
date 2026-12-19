@@ -83,9 +83,9 @@ def main():
     bdir, out, pdirs = sys.argv[1], sys.argv[2], sys.argv[3:]
     fixes = sorted(d for d in os.listdir(bdir) if os.path.isfile(os.path.join(bdir, d, "buggy")))
     done = json.load(open(out)) if os.path.exists(out) else {}
-    todo = [(f, bdir, pdirs) for f in fixes if f not in done]
+    pending = [(f, bdir, pdirs) for f in fixes if f not in done]
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", "4"))) as ex:
-        for fix, res in ex.map(one_bug, todo):
+        for fix, res in ex.map(one_bug, pending):
             done[fix] = res
             json.dump(done, open(out + ".tmp", "w"), indent=1)
             os.replace(out + ".tmp", out)

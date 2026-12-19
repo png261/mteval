@@ -41,7 +41,7 @@ CLEAN_STATUSES = {"pass", "fail", "nondet", "nondet_or_status", "cov_empty", "co
 SUITES = range(1, 11)     # original suites; suite 0 = pairs outside the 10 suites, no reference row
 INPUT_KEYS = {"argv", "stdin", "file"}
 OUTCOME_KEYS = ("kills", "crashes", "timedout")
-# One outcome per (mutant, valid pair) cell (DATASET_TODO_v2 item 1); "pass" cells are not listed in cell_status.
+# One outcome per (mutant, valid pair) cell; "pass" cells are not listed in cell_status.
 CELL_STATUSES = ("pass", "violated", "crash", "timeout", "output_cap")
 ROW_FIELDS = ("valid_pairs", "line", "branch", "func", "mc_line", "killed", "crashed", "ms")
 COV_KINDS = ("line", "branch", "func")

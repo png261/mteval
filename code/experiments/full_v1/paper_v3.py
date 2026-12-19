@@ -1,4 +1,4 @@
-"""Paper v3 analysis: one primary analysis with the system as the unit (PAPER_TODO_v3.md, 18/12/2026).
+"""Paper v3 analysis: one primary analysis with the system as the unit (18/12/2026).
 
 Reads the committed per-system tau_b of the main run (results/meta/table4_rq1.csv, tau_all.csv), the share of pairs whose
 two arms run identically (TV2 run, tv2_v5/results/tables/RQ3_mh_subject.csv) and, optionally, extra per-system tau_b
