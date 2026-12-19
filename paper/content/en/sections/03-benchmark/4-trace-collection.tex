@@ -7,4 +7,3 @@
 Step 3 provides requirement (b), the coverage of each side.
 The two sides $t_a$, $t_b$ of each pair are run separately on a gcov-instrumented build, recording the executed lines, branches and functions and the execution count of each line.
 Because coverage is stored for \emph{each side} of \emph{each pair}, every measure in Section~\ref{sec:bg-criteria} can be computed without re-running the program.
-The data also expose a limitation of differential measures: in tcas and tot\_info, 93\% and 96\% of the valid pairs have two sides that execute exactly the same lines, so line-level MC is 0 on these pairs even though traditional coverage still increases.

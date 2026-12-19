@@ -1,8 +1,9 @@
 % 06-discussion / 1-guidelines. English version of ../vi; 18/12 (PAPER_TODO_v3): three recommendations ordered by certainty.
 \subsection{Practical Recommendations}
-The recommendations are ordered by the strength of the evidence.
+Each recommendation states the strength of its evidence.
 \begin{itemize}
-  \item \textit{When evaluating a criterion.} Follow the five-step protocol of Section~\ref{sec:metrics}. Fixing the size clearly matters ($\tau_b = 0.67$ from size alone); pooling MR combinations and Dirichlet MR shares raise the $\tau_b$ of MC on average, but with a CI containing 0 or a change below 0.1 (RQ2).
+  \item \textit{When evaluating a criterion (strong for size, weak for the rest).} Follow the five-step protocol of Section~\ref{sec:metrics}. Fixing the size clearly matters ($\tau_b = 0.67$ from size alone); pooling MR combinations and random (Dirichlet) MR shares raise the $\tau_b$ of MC on average, but with a CI containing 0 or a change below 0.1 (RQ2).
   \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, BCMD costs more to compute, and TSDm tends to be worse (RQ1); the cost of each measure is given in Section~\ref{sec:metrics}.
-  \item \textit{When to add MC (hypothesis).} Use MC only alongside coverage, not instead of it, and only when the two sides of a pair often execute differently; the share of identical pairs can be measured from traces without mutants (RQ3).  \item \textit{Building benchmarks.} Report separately the share of kills that occur only with a crash and the number of unreached mutants, because they change the ground truth (Section~\ref{sec:kills}).
+  \item \textit{When to add MC (hypothesis).} Use MC only alongside coverage, not instead of it, and only when the two sides of a pair often execute differently; the share of identical pairs can be measured from traces without mutants (RQ3).
+  \item \textit{Building benchmarks (descriptive).} Report separately the share of kills that occur only with a crash and the number of unreached mutants, because they change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}

@@ -28,7 +28,7 @@ This subsection shows why the data can be trusted: every package is checked auto
 The automatic checks are: every file matches \texttt{MANIFEST.sha256}, every kill cell lies on a valid pair, and in the SIR packages the original program is not killed; all 11 packages pass.
 The check also reports \emph{warnings}, i.e.\ properties of the data that bias the results if ignored: kills only through crash cells in the DBMSs, a low ratio of reached mutants, and pairs whose two sides have the same coverage in tcas.
 This check only confirms consistency; it does not certify that the data were generated correctly.
-The SQLite kill cells, first run with a fork-server to save time, were re-run with plain Mull; 18,180 cells (5\%) that could not be reproduced were removed.
+The SQLite kill cells, first run with a fork-server to save time, were re-run with plain Mull; 18,180 of the 387,407 re-run cells (5\%) could not be reproduced and were removed.
 
 Because there is not yet a standard set of criteria for data used to evaluate MT adequacy criteria, the packages are additionally validated against four criteria with thresholds that we set, based on the practice of fault datasets such as Defects4J~\cite{just2014defects4j} (Table~\ref{tab:checks}).
 Two misses of the agreement criterion are reported: Z3 exceeds the thresholds for MC and MS, because the test-pair pool of Ba et al.~\cite{ba2026mc} is not published and the two sides of a pair make Z3 run different engines; the MS of NoREC (0.6\%) is lower than the lowest value of Ba et al.\ (1.6\%), and the cause is not yet known.

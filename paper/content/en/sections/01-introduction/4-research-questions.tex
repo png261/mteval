@@ -1,14 +1,14 @@
 % 01-introduction / 4-research-questions. English version of ../vi; 18/12 (PAPER_TODO_v3).
-On this benchmark, we answer three research questions, each tied to a limitation above: RQ1 re-evaluates the published criteria, MC included, on the same ground truth and test suite size; RQ2 measures how much evaluation choices, such as scoring per MR or not controlling size, change the results; RQ3 asks when the intuition about differential measures holds.
+On this benchmark, we answer three research questions, each tied to a limitation above: RQ1 re-evaluates the published criteria, MC included, on the same ground truth and test suite size; RQ2 measures how much evaluation choices, such as pooling MR combinations or not controlling size, change the results; RQ3 asks when the intuition about differential measures holds.
 \begin{itemize}
   \item \RQ{1} (Effectiveness): With test suite size fixed, do published MT-specific criteria rank MT test suites by mutation score better than branch coverage, and by how much at most?
-  \item \RQ{2} (Evaluation protocol): How much do evaluation choices (pooling MR combinations, allocating pairs to MRs, not fixing test suite size) change the measured effectiveness of a criterion?
-  \item \RQ{3} (When it helps, exploratory): On which systems does differential coverage help, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
+  \item \RQ{2} (Evaluation protocol): How much do evaluation choices (pooling MR combinations, random MR shares, not fixing test suite size) change the measured effectiveness of a criterion?
+  \item \RQ{3} (When it helps, exploratory): On which systems does MC help, and does a characteristic measurable without mutants, the share of pairs whose two sides execute identically, predict it?
 \end{itemize}
 Each question has a decision rule, given in Section~\ref{sec:metrics}.
 The main findings are as follows.
 \begin{itemize}
   \item \textit{RQ1.} None of five published measures is reliably better than branch coverage: the upper CI bounds are \vHiBCMD{} (BCMD) and \vHiKMR{} (k-MR), Test Set Diameter tends to be worse, and MC is inconclusive (\vDMC{} [\vLoMC; \vHiMC]).
-  \item \textit{RQ2.} Considerably: size alone reaches $\tau_b = 0.67$; pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average (CI containing 0); random MR shares favor MC (\vAllocMC).
+  \item \textit{RQ2.} Considerably: size alone reaches $\tau_b = 0.67$; pooling MR combinations raises the $\tau_b$ of MC by \vPoolMC{} on average (CI containing 0); random (Dirichlet) MR shares favor MC (\vAllocMC).
   \item \textit{RQ3.} MC helps a lot on replace, grep and DuckDB but is worse on tot\_info, where 96\% of pairs execute identically; its advantage tends to shrink as this share grows, a hypothesis that is not significant with 11 systems.
 \end{itemize}

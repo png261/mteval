@@ -25,14 +25,14 @@ ORDER = ["sqlite", "duckdb", "z3", "grep", "replace", "print_tokens", "print_tok
 STYLE = {  # 19/12 (paper v3): baselines and the tested original measures only
     "C_line":        ("cov_line", "0.45", "--"),
     "C_branch":      ("cov_branch (baseline)", "black", "-"),
-    "MC_line":       ("MC_line", "tab:blue", "-"),
+    "MC_line":       (r"MC$_{\mathrm{line}}$", "tab:blue", "-"),
     "BCMD":          ("BCMD", "tab:orange", "-"),
-    "A_kMR3_branch": ("k-MR, k=3", "tab:green", "-"),
+    "A_kMR3_branch": (r"k-MR ($k$ = 3)", "tab:green", "-"),
     "TSDm":          ("TSDm", "tab:purple", "-"),
 }
 
 
-TITLES = {"totinfo": "tot_info", "print_tokens": "print_tokens", "print_tokens2": "print_tokens2"}
+TITLES = {"sqlite": "SQLite", "duckdb": "DuckDB", "z3": "Z3", "totinfo": "tot_info"}
 
 
 def main():

@@ -19,8 +19,8 @@ CI rộng vì kết quả rất khác nhau giữa các hệ thống: MC hơn \co
 Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB (0{,}39 so với 0{,}18) nhưng bằng trên SQLite (0{,}12 so với 0{,}12).
 So với \covline, baseline yếu hơn, lợi thế trung bình của MC lớn hơn (\vDMCLine{} [\vLoMCLine; \vHiMCLine]) nhưng vẫn chưa kết luận được.
 
-Các nhãn trên không đổi khi thay đáp án, kích thước bộ test hay biến thể (Bảng~\ref{tab:rq1} cho các biến thể và $k = 25$; các đáp án khác có trong kho mã nguồn, xem phần Tính sẵn có của dữ liệu).
-Với MS$_{crash}$ kết quả gần như không đổi; với MS$_{min}$ và với $k = 25$, ước lượng của MC còn giảm về khoảng 0 ($-0{,}01$ và $-0{,}03$), càng cho thấy lợi thế của MC không ổn định.
+Với các đáp án khác (trong kho mã nguồn, xem phần Tính sẵn có của dữ liệu), BCMD và k-MR vẫn có cận trên CI dưới 0{,}10 (nhiều nhất +0{,}05), TSDm vẫn có CI dưới 0, và MC vẫn chưa kết luận được với MS$_{crash}$ (+0{,}05 [$-0{,}07$; +0{,}17]); tuy nhiên với MS$_{min}$, MC giảm còn $-0{,}01$ [$-0{,}09$; +0{,}07], nên nhãn của nó thành \emph{không tốt hơn}.
+Với $k = 25$, ước lượng của MC cũng giảm ($-0{,}03$), càng cho thấy lợi thế của MC không ổn định.
 Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (+0{,}01) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$; các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1} (SCMD, SFHD, BFHD) từ $-0{,}05$ đến $-0{,}01$; k-MR với $k = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn; MTcoverage (+0{,}03 [$-0{,}01$; +0{,}08]) không được kiểm định.
 \input{tables/table4-rq1}
 

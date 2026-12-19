@@ -10,9 +10,9 @@
 
 \textit{Tính hợp lệ của kết luận.}
 Với 11 hệ thống, các phép so sánh có power thấp: với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC (\vDMC) loại được 0 với power 80\%, nên ``chưa kết luận'' ở RQ1 là do thiếu hệ thống, không phải thiếu bộ test.
-Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống.
+Một giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được (k-MR với $k = 3$: 8 hệ thống, TSDm: 6, TD: 1), nên các cách đo không được so trên cùng tập hệ thống; bảy trong 11 hệ thống là chương trình SIR có MR lấy từ cùng một bài~\cite{xie2013slice}, nên chúng chiếm tỷ trọng lớn trong trung bình không trọng số và có thể không độc lập.
 Thiết kế của phân tích chính (baseline, năm cách đo, ngưỡng của quy tắc kết luận RQ1 và RQ2, phép kiểm của RQ3) được chốt sau khi đã có kết quả sơ bộ, và phép kiểm của RQ3 là hậu nghiệm (post hoc); để hạn chế thiên lệch, việc chọn cách đo và baseline theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
-Kết quả của bảy chương trình SIR đã được tính lại từ gói dữ liệu công bố đến bốn chữ số thập phân; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập, kill của print\_tokens và print\_tokens2 chưa dựng lại được (Bảng~\ref{tab:checks}), và phân tích phân bổ MR của RQ2 dùng một cài đặt riêng không chấm \covbranch.
+Kết quả của bảy chương trình SIR đã được tính lại từ gói dữ liệu công bố đến bốn chữ số thập phân; grep, SQLite, DuckDB và Z3 chưa được chạy lại độc lập và kill của chúng chỉ được kiểm tra mẫu (200 ô mỗi hệ thống, Bảng~\ref{tab:checks}), kill của print\_tokens và print\_tokens2 chưa được dựng lại (Bảng~\ref{tab:checks}), và phân tích tỷ lệ MR ngẫu nhiên của RQ2 dùng một cài đặt riêng không chấm \covbranch.
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu; chúng tôi giảm thiểu bằng ba giá trị $k$ (25, 50, 100), ba seed (42, 1337, 2026), và lấy hệ thống làm đơn vị suy luận nên CI phản ánh khác biệt giữa các hệ thống.
@@ -28,6 +28,6 @@ Trên các DBMS, một phần đáng kể mutant chỉ bị kill qua các lần 
 
 \textit{Tính hợp lệ ngoại tại.}
 Benchmark chỉ gồm chương trình C/C++; tầng trung bình chỉ có grep, tầng lớn chỉ có ba hệ thống và chưa có trình biên dịch (Bảng~\ref{tab:subjects}).
-CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, không được đưa vào vì chạy toàn bộ 21.181 mutant của nó cần khoảng 2.800 giờ trên một tiến trình.
-Bản build Mull của chúng tôi sinh số mutant lệch nhẹ so với Ba và cộng sự (SQLite 19.361 so với 19.360; DuckDB và Z3 trùng khớp), chưa rõ nguyên nhân.
+CVC4, hệ thống lớn thứ tư của Ba và cộng sự~\cite{ba2026mc}, bị loại vì 21.181 mutant của nó cần khoảng 2.800 giờ chạy trên một tiến trình.
+Bản build Mull của chúng tôi sinh số mutant lệch nhẹ so với Ba và cộng sự (SQLite 19.361 so với 19.360 trước khi loại như ở Mục~\ref{sec:kills}; DuckDB và Z3 trùng khớp), chưa rõ nguyên nhân.
 Các MR của DBMS lấy từ SQLancer, nên kết luận có thể không áp dụng cho các họ MR khác.
