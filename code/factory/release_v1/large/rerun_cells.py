@@ -1,4 +1,4 @@
-"""Re-run listed (mutant, pair) cells of a large system and keep the status of each side (DATASET_TODO_v2 items 1, 5, 15).
+"""Re-run listed (mutant, pair) cells of a large system and keep the status of each side.
 
 Runs inside dc_<subject> with SUBJ set, with the same runner as the mutant run (mull_km.py; fork-server for SQLite and
 DuckDB when FSRV is set, plain runs for Z3). Unlike mutants/<k>.json, the result keeps each side's status

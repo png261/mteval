@@ -80,7 +80,7 @@ def test_timedout_key_counts_as_crash_and_strict_kill_view_excludes_crash_cells(
 
 
 def test_cell_status_gives_the_same_matrices_as_the_lists(tmp_path):
-    """DATASET_TODO_v2 item 1: crash and strict kill matrices built from cell_status equal those built from the lists."""
+    """Crash and strict kill matrices built from cell_status equal those built from the lists."""
     lists = [{"id": 0, "kills": [0, 1], "crashes": [1], "timedout": [2], "reached": 1},
              {"id": 1, "kills": [2], "crashes": [], "reached": 1}]
     with_status = [dict(lists[0], cell_status={"0": "violated", "1": "output_cap", "2": "timeout"}),

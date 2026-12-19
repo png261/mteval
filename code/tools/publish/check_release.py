@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-release gate (DATASET_TODO_v2 item 21): every check we run by hand before a Zenodo upload, in one command.
+"""Pre-release gate: every check we run by hand before a Zenodo upload, in one command.
 Exits 1 if any check fails; zen_upload.py must not be run then.
 
 usage: python tools/publish/check_release.py WORK_DIR PACKAGE.tar.gz ...

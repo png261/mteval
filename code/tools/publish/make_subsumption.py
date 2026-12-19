@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Write mutant_subsumption.json, the minimal mutant set of a package, which Subject reads instead of recomputing it
-(DATASET_TODO_v2 item 6).
+"""Write mutant_subsumption.json, the minimal mutant set of a package, which Subject reads instead of recomputing it.
 
 usage: python tools/publish/make_subsumption.py PACKAGE_DIR [OUT_FILE] [--exclude-mr MR ...]
        (default OUT_FILE: PACKAGE_DIR/mutant_subsumption.json; Z3: --exclude-mr sae, as the paper's ground truth)
@@ -12,7 +11,7 @@ Two sets, both over valid pairs only (the packages store kills on valid pairs):
                           MS_mt_min does not change when the file ships;
   minimal_mutants_strict  from strict kills (kills minus crashes minus timedout) without the pairs of --exclude-mr
                           MRs, the ground truth of the paper (Z3 drops SAE pairs: 37 of 96 killed).
-Which one MS_mt_min should use is a group decision (DATASET_TODO_v2 milestone M0, decision b).
+Which one MS_mt_min should use is a group decision.
 Standard library only, so it runs on the build server next to the packages.
 """
 import argparse

@@ -1,4 +1,4 @@
-"""DATASET_TODO_v2 item 15, SIR and grep: run N valid pairs (seed 2026) R times on the original program and count the
+"""SIR and grep: run N valid pairs (seed 2026) R times on the original program and count the
 pairs whose result changes between runs (output, status of a side, or the MR verdict).
 
 Runs inside dc_sqlite with the mounts of run_sir_prog.sh / run_grep.sh and uses sir_pipeline.run() itself, as the clean

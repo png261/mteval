@@ -208,8 +208,8 @@ def kill():
         env = dict(os.environ)
         env[m["id"]] = "1"
         rec = {"reached": [], "killed": [], "crashed": [], "timedout": []}
-        todo = reach.get((m["file"], m["line"]), [])
-        for n_run, pid in enumerate(todo):
+        pending = reach.get((m["file"], m["line"]), [])
+        for n_run, pid in enumerate(pending):
             p = P[pid]
             a, b = run(exe, p["a"], env), run(exe, p["b"], env)
             rec["reached"].append(pid)
@@ -217,7 +217,7 @@ def kill():
                 rec["timedout"].append(pid)
                 if MAX_TO and len(rec["timedout"]) >= MAX_TO:  # hanging mutant: stop, count as not killed (as the
                     rec["aborted_after_timeouts"] = True        # large tier's "unfinished" mutants)
-                    rec["not_run"] = len(todo) - n_run - 1
+                    rec["not_run"] = len(pending) - n_run - 1
                     break
             elif "signal" in (a["st"], b["st"]):
                 rec["crashed"].append(pid)

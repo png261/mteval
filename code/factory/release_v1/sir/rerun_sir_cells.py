@@ -1,4 +1,4 @@
-"""DATASET_TODO_v2 item 1, SIR and grep: re-run every crash and timeout cell with the 16 MB stdout cap and keep each
+"""SIR and grep: re-run every crash and timeout cell with the 16 MB stdout cap and keep each
 side's status and return code, so a side over the cap (SIGXFSZ, rc -25) is told apart from a real crash.
 
 The released kill data of most SIR programs and of grep mutants k < 1564 was produced without the cap (README.md,
