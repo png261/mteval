@@ -32,6 +32,12 @@ Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (
 Các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1}, gồm SCMD, SFHD và BFHD, từ $-0{,}05$ đến $-0{,}01$.
 k-MR với $q = 1$ ($-0{,}02$ [$-0{,}06$; +0{,}02]) thực chất là độ phủ của riêng các input nguồn.
 MTcoverage (+0{,}03 [$-0{,}01$; +0{,}08]) không được kiểm định.
+% Meta-metric khác: code/experiments/full_v1/results/meta/rank_agreement.csv, pooled_meta_report.md (pool_meta.py; trung vị qua gói, k = 100, m = M_s).
+Thứ hạng của các cách đo cũng ít phụ thuộc vào việc chọn $\tau_b$ (Bảng~\ref{tab:meta-robust}).
+Xếp 14 cách đo của Bảng~\ref{tab:rq1} theo từng meta-metric khác, các meta-metric tương quan và so sánh theo cặp cho thứ hạng gần với thứ hạng theo $\tau_b$ (Spearman giữa hai thứ hạng 0{,}84--0{,}98).
+Các meta-metric theo quyết định khớp kém hơn (0{,}43--0{,}61), và mutual information khớp kém nhất (0{,}30).
+Phép kiểm tra này so thứ hạng của $\tau_b$, không so $\Delta\tau$ với \covbranch.
+\input{tables/table4b-meta-robust}
 \input{tables/table4-rq1}
 
 Từ đây có hai câu hỏi.

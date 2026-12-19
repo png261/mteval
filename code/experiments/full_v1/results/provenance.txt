@@ -17,4 +17,4 @@ dirty files:
 ?? ../../mteval/metrics/fault/ms_mt_rel_strict.py
 ?? ../../tests/metrics/test_tv1_final.py
 python: Python 3.12.13
-host: localhost.localdomain  cpus: 16
+host: <host>  cpus: 16

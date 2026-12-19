@@ -212,7 +212,7 @@ class Subject:
             minimal_ids = {str(m) for m in minimal}
             self.telemetry["minimal_mask"] = np.array([i in minimal_ids for i in ids], dtype=bool)
         else:  # no shipped subsumption file: derive the minimal set from the kill matrix
-            self.telemetry["minimal_mask"] = minimal_mask_from_kills(kill, valid)
+            self.telemetry["minimal_mask"] = minimal_mask_from_kills(self.telemetry["kill_matrix_strict"], valid)
 
         crash_rate = crash.mean(axis=1)
         self.telemetry["mutant_crash_dominated"] = crash_rate >= CRASH_DOMINATED_RATE

@@ -39,7 +39,9 @@ Ba hệ thống lớn dùng tập toán tử mặc định của Mull, còn các
 Chúng tôi dùng mutant thay cho lỗi thật.
 Mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}.
 Tuy vậy, mức liên hệ khác nhau theo toán tử~\cite{gay2023operators}, và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
-Lỗi cài sẵn (SIR) và lỗi thật (SQLite) chỉ có ở một số hệ thống nên không được dùng làm đáp án (Mục~\ref{sec:kills}).
+Lỗi cài sẵn (SIR) và lỗi thật (SQLite) chỉ có ở một số hệ thống, và quá ít để làm đáp án thứ hai (Mục~\ref{sec:kills}). % data: code/experiments/full_v1/results/meta/real_fault_report_k100.md (real_fault_gt.py)
+Ở $k = 100$, chỉ 62 trên 216 lỗi được một số nhưng không phải mọi bộ test phát hiện (35 trong tcas, một trong SQLite, không có trong grep).
+So với tỉ lệ phát hiện lỗi, $\tau_b$ gộp của mọi cách đo đều nhỏ (\covbranch{} 0{,}00 [$-0{,}04$; 0{,}04], MC$_{line}$ 0{,}03 [$-0{,}03$; 0{,}09], mc\_hit 0{,}05 [0{,}00; 0{,}09]), nên phép kiểm tra này chưa kết luận được.
 Vì vậy, kết luận của bài là về mutant, không phải lỗi thật.
 Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và ở MS của các cặp NoREC trên SQLite và DuckDB (Mục~\ref{sec:quality}).
 Vì vậy, đáp án của Z3 và của các cặp NoREC có thể khác đáp án của bài gốc.

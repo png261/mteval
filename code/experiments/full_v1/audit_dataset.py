@@ -5,7 +5,7 @@ files contain (pairs, clean.json, mutants_all.json, mutants/, population, faults
 "killed" in several ways (so we can see which definition gives Team 1's numbers), and searches every
 JSON file for Team 1's values (e.g. 960) to find where they could come from.
 
-  python audit_dataset.py                  # uses MTEVAL_DATA_DIR (default /home/intekcom/mteval_1/data_duc)
+  python audit_dataset.py                  # uses MTEVAL_DATA_DIR (default <repo>/data)
 Writes dataset_audit.md and dataset_audit.json next to this script. Modifies nothing.
 """
 
@@ -18,7 +18,7 @@ import os
 import sys
 from pathlib import Path
 
-DATA = Path(os.environ.get("MTEVAL_DATA_DIR", "/home/intekcom/mteval_1/data_duc")) / "subjects"
+DATA = Path(os.environ.get("MTEVAL_DATA_DIR", Path(__file__).resolve().parents[3] / "data")) / "subjects"
 OUT = Path(__file__).resolve().parent
 
 # Team 1's table: subject -> (mutants, killed, pairs, size MB of the .tar.gz)

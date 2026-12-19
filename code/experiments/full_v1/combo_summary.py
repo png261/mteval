@@ -1,6 +1,6 @@
-"""Overnight step 5: one Markdown summary of the overnight run + a bundle for download.
+"""Combo run, step 5: one Markdown summary of the combo run + a bundle for download.
 
-Writes results_combo/OVERNIGHT_SUMMARY.md and results_combo_bundle_<time>.tar.gz (meta/, cost/, logs/,
+Writes results_combo/COMBO_SUMMARY.md and results_combo_bundle_<time>.tar.gz (meta/, cost/, logs/,
 summary, provenance; not the score chunks).
 """
 
@@ -40,7 +40,7 @@ def read(p):
 def main():
     out = C.OUT_DIR
     meta = out / C.META_NAME
-    L = ["# Overnight run — Figure 2 by MR combination, significance over m, metric cost",
+    L = ["# Combo run — Figure 2 by MR combination, significance over m, metric cost",
          "", f"Written {time.strftime('%Y-%m-%d %H:%M:%S %z')}. Data: `{C.DATA_DIR}`.", ""]
     prov = out / "provenance.txt"
     if prov.exists():
@@ -107,14 +107,14 @@ def main():
     L += ["## 4. Failures and warnings", ""] + (fails[:40] or ["- none"]) + [""]
     figs = sorted(glob.glob(str(meta / "fig3_rq2_trend_*.png")))
     L += ["## 5. Files", ""] + [f"- `{Path(p).relative_to(out)}`" for p in figs + sorted(glob.glob(str(meta / "*.csv")))]
-    (out / f"OVERNIGHT_SUMMARY{C.SUFFIX}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (out / f"COMBO_SUMMARY{C.SUFFIX}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
     bundle = out.parent / f"results_combo{C.SUFFIX}_bundle_{time.strftime('%Y%m%d_%H%M')}.tar.gz"
     with tarfile.open(bundle, "w:gz") as tar:
-        for p in [f"OVERNIGHT_SUMMARY{C.SUFFIX}.md", "provenance.txt", "pip_freeze.txt", C.META_NAME, "cost", "logs", "suites/_summary.json"]:
+        for p in [f"COMBO_SUMMARY{C.SUFFIX}.md", "provenance.txt", "pip_freeze.txt", C.META_NAME, "cost", "logs", "suites/_summary.json"]:
             if (out / p).exists():
                 tar.add(out / p, arcname=f"results_combo/{p}")
-    print(f"[summary] {out / f'OVERNIGHT_SUMMARY{C.SUFFIX}.md'}\n[summary] bundle {bundle}", flush=True)
+    print(f"[summary] {out / f'COMBO_SUMMARY{C.SUFFIX}.md'}\n[summary] bundle {bundle}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Overnight step 3: Figure 2 by MR combination + significance over m (outline V-B).
+"""Combo run, step 3: Figure 2 by MR combination + significance over m (outline V-B).
 
 For every subject, m and MR combination: tau_b(metric, MAIN_GT) over the suites of that combination
 (3 seeds pooled). Per (subject, m, metric): median, Q1, Q3 over combinations (outline: "trung vị kèm

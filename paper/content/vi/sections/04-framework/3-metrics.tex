@@ -47,7 +47,7 @@ Các cột TB RE của Bảng~\ref{tab:rq1} lấy trung bình $\tau_b$ qua các 
 \textbf{Cài đặt và chi phí.}
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói.
 Các cách đo dựa trên tập (độ phủ, MC, mc\_hit, k-MR) thường cần 10--75\,ms cho một bộ test, và tối đa 0{,}4\,s trên DBMS.
-Các cách đo khoảng cách theo cặp (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói, tới 77\,s và 230\,MB, rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
+Các cách đo khoảng cách theo cặp (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói, tới 77\,s và 230\,MB, rồi chấm mỗi bộ test gần như tức thì. % results_combo/COMBO_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)
 Mỗi cách đo có unit test và được đối chiếu với bài gốc, hoặc với mã gốc khi có, vd.\ MC với artifact của Ba và cộng sự.
 Registry của framework ghi nguồn và mức độ trung thành của từng cách đo. % nguồn: code/docs/REGISTRY.md (cột Source, Fidelity, Checked against)
 

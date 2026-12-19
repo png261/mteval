@@ -30,6 +30,12 @@ The variants lead to the same conclusions: MC$_{branch}$ (+0.05), MC$_{func}$ (+
 The other distances of Cao et al.\ in Table~\ref{tab:rq1}, SCMD, SFHD and BFHD, range from $-0.05$ to $-0.01$.
 k-MR with $q = 1$ ($-0.02$ [$-0.06$; +0.02]) is essentially the coverage of the source inputs alone.
 MTcoverage (+0.03 [$-0.01$; +0.08]) is not tested.
+% Other meta-metrics: code/experiments/full_v1/results/meta/rank_agreement.csv, pooled_meta_report.md (pool_meta.py; median over packages, k = 100, m = M_s).
+The ranking of the measures also depends little on the choice of $\tau_b$ (Table~\ref{tab:meta-robust}).
+When the 14 measures of Table~\ref{tab:rq1} are ranked by each other meta-metric, the correlation and pairwise meta-metrics give a ranking close to that of $\tau_b$ (Spearman between the two rankings 0.84--0.98).
+The decision-oriented meta-metrics agree less (0.43--0.61), and mutual information agrees least (0.30).
+This check compares rankings by $\tau_b$, not $\Delta\tau$ against \covbranch.
+\input{tables/table4b-meta-robust}
 \input{tables/table4-rq1}
 
 Two questions follow.

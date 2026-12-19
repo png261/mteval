@@ -46,7 +46,7 @@ The RE mean columns of Table~\ref{tab:rq1} average $\tau_b$ across systems with 
 \textbf{Implementation and cost.}
 We measured the computation cost on 20 test suites with $k = 100$ per package.
 The set-based measures (coverage, MC, mc\_hit, k-MR) typically need 10--75\,ms per test suite, and at most 0.4\,s on the DBMSs.
-The pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package, up to 77\,s and 230\,MB, and then score each test suite almost instantly. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
+The pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package, up to 77\,s and 230\,MB, and then score each test suite almost instantly. % results_combo/COMBO_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
 Each measure has unit tests and is checked against the original paper, or against the original code when available, e.g., MC against the artifact of Ba et al.
 The framework's registry records the source and fidelity of each measure. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
 

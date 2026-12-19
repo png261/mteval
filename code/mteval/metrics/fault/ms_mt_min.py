@@ -4,7 +4,6 @@ from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
 from mteval.references import AMMANN_MIN
-from mteval.metrics.fault._mutation import _suite_detection
 
 
 @register_metric("MS_mt_min", category="mutation", source=AMMANN_MIN)
@@ -20,11 +19,15 @@ class MinimalMTMutationScore(BaseAdequacyMetric):
     include_crashes = False
 
     def compute(self, suite_indices: np.ndarray, telemetry: Dict[str, Any]) -> float:
-        data = _suite_detection(suite_indices, telemetry, self.include_crashes)
         minimal = telemetry.get("minimal_mask")
-        if data is None or minimal is None:
-            return float("nan")  # no minimal set available: undefined, not zero
-        _, killed, valid = data
+        strict = telemetry.get("kill_matrix_strict")
+        if minimal is None or strict is None:
+            return float("nan")  # undefined, not zero
+        det = np.asarray(strict, dtype=bool)
+        suite = np.asarray(suite_indices, dtype=int)
+        killed = det[:, suite].any(axis=1) if len(suite) else np.zeros(det.shape[0], dtype=bool)
+        valid = telemetry.get("mutant_valid")
+        valid = np.ones(det.shape[0], dtype=bool) if valid is None else np.asarray(valid, dtype=bool)
         minimal = np.asarray(minimal, dtype=bool) & valid
         n_min = int(minimal.sum())
         return float(np.count_nonzero(killed & minimal) / n_min) if n_min else float("nan")
