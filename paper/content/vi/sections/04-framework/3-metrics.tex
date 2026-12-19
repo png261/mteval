@@ -31,10 +31,10 @@ với $Y = \mathrm{MS}$ và $Z$ là kích thước bộ test, là tương quan c
 
 \textbf{Suy luận.}
 Đơn vị phân tích là hệ thống.
-Với mỗi cách đo, chúng tôi lấy trung bình của $\Delta\tau$ qua các hệ thống mà cách đo xác định được, kèm CI 95\% theo phân phối $t$ với $n - 1$ bậc tự do và $p$-value của kiểm định $t$.
+Với mỗi cách đo, chúng tôi lấy trung bình của $\Delta\tau$ qua các hệ thống mà cách đo xác định được, kèm khoảng tin cậy (CI) 95\% theo phân phối $t$ với $n - 1$ bậc tự do và $p$-value của kiểm định $t$.
 Cách này phù hợp vì khác biệt giữa các hệ thống lớn hơn hẳn sai số trong từng hệ thống ($I^2$, tỷ lệ phương sai do khác biệt giữa các hệ thống, là 75--88\% với các cách đo vi sai): tăng số bộ test trong một hệ thống gần như không thu hẹp CI, chỉ thêm hệ thống mới làm được điều đó.
 $p$-value được hiệu chỉnh Holm~\cite{holm1979simple} trên các cách đo có ở ít nhất ba hệ thống; cách đo có ở ít hệ thống hơn (ở đây là TD) được báo cáo nhưng không kiểm định, nên bốn phép kiểm định đi vào hiệu chỉnh.
-Cột Gộp của Bảng~\ref{tab:rq1} gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta} và chỉ để mô tả.
+$\tau_b$ gộp của từng cách đo (Mục~\ref{sec:rq1}) gộp $\tau_b$ bằng random effects DerSimonian--Laird trên thang Fisher $z$~\cite{dersimonian1986meta} và chỉ để mô tả.
 
 \textbf{Cài đặt và chi phí.}
 Chi phí tính được đo trên 20 bộ test $k = 100$ mỗi gói: các cách đo dựa trên tập (độ phủ, MC, mc\_hit, k-MR) thường cần 10--75\,ms cho một bộ test (tối đa 0{,}4\,s trên DBMS), còn các cách đo khoảng cách theo cặp (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói (tới 77\,s, 230\,MB) rồi chấm mỗi bộ test gần như tức thì. % results_combo/OVERNIGHT_SUMMARY.md §1; peak = tracemalloc (chỉ cấp phát Python/numpy)

@@ -20,7 +20,7 @@ Fig.~\ref{fig:example} illustrates, on one test pair, the code that the executio
 \end{itemize}
 Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
 Each original paper has one primary measure (MC$_{line}$, BCMD, k-MR, TD, TSDm), chosen by the default or recommendation of that paper; the other variants (line, branch and function units; the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD; mc\_hit; TD$_{lev}$) serve only as robustness checks.
-MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not one of the primary measures, because our implementation has not yet been checked against the original definition; it is reported only as an extra row in Table~\ref{tab:rq1}.
+MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not one of the primary measures, because our implementation has not yet been checked against the original definition; it is reported only as an extra result (Section~\ref{sec:rq1}).
 Cao et al.\ and Giramata et al.\ evaluated their measures per MR or per pair; the aggregation to the test suite level is ours.
 The conclusions of the original papers in Table~\ref{tab:criteria} were drawn on different systems, ground truths and protocols, mostly per MR and without fixing the test suite size, so they cannot be compared directly with one another.
 \input{tables/table3-criteria}

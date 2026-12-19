@@ -5,4 +5,4 @@
 Every measure is compared with traditional coverage, the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite, computed on the same test suites under the same protocol (Section~\ref{sec:sampling}).
 The main baseline is \covbranch: it is stronger than \covline{} and defined on every system, whereas \covline{} is constant on tcas; results against \covline{} are reported alongside.
 An MT-specific measure is worth using only if it beats this baseline.
-In addition, a random score (\emph{Random} in Table~\ref{tab:rq1}), uniform on $[0,1]$ and generated deterministically from the seed and the set of pair indices of the test suite, gives the floor $\tau_b \approx 0$; it only checks the pipeline and is not used for comparison.
+In addition, a random score (\emph{Random}), uniform on $[0,1]$ and generated deterministically from the seed and the set of pair indices of the test suite, gives the floor $\tau_b \approx 0$; it only checks the pipeline and is not used for comparison.
