@@ -14,7 +14,7 @@
 \usepackage[fontsize=13pt]{scrextend} % Set fontsize=13pt
 % [MTEval] Page layout of the IT5440 course guide (III.1.2): A4, top 3.5 cm, bottom 3 cm, left/right 2.5 cm,
 % line spacing 1.5 lines. The template's own values were left 3, right 2, top 2, bottom 2.5 cm and spacing 1.2.
-\usepackage[a4paper,top=3.5cm,bottom=3cm,left=2.5cm,right=2.5cm,twoside]{geometry}
+\usepackage[a4paper,top=3.5cm,bottom=3cm,left=2.5cm,right=2.5cm]{geometry}
 \renewcommand{\baselinestretch}{1.5}
 \usepackage{graphicx}
 \usepackage{float}
@@ -144,13 +144,33 @@
 \AtBeginEnvironment{algorithm}{\linespread{1}\selectfont\colorlet{red}{black}}
 \captionsetup{font=small,labelfont=bf,textfont=md}
 \usepackage{rotating}
-% wide tables of the paper on a rotated page: \rotatedtable{tables/...}
+\usepackage{pdflscape,afterpage}
+% [MTEval] wide tables of the paper on a landscape page: \rotatedtable{tables/...}
+% pdflscape marks the page as rotated, so PDF viewers show it horizontally; \afterpage puts it on the
+% next page without cutting the running text short.
 \makeatletter
-\newcommand{\rotatedtable}[1]{\begingroup
-  \expandafter\let\csname table*\endcsname\sidewaystable \expandafter\let\csname endtable*\endcsname\endsidewaystable
+% [MTEval] The paper's tables and figures use \resizebox{\linewidth}{!}, sized for a two-column page; in this
+% one-column report that enlarges them past the body font. Here \resizebox{<width>}{!} only shrinks:
+% content wider than <width> is scaled down to it, narrower content keeps its natural size.
+\let\MTE@origresizebox\resizebox
+\newsavebox\MTE@box
+\NewDocumentCommand{\MTE@shrinkbox}{s m m +m}{%
+  \IfBooleanTF{#1}{\MTE@origresizebox*{#2}{#3}{#4}}{%
+    \def\MTE@h{#3}\def\MTE@bang{!}%
+    \ifx\MTE@h\MTE@bang
+      \sbox\MTE@box{#4}%
+      \begingroup\dimen@=\wd\MTE@box\let\width\dimen@
+        \dimen@ii=#2\relax\ifdim\dimen@ii>\wd\MTE@box\dimen@ii=\wd\MTE@box\fi
+        \MTE@origresizebox{\dimen@ii}{!}{\usebox\MTE@box}%
+      \endgroup
+    \else\MTE@origresizebox{#2}{#3}{#4}\fi}}
+\let\resizebox\MTE@shrinkbox
+\newcommand{\MTE@pcolumns}{\renewcommand{\tabularxcolumn}[1]{p{##1}}}
+\newcommand{\rotatedtable}[1]{\afterpage{\begin{landscape}\begingroup
+  \expandafter\let\csname table*\endcsname\table \expandafter\let\csname endtable*\endcsname\endtable
+  \MTE@pcolumns
   \let\paperresizebox\resizebox \renewcommand{\resizebox}[2]{\paperresizebox{\linewidth}{!}}%
-  \AtBeginEnvironment{sidewaystable}{\renewcommand{\@floatboxreset}{\linespread{1}\selectfont\colorlet{red}{black}}}%
-  \input{#1}\endgroup}
+  \input{#1}\endgroup\end{landscape}}}
 \makeatother
 \renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.7}
 \setcounter{topnumber}{3}\setcounter{totalnumber}{5}

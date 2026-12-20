@@ -23,9 +23,9 @@
   \centering
   \caption{So sánh \mteval{} với các nghiên cứu trước ($\checkmark$: có; $\times$: không; ``một phần'': chỉ ở một phần thực nghiệm; --: không áp dụng (không phải MT); $\ddagger$: mã và bảng tổng hợp, không có dữ liệu từng cặp; $\dagger$: số dòng mã (LOC) theo cách đếm của bài gốc, khác cách đếm ở Bảng~\ref{tab:subjects}). Chỉ \mteval{} vừa có dữ liệu từng cặp, vừa kiểm soát kích thước bộ test và công bố dữ liệu.}
   \label{tab:related}
-  \small
-  \resizebox{\textwidth}{!}{%
-  \begin{tabular}{lcccccc}
+  \small\setlength{\tabcolsep}{4pt}%
+  % [MTEval] report: portrait page, columns wrap to the text width (no rotation, no scaling)
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.35cm}>{\centering\arraybackslash}p{1.45cm}>{\centering\arraybackslash}p{1.25cm}@{}}
     \toprule
     Công trình & Đối tượng MT & Số cách đo so sánh & Quy mô hệ thống & Dữ liệu từng cặp & Kiểm soát kích thước & Công bố dữ liệu \\
     \midrule
@@ -37,5 +37,5 @@
     \midrule
     \mteval{} (bài này)                                     & $\checkmark$ & 5 (+2 baseline) & 11 hệ thống, 135--507,768 LOC & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
     \bottomrule
-  \end{tabular}}
+  \end{tabularx}
 \end{table*}
