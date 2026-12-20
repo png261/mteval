@@ -39,11 +39,11 @@ Thumbs.db
 ~$*
 
 # PDFs built locally by build-pdf.sh. Committed: the IEEE and arXiv papers and the report
-# (course notice 2.2, 2.3); the slide PDF is exported to presentations/3rd_report.pdf.
+# (course notice 2.2, 2.3); the slide PDF is copied to presentations/final_report.pdf.
 paper/*/*/main.pdf
 !paper/ieee/vi/main.pdf
 !paper/ieee/en/main.pdf
 !paper/arxiv/en/main.pdf
 paper/ieee/vi/main-final.pdf
-slide/main.pdf
+presentations/final_report/main.pdf
 build.log

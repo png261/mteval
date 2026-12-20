@@ -39,7 +39,7 @@ Each claim, with its data, script and verification status: [`evidence/README.md`
 | Paper (English, arXiv preprint) | [`paper/arxiv/en/main.pdf`](paper/arxiv/en/main.pdf) | [`paper/arxiv/en/main.tex`](paper/arxiv/en/main.tex) |
 | Paper (Vietnamese, IEEE) | [`paper/ieee/vi/main.pdf`](paper/ieee/vi/main.pdf) | [`paper/content/vi/`](paper/content/vi/) |
 | Report (term paper) | [`report/main.pdf`](report/main.pdf) | [`report/`](report/) |
-| Slides (final) | [`presentations/3rd_report.pdf`](presentations/3rd_report.pdf) | [`slide/`](slide/) |
+| Slides (final) | [`presentations/final_report.pdf`](presentations/final_report.pdf) | [`presentations/final_report/`](presentations/final_report/) |
 | Tool `mteval` | — | [`code/`](code/README.md): [INSTALL](code/INSTALL.md), [REPRODUCE](code/REPRODUCE.md) |
 | Evidence | — | [`evidence/README.md`](evidence/README.md) |
 | Research blueprint | — | [`research/README.md`](research/README.md) |
@@ -55,8 +55,7 @@ All PDFs are built with `./build-pdf.sh` (tectonic).
 | [`code/`](code/) | **Code** – Source code the team implemented (the `mteval` package, experiments, tests, docs). |
 | [`paper/`](paper/) | **Paper** – The research paper: shared content in `paper/content/`, one folder per format and language in `paper/<type>/<language>/` (IEEE vi/en, ACM, Springer LNCS, Elsevier, arXiv). |
 | [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template): front matter, 7 chapters (one file per section), appendices. |
-| [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
-| [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
+| [`presentations/`](presentations/) | **Presentation** – Progress decks (`1st_report.pdf`, `2nd_report.pdf`) and the final deck: [`final_report.pdf`](presentations/final_report.pdf), source in [`final_report/`](presentations/final_report/) (HUST_Beamer). |
 | [`evidence/`](evidence/README.md) | **Evidence** – Each main claim of the paper with its source data, script and verification status. |
 | [`research/`](research/README.md) | **Research** – Plan for the follow-up research. |
 | [`references/novelty_matrix.md`](references/novelty_matrix.md) | Matrix of novelty: what MTEval takes from prior work and what it adds. |
@@ -79,9 +78,9 @@ mteval/
 │   ├── frontmatter/ #   cover, topic, pledge, abbreviations, abstract, duty roster
 │   ├── chapters/    #   NN-name.tex + NN-name/K-section.tex
 │   └── appendix/    #   one appendix per file
-├── slide/           # Slide: final presentation source (course guide)
 │   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
-├── presentations/   # Presentation: weekly slides (PDF)
+├── presentations/   # Presentation: progress decks (PDF) and the final deck
+│   └── final_report/ #   source of final_report.pdf: sections/NN-part.tex + NN-part/K-slide.tex
 ├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  AI_USAGE.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
