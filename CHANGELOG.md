@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+### Removed (20/12/2026)
+* `mteval.gatekeeper` (CLI `mteval gatekeeper`, SARIF summary) and `mteval.noether`: unvalidated default thresholds, not used by the
+  paper or the experiments (review comment 24). The Defect4MR pattern labels in the data are kept.
+### Changed (20/12/2026)
+* `references.bib`: DOIs for the four arXiv preprints, Holm 1979 (JSTOR) and Chen et al. 1998 (its arXiv posting).
 ### Added (20/12/2026)
 * Equivalent mutants: `experiments/full_v1/equivalent_mutants.py` compares the optimised code of every mutant with the original. 230 of the
   44,403 mutants are equivalent and none of them is killed, so the mutation score does not change (`results/equivalent/`).
