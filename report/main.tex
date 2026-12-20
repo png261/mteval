@@ -59,13 +59,14 @@
 \input{chapters/05-framework}
 \input{chapters/06-evaluation}
 \input{chapters/07-conclusion}
-\newpage
 
-% [MTEval] Shared bibliography with the arXiv paper; IEEE style as the course guide (III.1.3) asks.
-\phantomsection\addcontentsline{toc}{section}{\numberline {}TÀI LIỆU THAM KHẢO}
-\bibliographystyle{../paper/content/IEEEtran-doi}
-\bibliography{bstctl,../paper/content/references}
-
-\newpage
+% [MTEval] Order of the course guide (III.1.1): appendix, then references.
 \input{appendix}
+
+% [MTEval] Shared bibliography with the arXiv paper; IEEE style as the course guide (III.1.3) asks,
+% with "và cộng sự" for more than 3 authors (report copy of the .bst).
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{\numberline {}TÀI LIỆU THAM KHẢO}
+\bibliographystyle{IEEEtran-doi-vi}
+\bibliography{bstctl,../paper/content/references}
 \end{document}
