@@ -96,10 +96,13 @@
 }
 
 % ---------- [MTEval] Chapter heading as in the template ("CHAPTER N. TITLE"), numbered automatically ----------
+% [MTEval] Chapter-level heading: starts on a new page after all pending floats (\clearpage)
+% and is left-aligned (other \section headings, e.g. the front matter, stay centred).
+\newcommand{\leftchapterhead}[1]{{\titleformat*{\section}{\fontsize{16pt}{19.2pt}\selectfont \bfseries \raggedright}\section*{#1}}}
 \newcommand{\chapterhead}[1]{%
-  \newpage\suppressfloats[t]%
+  \clearpage\suppressfloats[t]%
   \refstepcounter{section}%
-  \section*{CHƯƠNG \thesection. #1}%
+  \leftchapterhead{CHƯƠNG \thesection. #1}%
   \addcontentsline{toc}{section}{\numberline{}CHƯƠNG \thesection. #1}%
   \setcounter{subsection}{0}\setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}}
 
