@@ -32,6 +32,7 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 | [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
 | [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
 | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | **Contributions** – Team structure, each member's contributions and the project timeline. |
+| [`AI_USAGE.md`](AI_USAGE.md) | **AI usage** – AI tools used, their scope, and how the team verified the results. |
 
 ```
 mteval/
@@ -51,7 +52,7 @@ mteval/
 ├── slide/           # Slide: final presentation source (course guide)
 │   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
 ├── presentations/   # Presentation: weekly slides (PDF)
-├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  CHANGELOG.md
+├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  AI_USAGE.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
 
