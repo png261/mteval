@@ -1,7 +1,7 @@
-# Final presentation (Slide bảo vệ), outline
+# Final presentation (Slide bảo vệ)
 
 Deliverable 3 of section IV of the course guide, on the **HUST_Beamer** theme (same look as `../2nd_report.pdf`).
-Outline only: every slide has bullets, a "Ý chính" line and a red `\TODO{}`.
+Complete for submission round 3; the PDF is [`../final_report.pdf`](../final_report.pdf).
 
 ## Where to edit
 

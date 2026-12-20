@@ -1,7 +1,7 @@
-# Full report (Báo cáo đầy đủ), outline
+# Full report (Báo cáo đầy đủ)
 
 Deliverable 1 of section IV of the course guide ("Hướng dẫn làm và nộp tiểu luận IT5440, kỳ 2026.1"), written on the **HUST graduation thesis template (ENG VER)**.
-Outline only: every part has a gray "[To be written]" box and a red `\TODO{}`.
+Complete for submission round 3; the PDF is [`main.pdf`](main.pdf). Drafting notes print only with `\shownotestrue` in `preamble.tex`.
 
 ## Where to edit
 
@@ -13,7 +13,7 @@ Outline only: every part has a gray "[To be written]" box and a red `\TODO{}`.
 | Appendix A–D | `appendix/*.tex` |
 | Page layout, fonts, headings | `preamble.tex` |
 
-Each section file starts with `\owner{\TODO{name}}`, so the work can be split between members.
+Who did what is recorded in [`../CONTRIBUTIONS.md`](../CONTRIBUTIONS.md); a section may carry an `\owner{}` note, shown only with `\shownotestrue`.
 
 ## Layout (course guide III.1.2)
 
