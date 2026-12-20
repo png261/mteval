@@ -46,8 +46,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Viết và hoàn thiện Mục III (benchmark) và Bảng III.
 - Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm) vì kiểm định cũ không đủ độ phân giải; 9/36 phép so sánh có ý nghĩa.
 - Kiểm tra độ bền của kết luận: bỏ lần lượt từng hệ thống và dùng lỗi cài sẵn cho RQ1, kiểm tra cách gộp cho RQ2.
-- Sửa tập mutant bị kill của Z3 (loại cặp SAE, còn 96 thay vì 125) và tính lại mọi số liên quan.
-- Lọc mutant tương đương trên 11 hệ thống: 230/44.403 mutant, không mutant nào bị kill.
+- Sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
 - *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
