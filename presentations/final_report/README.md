@@ -1,6 +1,6 @@
 # Final presentation (Slide bảo vệ), outline
 
-Deliverable 3 of section IV of the course guide, on the **HUST_Beamer** theme (same look as `presentations/2nd_report.pdf`).
+Deliverable 3 of section IV of the course guide, on the **HUST_Beamer** theme (same look as `../2nd_report.pdf`).
 Outline only: every slide has bullets, a "Ý chính" line and a red `\TODO{}`.
 
 ## Where to edit
@@ -20,4 +20,4 @@ make pdf            # latexmk -xelatex
 tectonic main.tex
 ```
 
-When done, export to `presentations/3rd_report.pdf` and add a line to that folder's README. Set `\shownotesfalse` in `main.tex` to hide TODOs.
+`./build-pdf.sh presentations/final_report` (repo root) builds it and copies the PDF to `../final_report.pdf`. Set `\shownotesfalse` in `main.tex` to hide TODOs.

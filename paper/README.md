@@ -26,7 +26,7 @@ To add a format or language: new folder `<type>/<language>/` with a `main.tex` t
 
 Build every format locally with `./build-pdf.sh` from the repository root (tectonic); there is no CI build for the PDFs.
 
-The course deliverables are elsewhere: the full report in [`../report/`](../report/), the slides in [`../slide/`](../slide/).
+The course deliverables are elsewhere: the full report in [`../report/`](../report/), the slides in [`../presentations/final_report/`](../presentations/final_report/).
 
 ## Final deliverables (course guide, section IV)
 
@@ -34,6 +34,6 @@ The course deliverables are elsewhere: the full report in [`../report/`](../repo
 |:-:|:---|:---|:---|
 | 1 | Full report (Báo cáo đầy đủ) | [../report/](../report/) | outline |
 | 2 | Short report (Báo cáo tóm tắt, arXiv paper) | [ieee/vi/](ieee/vi/) and the other format folders | drafted |
-| 3 | Slides (Slide trình bày) | [../slide/](../slide/) → `../presentations/3rd_report.pdf` | outline |
+| 3 | Slides (Slide trình bày) | [../presentations/final_report/](../presentations/final_report/) → `../presentations/final_report.pdf` | outline |
 | 4 | Guides (Tài liệu hướng dẫn) | [../code/README.md](../code/README.md), [../code/docs/](../code/docs/) | exists |
 | 5 | Source code + data | [../code/](../code/), Zenodo 10.5281/zenodo.24424157 | exists |

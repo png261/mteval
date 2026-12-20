@@ -2,7 +2,7 @@
 
 Guidance for AI coding agents working in `presentations/`.
 
-Weekly presentation PDFs.
+Presentation decks: the progress decks as PDF and the final deck with its source.
 
-- Name files `Nth_report.pdf` (1st_report.pdf, 2nd_report.pdf, ...) in delivery order and list each in [README.md](README.md).
-- Only exported PDFs belong here; do not modify existing ones.
+- Progress decks `1st_report.pdf`, `2nd_report.pdf`: exported PDFs, do not modify them; list each in [README.md](README.md).
+- Final deck: source in `final_report/` (see its AGENTS.md); `./build-pdf.sh` at the repo root writes `final_report.pdf`. Edit the source, not the PDF.

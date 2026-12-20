@@ -10,7 +10,7 @@ command -v tectonic >/dev/null || { echo "tectonic not found: brew install tecto
 
 targets=("$@")
 if [ ${#targets[@]} -eq 0 ]; then
-  targets=(paper/ieee/vi paper/ieee/en paper/acm/en paper/lncs/en paper/elsevier/en paper/arxiv/en report slide)
+  targets=(paper/ieee/vi paper/ieee/en paper/acm/en paper/lncs/en paper/elsevier/en paper/arxiv/en report presentations/final_report)
 fi
 
 pages() { command -v pdfinfo >/dev/null && pdfinfo "$1" | awk '/^Pages/ {print $2 " pages"}' || true; }
@@ -31,6 +31,10 @@ for d in "${targets[@]}"; do
       echo "FAIL $d/main-final.tex"; failed=1
     fi
     rm -f "$d/main-final.tex"
+  fi
+  # the final deck is submitted as presentations/final_report.pdf
+  if [ "$d" = presentations/final_report ] && [ -f "$d/main.pdf" ]; then
+    cp "$d/main.pdf" presentations/final_report.pdf && echo "copy $d/main.pdf -> presentations/final_report.pdf"
   fi
 done
 exit $failed
