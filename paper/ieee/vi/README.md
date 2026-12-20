@@ -9,5 +9,5 @@ make pdf                       # latexmk -pdf (pdfLaTeX, as arXiv): needs TeX Li
 make arxiv                     # self-contained source tarball for arXiv (content copied next to main.tex)
 ```
 
-The bibliography uses `IEEEtran-vi.bst` (IEEEtran.bst with "và cộng sự" instead of "et al.") and `bstctl.bib` (more than 3 authors → first author + "và cộng sự"), as the course guide (III.1.3) asks.
+The bibliography uses `IEEEtran-vi.bst` (IEEEtran.bst with "và cộng sự" instead of "et al.", and DOIs printed) and `bstctl.bib` (more than 3 authors → first author + "và cộng sự"), as the course guide (III.1.3) asks.
 

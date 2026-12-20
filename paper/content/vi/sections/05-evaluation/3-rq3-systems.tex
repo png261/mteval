@@ -5,15 +5,20 @@
 % 19/12: RQ3 mở rộng cho bốn cách đo tính được trên nhiều hệ thống (yêu cầu: không RQ nào chỉ về một cách đo); phân tích odds ratio của MC chuyển sang Mục VI-A.
 \subsection{RQ3 (khám phá): Các cách đo hữu ích ở đâu}
 \label{sec:rq3}
-\rqanswer{3}{Với MC và BCMD thì có: mỗi cách đo giúp ích ở một số hệ thống và kém hơn ở một số khác. k-MR và TSDm dao động ít hơn và không giúp ích ở đâu. Tỷ lệ cặp giống hệt không dự báo được lợi thế của cách đo nào trong bốn cách đo: mọi CI của hệ số góc đều chứa 0.}
+\rqanswer{3}{ Chỉ với MC: nó giúp ích ở ba hệ thống và kém hơn ở một. BCMD kém hơn ở ba hệ thống và không giúp ích ở đâu. k-MR và TSDm dao động ít hơn: chúng cũng không giúp ích ở đâu, và kém hơn ở \vRworseKMR{} và \vRworseTSD{} hệ thống. Chưa thấy bằng chứng là tỷ lệ cặp giống hệt dự báo được lợi thế của cách đo nào trong bốn cách đo: mọi CI của hệ số góc đều chứa 0, nhưng mỗi CI chỉ dựa trên 6 đến 11 hệ thống. Hai đặc điểm khác cũng vậy: tỷ lệ mutant được chạy tới và tỷ lệ mutant chỉ bị kill qua crash hoặc timeout.}
 \input{tables/table6-rq3-identical}
 RQ3 hỏi liệu lợi thế trung bình ở RQ1 có che giấu khác biệt lớn giữa các hệ thống không, và người dùng có biết trước được một cách đo giúp ích ở đâu không.
 Chúng tôi kiểm tra một đặc điểm mà người dùng đo được từ trace, không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng. Phép kiểm này là hậu nghiệm (Mục~\ref{sec:threats}).
 
 Ở Bảng~\ref{tab:rq3-identical}, $\Delta\tau$ của MC trải từ \vRminMC{} đến \vRmaxMC{}: nó giúp ích ở \vRhelpsMC{} hệ thống (replace, grep và DuckDB) và kém hơn ở \vRworseMC{} (tot\_info).
-BCMD giúp ích ở \vRhelpsBCMD{} hệ thống (Z3) và kém hơn ở \vRworseBCMD{} (grep, print\_tokens và tot\_info).
-Cùng một hệ thống có thể có lợi cho cách đo này mà không có lợi cho cách đo khác: ở Z3, BCMD hơn +0{,}16 trong khi MC chỉ hơn +0{,}01; ở grep, MC hơn +0{,}21 trong khi BCMD kém 0{,}15.
+BCMD không giúp ích ở hệ thống nào và kém hơn ở \vRworseBCMD{} (grep, print\_tokens và tot\_info).
+Cùng một hệ thống có thể có lợi cho cách đo này mà không có lợi cho cách đo khác: ở grep, MC hơn +0{,}21 trong khi BCMD kém 0{,}15.
 
 Hệ số góc bình phương tối thiểu của $\Delta\tau$ theo tỷ lệ cặp giống hệt là \vRslopeMC{} cho mỗi 10 điểm phần trăm với MC, CI 95\% [\vRslopeLoMC; \vRslopeHiMC], và \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] với BCMD.
 Với k-MR và TSDm nó gần bằng 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] và \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. Cả bốn CI đều chứa 0.
 Với 11 hệ thống, tỷ lệ này còn trùng với tầng quy mô và nguồn của các MR: cả ba hệ thống lớn đều có 0\%, nên không tách được ảnh hưởng của chúng.
+
+% Hệ số góc: results/meta_v3/rq3_moderators.csv (paper_v3.py); dữ liệu: code/experiments/tv2_v5/results/tables/FU_moderator_data.csv.
+Chúng tôi cũng thử hai đặc điểm cần có dữ liệu mutant: tỷ lệ mutant được ít nhất một cặp chạy tới, và tỷ lệ mutant bị kill mà chỉ bị kill qua các lần chạy crash hoặc timeout.
+Mọi CI tính được đều chứa 0, nên cũng chưa thấy bằng chứng là hai đặc điểm này dự báo được lợi thế của cách đo nào.
+Bằng chứng này yếu: đặc điểm thứ hai chỉ khác 0 ở SQLite và DuckDB, còn với TSDm, tỷ lệ mutant được chạy tới chỉ thay đổi từ 94\% đến 100\%.

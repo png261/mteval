@@ -1,16 +1,18 @@
 # experiments/tv2_v5 — TV2 cross-check analysis on the 11 MTEval v1 packages
 
-Committed results of the second, separately implemented analysis in Section V of the paper (TV2, Nguyễn Đình Quang Anh):
-Table V (Δτ against `C_line`, Hartung–Knapp CI, Holm, MDE), the Mantel–Haenszel odds ratio of RQ3, Table VIII (meta-regression on
-system characteristics) and the meta-metric audit. The scripts live one level up (`experiments/*tv2*.py`); `experiments/outputs/` is
-git-ignored, so the results of the runs of 08–09/12/2026 are copied here.
+Committed results of the second, separately implemented analysis (TV2, Nguyễn Đình Quang Anh): Δτ against `C_line` (Hartung–Knapp CI,
+Holm, MDE), the Mantel–Haenszel odds ratio, the meta-regression on system characteristics and the meta-metric audit.
+The tables are in Sections 5.4 and 6.6 of the term-paper report. Until mid-December 2026 the first and third were Tables V and VIII of the
+paper; in the current paper those numbers belong to other tables (`../full_v1/paper_v3.py`, `../full_v1/seeded_fault_check.py`). The scripts live one level up (`experiments/*tv2*.py`); `experiments/outputs/` is
+git-ignored, so the results of the runs of 08–09/12/2026 are copied here. The Z3 rows were recomputed on 20/12/2026 without the kills of SAE pairs
+(see `results/provenance.txt`).
 
-## Check the paper's numbers (seconds, no data package needed)
+## Check the numbers (seconds, no data package needed)
 ```bash
 cd code
-python experiments/tv2_v5/check_tables.py     # recomputes Table V, MDE, pooled OR and Table VIII from the per-system CSV files
+python experiments/tv2_v5/check_tables.py     # recomputes the pooled Δτ, MDE, pooled OR and meta-regression from the per-system CSV files
 python experiments/make_tv2_paper_assets.py --inp experiments/tv2_v5/results --paper /tmp/vi --paper-en /tmp/en
-                                               # (create /tmp/{vi,en}/tables and /tmp/vi/figures first) writes the paper's TV2 tables and
+                                               # (create /tmp/{vi,en}/tables and /tmp/vi/figures first) writes the TV2 tables and
                                                # \tv... numbers from the committed results; they are identical to paper/content/*/tables
 ```
 
@@ -30,15 +32,15 @@ Quick check on one small package (about 6 minutes): `python experiments/run_tv2_
 tcas rows of `results/meta.csv` exactly. Runtimes, package checksums and the provenance note are in `results/provenance.txt`.
 
 ## Files
-| File | Content | Used in the paper |
+| File | Content | Used in |
 |:---|:---|:---|
-| `results/tables/RQ1_delta_subject.csv` | Δτ against C_line per system, k, design, measure; paired bootstrap SE and CI (B = 1000) | input of Table V |
-| `results/tables/RQ1_delta_pooled.csv` | pooled Δτ (DerSimonian–Laird, Hartung–Knapp CI), Holm over 17 measures, decision | Table V |
-| `results/tables/FU_power.csv` | MDE at 80% power (α = 0.05 and first Holm step) | Table V, column MDE |
-| `results/tables/FU_decomposition.csv`, `FU_se_inflation.csv` | Table IV vs Table V; CI when the bootstrap SE is inflated | Section V-A |
-| `results/tables/RQ3_mh_subject.csv`, `RQ3_mh_pooled.csv` | Mantel–Haenszel OR per system and pooled | Section V-C |
-| `results/tables/FU_moderators.csv`, `FU_moderator_data.csv` | meta-regression on six system characteristics | Table VIII |
-| `results/tables/RQ2_regression*.csv` | mixed-effects regressions (design, tier, m, k) | Section V-B |
-| `results/tables/B_health.csv`, `A_calibration.csv` | meta-metric audit with oracle / noise / anti controls | Discussion |
-| `results/meta.csv`, `seeded_meta.csv` | every meta-metric per cell (496 cells × 21 measures and controls); seeded-fault scores of the 7 SIR programs | all of the above |
+| `results/tables/RQ1_delta_subject.csv` | Δτ against C_line per system, k, design, measure; paired bootstrap SE and CI (B = 1000) | report 6.6, per-system table |
+| `results/tables/RQ1_delta_pooled.csv` | pooled Δτ (DerSimonian–Laird, Hartung–Knapp CI), Holm over 17 measures, decision | report 6.6, comparison with line coverage |
+| `results/tables/FU_power.csv` | MDE at 80% power (α = 0.05 and first Holm step) | the same table, column MDE |
+| `results/tables/FU_decomposition.csv`, `FU_se_inflation.csv` | why the main analysis and this one give different sizes; CI when the bootstrap SE is inflated | report 6.6 |
+| `results/tables/RQ3_mh_subject.csv`, `RQ3_mh_pooled.csv` | Mantel–Haenszel OR per system and pooled | paper, Section VI-A; report 6.6 |
+| `results/tables/FU_moderators.csv`, `FU_moderator_data.csv` | meta-regression on six system characteristics | report 6.6; the data file also feeds the RQ3 check of the paper (Section V-C) |
+| `results/tables/RQ2_regression*.csv` | mixed-effects regressions (design, tier, m, k) | report 6.6 |
+| `results/tables/B_health.csv`, `A_calibration.csv` | meta-metric audit with oracle / noise / anti controls | report 5.4 |
+| `results/meta.csv`, `seeded_meta.csv` | every meta-metric per cell (492 cells × 21 measures and controls); seeded-fault scores of the 7 SIR programs | all of the above |
 | `results/run_info.json`, `provenance.txt`, `pip_freeze.txt` | parameters, package checksums, environment | — |

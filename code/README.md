@@ -98,9 +98,9 @@ The Zenodo record [`10.5281/zenodo.24424157`](https://doi.org/10.5281/zenodo.244
 
 ## 🔬 Defect4MR Scientific Computing & AI-for-Science Benchmark
 
-In addition to industrial large systems, MTEval integrates the **Defect4MR Benchmark** ([Zenodo DOI: 10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424)) comprising **49 verified real-world defects** across **20 HPC and AI-for-Science libraries**.
+In addition to industrial large systems, MTEval integrates the **Defect4MR Benchmark** ([Zenodo DOI: 10.5281/zenodo.21203424](https://doi.org/10.5281/zenodo.21203424)) comprising **49 recorded defects (34 verified, 15 candidates)** across **22 HPC and AI-for-Science libraries**.
 
-Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions with public upstream fix commits) and is grounded in one of the **5 Noether Meta-Patterns**:
+Every verified defect features **two-arm discrimination** (`buggy` vs `fixed` revisions with public upstream fix commits) and is grounded in one of the **5 Noether Meta-Patterns**:
 
 | Noether Meta-Pattern | Physical / Algebraic Symmetry | Real Defects | Verified Full | Upstream HPC & AI Projects |
 |:---|:---|:---:|:---:|:---|
@@ -109,7 +109,7 @@ Every defect features **two-arm discrimination** (`buggy` vs `fixed` revisions w
 | **$m_{\text{inv}}$** (Invariance & Symmetry) | Lie Group Equivariance & Conservation | **4** | 4 | flame/blis, GraphBLAS, SciPy.sparse |
 | **$m_{\text{adj}}$** (Adjointness & Duality) | Spectral Duality & Self-Adjointness | **2** | 2 | OpenMathLib/OpenBLAS, Reference-LAPACK, icl-utk-edu/magma |
 | **$m_{\text{rev}}$** (Reversibility & Trajectory)| Symplectic Invertibility & Round-trip | **8** | 6 | FFTW3, vislearn/FrEIA, lammps, SciML/OrdinaryDiffEq.jl, NumPy.fft |
-| **TOTAL** | **5 Fundamental Noether Classes** | **49** | **34** | **20 Scientific Computing Libraries** |
+| **TOTAL** | **5 patterns** | **49** | **34** | **22 Scientific Computing Libraries** |
 
 > **Evaluating MTEval on Defect4MR.** The v1.0 table above lists only the MTEval packages: the full Defect4MR artifact is a separate Zenodo record (v1.0.1, a research artifact with its own mutation study). The v1.0 deposit holds only `defect4mr_scientific.tar.gz`, an MTEval-format conversion of it, which is not one of the eleven packages. `python experiments/run_defect4mr_evaluation.py --download` fetches and checksums it and runs the kill-matrix metrics against its real-defect detection table; results are written to [experiments/outputs/defect4mr_evaluation.md](experiments/outputs/defect4mr_evaluation.md). `--tarball defect4mr_scientific.tar.gz` evaluates the MTEval-format package instead (34 verified cases, 136 suites; per-relation real-defect labels, no crash/timeout split). Coverage-based metrics cannot be evaluated: neither archive has per-test coverage.
 
@@ -349,6 +349,8 @@ mteval/
 - 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
 - 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.
 - 🔬 [**Reproducibility Guide (`docs/REPRODUCIBILITY.md`)**](docs/REPRODUCIBILITY.md): Complete guide to replicate all experimental figures and tables.
+- ⚙️ [**INSTALL.md**](INSTALL.md): Requirements, library versions and install steps.
+- ▶️ [**REPRODUCE.md**](REPRODUCE.md): Small example, recompute tables from stored results, and full rerun.
 
 ---
 

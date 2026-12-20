@@ -14,10 +14,12 @@ Given the observed spread across systems, about \vNeedMC{} systems would be need
 The ``inconclusive'' verdict of RQ1 is thus mainly due to too few systems, not too few test suites.
 Each mean uses only the systems where the measure is defined: 8 for k-MR with $q = 3$, 6 for TSDm and 1 for TD.
 So the measures are not compared on the same systems.
+No verdict changes when only the shared systems are used (Section~\ref{sec:rq1}), but even fewer systems remain.
 Seven of the 11 systems are SIR programs whose MRs come from one paper~\cite{xie2013slice}.
 They weigh heavily in the unweighted mean and may not be independent.
 The design of the main analysis was fixed after preliminary results were available.
 This design covers the baseline, the five measures, the thresholds of the RQ1 and RQ2 decision rules, and the RQ3 test, which is post hoc.
+The tests within single systems, the check with seeded faults and the two further characteristics in RQ3 were added after the main results, so they are post hoc too.
 To limit bias, the measures and baseline follow the original papers or work against the new measures (Section~\ref{sec:metrics}), and we report all variants (Table~\ref{tab:rq1}).
 The reproduction status differs by system (Table~\ref{tab:checks}).
 On the checked test suites, reference metrics were recomputed and coverage rebuilt.
@@ -38,10 +40,9 @@ In RQ3, this difference coincides with the size tier.
 \textit{Construct validity.}
 We use mutants in place of real faults.
 Mutants have been shown to be related to real faults~\cite{just2014mutants,papadakis2018mutation}.
-However, the strength of the relation varies by operator~\cite{gay2023operators}, and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
-Seeded faults (SIR) and real bugs (SQLite) exist only for some systems and are too few to serve as a second ground truth (Section~\ref{sec:kills}). % data: code/experiments/full_v1/results/meta/real_fault_report_k100.md (real_fault_gt.py)
-At $k = 100$, only 62 of the 216 faults are detected by some but not all test suites (35 in tcas, one in SQLite, none in grep).
-Against the fault detection rate, the pooled $\tau_b$ is small for every measure (\covbranch{} 0.00 [$-0.04$; 0.04], MC$_{line}$ 0.03 [$-0.03$; 0.09], mc\_hit 0.05 [0.00; 0.09]), so this check is inconclusive.
+However, the strength of the relation varies by operator~\cite{gay2023operators}, and equivalent mutants can bias the score~\cite{kushigian2024equivalent}. We therefore compared the optimized code of each mutant with the original (Trivial Compiler Equivalence~\cite{papadakis2015tce}). Of the 44,403 mutants, 230 are equivalent; 93 of them are reached and none is killed. MS counts only mutants killed by at least one test pair, so removing these 230 mutants does not change it. This comparison finds only some of the equivalent mutants. % data: code/experiments/full_v1/results/equivalent/equivalent_summary.csv
+Seeded faults (SIR) and real bugs (SQLite) exist only for some systems and are too few to replace mutants as the ground truth (Section~\ref{sec:kills}). % data: code/experiments/full_v1/results/meta/real_fault_report_k100.md (real_fault_gt.py)
+The check with the SIR seeded faults in Section~\ref{sec:rq1} is also inconclusive (Table~\ref{tab:rq1-seeded}).
 Our conclusions therefore concern mutants, not real faults.
 Agreement with Ba et al.\ is missed for the MC and MS of Z3 and for the MS of the NoREC pairs on SQLite and DuckDB (Section~\ref{sec:quality}).
 The ground truth of Z3 and of the NoREC pairs may therefore differ from that of the original paper.

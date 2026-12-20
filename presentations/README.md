@@ -6,6 +6,7 @@ Presentation files delivered by the team, one per reporting week.
 |:---|:---|
 | [1st_report.pdf](1st_report.pdf) | First progress presentation |
 | [2nd_report.pdf](2nd_report.pdf) | Second progress presentation |
+| [3rd_report.pdf](3rd_report.pdf) | Final presentation |
 
 ## Conventions
 

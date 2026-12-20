@@ -3,6 +3,7 @@
 from typing import Any, Dict
 import numpy as np
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
+from mteval.metrics.fault._mutation import drop_excluded_pairs
 from mteval.references import AMMANN_MIN
 
 
@@ -23,7 +24,7 @@ class MinimalMTMutationScore(BaseAdequacyMetric):
         strict = telemetry.get("kill_matrix_strict")
         if minimal is None or strict is None:
             return float("nan")  # undefined, not zero
-        det = np.asarray(strict, dtype=bool)
+        det = drop_excluded_pairs(np.asarray(strict, dtype=bool), telemetry)
         suite = np.asarray(suite_indices, dtype=int)
         killed = det[:, suite].any(axis=1) if len(suite) else np.zeros(det.shape[0], dtype=bool)
         valid = telemetry.get("mutant_valid")

@@ -1,0 +1,17 @@
+% 09-appendix-search. English version of ../../vi; source: references/README.md, references/literature_search_2026-12-20.csv.
+\section*{Appendix: Literature Search}
+We searched the literature to check the claim of Section~\ref{sec:related} that no prior work compares several MT criteria on the same per-pair data with test suite size controlled.
+
+\textit{Sources and date.} OpenAlex and arXiv, 20 December 2026.
+
+\textit{Keywords and queries.} Both queries require ``metamorphic'' in the title.
+\begin{itemize}
+  \item OpenAlex (86 records): the title also contains at least one of ``adequacy'', ``coverage'', ``diversity'', ``prioritization'' (or ``prioritizing'', ``prioritisation''), ``effectiveness'', ``mutation analysis'', ``fault detection'', ``relation selection''.
+  \item arXiv (20 records): the title also contains at least one of ``testing'', ``relation'', ``relations'', ``coverage'', ``test'', and the abstract at least one of ``adequacy'', ``mutation score'', ``prioritization'', ``coverage criteria'', ``fault detection''.
+\end{itemize}
+
+\textit{Selection criterion.} A study is selected if it compares at least two adequacy criteria for MT by fault detection or mutation score, on the same test pairs and at a fixed test suite size.
+
+\textit{Screening.} After removing duplicate titles, 95 records remain. We excluded 20 records that are not about metamorphic testing and 45 whose title shows no comparison of adequacy criteria. Of the remaining 30, we judged 22 by their abstract and 7 by title only, because no abstract was available; one is our own dataset. No other study meets the criterion.
+
+\textit{Limits.} We did not search IEEE Xplore, the ACM Digital Library, Scopus or Google Scholar directly. An AI tool proposed the screening decisions, and no second person has screened the records independently. The decision for each record is in the folder \texttt{references/} of the repository.

@@ -1,20 +1,60 @@
 % Section 3.2 of chapter 3.
-\subsection{Test adequacy criteria}
+\subsection{Tiêu chí độ đủ của bộ test}
 \label{sec:theory-test-adequacy-criteria}
-\owner{\TODO{name}}
+\label{sec:bg-adequacy}
 
-\subsubsection{Code coverage}
-\begin{tomtat}
-\begin{itemize}
-  \item Line, branch, function coverage; differential coverage.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+Một \emph{tiêu chí độ đủ} $C$ gán cho mỗi bộ test $T$ một điểm $C(T)$.
+Tiêu chí hợp lệ nếu các bộ test có điểm cao hơn thường phát hiện nhiều lỗi hơn.
+Cách kiểm tra thông thường là lấy mẫu nhiều bộ test, tính điểm và số lỗi phát hiện được của mỗi bộ, rồi tính tương quan giữa hai đại lượng.
 
-\subsubsection{Mutation analysis}
-\begin{tomtat}
+\subsubsection{Độ phủ mã}
+Gọi $\mathrm{Cov}(t)$ là tập các phần tử mã mà input $t$ chạy qua. Một phần tử có thể là một dòng, một nhánh hoặc một hàm.
 \begin{itemize}
-  \item Mutants, kill matrix, mutation score; equivalent mutants.
+  \item \emph{Độ phủ dòng} là tỷ lệ các dòng được thực thi ít nhất một lần.
+  \item \emph{Độ phủ nhánh} là tỷ lệ các kết cục nhánh được đi qua. Một lệnh \texttt{if} có hai kết cục, nên một test chỉ đi theo nhánh đúng phủ được một nửa trong số đó. Độ phủ nhánh chặt hơn độ phủ dòng.
+  \item \emph{Độ phủ hàm} là tỷ lệ các hàm được gọi.
 \end{itemize}
-\end{tomtat}
-\TODO{write}
+Với một cặp test, độ phủ truyền thống dùng hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, còn độ phủ vi sai dùng hiệu đối xứng
+\begin{equation}
+  \mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b) = \bigl(\mathrm{Cov}(t_a)\setminus\mathrm{Cov}(t_b)\bigr)\cup\bigl(\mathrm{Cov}(t_b)\setminus\mathrm{Cov}(t_a)\bigr).
+  \label{eq:symdiff}
+\end{equation}
+Nếu bên nguồn chạy qua các dòng $\{1,2,4\}$ và bên follow-up các dòng $\{1,2,5\}$ của một chương trình 10 dòng, hợp có 4 dòng, nên độ phủ dòng là 0,4. Hiệu đối xứng là $\{4,5\}$, nên điểm vi sai là 0,2.
+
+\subsubsection{Phân tích đột biến}
+Một \emph{mutant} là một bản sao của chương trình với một thay đổi nhỏ, chẳng hạn \texttt{<} được thay bằng \texttt{<=}.
+Một test \emph{kill} một mutant nếu nó phát hiện được thay đổi đó. Trong MT, một cặp kill một mutant nếu MR đúng trên chương trình gốc và bị vi phạm trên mutant.
+
+Kết quả tạo thành một \emph{kill matrix} với một dòng cho mỗi mutant và một cột cho mỗi cặp.
+Bảng~\ref{tab:kill-example} cho một ví dụ nhỏ với ba mutant và bốn cặp.
+Bộ test $\{p_1,p_2\}$ kill $\mu_1$ và $\mu_2$, nên nó phát hiện hai trong ba mutant và mutation score của nó là $2/3$.
+Bộ test $\{p_1,p_4\}$ chỉ kill $\mu_1$ và đạt điểm $1/3$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ví dụ một kill matrix: 1 nghĩa là cặp đó kill mutant.}
+  \label{tab:kill-example}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & $p_1$ & $p_2$ & $p_3$ & $p_4$ \\
+    \midrule
+    $\mu_1$ & 1 & 0 & 0 & 1 \\
+    $\mu_2$ & 0 & 1 & 0 & 0 \\
+    $\mu_3$ & 0 & 0 & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ba tính chất của mutant có vai trò về sau.
+\begin{itemize}
+  \item \emph{Mutant tương đương} hành xử đúng y như chương trình gốc, nên không test nào có thể kill chúng. Chúng làm điểm trông thấp hơn thực tế~\cite{kushigian2024equivalent}.
+  \item \emph{Mutant dư thừa} luôn bị kill mỗi khi một mutant khác bị kill. Chúng tính cùng một điểm yếu nhiều lần. Một tập không có chúng được gọi là \emph{tối tiểu}~\cite{papadakis2016threats}.
+  \item \emph{Mutant không phải là lỗi thực.} Các nghiên cứu cho thấy hai thứ này có liên hệ với nhau~\cite{just2014mutants,papadakis2018mutation}, nhưng độ mạnh của liên hệ phụ thuộc vào loại thay đổi~\cite{gay2023operators}.
+\end{itemize}
+
+\subsubsection{Vì sao kích thước bộ test phải được cố định}
+Cả điểm của một tiêu chí lẫn số lỗi phát hiện được đều tăng khi thêm test.
+Giả sử các bộ test gồm 10 và 100 cặp được đặt chung trong một mẫu. Các bộ lớn có độ phủ cao hơn và kill nhiều mutant hơn, nên hai cột cùng tăng ngay cả khi độ phủ chẳng nói gì về việc trong hai bộ test cùng kích thước thì bộ nào tốt hơn.
+Inozemtseva và Holmes đã chỉ ra điều này cho độ phủ truyền thống~\cite{inozemtseva2014coverage}.
+Trong nghiên cứu này, mọi bộ test trong một phép so sánh đều có cùng số cặp, và RQ2 đo xem điều gì xảy ra khi chúng không như vậy.

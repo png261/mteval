@@ -1,10 +1,23 @@
 % Section 1.4 of chapter 1.
-\subsection{Contributions}
+\subsection{Đóng góp}
 \label{sec:intro-contributions}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item The \mteval{} benchmark and framework; a controlled empirical comparison.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+Nghiên cứu có hai đóng góp.
+\begin{enumerate}
+  \item \textbf{Benchmark và framework \mteval{}.}
+  Một bộ dữ liệu ở mức từng cặp test cho 11 hệ thống C/C++: 52.092 cặp test (49.604 cặp hợp lệ), 44.403 mutant, cùng độ phủ dòng, nhánh, hàm và số lần thực thi của từng bên của mỗi cặp.
+  Nó còn chứa 132 lỗi cài sẵn từ SIR và 83 lỗi thật của SQLite.
+  Nó được xây dựng qua sáu bước, được kiểm định tự động và công bố với DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
+  Framework cho phép người dùng thêm cách đo, tính meta-metric và kiểm định dataset mới.
+  \item \textbf{Một phép đánh giá lại có kiểm soát.}
+  Năm cách đo đã công bố, mỗi bài gốc một cách đo, được so sánh với độ phủ nhánh trên cùng đáp án và cùng kích thước bộ test.
+  Không cách đo nào tốt hơn một cách đáng tin. Trong từng hệ thống riêng lẻ, 9 trên 36 phép so sánh có ý nghĩa: MC tốt hơn ở ba hệ thống, và sáu kết quả còn lại đều là kém hơn.
+  Theo hiểu biết của chúng tôi, đây cũng là lần tái thẩm định độc lập đầu tiên của MC trên chính các DBMS được dùng trong bài báo gốc của nó.
+
+  Chính giao thức đánh giá cũng làm thay đổi kết quả. Không cố định kích thước bộ test làm $\tau_b$ của độ phủ nhánh tăng từ 0,13 lên 0,51, tức là tăng +0.38 [+0.32; +0.44]. Chúng tôi cũng đo tác động của các lựa chọn khác, và đề xuất một giao thức gồm năm bước cho các nghiên cứu sau.
+
+  Chúng tôi lặp lại phép so sánh với các lỗi không phải mutant, là các lỗi cài sẵn của bảy chương trình. Ở đó cũng không có cách đo nào thắng độ phủ nhánh, dù số lỗi còn ít. Chúng tôi cũng cho thấy các quan hệ biến hình dùng cho SQLite chỉ phát hiện 1 trong 83 lỗi thật.
+\end{enumerate}
+
+Nghiên cứu không đề xuất cách đo mới nào. Mục~\ref{sec:framework-properties} chỉ chứng minh những tính chất sơ cấp của các cách đo đã biết, những tính chất mà thiết kế cần đến.
+Công trình gần nhất là của Ba và cộng sự~\cite{ba2026mc}. Chúng tôi dùng lại cách đo, hệ thống và MR của họ. Chúng tôi bổ sung việc cố định kích thước bộ test xuyên suốt, một baseline mạnh hơn, bốn cách đo từ các bài báo khác và dữ liệu cho từng cặp riêng lẻ.

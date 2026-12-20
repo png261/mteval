@@ -1,0 +1,28 @@
+% One slide. Source: code/experiments/full_v1/results/meta_v3/rq1_seeded_pooled.csv
+\begin{frame}{4.4. RQ1: Kiểm tra thêm với lỗi cài sẵn}
+\fF
+Lặp lại phép so sánh trên bảy chương trình SIR. Điểm của bộ test là tỷ lệ lỗi phát hiện được, tính trên 75 lỗi (trong 132) mà ít nhất một cặp hợp lệ phát hiện.
+
+\medskip
+\centering
+\begin{tabular}{@{}lrll@{}}
+\hline
+\textbf{Cách đo} & \textbf{Số hệ thống} & \textbf{$\Delta\tau$ với lỗi cài sẵn [CI 95\%]} & \textbf{$\Delta\tau$ với mutant [CI 95\%]} \\
+\hline
+MC & 7 & +0,04 [$-$0,03; +0,11] & +0,01 [$-$0,19; +0,21] \\
+BCMD & 7 & +0,01 [$-$0,05; +0,07] & $-$0,06 [$-$0,19; +0,06] \\
+k-MR & 7 & $-$0,01 [$-$0,07; +0,05] & $-$0,06 [$-$0,13; +0,02] \\
+TSDm & 6 & +0,01 [$-$0,04; +0,05] & $-$0,08 [$-$0,14; $-$0,01] \\
+\hline
+\end{tabular}
+
+\medskip\raggedright
+\textbf{Vì sao bằng chứng yếu}
+\begin{itemize}
+  \item Chỉ 61 lỗi phân biệt được các bộ test, trong đó 35 lỗi thuộc tcas.
+  \item Chính độ phủ nhánh cũng gần như không tương quan với các lỗi này ($\tau_b$ từ $-$0,10 đến +0,07).
+  \item Lỗi thật của SQLite không dùng được: 6.000 cặp test chỉ phát hiện 1/83 lỗi.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} chưa thấy cách đo nào tốt hơn độ phủ nhánh. Số lỗi quá ít để xác nhận hay bác bỏ kết luận với mutant.}
+\end{frame}

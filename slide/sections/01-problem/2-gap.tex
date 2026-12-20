@@ -1,9 +1,23 @@
 % One slide. Owner: TODO
 \begin{frame}{1.2. Khoảng trống nghiên cứu}
-\begin{itemize}
-  \item Hạn chế của tiêu chí đủ và benchmark hiện có
-  \item Ba bài báo được giao và điểm còn thiếu
-\end{itemize}
+\fF
+\textbf{Khoảng trống:} MT chưa có bộ benchmark và khung đánh giá chung cho các cách đo độ đủ. Mỗi công trình tự đánh giá trên hệ thống riêng, nên:
+\medskip
+\begin{enumerate}
+  \item \textbf{Không so sánh được:} khác hệ thống, khác MR, khác cách tính lỗi.
+  \item \textbf{Không cố định cỡ bộ test:} bộ test lớn vừa phủ nhiều mã vừa bắt nhiều lỗi, nên cách đo nào cũng trông có vẻ tốt.
+  \item \textbf{Thiếu dữ liệu:} chưa có bộ dữ liệu công khai nào gồm đủ cặp test có nhãn MR, độ phủ từng bên và ma trận kill.
+\end{enumerate}
+\medskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\hline
+\textbf{Bài được giao} & \textbf{Liên quan tới đề tài} \\
+\hline
+Metamorphic Coverage (MC) & Cách đo mới cho MT, chưa ai đánh giá lại độc lập \\
+NameRTS & Chọn test hồi quy; chạy tới mã thay đổi chưa phải là phát hiện lỗi \\
+Sinh test bằng LLM & Phân loại bằng chứng cho một bộ test tốt \\
+\hline
+\end{tabular}
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Ý chính:} chưa có nghiên cứu nào so sánh các cách đo của MT trên cùng cặp test với cỡ bộ test cố định.}
 \end{frame}

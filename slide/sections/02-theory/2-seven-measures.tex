@@ -1,9 +1,23 @@
 % One slide. Owner: TODO
-\begin{frame}{2.2. Bảy cách đo thuộc năm nhóm}
-\begin{itemize}
-  \item Sơ đồ năm nhóm (tái dùng hình từ 2nd\_report)
-  \item Công trình gốc của từng cách đo
-\end{itemize}
+\begin{frame}{2.2. Năm nhóm cách đo}
+\fB\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline
+\textbf{Nhóm} & \textbf{Cách đo chính} & \textbf{Đếm cái gì} & \textbf{Nguồn} \\
+\hline
+1. Truyền thống & độ phủ nhánh & Mã do ít nhất một bên chạy & mốc so sánh \\
+2. Vi sai & \textbf{MC} & Mã chỉ đúng một bên chạy, gộp cả bộ test & Ba và cộng sự 2026 \\
+ & \textbf{BCMD} & Số nhánh khác nhau giữa hai bên, trung bình theo cặp & Cao và cộng sự 2013 \\
+3. Tần suất & (biến thể) & Mã hai bên chạy với số lần khác nhau & -- \\
+4. Theo MR & \textbf{k-MR} & Nhánh được chạy bởi đầu vào dùng với nhiều MR & Fu và cộng sự 2024 \\
+5. Đa dạng đầu vào & \textbf{TD} & Khác biệt văn bản giữa hai đầu vào & Giramata và cộng sự 2025 \\
+ & \textbf{TSDm} & Độ đa dạng của cả bộ test, tính bằng nén & Feldt và cộng sự 2016 \\
+\hline
+\end{tabular}
+
+\medskip
+\raggedright
+\textbf{Ví dụ:} bên nguồn chạy dòng $\{1,2,4\}$, bên biến đổi chạy $\{1,2,5\}$, chương trình 10 dòng. Độ phủ dòng = 4/10. MC = 2/10, chỉ tính dòng 4 và 5.
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Ý chính:} mỗi bài gốc lấy đúng một cách đo do chính bài đó chọn, nhóm không chọn theo kết quả của mình.}
 \end{frame}

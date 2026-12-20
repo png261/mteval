@@ -1,0 +1,8 @@
+n,metric,mean,lo,hi,p,p_holm,verdict,systems
+8,MC_line,0.0355498,-0.144303,0.215403,0.65442,0.65442,inconclusive,grep print_tokens print_tokens2 replace schedule schedule2 tcas totinfo
+8,BCMD,-0.0749754,-0.180522,0.0305715,0.136904,0.273808,not better,grep print_tokens print_tokens2 replace schedule schedule2 tcas totinfo
+8,A_kMR3_branch,-0.0568355,-0.119367,0.00569562,0.0686903,0.206071,not better,grep print_tokens print_tokens2 replace schedule schedule2 tcas totinfo
+6,MC_line,0.00712616,-0.244438,0.25869,0.944774,0.944774,inconclusive,print_tokens print_tokens2 replace schedule schedule2 totinfo
+6,BCMD,-0.0745757,-0.224449,0.0752976,0.257006,0.527675,not better,print_tokens print_tokens2 replace schedule schedule2 totinfo
+6,A_kMR3_branch,-0.0564291,-0.148481,0.0356227,0.175892,0.527675,not better,print_tokens print_tokens2 replace schedule schedule2 totinfo
+6,TSDm,-0.0768967,-0.144196,-0.00959707,0.0323633,0.129453,worse (unadjusted),print_tokens print_tokens2 replace schedule schedule2 totinfo

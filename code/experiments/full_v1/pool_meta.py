@@ -20,8 +20,8 @@ META = Path(sys.argv[1] if len(sys.argv) > 1 else "results/meta")
 
 # rows of Table IV of the paper (paper/content/*/tables/table4-rq1.tex), as named in full_v1/meta_eval.py
 TABLE4 = ["C_random", "C_line", "C_branch", "MC_line", "MC_branch", "MC_func", "BCMD", "SCMD", "C_hit_diff",
-          "BFHD", "SFHD", "A_kMR1_branch", "A_kMR3_branch", "TD_levenshtein", "TD_lexical", "TD_tfidf", "TSDm",
-          "MTcov_suite"]
+          "BFHD", "SFHD", "A_kMR1_branch", "A_kMR3_branch", "TD_levenshtein", "TD_lexical", "TD_tfidf", "TSDm"]
+# MTcov_suite is left out: its definition (Liu 2024, paywalled) could not be checked against the paper
 LOWER_IS_BETTER = {"selection_regret", "false_security_rate", "saturation_rate", "false_alarm_rate"}
 NOT_DIRECTIONAL = {"coeff_of_variation"}          # dispersion, says nothing about fault detection
 # computed in registered_meta.csv with MS as the outcome: "detected" = MS > 0 holds for every suite,

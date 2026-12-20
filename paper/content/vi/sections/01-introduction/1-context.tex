@@ -7,7 +7,7 @@ Vậy làm sao đo \emph{độ đủ} (test adequacy) của một bộ test MT, 
 Hai cách đo truyền thống đều có hạn chế khi áp dụng cho MT.
 Độ phủ mã chỉ tương quan thấp đến trung bình với khả năng phát hiện lỗi khi kiểm soát kích thước bộ test~\cite{inozemtseva2014coverage}.
 Với MT còn có một vấn đề riêng. Khi hai bên của một cặp chạy qua cùng một đoạn mã theo cùng một cách, MR khó lộ lỗi ở đó, nhưng độ phủ vẫn tính đoạn mã ấy là đã phủ~\cite{ba2026mc}.
-Mutation score sát với khả năng phát hiện lỗi hơn nhưng rất tốn kém: Metamorphic Coverage (MC) nhanh hơn mutation testing tới 359 lần trên cùng hệ thống~\cite{ba2026mc}.
+Mutation score sát với khả năng phát hiện lỗi hơn nhưng rất tốn kém: Metamorphic Coverage (MC) nhanh hơn mutation testing trung bình 359 lần trên cùng hệ thống~\cite{ba2026mc}.
 Vì vậy, nhiều tiêu chí riêng cho MT đã được đề xuất. Chúng dựa trên độ khác biệt giữa hai lần chạy của một cặp~\cite{cao2013correlation,ba2026mc}, độ phủ theo từng MR~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy} hoặc độ đa dạng của input~\cite{giramata2025fairness}; Test Set Diameter tổng quát~\cite{feldt2016diameter} cũng áp dụng được cho bộ test MT.
 Mỗi cách đo này được đánh giá trong bài của riêng nó, trên các hệ thống riêng và theo giao thức riêng.
 Theo hiểu biết của chúng tôi, chưa có đánh giá độc lập nào so sánh chúng trên cùng một đáp án và cùng kích thước bộ test. Vì vậy vẫn chưa rõ cách đo nào dự đoán khả năng phát hiện lỗi tốt nhất, nhất là trên các hệ thống lớn.

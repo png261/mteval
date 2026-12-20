@@ -1,0 +1,33 @@
+% Table: 5 groups / 7 measures. Sources checked for the "Conclusion of the original paper" column:
+%   Asrafi 2011: the SSIRI paper was not accessible; read Asrafi's MSc thesis (Swinburne, doi 10.25916/sut.26257475,
+%     Appendix C lists the SSIRI paper): "a certain degree of correlation"; Pearson r (line/branch) TCAS 0.68/0.56,
+%     KNAPSACK 0.93/0.92; "do not show a strong correlation for TCAS and QAP".
+%   Ba 2026: references/Ba_..._ISSTA2026.pdf, Abstract (50/64 bugs, stronger correlation with the number of bugs than line coverage, 4 times more sensitive).
+%   Cao 2013: accepted manuscript (doi 10.25916/sut.26215733), Table II(a): mean r BCMD 0.75, BFMD 0.75, BFHD 0.52.
+%   mc_hit: option metric_method=1 in Ba's artifact (code/docs/REGISTRY.md), not in the paper; the code
+%     (metrics/baselines/c_hit_diff.py) compares raw hit counts, without log2 bucketing. Ankou (Euclidean on hit-count vectors) is not the source.
+%   Fu 2024 (group 4, replacing Liu 2024): references/Fu_kMR_arXiv2024.pdf, Definitions 3-5, Formulas 3-5; conclusion: Abstract.
+%   Liu 2024 (MTcoverage): paywalled, only the abstract was read, the "geometric mean" definition is not checked (REGISTRY: UNVERIFIED), so
+%     it is not one of the seven measures; its results are reported only as one measure of the group (Table tab:rq1).
+%   Giramata 2025: arXiv 2505.07870, Abstract: +22% over random, +12% over distance-based.
+%   Feldt 2016: references/Feldt_TestSetDiameter_ICST2016.pdf, Section IV-D: Spearman 0.40--0.82 (one lower exception).
+\begin{table*}[t]
+  \centering
+  \caption{Các tiêu chí độ đủ được đánh giá trong \mteval. In đậm: cách đo chính của mỗi bài gốc. Kết luận của bài gốc được rút ra trên hệ thống và giao thức khác nhau, nên không so sánh trực tiếp với nhau được.}
+  \label{tab:criteria}
+  \small
+  \sbox0{\begin{tabularx}{\textwidth}{>{\raggedright}p{0.13\textwidth} >{\raggedright}p{0.14\textwidth} >{\raggedright}p{0.24\textwidth} l >{\raggedright\arraybackslash}X}
+    \toprule
+    Nhóm & Cách đo & Đo cái gì & Nguồn & Kết luận của bài gốc \\
+    \midrule
+    1. Truyền thống & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{asrafi2011testing} & Độ phủ của MR có tương quan nhất định với khả năng phát hiện lỗi, nhưng không mạnh ở mọi chương trình \\
+    2. Độ phủ vi sai & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, hợp trên cả bộ test & \cite{ba2026mc} & Mã MC đo trùng vị trí sửa của 50/64 lỗi; tương quan với số lỗi mạnh hơn độ phủ dòng; nhạy hơn độ phủ dòng 4 lần \\
+                     & CMD (\textbf{BCMD}) & Khác biệt từng cặp (dòng, nhánh), lấy trung bình & \cite{cao2013correlation} & BCMD tốt nhất trong sáu khoảng cách: tương quan Pearson trung bình 0.75 với tỷ lệ phát hiện lỗi của MR \\
+    3. Tần suất thực thi & \textit{mc\_hit}, FHD (biến thể) & Phần tử có hit count khác nhau giữa hai bên & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit chỉ là tùy chọn trong artifact của Ba, chưa được đánh giá; FHD là một trong sáu khoảng cách của Cao, tương quan trung bình 0.52 (BFHD) \\
+    4. Gắn với MR & \textbf{k-MR} ($q=3$, nhánh) & Mức độ mỗi yêu cầu độ phủ (dòng, nhánh) được thỏa bởi một input nguồn gắn với ít nhất $q$ MR, trung bình trên mọi yêu cầu & \cite{fu2024adequacy} & Bộ test có độ đủ k-MR cao hơn thường phát hiện lỗi tốt hơn (bảy chương trình, năm tiêu chí độ phủ) \\
+    5. Đa dạng input & \textbf{TD} (2/6 thành phần) & Tổng các độ đo đa dạng văn bản giữa input nguồn và follow-up & \cite{giramata2025fairness} & Ưu tiên MR theo độ đa dạng có tỷ lệ phát hiện lỗi cao hơn 22\% so với thứ tự ngẫu nhiên và 12\% so với thứ tự theo khoảng cách \\
+                     & \textbf{TSDm} & Đa dạng input của cả bộ test & \cite{feldt2016diameter} & Tương quan Spearman 0.40--0.82 với độ phủ; bộ test chọn theo TSDm có độ phủ và khả năng phát hiện lỗi cao hơn chọn ngẫu nhiên \\
+    \bottomrule
+  \end{tabularx}}%
+  \ifdim\dimexpr\ht0+\dp0\relax>0.8\textheight\resizebox*{!}{0.8\textheight}{\usebox0}\else\usebox0\fi
+\end{table*}

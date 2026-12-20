@@ -1,0 +1,45 @@
+% One slide. Commands rehearsed on 20/12/2026 in a copy of the repository: about 3 seconds each, tables identical to the paper.
+\begin{frame}{5.2. Tái lập: tính lại kết quả chính}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}\fF
+\textbf{1. Tính lại RQ2 từ dữ liệu đã lưu} (vài giây)\\[3pt]
+{\fC cd code/experiments/full\_v1\\
+python size\_ci.py}\\[5pt]
+{\fB
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccl@{}}
+\hline
+ & \textbf{Không cố định} & \textbf{Đã khử cỡ} & \textbf{Thay đổi [CI 95\%]} \\
+\hline
+Độ phủ nhánh & 0,506 & 0,127 & 0,379 [0,317; 0,440] \\
+Độ phủ dòng & 0,433 & 0,112 & 0,321 [0,254; 0,389] \\
+MC & 0,464 & 0,128 & 0,336 [0,267; 0,406] \\
+\hline
+\end{tabular}}
+
+\medskip
+\textbf{2. Sinh lại các bảng RQ1, RQ2, RQ3} (vài giây)\\[3pt]
+{\fC python paper\_v3.py -{}-paper ../../../paper/content}
+
+\medskip
+\textbf{3. RQ1 với lỗi cài sẵn} (vài giây)\\[3pt]
+{\fC python seeded\_fault\_check.py}
+\end{column}
+\begin{column}{0.42\textwidth}\fF
+\textbf{Chạy công cụ trên một hệ thống}\\[3pt]
+{\fC mteval dataset download tcas\\
+mteval dataset validate tcas \textbackslash\\
+\hspace*{1em}-{}-verify-hashes\\
+mteval evaluate -{}-subject tcas \textbackslash\\
+\hspace*{1em}-{}-metric MC\_line -{}-suite-size 100}
+
+\medskip
+Chạy lại toàn bộ tcas mất khoảng 15 phút, cả 11 hệ thống khoảng 6 giờ trên 16 nhân.
+
+\medskip
+\textbf{Bảng đối chiếu bằng chứng:} \texttt{evidence/} nối từng khẳng định của bài với dữ liệu nguồn và chương trình tính.
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} các số chính tính lại được từ tệp trong kho, không cần chạy lại mutant.}
+\end{frame}

@@ -1,10 +1,30 @@
 % Section 4.4 of chapter 4.
-\subsection{Trace collection}
+\subsection{Thu thập độ phủ}
 \label{sec:benchmark-trace-collection}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Per-side coverage of each pair; tools.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+Hai bên $t_a$ và $t_b$ của mỗi cặp được chạy riêng trên bản build có công cụ đo (instrumented) bằng gcov.
+Mỗi lần chạy ghi lại những dòng, nhánh và hàm được thực thi, và số lần mỗi dòng được thực thi.
+
+Độ phủ được lưu cho từng bên của từng cặp. Việc này tốn dung lượng, nhưng có một lợi ích thực tế: mọi cách đo ở Mục~\ref{sec:related-adequacy-criteria-metamorphic}, kể cả cách đo do ai đó định nghĩa về sau, đều tính được từ dữ liệu đã lưu mà không phải chạy lại chương trình.
+Bảng~\ref{tab:trace-use} cho thấy mỗi nhóm cách đo cần dữ liệu nào.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dữ liệu lưu trữ được từng nhóm cách đo sử dụng.}
+  \label{tab:trace-use}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.9} L{1.1}@{}}
+    \toprule
+    Nhóm & Dữ liệu cần \\
+    \midrule
+    Độ phủ truyền thống & Dòng hoặc nhánh của từng bên \\ \addlinespace
+    Độ phủ sai biệt & Cùng dữ liệu đó, giữ riêng cho hai bên \\ \addlinespace
+    Tần suất thực thi & Số lần thực thi mỗi dòng trên từng bên \\ \addlinespace
+    Nhận biết MR & Nhánh của từng bên và nhãn MR của cặp \\ \addlinespace
+    Đa dạng input & Văn bản của hai input; không cần thực thi \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Một cách đo dùng hợp (union) của cả hai bên có thể tính được từ dữ liệu lưu riêng, nhưng ngược lại thì không.
+Đây là lý do độ phủ theo từng test của các bộ dữ liệu thông thường không đủ dùng ở đây.

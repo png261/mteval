@@ -1,9 +1,34 @@
 % One slide. Owner: TODO
 \begin{frame}{1.1. Bối cảnh: kiểm thử biến hình}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\small
+\textbf{Vấn đề oracle:} với nhiều chương trình, không ai biết trước kết quả đúng.
+
+\medskip
+\textbf{Kiểm thử biến hình (MT)} không kiểm từng kết quả mà kiểm \emph{quan hệ} giữa các kết quả (MR).
+
+\medskip
+Ví dụ: chương trình tính tổng một dãy, MR là ``đảo thứ tự thì tổng không đổi''.
 \begin{itemize}
-  \item Bài toán thiếu oracle; MR và cặp test (ví dụ trực quan)
-  \item Câu hỏi: bộ test MT đã đủ tốt chưa?
+  \item Bản đúng: $[3,5,2]$ và $[2,5,3]$ đều ra 10
+  \item Bản lỗi bỏ sót phần tử cuối: ra 8 và 7, vi phạm MR, phát hiện lỗi
 \end{itemize}
+Không cần biết trước tổng đúng là bao nhiêu.
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[D]
+\node[chipgray] (p) at (0,0) {Một cặp test};
+\node[box,text width=62bp] (a) at (-46,-40) {Đầu vào nguồn $t_a$};
+\node[box,text width=62bp] (b) at (46,-40) {Đầu vào biến đổi $t_b$};
+\node[soft,text width=62bp] (pa) at (-46,-82) {Chạy chương trình};
+\node[soft,text width=62bp] (pb) at (46,-82) {Chạy chương trình};
+\node[hot,text width=150bp] (r) at (0,-124) {Hai kết quả có thỏa MR không?};
+\draw[arr] (p) -- (a); \draw[arr] (p) -- (b); \draw[arr] (a) -- (b);
+\draw[arr] (a) -- (pa); \draw[arr] (b) -- (pb); \draw[arr] (pa) -- (r); \draw[arr] (pb) -- (r);
+\end{tikzpicture}
+\end{column}
+\end{columns}
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Ý chính:} có bộ test MT rồi, người kiểm thử vẫn cần biết bộ test đó đã đủ tốt chưa.}
 \end{frame}

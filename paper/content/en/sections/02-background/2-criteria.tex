@@ -32,8 +32,11 @@ Each original paper has one primary measure, chosen by its default or recommenda
 All other variants serve only as robustness checks.
 They are the line, branch and function units, mc\_hit, TD$_{lev}$ and the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD.
 MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not a primary measure, because our implementation has not yet been checked against the original definition.
-We report it only as an extra result in Section~\ref{sec:rq1}.
+We therefore do not report its results.
 Cao et al.\ and Giramata et al.\ evaluated their measures per MR or per pair; the aggregation to the test suite level is ours.
 The original papers in Table~\ref{tab:criteria} drew their conclusions on different systems, ground truths and protocols.
 Most worked per MR and did not fix test suite size, so their conclusions cannot be compared directly with one another.
+
+Two properties follow from the definitions of the measures. First, \covbranch, MC and k-MR never decrease when a pair is added to $T$, even if that pair detects no fault. They therefore grow with test suite size, which is why we fix it. BCMD and TD are averages over pairs, so a new pair can also lower them. Second, $\mathrm{MC}_{line}(T) \le \covline(T)$ always holds, because the symmetric difference is a subset of the union. A pair whose two sides execute the same lines adds nothing to MC but can still raise \covline.
+
 \input{tables/table3-criteria}

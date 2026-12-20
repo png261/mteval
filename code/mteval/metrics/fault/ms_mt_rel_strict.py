@@ -5,21 +5,22 @@ from typing import Any, Dict
 import numpy as np
 
 from mteval.metrics.base import BaseAdequacyMetric, register_metric
-from mteval.metrics.fault._mutation import valid_mask
+from mteval.metrics.fault._mutation import drop_excluded_pairs, valid_mask
 from mteval.provenance import novel
 
 
 def strict_detection_matrix(telemetry: Dict[str, Any]):
-    """bool (n_mutants, n_pairs): MR violated AND no crash / timeout in that cell. None without mutation data."""
+    """bool (n_mutants, n_pairs): MR violated AND no crash / timeout in that cell, without the MRs the
+    ground truth leaves out (Z3: SAE). None without mutation data."""
     strict = telemetry.get("kill_matrix_strict")
     if strict is not None:
-        return np.asarray(strict, dtype=bool)
+        return drop_excluded_pairs(np.asarray(strict, dtype=bool), telemetry)
     kill = telemetry.get("kill_matrix")
     if kill is None:
         return None
     kill = np.asarray(kill, dtype=bool)
     crash = telemetry.get("crash_matrix")
-    return kill if crash is None else kill & ~np.asarray(crash, dtype=bool)
+    return drop_excluded_pairs(kill if crash is None else kill & ~np.asarray(crash, dtype=bool), telemetry)
 
 
 @register_metric("MS_mt_rel_strict", category="mutation",

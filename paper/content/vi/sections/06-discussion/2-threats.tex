@@ -13,10 +13,12 @@ Với độ lệch giữa các hệ thống quan sát được, cần khoảng \
 Vì vậy, ``chưa kết luận'' ở RQ1 chủ yếu là do thiếu hệ thống, không phải thiếu bộ test.
 Mỗi giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được: 8 với k-MR khi $q = 3$, 6 với TSDm và 1 với TD.
 Vì vậy, các cách đo không được so trên cùng các hệ thống.
+Khi chỉ tính trên các hệ thống chung, không nhãn kết luận nào đổi (Mục~\ref{sec:rq1}), nhưng số hệ thống còn ít hơn.
 Bảy trong 11 hệ thống là chương trình SIR có MR lấy từ cùng một bài~\cite{xie2013slice}.
 Chúng chiếm tỷ trọng lớn trong trung bình không trọng số và có thể không độc lập.
 Thiết kế của phân tích chính được chốt sau khi đã có kết quả sơ bộ.
 Thiết kế này gồm baseline, năm cách đo, ngưỡng của quy tắc kết luận RQ1 và RQ2, và phép kiểm của RQ3, vốn là hậu nghiệm (post hoc).
+Kiểm định trong từng hệ thống, phép kiểm với lỗi cài sẵn và hai đặc điểm thêm ở RQ3 được bổ sung sau khi đã có kết quả chính, nên cũng là hậu nghiệm.
 Để hạn chế thiên lệch, việc chọn cách đo và baseline theo bài gốc hoặc bất lợi cho các cách đo mới (Mục~\ref{sec:metrics}), và mọi biến thể đều được báo cáo (Bảng~\ref{tab:rq1}).
 Trạng thái tái lập khác nhau theo hệ thống (Bảng~\ref{tab:checks}).
 Trên các bộ test được kiểm tra, chỉ số tham chiếu được tính lại và độ phủ được dựng lại.
@@ -37,10 +39,9 @@ Ba hệ thống lớn dùng tập toán tử mặc định của Mull, còn các
 \textit{Tính hợp lệ cấu trúc.}
 Chúng tôi dùng mutant thay cho lỗi thật.
 Mutant được chứng minh là có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}.
-Tuy vậy, mức liên hệ khác nhau theo toán tử~\cite{gay2023operators}, và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
-Lỗi cài sẵn (SIR) và lỗi thật (SQLite) chỉ có ở một số hệ thống, và quá ít để làm đáp án thứ hai (Mục~\ref{sec:kills}). % data: code/experiments/full_v1/results/meta/real_fault_report_k100.md (real_fault_gt.py)
-Ở $k = 100$, chỉ 62 trên 216 lỗi được một số nhưng không phải mọi bộ test phát hiện (35 trong tcas, một trong SQLite, không có trong grep).
-So với tỉ lệ phát hiện lỗi, $\tau_b$ gộp của mọi cách đo đều nhỏ (\covbranch{} 0{,}00 [$-0{,}04$; 0{,}04], MC$_{line}$ 0{,}03 [$-0{,}03$; 0{,}09], mc\_hit 0{,}05 [0{,}00; 0{,}09]), nên phép kiểm tra này chưa kết luận được.
+Tuy vậy, mức liên hệ khác nhau theo toán tử~\cite{gay2023operators}, và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}. Vì vậy, chúng tôi so code đã tối ưu của từng mutant với bản gốc (Trivial Compiler Equivalence~\cite{papadakis2015tce}). Trong 44.403 mutant, 230 mutant là tương đương, 93 trong số đó được chạy tới và không mutant nào bị kill. MS chỉ tính các mutant bị ít nhất một cặp test kill, nên loại 230 mutant này không làm đổi MS. Phép so này chỉ tìm được một phần các mutant tương đương. % data: code/experiments/full_v1/results/equivalent/equivalent_summary.csv
+Lỗi cài sẵn (SIR) và lỗi thật (SQLite) chỉ có ở một số hệ thống, và quá ít để thay mutant làm đáp án (Mục~\ref{sec:kills}). % data: code/experiments/full_v1/results/meta/real_fault_report_k100.md (real_fault_gt.py)
+Phép kiểm với lỗi cài sẵn của SIR ở Mục~\ref{sec:rq1} cũng chưa kết luận được (Bảng~\ref{tab:rq1-seeded}).
 Vì vậy, kết luận của bài là về mutant, không phải lỗi thật.
 Tiêu chí khớp với Ba và cộng sự chưa đạt ở MC và MS của Z3 và ở MS của các cặp NoREC trên SQLite và DuckDB (Mục~\ref{sec:quality}).
 Vì vậy, đáp án của Z3 và của các cặp NoREC có thể khác đáp án của bài gốc.

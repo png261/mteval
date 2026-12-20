@@ -10,7 +10,9 @@ Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05
 - `report/` – full term-paper report required by the course guide (Report)
 - `slide/` – final presentation source required by the course guide (Slide); exported PDFs go to `presentations/`
 - `presentations/` – weekly slides as PDF (Presentation)
-- Root files: `LICENSE`, `CONTRIBUTING.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md`, `CHANGELOG.md`, `README.md`
+- `evidence/` – table linking each claim of the paper to its data, script and verification status (Evidence)
+- `research/` – follow-up research plan (Research)
+- Root files: `LICENSE`, `CONTRIBUTING.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md`, `CHANGELOG.md`, `README.md`, `REVIEW_RESPONSE.md`
 
 ## Rules
 

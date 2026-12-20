@@ -1,9 +1,26 @@
 % One slide. Owner: TODO
 \begin{frame}{4.2. RQ1: Hiệu quả các cách đo}
+\fB\centering
+\begin{tabular}{@{}lrlrl@{}}
+\hline
+\textbf{Cách đo} & \textbf{Số hệ thống} & \textbf{$\Delta\tau$ trung bình [CI 95\%]} & \textbf{Dương} & \textbf{Kết luận} \\
+\hline
+MC & \vNMC & \vDMC{} [\vLoMC; \vHiMC] & \vPosMC/\vNMC & chưa kết luận được \\
+BCMD & \vNBCMD & \vDBCMD{} [\vLoBCMD; \vHiBCMD] & \vPosBCMD/\vNBCMD & không tốt hơn \\
+k-MR & \vNKMR & \vDKMR{} [\vLoKMR; \vHiKMR] & \vPosKMR/\vNKMR & không tốt hơn \\
+TD & \vNTD & \vDTD{} (chỉ replace) & \vPosTD/\vNTD & không kiểm định được \\
+TSDm & \vNTSD & \vDTSD{} [\vLoTSD; \vHiTSD] & \vPosTSD/\vNTSD & không tốt hơn \\
+\hline
+\end{tabular}
+
+\medskip\raggedright
 \begin{itemize}
-  \item Bảng/hình kết quả chính
-  \item Trả lời RQ1 trong một câu
+  \item Không cách đo nào chắc chắn hơn độ phủ nhánh.
+  \item BCMD và k-MR: dữ liệu loại trừ lợi thế từ 0,10 trở lên.
+  \item TSDm có xu hướng kém hơn: CI nằm dưới 0 nhưng chưa có ý nghĩa sau Holm ($p=\vPHTSD$).
+  \item TD chỉ tính được trên replace, hệ thống duy nhất có đầu vào dạng văn bản phù hợp.
+  \item Trên hai CSDL của bài MC gốc: MC hơn ở DuckDB (0,39 so với 0,18), ngang nhau ở SQLite (0,12).
 \end{itemize}
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Trả lời RQ1:} không. MC còn bỏ ngỏ vì hơn hẳn ở vài hệ thống nhưng không hơn ở các hệ thống còn lại.}
 \end{frame}

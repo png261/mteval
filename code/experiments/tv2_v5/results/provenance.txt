@@ -6,6 +6,11 @@ The git state of the working tree was not recorded at run time. Evidence that th
   reproduced all 704 meta.csv rows and all 140,800 per-suite scores of tcas exactly (max abs difference 0.0).
   python experiments/tv2_v5/check_tables.py recomputes every pooled number from the per-system CSV files (all checks pass).
 
+Update 20/12/2026: the ground truth of Z3 no longer counts kills on SAE pairs, as the paper states. All Z3 rows and every pooled table were
+recomputed with the same seeds. The 88 rows of the single-MR scenario M1:sae were dropped, because SAE pairs alone have no ground truth left.
+Control: the same procedure with the old ground truth gives the committed tables exactly, except RQ2_regression (optimizer noise, p-values
+differ by up to 0.06) and FU_moderators (the new run takes the program size from Table II of the paper).
+
 Parameters: {"k": [25, 100], "seeds": [0, 1], "suites": 200, "max_combos": 6, "gt": "strict-reached", "subjects": ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb", "grep", "z3"], "out": "experiments/outputs/tv2_eval_v5", "metrics": null}
 
 Data packages (Zenodo 10.5281/zenodo.24424157, v1.0); MANIFEST.sha256 md5 and catalog archive md5:

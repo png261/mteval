@@ -31,8 +31,12 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 | [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template): front matter, 7 chapters (one file per section), appendices. |
 | [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
 | [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
+| [`evidence/`](evidence/README.md) | **Evidence** – Each main claim of the paper with its source data, script and verification status. |
+| [`research/`](research/README.md) | **Research** – Plan for the follow-up research. |
+| [`references/novelty_matrix.md`](references/novelty_matrix.md) | Matrix of novelty: what MTEval takes from prior work and what it adds. |
 | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | **Contributions** – Team structure, each member's contributions and the project timeline. |
 | [`AI_USAGE.md`](AI_USAGE.md) | **AI usage** – AI tools used, their scope, and how the team verified the results. |
+| [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Response to each comment of the lecturer. |
 
 ```
 mteval/

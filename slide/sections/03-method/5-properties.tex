@@ -1,0 +1,27 @@
+% One slide. Proofs: report, Section 5.5 (report/chapters/05-framework/5-properties.tex).
+\begin{frame}{3.5. Tính đúng: tính chất và phản ví dụ}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\fF
+\textbf{Tính chất} (chứng minh ở mục 5.5 của báo cáo)
+\begin{enumerate}
+  \item Thêm cặp test thì độ phủ, MC, k-MR và MS \textbf{không bao giờ giảm}.\\ Vì vậy phải cố định cỡ bộ test.
+  \item $\mathrm{MC}(T)\le\mathrm{Cov}(T)$. MC bằng 0 khi và chỉ khi hai bên của mọi cặp chạy cùng tập mã.
+  \item Nếu mỗi đầu vào nguồn chỉ dùng với một MR, k-MR xếp hạng \textbf{giống hệt} độ phủ của đầu vào nguồn.
+  \item Bỏ mutant tương đương không làm đổi MS.
+\end{enumerate}
+\end{column}
+\begin{column}{0.48\textwidth}\fF
+\textbf{Phản ví dụ 1: MC = 0 vẫn phát hiện lỗi}\\
+Tính tổng dãy, mutant bỏ sót phần tử cuối: $[3,5,2]$ ra 8, $[2,5,3]$ ra 7. Hai bên chạy cùng các dòng, nhưng MR bị vi phạm.
+
+\medskip
+\textbf{Phản ví dụ 2: MC cao mà không phát hiện lỗi}\\
+$f(x,y)$ trả $x-y$ nếu $x>y$, ngược lại trả $y-x$. Mutant đổi \texttt{>} thành \texttt{<}: $f(2,3)=f(3,2)=-1$. Kết quả sai nhưng MR vẫn đúng.
+
+\medskip
+\textbf{Trong dữ liệu:} ở tot\_info, cặp nào có dòng chứa mutant chỉ do một bên chạy thì không kill được mutant đó lần nào; các cặp còn lại kill trong 33\% số lần.
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} hai bên chạy khác nhau không phải điều kiện cần, cũng không phải điều kiện đủ để phát hiện lỗi.}
+\end{frame}

@@ -3,18 +3,25 @@
 \subsection{Khuyến nghị thực tiễn}
 Mỗi khuyến nghị nêu mức chắc chắn của bằng chứng.
 \begin{itemize}
-  \item \textit{Khi đánh giá một tiêu chí (chắc chắn với kích thước, yếu với phần còn lại).} Không cố định kích thước làm tương quan của độ phủ nhánh tăng +0{,}38 [+0{,}32; +0{,}44]. Việc gộp và tỷ lệ MR ngẫu nhiên chỉ làm $\tau_b$ của các cách đo thay đổi dưới 0{,}1 hoặc với CI chứa 0 (RQ2).
+  \item \textit{Khi đánh giá một tiêu chí (chắc chắn với kích thước, yếu với phần còn lại).} Không cố định kích thước làm tương quan của độ phủ nhánh tăng +0{,}38 [+0{,}32; +0{,}44]. Việc gộp và tỷ lệ MR ngẫu nhiên đều làm $\tau_b$ của BCMD tăng quá 0{,}1; với các cách đo khác, mức thay đổi dưới 0{,}1 hoặc có CI chứa 0 (RQ2).
   Dựa trên RQ2, chúng tôi đề xuất năm bước:
   \begin{enumerate}
     \item cố định kích thước bộ test $k$ và báo cáo kết quả ở nhiều giá trị $k$;
     \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;
-    \item giữ cố định tỷ lệ cặp của các MR trong bộ test: RQ2 gợi ý rằng tỷ lệ ngẫu nhiên làm $\tau_b$ của MC và BCMD tăng nhẹ, dưới ngưỡng 0{,}1, nhưng tỷ lệ cố định chưa được so sánh trực tiếp;
+    \item giữ cố định tỷ lệ cặp của các MR trong bộ test: RQ2 gợi ý rằng tỷ lệ ngẫu nhiên làm $\tau_b$ của BCMD tăng \vAllocBCMD, nhưng tỷ lệ cố định chưa được so sánh trực tiếp;
     \item so với độ phủ nhánh, không chỉ độ phủ dòng;
     \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI thay vì chỉ báo ``không có ý nghĩa''.
   \end{enumerate}
-  \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn nó, TSDm có xu hướng kém hơn, còn MC chưa kết luận được (RQ1).  \item \textit{Kiểm tra cách đo trên hệ thống của mình (khá chắc chắn).} Lợi thế của MC và BCMD dao động mạnh giữa các hệ thống, và tỷ lệ cặp giống hệt không dự báo được nó (RQ3). Hãy so cách đo với độ phủ nhánh trên chính hệ thống cần kiểm thử trước khi dựa vào nó.
+  \item \textit{Chọn cách đo (khá chắc chắn).} Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn nó, TSDm có xu hướng kém hơn, còn MC chưa kết luận được (RQ1).  \item \textit{Kiểm tra cách đo trên hệ thống của mình (khá chắc chắn).} Lợi thế của MC dao động mạnh giữa các hệ thống, và chưa thấy bằng chứng là tỷ lệ cặp giống hệt dự báo được nó (RQ3). Hãy so cách đo với độ phủ nhánh trên chính hệ thống cần kiểm thử trước khi dựa vào nó.
   \item \textit{Xây dựng benchmark (mô tả).} Báo cáo riêng hai con số: tỷ lệ kill chỉ có khi crash và số mutant không được chạy tới. Cả hai đều làm thay đổi đáp án (Mục~\ref{sec:kills}).
 \end{itemize}
+
+% Khi nào dùng MC: nhận xét lần 4, Kịch bản 4. Số liệu: rq1_primary.csv, rq1_robustness.csv, rq3_identical.csv.
+\textit{Khi nào nên dùng MC.}
+Bằng chứng hiện có chưa đủ để dùng MC thay cho độ phủ nhánh. Lợi thế trung bình của MC chưa kết luận được, và giảm còn $-0{,}01$ khi đáp án chỉ gồm mutant tối thiểu (RQ1). Chúng tôi đề xuất dùng MC như một chỉ số bổ sung trong hai trường hợp.
+Trường hợp thứ nhất là khi đã có kết quả kill của một mẫu mutant trên chính hệ thống cần kiểm thử, và trên mẫu đó MC xếp hạng các bộ test tốt hơn độ phủ nhánh. Cần bước này vì MC tốt hơn ở ba hệ thống nhưng kém hơn ở tot\_info, và chưa thấy đặc điểm nào dự báo được điều đó (RQ3).
+Trường hợp thứ hai là khi cần tìm các cặp có hai bên chạy qua đúng cùng các dòng. Các cặp này không đóng góp gì cho MC$_{line}$. Chúng chiếm 93\% số cặp ở tcas và 96\% ở tot\_info, nên ở đó MC chỉ dựa vào một số ít cặp.
+Nếu đã thu độ phủ dòng của từng bên, tính thêm MC tốn ít chi phí (Mục~\ref{sec:metrics}).
 
 \textit{Vì sao lợi thế dao động.}
 Với một mutant, cặp thuộc \emph{vùng vi sai} nếu nó chạy qua dòng của mutant ở đúng một bên, ngược lại thuộc \emph{vùng chung}.

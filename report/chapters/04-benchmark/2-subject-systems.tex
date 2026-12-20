@@ -1,10 +1,27 @@
 % Section 4.2 of chapter 4.
-\subsection{Subject systems}
+\subsection{Hệ thống}
 \label{sec:benchmark-subject-systems}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item 11 systems, six domains, three size tiers (table).
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:subjects}
+
+\subsubsection{Tiêu chí chọn}
+Một hệ thống được chọn khi nó đã có MR được công bố, build được bằng gcc và clang, và chạy tất định.
+Điều kiện cuối quan trọng vì MR so sánh hai lần chạy. Nếu chương trình cho đáp án khác nhau với cùng một input thì một vi phạm không nói lên điều gì về lỗi.
+
+Bảng~\ref{tab:subjects} liệt kê các hệ thống và dữ liệu của chúng.
+
+\input{tables/table2-subjects}
+
+\subsubsection{Phân loại theo thể loại và quy mô}
+Một cách đo có thể hiệu quả với loại chương trình này mà không hiệu quả với loại khác, nên các hệ thống được phân loại theo hai cách.
+
+\emph{Thể loại} mô tả dạng input. DBMS nhận câu lệnh SQL, bộ giải SMT nhận công thức logic, còn chương trình xử lý văn bản nhận mẫu tìm kiếm và văn bản.
+Chương trình lập lịch nhận các lệnh trên hàng đợi tiến trình, chương trình tính toán số nhận bảng số, còn chương trình điều khiển nhận vector số đi qua nhiều điều kiện lồng nhau.
+
+\emph{Quy mô} gồm ba tầng: Nhỏ (dưới 1,000 dòng mã), Trung bình (1,000 đến 100,000) và Lớn (trên 100,000).
+Tầng Nhỏ gồm bảy chương trình của Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir}, tầng Trung bình gồm grep, còn tầng Lớn gồm SQLite, DuckDB và Z3.
+
+Các hệ thống lớn dùng đúng các phiên bản của Ba và cộng sự~\cite{ba2026mc}, để kết quả MC của chúng tôi có thể đối chiếu với của họ: SQLite check-in \texttt{c66c77} trên nhánh 3.40, DuckDB~0.5.1 và Z3~4.13.0.
+Các chương trình SIR dùng bản~2.0, riêng replace dùng bản~2.1. Với grep, chúng tôi dùng bản~2.4.2.
+
+Mười một hệ thống không thể đại diện cho mọi phần mềm, và bảy chương trình SIR đều nhỏ và giống nhau.
+Mục~\ref{sec:eval-discussion} sẽ bàn lại về giới hạn này.

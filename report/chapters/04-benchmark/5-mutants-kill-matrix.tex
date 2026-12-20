@@ -1,10 +1,53 @@
 % Section 4.5 of chapter 4.
-\subsection{Mutants and kill matrix}
+\subsection{Mutant và kill matrix}
 \label{sec:benchmark-mutants-kill-matrix}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Mutant generation (Mull), kill decision.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:kills}
+
+\subsubsection{Sinh mutant}
+Mutant được sinh bằng Mull~\cite{denisov2018mull}, công cụ thay đổi chương trình ở mức mã LLVM đã biên dịch.
+Chúng tôi dùng mọi mutant mà Mull sinh ra, không lấy mẫu.
+Các hệ thống lớn dùng tập toán tử mặc định \texttt{cxx\_default}, như Ba và cộng sự~\cite{ba2026mc}; các chương trình SIR và grep dùng tập đầy đủ \texttt{cxx\_all}.
+Vì vậy, so sánh giữa các tầng quy mô cũng là so sánh giữa hai tập toán tử.
+Chúng tôi loại 68 mutant của SQLite và DuckDB vì làm treo chương trình, hết bộ nhớ hoặc chạy quá sáu giờ.
+
+\subsubsection{Quyết định một ô kill}
+Mỗi cặp hợp lệ được chạy trên từng mutant.
+Ô (mutant, cặp) là một ô \emph{kill} khi MR bị vi phạm. Crash và timeout được lưu riêng, vì khi một bên crash thì hai kết quả khác nhau dù MR chưa thực sự được kiểm tra.
+Đáp án chính không tính các ô này.
+
+Lựa chọn này quan trọng với các DBMS. Bảng~\ref{tab:crash-kills} cho thấy tác động.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Số mutant bị kill khi tính và không tính các ô crash và timeout.}
+  \label{tab:crash-kills}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Hệ thống & Mọi ô & Chỉ nhờ ô crash & Đáp án chính \\
+    \midrule
+    SQLite & 960 & 225 (23\%) & 732 \\
+    DuckDB & 940 & 325 (35\%) & 613 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Thêm 3 mutant của SQLite và 2 mutant của DuckDB chỉ bị kill nhờ ô timeout.
+\end{table}
+
+Ở Z3, đáp án cũng không tính các ô kill của cặp SAE, như Ba và cộng sự~\cite{ba2026mc}.
+Trong 125 mutant bị kill của Z3, 29 mutant chỉ bị kill bởi cặp SAE, nên còn 96. Các cặp SAE vẫn được tính khi chấm các cách đo và trong kích thước bộ test.
+
+\subsubsection{Giới hạn của các mutant}
+\textbf{Mutant không được chạy tới.}
+Trên các hệ thống lớn, chỉ 20 đến 32\% mutant nằm trên đoạn mã mà có cặp nào đó thực thi. Tỷ lệ này là 53\% ở grep và 92 đến 100\% ở các chương trình SIR.
+Vì vậy mutation score được tính trên các mutant mà ít nhất một cặp hợp lệ kill được.
+
+\textbf{Mutant dư thừa.}
+Chỉ 14 đến 73\% mutant bị kill thuộc tập tối thiểu~\cite{papadakis2016threats}, ví dụ 53 trên 368 ở grep và 36 trên 49 ở tcas.
+Do đó cùng một lỗi có thể bị đếm nhiều lần, nên RQ1 được lặp lại chỉ với các mutant tối thiểu.
+
+\textbf{Các lỗi khác.}
+Các gói còn chứa những lỗi không phải mutant.
+Các chương trình SIR kèm 132 lỗi cài sẵn, và các cặp phát hiện được 75 lỗi trong số đó.
+grep có một lỗi cài sẵn, không cặp nào phát hiện.
+Với SQLite, chúng tôi thêm 83 lỗi thật, các cặp chỉ phát hiện được một lỗi.
+Kiểm tra bổ sung của RQ1 dùng các lỗi cài sẵn của SIR (Mục~\ref{sec:eval-seeded}).

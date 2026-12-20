@@ -34,7 +34,7 @@
     \node[pcap] at (3.5,0.27) {Per-pair Benchmark};
     \draw[harr, shift={(7.1,2.45)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
     % ================= framework =================
-    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.0,4.75);
+    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.2,4.75);
     \node[font=\LARGE] at (8.5,3.60) {\faChartBar};
     \node[font=\LARGE] at (8.5,2.55) {\faFileCode};
     \node[font=\LARGE] at (8.5,1.50) {\faTh};
@@ -52,13 +52,13 @@
       \small\bfseries\begin{tabular}{@{\,}l@{\hspace{6mm}}r@{\,}}
         \textit{Measure} & \textit{Mean $\boldsymbol{\Delta\tau}$} \\ \hline
         MC$_{\mathbf{line}}$ & +0.05 \\[-1pt]
-        BCMD & $-$0.04 \\[-1pt]
+        BCMD & $-$0.05 \\[-1pt]
         k-MR & $-$0.06 \\
       \end{tabular}};
     \node[ttl] at (17.05,2.30) {Meta-metric Reports};
     \node[rep] at (17.05,1.75) {Effectiveness ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
     \node[rep] at (17.05,1.10) {Cost (Runtime)};
-    \node[pcap] at (13.45,0.27) {Evaluation Framework};
+    \node[pcap] at (13.55,0.27) {Evaluation Framework};
   \end{tikzpicture}}
   \caption{Overview of the \mteval{} benchmark (Section~\ref{sec:benchmark}) and evaluation framework (Section~\ref{sec:framework}). The ranking shows the mean $\Delta\tau$ against branch coverage at $k=100$ for three of the five measures, defined in Section~\ref{sec:bg-criteria} (all five in Table~\ref{tab:rq1-primary}).}
   \label{fig:pipeline}

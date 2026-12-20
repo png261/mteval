@@ -1,6 +1,7 @@
 %%
 %% IEEEtran-vi.bst — MTEval: copy of IEEEtran.bst 1.14 (Michael Shell, LPPL) renamed as LPPL requires.
-%% Only change: bbl.etal prints "và cộng sự" (course guide IT5440, III.1.3) instead of "et al.".
+%% Changes: bbl.etal prints "và cộng sự" (course guide IT5440, III.1.3) instead of "et al.".
+%%          format.doi prints the doi field, as a link, when the entry has no url field.
 %% Original header follows.
 %%
 %% IEEEtran.bst
@@ -260,6 +261,7 @@ MACRO {dec} {"Dec."}
 
 ENTRY
   { address
+    doi
     assignee
     author
     booktitle
@@ -1909,6 +1911,21 @@ cap.status.std
 
 %% URL
 
+FUNCTION {format.doi}
+{ doi empty$
+    { "" }
+    { url empty$
+        { this.to.prev.status
+          this.status.std
+          "doi: \href{https://doi.org/" doi * "}{\nolinkurl{" * doi * "}}" *
+        }
+        { "" }
+      if$
+    }
+  if$
+}
+
+
 FUNCTION {format.url}
 { is.use.url
     { url empty$
@@ -1954,6 +1971,7 @@ FUNCTION {article}
   format.pages output
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -1978,6 +1996,7 @@ FUNCTION {book}
   format.volume output
   format.number output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -1995,6 +2014,7 @@ FUNCTION {booklet}
   format.address "address" bibinfo.check output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2012,6 +2032,7 @@ FUNCTION {electronic}
   format.organization "organization" bibinfo.check output
   format.address "address" bibinfo.check output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   empty.entry.warn
@@ -2035,6 +2056,7 @@ FUNCTION {inbook}
   format.chapter output
   format.pages output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2056,6 +2078,7 @@ FUNCTION {incollection}
   format.chapter output
   format.pages output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2082,6 +2105,7 @@ FUNCTION {inproceedings}
   format.paper output
   format.pages output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2099,6 +2123,7 @@ FUNCTION {manual}
   format.address "address" bibinfo.check output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2116,6 +2141,7 @@ FUNCTION {mastersthesis}
   format.address "address" bibinfo.check output
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2134,6 +2160,7 @@ FUNCTION {misc}
   format.pages output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   empty.entry.warn
@@ -2150,6 +2177,7 @@ FUNCTION {patent}
   format.patent.nationality.type.number output
   format.patent.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   empty.entry.warn
@@ -2169,6 +2197,7 @@ FUNCTION {periodical}
   format.organization "organization" bibinfo.check output
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2186,6 +2215,7 @@ FUNCTION {phdthesis}
   format.address "address" bibinfo.check output
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2208,6 +2238,7 @@ FUNCTION {proceedings}
     }
   if$
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2225,6 +2256,7 @@ FUNCTION {standard}
   format.revision output
   format.date output
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2243,6 +2275,7 @@ FUNCTION {techreport}
   format.tech.report.number output.nonnull
   format.date "year" output.warn
   format.note output
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing
@@ -2257,6 +2290,7 @@ FUNCTION {unpublished}
   format.article.title "title" output.warn
   format.date output
   format.note "note" output.warn
+  format.doi output
   format.url output
   fin.entry
   if.url.std.interword.spacing

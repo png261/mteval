@@ -13,8 +13,9 @@ Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 
 Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình là \vDMC{} và chưa loại được mức lợi tới \vHiMC{}, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
 Giao thức đánh giá làm thay đổi tương quan nhiều hơn việc chọn cách đo.
 Không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
-Gộp các tổ hợp MR làm $\tau_b$ của MC, BCMD và Test Set Diameter thay đổi từ 0{,}12 đến 0{,}19, dù không CI nào loại được 0, điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
-Lợi thế của một cách đo dao động mạnh giữa các hệ thống, nhưng tỷ lệ cặp có hai bên chạy giống hệt nhau không dự báo được lợi thế của cách đo nào.
+Gộp các tổ hợp MR làm $\tau_b$ của MC và BCMD tăng \vPoolMC{} và \vPoolBCMD{}, còn của Test Set Diameter giảm 0{,}13 (chỉ CI của BCMD loại được 0), điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
+Lợi thế của một cách đo dao động mạnh giữa các hệ thống, nhưng chưa thấy bằng chứng là tỷ lệ cặp có hai bên chạy giống hệt nhau dự báo được lợi thế này.
+Khi thay mutant bằng lỗi cài sẵn, cũng chưa thấy cách đo nào hơn độ phủ nhánh, nhưng có ít lỗi nên bằng chứng còn yếu.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

@@ -1,11 +1,25 @@
 % Section 1.2 of chapter 1.
-\subsection{Problem statement}
+\subsection{Phát biểu bài toán}
 \label{sec:intro-problem-statement}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Limits of current adequacy criteria and of current benchmarks.
-  \item Gap: no controlled comparison on the same data.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+Mỗi cách đo được đánh giá trong bài báo của riêng nó, trên các hệ thống riêng, với các MR riêng, cách hiểu riêng về thế nào là lỗi được phát hiện và giao thức riêng.
+Khoảng trống đằng sau điều này là MT chưa có một benchmark và framework đánh giá dùng chung cho các tiêu chí độ đủ.
+Nó dẫn tới ba hệ quả.
+
+\begin{enumerate}
+  \item \textbf{Không thể so sánh các kết quả.} Tương quan 0,6 trong một bài và 0,3 trong một bài khác có thể đến từ hệ thống khác nhau hoặc bộ test khác nhau, chứ không phải từ một cách đo tốt hơn.
+  Những nghiên cứu có so sánh nhiều cách đo~\cite{cao2013correlation,srinivasan2025aitest} lại chấm điểm từng MR riêng lẻ, chứ không chấm bộ test.
+  \item \textbf{Kích thước bộ test thường không được kiểm soát.} Bộ test lớn hơn thì phủ nhiều mã hơn và phát hiện nhiều lỗi hơn. Vì vậy một cách đo chỉ tăng theo số lượng test cũng trông có vẻ tốt, dù nó chẳng nói lên điều gì về chất lượng~\cite{inozemtseva2014coverage}.
+  \item \textbf{Không thể thực hiện phép so sánh từ dữ liệu sẵn có.} Nó cần, cho mỗi cặp test, các input kèm MR của chúng, độ phủ của từng bên tách riêng, và một bản ghi những mutant mà cặp đó phát hiện. Không artifact công khai nào chứa cả ba thứ đó (Mục~\ref{sec:related-benchmarks-testing-adequacy}).
+\end{enumerate}
+
+Metamorphic Coverage (MC), cách đo của bài báo được giao cho nhóm chúng tôi, cho thấy vì sao điều này quan trọng.
+Ba và cộng sự đã đánh giá nó trên các hệ thống công nghiệp lớn và so sánh với độ phủ dòng và mutation score~\cite{ba2026mc}.
+Họ chỉ đưa ra mutation score đầy đủ cho SQLite và DuckDB, chỉ so với độ phủ nhánh về mặt độ nhạy, và không công bố dữ liệu theo từng cặp.
+MC hiện đã được dùng để đánh giá các phương pháp kiểm thử mới~\cite{mang2026argus}, mặc dù chưa ai tái thẩm định nó một cách độc lập.
+
+\textbf{Bài toán.} Cho một bộ test MT của một chương trình, cách đo đã công bố nào dự đoán khả năng phát hiện lỗi của nó tốt nhất khi hệ thống, đáp án và kích thước bộ test là như nhau cho mọi cách đo, và liệu có cách đo nào trong số đó tốt hơn độ phủ nhánh thuần tuý hay không?
+
+Bảng~\ref{tab:related} so sánh nghiên cứu này với các công trình trước.
+
+\rotatedtable{tables/table1-related}
