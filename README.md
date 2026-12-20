@@ -31,6 +31,7 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 | [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template): front matter, 7 chapters (one file per section), appendices. |
 | [`slide/`](slide/) | **Slide** – Source of the final presentation required by the course guide (HUST_Beamer). |
 | [`presentations/`](presentations/) | **Presentation** – Weekly presentation files delivered by the team. |
+| [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | **Contributions** – Team structure, each member's contributions and the project timeline. |
 
 ```
 mteval/
@@ -50,7 +51,7 @@ mteval/
 ├── slide/           # Slide: final presentation source (course guide)
 │   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
 ├── presentations/   # Presentation: weekly slides (PDF)
-├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
+├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
 
