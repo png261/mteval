@@ -86,4 +86,4 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 | 3. Báo cáo tiến độ 2 | Tuần 23/11 | Trình bày MTEval: ba RQ mới, 6 gói dữ liệu đầu, kết quả sơ bộ | Chia TV1–TV3 trong nhóm nhỏ 2; chốt schema gói dữ liệu v1 |
 | 4. Bộ dữ liệu và thực nghiệm | 30/11–10/12 | Kiểm chứng dữ liệu; thống nhất kill matrix chặt; chạy phân tích chính | 11 hệ thống; toàn bộ mutant của SQLite và DuckDB; bản nháp Mục III–V; review lần 2 |
 | 5. Hoàn thiện bài báo | 13/12–19/12 | Sắp xếp theo ba RQ; review kiểm tra chéo; rút gọn bài | Công khai dữ liệu trên Zenodo; bản v3 của bài báo |
-| 6. Báo cáo và slide | Từ 20/12 | Viết báo cáo tiểu luận và slide trình bày cuối kỳ | Đang thực hiện |
+| 6. Báo cáo và slide | 20/12 | Viết báo cáo tiểu luận và slide trình bày cuối kỳ; nộp lần 3 | Báo cáo (PDF và nguồn), slide cuối kỳ, hồ sơ kiểm chứng và đề xuất nghiên cứu tiếp theo |

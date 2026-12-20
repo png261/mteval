@@ -12,7 +12,6 @@ from mteval.metrics.base import list_metrics, get_metric
 from mteval.data_loader.cache import is_subject_cached, list_cached_subjects
 from mteval.data_loader.zenodo import ZenodoClient
 from mteval.inference.random_effects import dersimonian_laird_meta_analysis
-from mteval.gatekeeper.checker import check_adequacy_gate
 
 def load_subject(subject_id: str, auto_download: bool = True, token: Optional[str] = None) -> Subject:
     """
@@ -37,6 +36,5 @@ __all__ = [
     "list_metrics",
     "get_metric",
     "list_cached_subjects",
-    "check_adequacy_gate",
     "dersimonian_laird_meta_analysis",
 ]

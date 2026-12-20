@@ -185,13 +185,6 @@ mteval evaluate --subject replace --metric C_stmt --suite-size 20
 mteval evaluate --subject duckdb --metric C_pair --suite-size 100
 ```
 
-### 3. CI/CD Quality Gatekeeper
-
-```bash
-# Enforce dual-acceptance criteria: C_stmt >= 85% AND C_diff >= 70%
-mteval gatekeeper --stmt 0.88 --diff 0.74 --noether m_conv --noether m_inv
-```
-
 ---
 
 ## 💡 Quickstart Python API
@@ -321,9 +314,7 @@ mteval/
 │   │   ├── dispersion/           # coeff_of_variation
 │   │   └── extras/               # helpers outside evaluate_all
 │   ├── inference/                # DerSimonian-Laird pooling, paired bootstrap, Holm, LaTeX/terminal reports
-│   ├── mutation/                 # Mutant killing, oracles
-│   ├── noether/                  # Metamorphic algebraic patterns & validator
-│   └── gatekeeper/               # Production CI/CD Gatekeeper & SARIF exporter
+│   └── mutation/                 # Mutant killing, oracles
 ├── docs/                         # Detailed technical documentation (REGISTRY.md is generated)
 ├── experiments/                  # Evaluation scripts (results are written to the git-ignored outputs/)
 ├── tools/                        # Maintainer tooling
