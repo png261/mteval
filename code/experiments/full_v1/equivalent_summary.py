@@ -4,7 +4,7 @@
 usage: equivalent_summary.py SUBJECTS_DIR RESULTS_DIR OUT_DIR
 Writes equivalent_mutants.csv (one row per equivalent mutant) and equivalent_summary.csv (one row per system).
 kill = the relation is violated for a valid pair; strict kill = without crash, timeout and (Z3) SAE pairs."""
-import csv, glob, json, os, sys
+import csv, glob, json, sys
 
 SUB, RES, OUT = sys.argv[1:4]
 SYS = ["sqlite", "duckdb", "z3", "grep", "replace", "print_tokens", "print_tokens2", "schedule", "schedule2", "totinfo", "tcas"]
