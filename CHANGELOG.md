@@ -102,7 +102,7 @@
 
 ### Security
 * Removed a hard-coded Zenodo API token from the maintenance scripts; they now read `ZENODO_TOKEN`.
-  The token remains in the git history and must be revoked.
+  The token remains in the git history; the account owner confirmed on 2026-12-20 that it has been revoked.
 
 ### Removed
 * Duplicate Kendall / Spearman / Holm implementations (single copy in `mteval.meta_metrics`).
