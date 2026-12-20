@@ -19,7 +19,7 @@ Bảng~\ref{tab:modules} liệt kê các module chính của gói.
     \toprule
     Module & Mục đích \\
     \midrule
-    \texttt{mteval.core} & Nạp một gói và cung cấp các cặp, độ phủ và kill matrix \\ \addlinespace
+    \texttt{mteval.core} & Nạp một gói và cung cấp các cặp, độ phủ và ma trận diệt \\ \addlinespace
     \texttt{mteval.dataset} & Tải về, kiểm tra tính hợp lệ và audit các gói \\ \addlinespace
     \texttt{mteval.metrics} & Các cách đo độ đủ và các đáp án \\ \addlinespace
     \texttt{mteval.meta\_metrics} & Các điểm đánh giá một cách đo, chẳng hạn $\tau_b$ \\ \addlinespace
@@ -34,7 +34,7 @@ Nó được đăng ký dưới một tên, kèm theo nguồn của nó: bài b�
 Đăng ký mà không có nguồn sẽ không qua được một test, nên người đọc luôn thấy được một cách đo đến từ đâu.
 
 Sau khi đăng ký, cách đo chạy theo cùng giao thức như mọi cách đo khác.
-Lệnh dưới đây đánh giá MC trên tcas với các bộ test gồm 100 cặp:
+Lệnh dưới đây đánh giá MC trên tcas với các bộ kiểm thử gồm 100 cặp:
 \begin{center}
   \texttt{mteval evaluate -{}-subject tcas -{}-metric MC\_line -{}-suite-size 100}
 \end{center}
@@ -42,6 +42,6 @@ Lệnh dưới đây đánh giá MC trên tcas với các bộ test gồm 100 c�
 \subsubsection{Kiểm chứng và chi phí}
 Mỗi cách đo đều có unit test. Ở những chỗ tác giả công bố mã, kết quả của chúng tôi được đối chiếu với mã đó; với MC, hàm \texttt{diff\_cov()} của artifact cho cùng giá trị.
 
-Chúng tôi đo thời gian tính toán trên 20 bộ test gồm 100 cặp cho mỗi gói.
-Các cách đo dựa trên tập (độ phủ, MC, \texttt{mc\_hit}, k-MR) thường cần 10 đến 75\,ms cho một bộ test, và nhiều nhất 0.4\,s trên các DBMS.
-Các khoảng cách giữa hai bên (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói, tới 77\,s và 230\,MB, sau đó mỗi bộ test gần như không mất thời gian.
+Chúng tôi đo thời gian tính toán trên 20 bộ kiểm thử gồm 100 cặp cho mỗi gói.
+Các cách đo dựa trên tập (độ phủ, MC, \texttt{mc\_hit}, k-MR) thường cần 10 đến 75\,ms cho một bộ kiểm thử, và nhiều nhất 0.4\,s trên các DBMS.
+Các khoảng cách giữa hai bên (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói, tới 77\,s và 230\,MB, sau đó mỗi bộ kiểm thử gần như không mất thời gian.

@@ -3,14 +3,14 @@
 \label{sec:benchmark-quality-gate-release}
 
 \subsubsection{Kiểm tra tự động}
-Mọi gói đều phải qua cùng các kiểm tra trước khi công bố: mỗi file khớp mã băm của nó trong \texttt{MANIFEST.sha256}, mỗi ô kill nằm trên một cặp hợp lệ, và ở các gói SIR chương trình gốc không bị kill.
+Mọi gói đều phải qua cùng các kiểm tra trước khi công bố: mỗi file khớp mã băm của nó trong \texttt{MANIFEST.sha256}, mỗi ô diệt nằm trên một cặp hợp lệ, và ở các gói SIR chương trình gốc không bị diệt.
 Cả 11 gói đều đạt.
 
-Bước kiểm tra cũng in ra các cảnh báo về những đặc điểm có thể làm lệch kết quả: các ô kill chỉ đến từ crash ở các DBMS, tỷ lệ mutant được chạy tới thấp, và các cặp của tcas mà hai bên có cùng độ phủ.
+Bước kiểm tra cũng in ra các cảnh báo về những đặc điểm có thể làm lệch kết quả: các ô diệt chỉ đến từ crash ở các DBMS, tỷ lệ đột biến được chạy tới thấp, và các cặp của tcas mà hai bên có cùng độ phủ.
 
 Đạt kiểm tra nghĩa là các file nhất quán với nhau. Nó không chứng minh rằng dữ liệu được sinh ra đúng.
 Vì lý do đó, chúng tôi chạy lại một phần dữ liệu theo một cách khác.
-Các ô kill của SQLite ban đầu được tạo bằng một phương pháp nhanh hơn (fork server), sau đó được chạy lại bằng Mull thường.
+Các ô diệt của SQLite ban đầu được tạo bằng một phương pháp nhanh hơn (fork server), sau đó được chạy lại bằng Mull thường.
 Trong 387,407 ô được chạy lại, 18,180 ô (5\%) không tái hiện được và bị loại.
 
 \subsubsection{Tiêu chí kiểm chứng}
@@ -20,11 +20,11 @@ Chúng tôi đặt ra bốn tiêu chí, với các ngưỡng mô phỏng theo c�
 \input{tables/table-checks}
 
 Ba kết quả không đạt tiêu chí thứ ba, tức tiêu chí khớp với các bài báo gốc.
-MC và mutation score của Z3 vượt ngưỡng, vì các cặp gốc không được công bố và hai bên của một cặp khiến Z3 chạy các engine khác nhau.
-Mutation score của các cặp NoREC là 0,6\% trên cả hai DBMS, thấp hơn giá trị nhỏ nhất 1,6\% của Ba và cộng sự. Chúng tôi chưa rõ nguyên nhân.
+MC và điểm đột biến của Z3 vượt ngưỡng, vì các cặp gốc không được công bố và hai bên của một cặp khiến Z3 chạy các engine khác nhau.
+Điểm đột biến của các cặp NoREC là 0,6\% trên cả hai DBMS, thấp hơn giá trị nhỏ nhất 1,6\% của Ba và cộng sự. Chúng tôi chưa rõ nguyên nhân.
 
 \subsubsection{Nội dung gói}
-Một gói gồm các cặp kèm nhãn MR và tính hợp lệ của chúng, độ phủ của từng bên, và kết quả của từng mutant.
+Một gói gồm các cặp kèm nhãn MR và tính hợp lệ của chúng, độ phủ của từng bên, và kết quả của từng đột biến.
 Metadata của gói ghi lại nguồn gốc của hệ thống, các công cụ, những chỗ lệch so với số đã công bố và các giới hạn đã biết.
 Kho mã nguồn mô tả từng trường trong một tài liệu schema và một datasheet.
 

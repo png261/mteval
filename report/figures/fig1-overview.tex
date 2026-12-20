@@ -48,7 +48,7 @@
 \node[dec, aspect=1.6] (d1) at (74,-17) {Hợp\\lệ?};
 \node[proc, s] (s3) at (44,-17) {\faCode\ 3. Độ phủ\\từng bên};
 \node[proc, s] (s4) at (22,-17) {\faBug\ 4. Sinh\\mutant};
-\node[proc, s] (s5) at (0,-17) {\faTh\ 5. Kill\\matrix};
+\node[proc, s] (s5) at (0,-17) {\faTh\ 5. Diệt\\matrix};
 \draw[arr] (s12) -- (d1);
 \draw[arr] (d1) -- node[yl, above] {có} (s3);
 \draw[arr] (s3) -- (s4); \draw[arr] (s4) -- (s5);
@@ -57,7 +57,7 @@
 % row 3
 \node[proc, s] (s6) at (0,-31) {\faCheckCircle\ 6. Kiểm tra,\\đóng gói};
 \draw[arr] (s5) -- (s6);
-\node[fin, text width=29mm, minimum height=8.5mm] (fn) at (35,-31) {\faCogs\ \textbf{Framework đánh giá}\\(Mục~\ref{sec:framework})};
+\node[fin, text width=29mm, minimum height=8.5mm] (fn) at (35,-31) {\faCogs\ \textbf{Khung đánh giá}\\(Mục~\ref{sec:framework})};
 \draw[arr] (s6) -- node[yl, above] {11 gói} (fn);
 % color legend
 \node[grn, minimum width=3mm, minimum height=2mm, inner sep=0pt] (k1) at (-8,-40) {};
@@ -65,6 +65,6 @@
 \node[proc, minimum width=3mm, minimum height=2mm, inner sep=0pt, anchor=west] (k2) at ([xshift=4mm]k1t.east) {};
 \node[font=\tiny, anchor=west, inner sep=0pt] at ([xshift=1mm]k2.east) {công cụ chung, \faDocker\ Docker cố định};
 \end{tikzpicture}}}
-  \caption{Quy trình xây dựng mỗi gói dữ liệu của \mteval{} (Bước 1--6) và framework đánh giá.}
+  \caption{Quy trình xây dựng mỗi gói dữ liệu của \mteval{} (Bước 1--6) và khung đánh giá.}
   \label{fig:overview}
 \end{figure}

@@ -1,10 +1,10 @@
 % Main analysis: code/experiments/full_v1/make_suites.py (m = M_s), score_metrics.py, meta_eval.py, paper_v3.py. Red = under review.
 \begin{algorithm}[t]
-  \caption{Phân tích chính cho một cách đo $X$ khi cố định kích thước bộ test}
+  \caption{Phân tích chính cho một cách đo $X$ khi cố định kích thước bộ kiểm thử}
   \label{alg:evaluate}
   \small
   \begin{algorithmic}[1]
-    \Require các hệ thống $s$ với tập cặp hợp lệ $P_{s,r}$ của từng MR $r$ trong $M_s$ MR; kích thước $k$; số bộ test $N$; tập seed $R$
+    \Require các hệ thống $s$ với tập cặp hợp lệ $P_{s,r}$ của từng MR $r$ trong $M_s$ MR; kích thước $k$; số bộ kiểm thử $N$; tập seed $R$
     \For{mỗi hệ thống $s$ mà $X$ xác định được}
       \State $\mathcal{T}_s \gets [\,]$
       \For{mỗi seed trong $R$ và $i = 1,\ldots,N$}

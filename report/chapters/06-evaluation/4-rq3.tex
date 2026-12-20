@@ -18,15 +18,15 @@ Hai cách đo có thể khác nhau trên cùng một hệ thống: trên grep, M
 Trên tot\_info, hai bên chạy qua đúng cùng các dòng ở hầu hết các cặp. Độ phủ vi sai của một cặp như vậy là rỗng, nên MC có ít thứ để tính ở đó.
 
 \subsubsection{Lợi thế có dự báo được không?}
-Quan sát này gợi ý một đặc điểm dự báo không cần mutant: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng.
+Quan sát này gợi ý một đặc điểm dự báo không cần đột biến: tỷ lệ cặp có hai bên chạy qua đúng cùng các dòng.
 Chúng tôi khớp một đường thẳng với kết quả của mỗi cách đo, với một điểm cho mỗi hệ thống.
 Với MC, hệ số góc là \vRslopeMC{} cho mỗi 10 điểm phần trăm, với CI [\vRslopeLoMC; \vRslopeHiMC]. Dấu đúng như kỳ vọng, nhưng CI chứa 0.
 Hệ số góc của BCMD (\vRslopeBCMD), k-MR (\vRslopeKMR) và TSDm (\vRslopeTSD) gần 0 hơn, và CI của chúng cũng chứa 0.
 
-Chúng tôi cũng thử hai đặc điểm cần dữ liệu mutant: tỷ lệ mutant được ít nhất một cặp chạy tới, và tỷ lệ mutant bị kill mà chỉ bị kill qua các lần chạy crash hoặc timeout (Bảng~\ref{tab:rq3-moderators}).
+Chúng tôi cũng thử hai đặc điểm cần dữ liệu đột biến: tỷ lệ đột biến được ít nhất một cặp chạy tới, và tỷ lệ đột biến bị diệt mà chỉ bị diệt qua các lần chạy crash hoặc timeout (Bảng~\ref{tab:rq3-moderators}).
 
 \input{tables/table-rq3-moderators}
 
 Mọi CI tính được đều chứa 0, nên chúng tôi không tìm thấy bằng chứng là một trong hai đặc điểm này dự báo được lợi thế của một cách đo.
 Các phép kiểm này yếu. Với 11 hệ thống, các đặc điểm còn trùng với kích thước của hệ thống và nguồn của các MR, nên không tách được ảnh hưởng của chúng.
-Đặc điểm thứ hai chỉ khác 0 ở SQLite và DuckDB, còn với TSDm, tỷ lệ mutant được chạy tới chỉ thay đổi từ 94\% đến 100\%.
+Đặc điểm thứ hai chỉ khác 0 ở SQLite và DuckDB, còn với TSDm, tỷ lệ đột biến được chạy tới chỉ thay đổi từ 94\% đến 100\%.

@@ -18,10 +18,10 @@ Bảng~\ref{tab:search-keywords} liệt kê các từ khóa và Bảng~\ref{tab:
     Chủ đề & Từ khóa \\
     \midrule
     Bài toán & metamorphic testing, metamorphic relation, test oracle problem \\ \addlinespace
-    Độ đủ & test adequacy criteria, code coverage, mutation testing, mutation score, test effectiveness, fault detection \\ \addlinespace
+    Độ đủ & test adequacy criteria, code độ phủ, mutation testing, điểm đột biến, test effectiveness, fault detection \\ \addlinespace
     Độ đủ của test biến hình & các từ khóa trên kết hợp với diversity, prioritization, relation selection, mutation analysis \\ \addlinespace
-    Cách đo gắn với oracle & checked coverage, pseudo-tested code, oracle quality, error propagation \\ \addlinespace
-    Tín hiệu dẫn hướng & differential fuzzing, metamorphic fuzzing, coverage guidance \\ \addlinespace
+    Cách đo gắn với oracle & checked độ phủ, pseudo-tested code, oracle quality, error propagation \\ \addlinespace
+    Tín hiệu dẫn hướng & differential fuzzing, metamorphic fuzzing, độ phủ guidance \\ \addlinespace
     Hệ thống làm đối tượng & testing of database systems, SMT solvers and deep learning compilers \\
     \bottomrule
   \end{tabularx}
@@ -46,17 +46,17 @@ Bảng~\ref{tab:search-keywords} liệt kê các từ khóa và Bảng~\ref{tab:
 \paragraph{Tiêu chí lựa chọn}
 Chúng tôi giữ lại một công trình nếu nó thỏa ít nhất một trong các điều kiện sau:
 \begin{itemize}
-  \item nó đề xuất hoặc đánh giá một cách đo chất lượng của bộ test biến hình, cặp test hoặc quan hệ biến hình;
-  \item nó nghiên cứu mối liên hệ giữa độ phủ hoặc mutation score với khả năng phát hiện lỗi;
+  \item nó đề xuất hoặc đánh giá một cách đo chất lượng của bộ kiểm thử biến hình, cặp kiểm thử hoặc quan hệ biến hình;
+  \item nó nghiên cứu mối liên hệ giữa độ phủ hoặc điểm đột biến với khả năng phát hiện lỗi;
   \item nó cung cấp một hệ thống, bộ dữ liệu, công cụ hoặc phương pháp thống kê được dùng trong nghiên cứu này.
 \end{itemize}
 Chúng tôi loại ra các công trình về nghĩa khác của ``metamorphic'', các ứng dụng của kiểm thử biến hình không đánh giá chất lượng test, và các công trình không xác nhận được dữ liệu thư mục.
 
 \paragraph{Sàng lọc vòng cuối}
-OpenAlex trả về 86 bản ghi có từ ``metamorphic'' trong tiêu đề cùng với một trong các thuật ngữ: adequacy, coverage, diversity, prioritization, effectiveness, mutation analysis, fault detection hoặc relation selection.
+OpenAlex trả về 86 bản ghi có từ ``metamorphic'' trong tiêu đề cùng với một trong các thuật ngữ: adequacy, độ phủ, diversity, prioritization, effectiveness, mutation analysis, fault detection hoặc relation selection.
 Một truy vấn tương tự trên arXiv, vốn tìm cả trong phần tóm tắt, trả về 20 bản ghi.
 Bảng~\ref{tab:search-screening} cho thấy 106 bản ghi được thu gọn ra sao.
-Ngoài bộ dữ liệu của chính chúng tôi, không bản ghi nào so sánh nhiều tiêu chí độ đủ cho kiểm thử biến hình trên cùng các cặp test với kích thước bộ test được cố định.
+Ngoài bộ dữ liệu của chính chúng tôi, không bản ghi nào so sánh nhiều tiêu chí độ đủ cho kiểm thử biến hình trên cùng các cặp kiểm thử với kích thước bộ kiểm thử được cố định.
 Vòng tìm kiếm ngày 20 tháng 11 cũng không tìm thấy công trình tái hiện hay phê bình thực nghiệm nào đối với MC. Semantic Scholar khi đó liệt kê một bài trích dẫn, và chỉ mục của nó chưa đầy đủ.
 
 \begin{table}[htbp]
@@ -92,18 +92,18 @@ Ngày 20 tháng 12, chúng tôi cũng đối chiếu tiêu đề của mỗi tà
 Ba bài báo cùng đặt một câu hỏi trong những bối cảnh khác nhau: bằng chứng nào cho thấy việc kiểm thử đã đủ tốt?
 
 \paragraph{Metamorphic Coverage}
-Ba và cộng sự~\cite{ba2026mc} đếm phần mã được thực thi bởi đúng một trong hai input của một cặp test.
+Ba và cộng sự~\cite{ba2026mc} đếm phần mã được thực thi bởi đúng một trong hai đầu vào của một cặp kiểm thử.
 Họ đánh giá cách đo này trên năm phương pháp kiểm thử với 11 quan hệ biến hình, cho các hệ quản trị cơ sở dữ liệu, trình biên dịch và bộ giải ràng buộc.
 Phần mã được đo trùng với bản vá của 50 trong 64 lỗi, và cách đo tương quan với số lỗi mạnh hơn độ phủ dòng.
 Nó cần ít thời gian hơn kiểm thử đột biến 359 lần và, khi dùng làm phản hồi cho một fuzzer, dẫn tới nhiều hơn 41\% số lỗi.
 Điểm mạnh là các lỗi thực, các hệ thống lớn và mã nguồn công khai.
-Ba hạn chế quan trọng với chúng tôi. Độ phủ nhánh và hàm chỉ được so sánh về mặt độ nhạy. Mutation score đầy đủ chỉ được báo cáo cho SQLite và DuckDB. Artifact chứa các bảng tổng hợp nhưng không có dữ liệu cho từng cặp test.
+Ba hạn chế quan trọng với chúng tôi. Độ phủ nhánh và hàm chỉ được so sánh về mặt độ nhạy. Điểm đột biến đầy đủ chỉ được báo cáo cho SQLite và DuckDB. Artifact chứa các bảng tổng hợp nhưng không có dữ liệu cho từng cặp kiểm thử.
 
 \paragraph{NameRTS}
 Wang và cộng sự~\cite{wang2026namerts} chọn ra các regression test của một dự án Python mà một commit có thể ảnh hưởng tới, bằng cách lần theo các tên từ phần mã thay đổi đến các test.
 Trên 500 commit của mười dự án, công cụ bỏ qua 69,90\% số file test và chọn đủ mọi test bị ảnh hưởng trong 99,6\% số commit.
 Điểm mạnh là một đáp án được xây bằng cách đo đạc (instrument) phần mã thay đổi, cùng với mã nguồn và dữ liệu công khai.
-Tính an toàn được đánh giá bằng việc một test có chạy qua phần mã thay đổi hay không. Bài báo không kiểm tra bằng mutant hay lỗi xem các test bị bỏ qua liệu có phát hiện được vấn đề hay không.
+Tính an toàn được đánh giá bằng việc một test có chạy qua phần mã thay đổi hay không. Bài báo không kiểm tra bằng đột biến hay lỗi xem các test bị bỏ qua liệu có phát hiện được vấn đề hay không.
 
 \paragraph{Sinh test dựa trên LLM}
 Liang và cộng sự~\cite{liang2026llmtestgen} tổng quan 95 nguồn về việc sinh test bằng mô hình ngôn ngữ, và phân tách các loại bằng chứng được dùng để khẳng định rằng một test là tốt.
@@ -111,6 +111,6 @@ Nhận định của họ ``Độ phủ đo tầm với; đột biến phụ thu
 Bài tổng quan hữu ích như một khung tham chiếu, nhưng nó không chạy thực nghiệm nào. Các tác giả cho biết phần lớn mục được kiểm tra chỉ qua siêu dữ liệu và phần tóm tắt, và không có người thứ hai sàng lọc chúng.
 
 \paragraph{Liên hệ với chủ đề này}
-Cả ba đều bàn về bằng chứng rằng mã đã được chạy tới, và không bài nào kiểm tra bằng chứng đó dự đoán khả năng phát hiện lỗi tốt đến đâu khi kích thước bộ test được cố định.
+Cả ba đều bàn về bằng chứng rằng mã đã được chạy tới, và không bài nào kiểm tra bằng chứng đó dự đoán khả năng phát hiện lỗi tốt đến đâu khi kích thước bộ kiểm thử được cố định.
 Nghiên cứu này xuất phát từ MC, công trình đề xuất một cách đo đúng cho mục đích này.
-Từ NameRTS, chúng tôi giữ lại cảnh báo rằng việc chạy qua mã thay đổi là bằng chứng yếu hơn so với việc phát hiện được một lỗi. Từ bài tổng quan, chúng tôi giữ lại sự phân biệt giữa các loại bằng chứng, và đó là lý do chúng tôi báo cáo riêng kết quả cho mutant và cho các lỗi được gieo.
+Từ NameRTS, chúng tôi giữ lại cảnh báo rằng việc chạy qua mã thay đổi là bằng chứng yếu hơn so với việc phát hiện được một lỗi. Từ bài tổng quan, chúng tôi giữ lại sự phân biệt giữa các loại bằng chứng, và đó là lý do chúng tôi báo cáo riêng kết quả cho đột biến và cho các lỗi được gieo.

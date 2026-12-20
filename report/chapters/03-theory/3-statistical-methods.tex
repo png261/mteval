@@ -6,27 +6,27 @@
 \owner{Nguyễn Đình Quang Anh (TV2)}
 
 \subsubsection{Tương quan hạng}
-Một cách đo là hữu ích cho các bộ test có kích thước cố định $k$ nếu các bộ mà nó cho điểm cao hơn cũng phát hiện nhiều lỗi hơn.
-Với $n$ bộ test có giá trị cách đo $x_i$ và mutation score $y_i$, tương quan hạng Kendall đếm số cặp đồng thuận $n_c$ (cả hai giá trị được sắp cùng chiều) và số cặp nghịch thuận $n_d$.
-Vì nhiều bộ test có cùng mutation score, chúng tôi dùng dạng hiệu chỉnh cho trường hợp đồng hạng (tie)
+Một cách đo là hữu ích cho các bộ kiểm thử có kích thước cố định $k$ nếu các bộ mà nó cho điểm cao hơn cũng phát hiện nhiều lỗi hơn.
+Với $n$ bộ kiểm thử có giá trị cách đo $x_i$ và điểm đột biến $y_i$, tương quan hạng Kendall đếm số cặp đồng thuận $n_c$ (cả hai giá trị được sắp cùng chiều) và số cặp nghịch thuận $n_d$.
+Vì nhiều bộ kiểm thử có cùng điểm đột biến, chúng tôi dùng dạng hiệu chỉnh cho trường hợp đồng hạng (tie)
 \begin{equation}
   \tau_b=\frac{n_c-n_d}{\sqrt{(n_0-n_x)(n_0-n_y)}},\qquad n_0=\tfrac12 n(n-1),
   \label{eq:taub}
 \end{equation}
 trong đó $n_x$ và $n_y$ đếm số cặp đồng hạng ở $x$ và ở $y$.
-$\tau_b=1$ nghĩa là cách đo sắp các bộ test đúng y như mutation score, $\tau_b=0$ nghĩa là không có liên hệ.
-Khi cách đo không đổi trên các bộ test (ví dụ \covline{} trên tcas, nơi gần như mọi cặp phủ cùng các dòng), $\tau_b$ không xác định; phân tích cross-check khi đó đặt nó bằng 0 và báo cáo trường hợp này.
+$\tau_b=1$ nghĩa là cách đo sắp các bộ kiểm thử đúng y như điểm đột biến, $\tau_b=0$ nghĩa là không có liên hệ.
+Khi cách đo không đổi trên các bộ kiểm thử (ví dụ \covline{} trên tcas, nơi gần như mọi cặp phủ cùng các dòng), $\tau_b$ không xác định; phân tích cross-check khi đó đặt nó bằng 0 và báo cáo trường hợp này.
 
-Câu hỏi của nghiên cứu không phải là một cách đo có tương quan với mutation score hay không, mà là nó có làm được điều đó \emph{tốt hơn độ phủ truyền thống} hay không.
+Câu hỏi của nghiên cứu không phải là một cách đo có tương quan với điểm đột biến hay không, mà là nó có làm được điều đó \emph{tốt hơn độ phủ truyền thống} hay không.
 Vì vậy, với mỗi hệ thống và mỗi cấu hình, chúng tôi tính hiệu theo cặp
 \begin{equation}
   \Delta\tau=\tau_b(\text{measure},\mathrm{MS})-\tau_b(\text{baseline},\mathrm{MS})
   \label{eq:dtau}
 \end{equation}
-trên cùng các bộ test.
-Baseline là \covbranch{} trong phân tích chính và \covline{} trong phân tích cross-check.
-Độ bất định của $\Delta\tau$ trong một hệ thống được ước lượng bằng bootstrap phân vị theo cặp: các bộ test được lấy mẫu lại có hoàn lại (\tvBoot{} lần trong cross-check, 10.000 lần trong các kiểm định bên trong mỗi hệ thống của phân tích chính), cả hai tương quan được tính lại trên cùng mẫu lấy lại, và các phân vị 2,5\% và 97,5\% của $\Delta\tau$ cho khoảng tin cậy (CI) 95\%.
-Việc lấy mẫu lại cùng các bộ test cho cả hai cách đo giữ nguyên tương quan giữa chúng, nên CI của hiệu hẹp hơn nhiều so với hai CI riêng rẽ gợi ý.
+trên cùng các bộ kiểm thử.
+Mốc so sánh là \covbranch{} trong phân tích chính và \covline{} trong phân tích cross-check.
+Độ bất định của $\Delta\tau$ trong một hệ thống được ước lượng bằng bootstrap phân vị theo cặp: các bộ kiểm thử được lấy mẫu lại có hoàn lại (\tvBoot{} lần trong cross-check, 10.000 lần trong các kiểm định bên trong mỗi hệ thống của phân tích chính), cả hai tương quan được tính lại trên cùng mẫu lấy lại, và các phân vị 2,5\% và 97,5\% của $\Delta\tau$ cho khoảng tin cậy (CI) 95\%.
+Việc lấy mẫu lại cùng các bộ kiểm thử cho cả hai cách đo giữ nguyên tương quan giữa chúng, nên CI của hiệu hẹp hơn nhiều so với hai CI riêng rẽ gợi ý.
 
 \subsubsection{Kiểm định giả thuyết và gộp}
 \paragraph{Gộp qua các hệ thống}
@@ -56,17 +56,17 @@ Với kiểm định $t$ Hartung--Knapp có sai số chuẩn $\mathit{SE}$ và $
 Hiệu ứng nhỏ nhất phát hiện được (MDE) là giá trị $\delta$ cho lực 80\%; chúng tôi báo cáo nó tại $\alpha=0.05$ và tại bước Holm đầu tiên, $\alpha=0.05/17$.
 
 \paragraph{Kiểm định cơ chế: tỷ số odds Mantel--Haenszel}
-Các cách đo vi sai giả định rằng một cặp kill một mutant thường xuyên hơn khi mutant nằm trong phần mã mà chỉ một bên của cặp chạy qua (\emph{vùng vi sai}) so với phần mã mà cả hai bên cùng chạy qua (\emph{vùng chung}).
-Với mỗi mutant và mỗi MR, các cặp tạo thành một bảng $2\times2$ (vùng $\times$ bị kill hay không).
+Các cách đo vi sai giả định rằng một cặp diệt một đột biến thường xuyên hơn khi đột biến nằm trong phần mã mà chỉ một bên của cặp chạy qua (\emph{vùng vi sai}) so với phần mã mà cả hai bên cùng chạy qua (\emph{vùng chung}).
+Với mỗi đột biến và mỗi MR, các cặp tạo thành một bảng $2\times2$ (vùng $\times$ bị diệt hay không).
 Ước lượng Mantel--Haenszel~\cite{mantel1959statistical} gộp các bảng này thành một tỷ số odds,
 \begin{equation}
   \mathrm{OR}_{\mathrm{MH}}=\frac{\sum_t a_t d_t/n_t}{\sum_t b_t c_t/n_t},
   \label{eq:mh}
 \end{equation}
-trong đó $a_t, b_t$ là số cặp bị kill / không bị kill trong vùng vi sai của tầng $t$, $c_t, d_t$ là như vậy trong vùng chung và $n_t$ là cỡ của tầng.
-Vì mỗi mutant chỉ được so với chính nó, ước lượng không bị nhiễu bởi việc một mutant khó kill đến đâu.
-Các cặp của cùng một mutant không độc lập, nên CI thu được bằng cách lấy mẫu lại các mutant (cluster bootstrap); sau đó các $\log\mathrm{OR}$ theo từng hệ thống được gộp bằng hiệu ứng ngẫu nhiên như trên.
-Giả thuyết ``vùng vi sai kill nhiều hơn'' bị bác bỏ khi CI của OR đã gộp chứa 1.
+trong đó $a_t, b_t$ là số cặp bị diệt / không bị diệt trong vùng vi sai của tầng $t$, $c_t, d_t$ là như vậy trong vùng chung và $n_t$ là cỡ của tầng.
+Vì mỗi đột biến chỉ được so với chính nó, ước lượng không bị nhiễu bởi việc một đột biến khó diệt đến đâu.
+Các cặp của cùng một đột biến không độc lập, nên CI thu được bằng cách lấy mẫu lại các đột biến (cluster bootstrap); sau đó các $\log\mathrm{OR}$ theo từng hệ thống được gộp bằng hiệu ứng ngẫu nhiên như trên.
+Giả thuyết ``vùng vi sai diệt nhiều hơn'' bị bác bỏ khi CI của OR đã gộp chứa 1.
 
 \paragraph{Giải thích khác biệt giữa các hệ thống}
 Để kiểm tra xem một đặc trưng $z_s$ của hệ thống có giải thích mức phân tán của $\Delta\tau_s$ hay không, một hồi quy meta hiệu ứng ngẫu nhiên $\Delta\tau_s=\beta_0+\beta_1 z_s+u_s+e_s$ được khớp bằng bình phương tối thiểu có trọng số với trọng số $1/(v_s+\hat\tau^2_{\mathrm{res}})$, với $\tau^2$ phần dư được ước lượng bằng phương pháp mô-men và kiểm định $t$ Knapp--Hartung với $K-2$ bậc tự do.

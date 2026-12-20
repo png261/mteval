@@ -6,9 +6,9 @@
 
 \subsubsection{Triết lý khoa học}
 Nghiên cứu theo chủ nghĩa duy lý phê phán: một mệnh đề chỉ có tính khoa học nếu một quan sát nào đó có thể chỉ ra rằng nó sai, và một mệnh đề vượt qua được một phép kiểm tra thì được củng cố, chứ không phải được chứng minh.
-Chúng tôi áp dụng điều này cho mệnh đề đứng sau bài báo được giao cho mình, rằng các bộ test phủ nhiều mã khác biệt hơn thì phát hiện lỗi tốt hơn~\cite{ba2026mc}.
+Chúng tôi áp dụng điều này cho mệnh đề đứng sau bài báo được giao cho mình, rằng các bộ kiểm thử phủ nhiều mã khác biệt hơn thì phát hiện lỗi tốt hơn~\cite{ba2026mc}.
 Thay vì tìm những ví dụ đồng thuận với nó, chúng tôi hỏi kết quả nào sẽ phản bác nó, và chúng tôi kiểm tra nó trên các hệ thống mà nhóm tác giả gốc đã dùng cũng như trên các hệ thống họ chưa dùng.
-Quan điểm của chúng tôi cũng mang tính hậu thực chứng. Chúng tôi không thể quan sát trực tiếp chất lượng thực của một bộ test, mà chỉ đo nó bằng những công cụ không hoàn hảo, nên mỗi kết quả đều đi kèm độ bất định của nó và các giới hạn của công cụ đo.
+Quan điểm của chúng tôi cũng mang tính hậu thực chứng. Chúng tôi không thể quan sát trực tiếp chất lượng thực của một bộ kiểm thử, mà chỉ đo nó bằng những công cụ không hoàn hảo, nên mỗi kết quả đều đi kèm độ bất định của nó và các giới hạn của công cụ đo.
 Năm nguyên tắc dẫn dắt thiết kế.
 
 \paragraph{Mọi mệnh đề đều có thể sai}
@@ -18,51 +18,51 @@ Các quy tắc này đã thực sự bác bỏ một số mệnh đề: với BC
 Chúng cũng có thể không cho kết luận nào. Với Metamorphic Coverage (MC), trung bình là \vDMC{} với CI [\vLoMC; \vHiMC], nên dữ liệu không ủng hộ mà cũng không bác bỏ một lợi thế, và chúng tôi báo cáo nó là chưa kết luận được.
 
 \paragraph{Các biến gây nhiễu đã biết đều được kiểm soát}
-Một bộ test lớn hơn thì phủ nhiều mã hơn và phát hiện nhiều lỗi hơn, nên một cách đo có thể trông tốt chỉ vì nó đi theo kích thước bộ test~\cite{inozemtseva2014coverage}.
-Vì vậy chúng tôi so sánh các bộ test cùng kích thước, trên cùng các hệ thống và trên cùng một đáp án.
+Một bộ kiểm thử lớn hơn thì phủ nhiều mã hơn và phát hiện nhiều lỗi hơn, nên một cách đo có thể trông tốt chỉ vì nó đi theo kích thước bộ kiểm thử~\cite{inozemtseva2014coverage}.
+Vì vậy chúng tôi so sánh các bộ kiểm thử cùng kích thước, trên cùng các hệ thống và trên cùng một đáp án.
 RQ2 đo xem điều gì xảy ra khi không có kiểm soát này: tương quan của độ phủ nhánh tăng từ 0,13 lên 0,51.
 
 \paragraph{Công cụ đo được kiểm tra trước}
 Một điểm số ngẫu nhiên được đánh giá cùng với các cách đo thực như một đối chứng âm.
-Tương quan trung bình của nó với mutation score là $-0.02$ [$-0.05$; 0.02], nên bản thân quy trình không tự tạo ra tương quan.
-Baseline là độ phủ nhánh, vốn mạnh hơn độ phủ dòng trên dữ liệu của chúng tôi; lựa chọn này gây bất lợi cho các cách đo mới.
+Tương quan trung bình của nó với điểm đột biến là $-0.02$ [$-0.05$; 0.02], nên bản thân quy trình không tự tạo ra tương quan.
+Mốc so sánh là độ phủ nhánh, vốn mạnh hơn độ phủ dòng trên dữ liệu của chúng tôi; lựa chọn này gây bất lợi cho các cách đo mới.
 
-\paragraph{Mutant đóng vai thay cho lỗi thật}
-Mutant có liên hệ với lỗi thật~\cite{just2014mutants}, nhưng chúng không phải lỗi thật.
+\paragraph{Đột biến đóng vai thay cho lỗi thật}
+Đột biến có liên hệ với lỗi thật~\cite{just2014mutants}, nhưng chúng không phải lỗi thật.
 Chúng tôi lặp lại phép so sánh với 132 lỗi cài sẵn của bảy chương trình SIR, trong đó 75 lỗi có thể phát hiện được, và lại thấy không có cách đo nào thắng độ phủ nhánh.
-Bằng chứng này yếu, vì ít lỗi trong số đó phân biệt được bộ test này với bộ test khác (Mục~\ref{sec:eval-seeded}).
-Trong số 83 lỗi SQLite thật trong gói dữ liệu, các cặp test chỉ phát hiện được một lỗi. Vì vậy các kết luận của chúng tôi là về mutant.
+Bằng chứng này yếu, vì ít lỗi trong số đó phân biệt được bộ kiểm thử này với bộ kiểm thử khác (Mục~\ref{sec:eval-seeded}).
+Trong số 83 lỗi SQLite thật trong gói dữ liệu, các cặp kiểm thử chỉ phát hiện được một lỗi. Vì vậy các kết luận của chúng tôi là về đột biến.
 
 \paragraph{Kết quả truy vết được, kể cả các kết quả âm}
 Bộ dữ liệu có một DOI, và các script sinh ra các bảng kết quả chính từ những file đã commit.
 Chúng tôi báo cáo các kết quả âm và chưa kết luận được theo cùng một cách như các kết quả dương, và chúng tôi nêu rõ những kiểm tra nào được thêm vào muộn.
-Các mô hình ngôn ngữ đã giúp chúng tôi viết mã và văn bản, nhưng đầu ra của chúng không phải là bằng chứng. Bằng chứng đến từ việc chạy chương trình: các vết độ phủ, các kill matrix và các kiểm định thống kê mà người khác có thể chạy lại.
+Các mô hình ngôn ngữ đã giúp chúng tôi viết mã và văn bản, nhưng đầu ra của chúng không phải là bằng chứng. Bằng chứng đến từ việc chạy chương trình: các vết độ phủ, các ma trận diệt và các kiểm định thống kê mà người khác có thể chạy lại.
 
 \subsubsection{Ý tưởng đã định hình như thế nào}
 \label{sec:intro-idea}
 Nghiên cứu không bắt đầu như một benchmark.
 
 \paragraph{Từ một cách đo đến một benchmark}
-Kế hoạch ban đầu chỉ hỏi liệu MC có còn dự đoán khả năng phát hiện lỗi hay không một khi kích thước bộ test được cố định.
-Artifact của Ba và cộng sự không chứa kết quả độ phủ hay kill cho từng cặp riêng lẻ, nên dữ liệu phải được tạo ra trước. Một khi đã có, chúng có thể phục vụ bất kỳ cách đo nào, và một câu trả lời chỉ về riêng MC sẽ dùng rất ít số dữ liệu đó.
+Kế hoạch ban đầu chỉ hỏi liệu MC có còn dự đoán khả năng phát hiện lỗi hay không một khi kích thước bộ kiểm thử được cố định.
+Artifact của Ba và cộng sự không chứa kết quả độ phủ hay diệt cho từng cặp riêng lẻ, nên dữ liệu phải được tạo ra trước. Một khi đã có, chúng có thể phục vụ bất kỳ cách đo nào, và một câu trả lời chỉ về riêng MC sẽ dùng rất ít số dữ liệu đó.
 
 \paragraph{Vì sao mỗi bài một cách đo}
-Framework chứa nhiều biến thể. Kiểm tra tất cả sẽ cần một hiệu chỉnh nghiêm ngặt cho việc so sánh nhiều lần, và chọn ra cái tốt nhất về sau sẽ thiên vị các cách đo mới.
+Khung chứa nhiều biến thể. Kiểm tra tất cả sẽ cần một hiệu chỉnh nghiêm ngặt cho việc so sánh nhiều lần, và chọn ra cái tốt nhất về sau sẽ thiên vị các cách đo mới.
 Vì vậy chúng tôi kiểm tra đúng một cách đo mà mỗi bài báo tự dùng mặc định hoặc khuyến nghị.
 
 \paragraph{Vì sao dùng tương quan hạng ở một kích thước cố định}
-Người kiểm thử dùng một cách đo để lựa chọn giữa các bộ test, nên thứ tự mới quan trọng còn giá trị tuyệt đối thì không. Điều này dẫn tới $\tau_b$ của Kendall, vốn cũng xử lý được nhiều trường hợp đồng hạng trong mutation score.
-Kích thước được cố định vì cả độ phủ lẫn mutation score đều tăng theo nó (Hệ quả~\ref{cor:size}).
+Người kiểm thử dùng một cách đo để lựa chọn giữa các bộ kiểm thử, nên thứ tự mới quan trọng còn giá trị tuyệt đối thì không. Điều này dẫn tới $\tau_b$ của Kendall, vốn cũng xử lý được nhiều trường hợp đồng hạng trong điểm đột biến.
+Kích thước được cố định vì cả độ phủ lẫn điểm đột biến đều tăng theo nó (Hệ quả~\ref{cor:size}).
 
-\paragraph{Vì sao dùng độ phủ nhánh làm baseline}
-Báo cáo tiến độ lần hai so sánh với độ phủ dòng. Độ phủ dòng không đổi trên tcas và yếu hơn trên dữ liệu của chúng tôi, mà thắng một baseline yếu thì nói lên rất ít.
+\paragraph{Vì sao dùng độ phủ nhánh làm mốc so sánh}
+Báo cáo tiến độ lần hai so sánh với độ phủ dòng. Độ phủ dòng không đổi trên tcas và yếu hơn trên dữ liệu của chúng tôi, mà thắng một mốc so sánh yếu thì nói lên rất ít.
 
 \paragraph{Những gì đã bị bỏ}
-Câu hỏi về fuzzing không được theo đuổi. Nó cần 80 chiến dịch mỗi chiến dịch 24 giờ và liên quan đến việc tìm kiếm lỗi, chứ không phải chất lượng của một bộ test cho trước.
+Câu hỏi về fuzzing không được theo đuổi. Nó cần 80 chiến dịch mỗi chiến dịch 24 giờ và liên quan đến việc tìm kiếm lỗi, chứ không phải chất lượng của một bộ kiểm thử cho trước.
 Hai hệ thống lớn trong kế hoạch ban đầu bị thiếu: TVM chưa được đóng gói, và CVC4 sẽ cần khoảng 2.800 giờ trên một tiến trình.
 
 \subsubsection{Quy trình nghiên cứu}
-Bảng~\ref{tab:research-process} liệt kê các bước. Phương pháp là một thí nghiệm có kiểm soát~\cite{wohlin2024experimentation}: cách đo là nhân tố mà chúng tôi thay đổi, kích thước bộ test, hệ thống và đáp án được giữ cố định, còn kết quả đầu ra là tương quan hạng giữa cách đo và mutation score.
+Bảng~\ref{tab:research-process} liệt kê các bước. Phương pháp là một thí nghiệm có kiểm soát~\cite{wohlin2024experimentation}: cách đo là nhân tố mà chúng tôi thay đổi, kích thước bộ kiểm thử, hệ thống và đáp án được giữ cố định, còn kết quả đầu ra là tương quan hạng giữa cách đo và điểm đột biến.
 
 \begin{table}[htbp]
   \centering
@@ -75,16 +75,16 @@ Bảng~\ref{tab:research-process} liệt kê các bước. Phương pháp là m�
     \midrule
     Đầu tháng 11 & Đọc ba bài báo được giao và chọn hướng & Đánh giá lại MC và các tiêu chí độ đủ khác \\ \addlinespace
     20 tháng 11 & Tìm kiếm tài liệu (Mục~\ref{sec:related-literature-review-method}) & Khoảng trống nghiên cứu, danh sách các cách đo \\ \addlinespace
-    Từ 22 tháng 11 & Xây dựng framework và bộ dữ liệu & \mteval{}, 11 gói dữ liệu trên Zenodo (9 tháng 12) \\ \addlinespace
-    28 tháng 11 & Ghi lại giao thức đầu tiên & Kích thước bộ test, seed, hiệu chỉnh Holm \\ \addlinespace
+    Từ 22 tháng 11 & Xây dựng khung và bộ dữ liệu & \mteval{}, 11 gói dữ liệu trên Zenodo (9 tháng 12) \\ \addlinespace
+    28 tháng 11 & Ghi lại giao thức đầu tiên & Kích thước bộ kiểm thử, seed, hiệu chỉnh Holm \\ \addlinespace
     8 đến 9 tháng 12 & Chạy tất cả các cách đo trên 11 hệ thống & Tương quan theo từng hệ thống \\ \addlinespace
-    18 tháng 12 & Chốt phân tích chính & Baseline, năm cách đo chính, các quy tắc kết luận \\ \addlinespace
+    18 tháng 12 & Chốt phân tích chính & Mốc so sánh, năm cách đo chính, các quy tắc kết luận \\ \addlinespace
     19 đến 20 tháng 12 & Thêm các kiểm tra khác và sửa lỗi & Kiểm định trong từng hệ thống, lỗi cài sẵn, thêm hai đặc điểm cho RQ3; các chỉnh sửa trong Bảng~\ref{tab:corrections} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 Bảng này cũng cho thấy điểm yếu chính của quy trình: nghiên cứu không được đăng ký trước.
-Kích thước bộ test, seed và hiệu chỉnh Holm đã được ghi lại trước lần chạy đầy đủ. Việc chia đều các cặp cho các quan hệ đã thay thế cách chia ngẫu nhiên của giao thức đầu tiên, phân tích chính cùng các quy tắc kết luận của nó được chốt sau khi chúng tôi đã thấy các kết quả sơ bộ, và các kiểm tra ngày 19 đến 20 tháng 12 còn đến muộn hơn nữa.
+Kích thước bộ kiểm thử, seed và hiệu chỉnh Holm đã được ghi lại trước lần chạy đầy đủ. Việc chia đều các cặp cho các quan hệ đã thay thế cách chia ngẫu nhiên của giao thức đầu tiên, phân tích chính cùng các quy tắc kết luận của nó được chốt sau khi chúng tôi đã thấy các kết quả sơ bộ, và các kiểm tra ngày 19 đến 20 tháng 12 còn đến muộn hơn nữa.
 Để hạn chế thiên lệch, chúng tôi lấy cách đo chính của mỗi bài báo từ chính bài đó, chứ không từ kết quả của mình, và chúng tôi cũng báo cáo các biến thể khác.
 Một nghiên cứu trong tương lai nên đăng ký các quy tắc trước khi thu thập dữ liệu trên các hệ thống mới.

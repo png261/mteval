@@ -11,7 +11,7 @@ Dùng độ phủ nhánh làm mặc định. BCMD và k-MR không tốt hơn, TS
 \textbf{Khi nào nên dùng MC.}
 Bằng chứng chưa đủ để dùng MC thay cho độ phủ nhánh. Nó có thể là một cách đo bổ sung trong hai trường hợp.
 \begin{itemize}
-  \item Đã có kết quả kill của một mẫu mutant trên hệ thống cần kiểm thử, và trên mẫu đó MC xếp hạng các bộ test tốt hơn độ phủ nhánh. Cần bước kiểm tra này vì lợi thế dao động mạnh giữa các hệ thống và chúng tôi không tìm được cách dự báo nó.
+  \item Đã có kết quả diệt của một mẫu đột biến trên hệ thống cần kiểm thử, và trên mẫu đó MC xếp hạng các bộ kiểm thử tốt hơn độ phủ nhánh. Cần bước kiểm tra này vì lợi thế dao động mạnh giữa các hệ thống và chúng tôi không tìm được cách dự báo nó.
   \item Người kiểm thử muốn tìm các cặp có hai bên chạy qua cùng các dòng. Các cặp này không đóng góp gì cho MC. Chúng chiếm 93\% số cặp ở tcas và 96\% ở tot\_info.
 \end{itemize}
 Nếu đã có độ phủ dòng của từng bên, tính thêm MC tốn ít chi phí (Mục~\ref{sec:complexity}).
@@ -19,20 +19,20 @@ Nếu đã có độ phủ dòng của từng bên, tính thêm MC tốn ít chi
 \textbf{Đánh giá một cách đo mới.}
 Từ RQ2 chúng tôi rút ra năm bước:
 \begin{enumerate}
-  \item cố định kích thước bộ test và báo cáo kết quả ở nhiều kích thước;
+  \item cố định kích thước bộ kiểm thử và báo cáo kết quả ở nhiều kích thước;
   \item tính tương quan trong từng tổ hợp MR, không gộp các tổ hợp;
-  \item giữ tỷ lệ cặp của mỗi MR như nhau trong mọi bộ test;
+  \item giữ tỷ lệ cặp của mỗi MR như nhau trong mọi bộ kiểm thử;
   \item so với độ phủ nhánh, không chỉ độ phủ dòng;
   \item lấy hệ thống làm đơn vị suy luận và báo cáo cận trên của CI, không chỉ nói ``không có ý nghĩa''.
 \end{enumerate}
 Bằng chứng mạnh cho bước đầu tiên và yếu hơn cho các bước còn lại. Việc gộp và tỷ lệ ngẫu nhiên làm BCMD thay đổi quá 0.1 với CI trên 0, nhưng với các cách đo khác, mức thay đổi nhỏ hoặc CI chứa 0.
 
 \textbf{Xây dựng benchmark.}
-Báo cáo tỷ lệ kill chỉ có khi crash và số mutant không được chạy tới. Cả hai đều làm thay đổi đáp án (Mục~\ref{sec:benchmark-mutants-kill-matrix}).
+Báo cáo tỷ lệ diệt chỉ có khi crash và số đột biến không được chạy tới. Cả hai đều làm thay đổi đáp án (Mục~\ref{sec:benchmark-mutants-kill-matrix}).
 
 \subsubsection{Vì sao lợi thế của MC dao động}
 MC giả định rằng một lỗi lộ ra ở nơi hai lần chạy khác nhau.
-Chúng tôi kiểm tra giả định này cho từng mutant: một cặp có kill nó thường xuyên hơn khi đúng một bên chạy qua dòng của nó so với khi không như vậy không?
+Chúng tôi kiểm tra giả định này cho từng đột biến: một cặp có diệt nó thường xuyên hơn khi đúng một bên chạy qua dòng của nó so với khi không như vậy không?
 Odds ratio Mantel--Haenszel trả lời câu hỏi này cho từng hệ thống. Giá trị trên 1 ủng hộ giả định.
 
 Nó trên 1 ở \tvMHgt{} hệ thống và dưới 1 ở \tvMHlt{}. Gộp qua 10 hệ thống, nó là \tvMHor{} [\tvMHlo; \tvMHhi], chứa 1.
@@ -52,19 +52,19 @@ Phân tích chính được chốt sau khi đã có kết quả sơ bộ, còn c
 
 \textbf{Tính hợp lệ nội tại.}
 Chúng tôi tự cài đặt các cách đo và đối chiếu mỗi cách đo với bài gốc, hoặc với mã của tác giả khi có.
-Hai cách đo khác với bản gốc: chỉ hai trong sáu thành phần của TD có sẵn, và BCMD cùng TD được định nghĩa cho từng MR riêng lẻ, nên các nhãn kết luận của chúng tôi chỉ áp dụng cho cách lấy trung bình qua các cặp của một bộ test.
+Hai cách đo khác với bản gốc: chỉ hai trong sáu thành phần của TD có sẵn, và BCMD cùng TD được định nghĩa cho từng MR riêng lẻ, nên các nhãn kết luận của chúng tôi chỉ áp dụng cho cách lấy trung bình qua các cặp của một bộ kiểm thử.
 Các hệ thống lớn dùng tập toán tử đột biến khác với các hệ thống nhỏ, và khác biệt này trùng với kích thước của hệ thống.
 
 \textbf{Tính hợp lệ cấu trúc.}
-Mutant thay cho lỗi thật. Chúng có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và mutant tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
-Để kiểm tra điều này, chúng tôi so code LLVM đã tối ưu của từng mutant với bản gốc, một phương pháp gọi là Trivial Compiler Equivalence~\cite{papadakis2015tce}.
-Trong 44.403 mutant, 230 mutant là tương đương, 93 trong số đó được một cặp test chạy tới, và không mutant nào bị kill.
-Mutation score chỉ tính các mutant bị ít nhất một cặp kill, nên bỏ 230 mutant này không làm đổi nó.
-Phương pháp chỉ tìm được một phần các mutant tương đương.
+Đột biến thay cho lỗi thật. Chúng có liên hệ với lỗi thật~\cite{just2014mutants,papadakis2018mutation}, nhưng mức liên hệ khác nhau theo toán tử~\cite{gay2023operators} và đột biến tương đương có thể làm sai lệch điểm~\cite{kushigian2024equivalent}.
+Để kiểm tra điều này, chúng tôi so code LLVM đã tối ưu của từng đột biến với bản gốc, một phương pháp gọi là Trivial Compiler Equivalence~\cite{papadakis2015tce}.
+Trong 44.403 đột biến, 230 đột biến là tương đương, 93 trong số đó được một cặp kiểm thử chạy tới, và không đột biến nào bị diệt.
+Điểm đột biến chỉ tính các đột biến bị ít nhất một cặp diệt, nên bỏ 230 đột biến này không làm đổi nó.
+Phương pháp chỉ tìm được một phần các đột biến tương đương.
 Phép kiểm với lỗi cài sẵn (Mục~\ref{sec:eval-seeded}) quá nhỏ để trả lời dứt khoát câu hỏi này.
 Với Z3 và các cặp NoREC, đáp án của chúng tôi không hoàn toàn khớp với Ba và cộng sự\ (Mục~\ref{sec:benchmark-quality-gate-release}).
 
 \textbf{Tính hợp lệ ngoại tại.}
 Mọi chương trình đều viết bằng C hoặc C++. Tầng trung bình có một hệ thống và tầng lớn có ba, và chưa có trình biên dịch.
-CVC4, một solver mà Ba và cộng sự dùng, bị loại vì 21.181 mutant của nó cần khoảng 2.800 giờ chạy trên một tiến trình.
+CVC4, một solver mà Ba và cộng sự dùng, bị loại vì 21.181 đột biến của nó cần khoảng 2.800 giờ chạy trên một tiến trình.
 Các MR của các DBMS đều lấy từ SQLancer, nên kết quả có thể không áp dụng cho các quan hệ khác.

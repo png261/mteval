@@ -2,16 +2,16 @@
 \subsection{Kết luận}
 \label{sec:conclusion-conclusion}
 
-Nghiên cứu này đặt câu hỏi cách đo đã công bố nào dự báo tốt nhất khả năng phát hiện lỗi của một bộ test biến hình khi mọi cách đo được so sánh trong cùng điều kiện.
-Chúng tôi xây dựng một bộ dữ liệu gồm 11 hệ thống C/C++ với 49.604 cặp test hợp lệ và 44.403 mutant, và so sánh năm cách đo với độ phủ nhánh trên đó.
+Nghiên cứu này đặt câu hỏi cách đo đã công bố nào dự báo tốt nhất khả năng phát hiện lỗi của một bộ kiểm thử biến hình khi mọi cách đo được so sánh trong cùng điều kiện.
+Chúng tôi xây dựng một bộ dữ liệu gồm 11 hệ thống C/C++ với 49.604 cặp kiểm thử hợp lệ và 44.403 đột biến, và so sánh năm cách đo với độ phủ nhánh trên đó.
 
 \begin{itemize}
   \item \textbf{RQ1.} Không cách đo nào trong năm cách đo tốt hơn độ phủ nhánh một cách đáng tin. CI của BCMD và k-MR loại lợi ích từ 0.10 trở lên. Trung bình của MC là \vDMC{} [\vLoMC; \vHiMC], nên câu hỏi vẫn còn mở. Với các lỗi cài sẵn của SIR, chúng tôi lại không tìm thấy cách đo nào tốt hơn độ phủ nhánh, nhưng số lỗi quá ít để có câu trả lời chắc chắn.
-  \item \textbf{RQ2.} Kích thước bộ test quan trọng nhất. Khi không cố định nó, tương quan của độ phủ nhánh tăng từ 0.13 lên 0.51.
+  \item \textbf{RQ2.} Kích thước bộ kiểm thử quan trọng nhất. Khi không cố định nó, tương quan của độ phủ nhánh tăng từ 0.13 lên 0.51.
   \item \textbf{RQ3.} Lợi thế của MC phụ thuộc vào hệ thống. Chúng tôi không tìm thấy bằng chứng là một trong ba đặc điểm đã thử dự báo được nó.
 \end{itemize}
 
 Với người kiểm thử, điều này có nghĩa là độ phủ nhánh vẫn là lựa chọn mặc định và mọi cách đo khác đều phải được kiểm tra trên hệ thống đích trước.
-Với nhà nghiên cứu, nó có nghĩa là một tương quan cao nói lên rất ít trừ khi kích thước bộ test đã được cố định và phép so sánh dùng một baseline mạnh.
+Với nhà nghiên cứu, nó có nghĩa là một tương quan cao nói lên rất ít trừ khi kích thước bộ kiểm thử đã được cố định và phép so sánh dùng một mốc so sánh mạnh.
 
-Các mục tiêu ở Mục~\ref{sec:intro-objectives-research-questions} đã đạt: bộ dữ liệu và framework được công bố, các cách đo được so sánh theo một giao thức, ảnh hưởng của giao thức được đo, và bài báo đã được viết. Nó chưa được nộp.
+Các mục tiêu ở Mục~\ref{sec:intro-objectives-research-questions} đã đạt: bộ dữ liệu và khung được công bố, các cách đo được so sánh theo một giao thức, ảnh hưởng của giao thức được đo, và bài báo đã được viết. Nó chưa được nộp.

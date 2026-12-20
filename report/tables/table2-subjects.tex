@@ -15,13 +15,13 @@
 %   SIR source.alt/source.orig; grep versions.alt/versions.seeded/v5 (CtChecker).
 \begin{table}[t]
   \centering
-  \caption{Hệ thống trong \mteval{} theo quy mô và thể loại. Các hệ thống trải từ 135 dòng đến khoảng 508,000 dòng mã; ba hệ lớn chiếm phần lớn số mutant.}
+  \caption{Hệ thống trong \mteval{} theo quy mô và thể loại. Các hệ thống trải từ 135 dòng đến khoảng 508,000 dòng mã; ba hệ lớn chiếm phần lớn số đột biến.}
   \label{tab:subjects}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{lllrrrrr}
     \toprule
-    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Mutant & \#Bị kill \\
+    Quy mô & Hệ thống & Thể loại & LOC & \#MR & \#Cặp & \#Đột biến & \#Bị diệt \\
     \midrule
     Lớn        & SQLite         & DBMS                  & 152,866 & 6 & 6,000 & 19,328 & 732 \\
                & DuckDB         & DBMS                  & 152,908 & 6 & 5,990 & 14,328 & 613 \\
@@ -41,5 +41,5 @@
     \bottomrule
   \end{tabular}}
   \par\smallskip\raggedright\footnotesize
-  LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ. \#Bị kill: số mutant bị ít nhất một cặp kill, không tính các lần chạy crash hoặc timeout và, ở Z3, không tính cặp SAE.
+  LOC: số dòng mã, không tính dòng trống và chú thích. \#Cặp: số cặp hợp lệ. \#Bị diệt: số đột biến bị ít nhất một cặp diệt, không tính các lần chạy crash hoặc timeout và, ở Z3, không tính cặp SAE.
 \end{table}
