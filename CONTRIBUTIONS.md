@@ -47,10 +47,12 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
 - *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
-- Chạy các gói print_tokens và print_tokens2.
-- Phân tích độ lệch của tập mutant và mutant dư thừa.
+- Chạy gói SIR print_tokens (158/158 mutant); print_tokens2 dừng giữa chừng vì gcov báo số đếm âm (lỗi GCC 68080).
+- Tính lại số liệu của 10 gói v1 (360/360 dòng khớp); chấm lại các cách đo theo sáu cách chọn mutant khác nhau (chỉ mutant kill được, mutant subsuming, bỏ toán tử Mull chiếm đa số, cân bằng toán tử, kill không do crash, lỗi cài sẵn của SIR) trên 10 bộ test công bố và 200 bộ lấy mẫu lại.
+- Kiểm chứng lại trên 11 gói tải từ Zenodo (10 gói trùng khớp hoàn toàn) bằng một script tính độc lập; phân tích độ lệch của tập mutant và mutant dư thừa.
 - Sửa kill matrix chặt để loại cả ô timeout.
-- Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1.
+- Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1; script số liệu Mục III (PR #15).
+- *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval-course/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`.
 
 **Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu được kiểm chứng tái lập độc lập từ mã nguồn.
