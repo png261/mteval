@@ -2,7 +2,7 @@
 
 Guidance for AI coding agents working in `report/` (full term-paper report): `vi/` (Vietnamese, reference) and `en/` (English translation); the same rules apply to both, paths below are inside either folder.
 
-- Edit `vi/` first, then mirror the change in the same file of `en/`; both must build (`./build-pdf.sh report/vi report/en`).
+- Edit `vi/` first, then mirror the change in the same file of `en/`; both must build (`tectonic main.tex` in each folder).
 
 - Template: HUST graduation thesis template (ENG VER). Its preamble lives in `preamble.tex`; mark own changes with `[MTEval]`. Page layout, heading sizes and the >3-author rule ("và cộng sự" in `vi/`, "et al." in `en/`) follow the course guide (III.1.2, III.1.3); do not change them.
 - Layout: `frontmatter/` (cover, topic, preface, pledge, abbreviations, abstract, duty roster); `chapters/NN-name.tex` holds only `\chapterhead`, `\label`, the chapter intro and `\input` lines; text goes in `chapters/NN-name/K-name.tex`, one subsection per file; `appendix.tex` + `appendix/`, one appendix per file. Add new parts as new files.

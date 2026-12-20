@@ -20,4 +20,4 @@ make pdf            # latexmk -xelatex
 tectonic main.tex
 ```
 
-`./build-pdf.sh presentations/final_report` (repo root) builds it and copies the PDF to `../final_report.pdf`. Set `\shownotesfalse` in `main.tex` to hide TODOs.
+`tectonic main.tex` builds it; copy `main.pdf` to `../final_report.pdf`. Set `\shownotesfalse` in `main.tex` to hide TODOs.

@@ -46,7 +46,7 @@ Each claim, with its data, script and verification status: [`evidence/README.md`
 | Research blueprint | — | [`research/README.md`](research/README.md) |
 | Response to reviews | — | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
 
-All PDFs are built with `./build-pdf.sh` (tectonic).
+All PDFs are built with `tectonic main.tex` in the folder of each `main.tex`.
 
 ## Repository structure
 

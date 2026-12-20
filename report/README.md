@@ -33,5 +33,6 @@ References: IEEE style; more than 3 authors → first author + "và cộng sự"
 ## Build
 
 ```bash
-./build-pdf.sh report/vi report/en   # from the repository root (tectonic)
+cd report/vi && tectonic main.tex
+cd report/en && tectonic main.tex
 ```

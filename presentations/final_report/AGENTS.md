@@ -7,4 +7,4 @@ Guidance for AI coding agents working in `presentations/final_report/` (final pr
 - Use the drawing components of the theme (`slidebody`, `box`, `chip`, `takeaway`, `\fB`/`\fN`); see the template `main.tex` in HUST_Beamer for examples.
 - Use the terms of `../../paper/content/README.md` "Thuật ngữ (glossary)" (English: `../../paper/content/en/README.md`).
 - Numbers come from `../../code/experiments/outputs/`; cite only entries in `../../paper/content/references.bib`. Do not invent results or citations; mark gaps with `\TODO{}`.
-- `./build-pdf.sh` (repo root) builds this deck and copies it to `../final_report.pdf`, the submitted PDF; sources stay here.
+- `tectonic main.tex` builds this deck; copy `main.pdf` to `../final_report.pdf`, the submitted PDF; sources stay here.
