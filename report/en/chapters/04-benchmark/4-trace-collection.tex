@@ -1,0 +1,30 @@
+% Section 4.4 of chapter 4.
+\subsection{Coverage collection}
+\label{sec:benchmark-trace-collection}
+
+The two sides $t_a$ and $t_b$ of each pair are run separately on an instrumented build with gcov.
+Each run records the lines, branches and functions that are executed, and how many times each line is executed.
+
+Coverage is stored for each side of each pair. This costs storage, but it has a practical benefit: every metric in Section~\ref{sec:related-adequacy-criteria-metamorphic}, including a metric that someone defines later, can be computed from the stored data without running the program again.
+Table~\ref{tab:trace-use} shows which data each group of metrics needs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Stored data used by each group of metrics.}
+  \label{tab:trace-use}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.9} L{1.1}@{}}
+    \toprule
+    Group & Data needed \\
+    \midrule
+    Traditional coverage & Lines or branches of each side \\ \addlinespace
+    Differential coverage & The same data, kept separate for the two sides \\ \addlinespace
+    Execution frequency & Number of executions of each line on each side \\ \addlinespace
+    MR awareness & Branches of each side and the MR label of the pair \\ \addlinespace
+    Input diversity & Text of the two inputs; no execution needed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A metric that uses the union of both sides can be computed from data stored separately, but the reverse is not possible.
+This is why the per-test coverage of ordinary benchmarks is not enough here.

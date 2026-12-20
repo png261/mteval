@@ -1,0 +1,73 @@
+% =====================================================================
+% MTEval — Full term-paper report, ENGLISH version (IT5440, deliverable 1 of the course guide, section IV).
+% English translation of ../main.tex (the Vietnamese report is the reference); same layout and assets.
+% Based on the HUST GRADUATION THESIS TEMPLATE (ENG VER), translated by Trang Nguyen Minh
+% and Hanh Nguyen Hong (BKIC 611 lab). Preamble kept from the template; changes are marked [MTEval].
+% Complete for submission round 3 (20/12/2026); drafting notes (\owner, \TODO) print only with \shownotestrue in preamble.tex.
+% Layout: frontmatter/ (cover ... duty roster), chapters/NN-name.tex (wrapper: heading + \input lines),
+% chapters/NN-name/K-name.tex (one subsection per file), appendix.tex + appendix/ (one appendix per file).
+% Build: pdfLaTeX + BibTeX (CI, make pdf) or tectonic main.tex (local).
+% =====================================================================
+\documentclass{article} %
+\input{preamble}
+
+\makeatletter % [MTEval] the lists show only the first sentence of a caption
+\AtBeginDocument{\let\rep@caption\caption
+  \long\def\rep@first#1. #2\rep@stop{#1.}%
+  \renewcommand{\caption}[1]{\rep@caption[{\rep@first#1 . \rep@stop}]{#1}}}
+\makeatother
+
+\begin{document}
+\bstctlcite{BSTcontrol}  % >3 authors: first author + "et al." (course guide III.1.3), see bstctl.bib
+
+\input{frontmatter/cover}
+
+\input{frontmatter/topic}
+
+\input{frontmatter/preface}
+
+\input{frontmatter/pledge}
+
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\tableofcontents
+\thispagestyle{empty}
+\clearpage
+
+\input{frontmatter/abbreviations}
+
+{\let\oldnumberline\numberline
+\renewcommand{\numberline}{Figure~\oldnumberline}
+\listoffigures}
+\phantomsection\addcontentsline{toc}{section}{\numberline {} LIST OF FIGURES}
+\newpage
+
+{\let\oldnumberline\numberline
+\renewcommand{\numberline}{Table~\oldnumberline}
+\listoftables}
+\phantomsection\addcontentsline{toc}{section}{\numberline {} LIST OF TABLES}
+\newpage
+
+\input{frontmatter/abstract}
+
+\input{frontmatter/duty-roster}
+
+\pagenumbering{arabic}
+
+\input{chapters/01-introduction}
+\input{chapters/02-related-work}
+\input{chapters/03-theory}
+\input{chapters/04-benchmark}
+\input{chapters/05-framework}
+\input{chapters/06-evaluation}
+\input{chapters/07-conclusion}
+
+% [MTEval] Order of the course guide (III.1.1): appendix, then references.
+\input{appendix}
+
+% [MTEval] Shared bibliography with the arXiv paper; IEEE style as the course guide (III.1.3) asks,
+% with "et al." for more than 3 authors (the paper's .bst).
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{\numberline {}REFERENCES}
+\bibliographystyle{../../paper/content/IEEEtran-doi}
+\bibliography{bstctl,../../paper/content/references}
+\end{document}

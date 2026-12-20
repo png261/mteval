@@ -1,0 +1,29 @@
+% Section 5.3 of chapter 5.
+\subsection{Lấy mẫu bộ kiểm thử}
+\label{sec:framework-test-suite-sampling}
+\label{sec:sampling}
+
+\subsubsection{Kích thước bộ kiểm thử và số lần lặp}
+Mỗi bộ kiểm thử có đúng $k$ cặp hợp lệ, với $k\in\{25,50,100\}$. Kết quả chính dùng $k=100$.
+Với mỗi cấu hình, chúng tôi lấy 100 bộ kiểm thử và lặp lại với ba seed (42, 1337 và 2026), cho 300 bộ kiểm thử mỗi hệ thống.
+
+\subsubsection{Trộn các quan hệ}
+Gọi $M_s$ là số MR của hệ thống $s$: sáu cho SQLite, DuckDB và grep, ba cho các hệ thống còn lại.
+Một bộ kiểm thử ở mức $m$ dùng $m$ trong các MR này, với $m=1,\dots,M_s$.
+Mỗi MR góp $\lfloor k/m\rfloor$ cặp. Các cặp còn dư được chia cho các MR chọn ngẫu nhiên.
+
+Ví dụ, với $k=100$ và $m=3$ mỗi MR cho 33 cặp, và một MR chọn ngẫu nhiên cho thêm một cặp.
+
+Ở $m=M_s$ một bộ kiểm thử chứa tất cả các MR, đúng như cách MT thường được dùng, nên phép so sánh chính dùng mức này.
+Ở $m=1$ một bộ kiểm thử chứa một MR duy nhất.
+Tách riêng các mức tránh được một vấn đề đã biết: khi các bộ kiểm thử từ các MR khác nhau được gộp vào một mẫu, tương quan có thể đến từ khác biệt giữa các MR chứ không phải từ các bộ kiểm thử. RQ2 đo hiệu ứng này.
+
+\subsubsection{Số lượng bộ kiểm thử}
+Thiết kế cho 37.800 bộ kiểm thử cho 11 gói.
+Để so sánh các mức $m$, chúng tôi lấy thêm 50 bộ kiểm thử gồm 100 cặp mỗi seed cho mỗi tổ hợp ít hơn $M_s$ MR, tổng cộng 35.100, và tính tương quan trong từng tổ hợp.
+Với câu hỏi về kích thước bộ kiểm thử trong RQ2, các bộ kiểm thử của cả ba kích thước ở $m=M_s$ được gộp lại, chỉ cho seed 42.
+
+\subsubsection{Tóm tắt phân tích chính}
+Thuật toán~\ref{alg:evaluate} nêu các bước cho một cách đo.
+
+\input{tables/alg-evaluate}

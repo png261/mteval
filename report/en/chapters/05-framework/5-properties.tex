@@ -1,0 +1,155 @@
+% Section 5.5 of chapter 5: correctness, counterexamples, resolution of the tests, complexity, limits (course notice 19/12/2026, 2.3).
+% Statements checked against code/mteval/metrics/{metamorphic/_mc.py,kmr/_kmr.py,distance/_distances.py}; p-value formula: paired_delta_tau (mteval/meta_metrics).
+% tot_info kill rates: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv.
+\subsection{Correctness, complexity and limits}
+\label{sec:framework-properties}
+
+This section proves the properties of the metrics that the design relies on, gives two counterexamples to the idea behind MC, checks whether the statistical tests can reach significance, and states when the method applies.
+The proofs are short. Their purpose is to show which design choices are necessary and which results follow from the formulas alone.
+
+\subsubsection{Properties of the metrics}
+\label{sec:properties}
+Let $\mathrm{SrcCov}(T)$ be the share of elements executed by the source inputs of $T$ alone.
+
+\begin{proposition}[Monotonicity]\label{prop:monotone}
+If $T\subseteq T'$ then $\mathrm{Cov}(T)\le\mathrm{Cov}(T')$, $\mathrm{MC}(T)\le\mathrm{MC}(T')$, $\text{k-MR}(T)\le\text{k-MR}(T')$ and $\mathrm{MS}(T)\le\mathrm{MS}(T')$.
+\end{proposition}
+\noindent\textit{Proof.}
+Cov, MC and MS count the elements of a union over the pairs of the test suite, divided by a constant. Adding pairs can only make the union larger.
+For k-MR, adding a pair does not decrease the number of MRs $n_T(t_a)$ of any source input, and can only add inputs to the set over which the maximum is taken. The score of each element, and so their mean, does not decrease. \hfill$\square$
+
+\begin{corollary}\label{cor:size}
+If $T\subset T'$, the two test suites are never a discordant pair for Kendall $\tau_b$ between MS and any of Cov, MC and k-MR.
+\end{corollary}
+This is why the test suite size must be fixed.
+When a small test suite lies inside a larger one, the two scores agree on the order, or are equal, whatever the metric says about quality.
+Randomly drawn test suites are not nested, so the corollary does not say how large the effect is. RQ2 measures it (Section~\ref{sec:eval-rq2}).
+
+BCMD and TD are averages over pairs and do not have this property.
+Adding a pair lowers BCMD exactly when the new pair has fewer differing branches than the current average: a test suite with one pair that differs in 4 branches scores 4, and scores 2 after adding a pair whose two sides are identical.
+
+\begin{proposition}[MC and coverage]\label{prop:mc-cov}
+On the same unit, $\mathrm{MC}(T)\le\mathrm{Cov}(T)$. Moreover, $\mathrm{MC}(T)=0$ if and only if both sides of every pair of $T$ execute the same set of elements.
+\end{proposition}
+\noindent\textit{Proof.}
+$A_p\triangle B_p\subseteq A_p\cup B_p$ for every pair $p$, so the inequality holds for the unions. A union is empty exactly when all its members are empty, and $A_p\triangle B_p=\emptyset$ means $A_p=B_p$. \hfill$\square$
+
+On tot\_info, 96\% of the pairs have both sides executing the same lines. These pairs contribute nothing to MC, so the score of a test suite depends on the few remaining pairs.
+
+\begin{proposition}[k-MR and source coverage]\label{prop:kmr}
+For every $q\ge1$, $\tfrac1q\,\mathrm{SrcCov}(T)\le\text{k-MR}_q(T)\le\mathrm{SrcCov}(T)$.
+For $q=1$ the upper bound is attained. If every source input of $T$ is used with a single MR, the lower bound is attained.
+\end{proposition}
+\noindent\textit{Proof.}
+An element that no source input executes scores 0. Every other element has a source input with $1\le n_T(t_a)$, so its score lies between $1/q$ and 1. Averaging over the elements gives the bounds.
+If $q=1$ each such score equals 1, and if $n_T(t_a)=1$ for every input each such score equals $1/q$. \hfill$\square$
+
+In the second case, k-MR orders the test suites exactly as the coverage of the source inputs does and adds no information.
+This is why k-MR with $q=3$ is reported only on the eight systems where a source input is used with several MRs.
+
+\begin{proposition}[Mutants that cannot matter]\label{prop:skip}
+Assume the program is deterministic. If neither side of a pair executes the mutated code, the pair does not kill the mutant.
+Removing the mutants that no valid pair kills, including the equivalent mutants among them, does not change $\mathrm{MS}(T)$ of any test suite.
+\end{proposition}
+\noindent\textit{Proof.}
+If the changed code is not executed, the mutant runs the same instructions as the original on both inputs and returns the same two results. The pair is valid, so the MR holds on them.
+For the second part, such mutants lie outside $M^{*}$ (Equation~\ref{eq:ms-report}), so neither the numerator nor the denominator counts them. \hfill$\square$
+
+The first part justifies the check that no kill lies on a pair that does not reach the mutant (Table~\ref{tab:checks}). The second part is why the 230 equivalent mutants found later did not change any result.
+
+\subsubsection{Counterexamples}
+\label{sec:counterexamples}
+MC rests on the intuition that a fault shows up where two executions differ. The two examples below show that a differing execution is neither a necessary nor a sufficient condition for a kill.
+
+\paragraph{A kill with MC equal to 0}
+Take a program that sums a list, the relation ``reversing the list does not change the sum'', and a mutant that skips the last element.
+\begin{enumerate}
+  \item On the original program, $[3,5,2]$ and $[2,5,3]$ both give 10.
+  \item On the mutant they give 8 and 7, so the relation is violated and the mutant is killed.
+  \item Both inputs run the same loop over the same lines and branches. MC is 0 on lines and on branches.
+\end{enumerate}
+The two runs differ in the data, and coverage does not record data.
+
+\paragraph{High MC without a kill}
+Let $f(x,y)$ return $x-y$ if $x>y$ and $y-x$ otherwise, with the relation $f(x,y)=f(y,x)$. The mutant replaces \texttt{>} with \texttt{<}.
+\begin{enumerate}
+  \item On the original, $f(2,3)$ and $f(3,2)$ take different branches and both give 1. Two of the three lines are executed by only one side, so MC is $2/3$.
+  \item On the mutant both calls give $-1$. The result is wrong, but the relation still holds and the mutant survives.
+\end{enumerate}
+
+\paragraph{The same effect in the data}
+On tot\_info, a pair for which exactly one side executes the line of the mutant never kills that mutant, while other pairs kill it in 33\% of cases.
+So every kill on this system comes from pairs whose differing code does not contain the mutated line, and this is the system where MC loses most against branch coverage ($-0.28$).
+
+\subsubsection{Resolution of the statistical tests}
+\label{sec:resolution}
+A bootstrap test with $B$ resamples cannot return an arbitrarily small p-value.
+Our two-sided p-value adds one to each count, so its smallest value is $2/(B+1)$. Holm multiplies the smallest of $m$ p-values by $m$. Therefore a family of $m$ tests can reach level $\alpha$ only if
+\begin{equation}
+  \frac{2m}{B+1}<\alpha \quad\Longleftrightarrow\quad B>\frac{2m}{\alpha}-1 .
+  \label{eq:resolution}
+\end{equation}
+Table~\ref{tab:resolution} applies this to our tests.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Smallest p-value that a within-system test can reach after Holm.}
+  \label{tab:resolution}
+  \small
+  \begin{tabular}{lrrrl}
+    \toprule
+    Analysis & $m$ & $B$ & Smallest $p_{\mathrm{Holm}}$ & Reaches 0.05? \\
+    \midrule
+    First version, smallest family & 46 & 1,000 & 0.092 & no \\
+    First version, largest family & 122 & 1,000 & 0.244 & no \\
+    Current, one system & 4 & 10,000 & 0.0008 & yes \\
+    Current, all 36 tests together & 36 & 10,000 & 0.0072 & yes \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In the first analysis, no comparison was significant. The table shows that none could have been, whatever the data, so that result is not evidence.
+We recomputed the tests with $B=10{,}000$ and only the four main metrics. Nine of the 36 comparisons are now significant (Section~\ref{sec:eval-rq1}).
+
+The main test across systems uses the $t$ distribution, not the bootstrap, so it has no such limit. Its weakness is power.
+With the spread of MC between systems ($\mathrm{SD}=0.188$), the number of systems needed to detect a mean advantage $\delta$ with 80\% power, by the normal approximation, is
+\begin{equation}
+  n\approx\frac{(1.96+0.84)^2\,\mathrm{SD}^2}{\delta^2}.
+  \label{eq:systems}
+\end{equation}
+This gives 133 systems for the observed $\delta=0.046$ and 28 for $\delta=0.10$. Read the other way, 11 systems can detect only a mean advantage of about 0.16 or more.
+
+\subsubsection{Complexity}
+\label{sec:complexity}
+Let $|P|$ be the number of valid pairs, $|M|$ the number of mutants, $|E|$ the number of code elements and $k$ the test suite size.
+\begin{itemize}
+  \item The \emph{kill matrix} needs at most $2|P||M|$ executions. For SQLite, with 6,000 pairs and 19,328 mutants, this bound is about 232 million. Proposition~\ref{prop:skip} allows skipping the pairs that do not reach a mutant.
+  \item The \emph{traces} need $2|P|$ executions, 12,000 for SQLite, independent of the number of mutants.
+  \item \emph{Scoring one test suite} costs $O(k|E|)$ for coverage, MC and k-MR, $O(k)$ for BCMD and TD once the distance of each pair is stored, and $O(k^2)$ compressions for TSDm.
+  \item \emph{Kendall $\tau_b$} on $n$ test suites costs $O(n\log n)$, negligible with $n=300$.
+\end{itemize}
+The cost of the study therefore lies in the kill matrix. This is also why a good adequacy metric is wanted: a tester who has one needs only the traces.
+
+\subsubsection{Assumptions and limits}
+\label{sec:assumptions}
+Table~\ref{tab:assumptions} lists what the method assumes and what happens when an assumption does not hold.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Assumptions of the method.}
+  \label{tab:assumptions}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.85} L{1.15}@{}}
+    \toprule
+    Assumption & If it does not hold \\
+    \midrule
+    The program is deterministic & A violated MR may be due to chance, not a fault; such pairs are dropped as invalid \\ \addlinespace
+    The MR holds on the original program & The pair would kill every mutant; such pairs are dropped as invalid \\ \addlinespace
+    A source input is used with several MRs (k-MR, $q\ge2$) & k-MR repeats the source coverage (Proposition~\ref{prop:kmr}); it is left undefined \\ \addlinespace
+    Inputs are stored as text (TD, TSDm) & The metric is undefined; TD is left with one system \\ \addlinespace
+    The systems are independent & CIs are too narrow; the seven SIR programs may violate this \\ \addlinespace
+    The differences $\Delta\tau_s$ are approximately normal & With 11 systems the $t$ interval is approximate; leave-one-system-out is used to check for outliers \\ \addlinespace
+    Killing mutants reflects finding real faults & Conclusions hold for mutants only; the seeded-fault check covers only part of this \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

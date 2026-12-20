@@ -1,7 +1,7 @@
 # Paper — IEEEtran format (Vietnamese)
 
 `main.tex` holds the class, fonts, packages, title and authors; the text comes from [`../../content/vi/`](../../content/vi/) and [`../../content/references.bib`](../../content/references.bib).
-`main.pdf` (drafting version, notes visible) is committed for team members without LaTeX; it is a snapshot built locally with [`../../../build-pdf.sh`](../../../build-pdf.sh) (tectonic).
+`main.pdf` (drafting version, notes visible) is committed for team members without LaTeX; it is a snapshot built locally with `tectonic main.tex`.
 
 ```bash
 tectonic -X compile main.tex   # local preview (XeTeX)

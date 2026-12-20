@@ -38,14 +38,15 @@ Each claim, with its data, script and verification status: [`evidence/README.md`
 | Paper (English, IEEE) | [`paper/ieee/en/main.pdf`](paper/ieee/en/main.pdf) | [`paper/content/en/`](paper/content/en/), [`paper/ieee/en/main.tex`](paper/ieee/en/main.tex) |
 | Paper (English, arXiv preprint) | [`paper/arxiv/en/main.pdf`](paper/arxiv/en/main.pdf) | [`paper/arxiv/en/main.tex`](paper/arxiv/en/main.tex) |
 | Paper (Vietnamese, IEEE) | [`paper/ieee/vi/main.pdf`](paper/ieee/vi/main.pdf) | [`paper/content/vi/`](paper/content/vi/) |
-| Report (term paper) | [`report/main.pdf`](report/main.pdf) | [`report/`](report/) |
+| Report (term paper), Vietnamese | [`report/vi/main.pdf`](report/vi/main.pdf) | [`report/vi/`](report/vi/) |
+| Report (term paper), English | [`report/en/main.pdf`](report/en/main.pdf) | [`report/en/`](report/en/) |
 | Slides (final) | [`presentations/final_report.pdf`](presentations/final_report.pdf) | [`presentations/final_report/`](presentations/final_report/) |
 | Tool `mteval` | — | [`code/`](code/README.md): [INSTALL](code/INSTALL.md), [REPRODUCE](code/REPRODUCE.md) |
 | Evidence | — | [`evidence/README.md`](evidence/README.md) |
 | Research blueprint | — | [`research/README.md`](research/README.md) |
 | Response to reviews | — | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
 
-All PDFs are built with `./build-pdf.sh` (tectonic).
+All PDFs are built with `tectonic main.tex` in the folder of each `main.tex`.
 
 ## Repository structure
 

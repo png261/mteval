@@ -1,0 +1,63 @@
+% Section of chapter 6: hypotheses, corrections, open problems (course notice 19/12/2026, 2.3).
+% Sources: presentations/1st_report.pdf, 2nd_report.pdf; REVIEW_RESPONSE.md; evidence/README.md; git history of 22/11/2026; results of chapter 6.
+\subsection{Negative results, corrections and open problems}
+\label{sec:eval-negative}
+
+\subsubsection{Hypotheses and their outcomes}
+Table~\ref{tab:hypotheses} lists the expectations we had in the project, including those that the data do not support.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hypotheses of the project and their status.}
+  \label{tab:hypotheses}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.95} L{1.35} L{0.7}@{}}
+    \toprule
+    Hypothesis (when stated) & Result & Status \\
+    \midrule
+    With the test suite size fixed, MC still predicts better than coverage (progress report 1) & \vDMC{} [\vLoMC; \vHiMC] against branch coverage; better on 3 systems, worse on 1 & Undecided \\ \addlinespace
+    Mutants in code that only one side runs through are killed more often (progress report 1) & Pooled odds ratio \tvMHor{} [\tvMHlo; \tvMHhi]; above 1 on \tvMHgt{} systems, below 1 on \tvMHlt{} & Not supported \\ \addlinespace
+    MC and \texttt{mc\_hit} track fault detection best (progress report 2, five systems, against line coverage) & With 11 systems, against branch coverage: \vDMC{} and +0.06 [$-0.05$; +0.17] & Not confirmed \\ \addlinespace
+    BCMD, k-MR or TSDm is better by at least 0.10 & Upper bounds \vHiBCMD{}, \vHiKMR{} and \vHiTSD{} & Rejected \\ \addlinespace
+    The fraction of pairs with identical sides predicts where MC helps & Slope \vRslopeMC{} [\vRslopeLoMC; \vRslopeHiMC] per 10 points & No evidence \\ \addlinespace
+    Not fixing the test suite size inflates the correlation & +0.38 [+0.32; +0.44] for branch coverage, on all 11 systems & Supported \\ \addlinespace
+    A fuzzer guided by MC benefits from the database restart, not from MC (progress report 1) & Not run; the plan is 80 campaigns of 24 hours & Open \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Progress report 2 said that MC and \texttt{mc\_hit} give the best results. That claim was based on five systems and on line coverage, a weaker baseline, and we no longer assert it.
+
+\subsubsection{Corrections made during the research}
+Table~\ref{tab:corrections} lists the errors we found in our data or analysis, and how each one changed the results.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Errors found and fixed.}
+  \label{tab:corrections}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l L{1.1} L{0.9}@{}}
+    \toprule
+    Date & Problem & Fix and effect \\
+    \midrule
+    22 November & The script for the first packages filled in coverage or kills that had not been measured & Disabled the script; rebuilt the packages from gcov traces and the mutants that were run; one cross-check test kills with a measured input \\ \addlinespace
+    November & A crash on one side was counted as an MR violation & Crash and timeout cells are stored separately; killed mutants of DuckDB fell from 940 to 613 \\ \addlinespace
+    December & The DBMS packages used a sample of about 2,000 mutants & Ran all mutants: 19,328 for SQLite and 14,328 for DuckDB \\ \addlinespace
+    December & 18,180 SQLite kill cells from the fast runner could not be reproduced & Reran the cells with plain Mull; removed 5\% of cells that differed \\ \addlinespace
+    19 December & The tests within each system did not reach significance (Section~\ref{sec:resolution}) & Recomputed the tests with 10,000 resamples and families of at most four tests \\ \addlinespace
+    19 to 20 December & Pooled and split $\tau_b$ came from different test suites & Both now use the same 150 test suites per MR \\ \addlinespace
+    20 December & The text excluded the kills of Z3 SAE pairs, but the scoring script still counted them & Fixed the code, 96 instead of 125 mutants killed; the $\Delta\tau$ of BCMD on Z3 fell from +0.16 to +0.04 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The last fix changed three statements. BCMD no longer helps on any system, 9 comparisons within systems are significant instead of 10, and the CI of the pooling effect on BCMD no longer contains 0. The answer to RQ1 stays the same.
+
+\subsubsection{Open problems}
+\begin{itemize}
+  \item \textbf{Is MC better on average?} Eleven systems cannot answer this (Section~\ref{sec:resolution}).
+  \item \textbf{Where does MC help?} The three characteristics we tried cannot answer this, and 11 points show only strong effects.
+  \item \textbf{Why do NoREC pairs kill so few mutants?} Their mutation score is 0.6\% on both DBMSs, lower than the lowest value of Ba et al. We do not yet know the cause.
+  \item \textbf{Why does Z3 differ from the original study?} MC and its mutation score exceed our thresholds. The original pairs are not published, so the two sets of pairs cannot be compared.
+  \item \textbf{Do the rankings hold with real faults?} The seeded-fault check has too few faults to answer.
+\end{itemize}

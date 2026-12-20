@@ -1,0 +1,41 @@
+% Section 2.2 of chapter 2.
+\subsection{Adequacy Criteria for Metamorphic Testing}
+\label{sec:related-adequacy-criteria-metamorphic}
+\label{sec:bg-criteria}
+
+A \emph{criterion} is an idea, for example differential coverage. A \emph{metric} is one concrete way to compute it, for example line-based differential coverage.
+The criteria proposed for MT fall into five groups. Figure~\ref{fig:example} illustrates, on one test pair, what the groups based on execution counts take into account.
+
+\input{figures/fig-example}
+
+\subsubsection{Groups Based on Executing a Pair}
+
+\textbf{Group 1, traditional coverage}, takes the union of the code executed by the two sides over the whole test suite~\cite{asrafi2011testing}.
+Its weakness in MT is that it also counts code on which both sides follow the same path.
+We use it as the baseline.
+
+\textbf{Group 2, differential coverage}, counts only code that exactly one side runs through.
+Cao et al.~\cite{cao2013correlation} study seven C/C++ programs and find that MRs whose two executions differ more tend to detect more bugs. They measure the difference with six distances over statements and branches.
+Ba et al.~\cite{ba2026mc} turn this idea into a coverage metric: MC is the union, over the whole test suite, of the code that one side of the pair runs through and the other does not.
+
+\textbf{Group 3, execution frequency}, also counts code that both sides run through but a different number of times.
+No original paper uses a metric of this group as its main metric. The frequency-based distances are three of the six distances of Cao et al., and \texttt{mc\_hit} is an option in the MC artifact~\cite{ba2026mcartifact}.
+
+\subsubsection{Groups Based on Relations and Inputs}
+
+\textbf{Group 4, MR-based criteria}, require the code to be covered under several MRs.
+Fu et al.~\cite{fu2024adequacy} define the k-MR criterion: a coverage requirement counts as satisfied only if a source input is associated with at least $k$ MRs that satisfy it. They validate it on seven programs.
+Liu et al.~\cite{liu2024mtcoverage} propose a coverage metric per MR. We could read only the abstract of this paper, which gives no formula, so that metric is not evaluated here.
+
+\textbf{Group 5, input diversity}, does not run the program.
+Giramata et al.~\cite{giramata2025fairness} measure the text diversity between a source input and its follow-up input, and use it to rank MRs.
+Feldt et al.~\cite{feldt2016diameter} define the Test Set Diameter, the diversity of a whole test suite computed with a compressor. It was not designed for MT, but it can be applied to an MT test suite.
+
+\subsubsection{Comparison of the Original Studies}
+Table~\ref{tab:criteria} summarizes the paper behind each group, the metric that each recommends and how it is evaluated.
+Most studies work per MR and do not fix the test-suite size.
+
+\input{tables/table3-criteria}
+
+Other works propose or survey criteria without comparing them empirically with each other~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen}.
+Srinivasan~\cite{srinivasan2022thesis} compares five criteria for ranking MRs on machine-learning programs, but does not compare how well they predict the fault-detection ability of a good test suite.

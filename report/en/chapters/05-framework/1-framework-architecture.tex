@@ -1,0 +1,47 @@
+% Section 5.1 of chapter 5.
+\subsection{Framework architecture}
+\label{sec:framework-framework-architecture}
+
+\subsubsection{Protocol and modules}
+Figure~\ref{fig:protocol} shows the protocol. It starts from a data package and ends with one correlation for each metric and each system.
+
+\input{figures/fig-protocol}
+
+The Python package \texttt{mteval} implements this protocol.
+Table~\ref{tab:modules} lists the main modules of the package.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main modules of the \texttt{mteval} package.}
+  \label{tab:modules}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.7} L{1.3}@{}}
+    \toprule
+    Module & Purpose \\
+    \midrule
+    \texttt{mteval.core} & Loads a package and provides the pairs, coverage and kill matrix \\ \addlinespace
+    \texttt{mteval.dataset} & Downloads, validates and audits the packages \\ \addlinespace
+    \texttt{mteval.metrics} & The adequacy metrics and the ground truth \\ \addlinespace
+    \texttt{mteval.meta\_metrics} & Scores that evaluate a metric, such as $\tau_b$ \\ \addlinespace
+    \texttt{mteval.cli} & Command line \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Adding a metric}
+A metric is a class with one method that turns a set of pairs into a number.
+It is registered under a name, together with its source: the paper that defines it, and whether our code follows the paper or the authors' code, is an adaptation, or is our own variant.
+A registration without a source fails a test, so a reader can always see where a metric comes from.
+
+Once registered, the metric runs under the same protocol as every other metric.
+The command below evaluates MC on tcas with test suites of 100 pairs:
+\begin{center}
+  \texttt{mteval evaluate -{}-subject tcas -{}-metric MC\_line -{}-suite-size 100}
+\end{center}
+
+\subsubsection{Verification and cost}
+Every metric has unit tests. Where the authors publish code, our results are checked against it; for MC, the artifact's \texttt{diff\_cov()} function gives the same value.
+
+We measured the running time on 20 test suites of 100 pairs for each package.
+The set-based metrics (coverage, MC, \texttt{mc\_hit}, k-MR) usually need 10 to 75\,ms per test suite, and at most 0.4\,s on the DBMSs.
+The distances between the two sides (BCMD, SCMD, SFHD, BFHD) need a one-time preparation step for each package, up to 77\,s and 230\,MB, after which each test suite takes almost no time.

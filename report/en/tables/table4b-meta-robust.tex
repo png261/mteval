@@ -1,0 +1,27 @@
+% Table IVb — robustness of the ranking to the meta-metric.
+% Data: code/experiments/full_v1/results/meta/rank_agreement.csv (python pool_meta.py results/meta; the 17 rows of Table IV, median over packages, k = 100, m = M_s, 3 seeds).
+% Do NOT edit the numbers by hand.
+\begin{table}[t]
+  \centering
+  \caption{Robustness of the metric ranking to the meta-metric ($k = 100$, $m = M_s$, the 17 metrics of Table~\ref{tab:rq1}). For each meta-metric, the metrics are ranked by the median over packages; $\rho_{\text{rank}}$: Spearman correlation with the ranking by Kendall $\tau_b$ (meta-metrics where lower is better are reversed). False-security rate and saturation rate are dropped because they are undefined for most metrics.}
+  \label{tab:meta-robust}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llr}
+  \toprule
+  Meta-metric & Type & $\rho_{\text{rank}}$ \\
+  \midrule
+  Kendall $\tau_b$ (primary) & correlation & 1 \\
+  Spearman $\rho$ & correlation & 0.99 \\
+  Pearson $r$ & correlation & 0.79 \\
+  Distance correlation & correlation & 0.56 \\
+  Mutual information & correlation & 0.05 \\
+  Concordance ratio & pairwise & 0.97 \\
+  $A_{12}$ (median split) & pairwise & 0.69 \\
+  AUC & pairwise & 0.60 \\
+  Top-10\% precision & decision & 0.59 \\
+  Selection regret & decision & 0.09 \\
+  False-alarm rate & decision & 0.37 \\
+  \bottomrule
+  \end{tabular}
+\end{table}

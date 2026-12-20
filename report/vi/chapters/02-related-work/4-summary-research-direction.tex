@@ -1,0 +1,18 @@
+% Section 2.4 of chapter 2.
+\subsection{Tóm tắt và hướng nghiên cứu}
+\label{sec:related-summary-research-direction}
+
+Phần tổng quan để lộ một khoảng trống: MT chưa có một benchmark và khung chung để so sánh các cách đo độ đủ. Điều đó thể hiện ở ba điểm.
+\begin{enumerate}
+  \item Không nghiên cứu nào so sánh nhiều tiêu chí MT trên cùng các cặp kiểm thử với kích thước bộ kiểm thử được kiểm soát. Vòng tìm kiếm ngày 20 tháng 12 năm 2026 không tìm thấy công trình nào trong 95 bản ghi khác nhau (Mục~\ref{sec:related-literature-review-method}).
+  \item Ảnh hưởng của giao thức đánh giá lên các tương quan được báo cáo chưa được đo cho MT.
+  \item Không có bộ dữ liệu công khai nào chứa dữ liệu ở mức từng cặp mà một phép so sánh như vậy cần.
+\end{enumerate}
+
+Những điểm này định hướng cho nghiên cứu này.
+Trước hết chúng tôi xây bộ dữ liệu còn thiếu (Chương~\ref{ch:benchmark}), rồi cố định một giao thức dùng chung cho mọi cách đo (Chương~\ref{ch:framework}), và chỉ sau đó mới so sánh các cách đo (Chương~\ref{ch:eval}).
+Với mỗi bài báo gốc, chúng tôi đánh giá một cách đo chính, là cách mà các tác giả dùng mặc định hoặc khuyến nghị: MC theo dòng cho Ba và cộng sự, khoảng cách Manhattan theo độ phủ nhánh (BCMD) cho Cao và cộng sự, k-MR cho Fu và cộng sự, độ đa dạng văn bản (TD) cho Giramata và cộng sự, và Test Set Diameter (TSDm) cho Feldt và cộng sự.
+Việc chọn cách đo theo bài báo, chứ không theo kết quả của chúng tôi, tránh cho chúng tôi khỏi chọn biến thể tình cờ trông đẹp nhất.
+
+Mốc so sánh là độ phủ nhánh.
+Các nghiên cứu MT hiện có phần lớn so sánh với độ phủ dòng hoặc câu lệnh, vốn dễ vượt qua hơn.

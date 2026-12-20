@@ -1,0 +1,18 @@
+\section*{ABSTRACT}
+\phantomsection\addcontentsline{toc}{section}{\numberline {}ABSTRACT}
+
+Metamorphic testing (MT) checks a program by comparing the outputs of related inputs, so it still works when the correct output is not known in advance.
+Many metrics have been proposed to judge the quality of such a test suite. However, each metric was evaluated on its own systems and with its own protocol, and most did not fix the test suite size. As a result, it is unclear which metric predicts fault detection.
+
+This report presents \mteval{}, a benchmark dataset and framework that compares these metrics under the same conditions.
+The dataset has 11 C/C++ systems, from 135 to about 508,000 lines of code, with 52,092 test pairs (49,604 valid pairs) and 44,403 mutants. For each pair, the dataset stores the coverage of both inputs and the mutants that the pair kills.
+
+We compare five published metrics against branch coverage, using test suites of the same size and Kendall's rank correlation with the mutation score.
+No metric is clearly better than branch coverage. For BCMD and k-MR, the data rule out a mean advantage of 0.10 or more. Metamorphic Coverage is inconclusive (mean advantage \vDMC{}, 95\% confidence interval [\vLoMC; \vHiMC]).
+The evaluation protocol itself also matters: if the test suite size is not fixed, the correlation of branch coverage rises from 0.13 to 0.51.
+None of the three system features we studied predicts where a metric helps. With seeded faults instead of mutants, the results are the same, but there are too few faults to draw a firm conclusion.
+The data and code are public.
+
+\medskip\noindent\textbf{Keywords:} metamorphic testing, test adequacy, code coverage, mutation testing, benchmark.
+\newpage
+\clearpage

@@ -1,0 +1,24 @@
+% Main analysis: code/experiments/full_v1/make_suites.py (m = M_s), score_metrics.py, meta_eval.py, paper_v3.py. Red = under review.
+\begin{algorithm}[t]
+  \caption{Main analysis for a metric $X$ at a fixed test suite size}
+  \label{alg:evaluate}
+  \small
+  \begin{algorithmic}[1]
+    \Require systems $s$ with the valid pair set $P_{s,r}$ of each MR $r$ among $M_s$ MRs; size $k$; number of test suites $N$; seed set $R$
+    \For{each system $s$ where $X$ is defined}
+      \State $\mathcal{T}_s \gets [\,]$
+      \For{each seed in $R$ and $i = 1,\ldots,N$}
+        \State $n_r \gets \lfloor k/M_s \rfloor$ for each MR $r$ of $s$
+        \State add 1 to $n_r$ of $k \bmod M_s$ randomly chosen MRs
+        \State $T \gets$ $n_r$ random pairs from each $P_{s,r}$, without replacement
+        \State add $T$ to $\mathcal{T}_s$
+      \EndFor
+      \State $\Delta\tau_s \gets \tau_b(X,\mathrm{MS}) - \tau_b(\covbranch,\mathrm{MS})$ on $\mathcal{T}_s$
+    \EndFor
+    \State $n \gets$ number of systems where $X$ is defined
+    \If{$n < 3$} \Return \emph{not testable} \EndIf
+    \State compute the mean, 95\% CI and $p$ of the $t$-test over the $n$ values of $\Delta\tau_s$
+    \State adjust $p$ with Holm over the metrics with $n \ge 3$
+    \State \Return the label by the RQ1 rule
+  \end{algorithmic}
+\end{algorithm}

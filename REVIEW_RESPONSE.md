@@ -37,7 +37,7 @@ Trạng thái: **Xong**, **Một phần** (còn việc, ghi rõ ở cột giữa
 | 15 | RQ3 cần kiểm tra thêm đặc điểm của hệ thống | Đã thử ba đặc điểm: tỷ lệ cặp giống hệt, tỷ lệ mutant được chạy tới, tỷ lệ mutant chỉ bị kill qua crash hoặc timeout. Không đặc điểm nào dự báo được lợi thế. | Mục V-C, Bảng X, Mục 6 của báo cáo | Xong |
 | 16 | Đóng góp mới mô tả việc làm, chưa nêu phát hiện | Nhóm giữ hai đóng góp (benchmark và framework; đánh giá lại có kiểm soát) và thêm số liệu, gồm cả 132 lỗi cài sẵn, 83 lỗi thật và DOI. Nội dung C2–C4 trong mẫu của thầy nằm trong đóng góp thứ hai. Mục VI-A có thêm đoạn "khi nào nên dùng MC". | Mục I | Xong |
 | 17 | C_diff_entropy và C_sub là độ đo tự đặt | Đã bỏ khỏi bài. | Bảng II | Xong |
-| 18 | Thiếu mục triết lý khoa học | Đã viết Mục 1.5 của báo cáo. Mục IV của bài nêu tính bác bỏ được của thực nghiệm. | [Mục 1.5](report/chapters/01-introduction/5-scientific-philosophy-research.tex) | Xong |
+| 18 | Thiếu mục triết lý khoa học | Đã viết Mục 1.5 của báo cáo. Mục IV của bài nêu tính bác bỏ được của thực nghiệm. | [Mục 1.5](report/vi/chapters/01-introduction/5-scientific-philosophy-research.tex) | Xong |
 
 ## 4. Tài liệu nghiên cứu
 

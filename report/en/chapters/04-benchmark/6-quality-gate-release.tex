@@ -1,0 +1,33 @@
+% Section 4.6 of chapter 4.
+\subsection{Quality gate and release format}
+\label{sec:benchmark-quality-gate-release}
+
+\subsubsection{Automatic checks}
+Every package must pass the same checks before release: each file matches its hash in \texttt{MANIFEST.sha256}, each kill cell lies on a valid pair, and in the SIR packages the original program is not killed.
+All 11 packages pass.
+
+The check also prints warnings about features that can skew the results: kill cells that come only from crashes in the DBMSs, a low rate of reached mutants, and tcas pairs whose two sides have the same coverage.
+
+Passing the checks means the files are consistent with each other. It does not prove that the data were generated correctly.
+For this reason, we re-run part of the data in a different way.
+The SQLite kill cells were first produced with a faster method (a fork server), then re-run with plain Mull.
+Of the 387,407 cells that were re-run, 18,180 (5\%) could not be reproduced and were removed.
+
+\subsubsection{Validation criteria}
+There is no standard for data used to evaluate adequacy metrics for MT.
+We set four criteria, with thresholds modeled on fault benchmarks such as Defects4J~\cite{just2014defects4j} (Table~\ref{tab:checks}).
+
+\input{tables/table-checks}
+
+Three results fail the third criterion, the match with the original papers.
+The MC and the mutation score of Z3 exceed the threshold, because the original pairs were not released and the two sides of a pair make Z3 run different engines.
+The mutation score of the NoREC pairs is 0.6\% on both DBMSs, lower than the smallest value of 1.6\% in Ba et al. We do not yet know the cause.
+
+\subsubsection{Package contents}
+A package contains the pairs with their MR labels and validity, the coverage of each side, and the result of each mutant.
+The package metadata record the origin of the system, the tools, the deviations from the published numbers and the known limits.
+The repository describes each field in a schema document and a datasheet.
+
+The packages do not include the source code of SIR and grep. A script downloads the code and checks its SHA-256 hash.
+The \mteval{} code uses the Apache-2.0 license, and the data are released under the CC-BY-4.0 license~\cite{mteval2026dataset}.
+Appendix~\hyperref[app:repro]{A} explains how to download and check them.

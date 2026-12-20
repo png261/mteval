@@ -1,0 +1,74 @@
+% Section 5.4 of chapter 5.
+% Meta-metrics: Nguyễn Đình Quang Anh (TV2) for the decision / diagnostic / dispersion groups (code/mteval/meta_metrics/{decision,diagnostic,dispersion}/);
+% audit numbers: code/experiments/tv2_v5/results/tables/B_health.csv, A_calibration.csv (macros in paper/content/en/tables/tv2-numbers.tex).
+\subsection{Evaluation meta-metrics}
+\label{sec:framework-evaluation-metrics}
+\owner{Nguyễn Đình Quang Anh (TV2): decision, diagnostic and dispersion meta-metrics}
+\label{sec:metrics}
+
+\subsubsection{Ground truth}
+The quality of a test suite $T$ is its mutation score.
+Let $\mathrm{kill}(\mu,p)$ be true if pair $p$ kills mutant $\mu$ without a crash or timeout, and let $P$ be all valid pairs of the system. Then
+\begin{equation}
+  \mathrm{MS}(T)=\frac{|\{\mu\in M^{*}:\exists p\in T,\ \mathrm{kill}(\mu,p)\}|}{|M^{*}|},\qquad
+  M^{*}=\{\mu:\exists p\in P,\ \mathrm{kill}(\mu,p)\}.
+  \label{eq:ms-report}
+\end{equation}
+The denominator contains only the mutants that some pair can kill, so mutants that no pair can detect do not lower the score.
+Two other versions are used as checks: one keeps the crash and timeout cells, and one uses only the minimal mutants.
+
+\subsubsection{Decision rules}
+Each research question has a rule that turns numbers into an answer.
+
+\textbf{RQ1.} The conclusion about a metric is based on the 95\% CI of its mean $\Delta\tau$ against branch coverage:
+\begin{itemize}
+  \item \emph{better} or \emph{worse} if the difference is significant after Holm;
+  \item \emph{equivalent} if the whole CI lies within $\pm0.05$;
+  \item \emph{not better} if the upper bound is below 0.10;
+  \item \emph{inconclusive} in all other cases;
+  \item \emph{not testable} if the metric is defined on fewer than three systems.
+\end{itemize}
+
+In the extra check with seeded faults, a metric counts as better than branch coverage if the whole 95\% CI of its mean $\Delta\tau$ lies above 0. The labels above are not used, because there are few faults and the CIs are not corrected for multiple comparisons.
+
+\textbf{Within one system.} A second test asks whether a difference on a single system could be due to chance when sampling the test suites. It resamples the 300 test suites of the system 10,000 times and applies Holm to the metrics that are defined on that system, at most four. It says nothing about other systems.
+
+\textbf{RQ2.} A protocol choice changes the result substantially if it changes the mean $\tau_b$ by more than 0.1 in absolute value. Its CI is also reported.
+When test suites of different sizes are mixed, the effect of the size $Z$ is removed with the partial correlation
+\begin{equation}
+  \tau_{XY\cdot Z}=\frac{\tau_{XY}-\tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^2)(1-\tau_{YZ}^2)}},
+  \label{eq:partial}
+\end{equation}
+where $X$ is the metric and $Y$ is the mutation score.
+
+\textbf{RQ3.} A metric \emph{helps} on a system if its $\Delta\tau$ is 0.10 or more, and is \emph{worse} if it is $-0.10$ or less. A feature predicts the advantage if the CI of the regression slope does not contain 0.
+
+The rules for RQ1 to RQ3 were fixed on 18/12/2026, after preliminary results were available. The within-system test was added on 19/12, and the rule for seeded faults on 20/12, when the results of that check were already available.
+
+\subsubsection{Meta-metrics}
+A \emph{meta-metric} scores a metric: it takes the metric values of many test suites of the same size and their ground truth (the MT mutation score over the mutants that were reached and are valid, without counting kills in crash cells) and returns a number.
+The main meta-metric is Kendall $\tau_b$ (Equation~\ref{eq:taub}); the comparison with line coverage uses $\Delta\tau$ (Equation~\ref{eq:dtau}) with the inference in Section~\ref{sec:theory-statistical-methods}.
+The framework registers further meta-metrics in three groups:
+\begin{itemize}
+  \item \emph{Decision}: the benefit a tester gets from choosing test suites by the metric. \texttt{concordance\_ratio} ($(1+D)/2$ with Somers' $D$), \texttt{auc\_roc} and \texttt{a12\_median\_split} (Vargha--Delaney $A_{12}$) treat ``above the median mutation score'' as the positive class; \texttt{top10\_precision} is the share of the top 10\% by the metric that are also in the top 10\% by mutation score; \texttt{selection\_regret} is the best mutation score minus the mutation score of the test suite that the metric would choose; \texttt{fault\_revelation\_lift} is the increase in the probability of revealing a fault in the top 10\% of test suites.
+  \item \emph{Diagnostic}: warnings about false assurance. \texttt{false\_security\_rate} is the share of test suites with a metric value $\ge 0.8$ that reveal nothing, \texttt{saturation\_rate} is the share of test suites $\ge 0.99$ that still miss faults, \texttt{false\_alarm\_rate} is the share of test suites scoring below the median that still reach the highest mutation score.
+  \item \emph{Dispersion}: \texttt{coeff\_of\_variation}, the spread of a metric across MRs, which Ba et al. use as an indicator of sensitivity.
+\end{itemize}
+
+\subsubsection{Audit of the meta-metrics}
+A meta-metric is useful only if it can tell a good metric from a bad one.
+We check each meta-metric with three control metrics on all \tvNcells{} cells (system, MR scenario, $k$, seed): an \emph{oracle} equal to the ground truth, \emph{noise} drawn at random, and a \emph{reversed} oracle.
+A sound meta-metric must be defined on most cells, rank the oracle above noise and noise above the reversed oracle, and give the same ranking of the real metrics with two seeds (Table~\ref{tab:tv2-meta}).
+
+The correlation-type meta-metrics pass every check.
+$\tau_b$, \texttt{concordance\_ratio}, \texttt{auc\_roc} and \texttt{a12\_median\_split} rank the oracle above noise in every cell, but \texttt{concordance\_ratio} is a rescaling of $\tau_b$ and \texttt{a12\_median\_split} repeats AUC, so we keep $\tau_b$ as the main meta-metric and AUC as the second, easy-to-read one.
+\texttt{top10\_precision}, \texttt{selection\_regret} and \texttt{false\_alarm\_rate} are noisy with 200 test suites per cell (low inter-seed reliability in the Cross-MR design).
+
+Three meta-metrics degenerate on this data because of their inputs, not because of bugs in the code.
+\texttt{fault\_revelation\_lift} in the registry uses ``mutation score $>0$'' as the flag for ``the test suite reveals a fault''; only \tvZeroMS{} of \tvNsuites{} test suites have a mutation score of 0, so the flag is true for almost every test suite and the lift is 0 or close to 0.
+If it is computed per mutant (\texttt{lift\_per\_mutant}), as in the original definition per fault, it carries information and is the version we recommend.
+\texttt{saturation\_rate} and \texttt{false\_security\_rate} use the fixed thresholds 0.99 and 0.8, which assume values in $[0,1]$: only the six count-based distance metrics, whose values are much larger than 1, and a few cells of \covline{} and \texttt{C\_pair} on small programs reach them, so these two meta-metrics are defined on only \tvSatCells{} and \tvFsCells{} cells (Table~\ref{tab:tv2-meta} also counts the three control metrics, so its rates are higher), and the defined values carry no information: \texttt{saturation\_rate} is always 1, because the highest mutation score of any test suite is \tvMaxMS{}, and \texttt{false\_security\_rate} never exceeds 0.02, because almost every test suite detects some mutant.
+Thresholds set by the percentiles of each metric would fix both.
+\texttt{coeff\_of\_variation} does not use the ground truth at all, so it describes sensitivity, not validity, and should be used only at the MR level, as Ba et al. do.
+
+\input{tables/table7-tv2-meta}

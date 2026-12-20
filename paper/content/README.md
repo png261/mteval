@@ -76,4 +76,4 @@ Dùng đúng một cách gọi cho mỗi khái niệm. Lần đầu xuất hiệ
 
 ## Build
 
-Build a format, not this folder: see [`../README.md`](../README.md). `../../build-pdf.sh` builds every format locally with tectonic (there is no CI build for the PDFs); run it before opening a PR that touches `paper/`.
+Build a format, not this folder: see [`../README.md`](../README.md). `tectonic main.tex` in each format folder builds it locally (there is no CI build for the PDFs); run it before opening a PR that touches `paper/`.

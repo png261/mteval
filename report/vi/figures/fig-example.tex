@@ -1,0 +1,34 @@
+% Fig. fig-example: illustrative example, one test pair on 8 lines of code and the code counted by each group of measures.
+% Hand-made example (not experimental data); drawn with TikZ directly in the paper.
+% Checked by hand: union = {1,2,3,4,5,6} (6/8); symmetric difference = {4,5} (2/8), CMD = 2; different execution counts = {3,4,5} (3/8), FHD = 3.
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=0.36cm, font=\scriptsize,
+      cell/.style={draw=black!45, minimum width=0.74cm, minimum height=0.36cm, inner sep=0pt, anchor=center},
+      hit/.style={cell, fill=blue!14}, miss/.style={cell, fill=white, text=black!45},
+      on/.style={cell, fill=#1}, off/.style={cell, fill=white}]
+    % column headers
+    \node[anchor=center] at (0,1.3) {Dòng};
+    \node[anchor=center] at (1.05,1.3) {$t_a$};
+    \node[anchor=center] at (1.85,1.3) {$t_b$};
+    \node[anchor=center, align=center] at (3.3,1.45) {Nhóm 1\\[-2pt]$\cup$};
+    \node[anchor=center, align=center] at (4.55,1.45) {Nhóm 2\\[-2pt]$\triangle$};
+    \node[anchor=center, align=center] at (5.8,1.45) {Nhóm 3\\[-2pt]$\neq$ số lần};
+    % each row: line / execution count on the source side / on the follow-up side / union / symmetric difference / different count
+    \foreach \i/\a/\b/\u/\d/\h in {1/1/1/1/0/0, 2/3/3/1/0/0, 3/2/5/1/0/1, 4/1/0/1/1/1, 5/0/1/1/1/1, 6/1/1/1/0/0, 7/0/0/0/0/0, 8/0/0/0/0/0} {
+      \node[anchor=center] at (0,-\i+1) {\i};
+      \ifnum\a>0 \node[hit] at (1.05,-\i+1) {\a}; \else \node[miss] at (1.05,-\i+1) {0}; \fi
+      \ifnum\b>0 \node[hit] at (1.85,-\i+1) {\b}; \else \node[miss] at (1.85,-\i+1) {0}; \fi
+      \ifnum\u>0 \node[on=black!22] at (3.3,-\i+1) {$\checkmark$}; \else \node[off] at (3.3,-\i+1) {}; \fi
+      \ifnum\d>0 \node[on=blue!35] at (4.55,-\i+1) {$\checkmark$}; \else \node[off] at (4.55,-\i+1) {}; \fi
+      \ifnum\h>0 \node[on=orange!45] at (5.8,-\i+1) {$\checkmark$}; \else \node[off] at (5.8,-\i+1) {}; \fi
+    }
+    \draw[black!60] (-0.4,-7.75) -- (6.3,-7.75);
+    \node[anchor=center] at (0.95,-8.5) {Điểm của cặp:};
+    \node[anchor=center] at (3.3,-8.5) {$6/8$};
+    \node[anchor=center] at (4.55,-8.5) {$2/8$};
+    \node[anchor=center] at (5.8,-8.5) {$3/8$};
+  \end{tikzpicture}
+  \caption{Ví dụ minh họa: một cặp kiểm thử trên chương trình 8 dòng; số trong ô là số lần thực thi của dòng ở bên nguồn ($t_a$) và bên tiếp theo ($t_b$). Độ phủ truyền thống tính mọi dòng có ít nhất một bên chạy qua, độ phủ vi sai chỉ tính dòng mà đúng một bên chạy qua (dòng 4, 5), còn nhóm tần suất tính thêm dòng 3, nơi hai bên cùng chạy qua nhưng với số lần khác nhau. Dòng 1, 2 và 6 được chạy cùng số lần ở hai bên: chúng làm tăng độ phủ truyền thống dù MR không phân biệt được hai lần chạy trên phần mã này.}
+  \label{fig:example}
+\end{figure}

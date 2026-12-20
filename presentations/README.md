@@ -11,4 +11,4 @@ Presentation files delivered by the team.
 ## Conventions
 
 - Progress decks are kept as delivered (exported PDF only).
-- The final deck is built from [final_report/](final_report/) with `./build-pdf.sh` at the repo root, which copies it to `final_report.pdf`.
+- The final deck is built from [final_report/](final_report/) with `tectonic main.tex`; its `main.pdf` is copied to `final_report.pdf`.

@@ -1,0 +1,27 @@
+% Section 4.2 of chapter 4.
+\subsection{Subject systems}
+\label{sec:benchmark-subject-systems}
+\label{sec:subjects}
+
+\subsubsection{Selection criteria}
+A system is chosen when it has published MRs, builds with both gcc and clang, and runs deterministically.
+The last condition matters because an MR compares two runs. If a program gives different answers for the same input, a violation says nothing about a fault.
+
+Table~\ref{tab:subjects} lists the systems and their data.
+
+\input{tables/table2-subjects}
+
+\subsubsection{Classification by genre and scale}
+A metric may work well on one kind of program and not on another, so the systems are classified in two ways.
+
+\emph{Genre} describes the form of the input. A DBMS takes SQL statements, an SMT solver takes logical formulas, and a text-processing program takes a search pattern and text.
+A scheduler takes commands on a process queue, a numerical program takes tables of numbers, and a control program takes number vectors that pass through many nested conditions.
+
+\emph{Scale} has three tiers: Small (under 1,000 lines of code), Medium (1,000 to 100,000) and Large (over 100,000).
+The Small tier has seven programs from the Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir}, the Medium tier has grep, and the Large tier has SQLite, DuckDB and Z3.
+
+The large systems use exactly the versions of Ba et al.~\cite{ba2026mc}, so that our MC results can be compared with theirs: SQLite check-in \texttt{c66c77} on the 3.40 branch, DuckDB~0.5.1 and Z3~4.13.0.
+The SIR programs use version~2.0, except replace, which uses version~2.1. For grep, we use version~2.4.2.
+
+Eleven systems cannot represent all software, and the seven SIR programs are all small and similar.
+Section~\ref{sec:eval-discussion} returns to this limit.

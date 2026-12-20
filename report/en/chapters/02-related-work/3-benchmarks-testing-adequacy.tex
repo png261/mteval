@@ -1,0 +1,38 @@
+% Section 2.3 of chapter 2.
+\subsection{Benchmarks for Testing and Adequacy Evaluation}
+\label{sec:related-benchmarks-testing-adequacy}
+\label{sec:bg-benchmarks}
+
+To compare the five groups, each test pair needs three things:
+\begin{enumerate}
+  \item[(a)] the source and follow-up inputs, with their MR labels;
+  \item[(b)] the coverage of \emph{each side} separately;
+  \item[(c)] a kill matrix, that is, which pair detects which bug.
+\end{enumerate}
+Without (b), groups 2 and 3 cannot be computed. Without (c), there is nothing to check a metric against.
+Table~\ref{tab:benchmark-gaps} shows what the available artifacts contain.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What the existing artifacts provide.}
+  \label{tab:benchmark-gaps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.5} L{0.8} L{0.8} L{0.9}@{}}
+    \toprule
+    Artifact & (a) Labeled pairs & (b) Coverage per side & (c) Kill matrix \\
+    \midrule
+    Defects4J~\cite{just2014defects4j} with fault-localization data~\cite{pearson2017fl} & no & per test, not per pair & yes \\ \addlinespace
+    FaRM data for CoREBench and Codeflaws~\cite{chekam2020selecting} & no & no & yes \\ \addlinespace
+    MC artifact~\cite{ba2026mcartifact} & generators only & no & summary tables \\ \addlinespace
+    MR-Scout~\cite{xu2024mrscout} & over 11,000 tests & no & no \\ \addlinespace
+    Other MT artifacts~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact} & partial & no & results per MR or per test suite \\ \addlinespace
+    \mteval{} (this study) & yes & yes & yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Datasets for traditional testing have already shown that such data can be shared and reused.
+Defects4J comes with a kill matrix and per-test coverage from a later study, and FaRM publishes kill matrices for two C benchmarks.
+Their tests have ordinary oracles, so they contain no pairs and no MRs.
+The artifacts for MT do contain MRs, but at most results per MR or per test suite.
+To our knowledge, \mteval{} is the first dataset that provides all of (a) to (c) for C/C++ systems.
