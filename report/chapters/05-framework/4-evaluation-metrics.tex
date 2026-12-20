@@ -10,8 +10,8 @@
 Chất lượng của một bộ kiểm thử $T$ là điểm đột biến của nó.
 Gọi $\mathrm{kill}(\mu,p)$ là đúng nếu cặp $p$ diệt đột biến $\mu$ mà không có crash hay timeout, và gọi $P$ là tất cả các cặp hợp lệ của hệ thống. Khi đó
 \begin{equation}
-  \mathrm{MS}(T)=\frac{|\{\mu\in M^{*}:\exists p\in T,\ \mathrm{diệt}(\mu,p)\}|}{|M^{*}|},\qquad
-  M^{*}=\{\mu:\exists p\in P,\ \mathrm{diệt}(\mu,p)\}.
+  \mathrm{MS}(T)=\frac{|\{\mu\in M^{*}:\exists p\in T,\ \mathrm{kill}(\mu,p)\}|}{|M^{*}|},\qquad
+  M^{*}=\{\mu:\exists p\in P,\ \mathrm{kill}(\mu,p)\}.
   \label{eq:ms-report}
 \end{equation}
 Mẫu số chỉ gồm các đột biến mà một cặp nào đó có thể diệt, nên các đột biến không cặp nào phát hiện được không làm giảm điểm.
