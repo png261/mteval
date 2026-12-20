@@ -39,7 +39,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 
 **Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
-- Điều phối nhóm nhỏ 1; viết và hoàn thiện Mục III (benchmark) và Bảng III; đối chiếu trích dẫn với bài gốc.
+- Điều phối nhóm nhỏ 1; viết và hoàn thiện Mục III (benchmark) và Bảng III.
 - Rà soát và loại dữ liệu không đo thật; chốt schema gói dữ liệu v1; xây quy trình phát hành, đưa 11 gói lên Zenodo và giữ catalog, datasheet, changelog khớp với các gói.
 - Chạy toàn bộ mutant của SQLite, DuckDB, Z3 và grep, chạy lỗi cài sẵn của SIR; chạy lại các ô crash để kiểm tra độ ổn định; sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
 - Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm); kiểm tra độ bền bằng cách bỏ từng hệ thống và dùng lỗi cài sẵn; kiểm tra cách gộp cho RQ2.
