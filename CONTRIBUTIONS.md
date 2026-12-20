@@ -52,7 +52,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Kiểm chứng lại trên 11 gói tải từ Zenodo (10 gói trùng khớp hoàn toàn) bằng một script tính độc lập; phân tích độ lệch của tập mutant và mutant dư thừa.
 - Sửa kill matrix chặt để loại cả ô timeout.
 - Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1; script số liệu Mục III (PR #15).
-- *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval-course/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`.
+- *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`.
 
 **Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu được kiểm chứng tái lập độc lập từ mã nguồn.
