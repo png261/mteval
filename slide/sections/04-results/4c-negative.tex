@@ -1,0 +1,24 @@
+% One slide. Source: report, Section 6.8 (report/chapters/06-evaluation/8-negative-results.tex).
+\begin{frame}{4.8. Kết quả âm và những chỗ nhóm đã sửa}
+\fB
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline
+\textbf{Giả thuyết ban đầu} & \textbf{Kết quả} & \textbf{Trạng thái} \\
+\hline
+MC vẫn hơn khi cố định cỡ bộ test & \vDMC{} [\vLoMC; \vHiMC] & chưa kết luận \\
+Mã chỉ một bên chạy dễ lộ lỗi hơn & OR gộp \tvMHor{} [\tvMHlo; \tvMHhi] & chưa được ủng hộ \\
+BCMD, k-MR, TSDm hơn từ 0,10 trở lên & Cận trên \vHiBCMD; \vHiKMR; \vHiTSD & bị bác bỏ \\
+MC và mc\_hit tốt nhất (báo cáo lần 2: 5 hệ thống, so với độ phủ dòng) & 11 hệ thống, so với độ phủ nhánh: \vDMC{} và +0,06, CI đều chứa 0 & không xác nhận được \\
+\hline
+\end{tabular}
+
+\medskip
+\textbf{Lỗi nhóm tự phát hiện và sửa}
+\begin{itemize}
+  \item Kiểm định trong từng hệ thống không thể đạt ý nghĩa thống kê: tính lại với $B=10.000$.
+  \item Z3: bài viết nói bỏ kill của cặp SAE nhưng mã vẫn tính. Sửa từ 125 còn 96 mutant bị kill; $\Delta\tau$ của BCMD trên Z3 từ +0,16 còn +0,04.
+  \item SQLite: 18.180 ô kill (5\% số ô chạy lại) không tái hiện được nên bị loại.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} sau các lần sửa, câu trả lời của RQ1 không đổi, nhưng BCMD không còn có lợi ở hệ thống nào.}
+\end{frame}

@@ -9,7 +9,7 @@ There are four levels. Each one needs only the levels above it:
 |:--|:--|:--|:--|
 | 1. Framework | metrics and meta-metrics behave as documented | this repository | about 1 min |
 | 2. Dataset | the packages you downloaded are complete, consistent and unmodified | the Zenodo packages (2.2 GB) | minutes per package |
-| 3. Paper results | Table IV, Figure 2 and the other evaluation tables | level 2 data, a multi-core machine | about 15 min (tcas) to hours (all) |
+| 3. Paper results | Tables V–X, Figure 5 and the cross-check tables of the report | level 2 data, a multi-core machine | about 15 min (tcas) to hours (all) |
 | 4. Dataset rebuild | a package rebuilt from the subject's source equals the published one | Docker | about 25 min (tcas) |
 
 ## Fastest route: Docker
@@ -136,7 +136,7 @@ python make_suites.py                             # suites: seeds 42, 1337, 2026
 for s in tcas totinfo replace schedule schedule2 print_tokens print_tokens2 grep sqlite duckdb z3; do
   python score_metrics.py --subject "$s"          # resumable; subjects can run in parallel
 done
-python meta_eval.py                               # Table IV, pooled tau, size control, binary outcome
+python meta_eval.py                               # Table VII, pooled tau, size control, binary outcome
 python summarize.py                               # $MTEVAL_OUT_DIR/SUMMARY.md
 cd ../..                                          # back to code/
 python tools/repro/compare_results.py "$MTEVAL_OUT_DIR"   # compare with the committed run (below)
@@ -149,6 +149,23 @@ The committed results of that run are in `experiments/full_v1/results/` and `res
 `provenance.txt` (commit and Python version) and a `pip_freeze.txt`. Suites are drawn with fixed seeds, so a rerun
 should match them up to floating-point rounding.
 
+### Tables of the paper from the committed results
+
+This takes a few seconds and needs neither the data packages nor the mutants. Table numbers are those of the IEEE version.
+
+```bash
+(
+  unset MTEVAL_OUT_DIR MTEVAL_SUBSET                         # read the committed results, not a rerun
+  cd experiments/full_v1
+  python paper_v3.py --paper ../../../paper/content            # Tables V, IX and X
+  python seeded_fault_check.py --paper ../../../paper/content  # Table VIII
+)
+git diff ../paper/content                                    # empty: the tables equal the committed ones
+```
+
+`paper/` is in the course repository; without it, leave out `--paper` and compare the CSV files in
+`results/meta_v3/`. Table V is `rq1_primary.csv`.
+
 ### Check a rerun against the paper
 
 `tools/repro/compare_results.py OUT_DIR` joins your `OUT_DIR/meta/tau_all.csv` with the committed one on (subject, seed,
@@ -156,13 +173,16 @@ k, m, ground truth, metric) and reports, per subject, rows that are missing, row
 rows whose tau or partial tau differs (tolerance 1e-9). `reproduce_all.sh` runs it at the end. On 13/12/2026 a tcas
 rerun matched all 6,480 committed rows exactly.
 
-### Cross-check analysis (Table V, Table VIII, Mantel–Haenszel odds ratio)
+### Cross-check analysis (Section 6.6 of the term-paper report)
 
-The second analysis of Section V (Dirichlet MR shares, Δτ against `C_line` pooled with Hartung–Knapp CIs, MDE, Mantel–Haenszel
+Up to mid-December 2026 its tables were Tables V and VIII of the paper. They are now only in the report. The paper still
+uses the Mantel–Haenszel odds ratio (Section VI-A) and the random MR shares (Table IX).
+
+This second analysis (Dirichlet MR shares, Δτ against `C_line` pooled with Hartung–Knapp CIs, MDE, Mantel–Haenszel
 odds ratio, meta-regression on system characteristics) is in `experiments/*tv2*.py`; its committed results are in
 `experiments/tv2_v5/results/` (see its [README](../experiments/tv2_v5/README.md) for every command and file).
 ```bash
-python experiments/tv2_v5/check_tables.py          # seconds: recomputes Table V, MDE, pooled OR and Table VIII from the committed per-system CSVs
+python experiments/tv2_v5/check_tables.py          # seconds: recomputes the pooled Δτ against C_line, MDE, pooled OR and meta-regression from the committed per-system CSVs
 python experiments/run_tv2_meta_eval.py --subjects tcas --out /tmp/tcas   # about 6 minutes: matches the tcas rows of results/meta.csv
 ```
 On 15/12/2026 the tcas rerun matched all 704 committed rows and all 140,800 per-suite scores exactly. The per-suite file

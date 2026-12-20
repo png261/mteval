@@ -79,6 +79,19 @@ def test_timedout_key_counts_as_crash_and_strict_kill_view_excludes_crash_cells(
     assert tel["mutant_reached"].tolist() == [True, False]
 
 
+def test_z3_sae_kills_are_left_out_of_the_ground_truth(tmp_path):
+    """Z3 only: SAE pairs score the measures, but their kills count neither in MS* nor in the minimal set."""
+    mutants = [{"id": 0, "kills": [0], "reached": 1}, {"id": 1, "kills": [1], "reached": 1}]
+    pairs = [{"id": 0, "mr": "fusion_sat"}, {"id": 1, "mr": "sae"}, {"id": 2, "mr": "sae"}]
+    for name, expected in (("z3", 1.0), ("other", 0.5)):
+        (tmp_path / name).mkdir()
+        tel = _subject_with(tmp_path / name, mutants, pairs).telemetry
+        for gt in ("MS_mt_rel_strict", "MS_mt_min"):
+            assert get_metric(gt).compute(np.array([0]), tel) == expected, (name, gt)
+        assert get_metric("MS_mt_rel_strict").compute(np.array([1]), tel) == (0.0 if name == "z3" else 0.5)
+        assert tel["kill_matrix_strict"][1].tolist() == [False, True, False]   # the raw view keeps them
+
+
 def test_cell_status_gives_the_same_matrices_as_the_lists(tmp_path):
     """Crash and strict kill matrices built from cell_status equal those built from the lists."""
     lists = [{"id": 0, "kills": [0, 1], "crashes": [1], "timedout": [2], "reached": 1},

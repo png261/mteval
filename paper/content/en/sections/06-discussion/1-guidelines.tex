@@ -2,18 +2,25 @@
 \subsection{Practical Recommendations}
 Each recommendation states how strong its evidence is.
 \begin{itemize}
-  \item \textit{Evaluating a criterion (strong for size, weak for the rest).} Not fixing size adds +0.38 [+0.32; +0.44] to the correlation of branch coverage. Pooling and random MR shares change the $\tau_b$ of the measures by less than 0.1 or with a CI containing 0 (RQ2).
+  \item \textit{Evaluating a criterion (strong for size, weak for the rest).} Not fixing size adds +0.38 [+0.32; +0.44] to the correlation of branch coverage. Pooling and random MR shares each raise the $\tau_b$ of BCMD by more than 0.1; for the other measures, the change is below 0.1 or has a CI containing 0 (RQ2).
   Based on RQ2, we propose five steps:
   \begin{enumerate}
     \item fix the test suite size $k$ and report results for several values of $k$;
     \item compute the correlation within each MR combination, without pooling the combinations;
-    \item keep the share of pairs of each MR fixed across test suites: RQ2 suggests that random shares raise the $\tau_b$ of MC and BCMD slightly, below the 0.1 threshold, but fixed shares were not compared directly;
+    \item keep the share of pairs of each MR fixed across test suites: RQ2 suggests that random shares raise the $\tau_b$ of BCMD by \vAllocBCMD, but fixed shares were not compared directly;
     \item compare against branch coverage, not only line coverage;
     \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
   \end{enumerate}
-  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive (RQ1).  \item \textit{Checking a measure on one's own system (fairly certain).} The advantage of MC and BCMD varies widely across systems, and the share of identical pairs does not predict it (RQ3). Check a measure against branch coverage on the target system before relying on it.
+  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive (RQ1).  \item \textit{Checking a measure on one's own system (fairly certain).} The advantage of MC varies widely across systems, and we found no evidence that the share of identical pairs predicts it (RQ3). Check a measure against branch coverage on the target system before relying on it.
   \item \textit{Building benchmarks (descriptive).} Report two numbers separately: the share of kills that occur only with a crash, and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}
+
+% When to use MC: 4th review, Scenario 4. Numbers: rq1_primary.csv, rq1_robustness.csv, rq3_identical.csv.
+\textit{When to use MC.}
+The evidence so far is not enough to use MC in place of branch coverage. Its mean advantage is inconclusive, and drops to $-0.01$ when the ground truth contains only minimal mutants (RQ1). We suggest using MC as an additional measure in two cases.
+The first is when kill results for a sample of mutants are available on the system under test, and MC ranks test suites better than branch coverage on that sample. This step is needed because MC is better on three systems but worse on tot\_info, and we found no characteristic that predicts this (RQ3).
+The second is when one needs to find the pairs whose two sides execute exactly the same lines. These pairs add nothing to MC$_{line}$. They make up 93\% of the pairs on tcas and 96\% on tot\_info, so MC relies on few pairs there.
+If the line coverage of each side has already been collected, computing MC adds little cost (Section~\ref{sec:metrics}).
 
 \textit{Why the advantage varies.}
 For a mutant, a pair is in the \emph{differential region} if it executes the mutant's line on exactly one side, and in the \emph{common region} otherwise.

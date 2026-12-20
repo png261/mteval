@@ -9,28 +9,32 @@ It differs from the main analysis in three choices: Cross-MR suites split the $k
 Each cell (system, MR scenario, $k\in\{25,100\}$, seed) has \tvNsuitesCell{} suites, \tvNcells{} cells in total.
 Within-MR suites draw all pairs from one MR; the measures are also scored within each MR separately (``within MR'').
 The committed results and a script that recomputes every pooled number from them are in \path{code/experiments/tv2_v5/}; a rerun of tcas from the committed code reproduces all of its 704 result rows exactly.
+For Z3, the kills of SAE pairs are left out of the ground truth, as in the main analysis. SAE pairs alone therefore have no ground truth, and the \emph{Within-MR} scenario of SAE is not scored.
 
 \subsubsection{Comparison with line coverage}
-On \tvNsubj{} systems, \textbf{no measure is better than \covline{} after Holm}: \tvNholm{} of \tvNcmp{} comparisons (17 measures $\times$ 3 designs $\times$ 2 values of $k$) has a Holm-adjusted $p<0.05$, the smallest being \tvPholmMin{}, and no CI lies inside the equivalence margin of $\pm0.05$ either (Table~\ref{tab:tv2-delta}).
+On \tvNsubj{} systems, \textbf{no published measure is better than \covline{} after Holm}.
+Of \tvNcmp{} comparisons (17 measures $\times$ 3 designs $\times$ 2 values of $k$), \tvNholm{} has a Holm-adjusted $p<0.05$.
+It belongs to a variant defined by our group, \texttt{C\_diff\_entropy}, for Cross-MR suites of $k=100$ (+0.17 [0.08; 0.27], $p_{\text{Holm}}=0.046$). This variant has no original paper, the result is just below the limit, and it does not hold at $k=25$ (+0.11, CI contains 0, $p_{\text{Holm}}=1.00$), so we do not claim an advantage for it.
+No CI lies inside the equivalence margin of $\pm0.05$ (Table~\ref{tab:tv2-delta}).
 The MC measures have the best direction.
 For Cross-MR suites of $k=100$, \texttt{MC\_line} exceeds \covline{} by \tvMClineXHdD{} (95\% CI [\tvMClineXHdLo; \tvMClineXHdHi]) and is ahead on \tvMClineXHdNp{} of \tvMClineXHdNs{} systems, but $p_{\text{Holm}}=\tvMClineXHdP$; at $k=25$ the difference is \tvMClineXTfD{} with a CI that contains 0.
 Within each MR the advantage of the MC group almost disappears ($\Delta\tau$ from \tvMCwmrMin{} to \tvMCwmrMax{}), so what MC adds over \covline{} is mainly the ability to tell MRs apart, not to rank suites of the same MR.
 Table~\ref{tab:tv2-delta-systems} shows how much the systems differ ($I^2\ge\tvIsqMin$): the CI of \texttt{MC\_line} lies above 0 on \tvMClineXHdNci{} systems (most on replace, grep and tcas) and below 0 on \tvMClineXHdNneg{}, tot\_info, where the two sides of a pair execute identical lines in \tvMHidentTot{} of the pairs.
-The tables of the paper keep only the measures of published work; the eight variants defined by our group (Section~\ref{sec:framework-compared-measures}) stay in the Holm family of \tvNholmFamily{} measures, and none of them passes Holm either.
+The tables of the paper keep only the measures of published work; the eight variants defined by our group (Section~\ref{sec:framework-compared-measures}) stay in the Holm family of \tvNholmFamily{} measures.
 
 \input{tables/table5-tv2-delta}
 \input{tables/table9-tv2-delta-systems}
 
-\paragraph{Power.}
+\paragraph{Power}
 With eleven systems and this much heterogeneity, the smallest pooled $\Delta\tau$ that the test detects with 80\% power is \tvMClineXHdMdeu{} for \texttt{MC\_line} without correction and \tvMClineXHdMde{} at the first Holm step (\tvMdeXHdMin{}--\tvMdeXHdMax{} for the measures of Table~\ref{tab:tv2-delta}, column MDE).
 The estimate \tvMClineXHdD{} lies between the two, and the power at the estimate after Holm is only \tvMClineXHdPow{}.
 The negative result after Holm therefore reflects a lack of power, not evidence that MC is equivalent to \covline{}.
 The suites of one system are drawn from the same pairs, so the bootstrap standard error inside a system is optimistic; doubling or tripling it changes the pooled CI only to [\tvSeInfTwoLo; \tvSeInfTwoHi] and [\tvSeInfThreeLo; \tvSeInfThreeHi], because the width of the CI is set by the differences between systems.
 
-\paragraph{Why the two analyses give different sizes.}
+\paragraph{Why the two analyses give different sizes}
 The main analysis (Section~\ref{sec:eval-rq1}) finds an advantage of \tvDecE{} for \texttt{MC\_line} at $k=100$, the cross-check \tvDecA{}.
 Moving the choices of the cross-check one at a time towards the main analysis: leaving out tcas, where \covline{} is constant and its $\tau_b$ is set to \tvTcasCline{}, gives \tvDecB{}; drawing the pairs evenly from all MRs instead of with Dirichlet shares gives \tvDecC{}; using the estimator of the main analysis (difference of two pooled $\tau_b$) still gives \tvDecDd{}.
-The Dirichlet shares are the largest source: because the MR mix changes from suite to suite, $\tau_b$ partly measures differences between MRs, which helps MC (\tvDecGapMC{} on the ten common systems) far more than \covline{} (\tvDecGapCl{}).
+The Dirichlet shares are the largest source: because the MR mix changes from suite to suite, $\tau_b$ partly measures differences between MRs, which raises $\tau_b$ for MC (\tvDecGapMC{} on the ten common systems) but not for \covline{} (\tvDecGapCl{}).
 The remaining 0.03 may come from the timeout cells that the main analysis also removes and from its $\lfloor k/m\rfloor$ split; it was not separated further.
 
 \subsubsection{Test suite design and system characteristics}
@@ -46,10 +50,9 @@ The Mull operator set cannot be tested separately, because the three large syste
 \subsubsection{Mechanism of the differential measures}
 The Mantel--Haenszel odds ratio (Table~\ref{tab:tv2-mh}) compares, for the same mutant, pairs in which its line is in the differential region with pairs in which it is in the common region.
 On \tvMHgt{} of the \tvMHn{} systems where it is defined, a pair kills the mutant more often when its line is in the differential region (bootstrap CI above 1), on \tvMHlt{} systems less often (print\_tokens, print\_tokens2 and Z3; OR from \tvMHorMin{} to \tvMHorMax{}), and on tot\_info the ratio is undefined because almost no pair has two different sides.
-The pooled OR is \tvMHor{} (95\% CI [\tvMHlo; \tvMHhi], $I^2=\tvMHIsq$); the CI contains 1, so the hypothesis that the differential region kills more is rejected at the pooled level, because the systems point in opposite directions rather than because the effect is close to 1.
+The pooled OR is \tvMHor{} (95\% CI [\tvMHlo; \tvMHhi], $I^2=\tvMHIsq$); the CI contains 1, so the hypothesis that the differential region kills more is not supported at the pooled level. The systems point in opposite directions, which does not mean that the effect is close to 1.
 
 \input{tables/table6-tv2-mh}
 
-\paragraph{Summary.}
-The cross-check confirms the answers to RQ1--RQ3 of the main analysis: no measure beats \covline{} after Holm, pooling MRs inflates the correlation, and no tested characteristic explains the differences between systems.
+\textbf{Summary.} The cross-check confirms the answers to RQ1--RQ3 of the main analysis: no published measure beats \covline{} after Holm, pooling MRs inflates the correlation, and no tested characteristic explains the differences between systems.
 It adds two points: the comparison is underpowered (an advantage below about \tvMClineXHdMde{} cannot pass Holm with eleven systems), and the size of the MC advantage depends on how MRs are mixed in a suite.

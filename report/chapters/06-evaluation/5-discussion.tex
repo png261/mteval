@@ -1,20 +1,70 @@
 % Section 6.5 of chapter 6.
 \subsection{Discussion}
 \label{sec:eval-discussion}
-\owner{\TODO{name}}
+\label{sec:discussion}
 
 \subsubsection{Guidelines for practitioners}
-\begin{tomtat}
+
+\textbf{Choosing a measure.}
+Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive.
+
+\textbf{When to use MC.}
+The evidence is not enough to use MC in place of branch coverage. It can be an additional measure in two cases.
 \begin{itemize}
-  \item From \path{06-discussion/1-guidelines}.
+  \item Kill results for a sample of mutants are available on the target system, and MC ranks suites better than branch coverage on that sample. The check is needed because the advantage differs widely between systems and we found no way to predict it.
+  \item The tester wants to find pairs whose two sides execute the same lines. These pairs add nothing to MC. They make up 93\% of the pairs on tcas and 96\% on tot\_info.
 \end{itemize}
-\end{tomtat}
-\TODO{write}
+If the line coverage of each side is already available, computing MC costs little (Section~\ref{sec:complexity}).
+
+\textbf{Evaluating a new measure.}
+From RQ2 we derive five steps:
+\begin{enumerate}
+  \item fix the suite size and report several sizes;
+  \item compute the correlation within each MR combination, without pooling them;
+  \item keep the share of pairs per MR the same in all suites;
+  \item compare with branch coverage, not only with line coverage;
+  \item use the system as the unit of analysis and report the upper bound of the CI, not only ``not significant''.
+\end{enumerate}
+The evidence is strong for the first step and weaker for the others. Pooling and random shares change BCMD by more than 0.1 with a CI above 0, but for the other measures the change is small or the CI contains 0.
+
+\textbf{Building a benchmark.}
+Report the share of kills that occur only with a crash and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:benchmark-mutants-kill-matrix}).
+
+\subsubsection{Why the advantage of MC varies}
+MC assumes that a fault shows up where the two executions differ.
+We tested this assumption for each mutant: does a pair kill it more often when exactly one side executes its line than when it does not?
+The Mantel--Haenszel odds ratio answers this per system. A value above 1 supports the assumption.
+
+It is above 1 on \tvMHgt{} systems and below 1 on \tvMHlt{}. Pooled over 10 systems it is \tvMHor{} [\tvMHlo; \tvMHhi], which contains 1.
+The three systems where MC helps are all above 1, but so are SQLite, schedule and schedule2, where it does not help.
+The assumption therefore explains only part of the variation.
+Section~\ref{sec:eval-cross-check} gives the values per system.
 
 \subsubsection{Threats to validity}
-\begin{tomtat}
-\begin{itemize}
-  \item Internal, external, construct.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:threats}
+
+\textbf{Conclusion validity.}
+Eleven systems give low power. With the spread we observed, about \vNeedMC{} systems would be needed for the CI of the mean MC advantage to exclude 0 with 80\% power.
+The measures are not all defined on the same systems: k-MR covers 8, TSDm 6 and TD 1.
+Seven systems are SIR programs whose MRs come from one paper~\cite{xie2013slice}, so they may not be independent.
+No verdict changes when only shared systems are used, but that leaves even fewer systems.
+The main analysis was fixed after preliminary results, and the tests within systems, the check with seeded faults and the two extra characteristics of RQ3 came later still.
+
+\textbf{Internal validity.}
+We implemented the measures ourselves and checked each against its paper, or against the authors' code where available.
+Two differ from the original: only two of the six components of TD are available, and BCMD and TD were defined for single MRs, so our verdicts concern their average over the pairs of a suite.
+The large systems use another mutation operator set than the small ones, and this difference coincides with the size of the system.
+
+\textbf{Construct validity.}
+Mutants stand in for real faults. They are related to real faults~\cite{just2014mutants,papadakis2018mutation}, but the relation varies by operator~\cite{gay2023operators} and equivalent mutants can bias the score~\cite{kushigian2024equivalent}.
+To check this, we compared the optimized LLVM code of each mutant with the original, a method known as Trivial Compiler Equivalence~\cite{papadakis2015tce}.
+Of the 44,403 mutants, 230 are equivalent, 93 of these are reached by a test pair, and none is killed.
+The mutation score counts only mutants killed by at least one pair, so removing the 230 mutants leaves it unchanged.
+The method finds only part of the equivalent mutants.
+The check with seeded faults (Section~\ref{sec:eval-seeded}) is too small to settle the question.
+For Z3 and the NoREC pairs, our ground truth does not fully agree with Ba et al.\ (Section~\ref{sec:benchmark-quality-gate-release}).
+
+\textbf{External validity.}
+All programs are written in C or C++. The medium tier holds one system and the large tier three, and there is no compiler.
+CVC4, a solver used by Ba et al., was left out because its 21,181 mutants would need about 2,800 hours on one process.
+The MRs of the DBMSs all come from SQLancer, so the results may not hold for other relations.

@@ -1,9 +1,21 @@
 % One slide. Owner: TODO
 \begin{frame}{3.4. Cải tiến so với nghiên cứu trước}
-\begin{itemize}
-  \item Dữ liệu mức từng cặp, từng bên
-  \item Tái thẩm định độc lập Metamorphic Coverage
-\end{itemize}
+\fF\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\hline
+ & \textbf{Nghiên cứu trước} & \textbf{MTEval} \\
+\hline
+Dữ liệu & Kết quả tổng theo MR hoặc bộ test & Từng cặp test, độ phủ từng bên, từng mutant \\
+Cỡ bộ test & Phần lớn không cố định & Cố định $k$, thử 25, 50, 100 \\
+Mốc so sánh & Phần lớn là độ phủ dòng & Độ phủ nhánh, mốc mạnh hơn trên dữ liệu này \\
+Đáp án & Mỗi bài một kiểu & Một đáp án chung, bỏ kill do crash \\
+Kết luận & ``Có tương quan'' & Cận trên của lợi thế, có Holm \\
+Kiểm chứng công cụ & Ít nêu & Đối chứng bằng điểm ngẫu nhiên: $\tau_b=-0{,}02$ \\
+\hline
+\end{tabular}
+
+\medskip\raggedright
+Hàm tính MC cho kết quả trùng với mã của tác giả gốc. Mỗi cách đo trong framework đều ghi nguồn và mức độ bám sát bài gốc.
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Ý chính:} các lựa chọn này làm cách đo mới khó thắng hơn, nên kết quả thắng nếu có sẽ đáng tin hơn.}
 \end{frame}

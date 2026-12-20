@@ -108,6 +108,24 @@ def rq1(t4: pd.DataFrame, base: str, k: int) -> pd.DataFrame:
     return df
 
 
+def leave_one_out(t4: pd.DataFrame) -> pd.DataFrame:
+    """RQ1 recomputed (mean, CI, Holm, verdict) with each system left out in turn."""
+    cols = ["left_out", "metric", "n", "mean", "lo", "hi", "p", "p_holm", "verdict"]
+    r = pd.concat([rq1(t4[t4["subject"] != s], BASE, 100).assign(left_out=s) for s in NAMES])
+    used = {(s, m) for m in PRIMARY for s in deltas(t4, m, BASE, 100).index}
+    return r[[k in used for k in zip(r["left_out"], r["metric"])]][cols]
+
+
+def common_systems(t4: pd.DataFrame) -> pd.DataFrame:
+    """RQ1 recomputed on the systems shared by MC, BCMD and k-MR, and on those also shared by TSDm, so the means compare like with like."""
+    out = []
+    for ms in (["MC_line", "BCMD", "A_kMR3_branch"], ["MC_line", "BCMD", "A_kMR3_branch", "TSDm"]):
+        shared = set.intersection(*(set(deltas(t4, m, BASE, 100).index) for m in ms))
+        r = rq1(t4[t4["subject"].isin(shared) & t4["metric"].isin([*ms, BASE])], BASE, 100)
+        out.append(r[r["metric"].isin(ms)].assign(systems=" ".join(sorted(shared))))
+    return pd.concat(out)[["n", "metric", "mean", "lo", "hi", "p", "p_holm", "verdict", "systems"]]
+
+
 def robustness(t4: pd.DataFrame) -> pd.DataFrame:
     ta = pd.read_csv(META / "tau_all.csv")
     ms = ta.groupby("subject")["m"].max()
@@ -148,8 +166,8 @@ def _mean_ci(d: pd.Series) -> dict:
 def rq2(t4: pd.DataFrame) -> pd.DataFrame:
     """Change of tau_b(X, MS) caused by each protocol choice, per system, then mean + t CI over systems.
 
-    pooling: m = 1, tau over all suites of the level (MR combinations pooled; results/meta/fig2_tau_vs_m.csv, seed mean)
-             minus the median over combinations of the within-combination tau (results_combo/meta/fig2_combo_combo.csv).
+    pooling: m = 1, tau over all combination suites (MRs pooled) minus the median over MRs of the within-MR tau,
+             both on the same suites (results_combo/meta/pooling_m1.csv, from pooling_m1.py).
     allocation: all-MR suites, k = 100, Dirichlet MR shares minus uniform draws (tv2_v5/results/meta.csv, seed mean;
              the tv2 run scored no C_branch, k-MR or TSDm).
     n_mrs:   within-combination median tau at m = M_s minus at m = 1.
@@ -159,7 +177,8 @@ def rq2(t4: pd.DataFrame) -> pd.DataFrame:
     cc = pd.read_csv(COMBO / "fig2_combo_combo.csv")
     cc = cc[cc["part"] == "pooled"]
     within = cc.groupby(["subject", "m", "metric"])["tau"].median()
-    pooled = pd.read_csv(META / "fig2_tau_vs_m.csv").set_index(["subject", "m", "metric"])["mean"]
+    pl = pd.read_csv(COMBO / "pooling_m1.csv").pivot_table(index=["subject", "metric"], columns="part", values="tau")
+    pooling = pl["pooled"] - pl["within (median)"]
     ms = cc.groupby("subject")["Ms"].first()
     tv = pd.read_csv(TV2.parent / "meta.csv")
     tv = tv[(tv["k"] == 100) & tv["scenario"].isin(["X:dirichlet", "X:all"])]
@@ -167,7 +186,7 @@ def rq2(t4: pd.DataFrame) -> pd.DataFrame:
     t4i = t4.set_index(["subject", "k", "metric"])["tau"]
     for m in RQ2_MEASURES:
         f = {}
-        f["pooling"] = pd.Series({s: pooled.get((s, 1, m), np.nan) - within.get((s, 1, m), np.nan) for s in ms.index})
+        f["pooling"] = pd.Series({s: pooling.get((s, m), np.nan) for s in ms.index})
         f["allocation"] = pd.Series({s: tvm.get(("X:dirichlet", s, m), np.nan) - tvm.get(("X:all", s, m), np.nan)
                                      for s in ms.index})
         f["n_mrs"] = pd.Series({s: within.get((s, int(ms[s]), m), np.nan) - within.get((s, 1, m), np.nan) for s in ms.index})
@@ -197,6 +216,27 @@ def rq3(t4: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                      "slope10_hi": (lr.slope + q * lr.stderr) * 0.1, "p": lr.pvalue, "r": lr.rvalue})
     wide = wide.loc[[s for s in wide.index if s in set(ORDER)]]
     return wide.reset_index(names="subject"), pd.DataFrame(rows)
+
+
+MODERATORS = [("share_identical_sides", "identical"), ("share_reached", "reached"), ("share_crash_only_kills", "crash")]
+
+
+def rq3_moderators(wide: pd.DataFrame) -> pd.DataFrame:
+    """OLS slope of the per-system delta tau on each characteristic alone, per 10 percentage points (post hoc, no Holm)."""
+    x = pd.read_csv(TV2 / "FU_moderator_data.csv").set_index("subject")
+    d = wide.set_index("subject")
+    rows = []
+    for metric, _, _ in R3_METRICS:
+        y = d[metric].dropna()
+        for col, name in MODERATORS:
+            v = x[col].reindex(y.index)
+            r = {"metric": metric, "characteristic": name, "n": len(y), "n_nonzero": int((v > 0).sum())}
+            if v.nunique() > 1:
+                lr = stats.linregress(v, y)
+                q = stats.t.ppf(0.975, len(y) - 2) * lr.stderr
+                r.update(slope10=lr.slope * 0.1, slope10_lo=(lr.slope - q) * 0.1, slope10_hi=(lr.slope + q) * 0.1, p=lr.pvalue)
+            rows.append(r)
+    return pd.DataFrame(rows)
 
 
 def systems_needed(r: dict) -> float:
@@ -278,11 +318,13 @@ NAMES = {"sqlite": "SQLite", "duckdb": "DuckDB", "z3": "Z3", "grep": "grep", "re
 
 def table_rq3(wide: pd.DataFrame, r3: pd.DataFrame, lang: str) -> str:
     vi = lang == "vi"
+    ps = pd.read_csv(OUT / "per_system_test.csv")  # per_system_test.py
+    sig = set(map(tuple, ps.loc[ps["p_holm"] < 0.05, ["subject", "metric"]].to_numpy()))
     d = wide.set_index("subject")
     cols = [m for m, _, _ in R3_METRICS]
     rows = []
     for s in sorted(d.index, key=lambda x: d.loc[x, "identical"]):
-        cells = [NAMES[s], f"{100 * d.loc[s, 'identical']:.0f}\\%"] + [fmt(d.loc[s, c]) for c in cols]
+        cells = [NAMES[s], f"{100 * d.loc[s, 'identical']:.0f}\\%"] + [fmt(d.loc[s, c]) + ("$^{\\dagger}$" if (s, c) in sig else "") for c in cols]
         rows.append("    " + " & ".join(cells) + " \\\\")
     rr = r3.set_index("metric")
     lab_sd, lab_hw, lab_sl = (("Độ lệch chuẩn", "Giúp / kém", "Hệ số góc") if vi else ("SD", "Helps / worse", "Slope"))
@@ -296,15 +338,42 @@ def table_rq3(wide: pd.DataFrame, r3: pd.DataFrame, lang: str) -> str:
         head = "Hệ thống & Giống hệt & MC & BCMD & k-MR & TSDm"
         cap = ("$\\Delta\\tau$ của từng cách đo so với \\covbranch{} trên từng hệ thống, xếp theo tỷ lệ cặp mà hai bên chạy qua đúng cùng các dòng (Giống hệt). "
                "Giúp / kém: số hệ thống có $\\Delta\\tau \\ge +0{,}10$ / $\\le -0{,}10$ trước khi làm tròn. "
-               "Hệ số góc: hồi quy bình phương tối thiểu của $\\Delta\\tau$ theo tỷ lệ Giống hệt, cho mỗi 10 điểm phần trăm (CI trong Mục~\\ref{sec:rq3}). --: không xác định.")
+               "Hệ số góc: hồi quy bình phương tối thiểu của $\\Delta\\tau$ theo tỷ lệ Giống hệt, cho mỗi 10 điểm phần trăm (CI trong Mục~\\ref{sec:rq3}). --: không xác định. "
+               "$^{\\dagger}$: có ý nghĩa sau Holm trong hệ thống đó.")
     else:
         head = "System & Identical & MC & BCMD & k-MR & TSDm"
         cap = ("$\\Delta\\tau$ of each measure against \\covbranch{} per system, ordered by the share of pairs whose two sides execute exactly the same lines (Identical). "
                "SD: standard deviation. Helps / worse: systems with $\\Delta\\tau \\ge +0.10$ / $\\le -0.10$ before rounding. "
-               "Slope: least-squares regression of $\\Delta\\tau$ on the Identical share, per 10 percentage points (CIs in Section~\\ref{sec:rq3}). --: undefined.")
+               "Slope: least-squares regression of $\\Delta\\tau$ on the Identical share, per 10 percentage points (CIs in Section~\\ref{sec:rq3}). --: undefined. "
+               "$^{\\dagger}$: significant after Holm within that system.")
     return ("% Generated by code/experiments/full_v1/paper_v3.py; do not edit by hand.\n\\begin{table}[t]\n  \\centering\n"
             f"  \\caption{{{cap}}}\n  \\label{{tab:rq3-identical}}\n  \\footnotesize\n  \\setlength{{\\tabcolsep}}{{4pt}}\n  \\begin{{tabular}}{{lrrrrr}}\n    \\toprule\n    {head} \\\\\n"
             "    \\midrule\n" + body + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
+
+
+def table_rq3_moderators(m: pd.DataFrame, lang: str) -> str:
+    vi = lang == "vi"
+    mm = m.set_index(["metric", "characteristic"])
+    rows = []
+    for metric, _, lab in R3_METRICS:
+        cells = [f"{lab} ({mm.loc[(metric, 'reached'), 'n']})"]
+        for c in ("reached", "crash"):
+            r = mm.loc[(metric, c)]
+            cells.append(f"{fmt(r['slope10'], nd=3)} [{fmt(r['slope10_lo'], nd=3)}; {fmt(r['slope10_hi'], nd=3)}]" if np.isfinite(r["slope10"]) else "--")
+        rows.append("    " + " & ".join(cells) + " \\\\")
+    body = "\n".join(rows)
+    if vi:
+        body = body.replace(".", "{,}")
+        cap = ("Hệ số góc [CI 95\\%] của $\\Delta\\tau$ theo tỷ lệ mutant được chạy tới và tỷ lệ mutant chỉ bị kill qua crash hoặc timeout, cho mỗi 10 điểm phần trăm, mỗi lần hồi quy một đặc điểm. "
+               "Trong ngoặc: số hệ thống. --: đặc điểm bằng 0 ở mọi hệ thống.")
+        head = ["Cách đo", "Được chạy tới", "Chỉ qua crash, timeout"]
+    else:
+        cap = ("Slope [95\\% CI] of $\\Delta\\tau$ on the share of mutants reached and the share of mutants killed only through crashes or timeouts, per 10 percentage points, one characteristic at a time. "
+               "In parentheses: number of systems. --: the characteristic is 0 on every system.")
+        head = ["Measure", "Reached", "Only crash, timeout"]
+    return ("% Generated by code/experiments/full_v1/paper_v3.py; do not edit by hand.\n\\begin{table}[t]\n  \\centering\n"
+            f"  \\caption{{{cap}}}\n  \\label{{tab:rq3-moderators}}\n  \\footnotesize\n  \\setlength{{\\tabcolsep}}{{3pt}}\n  \\begin{{tabular}}{{lll}}\n    \\toprule\n    "
+            + " & ".join(head) + " \\\\\n    \\midrule\n" + body + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
 
 
 def table_rq2(f: pd.DataFrame, lang: str) -> str:
@@ -326,20 +395,21 @@ def table_rq2(f: pd.DataFrame, lang: str) -> str:
                 continue
             r = g.loc[(fac, m)]
             c = f"{fmt(r['mean'])} [{fmt(r['lo'])}; {fmt(r['hi'])}]"
-            cells.append(c.replace(".", "{,}") if vi else c)
+            c = c.replace(".", "{,}") if vi else c
+            cells.append(c)
         rows.append("    " + " & ".join(cells) + " \\\\")
     kmr = g.loc[("size_k", "A_kMR3_branch"), "mean"] if ("size_k", "A_kMR3_branch") in g.index else np.nan
     if vi:
         head = "Lựa chọn & " + " & ".join(head_cols)
         cap = ("Mức thay đổi của $\\tau_b$ do các lựa chọn còn lại của giao thức (không cố định kích thước: Mục~\\ref{sec:rq2}): trung bình qua các hệ thống [CI 95\\% theo $t$]. "
-               "Gộp tổ hợp MR: gộp so với tách, ở $m=1$; "
+               "Gộp tổ hợp MR: gộp so với tách, ở $m=1$, trên cùng các bộ test; "
                "tỷ lệ MR ngẫu nhiên: Dirichlet so với rút đều, từ mọi MR; số MR: $m=M_s$ so với $m=1$, trong từng tổ hợp (trung vị qua các tổ hợp); "
                f"kích thước: $k=100$ so với $k=25$ (k-MR với $q=3$, chỉ tính ở $m=M_s$: {fmt(kmr).replace('.', '{,}')}). "
                "--: không tính được (phân tích tỷ lệ MR ngẫu nhiên không chấm TSDm và \\covbranch).")
     else:
         head = "Choice & " + " & ".join(head_cols)
         cap = ("Change of $\\tau_b$ caused by the other protocol choices (not fixing size: Section~\\ref{sec:rq2}): mean over systems [95\\% $t$ CI]. "
-               "Pooling: pooled vs.\\ separated, at $m=1$; "
+               "Pooling: pooled vs.\\ separated, at $m=1$, on the same test suites; "
                "random MR shares: Dirichlet vs.\\ uniform, drawn from all MRs; number of MRs: $m=M_s$ vs.\\ $m=1$, within each combination (median over combinations); "
                f"size: $k=100$ vs.\\ $k=25$ (k-MR with $q=3$, evaluated only at $m=M_s$: {fmt(kmr)}). "
                "--: not available (the analysis of random MR shares did not score TSDm or \\covbranch).")
@@ -379,15 +449,20 @@ def main() -> None:
     main_.to_csv(OUT / "rq1_primary.csv", index=False)
     line.to_csv(OUT / "rq1_primary_cline.csv", index=False)
     rob.to_csv(OUT / "rq1_robustness.csv", index=False)
+    leave_one_out(t4).to_csv(OUT / "rq1_leave_one_out.csv", index=False, float_format="%.6g")
+    common_systems(t4).to_csv(OUT / "rq1_common_systems.csv", index=False, float_format="%.6g")
     r3df.to_csv(OUT / "rq3_identical.csv", index=False)
     r2 = rq2(t4)
     r2.to_csv(OUT / "rq2_factors.csv", index=False)
     r3.to_csv(OUT / "rq3_regression.csv", index=False)
+    mod = rq3_moderators(r3df)
+    mod.to_csv(OUT / "rq3_moderators.csv", index=False, float_format="%.6g")
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(main_.drop(columns=["per_system"]).round(3).to_string(index=False))
         print(line.drop(columns=["per_system"]).round(3).to_string(index=False))
         print(rob.round(3).to_string(index=False))
         print(r3.round(3).to_string(index=False))
+        print(mod.round(3).to_string(index=False))
         print("systems needed for MC:", systems_needed(main_.set_index("metric").loc["MC_line"].to_dict()))
     if a.paper:
         for lang in ("vi", "en"):
@@ -395,6 +470,7 @@ def main() -> None:
             (a.paper / lang / "tables" / "table5-rq1-primary.tex").write_text(table(main_, rob, lang), encoding="utf-8")
             (a.paper / lang / "tables" / "table-rq2-factors.tex").write_text(table_rq2(r2, lang), encoding="utf-8")
             (a.paper / lang / "tables" / "table6-rq3-identical.tex").write_text(table_rq3(r3df, r3, lang), encoding="utf-8")
+            (a.paper / lang / "tables" / "table-rq3-moderators.tex").write_text(table_rq3_moderators(mod, lang), encoding="utf-8")
 
 
 if __name__ == "__main__":

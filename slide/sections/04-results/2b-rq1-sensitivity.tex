@@ -1,0 +1,44 @@
+% One slide. Sources: code/experiments/full_v1/results/meta_v3/{per_system_test,rq1_leave_one_out,rq1_common_systems,rq1_robustness}.csv
+\begin{frame}{4.3. RQ1: Độ nhạy theo từng hệ thống}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}\fF
+\textbf{Kiểm định trong từng hệ thống}\\[3pt]
+\fB
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\hline
+ & \textbf{Hơn độ phủ nhánh} & \textbf{Kém hơn} \\
+\hline
+MC & replace, grep, DuckDB & tot\_info \\
+BCMD & không có & tot\_info, print\_tokens, grep \\
+k-MR & không có & print\_tokens2 \\
+TSDm & không có & print\_tokens \\
+\hline
+\end{tabular}
+
+\fF\medskip
+9/36 phép so sánh có ý nghĩa sau Holm. Riêng bốn kết quả của MC vẫn có ý nghĩa khi gộp cả 36 phép so sánh để chỉnh.
+\end{column}
+\begin{column}{0.51\textwidth}\fF
+\textbf{Thay đổi dữ liệu, kết luận có đổi không?}\\[3pt]
+\fB
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{MC, $\Delta\tau$ trung bình} & \textbf{[CI 95\%]} \\
+\hline
+Cả 11 hệ thống & \vDMC{} [\vLoMC; \vHiMC] \\
+Bỏ replace & +0,01 [$-$0,09; +0,11] \\
+Bỏ tot\_info & +0,08 [$-$0,04; +0,19] \\
+8 hệ thống có đủ ba cách đo & +0,04 [$-$0,14; +0,22] \\
+Chỉ dùng mutant tối thiểu & $-$0,01 [$-$0,09; +0,07] \\
+\hline
+\end{tabular}
+
+\fF\medskip
+Bỏ bất kỳ hệ thống nào, cả bốn kết luận đều giữ nguyên. Với mutant tối thiểu, MC chuyển thành ``không tốt hơn'' và TSDm thành ``kém hơn''.
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} MC có lợi thế thật ở vài hệ thống, nhưng mức trung bình phụ thuộc nhiều vào replace và tot\_info.}
+\end{frame}

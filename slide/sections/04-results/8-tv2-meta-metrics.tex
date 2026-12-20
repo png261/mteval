@@ -1,11 +1,11 @@
 % One slide. Owner: Nguyễn Đình Quang Anh (TV2). Numbers: \tv... macros (tv2-numbers.tex), Table VII of the paper.
-\begin{frame}{4.8. Kiểm tra các meta-metric bằng cách đo đối chứng}
+\begin{frame}{Dự phòng 6. Kiểm tra các meta-metric bằng cách đo đối chứng}
 \fB
 \begin{itemize}
   \item Ba đối chứng trên \tvNcells{} ô: oracle (= đáp án), nhiễu, oracle đảo ngược. Meta-metric tốt phải xác định được, xếp oracle $>$ nhiễu $>$ đảo ngược, và ổn định giữa hai seed.
   \item \textbf{Đạt:} $\tau_b$, concordance\_ratio, AUC, A12 (oracle $>$ nhiễu ở mọi ô); giữ $\tau_b$ làm chính, AUC làm phụ; concordance\_ratio và A12 trùng thông tin.
   \item \textbf{Nhiễu} ở 200 bộ test mỗi ô: top10\_precision, selection\_regret, false\_alarm\_rate.
-  \item \textbf{Suy biến do đầu vào, không phải lỗi code:} fault\_revelation\_lift $=0$ vì \tvZeroMS{}/\tvNsuites{} bộ test có $\mathrm{MS}=0$ (dùng bản theo từng mutant); saturation\_rate, false\_security\_rate chỉ xác định ở \tvSatCells{} và \tvFsCells{} ô vì ngưỡng cố định 0,99/0,8 trong khi MS lớn nhất chỉ \tvMaxMS.
+  \item \textbf{Suy biến do đầu vào, không phải lỗi code:} fault\_revelation\_lift $\approx0$ vì chỉ \tvZeroMS{}/\tvNsuites{} bộ test có $\mathrm{MS}=0$ (dùng bản theo từng mutant); saturation\_rate, false\_security\_rate chỉ xác định ở \tvSatCells{} và \tvFsCells{} ô vì ngưỡng cố định 0,99/0,8 trong khi MS lớn nhất chỉ \tvMaxMS.
   \item coeff\_of\_variation không dùng đáp án: đo độ nhạy, không đo độ hợp lệ.
 \end{itemize}
 \vfill

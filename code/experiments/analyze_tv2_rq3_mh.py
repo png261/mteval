@@ -35,6 +35,7 @@ ALL = ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "p
 def strata_for(sid):
     """One 2x2 table per (mutant, MR): rows = differential / common region, columns = killed / not killed."""
     from mteval.core.subject import Subject
+    from mteval.metrics.fault._mutation import drop_excluded_pairs
     subj = Subject(sid)
     tel = subj.telemetry
     clean = json.loads((subj.path / "clean.json").read_text())
@@ -42,7 +43,7 @@ def strata_for(sid):
     valid_pair = np.array([str(clean.get(str(i), {}).get("status", "pass")) == "pass" for i in range(n_pool)])
     pairs = np.flatnonzero(valid_pair)
     mr = np.asarray(tel["mr_ids"]).astype(str)[pairs]
-    kill = np.asarray(tel["kill_matrix_strict"])[:, pairs]
+    kill = drop_excluded_pairs(np.asarray(tel["kill_matrix_strict"]), tel)[:, pairs]
     gt = np.asarray(tel["mutant_valid"], bool) & np.asarray(tel["mutant_reached"], bool)
     mline = np.asarray(tel["mutant_line"])
     use = gt & (mline >= 0)

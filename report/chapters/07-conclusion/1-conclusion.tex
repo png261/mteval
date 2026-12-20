@@ -1,10 +1,17 @@
 % Section 7.1 of chapter 7.
 \subsection{Conclusion}
 \label{sec:conclusion-conclusion}
-\owner{\TODO{name}}
-\begin{tomtat}
+
+This study asked which published measure best predicts the fault detection of a metamorphic test suite when all measures are compared under the same conditions.
+We built a dataset of 11 C/C++ systems with 49,604 valid test pairs and 44,403 mutants, and compared five measures with branch coverage on it.
+
 \begin{itemize}
-  \item Short answer to each RQ; contributions achieved.
+  \item \textbf{RQ1.} None of the five measures is reliably better than branch coverage. The CIs of BCMD and k-MR exclude a gain of 0.10 or more. The mean of MC is \vDMC{} [\vLoMC; \vHiMC], which leaves the question open. With the seeded faults of SIR we again found no measure better than branch coverage, but the faults are too few for a firm answer.
+  \item \textbf{RQ2.} Suite size matters most. Without fixing it, the correlation of branch coverage rises from 0.13 to 0.51.
+  \item \textbf{RQ3.} The advantage of MC depends on the system. We found no evidence that any of the three characteristics we tested predicts it.
 \end{itemize}
-\end{tomtat}
-\TODO{write}
+
+For a tester, this means that branch coverage remains the default and that any other measure has to be checked on the target system first.
+For a researcher, it means that a high correlation says little unless suite size was fixed and the comparison used a strong baseline.
+
+The objectives of Section~\ref{sec:intro-objectives-research-questions} were met: the dataset and the framework are public, the measures were compared under one protocol, the effect of the protocol was measured, and the paper is written. It has not been submitted yet.

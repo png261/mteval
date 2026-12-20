@@ -27,6 +27,7 @@ import pandas as pd
 import common as C
 from mteval.core.subject import Subject
 from mteval.metrics import METRIC_REGISTRY
+from mteval.metrics.fault._mutation import drop_excluded_pairs
 from mteval.meta_metrics import suite_fault_matrix
 
 EXCLUDED_CATEGORIES = {"mutation", "fault_detection"}
@@ -46,13 +47,14 @@ def adequacy_metric_names():
 
 
 def masked_telemetry(subject: Subject, valid: np.ndarray) -> dict:
-    """Shallow copy of the telemetry with kills/crashes on invalid pairs removed."""
+    """Shallow copy of the telemetry with kills/crashes removed on invalid pairs and on the pairs the ground truth
+    leaves out (Z3: SAE). Their coverage stays, so they still score the measures."""
     tel = dict(subject.telemetry)
     tel.pop("_mteval_cache", None)
     for key in ("kill_matrix", "kill_matrix_strict", "crash_matrix"):
         if tel.get(key) is not None:
             arr = np.asarray(tel[key], dtype=bool)
-            tel[key] = arr & valid[None, : arr.shape[1]]
+            tel[key] = drop_excluded_pairs(arr & valid[None, : arr.shape[1]], tel)
     return tel
 
 

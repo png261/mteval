@@ -12,6 +12,7 @@ Required telemetry (injected by ``Subject`` from mutants_all.json / mutants.json
   - ``minimal_mask`` bool (n_mutants,): minimal mutants from mutant_subsumption.json (optional).
   - ``mutant_ids``   array (n_mutants,) of identifiers (optional, for reports).
   - ``mr_ids``       array (n_pairs,) MR label of each pair (optional, for reports).
+  - ``ground_truth_pairs`` bool (n_pairs,): False for pairs whose kills the paper's ground truth leaves out (optional).
 
 References:
   - Y. Jia, M. Harman. "An Analysis and Survey of the Development of Mutation Testing". TSE 2011.
@@ -33,6 +34,12 @@ def detection_matrix(telemetry: Dict[str, Any], include_crashes: bool = False) -
     if include_crashes and telemetry.get("crash_matrix") is not None:
         kill = kill | np.asarray(telemetry["crash_matrix"], dtype=bool)
     return kill
+
+
+def drop_excluded_pairs(matrix: np.ndarray, telemetry: Dict[str, Any]) -> np.ndarray:
+    """(n_mutants, n_pairs) matrix without the kills of the pairs the ground truth leaves out (Z3: SAE)."""
+    keep = telemetry.get("ground_truth_pairs")
+    return matrix if keep is None else matrix & np.asarray(keep, dtype=bool)[None, :]
 
 
 def valid_mask(telemetry: Dict[str, Any], n_mutants: int) -> np.ndarray:

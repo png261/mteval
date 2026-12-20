@@ -5,11 +5,8 @@
 \subsection{Compared measures}
 \label{sec:framework-compared-measures}
 \owner{Nguyễn Đình Quang Anh (TV2): differential and execution-distance families; \TODO{name}: other families}
-\begin{tomtat}
-\begin{itemize}
-  \item Seven measures in five families.
-\end{itemize}
-\end{tomtat}
+We evaluate one primary measure per original paper, five in total, against branch coverage (Table~\ref{tab:formulas} in Appendix~\hyperref[app:results]{B} lists the formulas).
+The other measures described below are variants, reported for completeness.
 Every measure maps a test suite $S$ of $k$ test pairs to one number.
 For a pair $p=(t_a,t_b)$, let $A_p$ and $B_p$ be the sets of code elements (lines, branches or functions) executed by the source side and by the follow-up side, and let $\mathcal{L}$ be all elements of the program, including those no pair executes.
 
@@ -44,4 +41,26 @@ The frequency distances need raw execution counts; the data packages store them 
 Three normalised variants in $[0,1]$ were defined by our group (\texttt{ED\_jaccard}, \texttt{ED\_cosine}, \texttt{ED\_weighted}) and, like the variants above, are not reported in the paper; \texttt{ED\_edit} needs execution traces, which the packages do not contain.
 
 \subsubsection{Other families}
-\TODO{write: traditional coverage (\covline, branch coverage), k-MR, MR-aware MTcoverage, input diversity (TSDm, text diversity)}
+\label{sec:baselines}
+
+\textbf{Baseline.}
+Traditional coverage is the union of the elements executed by the two sides of all pairs, divided by the number of elements of the program:
+\begin{equation}
+  \mathrm{Cov}(S)=\frac{\bigl|\bigcup_{p\in S}(A_p\cup B_p)\bigr|}{|\mathcal{L}|}.
+  \label{eq:cov-report}
+\end{equation}
+The main baseline is branch coverage. It is stronger than line coverage on our data and varies on every system, whereas line coverage is the same for all suites of tcas.
+Results against line coverage are reported as well.
+
+\textbf{k-MR}~\cite{fu2024adequacy} asks whether an element is executed by a source input to which several MRs were applied.
+An element counts fully if some source input that executes it was used with at least $q$ MRs of the suite, and in proportion below that. The score is the mean over all elements.
+We use branches and $q=3$. With $q=1$ the measure is the coverage of the source inputs alone.
+For example, if a source input is used with one MR only, the branches that only this input executes contribute $1/3$ each; with three MRs they contribute 1.
+
+\textbf{Textual diversity (TD)}~\cite{giramata2025fairness} compares the text of the two inputs of a pair.
+The original sums six components. We could reproduce two of them, cosine distance and lexical diversity, and average their sum over the pairs.
+
+\textbf{Test Set Diameter (TSDm)}~\cite{feldt2016diameter} measures how different the inputs of the whole suite are from each other.
+It compresses the inputs together. If they are similar, the compressed file is small and the diversity is low. No execution is needed.
+
+\textbf{Random} gives each suite a number between 0 and 1 that depends only on the seed and the pairs. Its correlation must be close to 0. It only checks that the procedure works.

@@ -1,10 +1,18 @@
 % Section 2.4 of chapter 2.
 \subsection{Summary and research direction}
 \label{sec:related-summary-research-direction}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Gaps that lead to the design of \mteval.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+The review leaves one gap: MT has no shared benchmark and framework to compare adequacy measures. It shows in three ways.
+\begin{enumerate}
+  \item No study compares several MT criteria on the same test pairs with suite size controlled. The search of 20 December 2026 found none among 95 distinct records (Section~\ref{sec:related-literature-review-method}).
+  \item The effect of the evaluation protocol on the reported correlations has not been measured for MT.
+  \item No public dataset holds the pair-level data that such a comparison needs.
+\end{enumerate}
+
+These points set the direction of this study.
+We first build the missing dataset (Chapter~\ref{ch:benchmark}), then fix one protocol for all measures (Chapter~\ref{ch:framework}), and only then compare the measures (Chapter~\ref{ch:eval}).
+For each original paper we evaluate one primary measure, the one its authors use by default or recommend: MC on lines for Ba et al., the branch coverage Manhattan distance (BCMD) for Cao et al., k-MR for Fu et al., textual diversity (TD) for Giramata et al.\ and the Test Set Diameter (TSDm) for Feldt et al.
+Choosing the measure from the paper, and not from our results, keeps us from picking the variant that happens to look best.
+
+The baseline is branch coverage.
+Existing MT studies mostly compare with line or statement coverage, which is easier to beat.

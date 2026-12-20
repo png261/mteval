@@ -1,20 +1,117 @@
 % Section 2.1 of chapter 2.
+% Search of 2026-12-20: queries and records in references/README.md and references/literature_search_2026-12-20.csv.
+% Searches of 2026-11-10 and 2026-11-20: working notes of the group (not in the repository).
 \subsection{Literature review method}
 \label{sec:related-literature-review-method}
 \owner{\TODO{name}}
 
 \subsubsection{Keywords and sources}
-\begin{tomtat}
+We started from the three assigned papers and the topics of Chapter 9 of the course (program analysis for software testing), and searched in three rounds.
+Table~\ref{tab:search-keywords} lists the keywords and Table~\ref{tab:search-rounds} the rounds.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main keywords by topic.}
+  \label{tab:search-keywords}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.7} L{1.3}@{}}
+    \toprule
+    Topic & Keywords \\
+    \midrule
+    Problem & metamorphic testing, metamorphic relation, test oracle problem \\ \addlinespace
+    Adequacy & test adequacy criteria, code coverage, mutation testing, mutation score, test effectiveness, fault detection \\ \addlinespace
+    Adequacy of metamorphic tests & the keywords above with diversity, prioritization, relation selection, mutation analysis \\ \addlinespace
+    Oracle-aware measures & checked coverage, pseudo-tested code, oracle quality, error propagation \\ \addlinespace
+    Guidance signals & differential fuzzing, metamorphic fuzzing, coverage guidance \\ \addlinespace
+    Subject systems & testing of database systems, SMT solvers and deep learning compilers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The three search rounds in 2026.}
+  \label{tab:search-rounds}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l L{0.95} L{1.05}@{}}
+    \toprule
+    Date & Sources & Purpose \\
+    \midrule
+    9 to 10 November & Assigned papers and their reference lists, Crossref & Keywords and first list of references \\ \addlinespace
+    20 November & Web search, arXiv, Semantic Scholar, Crossref, the publication page of the authors of MC & Five topic reviews; studies that cite, repeat or criticize MC \\ \addlinespace
+    20 December & OpenAlex, arXiv & Check, with recorded queries, that no earlier study makes the same comparison \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Selection criteria}
+We kept a work if it met at least one of these conditions:
 \begin{itemize}
-  \item Main keywords; sources (arXiv, ACM DL, IEEE Xplore); selection criteria.
+  \item it proposes or evaluates a measure of the quality of metamorphic test suites, test pairs or relations;
+  \item it studies how coverage or mutation score relates to fault detection;
+  \item it provides a system, dataset, tool or statistical method used in this study.
 \end{itemize}
-\end{tomtat}
-\TODO{write}
+We left out works on other meanings of ``metamorphic'', applications of metamorphic testing that do not evaluate test quality, and works whose bibliographic data could not be confirmed.
+
+\paragraph{Screening of the last round}
+OpenAlex returned 86 records with ``metamorphic'' in the title together with one of these terms: adequacy, coverage, diversity, prioritization, effectiveness, mutation analysis, fault detection or relation selection.
+A similar query on arXiv, which also searches abstracts, returned 20.
+Table~\ref{tab:search-screening} shows how the 106 records were reduced.
+Apart from our own dataset, no record compares several adequacy criteria for metamorphic testing on the same test pairs with suite size fixed.
+The search of 20 November had found no replication or empirical critique of MC either. Semantic Scholar listed one citing paper at that time, and its index was incomplete.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Screening of the search of 20 December 2026.}
+  \label{tab:search-screening}
+  \small
+  \begin{tabular}{lr}
+    \toprule
+    Step & Records \\
+    \midrule
+    Returned by OpenAlex and arXiv & 106 \\
+    Left after removing duplicate titles & 95 \\
+    Removed: not about metamorphic testing & 20 \\
+    Removed by title: no comparison of adequacy criteria & 45 \\
+    Examined more closely & 30 \\
+    \quad by abstract & 22 \\
+    \quad by title only, no abstract available & 7 \\
+    \quad our own dataset & 1 \\
+    Other studies that make the same comparison & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Limits of the search}
+The exact queries and result counts of the first two rounds were not recorded, so only the third round can be repeated.
+IEEE Xplore, the ACM Digital Library, Scopus and Google Scholar were not searched directly.
+Claude (Anthropic) was used to run the searches and to propose the screening decisions, and no second reader has screened the records independently.
+Some full texts are behind a paywall. For Liu et al.~\cite{liu2024mtcoverage} we could read only the abstract, so their criterion MTcoverage is not evaluated.
+On 20 December we also compared the title of each reference that has a DOI with Crossref or DataCite, and all of them matched.
 
 \subsubsection{The three assigned papers}
-\begin{tomtat}
-\begin{itemize}
-  \item \TODO{names of the 3 papers}: summary, strengths, limits, link to this topic.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+The three papers ask the same question in different settings: what evidence shows that testing is good enough?
+
+\paragraph{Metamorphic Coverage}
+Ba et al.~\cite{ba2026mc} count the code executed by exactly one of the two inputs of a test pair.
+They evaluate this measure on five testing methods with 11 metamorphic relations, for database engines, compilers and constraint solvers.
+The measured code overlaps the fixes of 50 of 64 bugs, and the measure correlates more strongly with the number of bugs than line coverage does.
+It needs 359 times less time than mutation testing and, used as feedback for a fuzzer, leads to 41\% more bugs.
+The strengths are the real bugs, the large systems and the public code.
+Three limits matter for us. Branch and function coverage are compared only in terms of sensitivity. A complete mutation score is reported only for SQLite and DuckDB. The artifact contains summary tables but no data for single test pairs.
+
+\paragraph{NameRTS}
+Wang et al.~\cite{wang2026namerts} select the regression tests of a Python project that a commit can affect, by following names from the changed code to the tests.
+On 500 commits of ten projects, the tool skips 69.90\% of the test files and selects every affected test in 99.6\% of the commits.
+The strengths are a ground truth built by instrumenting the changed code, and open code and data.
+Safety is judged by whether a test runs the changed code. The paper does not check with mutants or faults whether the skipped tests would have detected a problem.
+
+\paragraph{LLM-based test generation}
+Liang et al.~\cite{liang2026llmtestgen} survey 95 sources on generating tests with language models, and separate the kinds of evidence used to claim that a test is good.
+Their statement ``Coverage measures reach; mutation depends on its fault model and test validity'' sums up the difficulty we study.
+The survey is useful as a framework, but it runs no experiment. Its authors state that most entries were checked only through metadata and abstracts, and that no second person screened them.
+
+\paragraph{Link to this topic}
+All three deal with evidence that code was reached, and none of them tests how well such evidence predicts fault detection when suite size is fixed.
+This study starts from MC, which proposes a measure for exactly this purpose.
+From NameRTS we keep the warning that running changed code is weaker evidence than detecting a fault. From the survey we keep the distinction between kinds of evidence, which is why we report results for mutants and for seeded faults separately.

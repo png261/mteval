@@ -17,6 +17,17 @@ PDFs of the papers the team collected, read and used for the study. Titles and t
 | [Feldt et al. 2016](Feldt_TestSetDiameter_ICST2016.pdf) | *Test Set Diameter: Quantifying the Diversity of Sets of Test Cases* (ICST 2016) | Basis of the diversity metrics (D_exec, D_dist). |
 | [Arcuri, Briand 2014](Arcuri_Briand_STVR2014.pdf) | *A Hitchhiker's Guide to Statistical Tests for Assessing Randomized Algorithms in Software Engineering* (STVR 2014) | Statistical-testing guidance for the inference / significance analysis. |
 
+## Literature search (2026-12-20)
+
+Run to check the claim that no prior work compares several MT criteria on the same per-pair data with suite size controlled (paper, Section II, Related Work). It does not cover IEEE Xplore, ACM DL or Google Scholar directly.
+
+| Source | Query | Records |
+|:---|:---|:---|
+| OpenAlex | title contains `metamorphic` and one of: adequacy, coverage, diversity, prioritization / prioritizing / prioritisation, effectiveness, "mutation analysis", "fault detection", "relation selection" | 86 |
+| arXiv | title contains `metamorphic` and one of: testing, relation(s), coverage, test; abstract contains one of: adequacy, "mutation score", prioritization, "coverage criteria", "fault detection" | 20 |
+
+95 distinct records remain after removing duplicate titles. A record is relevant if it compares at least two adequacy criteria for MT against fault detection or mutation score on the same test pairs. Screening used the title and, for the closest records, the abstract when OpenAlex has one; the decision for each record is in [literature_search_2026-12-20.csv](literature_search_2026-12-20.csv). No record meets the condition, apart from the MTEval dataset itself.
+
 ## Conventions
 
 - Store one PDF per paper as `FirstAuthor[_SecondAuthor]_ShortTitle_VenueYear.pdf` (no numeric prefix).

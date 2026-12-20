@@ -1,9 +1,21 @@
 \section*{ABSTRACT}
 \phantomsection\addcontentsline{toc}{section}{\numberline {}ABSTRACT}
-\begin{tomtat}
-Problem, approach (benchmark + controlled comparison), key results per RQ, availability (GitHub, Zenodo).
-Can be adapted from \path{paper/content/en/sections/00-abstract.tex}.
-\end{tomtat}
-\TODO{write}
+
+Metamorphic testing checks a program by comparing the outputs of related inputs, so it works even when the correct output is unknown.
+Several measures have been proposed to judge how good such a test suite is, but each was evaluated on its own systems and with its own protocol, mostly without fixing the size of the test suites. It is therefore unclear which of them predicts fault detection.
+
+This report presents \mteval{}, a dataset and framework for comparing these measures under the same conditions.
+The dataset covers 11 C/C++ systems, from 135 to about 508,000 lines of code, with 52,092 test pairs (49,604 valid) and 44,403 mutants. For each pair it stores the coverage of both sides and the mutants the pair detects.
+
+We compared five published measures with branch coverage, using suites of the same size and Kendall's rank correlation with the mutation score.
+None of them is reliably better than branch coverage. For two measures, BCMD and k-MR, the data exclude a mean gain of 0.10 or more. Metamorphic Coverage is inconclusive: its mean advantage is \vDMC{} with a 95\% confidence interval of [\vLoMC; \vHiMC], because it helps on three systems and is worse on one.
+The evaluation protocol itself matters: without fixing suite size, the correlation of branch coverage rises from 0.13 to 0.51.
+We found no evidence that any of the three system characteristics we tested predicts where a measure helps.
+With seeded faults instead of mutants we again found no measure better than branch coverage, but there are too few such faults for a firm conclusion.
+
+The report also proves the properties the design relies on and lists the hypotheses that failed and the errors we corrected.
+The data and the code are public.
+
+\medskip\noindent\textbf{Keywords:} metamorphic testing, test adequacy, code coverage, mutation testing, benchmark.
 \newpage
 \cleardoublepage

@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+### Added (20/12/2026)
+* Equivalent mutants: `experiments/full_v1/equivalent_mutants.py` compares the optimised code of every mutant with the original. 230 of the
+  44,403 mutants are equivalent and none of them is killed, so the mutation score does not change (`results/equivalent/`).
+### Fixed (20/12/2026)
+* Z3: the ground truth no longer counts kills on SAE pairs, as the paper states (96 killed mutants instead of 125). All tables that use Z3
+  were recomputed. BCMD no longer helps on any system, 9 of 36 tests within systems are significant, and pooling MR combinations now changes
+  BCMD by +0.26 [+0.06; +0.47]. The answers to RQ1 stay the same.
 ### Added (TV2, after the review of 15/12/2026)
 * `experiments/tv2_v5/`: committed results behind Table V, Table VIII and the Mantel-Haenszel odds ratio, with `check_tables.py`
   (recomputes every pooled number from the per-system CSV files), provenance and reproduction commands; a tcas rerun from the committed

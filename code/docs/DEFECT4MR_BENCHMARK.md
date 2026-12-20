@@ -8,7 +8,6 @@
 [![Verified Defects](https://img.shields.io/badge/Real_Defects-49_Cases_34_Verified-brightgreen.svg)](DEFECT4MR_BENCHMARK.md)
 [![Scientific Libraries](https://img.shields.io/badge/Projects-22_HPC_Libraries-orange.svg)](DEFECT4MR_BENCHMARK.md)
 [![Meta-Patterns](https://img.shields.io/badge/Noether_Symmetries-5_Meta--patterns-purple.svg)](DEFECT4MR_BENCHMARK.md)
-[![Two-Arm Verified](https://img.shields.io/badge/Two--Arm_Discrimination-100%25_Traceable-success.svg)](DEFECT4MR_BENCHMARK.md)
 
 This document provides the formal specification, complete census, two-arm reproduction protocol, and Noether mathematical symmetry mapping for the **Defect4MR Benchmark Suite** integrated into **MTEval**.
 
@@ -18,10 +17,10 @@ This document provides the formal specification, complete census, two-arm reprod
 
 Traditional software testing benchmarks frequently rely on hand-seeded synthetic mutants or arbitrary fault injection. In scientific computing, exascale solvers, and AI-for-Science (PINNs), synthetic bugs fail to mirror real numerical pathologies: floating-point cancellation, loss of monotonicity, convergence stagnation, broken adjoint symmetry, and subtle compiler optimization errors.
 
-**Defect4MR** is an industrial-grade benchmark of real, historically recorded software defects curated from **22 premier scientific computing libraries and AI-for-Science engines**. Every defect entry satisfies three rigorous ground-truth criteria:
+**Defect4MR** is a set of 49 recorded software defects (34 verified, 15 candidates) from **22 scientific computing and AI-for-Science libraries**. The verified entries meet three criteria:
 1. **Genuine Upstream Defect**: Traced directly to an official public GitHub, GitLab, or Bitbucket bug ticket and merged fix commit.
 2. **Two-Arm Discrimination**: Evaluated as a `(buggy, fixed)` revision pair. The metamorphic relation must be **VIOLATED** on the `buggy` arm and **PASS** on the `fixed` arm.
-3. **Noether Meta-Pattern Grounding**: Formally categorized into one of five fundamental physical and mathematical conservation symmetries.
+3. **Pattern label**: MTEval assigns each defect to one of five relation patterns.
 
 ---
 

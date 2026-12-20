@@ -1,10 +1,27 @@
 % Section 4.2 of chapter 4.
 \subsection{Subject systems}
 \label{sec:benchmark-subject-systems}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item 11 systems, six domains, three size tiers (table).
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:subjects}
+
+\subsubsection{Selection}
+A system is selected if it has published MRs, builds with gcc and clang, and runs deterministically.
+The last condition matters because an MR compares two runs. If the program gives different answers for the same input, a violation says nothing about a fault.
+
+Table~\ref{tab:subjects} lists the systems and their data.
+
+\input{tables/table2-subjects}
+
+\subsubsection{Classification by category and size}
+A measure may work for one kind of program and not for another, so the systems are classified in two ways.
+
+The \emph{category} describes the input. DBMSs take SQL statements, SMT solvers logical formulas, and text processing programs take patterns and text.
+Scheduling programs take commands on process queues, numerical programs tables of numbers, and control programs vectors of numbers that pass through nested conditions.
+
+The \emph{size} has three tiers: small (under 1,000 lines of code), medium (1,000 to 100,000) and large (above 100,000).
+The small tier holds the seven programs of the Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir}, the medium tier holds grep, and the large tier holds SQLite, DuckDB and Z3.
+
+The large systems use the versions of Ba et al.~\cite{ba2026mc}, so that our results for MC can be set against theirs: SQLite check-in \texttt{c66c77} on the 3.40 branch, DuckDB~0.5.1 and Z3~4.13.0.
+The SIR programs use version~2.0, except replace at version~2.1. For grep we use version~2.4.2.
+
+Eleven systems cannot represent all software, and the seven SIR programs are small and similar to each other.
+Section~\ref{sec:eval-discussion} returns to this limit.

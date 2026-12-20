@@ -1,18 +1,20 @@
 \section*{DUTY ROSTER}
 \phantomsection \addcontentsline{toc}{section}{\numberline {} DUTY ROSTER}
 
+% Jobs drafted on 20/12/2026 from the commit history and the group's assignment tables; every member must confirm the own row. Shares: to be agreed by the group.
+\newcommand{\share}{\textcolor{red}{[TODO]}}% visible on purpose, also when notes are hidden
 \begin{table}[!ht]
-\centering
-\begin{tabular}{|l|l|l|l|}
+\centering\linespread{1.1}\selectfont\small
+\begin{tabular}{|c|p{3.1cm}|p{8.6cm}|c|}
 \hline
-\multicolumn{1}{|c|}{\textbf{No.}} & \multicolumn{1}{c|}{\textbf{Name}} & \multicolumn{1}{c|}{\textbf{Job}} & \multicolumn{1}{c|}{\textbf{Contribution}} \\ \hline
-1 & Nguyễn Hữu Phương & \TODO{job} & \TODO{\%} \\ \hline
-2 & Nguyễn Đức Huy & \TODO{job} & \TODO{\%} \\ \hline
-3 & Vũ Thị Hạnh Trang & \TODO{job} & \TODO{\%} \\ \hline
-4 & Dương Minh Đức & \TODO{job} & \TODO{\%} \\ \hline
-5 & Nguyễn Khánh Chi & \TODO{job} & \TODO{\%} \\ \hline
-6 & Nguyễn Nho Quốc Việt & \TODO{job} & \TODO{\%} \\ \hline
-7 & Nguyễn Đình Quang Anh & \begin{tabular}[t]{@{}l@{}}Differential and distance measures, meta-metrics;\\ cross-check analysis (Sections 3.3, 5.2, 5.4, 6.5)\end{tabular} & \TODO{\%} \\ \hline
+\multicolumn{1}{|c|}{\textbf{No.}} & \multicolumn{1}{c|}{\textbf{Name}} & \multicolumn{1}{c|}{\textbf{Job}} & \multicolumn{1}{c|}{\textbf{Share}} \\ \hline
+1 & Nguyễn Hữu Phương (leader) & First version of the framework and of the packages; releases, Docker images and reproduction scripts; structure, research questions and final text of the paper & \share \\ \hline
+2 & Nguyễn Đức Huy & Evaluation of the fault-based and input diversity measures and of the additional meta-metrics & \share \\ \hline
+3 & Vũ Thị Hạnh Trang & Text on mutants and the kill matrix in the benchmark section; runs of print\_tokens and print\_tokens2; effect of redundant mutants on the ranking & \share \\ \hline
+4 & Dương Minh Đức & Coverage measures, k-MR and baselines; main evaluation pipeline on the 11 systems; first text of the framework and evaluation sections & \share \\ \hline
+5 & Nguyễn Khánh Chi & Audit of the first packages; full-population mutant runs of the large systems; benchmark section; tests within each system, seeded faults, equivalent mutants; report and slides & \share \\ \hline
+6 & Nguyễn Nho Quốc Việt & Six of the seven SIR programs rebuilt from source and compared with the packages; stability of kills; check of seeded and real faults & \share \\ \hline
+7 & Nguyễn Đình Quang Anh & Differential and distance measures, meta-metrics, cross-check analysis (Sections~\ref{sec:theory-statistical-methods}, \ref{sec:framework-compared-measures}, \ref{sec:framework-evaluation-metrics} and~\ref{sec:eval-cross-check}) & \share \\ \hline
 \end{tabular}
 \end{table}
 

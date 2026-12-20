@@ -1,9 +1,22 @@
-% One slide. Owner: TODO
-\begin{frame}{5.3. Phân công và sử dụng công cụ AI}
-\begin{itemize}
-  \item Bảng thành viên -- nhiệm vụ
-  \item Công cụ AI đã dùng và cách kiểm chứng
-\end{itemize}
+% One slide. Jobs drafted on 20/12/2026 from the commit history; every member must confirm the own row (same content as report/frontmatter/duty-roster.tex).
+\begin{frame}{5.4. Phân công và sử dụng công cụ AI}
+\fB
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}@{}}
+\hline
+\textbf{Thành viên} & \textbf{Việc chính} \\
+\hline
+Nguyễn Hữu Phương & Bản đầu của framework và các gói; phát hành, Docker, script tái lập; cấu trúc, RQ và bản cuối của bài báo \\
+Nguyễn Đức Huy & Đánh giá nhóm cách đo theo lỗi và theo đa dạng đầu vào, các meta-metric bổ sung \\
+Vũ Thị Hạnh Trang & Phần mutant và ma trận kill trong bài; chạy print\_tokens, print\_tokens2; ảnh hưởng của mutant dư thừa \\
+Dương Minh Đức & Độ phủ, k-MR, các mốc so sánh; quy trình chấm chính trên 11 hệ thống \\
+Nguyễn Khánh Chi & Kiểm tra các gói đầu; chạy toàn bộ mutant của hệ thống lớn; phần benchmark; kiểm định từng hệ thống, kiểm tra với lỗi cài sẵn; báo cáo, slide \\
+Nguyễn Nho Quốc Việt & Dựng lại sáu chương trình SIR từ mã nguồn để đối chiếu; độ ổn định của kill; lỗi cài sẵn và lỗi thật \\
+Nguyễn Đình Quang Anh & Cách đo vi sai và khoảng cách; meta-metric; phân tích kiểm tra chéo \\
+\hline
+\end{tabular}
+
+\medskip
+\textbf{Công cụ AI:} Claude (Anthropic), dùng để viết mã, tìm tài liệu, soạn và sửa văn bản, đối chiếu số liệu. Cách kiểm: unit test, so với mã của tác giả gốc, đối chiếu DOI với Crossref và DataCite, bảng sinh từ tệp kết quả.
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} \TODO{một câu kết luận cho slide này}}
+{\fB\color{hmuted}\textbf{Ý chính:} AI không tạo dữ liệu và không chấm kết quả; mọi con số đến từ chạy chương trình.}
 \end{frame}

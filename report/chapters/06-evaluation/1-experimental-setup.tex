@@ -1,10 +1,46 @@
 % Section 6.1 of chapter 6.
 \subsection{Experimental setup}
 \label{sec:eval-experimental-setup}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Environment, configuration, run time, reproduction.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+\subsubsection{Data and configuration}
+The experiments use the 11 packages of release v1.0.
+Table~\ref{tab:setup} gives the configuration.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Configuration of the main experiment.}
+  \label{tab:setup}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.7} L{1.3}@{}}
+    \toprule
+    Item & Value \\
+    \midrule
+    Systems & 11 (Table~\ref{tab:subjects}) \\ \addlinespace
+    Suite size & $k=100$ for the main results; 25 and 50 as a check \\ \addlinespace
+    Relations per suite & All MRs of the system ($m=M_s$) \\ \addlinespace
+    Suites & 100 per seed, seeds 42, 1337 and 2026: 300 per system \\ \addlinespace
+    Baseline & Branch coverage; line coverage reported as well \\ \addlinespace
+    Ground truth & Mutation score without crash and timeout cells \\ \addlinespace
+    Statistic & $\Delta\tau$ against branch coverage, averaged over systems \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Organization of the experiments}
+The evaluation runs in separate stages, and each stage writes files that the next one reads:
+\begin{enumerate}
+  \item \texttt{make\_suites.py} draws the test suites from fixed seeds;
+  \item \texttt{score\_metrics.py} computes every measure and ground truth for every suite, one process per system;
+  \item \texttt{meta\_eval.py} computes $\tau_b$ per system;
+  \item \texttt{paper\_v3.py} computes the means, intervals and verdicts, and writes the tables of the paper and of this report.
+\end{enumerate}
+The output of stages 3 and 4 is stored in the repository. The main numbers can thus be recomputed in seconds, without the data packages and without running any mutant.
+No language model takes part in the experiments, so there are no prompts or API costs to report.
+
+\subsubsection{Environment}
+The analysis runs in Python~3.12 on Linux, with the versions of all packages recorded next to the results.
+Scoring all suites of the published run took 17.3 CPU hours, or about 5.8 hours on 16 cores, and at most 3.2\,GB of memory.
+Z3, DuckDB and SQLite account for most of the time.
+
+The suites are drawn with fixed seeds, so a second run must give the same numbers.
+Appendix~\hyperref[app:repro]{A} lists the commands.

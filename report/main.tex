@@ -10,6 +10,12 @@
 \documentclass{article} %
 \input{preamble}
 
+\makeatletter % [MTEval] the lists show only the first sentence of a caption
+\AtBeginDocument{\let\rep@caption\caption
+  \long\def\rep@first#1. #2\rep@stop{#1.}%
+  \renewcommand{\caption}[1]{\rep@caption[{\rep@first#1 . \rep@stop}]{#1}}}
+\makeatother
+
 \begin{document}
 \bstctlcite{BSTcontrol}  % >3 authors: first author + "et al." (course guide III.1.3), see bstctl.bib
 
@@ -57,7 +63,7 @@
 
 % [MTEval] Shared bibliography with the arXiv paper; IEEE style as the course guide (III.1.3) asks.
 \phantomsection\addcontentsline{toc}{section}{\numberline {}REFERENCES}
-\bibliographystyle{IEEEtran}
+\bibliographystyle{../paper/content/IEEEtran-doi}
 \bibliography{bstctl,../paper/content/references}
 
 \newpage

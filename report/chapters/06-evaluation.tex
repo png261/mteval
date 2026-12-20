@@ -1,11 +1,10 @@
 % Chapter 6 wrapper: heading, label, chapter intro and \input lines only.
 % Write each subsection in chapters/06-evaluation/K-name.tex (one subsection per file). Add new parts as new files.
-\chapterhead{EXPERIMENTS AND RESULTS}
+\chapterhead{EVALUATION}
 \label{ch:eval}
 
-\begin{tomtat}
-Implementation, experiments and evaluation per RQ. Source: \path{paper/content/en/sections/05-evaluation/}; numbers from \path{code/experiments/outputs/}.
-\end{tomtat}
+This chapter reports the experiments.
+Sections~\ref{sec:eval-rq1} to~\ref{sec:eval-rq3} answer the three research questions, Section~\ref{sec:eval-discussion} gives recommendations and threats to validity, and Section~\ref{sec:eval-cross-check} repeats part of the analysis with a separate implementation. Section~\ref{sec:eval-negative} collects the hypotheses that failed, the errors we corrected and the questions that stay open.
 
 \input{chapters/06-evaluation/1-experimental-setup}
 
@@ -15,5 +14,8 @@ Implementation, experiments and evaluation per RQ. Source: \path{paper/content/e
 
 \input{chapters/06-evaluation/4-rq3}
 
-\input{chapters/06-evaluation/6-cross-check}
 \input{chapters/06-evaluation/5-discussion}
+
+\input{chapters/06-evaluation/6-cross-check}
+
+\input{chapters/06-evaluation/8-negative-results}

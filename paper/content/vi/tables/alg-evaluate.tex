@@ -1,0 +1,24 @@
+% Main analysis: code/experiments/full_v1/make_suites.py (m = M_s), score_metrics.py, meta_eval.py, paper_v3.py.
+\begin{algorithm}[t]
+  \caption{Phân tích chính cho một cách đo $X$ khi cố định kích thước bộ test}
+  \label{alg:evaluate}
+  \small
+  \begin{algorithmic}[1]
+    \Require các hệ thống $s$ với tập cặp hợp lệ $P_{s,r}$ của từng MR $r$ trong $M_s$ MR; kích thước $k$; số bộ test $N$; tập seed $R$
+    \For{mỗi hệ thống $s$ mà $X$ xác định được}
+      \State $\mathcal{T}_s \gets [\,]$
+      \For{mỗi seed trong $R$ và $i = 1,\ldots,N$}
+        \State $n_r \gets \lfloor k/M_s \rfloor$ cho mỗi MR $r$ của $s$
+        \State cộng 1 vào $n_r$ của $k \bmod M_s$ MR chọn ngẫu nhiên
+        \State $T \gets$ $n_r$ cặp ngẫu nhiên từ mỗi $P_{s,r}$, không hoàn lại
+        \State thêm $T$ vào $\mathcal{T}_s$
+      \EndFor
+      \State $\Delta\tau_s \gets \tau_b(X,\mathrm{MS}) - \tau_b(\covbranch,\mathrm{MS})$ trên $\mathcal{T}_s$
+    \EndFor
+    \State $n \gets$ số hệ thống mà $X$ xác định được
+    \If{$n < 3$} \Return \emph{không kiểm định được} \EndIf
+    \State tính trung bình, CI 95\% và $p$ của kiểm định $t$ trên $n$ giá trị $\Delta\tau_s$
+    \State hiệu chỉnh $p$ bằng Holm trên các cách đo có $n \ge 3$
+    \State \Return nhãn theo quy tắc của RQ1
+  \end{algorithmic}
+\end{algorithm}

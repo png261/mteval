@@ -34,7 +34,7 @@
     \node[pcap] at (3.5,0.27) {Benchmark mức từng cặp};
     \draw[harr, shift={(7.1,2.45)}] (0,-0.13) -- (0.36,-0.13) -- (0.36,-0.32) -- (0.68,0) -- (0.36,0.32) -- (0.36,0.13) -- (0,0.13) -- cycle;
     % ================= framework =================
-    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.0,4.75);
+    \draw[panel, fill=fwbg] (7.9,0) rectangle (19.2,4.75);
     \node[font=\LARGE] at (8.5,3.60) {\faChartBar};
     \node[font=\LARGE] at (8.5,2.55) {\faFileCode};
     \node[font=\LARGE] at (8.5,1.50) {\faTh};
@@ -52,13 +52,13 @@
       \small\bfseries\begin{tabular}{@{\,}l@{\hspace{6mm}}r@{\,}}
         \textit{Cách đo} & \textit{$\boldsymbol{\Delta\tau}$ trung bình} \\ \hline
         MC$_{\mathbf{line}}$ & +0{,}05 \\[-1pt]
-        BCMD & $-$0{,}04 \\[-1pt]
+        BCMD & $-$0{,}05 \\[-1pt]
         k-MR & $-$0{,}06 \\
       \end{tabular}};
     \node[ttl] at (17.05,2.30) {Báo cáo meta-metric};
     \node[rep] at (17.05,1.75) {Hiệu quả ($\boldsymbol{\tau_b}$, $\boldsymbol{\Delta\tau}$)};
     \node[rep] at (17.05,1.10) {Chi phí (thời gian chạy)};
-    \node[pcap] at (13.45,0.27) {Framework đánh giá};
+    \node[pcap] at (13.55,0.27) {Framework đánh giá};
   \end{tikzpicture}}
   \caption{Tổng quan về benchmark (Mục~\ref{sec:benchmark}) và framework đánh giá (Mục~\ref{sec:framework}) của \mteval{}. Bảng xếp hạng là $\Delta\tau$ trung bình so với độ phủ nhánh ở $k=100$ của ba trong năm cách đo, định nghĩa ở Mục~\ref{sec:bg-criteria} (đủ năm ở Bảng~\ref{tab:rq1-primary}).}
   \label{fig:pipeline}

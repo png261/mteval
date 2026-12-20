@@ -4,9 +4,12 @@ This paper makes two contributions.
 \begin{itemize}
   \item \textbf{The \mteval{} benchmark and framework.}
         A pair-level dataset for 11 C/C++ systems, with 52,092 test pairs (49,604 valid), 44,403 mutants and the line, branch and function coverage and the execution counts of each side, built by a six-step process and checked automatically.
+        The dataset also includes 132 seeded faults from SIR and 83 real bugs of SQLite, and is published with DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
         The accompanying framework lets users register new measures, compute meta-metrics and check datasets.
   \item \textbf{A controlled re-evaluation.}
         We compare five published measures, one per original paper, with branch coverage on the same ground truth and test suite size, and report the largest benefit the data still allow. Four of them can be tested across systems; the textual diversity measure TD can be computed on one system only.
-        We also measure how much common choices of the evaluation protocol change the results, and whether the advantage of each measure depends on the system.
+        No measure is reliably better than branch coverage. Within single systems, however, 9 of the 36 comparisons are significant: MC is better on three systems, and the other six are all worse.
         To our knowledge, this is also the first independent re-evaluation of Metamorphic Coverage on the very DBMSs used in the original paper.
+        Not fixing test suite size raises the $\tau_b$ of branch coverage from 0.13 to 0.51, that is, by +0.38 [+0.32; +0.44]. From this result and the other choices measured in RQ2, we propose a five-step evaluation protocol.
+        With the seeded faults of the seven SIR programs, we again see no measure that beats branch coverage, though the evidence is weak because there are few faults (Section~\ref{sec:rq1}). On SQLite, the 6,000 test pairs generated from the SQLancer MRs detect only 1 of 83 real bugs, too few to use real bugs as the ground truth.
 \end{itemize}

@@ -1,11 +1,25 @@
 % Section 1.2 of chapter 1.
 \subsection{Problem statement}
 \label{sec:intro-problem-statement}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Limits of current adequacy criteria and of current benchmarks.
-  \item Gap: no controlled comparison on the same data.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+Each measure was evaluated in its own paper, on its own systems, with its own MRs, its own notion of detected fault and its own protocol.
+The gap behind this is that MT has no shared benchmark and evaluation framework for adequacy measures.
+It has three consequences.
+
+\begin{enumerate}
+  \item \textbf{The results cannot be compared.} A correlation of 0.6 in one paper and 0.3 in another may come from different systems or different test suites, not from a better measure.
+  The studies that do compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs, not test suites.
+  \item \textbf{Test suite size is often not controlled.} Larger suites cover more code and detect more faults. A measure that only grows with the number of tests therefore looks good even if it says nothing about quality~\cite{inozemtseva2014coverage}.
+  \item \textbf{The comparison cannot be made from existing data.} It needs, for every test pair, the inputs with their MR, the coverage of each side separately, and a record of which mutants the pair detects. No public artifact contains all three (Section~\ref{sec:related-benchmarks-testing-adequacy}).
+\end{enumerate}
+
+Metamorphic Coverage (MC), the measure of the paper assigned to our group, shows why this matters.
+Ba et al.\ evaluated it on large industrial systems and compared it with line coverage and the mutation score~\cite{ba2026mc}.
+They give a complete mutation score only for SQLite and DuckDB, compare with branch coverage only in terms of sensitivity, and do not release data per pair.
+MC is already used to evaluate new testing approaches~\cite{mang2026argus}, although no one has re-assessed it independently.
+
+\textbf{Problem.} Given an MT test suite for a program, which published measure predicts its fault detection best when systems, ground truth and suite size are the same for all measures, and does any of them do better than plain branch coverage?
+
+Table~\ref{tab:related} compares this study with prior work.
+
+\rotatedtable{tables/table1-related}

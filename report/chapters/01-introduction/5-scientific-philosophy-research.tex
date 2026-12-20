@@ -1,11 +1,109 @@
 % Section 1.5 of chapter 1.
+% Dates: code/docs/PROTOCOL.md (Holm in the version of 2026-11-28, section 4 recorded 2026-12-18), commits a486c03 (2026-12-09), 58b73b5 and later.
+% Numbers: paper/content/en/tables/v3-numbers.tex (paper_v3.py); random baseline: table4_rq1.csv; SIR and SQLite faults: full_v1/results/SUMMARY.md.
 \subsection{Scientific philosophy and research method}
 \label{sec:intro-scientific-philosophy-research}
 \owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item The philosophy the group follows (course guide I.3), e.g.\ controlled experiments, reproducibility, hypothesis testing.
-  \item Overall research process.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+\subsubsection{Scientific philosophy}
+The study follows critical rationalism: a claim is scientific only if an observation could show it to be wrong, and a claim that survives a test is supported, not proven.
+We apply this to the claim behind the paper assigned to us, that test suites covering more differential code are better at finding faults~\cite{ba2026mc}.
+Instead of looking for examples that agree with it, we ask what result would count against it, and we test it on systems the original authors used and on systems they did not.
+Our view is also post-positivist. We cannot observe the real quality of a test suite, only measure it with imperfect instruments, so each result comes with its uncertainty and with the limits of the instrument.
+Five principles guide the design.
+
+\paragraph{Every claim can fail}
+Each research question has a decision rule (Section~\ref{sec:framework-evaluation-metrics}).
+A measure counts as better than branch coverage only if its mean advantage $\Delta\tau$ is significant after the Holm correction~\cite{holm1979simple}, and as not better if the upper bound of the 95\% confidence interval (CI) is below 0.10.
+The rules did reject claims: for BCMD and k-MR the upper bounds are \vHiBCMD{} and \vHiKMR{}, so a gain of 0.10 or more is ruled out.
+They can also give no verdict. For Metamorphic Coverage (MC), the mean is \vDMC{} with CI [\vLoMC; \vHiMC], so the data neither support nor refute an advantage, and we report it as inconclusive.
+
+\paragraph{Known confounders are controlled}
+A larger test suite covers more code and detects more faults, so a measure can look good only because it follows suite size~\cite{inozemtseva2014coverage}.
+We therefore compare suites of the same size, on the same systems and against the same ground truth.
+RQ2 measures what happens without this control: the correlation of branch coverage rises from 0.13 to 0.51.
+
+\paragraph{The instrument is checked first}
+A random score is evaluated together with the real measures as a negative control.
+Its mean correlation with the mutation score is $-0.02$ [$-0.05$; 0.02], so the procedure does not create a correlation by itself.
+The baseline is branch coverage, which is stronger than line coverage in our data; this choice works against the new measures.
+
+\paragraph{Mutants stand in for real faults}
+Mutants are related to real faults~\cite{just2014mutants}, but they are not real faults.
+We repeat the comparison with the 132 seeded faults of the seven SIR programs, 75 of which can be detected, and again see no measure that beats branch coverage.
+This evidence is weak, because few of these faults separate one suite from another (Section~\ref{sec:eval-seeded}).
+Of the 83 real SQLite bugs in the data package, the test pairs detect only one. Our conclusions are therefore about mutants.
+
+\paragraph{Results can be traced, including the negative ones}
+The dataset has a DOI, and scripts generate the main result tables from committed files.
+We report negative and inconclusive results in the same way as positive ones, and we state which checks were added late.
+Language models helped us write code and text, but their output is not evidence. The evidence comes from running the programs: coverage traces, kill matrices and statistical tests that others can run again.
+
+\subsubsection{How the idea took shape}
+\label{sec:intro-idea}
+The study did not start as a benchmark. Table~\ref{tab:idea} compares the plan in the two progress reports with the final design.
+
+\begin{table}[htbp]
+  \centering
+  \caption{How the design changed between the progress reports and the final version.}
+  \label{tab:idea}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.6} L{1.1} L{1.1} L{1.2}@{}}
+    \toprule
+     & First report, 18--19 November & Second report, 25--26 November & Final \\
+    \midrule
+    Aim & Re-examine MC & Compare groups of measures & Benchmark and framework; compare one measure per paper \\ \addlinespace
+    Systems & 5 large systems planned & 5 systems done (3 SIR, 2 DBMSs) & 11 systems \\ \addlinespace
+    Baseline & Coverage & Line coverage & Branch coverage \\ \addlinespace
+    Mutants & More than 50,000 planned & Samples of about 2,000 for each DBMS & 44,403, all mutants of each system \\ \addlinespace
+    Third question & Does MC help a fuzzer? & Why does a measure win or lose? & Where does a measure help? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{From one measure to a benchmark}
+The first plan asked only whether MC still predicts fault detection once suite size is fixed.
+The artifact of Ba et al.\ contains no coverage or kill results for single pairs, so the data had to be produced first. Once they existed, they could serve any measure, and an answer about MC alone would have used little of them.
+
+\paragraph{Why one measure per paper}
+The framework holds many variants. Testing them all would need a strict correction for multiple comparisons, and picking the best one afterwards would favour the new measures.
+We therefore test the one measure that each paper itself uses by default or recommends.
+
+\paragraph{Why rank correlation at a fixed size}
+A tester uses a measure to choose between suites, so the order matters and the absolute value does not. This leads to Kendall's $\tau_b$, which also handles the many ties in the mutation score.
+The size is fixed because coverage and the mutation score both grow with it (Corollary~\ref{cor:size}).
+
+\paragraph{Why branch coverage as the baseline}
+The second progress report compared with line coverage. Line coverage is constant on tcas and weaker on our data, and beating a weak baseline says little.
+
+\paragraph{What was dropped}
+The question about fuzzing was not pursued. It needed 80 campaigns of 24 hours and concerns the search for faults, not the quality of a given suite.
+Two large systems of the first plan are missing: TVM is not packaged, and CVC4 would need about 2,800 hours on one process.
+
+\subsubsection{Research process}
+Table~\ref{tab:research-process} lists the steps. The method is a controlled experiment~\cite{wohlin2024experimentation}: the measure is the factor we vary, suite size, system and ground truth are held fixed, and the outcome is the rank correlation between the measure and the mutation score.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Steps of the study in 2026.}
+  \label{tab:research-process}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l L{1.1} L{0.9}@{}}
+    \toprule
+    Date & Step & Output \\
+    \midrule
+    Early November & Read the three assigned papers and choose a direction & Re-evaluation of MC and other adequacy measures \\ \addlinespace
+    20 November & Search the literature (Section~\ref{sec:related-literature-review-method}) & Research gap, list of measures \\ \addlinespace
+    From 22 November & Build the framework and the dataset & \mteval{}, 11 data packages on Zenodo (9 December) \\ \addlinespace
+    28 November & Record the first protocol & Suite sizes, seeds, Holm correction \\ \addlinespace
+    8 to 9 December & Run all measures on the 11 systems & Per-system correlations \\ \addlinespace
+    18 December & Fix the main analysis & Baseline, five primary measures, decision rules \\ \addlinespace
+    19 to 20 December & Add further checks and correct errors & Tests within each system, seeded faults, two more characteristics for RQ3; corrections in Table~\ref{tab:corrections} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The table also shows the main weakness of the process: the study was not pre-registered.
+Suite sizes, seeds and the Holm correction were recorded before the full run. The equal split of pairs among relations replaced the random split of the first protocol, the main analysis and its decision rules were fixed after we had seen preliminary results, and the checks of 19 to 20 December came later still.
+To limit the bias, we took the primary measure of each paper from that paper, not from our results, and we report the other variants as well.
+A future study should register the rules before collecting data on new systems.

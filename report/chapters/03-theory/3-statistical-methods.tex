@@ -17,19 +17,23 @@ where $n_x$ and $n_y$ count the pairs tied in $x$ and in $y$.
 $\tau_b=1$ means the measure orders the suites exactly as the mutation score, $\tau_b=0$ means no association.
 When the measure is constant over the suites (for example \covline{} on tcas, where almost every pair covers the same lines), $\tau_b$ is undefined; the cross-check analysis then sets it to 0 and reports the case.
 
-The question of the study is not whether a measure correlates with the mutation score, but whether it does so \emph{better than line coverage}.
+The question of the study is not whether a measure correlates with the mutation score, but whether it does so \emph{better than traditional coverage}.
 For each system and setting we therefore compute the paired difference
 \begin{equation}
-  \Delta\tau=\tau_b(\text{measure},\mathrm{MS})-\tau_b(\covline,\mathrm{MS})
+  \Delta\tau=\tau_b(\text{measure},\mathrm{MS})-\tau_b(\text{baseline},\mathrm{MS})
   \label{eq:dtau}
 \end{equation}
 on the same suites.
-Its uncertainty is estimated with a paired percentile bootstrap: the suites are resampled with replacement \tvBoot{} times, both correlations are recomputed on the same resample, and the 2.5\% and 97.5\% quantiles of $\Delta\tau$ give the 95\% confidence interval (CI).
+The baseline is \covbranch{} in the main analysis and \covline{} in the cross-check analysis.
+The uncertainty of $\Delta\tau$ within one system is estimated with a paired percentile bootstrap: the suites are resampled with replacement (\tvBoot{} times in the cross-check, 10,000 times in the tests within each system of the main analysis), both correlations are recomputed on the same resample, and the 2.5\% and 97.5\% quantiles of $\Delta\tau$ give the 95\% confidence interval (CI).
 Resampling the same suites for both measures keeps their correlation, so the CI of the difference is much narrower than the two separate CIs would suggest.
 
 \subsubsection{Hypothesis testing and pooling}
-\paragraph{Pooling across systems.}
-A result on one system says little about another, so the per-system estimates $\Delta\tau_s$ with variances $v_s$ are pooled with a random-effects model: $\Delta\tau_s=\mu+u_s+e_s$, where $u_s\sim N(0,\tau^2)$ is the true difference between systems and $e_s\sim N(0,v_s)$ the sampling error.
+\paragraph{Pooling across systems}
+A result on one system says little about another, so the conclusions rest on the spread between systems.
+The main analysis takes the unweighted mean of $\Delta\tau_s$ over the $K$ systems, with a CI and a p-value from the $t$ distribution with $K-1$ degrees of freedom.
+
+The cross-check analysis uses a second method. There, the per-system estimates $\Delta\tau_s$ with variances $v_s$ are pooled with a random-effects model: $\Delta\tau_s=\mu+u_s+e_s$, where $u_s\sim N(0,\tau^2)$ is the true difference between systems and $e_s\sim N(0,v_s)$ the sampling error.
 The between-system variance $\tau^2$ is estimated by DerSimonian and Laird~\cite{dersimonian1986meta}, and $\mu$ is the weighted mean with weights $1/(v_s+\hat\tau^2)$.
 The share of the total variation that is due to real differences between systems is
 \begin{equation}
@@ -40,18 +44,18 @@ where $Q$ is Cochran's heterogeneity statistic and $K$ the number of systems; $I
 With only $K=11$ systems the normal-approximation CI of DerSimonian--Laird is too narrow, so the CI and the test use the Hartung--Knapp--Sidik--Jonkman correction~\cite{inthout2014hksj}: a weighted residual variance and a $t$ distribution with $K-1$ degrees of freedom.
 The computation uses \texttt{statsmodels} (\texttt{combine\_effects}).
 
-\paragraph{Multiple comparisons.}
-Seventeen measures are compared with \covline{} in each setting, so some comparisons would be ``significant'' by chance.
+\paragraph{Multiple comparisons}
+The main analysis tests four measures and the cross-check seventeen in each setting, so some comparisons would be ``significant'' by chance.
 The Holm procedure~\cite{holm1979simple} sorts the $m$ p-values $p_{(1)}\le\dots\le p_{(m)}$ and rejects $H_{(j)}$ while $p_{(j)}\le\alpha/(m-j+1)$; it controls the family-wise error rate without the independence assumption of other procedures.
-The RQ1 rule of the study counts a measure as better than \covline{} only if its $\Delta\tau$ is significant after Holm.
-The cross-check analysis (Section~\ref{sec:eval-cross-check}) adds an equivalence margin: better if the CI of the pooled $\Delta\tau$ lies above $+0.05$ and the Holm-adjusted p-value is below $0.05$, equivalent if the CI lies inside $[-0.05;+0.05]$, and inconclusive otherwise.
+The RQ1 rule of the study counts a measure as better than \covbranch{} only if its $\Delta\tau$ is significant after Holm.
+The cross-check analysis (Section~\ref{sec:eval-cross-check}) uses its own rule against \covline: better if the CI of the pooled $\Delta\tau$ lies above $+0.05$ and the Holm-adjusted p-value is below $0.05$, equivalent if the CI lies inside $[-0.05;+0.05]$, and inconclusive otherwise.
 
-\paragraph{Power.}
+\paragraph{Power}
 A non-significant result is only informative if the test could have detected a relevant effect.
 For the Hartung--Knapp $t$ test with standard error $\mathit{SE}$ and $K-1$ degrees of freedom, the power at a true effect $\delta$ follows from the non-central $t$ distribution with non-centrality $\delta/\mathit{SE}$.
 The minimum detectable effect (MDE) is the $\delta$ that gives 80\% power; we report it at $\alpha=0.05$ and at the first Holm step, $\alpha=0.05/17$.
 
-\paragraph{Mechanism test: Mantel--Haenszel odds ratio.}
+\paragraph{Mechanism test: Mantel--Haenszel odds ratio}
 The differential measures assume that a pair kills a mutant more often when the mutant lies in code that only one side of the pair executes (the \emph{differential region}) than in code both sides execute (the \emph{common region}).
 For every mutant and MR the pairs form a $2\times2$ table (region $\times$ killed or not).
 The Mantel--Haenszel estimator~\cite{mantel1959statistical} pools these tables into one odds ratio,
@@ -64,7 +68,7 @@ Because each mutant is compared only with itself, the estimate is not confounded
 Pairs of one mutant are not independent, so the CI is obtained by resampling mutants (cluster bootstrap); the per-system $\log\mathrm{OR}$ are then pooled with random effects as above.
 The hypothesis ``the differential region kills more'' is rejected when the CI of the pooled OR contains 1.
 
-\paragraph{Explaining differences between systems.}
+\paragraph{Explaining differences between systems}
 To test whether a system characteristic $z_s$ explains the spread of $\Delta\tau_s$, a random-effects meta-regression $\Delta\tau_s=\beta_0+\beta_1 z_s+u_s+e_s$ is fitted by weighted least squares with weights $1/(v_s+\hat\tau^2_{\mathrm{res}})$, with the residual $\tau^2$ estimated by the method of moments and the Knapp--Hartung $t$ test with $K-2$ degrees of freedom.
 One characteristic is tested at a time, because eleven systems cannot support more, and the p-values are corrected with Holm.
 A characteristic whose CI for $\beta_1$ contains 0 is reported as ``not explained by that variable'', which is weaker than ``no effect''.

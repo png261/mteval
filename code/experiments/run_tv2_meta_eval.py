@@ -55,12 +55,13 @@ GT_CHOICES = ("strict-reached", "strict", "kill")
 
 def gt_kill_matrix(tel, gt):
     """Kill matrix (valid mutants x pairs) used as ground truth. Mutants without a 'mutant_reached' flag count as reached."""
+    from mteval.metrics.fault._mutation import drop_excluded_pairs
     n_mut = len(tel["kill_matrix"])
     keep = np.asarray(tel.get("mutant_valid", np.ones(n_mut, bool)), bool)
     if gt == "strict-reached":
         keep = keep & np.asarray(tel.get("mutant_reached", np.ones(n_mut, bool)), bool)
     key = "kill_matrix" if gt == "kill" else "kill_matrix_strict"
-    return np.asarray(tel[key], bool)[keep]
+    return drop_excluded_pairs(np.asarray(tel[key], bool), tel)[keep]
 
 
 def scenarios(mrs, max_combos, rng):
@@ -142,6 +143,8 @@ def run_subject(sid, ks, seeds, n_suites, max_combos, gt_mode="strict-reached", 
     for idx, (m_size, label, combo) in enumerate(scenarios(mrs, max_combos, rng_sc)):
         if shard is not None and idx % shard[1] != shard[0]:
             continue  # another shard runs this scenario
+        if not np.isin(mr, combo)[tel["ground_truth_pairs"]].any():
+            continue  # Z3 SAE alone: the ground truth leaves out its kills, so MS is 0 for every suite
         for k in ks:
             for seed in seeds:
                 rng = np.random.default_rng([seed, k, zlib.crc32(label.encode())])

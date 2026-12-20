@@ -26,6 +26,7 @@ class Telemetry(TypedDict, total=False):
     mutant_valid: Any   # bool (n_mutants,)
     minimal_mask: Any   # bool (n_mutants,): minimal (subsumption) mutants
     mr_ids: Any         # (n_pairs,) MR label of each pair
+    ground_truth_pairs: Any  # bool (n_pairs,): kills of the pair count in the ground truth (False: Z3 SAE pairs)
     source_ids: Any     # (n_pairs,) source-input id of each pair (k-MR metrics)
     mr_evaluated: Any   # bool (n_pairs,): the MR check ran
 

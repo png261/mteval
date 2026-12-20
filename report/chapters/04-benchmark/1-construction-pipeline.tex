@@ -1,10 +1,23 @@
 % Section 4.1 of chapter 4.
 \subsection{Construction pipeline}
 \label{sec:benchmark-construction-pipeline}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Six-step pipeline (overview figure).
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+\mteval{} covers 11 C/C++ systems. It contains 52,092 test pairs, 49,604 of them valid, and 44,403 mutants, and is published on Zenodo as 11 data packages, one per system~\cite{mteval2026dataset}.
+
+Every package goes through the same six steps (Figure~\ref{fig:overview}).
+\begin{enumerate}
+  \item Choose the system, its version and its published MRs.
+  \item Generate the test pairs and keep the valid ones.
+  \item Run both sides of every pair on an instrumented build and store their coverage.
+  \item Generate all mutants of the system.
+  \item Run every valid pair on every mutant and store the result in the kill matrix.
+  \item Check the package and publish it.
+\end{enumerate}
+
+\input{figures/fig1-overview}
+
+Only the first two steps depend on the system.
+The others use the same tools for all systems: gcc~11.4, gcovr~6.0, clang~15 and Mull~0.34, in Docker images with fixed versions.
+A difference between two systems in the results therefore cannot come from different coverage or mutation tools, with one exception: the set of mutation operators, described in Section~\ref{sec:benchmark-mutants-kill-matrix}.
+
+The three steps 2, 3 and 5 supply the three kinds of data listed as missing in Section~\ref{sec:related-benchmarks-testing-adequacy}: labelled pairs, coverage per side and a kill matrix.

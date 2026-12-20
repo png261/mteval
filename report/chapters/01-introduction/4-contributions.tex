@@ -1,10 +1,42 @@
 % Section 1.4 of chapter 1.
 \subsection{Contributions}
 \label{sec:intro-contributions}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item The \mteval{} benchmark and framework; a controlled empirical comparison.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+
+The study makes two contributions.
+\begin{enumerate}
+  \item \textbf{The \mteval{} benchmark and framework.}
+  A pair-level dataset for 11 C/C++ systems: 52,092 test pairs (49,604 valid), 44,403 mutants, and the line, branch and function coverage and execution counts of each side of each pair.
+  It also contains 132 seeded faults from SIR and 83 real bugs of SQLite.
+  It is built in six steps, checked automatically and published with the DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
+  The framework lets users add measures, compute meta-metrics and check new datasets.
+  \item \textbf{A controlled re-evaluation.}
+  Five published measures, one per original paper, are compared with branch coverage on the same ground truth and at the same suite size.
+  No measure is reliably better. Within single systems, 9 of 36 comparisons are significant: MC is better on three systems, and the other six results are all worse.
+  To our knowledge this is also the first independent re-evaluation of MC on the DBMSs used in its original paper.
+
+  The evaluation protocol itself changes the results. Not fixing suite size raises the $\tau_b$ of branch coverage from 0.13 to 0.51, that is, by +0.38 [+0.32; +0.44]. We also measure the effect of other choices, and propose a five-step protocol for later studies.
+
+  We repeat the comparison with faults that are not mutants, the seeded faults of seven programs. No measure beats branch coverage there either, though the faults are few. We also show that the metamorphic relations used for SQLite detect only 1 of 83 real bugs.
+\end{enumerate}
+
+The study proposes no new measure. Section~\ref{sec:framework-properties} proves only elementary properties of known measures, which the design needs.
+The closest work is that of Ba et al.~\cite{ba2026mc}. We reuse their measure, systems and MRs. We add a fixed suite size throughout, a stronger baseline, four measures from other papers and data for every single pair.
+
+Table~\ref{tab:contribution-evidence} shows where each contribution is described and which data support it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Where each contribution is supported.}
+  \label{tab:contribution-evidence}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.9} L{0.8} L{1.3}@{}}
+    \toprule
+    Contribution & Section & Evidence \\
+    \midrule
+    Benchmark and framework & Chapters~\ref{ch:benchmark} and~\ref{ch:framework} & Zenodo record 24424157; source code of release v1.0 \\ \addlinespace
+    Re-evaluation & Section~\ref{sec:eval-rq1} & 300 test suites per system; Tables~\ref{tab:rq1-primary} and~\ref{tab:rq1} \\
+    \quad Protocol effects & Section~\ref{sec:eval-rq2} & 37,800 main suites and the suites per MR combination; Table~\ref{tab:rq2-factors} \\
+    \quad Non-mutant faults & Section~\ref{sec:eval-seeded} & 132 seeded faults of SIR, 83 SQLite bugs; Table~\ref{tab:rq1-seeded} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

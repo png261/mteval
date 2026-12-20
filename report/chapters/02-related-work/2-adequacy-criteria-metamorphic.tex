@@ -1,10 +1,41 @@
 % Section 2.2 of chapter 2.
 \subsection{Adequacy criteria for metamorphic testing}
 \label{sec:related-adequacy-criteria-metamorphic}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Five families, seven measures, six original papers (comparison table).
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:bg-criteria}
+
+A \emph{criterion} is an idea, such as differential coverage. A \emph{measure} is one concrete way to compute it, such as differential coverage on lines.
+The criteria proposed for MT fall into five groups. Figure~\ref{fig:example} shows on one test pair what the groups based on execution count.
+
+\input{figures/fig-example}
+
+\subsubsection{Groups based on the execution of a pair}
+
+\textbf{Group 1, traditional coverage}, takes the union of the code executed by the two sides over the whole suite~\cite{asrafi2011testing}.
+Its weakness in MT is that it also counts code on which both sides follow the same path.
+We use it as the baseline.
+
+\textbf{Group 2, differential coverage}, counts only code that exactly one side executes.
+Cao et al.~\cite{cao2013correlation} studied seven C/C++ programs and found that MRs whose two executions differ more tend to detect more faults. They measured the difference with six distances over statements and branches.
+Ba et al.~\cite{ba2026mc} turned the idea into a coverage measure: MC is the union, over the suite, of the code that one side of a pair executes and the other does not.
+
+\textbf{Group 3, execution frequency}, also counts code that both sides execute a different number of times.
+No original paper makes a measure of this group its main one. The frequency distances are three of the six distances of Cao et al., and \texttt{mc\_hit} is an option in the MC artifact~\cite{ba2026mcartifact}.
+
+\subsubsection{Groups based on relations and inputs}
+
+\textbf{Group 4, MR-aware criteria}, asks that code be covered under several MRs.
+Fu et al.~\cite{fu2024adequacy} define the k-MR criterion: a coverage requirement counts as satisfied only if a source input associated with at least $k$ MRs satisfies it. They validate it on seven programs.
+Liu et al.~\cite{liu2024mtcoverage} propose a coverage measure per MR. We could read only the abstract of that paper, which does not give the formula, so the measure is not evaluated here.
+
+\textbf{Group 5, input diversity}, does not run the program.
+Giramata et al.~\cite{giramata2025fairness} measure the textual diversity between a source input and its follow-up and use it to order MRs.
+Feldt et al.~\cite{feldt2016diameter} define the Test Set Diameter, the diversity of a whole suite computed with a compressor. It was not designed for MT, but it can be applied to an MT suite.
+
+\subsubsection{Comparison of the original studies}
+Table~\ref{tab:criteria} summarizes the paper behind each group, the measure each recommends and how it was evaluated.
+Most of the studies worked per MR and did not fix suite size.
+
+\input{tables/table3-criteria}
+
+Other works propose or survey criteria without comparing them empirically with one another~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen}.
+Srinivasan~\cite{srinivasan2022thesis} compares five criteria for ordering MRs on machine learning programs, but not how well they predict the fault detection of a test suite.

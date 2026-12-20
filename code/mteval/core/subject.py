@@ -12,6 +12,7 @@ from mteval.exceptions import SubjectNotFoundError
 from mteval.data_loader.cache import get_subject_dir
 from mteval.telemetry.reader import load_telemetry
 from mteval.metrics.base import get_metric
+from mteval.metrics.fault._mutation import drop_excluded_pairs
 from mteval.dataset.schema_v1 import CELL_STATUSES, cell_status_from_lists
 
 
@@ -34,6 +35,9 @@ INVALID_MUTANT_STATUSES = {
 }
 # A mutant that crashes on (almost) every pair is detected by any test; it says nothing about MR quality.
 CRASH_DOMINATED_RATE = 0.9
+# MRs whose kills do not count in the ground truth (their pairs still score the measures). Z3: SAE mostly violates its
+# relation on the original solver, so Ba et al. report no mutation score for it.
+GROUND_TRUTH_EXCLUDED_MRS = {"z3": ("sae",)}
 _SOURCE_KEYS = ("source_id", "src_test", "source", "src_id")
 
 
@@ -112,6 +116,8 @@ class Subject:
                 mr_ids[idx] = str(pair["mr"])
         if all(m is not None for m in mr_ids):
             self.telemetry["mr_ids"] = np.array(mr_ids)
+            self.telemetry["ground_truth_pairs"] = ~np.isin(
+                self.telemetry["mr_ids"], GROUND_TRUTH_EXCLUDED_MRS.get(self.subject_id, ()))
         # Source-input identity (needed by the k-MR metrics: |S_RO(t)| counts distinct sources per MR).
         for key in _SOURCE_KEYS:
             if all(isinstance(p, dict) and p.get(key) is not None for p in self.pairs):
@@ -212,7 +218,8 @@ class Subject:
             minimal_ids = {str(m) for m in minimal}
             self.telemetry["minimal_mask"] = np.array([i in minimal_ids for i in ids], dtype=bool)
         else:  # no shipped subsumption file: derive the minimal set from the kill matrix
-            self.telemetry["minimal_mask"] = minimal_mask_from_kills(self.telemetry["kill_matrix_strict"], valid)
+            self.telemetry["minimal_mask"] = minimal_mask_from_kills(
+                drop_excluded_pairs(self.telemetry["kill_matrix_strict"], self.telemetry), valid)
 
         crash_rate = crash.mean(axis=1)
         self.telemetry["mutant_crash_dominated"] = crash_rate >= CRASH_DOMINATED_RATE

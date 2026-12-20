@@ -1,10 +1,11 @@
 % Section 7.2 of chapter 7.
 \subsection{Limitations}
 \label{sec:conclusion-limitations}
-\owner{\TODO{name}}
-\begin{tomtat}
+
+Section~\ref{sec:threats} discusses the threats in detail. Four limits matter most for how the results should be used.
 \begin{itemize}
-  \item What is not covered.
+  \item \textbf{Few systems.} Eleven systems are enough to rule out large gains for BCMD and k-MR, but not to settle the case of MC.
+  \item \textbf{Mutants instead of real faults.} The seeded faults of SIR are few, and the pairs of SQLite detect only one real bug.
+  \item \textbf{Rules fixed late.} The decision rules were fixed after preliminary results, so RQ1 and RQ2 do not confirm a hypothesis registered in advance, and RQ3 and the check with seeded faults are exploratory.
+  \item \textbf{Scope.} The results hold for C/C++ programs and published MRs. The coverage measure per MR of Liu et al.~\cite{liu2024mtcoverage} could not be evaluated, because we had no access to its formula.
 \end{itemize}
-\end{tomtat}
-\TODO{write}

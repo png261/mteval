@@ -5,9 +5,10 @@ We used it to compare five published measures with branch coverage.
 None of them is reliably better than branch coverage, so branch coverage remains a sensible default.
 BCMD, k-MR and TSDm are not better.
 The advantage of MC is inconclusive, and MC is not better with minimal mutants.
-The advantage of MC and BCMD depends strongly on the system, and the share of identical pairs does not predict it for any measure.
+The advantage of MC depends strongly on the system, and we found no evidence that the share of identical pairs predicts the advantage of any measure.
+With the SIR seeded faults as the ground truth, we again found no measure better than branch coverage, but the evidence is weak because there are few faults.
 Most importantly, not fixing test suite size changes the correlation of branch coverage a lot, by +0.38 [+0.32; +0.44].
-Pooling MR combinations also changes them on the point estimate, though its CI contains 0.
+Pooling MR combinations also changes them on the point estimate, though only the CI of BCMD excludes 0.
 These two choices may help explain why the original papers report stronger results.
 We propose a five-step protocol intended to avoid these effects.
 Next, we will extend the benchmark to enough systems to settle the question for MC, about \vNeedMC{} by our estimate (Section~\ref{sec:threats}).

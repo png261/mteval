@@ -1,10 +1,32 @@
 % Section 6.4 of chapter 6.
 \subsection{RQ3: Differences across systems}
 \label{sec:eval-rq3}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Moderator analysis; answer to RQ3.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:rq3}
+
+\textbf{Answer.} The advantage depends on the system for MC only: it helps on \vRhelpsMC{} systems and is worse on \vRworseMC.
+BCMD, k-MR and TSDm never help. We found no evidence that any of the three characteristics we tested predicts where a measure helps.
+This question is exploratory, because it was defined after the first results were known.
+
+\subsubsection{Where the measures help}
+\input{tables/table6-rq3-identical}
+
+Table~\ref{tab:rq3-identical} gives the advantage on each system.
+For MC it ranges from \vRminMC{} to \vRmaxMC{}. MC helps on replace, grep and DuckDB and is worse on tot\_info.
+BCMD is worse on \vRworseBCMD{} systems (grep, print\_tokens and tot\_info).
+The two can differ on the same system: on grep, MC gains 0.21 while BCMD loses 0.15.
+
+On tot\_info, both sides execute the same lines in most pairs. The differential coverage of such a pair is empty, so MC has little to count there.
+
+\subsubsection{Can the advantage be predicted?}
+This observation suggests a predictor that needs no mutants: the share of pairs whose two sides execute exactly the same lines.
+We fitted a line to the results of each measure, with one point per system.
+For MC the slope is \vRslopeMC{} per 10 percentage points, with CI [\vRslopeLoMC; \vRslopeHiMC]. The sign is as expected, but the CI contains 0.
+The slopes of BCMD (\vRslopeBCMD), k-MR (\vRslopeKMR) and TSDm (\vRslopeTSD) are closer to 0, and their CIs contain 0 as well.
+
+We also tested two characteristics that need mutant data: the share of mutants reached by some pair, and the share of killed mutants that are killed only through crashes or timeouts (Table~\ref{tab:rq3-moderators}).
+
+\input{tables/table-rq3-moderators}
+
+Every CI that can be computed contains 0, so we found no evidence that either predicts the advantage of a measure.
+These tests are weak. With 11 systems, the characteristics also overlap with the size of the system and the source of the MRs, so their effects cannot be separated.
+The second one differs from 0 only on SQLite and DuckDB, and for TSDm the share of reached mutants varies only between 94\% and 100\%.

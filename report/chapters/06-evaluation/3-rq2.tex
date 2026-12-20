@@ -1,10 +1,46 @@
 % Section 6.3 of chapter 6.
-\subsection{RQ2: Effect of suite composition}
+\subsection{RQ2: The evaluation protocol}
 \label{sec:eval-rq2}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Results by number of MRs, pooling and $k$; answer to RQ2.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:rq2}
+
+\textbf{Answer.} Not fixing suite size changes the results most: the correlation of branch coverage is 0.51, but only 0.13 once size is controlled.
+Pooling MR combinations changes the mean $\tau_b$ of MC, BCMD and TSDm by more than 0.1, but the effect differs so much between systems that only the CI of BCMD excludes 0.
+Random MR shares raise the $\tau_b$ of BCMD by more than 0.1 as well.
+
+Table~\ref{tab:rq2-factors} summarizes the changes.
+
+\input{tables/table-rq2-factors}
+
+\subsubsection{Suite size}
+We put the suites of 25, 50 and 100 pairs into one sample.
+Size alone then reaches $\tau_b=0.67$ with the mutation score, without looking at what the tests do.
+Branch coverage reaches 0.51 and line coverage 0.43.
+
+Partial Kendall correlation removes the part explained by size.
+Branch coverage drops to 0.13 and line coverage to 0.11.
+The drop of 0.38 for branch coverage, with CI [0.32; 0.44], appears on all 11 systems.
+A study that does not fix suite size would thus report a correlation almost four times as high for the same measure.
+
+\subsubsection{Pooling relations and random shares}
+\textbf{Pooling.}
+We take suites that use a single MR and compute $\tau_b$ in two ways: within each MR, and over the suites of all MRs together.
+The suites are the same, so any difference comes from pooling.
+The mean $\tau_b$ changes by \vPoolMC{} for MC, \vPoolBCMD{} for BCMD and \vPoolTSD{} for TSDm, and by \vPoolCbr{} for branch coverage.
+The pooled value partly measures that one MR detects more than another, which is a case of Simpson's paradox: a relation seen in the whole sample differs from the relation inside its groups.
+
+The effect is not uniform. For MC it ranges from $-0.46$ on schedule to +0.60 on grep, so its CI contains 0. Only BCMD has a CI above 0, [\vPoolBCMDlo; \vPoolBCMDhi].
+
+\textbf{Random shares.}
+If each suite draws the shares of its MRs at random instead of taking equal shares, the $\tau_b$ of MC rises by \vAllocMC{} [\vAllocMClo; \vAllocMChi] and that of BCMD by \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi].
+Only the change of BCMD is above the threshold of 0.1.
+Line coverage barely changes (\vAllocCli).
+
+\subsubsection{Number of relations and number of pairs}
+Within each combination of MRs, going from one MR to all of them changes the mean $\tau_b$ of each measure in Table~\ref{tab:rq2-factors} by at most 0.02 (Figure~\ref{fig:rq2}).
+
+{\let\paperincludegraphics\includegraphics \renewcommand{\includegraphics}[2][]{\paperincludegraphics[width=\textwidth]{#2}}% full text width: the paper uses 0.68
+\input{figures/fig3-rq2-trend}}
+
+Going from 25 to 100 pairs has little effect, with two exceptions: k-MR (\vSizeKMR{} [\vSizeKMRlo; \vSizeKMRhi]) and line coverage (\vSizeCli{} [\vSizeClilo; \vSizeClihi]).
+Line coverage saturates: with 100 pairs most suites cover nearly the same lines, so it can no longer tell them apart.
+An advantage over line coverage therefore depends on the size at which it is measured.

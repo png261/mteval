@@ -33,8 +33,11 @@ Mỗi bài gốc có một cách đo chính, chọn theo mặc định hoặc kh
 Mọi biến thể khác chỉ dùng để kiểm tra độ bền.
 Đó là các đơn vị dòng, nhánh, hàm, mc\_hit, TD$_{lev}$ và các khoảng cách khác của Cao, gồm khoảng cách Hamming theo tần suất trên câu lệnh và nhánh SFHD, BFHD.
 MTcoverage của Liu và cộng sự~\cite{liu2024mtcoverage} không phải cách đo chính, vì cài đặt của chúng tôi chưa được đối chiếu với định nghĩa gốc.
-Chúng tôi chỉ báo cáo nó như một kết quả thêm ở Mục~\ref{sec:rq1}.
+Vì vậy chúng tôi không báo cáo kết quả của nó.
 Cao và Giramata đánh giá cách đo của họ theo từng MR hoặc từng cặp; việc gộp lên mức bộ test là của chúng tôi.
 Các bài gốc ở Bảng~\ref{tab:criteria} rút ra kết luận trên hệ thống, đáp án và giao thức khác nhau.
 Phần lớn đánh giá theo từng MR và không cố định kích thước bộ test, nên các kết luận này không so sánh trực tiếp với nhau được.
+
+Định nghĩa của các cách đo cho hai tính chất. Thứ nhất, \covbranch, MC và k-MR không bao giờ giảm khi thêm một cặp vào $T$, kể cả khi cặp đó không phát hiện lỗi nào. Vì vậy chúng tăng theo kích thước bộ test, và đó là lý do phải cố định kích thước. BCMD và TD là trung bình trên các cặp, nên một cặp mới cũng có thể làm chúng giảm. Thứ hai, $\mathrm{MC}_{line}(T) \le \covline(T)$ luôn đúng, vì hiệu đối xứng là tập con của hợp. Một cặp có hai bên chạy cùng tập dòng không thêm gì cho MC nhưng vẫn có thể làm \covline{} tăng.
+
 \input{tables/table3-criteria}

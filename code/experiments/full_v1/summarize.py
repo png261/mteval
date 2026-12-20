@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 import common as C
+from mteval.core.subject import GROUND_TRUTH_EXCLUDED_MRS
 
 R = C.OUT_DIR
 META = R / C.META_NAME
@@ -82,8 +83,9 @@ def dataset():
         pairs, mr, valid = C.load_pairs(s)
         muts = json.load(open(d / "mutants_all.json"))
         killed = sum(1 for x in muts if x.get("kills"))
+        left_out = {i for i, r in enumerate(mr) if r in GROUND_TRUTH_EXCLUDED_MRS.get(s, ())}
         strict = sum(1 for x in muts if set(x.get("kills") or []) - set(x.get("crashes") or [])
-                     - set(x.get("timedout") or []))
+                     - set(x.get("timedout") or []) - left_out)
         pop = json.load(open(d / "population.json")).get("population")
         pop = pop if isinstance(pop, int) else (len(pop) if hasattr(pop, "__len__") else pop)
         fids, det = C.load_faults(s, len(valid), valid)
@@ -95,7 +97,7 @@ def dataset():
                      "faults": len(fids), "faults detectable": int(det.any(axis=1).sum()) if len(fids) else 0})
     out.append(md(pd.DataFrame(rows)))
     out.append("")
-    out.append("- `killed strict` = killable mutants for the ground truth MS_mt_rel_strict (kills in crash/timeout cells removed); "
+    out.append("- `killed strict` = killable mutants for the ground truth MS_mt_rel_strict (kills in crash/timeout cells and, for Z3, on SAE pairs removed); "
                "kill matrices restricted to valid pairs.")
     out.append("- `faults`: SIR seeded versions (`faults/v*.json`, built, strict kills) or SQLite real bugs "
                "(`realbugs.json`, status ok); `faults detectable` = detected by at least one valid pair.")

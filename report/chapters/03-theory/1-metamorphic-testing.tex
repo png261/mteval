@@ -1,20 +1,38 @@
 % Section 3.1 of chapter 3.
 \subsection{Metamorphic testing}
 \label{sec:theory-metamorphic-testing}
-\owner{\TODO{name}}
 
 \subsubsection{Metamorphic relations and test pairs}
-\begin{tomtat}
-\begin{itemize}
-  \item Definition of MR, source and follow-up tests~\cite{chen1998metamorphic}; example.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+Let $P$ be a program and $R$ an MR.
+A \emph{test pair} $t=(t_a,t_b)$ consists of a \emph{source input} $t_a$ and a \emph{follow-up input} $t_b$ built from $t_a$ as $R$ prescribes.
+The pair detects a fault when the results $P(t_a)$ and $P(t_b)$ violate $R$~\cite{chen1998metamorphic}.
+An MT test suite $T$ is a set of test pairs, from one or several MRs.
+
+Take a program that computes the sum of a list, and the relation ``reversing the list does not change the sum''.
+\begin{enumerate}
+  \item The source input is $t_a = [3, 5, 2]$ and the program returns 10.
+  \item The follow-up input is $t_b = [2, 5, 3]$.
+  \item If the program returns 10 again, the pair passes. A faulty version that skips the last element returns 8 for $t_a$ and 7 for $t_b$, so the relation is violated and the fault is detected.
+\end{enumerate}
+Nobody had to know that the correct sum is 10.
+
+The example also shows a limit.
+If the fault makes the program skip the largest element, both runs return 5, the relation holds and the fault stays hidden.
+An MR detects only faults that affect the two executions differently, which is the idea behind the differential measures of Section~\ref{sec:related-adequacy-criteria-metamorphic}.
+
+A violation on the original program needs care. It can mean a real fault, but also a relation that does not hold for that input.
+The dataset therefore keeps only pairs whose relation holds on the original program (Section~\ref{sec:benchmark-metamorphic-relations-test}).
 
 \subsubsection{Metamorphic testing of database systems}
-\begin{tomtat}
-\begin{itemize}
-  \item NoREC, TLP; DBMS example.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+Two relations are used for the DBMSs in this study.
+
+\textbf{Non-optimizing Reference Engine Construction (NoREC)}~\cite{rigger2020norec} compares a query that the DBMS can optimize with an equivalent one that it cannot.
+The source query is \texttt{SELECT COUNT(*) FROM t WHERE p}. The follow-up evaluates \texttt{p} for every row and counts the true values.
+Both must give the same number. A difference points to a fault in the optimizer.
+
+\textbf{Ternary Logic Partitioning (TLP)}~\cite{rigger2020tlp} uses the fact that a condition \texttt{p} in SQL is true, false or unknown.
+Every row falls into exactly one of three parts: \texttt{p}, \texttt{NOT p} and \texttt{p IS NULL}.
+Putting the three partial results together must give the result without the condition.
+With a table holding the values 1, 5 and \texttt{NULL} and the condition \texttt{x > 3}, the parts are $\{5\}$, $\{1\}$ and $\{\texttt{NULL}\}$, and together they are the whole table.
+
+For SMT solvers, \emph{semantic fusion}~\cite{winterer2020yinyang} joins two formulas whose answers are known. Fusing two satisfiable formulas must give a satisfiable one, and fusing two unsatisfiable formulas an unsatisfiable one.

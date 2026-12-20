@@ -1,0 +1,316 @@
+subject,metric,part,tau
+tcas,MC_line,xie_mr1,
+tcas,MC_line,xie_mr2,0.296502
+tcas,MC_line,xie_mr3,
+tcas,MC_line,within (median),0.296502
+tcas,MC_line,pooled,0.634084
+tcas,BCMD,xie_mr1,-0.109108
+tcas,BCMD,xie_mr2,0.296502
+tcas,BCMD,xie_mr3,
+tcas,BCMD,within (median),0.0936966
+tcas,BCMD,pooled,0.604725
+tcas,TSDm,xie_mr1,
+tcas,TSDm,xie_mr2,
+tcas,TSDm,xie_mr3,
+tcas,TSDm,within (median),
+tcas,TSDm,pooled,
+tcas,C_branch,xie_mr1,0.046389
+tcas,C_branch,xie_mr2,-0.0503308
+tcas,C_branch,xie_mr3,-0.0292823
+tcas,C_branch,within (median),-0.0292823
+tcas,C_branch,pooled,-0.0408639
+tcas,C_line,xie_mr1,
+tcas,C_line,xie_mr2,
+tcas,C_line,xie_mr3,
+tcas,C_line,within (median),
+tcas,C_line,pooled,
+totinfo,MC_line,xie_mr1,0.036041
+totinfo,MC_line,xie_mr2,-0.14562
+totinfo,MC_line,xie_mr3,-0.0304827
+totinfo,MC_line,within (median),-0.0304827
+totinfo,MC_line,pooled,0.55551
+totinfo,BCMD,xie_mr1,0.0249326
+totinfo,BCMD,xie_mr2,-0.101656
+totinfo,BCMD,xie_mr3,0.0469016
+totinfo,BCMD,within (median),0.0249326
+totinfo,BCMD,pooled,0.289137
+totinfo,TSDm,xie_mr1,0.0195235
+totinfo,TSDm,xie_mr2,0.0330474
+totinfo,TSDm,xie_mr3,0.0259508
+totinfo,TSDm,within (median),0.0259508
+totinfo,TSDm,pooled,0.0319052
+totinfo,C_branch,xie_mr1,0.00236803
+totinfo,C_branch,xie_mr2,0.204287
+totinfo,C_branch,xie_mr3,0.0050893
+totinfo,C_branch,within (median),0.0050893
+totinfo,C_branch,pooled,0.321903
+totinfo,C_line,xie_mr1,
+totinfo,C_line,xie_mr2,0.180997
+totinfo,C_line,xie_mr3,0.0635138
+totinfo,C_line,within (median),0.122255
+totinfo,C_line,pooled,0.356644
+replace,MC_line,xie_mr1,
+replace,MC_line,xie_mr2,0.549151
+replace,MC_line,xie_mr3,0.558002
+replace,MC_line,within (median),0.553576
+replace,MC_line,pooled,0.693504
+replace,BCMD,xie_mr1,-0.0392472
+replace,BCMD,xie_mr2,-0.050731
+replace,BCMD,xie_mr3,0.0581007
+replace,BCMD,within (median),-0.0392472
+replace,BCMD,pooled,0.381343
+replace,TSDm,xie_mr1,-0.0623328
+replace,TSDm,xie_mr2,0.00324114
+replace,TSDm,xie_mr3,-0.0271324
+replace,TSDm,within (median),-0.0271324
+replace,TSDm,pooled,-0.361575
+replace,C_branch,xie_mr1,0.00475256
+replace,C_branch,xie_mr2,0.0841315
+replace,C_branch,xie_mr3,-0.0206557
+replace,C_branch,within (median),0.00475256
+replace,C_branch,pooled,0.0193372
+replace,C_line,xie_mr1,0.0387716
+replace,C_line,xie_mr2,0.0579701
+replace,C_line,xie_mr3,-0.00135456
+replace,C_line,within (median),0.0387716
+replace,C_line,pooled,0.0640285
+schedule,MC_line,xie_mr1,0.00645574
+schedule,MC_line,xie_mr2,0.0210331
+schedule,MC_line,xie_mr3,0.151822
+schedule,MC_line,within (median),0.0210331
+schedule,MC_line,pooled,-0.439204
+schedule,BCMD,xie_mr1,0.0661868
+schedule,BCMD,xie_mr2,0.00770359
+schedule,BCMD,xie_mr3,0.184219
+schedule,BCMD,within (median),0.0661868
+schedule,BCMD,pooled,0.367794
+schedule,TSDm,xie_mr1,-0.09234
+schedule,TSDm,xie_mr2,0.058868
+schedule,TSDm,xie_mr3,0.027766
+schedule,TSDm,within (median),0.027766
+schedule,TSDm,pooled,-0.135106
+schedule,C_branch,xie_mr1,0.0441178
+schedule,C_branch,xie_mr2,-0.0349321
+schedule,C_branch,xie_mr3,0.114472
+schedule,C_branch,within (median),0.0441178
+schedule,C_branch,pooled,-0.148691
+schedule,C_line,xie_mr1,-0.03588
+schedule,C_line,xie_mr2,-0.0814302
+schedule,C_line,xie_mr3,0.0902553
+schedule,C_line,within (median),-0.03588
+schedule,C_line,pooled,-0.0642568
+schedule2,MC_line,xie_mr1,0.180246
+schedule2,MC_line,xie_mr2,-0.108451
+schedule2,MC_line,xie_mr3,-0.00654467
+schedule2,MC_line,within (median),-0.00654467
+schedule2,MC_line,pooled,0.397113
+schedule2,BCMD,xie_mr1,-0.00986204
+schedule2,BCMD,xie_mr2,-0.00555385
+schedule2,BCMD,xie_mr3,0.134194
+schedule2,BCMD,within (median),-0.00555385
+schedule2,BCMD,pooled,-0.203861
+schedule2,TSDm,xie_mr1,0.0195945
+schedule2,TSDm,xie_mr2,0.00840896
+schedule2,TSDm,xie_mr3,-0.0113584
+schedule2,TSDm,within (median),0.00840896
+schedule2,TSDm,pooled,0.0942973
+schedule2,C_branch,xie_mr1,0.0162989
+schedule2,C_branch,xie_mr2,0.0395306
+schedule2,C_branch,xie_mr3,-0.00426539
+schedule2,C_branch,within (median),0.0162989
+schedule2,C_branch,pooled,0.250699
+schedule2,C_line,xie_mr1,0.0222329
+schedule2,C_line,xie_mr2,0.0707086
+schedule2,C_line,xie_mr3,-0.0498439
+schedule2,C_line,within (median),0.0222329
+schedule2,C_line,pooled,0.0652647
+print_tokens,MC_line,xie_mr1,0.230392
+print_tokens,MC_line,xie_mr2,-0.0960162
+print_tokens,MC_line,xie_mr3,0.089236
+print_tokens,MC_line,within (median),0.089236
+print_tokens,MC_line,pooled,0.378333
+print_tokens,BCMD,xie_mr1,0.0464535
+print_tokens,BCMD,xie_mr2,-0.180855
+print_tokens,BCMD,xie_mr3,-0.10512
+print_tokens,BCMD,within (median),-0.10512
+print_tokens,BCMD,pooled,0.459877
+print_tokens,TSDm,xie_mr1,-0.0532296
+print_tokens,TSDm,xie_mr2,0.0527084
+print_tokens,TSDm,xie_mr3,0.0130026
+print_tokens,TSDm,within (median),0.0130026
+print_tokens,TSDm,pooled,0.127007
+print_tokens,C_branch,xie_mr1,0.0607513
+print_tokens,C_branch,xie_mr2,0.314773
+print_tokens,C_branch,xie_mr3,0.191611
+print_tokens,C_branch,within (median),0.191611
+print_tokens,C_branch,pooled,0.403145
+print_tokens,C_line,xie_mr1,0.253769
+print_tokens,C_line,xie_mr2,-0.0394601
+print_tokens,C_line,xie_mr3,-0.0276649
+print_tokens,C_line,within (median),-0.0276649
+print_tokens,C_line,pooled,0.358651
+print_tokens2,MC_line,xie_mr1,
+print_tokens2,MC_line,xie_mr2,0.0360481
+print_tokens2,MC_line,xie_mr3,-0.0534028
+print_tokens2,MC_line,within (median),-0.00867735
+print_tokens2,MC_line,pooled,0.270686
+print_tokens2,BCMD,xie_mr1,0.138445
+print_tokens2,BCMD,xie_mr2,-0.0799009
+print_tokens2,BCMD,xie_mr3,0.0491475
+print_tokens2,BCMD,within (median),0.0491475
+print_tokens2,BCMD,pooled,0.247328
+print_tokens2,TSDm,xie_mr1,0.151687
+print_tokens2,TSDm,xie_mr2,0.00787638
+print_tokens2,TSDm,xie_mr3,0.025841
+print_tokens2,TSDm,within (median),0.025841
+print_tokens2,TSDm,pooled,-0.463986
+print_tokens2,C_branch,xie_mr1,0.115869
+print_tokens2,C_branch,xie_mr2,0.197712
+print_tokens2,C_branch,xie_mr3,-0.122203
+print_tokens2,C_branch,within (median),0.115869
+print_tokens2,C_branch,pooled,-0.0958365
+print_tokens2,C_line,xie_mr1,0.0857031
+print_tokens2,C_line,xie_mr2,0.21455
+print_tokens2,C_line,xie_mr3,-0.119341
+print_tokens2,C_line,within (median),0.0857031
+print_tokens2,C_line,pooled,-0.550192
+grep,MC_line,cao_mr1,
+grep,MC_line,cao_mr3,0.0757484
+grep,MC_line,cao_mr6,0.110933
+grep,MC_line,xie_mr1,0.0561548
+grep,MC_line,xie_mr2,0.431464
+grep,MC_line,xie_mr3,0.178003
+grep,MC_line,within (median),0.110933
+grep,MC_line,pooled,0.707294
+grep,BCMD,cao_mr1,0
+grep,BCMD,cao_mr3,0.0769021
+grep,BCMD,cao_mr6,-0.037617
+grep,BCMD,xie_mr1,-0.102762
+grep,BCMD,xie_mr2,-0.00475711
+grep,BCMD,xie_mr3,-0.0447974
+grep,BCMD,within (median),-0.0211871
+grep,BCMD,pooled,0.658925
+grep,TSDm,cao_mr1,
+grep,TSDm,cao_mr3,
+grep,TSDm,cao_mr6,
+grep,TSDm,xie_mr1,
+grep,TSDm,xie_mr2,
+grep,TSDm,xie_mr3,
+grep,TSDm,within (median),
+grep,TSDm,pooled,
+grep,C_branch,cao_mr1,0.00505641
+grep,C_branch,cao_mr3,0.13425
+grep,C_branch,cao_mr6,0.0329525
+grep,C_branch,xie_mr1,0.0507967
+grep,C_branch,xie_mr2,0.0349297
+grep,C_branch,xie_mr3,0.183427
+grep,C_branch,within (median),0.0428632
+grep,C_branch,pooled,0.342643
+grep,C_line,cao_mr1,0.0108706
+grep,C_line,cao_mr3,0.0718348
+grep,C_line,cao_mr6,0.0372337
+grep,C_line,xie_mr1,-0.0127336
+grep,C_line,xie_mr2,0.0608831
+grep,C_line,xie_mr3,0.156335
+grep,C_line,within (median),0.0490584
+grep,C_line,pooled,0.376442
+sqlite,MC_line,aggregate,0.251999
+sqlite,MC_line,distinct,0.246988
+sqlite,MC_line,groupby,0.230452
+sqlite,MC_line,having,0.277462
+sqlite,MC_line,norec,-0.0210338
+sqlite,MC_line,where,0.564903
+sqlite,MC_line,within (median),0.249493
+sqlite,MC_line,pooled,-0.0522298
+sqlite,BCMD,aggregate,0.177573
+sqlite,BCMD,distinct,0.25155
+sqlite,BCMD,groupby,0.0714593
+sqlite,BCMD,having,0.0722847
+sqlite,BCMD,norec,-0.055505
+sqlite,BCMD,where,0.423888
+sqlite,BCMD,within (median),0.124929
+sqlite,BCMD,pooled,0.0110045
+sqlite,TSDm,aggregate,
+sqlite,TSDm,distinct,
+sqlite,TSDm,groupby,
+sqlite,TSDm,having,
+sqlite,TSDm,norec,
+sqlite,TSDm,where,
+sqlite,TSDm,within (median),
+sqlite,TSDm,pooled,
+sqlite,C_branch,aggregate,0.195073
+sqlite,C_branch,distinct,0.279219
+sqlite,C_branch,groupby,0.185517
+sqlite,C_branch,having,0.317848
+sqlite,C_branch,norec,0.0521239
+sqlite,C_branch,where,0.572071
+sqlite,C_branch,within (median),0.237146
+sqlite,C_branch,pooled,0.171253
+sqlite,C_line,aggregate,0.209883
+sqlite,C_line,distinct,0.247245
+sqlite,C_line,groupby,0.216216
+sqlite,C_line,having,0.362719
+sqlite,C_line,norec,0.0112043
+sqlite,C_line,where,0.565769
+sqlite,C_line,within (median),0.231731
+sqlite,C_line,pooled,0.135748
+duckdb,MC_line,aggregate,0.377762
+duckdb,MC_line,distinct,0.210285
+duckdb,MC_line,groupby,0.15556
+duckdb,MC_line,having,0.357842
+duckdb,MC_line,norec,0.3481
+duckdb,MC_line,where,0.330699
+duckdb,MC_line,within (median),0.339399
+duckdb,MC_line,pooled,0.421176
+duckdb,BCMD,aggregate,0.207075
+duckdb,BCMD,distinct,0.11582
+duckdb,BCMD,groupby,0.0930061
+duckdb,BCMD,having,0.0940191
+duckdb,BCMD,norec,0.220565
+duckdb,BCMD,where,0.0533769
+duckdb,BCMD,within (median),0.10492
+duckdb,BCMD,pooled,-0.0584777
+duckdb,TSDm,aggregate,
+duckdb,TSDm,distinct,
+duckdb,TSDm,groupby,
+duckdb,TSDm,having,
+duckdb,TSDm,norec,
+duckdb,TSDm,where,
+duckdb,TSDm,within (median),
+duckdb,TSDm,pooled,
+duckdb,C_branch,aggregate,0.33392
+duckdb,C_branch,distinct,0.253166
+duckdb,C_branch,groupby,0.163082
+duckdb,C_branch,having,0.258319
+duckdb,C_branch,norec,0.354565
+duckdb,C_branch,where,0.0663405
+duckdb,C_branch,within (median),0.255742
+duckdb,C_branch,pooled,0.337952
+duckdb,C_line,aggregate,0.333381
+duckdb,C_line,distinct,0.220595
+duckdb,C_line,groupby,0.139418
+duckdb,C_line,having,0.246709
+duckdb,C_line,norec,0.353049
+duckdb,C_line,where,0.0977852
+duckdb,C_line,within (median),0.233652
+duckdb,C_line,pooled,0.327832
+z3,MC_line,fusion_sat,-0.0100081
+z3,MC_line,fusion_unsat,0.328655
+z3,MC_line,within (median),0.159323
+z3,MC_line,pooled,-0.0868491
+z3,BCMD,fusion_sat,0.144551
+z3,BCMD,fusion_unsat,0.205619
+z3,BCMD,within (median),0.175085
+z3,BCMD,pooled,0.597538
+z3,TSDm,fusion_sat,
+z3,TSDm,fusion_unsat,
+z3,TSDm,within (median),
+z3,TSDm,pooled,
+z3,C_branch,fusion_sat,-0.0215994
+z3,C_branch,fusion_unsat,0.102628
+z3,C_branch,within (median),0.0405141
+z3,C_branch,pooled,-0.203154
+z3,C_line,fusion_sat,-0.02609
+z3,C_line,fusion_unsat,0.114284
+z3,C_line,within (median),0.0440972
+z3,C_line,pooled,-0.170612

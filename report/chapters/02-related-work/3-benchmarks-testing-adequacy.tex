@@ -1,10 +1,38 @@
 % Section 2.3 of chapter 2.
 \subsection{Benchmarks for testing and adequacy evaluation}
 \label{sec:related-benchmarks-testing-adequacy}
-\owner{\TODO{name}}
-\begin{tomtat}
-\begin{itemize}
-  \item Defects4J, CoREBench, RCAEval, ...: comparison and gaps.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+\label{sec:bg-benchmarks}
+
+To compare the five groups, three things are needed for each test pair:
+\begin{enumerate}
+  \item[(a)] the source and follow-up inputs, labelled with their MR;
+  \item[(b)] the coverage of \emph{each side} separately;
+  \item[(c)] a kill matrix, that is, which pairs detect which faults.
+\end{enumerate}
+Without (b), groups 2 and 3 cannot be computed. Without (c), there is nothing to compare a measure with.
+Table~\ref{tab:benchmark-gaps} shows what the available artifacts contain.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What existing artifacts provide.}
+  \label{tab:benchmark-gaps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.5} L{0.8} L{0.8} L{0.9}@{}}
+    \toprule
+    Artifact & (a) Labelled pairs & (b) Coverage per side & (c) Kill matrix \\
+    \midrule
+    Defects4J~\cite{just2014defects4j} with the fault localization data~\cite{pearson2017fl} & no & per test, not per pair & yes \\ \addlinespace
+    FaRM data for CoREBench and Codeflaws~\cite{chekam2020selecting} & no & no & yes \\ \addlinespace
+    MC artifact~\cite{ba2026mcartifact} & generators only & no & summary tables \\ \addlinespace
+    MR-Scout~\cite{xu2024mrscout} & more than 11,000 tests & no & no \\ \addlinespace
+    Other MT artifacts~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact} & in part & no & results per MR or per suite \\ \addlinespace
+    \mteval{} (this study) & yes & yes & yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Datasets for conventional testing already show that such data can be shared and reused.
+Defects4J comes with a kill matrix and per-test coverage from a later study, and FaRM releases kill matrices for two C benchmarks.
+Their tests have ordinary oracles, so they contain no pairs and no MRs.
+The artifacts for MT contain MRs, but at most results per MR or per suite.
+To the best of our knowledge, \mteval{} is the first dataset that provides all of (a) to (c) for C/C++ systems.

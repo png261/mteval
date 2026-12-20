@@ -1,21 +1,27 @@
 % Section 1.3 of chapter 1.
 \subsection{Objectives and research questions}
 \label{sec:intro-objectives-research-questions}
-\owner{\TODO{name}}
 
 \subsubsection{Objectives}
-\begin{tomtat}
-\begin{itemize}
-  \item Overall and specific objectives.
-\end{itemize}
-\end{tomtat}
-\TODO{write}
+The overall objective is an independent and controlled comparison of adequacy measures for MT.
+It is split into four specific objectives:
+\begin{enumerate}
+  \item build a dataset that stores, for every test pair, the labelled inputs, the coverage of each side and the kill matrix;
+  \item build a framework that computes the published measures on these data under one protocol, with suite size fixed;
+  \item measure how well each measure predicts the mutation score, and how much the evaluation protocol itself changes the answer;
+  \item publish the data, the code and a paper that is ready for submission.
+\end{enumerate}
 
 \subsubsection{Research questions}
-\begin{tomtat}
+Each question has a decision rule, given in Section~\ref{sec:framework-evaluation-metrics}.
 \begin{itemize}
-  \item RQ1 (Effectiveness), RQ2 (Suite composition), RQ3 (Differences across systems): at least 3 RQs (course guide I.3).
-  \item Decision rule for each RQ.
+  \item \RQ{1}: For test suites of the same size, do five published adequacy measures reflect fault detection (measured by mutation score) better than branch coverage does?
+  \item \RQ{2}: How much do the results for a measure change with the evaluation protocol, for example when test suite size is not fixed?
+  \item \RQ{3}: Does the advantage of a measure over branch coverage differ across systems, and can it be known beforehand?
 \end{itemize}
-\end{tomtat}
-\TODO{write}
+
+None of the questions favours a particular measure, and each can be answered with ``no''.
+RQ3 is exploratory, because it was defined after the first results were known.
+RQ1 ends with an additional check in which seeded faults replace the mutants.
+
+For RQ1 we also report the largest gain the data still allow. A study with few systems can easily fail to find an effect, so ``no significant difference'' alone would say little. The upper bound of the interval tells a tester how much could be gained at most.
