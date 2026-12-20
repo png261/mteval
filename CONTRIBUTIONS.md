@@ -1,0 +1,89 @@
+# Đóng góp của các thành viên
+
+Nhóm KMHMT-05 · Đề tài KH-01 (MTEval) · Giảng viên hướng dẫn: Huỳnh Quyết Thắng
+
+## Cơ cấu nhóm
+
+Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia thành hai nhóm nhỏ. Nhóm họp hai buổi mỗi tuần: thứ Năm và tối Chủ nhật.
+
+| Nhóm | Trưởng nhóm | Thành viên | Phụ trách |
+|:---|:---|:---|:---|
+| Cả nhóm | Nguyễn Hữu Phương | 7 thành viên | Định hướng, framework, khung và review bài báo |
+| Nhóm nhỏ 1 | Nguyễn Khánh Chi | Vũ Thị Hạnh Trang, Nguyễn Nho Quốc Việt | Xây dựng và kiểm chứng bộ dữ liệu MTEval |
+| Nhóm nhỏ 2 | Dương Minh Đức | Nguyễn Đình Quang Anh, Nguyễn Đức Huy | Cách đo, meta-metric và ba câu hỏi nghiên cứu (RQ1–RQ3) |
+
+- **Nhóm nhỏ 1** tạo ra bộ dữ liệu: chọn hệ thống và MR, sinh cặp test, chạy mutant, lập kill matrix, đóng gói 11 gói lên Zenodo và kiểm chứng chúng tái lập được.
+- **Nhóm nhỏ 2** trả lời ba RQ: chia cách đo và meta-metric cho ba người (TV1–TV3), chạy trên các hệ thống, gộp kết quả và kiểm tra chéo kết luận.
+
+## Tóm tắt đóng góp
+
+| Thành viên | Vai trò trong nhóm | Vai trò (CRediT) | Đóng góp chính |
+|:---|:---|:---|:---|
+| Nguyễn Hữu Phương | Nhóm trưởng | Định hướng nghiên cứu, phương pháp, phần mềm, viết bản thảo, review và chỉnh sửa, điều phối | Hướng nghiên cứu và thiết kế phân tích; framework `mteval` dùng chung; khung, lập luận và bản cuối của bài báo |
+| Nguyễn Khánh Chi | Trưởng nhóm nhỏ 1 | Xây dựng dữ liệu, thực nghiệm, phần mềm, viết bản thảo, điều phối nhóm nhỏ 1 | Bộ dữ liệu MTEval gồm 11 hệ thống, công khai trên Zenodo |
+| Vũ Thị Hạnh Trang | Thành viên nhóm nhỏ 1 | Phân tích, kiểm chứng, trực quan hoá, viết bản thảo | Bằng chứng rằng thứ hạng các cách đo không phụ thuộc vào cách chọn mutant |
+| Nguyễn Nho Quốc Việt | Thành viên nhóm nhỏ 1 | Kiểm chứng, thực nghiệm, xây dựng dữ liệu | Bằng chứng rằng bộ dữ liệu tái lập được độc lập |
+| Dương Minh Đức | Trưởng nhóm nhỏ 2 | Phương pháp, phần mềm, phân tích, trực quan hoá, viết bản thảo, điều phối nhóm nhỏ 2 | Pipeline phân tích chính và kết quả đầu tiên cho RQ1–RQ3 |
+| Nguyễn Đình Quang Anh | Thành viên nhóm nhỏ 2 | Kiểm chứng, phân tích, phần mềm, viết bản thảo | Phân tích kiểm tra chéo độc lập các kết luận |
+| Nguyễn Đức Huy | Thành viên nhóm nhỏ 2 | Phần mềm, phân tích, thực nghiệm | Module phân tích gộp và đánh giá meta-metric trên dữ liệu thật |
+
+## Chi tiết từng thành viên
+
+**Nguyễn Hữu Phương** — nhóm trưởng
+- *Kết quả:* đề tài có hướng đi rõ ràng và một bài báo thống nhất từ phần việc của bảy người.
+- Tổ chức họp, chia việc cho hai nhóm nhỏ, theo dõi tiến độ; review và gộp mọi thay đổi.
+- Đề xuất chuyển từ kiểm chứng Metamorphic Coverage sang benchmark MTEval; chốt ba RQ.
+- Xây framework `mteval`: registry cách đo và meta-metric, bộ nạp và kiểm tra dữ liệu, CLI, test, CI.
+- Tạo khung bài báo (tiếng Việt và tiếng Anh, sáu định dạng), báo cáo và slide.
+- Thiết kế phân tích của bản v3 (hệ thống là đơn vị, baseline độ phủ nhánh, quy tắc kết luận); viết lại Mục IV–V cho bản v3; viết phần giới thiệu, tổng quan, thảo luận và kết luận.
+
+**Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
+- *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
+- Điều phối nhóm nhỏ 1; chốt schema gói dữ liệu v1.
+- Xây quy trình phát hành (SIR, grep, các hệ thống lớn), đóng gói và đưa 11 gói lên Zenodo.
+- Chạy toàn bộ mutant của SQLite và DuckDB; chạy lại các ô crash để kiểm tra độ ổn định.
+- Giữ catalog, datasheet và changelog khớp với các gói đã công bố.
+- Viết và hoàn thiện Mục III (benchmark) và Bảng III.
+
+**Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
+- *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
+- Chạy các gói print_tokens và print_tokens2.
+- Phân tích độ lệch của tập mutant và mutant dư thừa.
+- Sửa kill matrix chặt để loại cả ô timeout.
+- Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1.
+
+**Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
+- *Kết quả:* bộ dữ liệu được kiểm chứng tái lập độc lập từ mã nguồn.
+- Dựng lại tcas, tot_info, replace, schedule, schedule2, print_tokens và đối chiếu với các gói trên Zenodo.
+- Chạy lại để đo độ ổn định của kill.
+- Phân tích lỗi cài sẵn, lỗi thật và độ lệch của mutant; viết báo cáo kiểm chứng và bản sửa Mục III.
+
+**Dương Minh Đức** — trưởng nhóm nhỏ 2 (TV1)
+- *Kết quả:* pipeline phân tích chính và lời giải đầu tiên cho ba RQ.
+- Điều phối nhóm nhỏ 2; gộp kết quả TV1–TV3 và viết báo cáo Q1–Q3.
+- Cài đặt các cách đo độ phủ, phủ vi sai (MC), k-MR, khoảng cách thực thi, baseline ngẫu nhiên và điểm đột biến chặt.
+- Xây và chạy phân tích chính: lấy mẫu bộ test, chấm điểm, meta-metric, Hình 2, chi phí; kiểm tra meta-metric gộp và lỗi thật.
+- Sửa cách tính tập mutant tối thiểu; viết bản đầu Mục IV–V.
+
+**Nguyễn Đình Quang Anh** — thành viên nhóm nhỏ 2 (TV2)
+- *Kết quả:* các kết luận được kiểm tra lại bằng một phân tích độc lập.
+- Phụ trách chạy và đánh giá các cách đo vi sai và khoảng cách; các meta-metric quyết định và chẩn đoán.
+- Xây phân tích kiểm tra chéo: so sánh với độ phủ dòng, bootstrap ghép cặp, hiệu chỉnh Holm, power, meta-regression cho RQ3.
+- Viết phần kiểm tra chéo trong báo cáo (Mục 3.3, 5.2, 5.4, 6.5) và slide.
+
+**Nguyễn Đức Huy** — thành viên nhóm nhỏ 2 (TV3)
+- *Kết quả:* meta-metric được đánh giá trên dữ liệu thật, không chỉ trên dữ liệu mẫu.
+- Phụ trách chạy và đánh giá các cách đo dựa trên lỗi và đa dạng.
+- Xây module phân tích gộp và bộ test cho meta-metric.
+- Chạy meta-metric trên dữ liệu thật và các gói Zenodo; chạy đánh giá TV3 trên bản full v1 và viết báo cáo.
+
+## Quá trình
+
+| Giai đoạn | Thời gian | Nội dung | Kết quả |
+|:---|:---|:---|:---|
+| 1. Tìm hướng nghiên cứu | Đầu tháng 11 | Đọc và trình bày tài liệu về kiểm thử biến hình, độ đủ của bộ test, mutation testing | Chốt hướng kiểm chứng Metamorphic Coverage (Ba và cộng sự, ISSTA 2026); tìm ba lỗ hổng của bài gốc |
+| 2. Báo cáo tiến độ 1 | Tuần 16/11 | Trình bày ba lỗ hổng và ba RQ ban đầu | Quyết định chuyển sang xây benchmark MTEval; chia hai nhóm nhỏ; framework `mteval` bản đầu |
+| 3. Báo cáo tiến độ 2 | Tuần 23/11 | Trình bày MTEval: ba RQ mới, 6 gói dữ liệu đầu, kết quả sơ bộ | Chia TV1–TV3 trong nhóm nhỏ 2; chốt schema gói dữ liệu v1 |
+| 4. Bộ dữ liệu và thực nghiệm | 30/11–10/12 | Kiểm chứng dữ liệu; thống nhất kill matrix chặt; chạy phân tích chính | 11 hệ thống; toàn bộ mutant của SQLite và DuckDB; bản nháp Mục III–V; review lần 2 |
+| 5. Hoàn thiện bài báo | 13/12–19/12 | Sắp xếp theo ba RQ; review kiểm tra chéo; rút gọn bài | Công khai dữ liệu trên Zenodo; bản v3 của bài báo |
+| 6. Báo cáo và slide | Từ 20/12 | Viết báo cáo tiểu luận và slide trình bày cuối kỳ | Đang thực hiện |

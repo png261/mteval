@@ -10,7 +10,7 @@ Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05
 - `report/` – full term-paper report required by the course guide (Report)
 - `slide/` – final presentation source required by the course guide (Slide); exported PDFs go to `presentations/`
 - `presentations/` – weekly slides as PDF (Presentation)
-- Root files: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md`
+- Root files: `LICENSE`, `CONTRIBUTING.md`, `CONTRIBUTIONS.md`, `CHANGELOG.md`, `README.md`
 
 ## Rules
 
