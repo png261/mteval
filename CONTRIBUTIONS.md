@@ -39,14 +39,10 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 
 **Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
-- Điều phối nhóm nhỏ 1; chốt schema gói dữ liệu v1.
-- Xây quy trình phát hành (SIR, grep, các hệ thống lớn), đóng gói và đưa 11 gói lên Zenodo.
-- Chạy toàn bộ mutant của SQLite và DuckDB; chạy lại các ô crash để kiểm tra độ ổn định.
-- Giữ catalog, datasheet và changelog khớp với các gói đã công bố.
-- Viết và hoàn thiện Mục III (benchmark) và Bảng III.
-- Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm) vì kiểm định cũ không đủ độ phân giải; 9/36 phép so sánh có ý nghĩa.
-- Kiểm tra độ bền của kết luận: bỏ lần lượt từng hệ thống và dùng lỗi cài sẵn cho RQ1, kiểm tra cách gộp cho RQ2.
-- Sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
+- Điều phối nhóm nhỏ 1; viết và hoàn thiện Mục III (benchmark) và Bảng III.
+- Chốt schema gói dữ liệu v1; xây quy trình phát hành (SIR, grep, các hệ thống lớn), đưa 11 gói lên Zenodo và giữ catalog, datasheet, changelog khớp với các gói.
+- Chạy toàn bộ mutant của SQLite và DuckDB, chạy lại các ô crash để kiểm tra độ ổn định; sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
+- Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm); kiểm tra độ bền bằng cách bỏ từng hệ thống và dùng lỗi cài sẵn; kiểm tra cách gộp cho RQ2.
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
 - *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
