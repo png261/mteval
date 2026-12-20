@@ -10,7 +10,7 @@ command -v tectonic >/dev/null || { echo "tectonic not found: brew install tecto
 
 targets=("$@")
 if [ ${#targets[@]} -eq 0 ]; then
-  targets=(paper/ieee/vi paper/ieee/en paper/acm/en paper/lncs/en paper/elsevier/en paper/arxiv/en report presentations/final_report)
+  targets=(paper/ieee/vi paper/ieee/en paper/acm/en paper/lncs/en paper/elsevier/en paper/arxiv/en report/vi report/en presentations/final_report)
 fi
 
 pages() { command -v pdfinfo >/dev/null && pdfinfo "$1" | awk '/^Pages/ {print $2 " pages"}' || true; }

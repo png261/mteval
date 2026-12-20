@@ -1,5 +1,6 @@
 % =====================================================================
-% MTEval — Full term-paper report (IT5440, deliverable 1 of the course guide, section IV).
+% MTEval — Full term-paper report, ENGLISH version (IT5440, deliverable 1 of the course guide, section IV).
+% English translation of ../main.tex (the Vietnamese report is the reference); same layout and assets.
 % Based on the HUST GRADUATION THESIS TEMPLATE (ENG VER), translated by Trang Nguyen Minh
 % and Hanh Nguyen Hong (BKIC 611 lab). Preamble kept from the template; changes are marked [MTEval].
 % Complete for submission round 3 (20/12/2026); drafting notes (\owner, \TODO) print only with \shownotestrue in preamble.tex.
@@ -35,15 +36,15 @@
 \input{frontmatter/abbreviations}
 
 {\let\oldnumberline\numberline
-\renewcommand{\numberline}{Hình~\oldnumberline}
+\renewcommand{\numberline}{Figure~\oldnumberline}
 \listoffigures}
-\phantomsection\addcontentsline{toc}{section}{\numberline {} DANH MỤC HÌNH VẼ}
+\phantomsection\addcontentsline{toc}{section}{\numberline {} LIST OF FIGURES}
 \newpage
 
 {\let\oldnumberline\numberline
-\renewcommand{\numberline}{Bảng~\oldnumberline}
+\renewcommand{\numberline}{Table~\oldnumberline}
 \listoftables}
-\phantomsection\addcontentsline{toc}{section}{\numberline {} DANH MỤC BẢNG}
+\phantomsection\addcontentsline{toc}{section}{\numberline {} LIST OF TABLES}
 \newpage
 
 \input{frontmatter/abstract}
@@ -64,9 +65,9 @@
 \input{appendix}
 
 % [MTEval] Shared bibliography with the arXiv paper; IEEE style as the course guide (III.1.3) asks,
-% with "và cộng sự" for more than 3 authors (report copy of the .bst).
+% with "et al." for more than 3 authors (the paper's .bst).
 \clearpage
-\phantomsection\addcontentsline{toc}{section}{\numberline {}TÀI LIỆU THAM KHẢO}
-\bibliographystyle{IEEEtran-doi-vi}
-\bibliography{bstctl,../paper/content/references}
+\phantomsection\addcontentsline{toc}{section}{\numberline {}REFERENCES}
+\bibliographystyle{../../paper/content/IEEEtran-doi}
+\bibliography{bstctl,../../paper/content/references}
 \end{document}

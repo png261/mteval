@@ -1,0 +1,60 @@
+% Section 3.2 of chapter 3.
+\subsection{Adequacy Criteria for Test Suites}
+\label{sec:theory-test-adequacy-criteria}
+\label{sec:bg-adequacy}
+
+An \emph{adequacy criterion} $C$ assigns each test suite $T$ a score $C(T)$.
+A criterion is valid if test suites with higher scores tend to detect more bugs.
+The usual check is to sample many test suites, compute the score and the number of bugs detected for each, and then compute the correlation between the two quantities.
+
+\subsubsection{Code Coverage}
+Let $\mathrm{Cov}(t)$ be the set of code elements that input $t$ runs through. An element can be a line, a branch or a function.
+\begin{itemize}
+  \item \emph{Line coverage} is the fraction of lines executed at least once.
+  \item \emph{Branch coverage} is the fraction of branch outcomes taken. An \texttt{if} statement has two outcomes, so a test that follows only the true branch covers half of them. Branch coverage is stricter than line coverage.
+  \item \emph{Function coverage} is the fraction of functions called.
+\end{itemize}
+For a test pair, traditional coverage uses the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, while differential coverage uses the symmetric difference
+\begin{equation}
+  \mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b) = \bigl(\mathrm{Cov}(t_a)\setminus\mathrm{Cov}(t_b)\bigr)\cup\bigl(\mathrm{Cov}(t_b)\setminus\mathrm{Cov}(t_a)\bigr).
+  \label{eq:symdiff}
+\end{equation}
+If the source side runs through lines $\{1,2,4\}$ and the follow-up side through lines $\{1,2,5\}$ of a 10-line program, the union has 4 lines, so the line coverage is 0.4. The symmetric difference is $\{4,5\}$, so the differential score is 0.2.
+
+\subsubsection{Mutation Analysis}
+A \emph{mutant} is a copy of the program with one small change, for example \texttt{<} replaced by \texttt{<=}.
+A test \emph{kills} a mutant if it detects that change. In MT, a pair kills a mutant if the MR holds on the original program and is violated on the mutant.
+
+The results form a \emph{kill matrix} with one row per mutant and one column per pair.
+Table~\ref{tab:kill-example} gives a small example with three mutants and four pairs.
+The test suite $\{p_1,p_2\}$ kills $\mu_1$ and $\mu_2$, so it detects two of the three mutants and its mutation score is $2/3$.
+The test suite $\{p_1,p_4\}$ kills only $\mu_1$ and scores $1/3$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Example of a kill matrix: 1 means the pair kills the mutant.}
+  \label{tab:kill-example}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & $p_1$ & $p_2$ & $p_3$ & $p_4$ \\
+    \midrule
+    $\mu_1$ & 1 & 0 & 0 & 1 \\
+    $\mu_2$ & 0 & 1 & 0 & 0 \\
+    $\mu_3$ & 0 & 0 & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three properties of mutants matter later.
+\begin{itemize}
+  \item \emph{Equivalent mutants} behave exactly like the original program, so no test can kill them. They make the score look lower than it really is~\cite{kushigian2024equivalent}.
+  \item \emph{Redundant mutants} are always killed whenever another mutant is killed. They count the same weakness several times. A set without them is called \emph{minimal}~\cite{papadakis2016threats}.
+  \item \emph{Mutants are not real bugs.} Studies show that the two are related~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation depends on the kind of change~\cite{gay2023operators}.
+\end{itemize}
+
+\subsubsection{Why the Test-Suite Size Must Be Fixed}
+Both the score of a criterion and the number of bugs detected grow when tests are added.
+Suppose test suites of 10 and 100 pairs are put together in one sample. The larger suites have higher coverage and kill more mutants, so both columns rise even though coverage says nothing about which of two test suites of the same size is better.
+Inozemtseva and Holmes showed this for traditional coverage~\cite{inozemtseva2014coverage}.
+In this study, every test suite in a comparison has the same number of pairs, and RQ2 measures what happens when they do not.

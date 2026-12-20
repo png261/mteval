@@ -1,0 +1,22 @@
+% Formulas of the baseline and the five primary measures, as implemented in code/mteval/metrics
+% (coverage/_structural.py, metamorphic/_mc.py, distance/_distances.py cmd, kmr/_kmr.py, diversity/text_div.py, diversity/tsdm.py).
+\begin{table*}[t]
+  \centering
+  \caption{Formulas of the baseline and the five primary metrics for a test suite $T$ of $k$ pairs $t=(t_a,t_b)$.}
+  \label{tab:formulas}
+  \small
+  \setlength{\tabcolsep}{12pt}
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Metric & Score of $T$ & Unit & Monotone & Cost \\
+    \midrule \addlinespace[5pt]
+    \covbranch & $\displaystyle \dfrac{1}{|E|}\,\Bigl|\bigcup_{t\in T}\bigl(\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)\bigr)\Bigr|$ & branch & yes & $O(k|E|)$ \\ \addlinespace[7pt]
+    MC$_{line}$ & $\displaystyle \dfrac{1}{|E|}\,\Bigl|\bigcup_{t\in T}\bigl(\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)\bigr)\Bigr|$ & line & yes & $O(k|E|)$ \\ \addlinespace[7pt]
+    BCMD & $\displaystyle \dfrac{1}{|T|}\sum_{t\in T}\bigl|\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)\bigr|$ & branch & no & $O(k)$ after preprocessing \\ \addlinespace[7pt]
+    k-MR & $\displaystyle \dfrac{1}{|E|}\sum_{e\in E}\;\max_{\substack{t\in T\\ e\in\mathrm{Cov}(t_a)}}\min\Bigl(\dfrac{n_T(t_a)}{q},\;1\Bigr)$ & branch & yes & $O(k|E|)$ \\ \addlinespace[7pt]
+    TD & $\displaystyle \dfrac{1}{|T|}\sum_{t\in T}\Bigl[\,1-\cos\bigl(v(t_a),v(t_b)\bigr)+\dfrac{|W(t_a)\cup W(t_b)|}{w(t_a)+w(t_b)}\,\Bigr]$ & -- & no & $O(k)$ after preprocessing \\ \addlinespace[7pt]
+    TSDm & $\displaystyle \max_{0\le i\le |T|-2}\;\dfrac{Z(Y_i)-\min_{y\in Y_i}Z(y)}{\max_{y\in Y_i}Z(Y_i\setminus\{y\})}$ & -- & no & $O(k^2)$ compressions \\ \addlinespace[7pt]
+    \bottomrule
+  \end{tabular}}
+\end{table*}

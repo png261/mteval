@@ -1,0 +1,47 @@
+% Table IV — generated from results/SUMMARY.md (11 packages; meta_eval.py, run of 2026-12-08).
+% τ_b vs MS_mt_rel_strict, k = 100, m = M_s, 3 seeds pooled (300 test suites per package). RE mean: DerSimonian–Laird (Fisher z), 95% CI.
+% Column "Pooled k=25": same configuration, k = 25. "--" = undefined. 18/12: descriptive only; tests in Table tab:rq1-primary (paper_v3.py).
+% Group 4 is k-MR (A_kMR1_branch, A_kMR2_branch; numbers from results/meta/table4_rq1.csv, table4_pooled.csv); MTcoverage is at the bottom of the table.
+% Reproduce: python meta_eval.py → results/meta/table4_rq1.csv. Columns are ordered by category, then size, as in Table III.
+\begin{table*}[t]
+  \centering
+  \caption{Kendall $\tau_b$ between each metric and MS on each system ($m=M_s$, 300 test suites per package, 3 seeds); last column: mean $\tau_b$ under random effects (RE mean) at $k = 25$, without CI. $^{\star}$: primary metric (Table~\ref{tab:rq1-primary}; TD has no row of its own, see below); the other rows are variants, used only to check robustness. RE mean: DerSimonian--Laird random effects, 95\% CI, descriptive only. Bold: highest in each column. \mbox{--:}~undefined (constant score; no source-input identifier, so k-MR with $q \ge 2$ is not computed; or the input is not suitable for TD and TSDm; TD$_{lex}$ and TD$_{tfidf}$ need inputs suitable for the two reproducible components, which only replace has). pr\_tok(2): print\_tokens(2); sched(2): schedule(2). k-MR uses branch coverage. TD by Giramata et al. is TD$_{lex}$ + TD$_{tfidf}$ ($\tau_b = 0.09$ on replace); TD$_{lev}$ uses the Levenshtein distance.}
+  \label{tab:rq1}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+  \begin{tabular}{lrrrrrrrrrrrcr}
+  \toprule
+  & \multicolumn{12}{c}{$k = 100$} & $k=25$ \\
+  \cmidrule(lr){2-13}\cmidrule(lr){14-14}
+  Metric & SQLite & DuckDB & Z3 & grep & replace & pr\_tok & pr\_tok2 & sched & sched2 & tot\_info & tcas & RE mean [95\% CI] & RE mean \\
+  \midrule
+  \multicolumn{14}{l}{\textit{Baselines and random level}} \\
+  Random & 0.02 & $-$0.05 & $-$0.08 & $-$0.08 & 0.02 & 0.00 & 0.06 & $-$0.03 & $-$0.02 & $-$0.03 & 0.03 & $-$0.02 [$-$0.05; 0.02] & 0.00 \\  % C_random
+  \covline & 0.12 & 0.18 & 0.09 & 0.05 & $-$0.02 & 0.11 & 0.09 & 0.02 & $-$0.06 & 0.13 & -- & 0.07 [0.02; 0.12] & 0.13 \\  % C_line
+  \covbranch & 0.12 & 0.18 & 0.07 & 0.06 & $-$0.02 & 0.15 & \textbf{0.13} & \textbf{0.10} & 0.02 & \textbf{0.18} & 0.05 & 0.09 [0.06; 0.13] & 0.15 \\  % C_branch
+  \midrule
+  \multicolumn{14}{l}{\textit{2. Differential coverage}} \\
+  MC$_{line}^{\star}$ & 0.12 & \textbf{0.39} & 0.08 & 0.27 & 0.43 & 0.10 & 0.06 & 0.08 & 0.03 & $-$0.10 & 0.08 & 0.14 [0.05; 0.24] & 0.12 \\  % MC_line
+  MC$_{branch}$ & 0.12 & 0.37 & 0.08 & \textbf{0.30} & 0.40 & 0.12 & 0.05 & 0.04 & 0.01 & $-$0.10 & \textbf{0.17} & 0.15 [0.05; 0.24] & 0.13 \\  % MC_branch
+  MC$_{func}$ & 0.09 & \textbf{0.39} & 0.07 & $-$0.01 & 0.34 & -- & 0.10 & 0.05 & 0.00 & $-$0.12 & 0.08 & 0.10 [0.00; 0.20] & 0.07 \\  % MC_func
+  BCMD$^{\star}$ & \textbf{0.15} & 0.15 & \textbf{0.11} & $-$0.09 & 0.02 & $-$0.03 & 0.06 & 0.09 & 0.09 & $-$0.13 & 0.04 & 0.04 [$-$0.01; 0.10] & 0.06 \\  % BCMD
+  SCMD & \textbf{0.15} & 0.15 & 0.10 & $-$0.09 & $-$0.01 & $-$0.03 & 0.05 & \textbf{0.10} & 0.07 & $-$0.12 & 0.02 & 0.04 [$-$0.02; 0.09] & 0.06 \\  % SCMD
+  \midrule
+  \multicolumn{14}{l}{\textit{3. Execution frequency}} \\
+  mc\_hit & 0.09 & 0.28 & 0.05 & 0.26 & \textbf{0.47} & 0.12 & 0.04 & \textbf{0.10} & 0.04 & 0.13 & 0.08 & \textbf{0.16} [0.07; 0.24] & \textbf{0.16} \\  % C_hit_diff
+  BFHD & \textbf{0.15} & 0.04 & 0.01 & $-$0.05 & 0.13 & 0.10 & 0.02 & 0.04 & \textbf{0.17} & 0.09 & 0.04 & 0.07 [0.03; 0.11] & 0.11 \\  % BFHD
+  SFHD & \textbf{0.15} & 0.05 & 0.03 & $-$0.06 & 0.12 & 0.09 & 0.02 & 0.05 & \textbf{0.17} & 0.01 & 0.02 & 0.06 [0.02; 0.10] & 0.10 \\  % SFHD
+  \midrule
+  \multicolumn{14}{l}{\textit{4. MR-based}} \\
+  k-MR$_{q=1}$ & $-$0.02 & 0.10 & 0.10 & 0.04 & $-$0.02 & \textbf{0.26} & \textbf{0.13} & 0.09 & 0.02 & \textbf{0.18} & 0.05 & 0.08 [0.03; 0.13] & 0.14 \\  % A_kMR1_branch
+  k-MR$_{q=3}^{\star}$ & -- & -- & -- & 0.02 & $-$0.04 & 0.06 & $-$0.07 & 0.04 & 0.08 & 0.13 & $-$0.03 & 0.02 [$-$0.02; 0.07] & 0.12 \\  % A_kMR3_branch (8 packages with source ids; 18/12 replaces the k=2 row, almost identical: k=2 0.02 [-0.02; 0.07])
+  \midrule
+  \multicolumn{14}{l}{\textit{5. Input diversity}} \\
+  TD$_{lev}$ & -- & -- & -- & -- & 0.09 & $-$0.10 & $-$0.02 & 0.00 & 0.06 & $-$0.18 & -- & $-$0.02 [$-$0.11; 0.06] & $-$0.05 \\  % TD_levenshtein
+  TD$_{lex}$ & -- & -- & -- & -- & 0.09 & -- & -- & -- & -- & -- & -- & 0.09 (1 package) & $-$0.03 \\  % TD_lexical
+  TD$_{tfidf}$ & -- & -- & -- & -- & 0.04 & -- & -- & -- & -- & -- & -- & 0.04 (1 package) & $-$0.03 \\  % TD_tfidf
+  TSDm$^{\star}$ & -- & -- & -- & -- & $-$0.02 & 0.00 & 0.04 & 0.00 & 0.02 & 0.05 & -- & 0.01 [$-$0.03; 0.06] & 0.02 \\  % TSDm
+  \bottomrule
+  \end{tabular}}
+\end{table*}

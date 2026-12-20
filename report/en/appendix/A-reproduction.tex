@@ -1,0 +1,54 @@
+\subsection*{Appendix A. Installation and reproduction}\label{app:repro}
+
+\paragraph*{Links}
+The code is at \url{https://github.com/mteval-bench/mteval} and the data at \url{https://doi.org/10.5281/zenodo.24424157}.
+
+\paragraph*{Installation}
+Python 3.10 to 3.12 is required.
+\begin{verbatim}
+git clone https://github.com/mteval-bench/mteval.git
+cd mteval/code
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q
+\end{verbatim}
+
+\paragraph*{Data}
+The 11 data packages take 2.2\,GB. Each package is checked after download.
+\begin{verbatim}
+export MTEVAL_DATA_DIR=$HOME/mteval-data
+mteval dataset download tcas
+mteval dataset validate tcas --verify-hashes
+mteval dataset audit tcas
+\end{verbatim}
+The other names are totinfo, replace, schedule, schedule2, print\_tokens, print\_tokens2, grep, sqlite, duckdb and z3.
+
+\paragraph*{Main results from the stored files}
+This step takes a few seconds and needs neither the data packages nor the mutants.
+\begin{verbatim}
+cd experiments/full_v1
+python size_ci.py             # RQ2: 0.51 -> 0.13, change 0.38
+python seeded_fault_check.py  # RQ1, seeded faults
+python paper_v3.py --paper ../../../paper/content   # RQ1, RQ2, RQ3
+\end{verbatim}
+The last command writes the tables. They must match the committed tables.
+
+\paragraph*{Experiments}
+The output directory is set first, so that the committed results are not overwritten.
+\begin{verbatim}
+export MTEVAL_OUT_DIR=$PWD/experiments/output/rerun
+cd experiments/full_v1
+python make_suites.py
+python score_metrics.py --subject tcas   # once per system
+python meta_eval.py
+python summarize.py
+\end{verbatim}
+tcas takes about 15 minutes. All 11 systems take about 6 hours on 16 cores.
+
+\paragraph*{Docker}
+An image with the exact package versions downloads tcas and tot\_info, checks them and re-runs tcas.
+\begin{verbatim}
+docker build -t mteval -f Dockerfile .
+docker run --rm -v mteval-data:/data mteval
+\end{verbatim}
+The file \path{code/docs/REPRODUCIBILITY.md} describes each step, including how to rebuild a data package from the source code.

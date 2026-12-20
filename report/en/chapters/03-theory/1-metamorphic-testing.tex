@@ -1,0 +1,38 @@
+% Section 3.1 of chapter 3.
+\subsection{Metamorphic Testing}
+\label{sec:theory-metamorphic-testing}
+
+\subsubsection{Metamorphic Relations and Test Pairs}
+Consider a program $P$ and an MR $R$.
+A \emph{test pair} $t=(t_a,t_b)$ consists of a \emph{source input} $t_a$ and a \emph{follow-up input} $t_b$ generated from $t_a$ as specified by $R$.
+The test pair detects a bug when the outputs $P(t_a)$ and $P(t_b)$ violate $R$~\cite{chen1998metamorphic}.
+An MT test suite $T$ is a set of test pairs, belonging to one or more MRs.
+
+Take a program that computes the sum of a list, and the relation ``reversing the list does not change the sum''.
+\begin{enumerate}
+  \item The source input is $t_a = [3, 5, 2]$ and the program returns 10.
+  \item The follow-up input is $t_b = [2, 5, 3]$.
+  \item If the program again returns 10, the test pair passes. A faulty version that skips the last element returns 8 for $t_a$ and 7 for $t_b$, so the relation is violated and the bug is detected.
+\end{enumerate}
+No one needs to know in advance that the correct sum is 10.
+
+This example also shows a limitation.
+If the bug makes the program skip the largest element, both runs return 5, the relation still holds and the bug stays hidden.
+An MR can only detect bugs that affect the two executions differently, and this is the idea behind the differential metrics of Section~\ref{sec:related-adequacy-criteria-metamorphic}.
+
+A violation on the original program needs careful handling. It may be a real bug, but it may also be a relation that does not hold for that input.
+So the dataset keeps only the pairs for which the relation holds on the original program (Section~\ref{sec:benchmark-metamorphic-relations-test}).
+
+\subsubsection{Metamorphic Testing for Database Systems}
+Two relations are used for database management systems (DBMS) in this study.
+
+\textbf{Non-optimizing Reference Engine Construction (NoREC)}~\cite{rigger2020norec} compares a query that the DBMS can optimize with an equivalent query that it cannot.
+The source query is \texttt{SELECT COUNT(*) FROM t WHERE p}. The follow-up query evaluates \texttt{p} for every row and then counts the true values.
+Both must give the same number. A difference points to a bug in the optimizer.
+
+\textbf{Ternary Logic Partitioning (TLP)}~\cite{rigger2020tlp} relies on the fact that a condition \texttt{p} in SQL is true, false or unknown.
+Each row falls into exactly one of three parts: \texttt{p}, \texttt{NOT p} and \texttt{p IS NULL}.
+Combining the three partial results must give the result without the condition.
+For a table with the values 1, 5 and \texttt{NULL} and the condition \texttt{x > 3}, the parts are $\{5\}$, $\{1\}$ and $\{\texttt{NULL}\}$, and together they form the whole table.
+
+For SMT solvers, \emph{semantic fusion}~\cite{winterer2020yinyang} combines two formulas with known answers. Combining two satisfiable formulas must give a satisfiable formula, and combining two unsatisfiable formulas an unsatisfiable one.

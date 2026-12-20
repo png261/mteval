@@ -1,0 +1,40 @@
+% Section 4.3 of chapter 4.
+\subsection{Metamorphic relations and test pairs}
+\label{sec:benchmark-metamorphic-relations-test}
+\label{sec:mrs}
+
+\subsubsection{Sources of the relations}
+Every MR comes from published work. We wrote no MR ourselves, because an MR written by the people who evaluate the metrics could favor one of them.
+Table~\ref{tab:mr-sources} lists the sources.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Metamorphic relations and number of valid pairs for each system.}
+  \label{tab:mr-sources}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.8} c L{1.7} L{0.5}@{}}
+    \toprule
+    System & MRs & Relations and source & Valid pairs \\
+    \midrule
+    SQLite & 6 & NoREC~\cite{rigger2020norec} and five TLP variants~\cite{rigger2020tlp}, using the generator of the MC artifact~\cite{ba2026mcartifact} & 6,000 \\ \addlinespace
+    DuckDB & 6 & The same six relations & 5,990 \\ \addlinespace
+    Z3 & 3 & Semantic fusion of two satisfiable formulas and of two unsatisfiable formulas~\cite{winterer2020yinyang}; SAE, which adds random assumptions & 2,138 \\ \addlinespace
+    grep & 6 & Three relations of Xie et al.~\cite{xie2013slice} and three relations of Cao et al.~\cite{cao2013correlation} & 3,000 \\ \addlinespace
+    Seven SIR programs & 3 each & The relations of Xie et al.~\cite{xie2013slice} & 32,476 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The pairs of the three large systems are regenerated with the code of the MC artifact, because the original pairs were not released. The DBMSs have 1,000 pairs per MR.
+The grep pairs are generated from the existing SIR tests, with the input rewritten into an equivalent form or transformed so that the output changes in a known way.
+Of the ten grep relations of Cao et al., we use the three that rewrite the search pattern into an equivalent pattern and need only one test pair.
+
+\subsubsection{Valid pairs}
+A pair is removed in three cases:
+\begin{itemize}
+  \item it violates the MR on the original program, so it would count as a detection on every mutant;
+  \item its result changes between runs;
+  \item its coverage cannot be collected.
+\end{itemize}
+This removes 2,488 of the 52,092 pairs, mostly in Z3 and the SIR programs, and leaves 49,604.
+All experiments use only the valid pairs.

@@ -1,0 +1,30 @@
+\subsection*{Appendix B. Detailed results}\label{app:results}
+
+Table~\ref{tab:formulas} gives the formulas of the baseline and the five main metrics.
+Here $E$ is the set of code elements, $n_T(t_a)$ is the number of metamorphic relations (MRs) of the test suite that apply to the source input $t_a$, $v$ is the word-weight vector, $W$ is the set of words, $w$ is the word count, and $Z$ is the compressed length of a set of inputs.
+
+\input{tables/table-formulas}
+
+The results for every system, seed, test suite size and number of MRs are in the code repository.
+Table~\ref{tab:result-files} lists the files behind the main tables.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Result files in \texttt{code/experiments/full\_v1}.}
+  \label{tab:result-files}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.1} L{0.9}@{}}
+    \toprule
+    File & Content \\
+    \midrule
+    \path{results/meta_v3/rq1_primary.csv} & Conclusion of RQ1 (Table~\ref{tab:rq1-primary}) \\ \addlinespace
+    \path{results/meta/table4_rq1.csv} & $\tau_b$ per system and metric (Table~\ref{tab:rq1}) \\ \addlinespace
+    \path{results/meta_v3/per_system_test.csv} & Tests within each system \\ \addlinespace
+    \path{results/meta_v3/rq1_leave_one_out.csv} & Results when each system is left out \\ \addlinespace
+    \path{results/meta_v3/rq1_robustness.csv} & Other answers and other test suite sizes \\ \addlinespace
+    \path{results/meta/size_control.csv} & Effect of test suite size (RQ2) \\ \addlinespace
+    \path{results_combo/meta/pooling_m1.csv} & Effect of pooling (RQ2) \\ \addlinespace
+    \path{results/meta_v3/rq3_identical.csv} & Advantage per system (RQ3) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,32 @@
+% Section 6.4 of chapter 6.
+\subsection{RQ3: Differences between systems}
+\label{sec:eval-rq3}
+\label{sec:rq3}
+
+\textbf{Answer.} The advantage depends on the system only for MC: it helps on \vRhelpsMC{} systems and is worse on \vRworseMC.
+BCMD, k-MR and TSDm help nowhere. We find no evidence that any of three characteristics we tried can predict where a metric helps.
+This question is exploratory, because it was posed after the first results were available.
+
+\subsubsection{Where the metrics help}
+\input{tables/table6-rq3-identical}
+
+Table~\ref{tab:rq3-identical} gives the advantage on each system.
+For MC, it ranges from \vRminMC{} to \vRmaxMC{}. MC helps on replace, grep and DuckDB and is worse on tot\_info.
+BCMD is worse on \vRworseBCMD{} systems (grep, print\_tokens and tot\_info).
+Two metrics can differ on the same system: on grep, MC is ahead by 0.21 while BCMD is behind by 0.15.
+
+On tot\_info, the two sides run through exactly the same lines for most pairs. The differential coverage of such a pair is empty, so MC has little to count there.
+
+\subsubsection{Can the advantage be predicted?}
+This observation suggests a characteristic that can be predicted without mutants: the fraction of pairs whose two sides run through exactly the same lines.
+We fit a line to the result of each metric, with one point per system.
+For MC, the slope is \vRslopeMC{} per 10 percentage points, with CI [\vRslopeLoMC; \vRslopeHiMC]. The sign is as expected, but the CI contains 0.
+The slopes of BCMD (\vRslopeBCMD), k-MR (\vRslopeKMR) and TSDm (\vRslopeTSD) are closer to 0, and their CIs also contain 0.
+
+We also tried two characteristics that need mutation data: the fraction of mutants reached by at least one pair, and the fraction of killed mutants that are killed only through crash or timeout runs (Table~\ref{tab:rq3-moderators}).
+
+\input{tables/table-rq3-moderators}
+
+Every CI that could be computed contains 0, so we find no evidence that either of these characteristics predicts the advantage of a metric.
+These tests are weak. With 11 systems, the characteristics also coincide with the size of the system and the source of the MRs, so their effects cannot be separated.
+The second characteristic differs from 0 only on SQLite and DuckDB, and for TSDm, the fraction of mutants reached varies only from 94\% to 100\%.

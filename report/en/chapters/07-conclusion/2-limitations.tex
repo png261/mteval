@@ -1,0 +1,11 @@
+% Section 7.2 of chapter 7.
+\subsection{Limitations}
+\label{sec:conclusion-limitations}
+
+Section~\ref{sec:threats} discusses the threats in detail. Four limitations matter most for using the results.
+\begin{itemize}
+  \item \textbf{Few systems.} Eleven systems are enough to rule out large gains for BCMD and k-MR, but not enough to settle the case of MC.
+  \item \textbf{Mutants stand in for real faults.} The SIR seeded faults are few, and the SQLite pairs detect only one real bug.
+  \item \textbf{Rules fixed late.} The decision rules were fixed after the preliminary results, so RQ1 and RQ2 do not confirm a preregistered hypothesis, and RQ3 and the seeded-fault check are exploratory.
+  \item \textbf{Scope.} The results hold for C/C++ programs and the published MRs. The per-MR coverage metric of Liu et al.~\cite{liu2024mtcoverage} could not be evaluated, because we did not have access to its formula.
+\end{itemize}

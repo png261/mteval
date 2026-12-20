@@ -1,0 +1,23 @@
+% Section 1.4 of chapter 1.
+\subsection{Contributions}
+\label{sec:intro-contributions}
+
+The study makes two contributions.
+\begin{enumerate}
+  \item \textbf{The \mteval{} benchmark and framework.}
+  A per-test-pair dataset for 11 C/C++ systems: 52,092 test pairs (49,604 valid pairs), 44,403 mutants, and the line, branch and function coverage and execution counts of each side of every pair.
+  It also contains 132 seeded faults from SIR and 83 real SQLite bugs.
+  It was built in six steps, validated automatically and published with DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
+  The framework lets users add metrics, compute meta-metrics and validate new datasets.
+  \item \textbf{A controlled re-evaluation.}
+  Five published metrics, one from each original paper, are compared with branch coverage on the same ground truth and the same test suite size.
+  No metric is reliably better. Within individual systems, 9 of 36 comparisons are significant: MC is better on three systems, and the other six results are all worse.
+  To our knowledge, this is also the first independent re-evaluation of MC on the same DBMSs used in its original paper.
+
+  The evaluation protocol itself also changes the results. Not fixing the test suite size raises the $\tau_b$ of branch coverage from 0.13 to 0.51, an increase of +0.38 [+0.32; +0.44]. We also measure the effect of other choices, and we propose a five-step protocol for later studies.
+
+  We repeat the comparison with faults that are not mutants, namely the seeded faults of seven programs. There too no metric beats branch coverage, although the number of faults is still small. We also show that the metamorphic relations used for SQLite detect only 1 of the 83 real bugs.
+\end{enumerate}
+
+The study proposes no new metric. Section~\ref{sec:framework-properties} only proves elementary properties of the known metrics, properties that the design needs.
+The closest work is that of Ba et al.~\cite{ba2026mc}. We reuse their metric, systems and MRs. We add a test suite size that is fixed throughout, a stronger baseline, four metrics from other papers, and data for each individual pair.

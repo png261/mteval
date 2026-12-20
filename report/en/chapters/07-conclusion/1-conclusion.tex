@@ -1,0 +1,17 @@
+% Section 7.1 of chapter 7.
+\subsection{Conclusion}
+\label{sec:conclusion-conclusion}
+
+This study asked which published metric best predicts the fault detection ability of a metamorphic test suite when all metrics are compared under the same conditions.
+We built a dataset of 11 C/C++ systems with 49,604 valid test pairs and 44,403 mutants, and compared five metrics with branch coverage on it.
+
+\begin{itemize}
+  \item \textbf{RQ1.} None of the five metrics is reliably better than branch coverage. The CIs of BCMD and k-MR rule out gains of 0.10 or more. The mean of MC is \vDMC{} [\vLoMC; \vHiMC], so the question stays open. On the SIR seeded faults, we again find no metric better than branch coverage, but there are too few faults for a firm answer.
+  \item \textbf{RQ2.} Test suite size matters most. When it is not fixed, the correlation of branch coverage rises from 0.13 to 0.51.
+  \item \textbf{RQ3.} The advantage of MC depends on the system. We found no evidence that any of the three characteristics we tried predicts it.
+\end{itemize}
+
+For testers, this means branch coverage remains the default choice and any other metric must first be checked on the target system.
+For researchers, it means a high correlation says very little unless the test suite size has been fixed and the comparison uses a strong baseline.
+
+The objectives in Section~\ref{sec:intro-objectives-research-questions} have been met: the dataset and framework are published, the metrics are compared under one protocol, the effect of the protocol is measured, and the paper has been written. It has not yet been submitted.

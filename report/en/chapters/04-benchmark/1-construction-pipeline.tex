@@ -1,0 +1,23 @@
+% Section 4.1 of chapter 4.
+\subsection{Construction pipeline}
+\label{sec:benchmark-construction-pipeline}
+
+\mteval{} covers 11 C/C++ systems. The benchmark contains 52,092 test pairs, of which 49,604 are valid, and 44,403 mutants. It is released on Zenodo as 11 data packages, one per system~\cite{mteval2026dataset}.
+
+Every package goes through the same six steps (Figure~\ref{fig:overview}).
+\begin{enumerate}
+  \item Choose the system, its version and the published MRs.
+  \item Generate the test pairs and keep the valid ones.
+  \item Run both sides of each pair on an instrumented build and store their coverage.
+  \item Generate all mutants of the system.
+  \item Run each valid pair on every mutant and store the result in the kill matrix.
+  \item Validate the package and release it.
+\end{enumerate}
+
+\input{figures/fig1-overview}
+
+Only the first two steps depend on the system.
+The other steps use one toolchain for all systems: gcc~11.4, gcovr~6.0, clang~15 and Mull~0.34, in version-pinned Docker images.
+So a difference in results between two systems cannot come from a different coverage tool or mutation tool, with one exception: the set of mutation operators, described in Section~\ref{sec:benchmark-mutants-kill-matrix}.
+
+Steps 2, 3 and 5 provide the three kinds of data that Section~\ref{sec:related-benchmarks-testing-adequacy} lists as missing: labeled pairs, per-side coverage and the kill matrix.
