@@ -37,7 +37,8 @@ dependencies = [
     "scipy>=1.10.0",
     "statsmodels>=0.14.0",
     "httpx>=0.25.0",
-    "rapidfuzz>=3.0.0"
+    "rapidfuzz>=3.0.0",
+    "coverage>=7.0"  # py_tracer: branch arcs; without it branch data is silently empty
 ]
 
 [project.optional-dependencies]

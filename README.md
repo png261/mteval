@@ -21,6 +21,32 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 | 6 | 20262096M | Nguyễn Nho Quốc Việt | Member |
 | 7 | 20262437M | Nguyễn Đình Quang Anh | Member |
 
+## Main results
+
+MTEval is a benchmark of 11 C/C++ systems: 52,092 test pairs (49,604 valid) labeled by their metamorphic relation, with the coverage of each side and kill matrices over 44,403 mutants. Every measure is compared with branch coverage on the same ground truth (mutation score) and the same test suite size.
+
+- **RQ1 (effectiveness).** None of five published MT adequacy measures is reliably better than branch coverage. Metamorphic Coverage (MC) is inconclusive: mean gain in Kendall τ_b +0.05, 95% CI [-0.08; +0.17]. Test Set Diameter tends to be worse.
+- **RQ2 (protocol).** The protocol changes the correlations more than the choice of measure: without fixing size, branch coverage reaches τ_b = 0.51, but only 0.13 at fixed size. Pooling MR combinations raises MC by +0.16 and BCMD by +0.26 (only the CI of BCMD excludes 0).
+- **RQ3 (across systems).** The gain of a measure varies widely across systems; the share of pairs whose two sides execute identically does not predict it (exploratory).
+
+Each claim, with its data, script and verification status: [`evidence/README.md`](evidence/README.md).
+
+## Deliverables (direct links)
+
+| Deliverable | PDF | Source |
+|:---|:---|:---|
+| Paper (English, IEEE) | [`paper/ieee/en/main.pdf`](paper/ieee/en/main.pdf) | [`paper/content/en/`](paper/content/en/), [`paper/ieee/en/main.tex`](paper/ieee/en/main.tex) |
+| Paper (English, arXiv preprint) | [`paper/arxiv/en/main.pdf`](paper/arxiv/en/main.pdf) | [`paper/arxiv/en/main.tex`](paper/arxiv/en/main.tex) |
+| Paper (Vietnamese, IEEE) | [`paper/ieee/vi/main.pdf`](paper/ieee/vi/main.pdf) | [`paper/content/vi/`](paper/content/vi/) |
+| Report (term paper) | [`report/main.pdf`](report/main.pdf) | [`report/`](report/) |
+| Slides (final) | [`presentations/3rd_report.pdf`](presentations/3rd_report.pdf) | [`slide/`](slide/) |
+| Tool `mteval` | — | [`code/`](code/README.md): [INSTALL](code/INSTALL.md), [REPRODUCE](code/REPRODUCE.md) |
+| Evidence | — | [`evidence/README.md`](evidence/README.md) |
+| Research blueprint | — | [`research/README.md`](research/README.md) |
+| Response to reviews | — | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) |
+
+All PDFs are built with `./build-pdf.sh` (tectonic).
+
 ## Repository structure
 
 | Folder | Contents (Nội dung) |
