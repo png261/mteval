@@ -12,7 +12,7 @@ Guidance for AI coding agents working in this repository (MTEval, group KMHMT-05
 - `presentations/` – weekly slides as PDF (Presentation)
 - `evidence/` – table linking each claim of the paper to its data, script and verification status (Evidence)
 - `research/` – follow-up research plan (Research)
-- Root files: `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md`, `REVIEW_RESPONSE.md`
+- Root files: `LICENSE`, `CONTRIBUTING.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md`, `CHANGELOG.md`, `README.md`, `REVIEW_RESPONSE.md`
 
 ## Rules
 

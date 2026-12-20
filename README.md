@@ -34,6 +34,8 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 | [`evidence/`](evidence/README.md) | **Evidence** – Each main claim of the paper with its source data, script and verification status. |
 | [`research/`](research/README.md) | **Research** – Plan for the follow-up research. |
 | [`references/novelty_matrix.md`](references/novelty_matrix.md) | Matrix of novelty: what MTEval takes from prior work and what it adds. |
+| [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | **Contributions** – Team structure, each member's contributions and the project timeline. |
+| [`AI_USAGE.md`](AI_USAGE.md) | **AI usage** – AI tools used, their scope, and how the team verified the results. |
 | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Response to each comment of the lecturer. |
 
 ```
@@ -54,7 +56,7 @@ mteval/
 ├── slide/           # Slide: final presentation source (course guide)
 │   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
 ├── presentations/   # Presentation: weekly slides (PDF)
-├── LICENSE  CONTRIBUTING.md  CHANGELOG.md
+├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  AI_USAGE.md  CHANGELOG.md
 └── AGENTS.md  CLAUDE.md   # AI-agent guidance (each folder has its own)
 ```
 
