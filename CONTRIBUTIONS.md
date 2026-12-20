@@ -20,7 +20,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 | Thành viên | Vai trò trong nhóm | Vai trò (CRediT) | Đóng góp chính |
 |:---|:---|:---|:---|
 | Nguyễn Hữu Phương | Nhóm trưởng | Định hướng nghiên cứu, phương pháp, phần mềm, viết bản thảo, review và chỉnh sửa, điều phối | Hướng nghiên cứu và thiết kế phân tích; framework `mteval` dùng chung; khung, lập luận và bản cuối của bài báo |
-| Nguyễn Khánh Chi | Trưởng nhóm nhỏ 1 | Xây dựng dữ liệu, thực nghiệm, phần mềm, viết bản thảo, điều phối nhóm nhỏ 1 | Bộ dữ liệu MTEval gồm 11 hệ thống, công khai trên Zenodo |
+| Nguyễn Khánh Chi | Trưởng nhóm nhỏ 1 | Xây dựng dữ liệu, thực nghiệm, phần mềm, phân tích, kiểm chứng, viết bản thảo, điều phối nhóm nhỏ 1 | Bộ dữ liệu MTEval gồm 11 hệ thống, công khai trên Zenodo |
 | Vũ Thị Hạnh Trang | Thành viên nhóm nhỏ 1 | Phân tích, kiểm chứng, trực quan hoá, viết bản thảo | Bằng chứng rằng thứ hạng các cách đo không phụ thuộc vào cách chọn mutant |
 | Nguyễn Nho Quốc Việt | Thành viên nhóm nhỏ 1 | Kiểm chứng, thực nghiệm, xây dựng dữ liệu | Bằng chứng rằng bộ dữ liệu tái lập được độc lập |
 | Dương Minh Đức | Trưởng nhóm nhỏ 2 | Phương pháp, phần mềm, phân tích, trực quan hoá, viết bản thảo, điều phối nhóm nhỏ 2 | Pipeline phân tích chính và kết quả đầu tiên cho RQ1–RQ3 |
@@ -39,11 +39,11 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 
 **Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
-- Điều phối nhóm nhỏ 1; chốt schema gói dữ liệu v1.
-- Xây quy trình phát hành (SIR, grep, các hệ thống lớn), đóng gói và đưa 11 gói lên Zenodo.
-- Chạy toàn bộ mutant của SQLite và DuckDB; chạy lại các ô crash để kiểm tra độ ổn định.
-- Giữ catalog, datasheet và changelog khớp với các gói đã công bố.
-- Viết và hoàn thiện Mục III (benchmark) và Bảng III.
+- Điều phối nhóm nhỏ 1; viết và hoàn thiện Mục III (benchmark) và Bảng III.
+- Rà soát và loại dữ liệu không đo thật; chốt schema gói dữ liệu v1; xây quy trình phát hành, đưa 11 gói lên Zenodo và giữ catalog, datasheet, changelog khớp với các gói.
+- Chạy toàn bộ mutant của SQLite, DuckDB, Z3 và grep, chạy lỗi cài sẵn của SIR; chạy lại các ô crash để kiểm tra độ ổn định.
+- Sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
+- Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm); kiểm tra độ bền bằng cách bỏ từng hệ thống và dùng lỗi cài sẵn; kiểm tra cách gộp cho RQ2.
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
 - *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
