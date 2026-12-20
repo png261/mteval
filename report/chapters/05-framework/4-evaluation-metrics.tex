@@ -1,74 +1,74 @@
 % Section 5.4 of chapter 5.
 % Meta-metrics: Nguyễn Đình Quang Anh (TV2) for the decision / diagnostic / dispersion groups (code/mteval/meta_metrics/{decision,diagnostic,dispersion}/);
 % audit numbers: code/experiments/tv2_v5/results/tables/B_health.csv, A_calibration.csv (macros in paper/content/en/tables/tv2-numbers.tex).
-\subsection{Evaluation metrics}
+\subsection{Các meta-metric đánh giá}
 \label{sec:framework-evaluation-metrics}
 \owner{Nguyễn Đình Quang Anh (TV2); \TODO{name}: size control and binary-outcome meta-metrics}
 \label{sec:metrics}
 
-\subsubsection{Ground truth}
-The quality of a suite $T$ is its mutation score.
-Let $\mathrm{kill}(\mu,p)$ be true if pair $p$ kills mutant $\mu$ without a crash or timeout, and let $P$ be all valid pairs of the system. Then
+\subsubsection{Đáp án}
+Chất lượng của một bộ test $T$ là mutation score của nó.
+Gọi $\mathrm{kill}(\mu,p)$ là đúng nếu cặp $p$ kill mutant $\mu$ mà không có crash hay timeout, và gọi $P$ là tất cả các cặp hợp lệ của hệ thống. Khi đó
 \begin{equation}
   \mathrm{MS}(T)=\frac{|\{\mu\in M^{*}:\exists p\in T,\ \mathrm{kill}(\mu,p)\}|}{|M^{*}|},\qquad
   M^{*}=\{\mu:\exists p\in P,\ \mathrm{kill}(\mu,p)\}.
   \label{eq:ms-report}
 \end{equation}
-The denominator holds only the mutants that some pair can kill, so mutants that no pair detects do not lower the score.
-Two other versions are used as a check: one that keeps crash and timeout cells, and one with minimal mutants only.
+Mẫu số chỉ gồm các mutant mà một cặp nào đó có thể kill, nên các mutant không cặp nào phát hiện được không làm giảm điểm.
+Hai bản khác được dùng để kiểm tra: một bản giữ các ô crash và timeout, và một bản chỉ dùng các mutant tối thiểu.
 
-\subsubsection{Decision rules}
-Each research question has a rule that turns numbers into an answer.
+\subsubsection{Quy tắc kết luận}
+Mỗi câu hỏi nghiên cứu có một quy tắc biến các con số thành câu trả lời.
 
-\textbf{RQ1.} The verdict on a measure comes from the 95\% CI of its mean $\Delta\tau$ against branch coverage:
+\textbf{RQ1.} Kết luận về một cách đo dựa trên CI 95\% của $\Delta\tau$ trung bình của nó so với độ phủ nhánh:
 \begin{itemize}
-  \item \emph{better} or \emph{worse} if the difference is significant after Holm;
-  \item \emph{equivalent} if the whole CI lies within $\pm0.05$;
-  \item \emph{not better} if the upper bound is below 0.10;
-  \item \emph{inconclusive} otherwise;
-  \item \emph{not testable} if the measure is defined on fewer than three systems.
+  \item \emph{tốt hơn} hoặc \emph{kém hơn} nếu khác biệt có ý nghĩa sau Holm;
+  \item \emph{tương đương} nếu cả CI nằm trong $\pm0.05$;
+  \item \emph{không tốt hơn} nếu cận trên dưới 0.10;
+  \item \emph{chưa kết luận} trong trường hợp còn lại;
+  \item \emph{không kiểm định được} nếu cách đo xác định trên ít hơn ba hệ thống.
 \end{itemize}
 
-In the additional check with seeded faults, a measure counts as better than branch coverage if the whole 95\% CI of its mean $\Delta\tau$ lies above 0. The labels above are not used, because there are few faults, and the CIs are not adjusted for multiple comparisons.
+Ở phép kiểm tra thêm với lỗi cài sẵn, một cách đo được coi là tốt hơn độ phủ nhánh nếu cả CI 95\% của $\Delta\tau$ trung bình nằm trên 0. Các nhãn ở trên không được dùng, vì có ít lỗi, và các CI không hiệu chỉnh cho nhiều phép so sánh.
 
-\textbf{Within one system.} A second test asks whether a difference on a single system could be due to chance in drawing the suites. It resamples the 300 suites of the system 10,000 times and applies Holm to the measures defined on that system, at most four. It says nothing about other systems.
+\textbf{Trong một hệ thống.} Một kiểm định thứ hai hỏi liệu một khác biệt trên một hệ thống đơn lẻ có thể do ngẫu nhiên khi lấy mẫu các bộ test hay không. Nó lấy mẫu lại 300 bộ test của hệ thống 10.000 lần và áp dụng Holm cho các cách đo xác định được trên hệ thống đó, nhiều nhất bốn. Nó không cho biết gì về các hệ thống khác.
 
-\textbf{RQ2.} A choice in the protocol changes the results considerably if it changes the mean $\tau_b$ by more than 0.1 in absolute value. Its CI is reported as well.
-When suites of different sizes are mixed, the effect of size $Z$ is removed with the partial correlation
+\textbf{RQ2.} Một lựa chọn trong giao thức làm thay đổi kết quả đáng kể nếu nó làm thay đổi $\tau_b$ trung bình quá 0.1 về trị tuyệt đối. CI của nó cũng được báo cáo.
+Khi các bộ test có kích thước khác nhau bị trộn lẫn, ảnh hưởng của kích thước $Z$ được loại bỏ bằng tương quan riêng phần
 \begin{equation}
   \tau_{XY\cdot Z}=\frac{\tau_{XY}-\tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^2)(1-\tau_{YZ}^2)}},
   \label{eq:partial}
 \end{equation}
-where $X$ is the measure and $Y$ the mutation score.
+trong đó $X$ là cách đo và $Y$ là mutation score.
 
-\textbf{RQ3.} A measure \emph{helps} on a system if its $\Delta\tau$ is at least 0.10 and is \emph{worse} if it is at most $-0.10$. A characteristic predicts the advantage if the CI of the regression slope excludes 0.
+\textbf{RQ3.} Một cách đo \emph{giúp ích} trên một hệ thống nếu $\Delta\tau$ của nó từ 0.10 trở lên và \emph{kém hơn} nếu từ $-0.10$ trở xuống. Một đặc điểm dự báo được lợi thế nếu CI của hệ số góc hồi quy không chứa 0.
 
-The rules of RQ1 to RQ3 were fixed on 18 December 2026, after preliminary results were known. The test within one system was added on 19 December and the rule for seeded faults on 20 December, when the results of that check were already available.
+Các quy tắc từ RQ1 đến RQ3 được chốt ngày 18/12/2026, sau khi đã có kết quả sơ bộ. Kiểm định trong một hệ thống được bổ sung ngày 19/12 và quy tắc cho lỗi cài sẵn ngày 20/12, khi kết quả của phép kiểm đó đã có.
 
-\subsubsection{Meta-metrics}
-A \emph{meta-metric} scores a measure: it takes the measure values of many suites of the same size and their ground truth (the MT mutation score on the reached, valid mutants, without kills in crash cells) and returns one number.
-The main meta-metric is Kendall $\tau_b$ (Equation~\ref{eq:taub}); the comparison with line coverage uses $\Delta\tau$ (Equation~\ref{eq:dtau}) with the inference of Section~\ref{sec:theory-statistical-methods}.
-The framework registers further meta-metrics in three groups:
+\subsubsection{Meta-metric}
+Một \emph{meta-metric} chấm điểm một cách đo: nó nhận các giá trị cách đo của nhiều bộ test cùng kích thước và đáp án của chúng (mutation score theo MT trên các mutant đã được chạy tới, hợp lệ, không tính các kill ở ô crash) và trả về một con số.
+Meta-metric chính là Kendall $\tau_b$ (Phương trình~\ref{eq:taub}); phép so sánh với độ phủ dòng dùng $\Delta\tau$ (Phương trình~\ref{eq:dtau}) với cách suy luận ở Mục~\ref{sec:theory-statistical-methods}.
+Framework đăng ký thêm các meta-metric trong ba nhóm:
 \begin{itemize}
-  \item \emph{Decision}: what a tester gains by picking suites with the measure. \texttt{concordance\_ratio} ($(1+D)/2$ with Somers' $D$), \texttt{auc\_roc} and \texttt{a12\_median\_split} (Vargha--Delaney $A_{12}$) treat ``above the median mutation score'' as the positive class; \texttt{top10\_precision} is the share of the top 10\% by measure that is also in the top 10\% by mutation score; \texttt{selection\_regret} is the best mutation score minus the mutation score of the suite the measure would pick; \texttt{fault\_revelation\_lift} is the gain in the probability of revealing a fault in the top 10\% of suites.
-  \item \emph{Diagnostic}: warnings of false comfort. \texttt{false\_security\_rate} is the share of suites with a measure value $\ge 0.8$ that reveal nothing, \texttt{saturation\_rate} the share of suites $\ge 0.99$ that still miss faults, \texttt{false\_alarm\_rate} the share of suites scored below the median that still reach the highest mutation score.
-  \item \emph{Dispersion}: \texttt{coeff\_of\_variation}, the spread of a measure across MRs, which Ba et al.\ use as a sensitivity indicator.
+  \item \emph{Quyết định}: lợi ích mà một người kiểm thử thu được khi chọn các bộ test bằng cách đo. \texttt{concordance\_ratio} ($(1+D)/2$ với $D$ của Somers), \texttt{auc\_roc} và \texttt{a12\_median\_split} (Vargha--Delaney $A_{12}$) coi ``trên trung vị của mutation score'' là lớp dương; \texttt{top10\_precision} là tỷ lệ của top 10\% theo cách đo cũng nằm trong top 10\% theo mutation score; \texttt{selection\_regret} là mutation score tốt nhất trừ đi mutation score của bộ test mà cách đo sẽ chọn; \texttt{fault\_revelation\_lift} là mức tăng xác suất bộc lộ một lỗi trong top 10\% các bộ test.
+  \item \emph{Chẩn đoán}: cảnh báo về sự an tâm giả tạo. \texttt{false\_security\_rate} là tỷ lệ các bộ test có giá trị cách đo $\ge 0.8$ nhưng không bộc lộ gì, \texttt{saturation\_rate} là tỷ lệ các bộ test $\ge 0.99$ nhưng vẫn bỏ sót lỗi, \texttt{false\_alarm\_rate} là tỷ lệ các bộ test có điểm dưới trung vị nhưng vẫn đạt mutation score cao nhất.
+  \item \emph{Độ phân tán}: \texttt{coeff\_of\_variation}, độ trải của một cách đo qua các MR, mà Ba và cộng sự dùng làm chỉ báo độ nhạy.
 \end{itemize}
 
-\subsubsection{Audit of the meta-metrics}
-A meta-metric is only useful if it can tell a good measure from a bad one.
-We test each meta-metric with three control measures on all \tvNcells{} cells (system, MR scenario, $k$, seed): an \emph{oracle} equal to the ground truth, \emph{noise} drawn at random, and an \emph{inverted} oracle.
-A sound meta-metric must be defined on most cells, rate the oracle above the noise and the noise above the inverted oracle, and give the same ranking of real measures for two seeds (Table~\ref{tab:tv2-meta}).
+\subsubsection{Audit các meta-metric}
+Một meta-metric chỉ hữu ích nếu nó phân biệt được một cách đo tốt với một cách đo tồi.
+Chúng tôi kiểm tra mỗi meta-metric với ba cách đo đối chứng trên toàn bộ \tvNcells{} ô (hệ thống, kịch bản MR, $k$, seed): một \emph{oracle} bằng đúng đáp án, \emph{noise} lấy ngẫu nhiên, và một oracle \emph{đảo ngược}.
+Một meta-metric hợp lý phải xác định được trên hầu hết các ô, xếp oracle trên noise và noise trên oracle đảo ngược, và cho cùng thứ hạng của các cách đo thật với hai seed (Bảng~\ref{tab:tv2-meta}).
 
-The correlation-type meta-metrics pass all checks.
-$\tau_b$, \texttt{concordance\_ratio}, \texttt{auc\_roc} and \texttt{a12\_median\_split} rank the oracle above the noise in every cell, but \texttt{concordance\_ratio} is a rescaling of $\tau_b$ and \texttt{a12\_median\_split} repeats AUC, so we keep $\tau_b$ as the main meta-metric and AUC as a readable second.
-\texttt{top10\_precision}, \texttt{selection\_regret} and \texttt{false\_alarm\_rate} are noisy on 200 suites per cell (low reliability between seeds in the Cross-MR design).
+Các meta-metric kiểu tương quan qua được mọi phép kiểm.
+$\tau_b$, \texttt{concordance\_ratio}, \texttt{auc\_roc} và \texttt{a12\_median\_split} xếp oracle trên noise ở mọi ô, nhưng \texttt{concordance\_ratio} là một phép định lại thang của $\tau_b$ và \texttt{a12\_median\_split} lặp lại AUC, nên chúng tôi giữ $\tau_b$ làm meta-metric chính và AUC làm meta-metric thứ hai dễ đọc.
+\texttt{top10\_precision}, \texttt{selection\_regret} và \texttt{false\_alarm\_rate} nhiễu trên 200 bộ test mỗi ô (độ tin cậy giữa các seed thấp trong thiết kế Cross-MR).
 
-Three meta-metrics are degenerate on this data because of their input, not because of a bug in the code.
-\texttt{fault\_revelation\_lift} in the registry uses ``mutation score $>0$'' as the flag for ``the suite reveals a fault''; only \tvZeroMS{} of the \tvNsuites{} suites have a mutation score of 0, so the flag is true for nearly every suite and the lift is 0 or close to it.
-Computed per mutant instead (\texttt{lift\_per\_mutant}), as in the original definition by fault, it is informative and is the version we recommend.
-\texttt{saturation\_rate} and \texttt{false\_security\_rate} use fixed thresholds of 0.99 and 0.8 that assume values in $[0,1]$: only the six count-based distance measures, whose values are far above 1, and a few cells of \covline{} and \texttt{C\_pair} on small programs reach them, so the two are defined on only \tvSatCells{} and \tvFsCells{} of the cells (Table~\ref{tab:tv2-meta} also counts the three control measures, so its shares are higher), and the defined values carry no information: \texttt{saturation\_rate} is always 1, because the highest mutation score of any suite is \tvMaxMS{}, and \texttt{false\_security\_rate} is never above 0.02, because nearly every suite detects some mutant.
-Thresholds set on the percentiles of each measure would fix both.
-\texttt{coeff\_of\_variation} does not use the ground truth at all, so it describes sensitivity, not validity, and should only be used at MR level as Ba et al.\ do.
+Ba meta-metric suy biến trên dữ liệu này vì đầu vào của chúng, chứ không phải vì lỗi trong mã.
+\texttt{fault\_revelation\_lift} trong registry dùng ``mutation score $>0$'' làm cờ cho ``bộ test bộc lộ một lỗi''; chỉ \tvZeroMS{} trong \tvNsuites{} bộ test có mutation score bằng 0, nên cờ đúng với gần như mọi bộ test và lift bằng 0 hoặc gần 0.
+Nếu tính theo từng mutant (\texttt{lift\_per\_mutant}), như trong định nghĩa gốc theo lỗi, nó mang thông tin và là bản chúng tôi khuyến nghị.
+\texttt{saturation\_rate} và \texttt{false\_security\_rate} dùng các ngưỡng cố định 0.99 và 0.8 giả định giá trị nằm trong $[0,1]$: chỉ sáu cách đo khoảng cách dựa trên số đếm, có giá trị lớn hơn 1 rất nhiều, và vài ô của \covline{} và \texttt{C\_pair} trên các chương trình nhỏ mới đạt được, nên hai meta-metric này chỉ xác định trên \tvSatCells{} và \tvFsCells{} số ô (Bảng~\ref{tab:tv2-meta} còn tính cả ba cách đo đối chứng, nên các tỷ lệ của nó cao hơn), và các giá trị xác định được không mang thông tin: \texttt{saturation\_rate} luôn bằng 1, vì mutation score cao nhất của bất kỳ bộ test nào là \tvMaxMS{}, và \texttt{false\_security\_rate} không bao giờ vượt 0.02, vì gần như mọi bộ test đều phát hiện một mutant nào đó.
+Các ngưỡng đặt theo phân vị của từng cách đo sẽ khắc phục được cả hai.
+\texttt{coeff\_of\_variation} hoàn toàn không dùng đáp án, nên nó mô tả độ nhạy chứ không phải tính hợp lệ, và chỉ nên dùng ở mức MR như Ba và cộng sự làm.
 
 \input{tables/table7-tv2-meta}

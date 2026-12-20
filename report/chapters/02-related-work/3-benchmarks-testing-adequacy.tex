@@ -1,38 +1,38 @@
 % Section 2.3 of chapter 2.
-\subsection{Benchmarks for testing and adequacy evaluation}
+\subsection{Benchmark cho kiểm thử và đánh giá độ đủ}
 \label{sec:related-benchmarks-testing-adequacy}
 \label{sec:bg-benchmarks}
 
-To compare the five groups, three things are needed for each test pair:
+Để so sánh năm nhóm, mỗi cặp test cần có ba thứ:
 \begin{enumerate}
-  \item[(a)] the source and follow-up inputs, labelled with their MR;
-  \item[(b)] the coverage of \emph{each side} separately;
-  \item[(c)] a kill matrix, that is, which pairs detect which faults.
+  \item[(a)] input nguồn và input follow-up, kèm nhãn MR của chúng;
+  \item[(b)] độ phủ của \emph{từng bên} riêng rẽ;
+  \item[(c)] một kill matrix, tức là cặp nào phát hiện lỗi nào.
 \end{enumerate}
-Without (b), groups 2 and 3 cannot be computed. Without (c), there is nothing to compare a measure with.
-Table~\ref{tab:benchmark-gaps} shows what the available artifacts contain.
+Không có (b) thì không tính được nhóm 2 và 3. Không có (c) thì không có gì để đối chiếu một cách đo với.
+Bảng~\ref{tab:benchmark-gaps} cho thấy các artifact sẵn có chứa những gì.
 
 \begin{table}[htbp]
   \centering
-  \caption{What existing artifacts provide.}
+  \caption{Những gì các artifact hiện có cung cấp.}
   \label{tab:benchmark-gaps}
   \small
   \begin{tabularx}{\linewidth}{@{}L{1.5} L{0.8} L{0.8} L{0.9}@{}}
     \toprule
-    Artifact & (a) Labelled pairs & (b) Coverage per side & (c) Kill matrix \\
+    Artifact & (a) Cặp có nhãn & (b) Độ phủ từng bên & (c) Kill matrix \\
     \midrule
-    Defects4J~\cite{just2014defects4j} with the fault localization data~\cite{pearson2017fl} & no & per test, not per pair & yes \\ \addlinespace
-    FaRM data for CoREBench and Codeflaws~\cite{chekam2020selecting} & no & no & yes \\ \addlinespace
-    MC artifact~\cite{ba2026mcartifact} & generators only & no & summary tables \\ \addlinespace
-    MR-Scout~\cite{xu2024mrscout} & more than 11,000 tests & no & no \\ \addlinespace
-    Other MT artifacts~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact} & in part & no & results per MR or per suite \\ \addlinespace
-    \mteval{} (this study) & yes & yes & yes \\
+    Defects4J~\cite{just2014defects4j} với dữ liệu định vị lỗi~\cite{pearson2017fl} & không & theo từng test, không theo từng cặp & có \\ \addlinespace
+    Dữ liệu FaRM cho CoREBench và Codeflaws~\cite{chekam2020selecting} & không & không & có \\ \addlinespace
+    Artifact MC~\cite{ba2026mcartifact} & chỉ bộ sinh & không & bảng tổng hợp \\ \addlinespace
+    MR-Scout~\cite{xu2024mrscout} & hơn 11.000 test & không & không \\ \addlinespace
+    Các artifact MT khác~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact} & một phần & không & kết quả theo từng MR hoặc từng bộ test \\ \addlinespace
+    \mteval{} (nghiên cứu này) & có & có & có \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Datasets for conventional testing already show that such data can be shared and reused.
-Defects4J comes with a kill matrix and per-test coverage from a later study, and FaRM releases kill matrices for two C benchmarks.
-Their tests have ordinary oracles, so they contain no pairs and no MRs.
-The artifacts for MT contain MRs, but at most results per MR or per suite.
-To the best of our knowledge, \mteval{} is the first dataset that provides all of (a) to (c) for C/C++ systems.
+Các bộ dữ liệu cho kiểm thử truyền thống đã cho thấy dữ liệu như vậy có thể chia sẻ và tái sử dụng.
+Defects4J đi kèm một kill matrix và độ phủ theo từng test từ một nghiên cứu sau đó, còn FaRM công bố kill matrix cho hai benchmark C.
+Các test của chúng có oracle thông thường, nên chúng không chứa cặp và không có MR.
+Các artifact cho MT có chứa MR, nhưng nhiều nhất chỉ là kết quả theo từng MR hoặc từng bộ test.
+Theo hiểu biết của chúng tôi, \mteval{} là bộ dữ liệu đầu tiên cung cấp đủ cả (a) đến (c) cho các hệ thống C/C++.

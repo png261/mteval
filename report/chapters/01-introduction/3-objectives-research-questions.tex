@@ -1,27 +1,27 @@
 % Section 1.3 of chapter 1.
-\subsection{Objectives and research questions}
+\subsection{Mục tiêu và câu hỏi nghiên cứu}
 \label{sec:intro-objectives-research-questions}
 
-\subsubsection{Objectives}
-The overall objective is an independent and controlled comparison of adequacy measures for MT.
-It is split into four specific objectives:
+\subsubsection{Mục tiêu}
+Mục tiêu tổng thể là một phép so sánh độc lập và có kiểm soát các tiêu chí độ đủ cho MT.
+Nó được chia thành bốn mục tiêu cụ thể:
 \begin{enumerate}
-  \item build a dataset that stores, for every test pair, the labelled inputs, the coverage of each side and the kill matrix;
-  \item build a framework that computes the published measures on these data under one protocol, with suite size fixed;
-  \item measure how well each measure predicts the mutation score, and how much the evaluation protocol itself changes the answer;
-  \item publish the data, the code and a paper that is ready for submission.
+  \item xây dựng một bộ dữ liệu lưu, cho mỗi cặp test, các input đã gắn nhãn, độ phủ của từng bên và kill matrix;
+  \item xây dựng một framework tính các cách đo đã công bố trên dữ liệu này theo một giao thức duy nhất, với kích thước bộ test được cố định;
+  \item đo mức độ dự đoán mutation score của từng cách đo, và chính giao thức đánh giá làm thay đổi câu trả lời đến đâu;
+  \item công bố dữ liệu, mã nguồn và một bài báo sẵn sàng để nộp.
 \end{enumerate}
 
-\subsubsection{Research questions}
-Each question has a decision rule, given in Section~\ref{sec:framework-evaluation-metrics}.
+\subsubsection{Câu hỏi nghiên cứu}
+Mỗi câu hỏi có một quy tắc kết luận, nêu ở Mục~\ref{sec:framework-evaluation-metrics}.
 \begin{itemize}
-  \item \RQ{1}: For test suites of the same size, do five published adequacy measures reflect fault detection (measured by mutation score) better than branch coverage does?
-  \item \RQ{2}: How much do the results for a measure change with the evaluation protocol, for example when test suite size is not fixed?
-  \item \RQ{3}: Does the advantage of a measure over branch coverage differ across systems, and can it be known beforehand?
+  \item \RQ{1}: Với các bộ test cùng kích thước, năm cách đo độ đủ đã công bố có phản ánh khả năng phát hiện lỗi (đo bằng mutation score) tốt hơn độ phủ nhánh không?
+  \item \RQ{2}: Kết quả của một cách đo thay đổi đến mức nào theo giao thức đánh giá, chẳng hạn khi kích thước bộ test không được cố định?
+  \item \RQ{3}: Lợi thế của một cách đo so với độ phủ nhánh có khác nhau giữa các hệ thống không, và liệu có thể biết trước được điều đó không?
 \end{itemize}
 
-None of the questions favours a particular measure, and each can be answered with ``no''.
-RQ3 is exploratory, because it was defined after the first results were known.
-RQ1 ends with an additional check in which seeded faults replace the mutants.
+Không câu hỏi nào thiên vị một cách đo cụ thể, và mỗi câu đều có thể trả lời bằng ``không''.
+RQ3 mang tính khám phá, vì nó được xác định sau khi đã biết các kết quả đầu tiên.
+RQ1 kết thúc bằng một kiểm tra bổ sung, trong đó các lỗi cài sẵn thay cho các mutant.
 
-For RQ1 we also report the largest gain the data still allow. A study with few systems can easily fail to find an effect, so ``no significant difference'' alone would say little. The upper bound of the interval tells a tester how much could be gained at most.
+Với RQ1, chúng tôi cũng báo cáo mức lợi lớn nhất mà dữ liệu còn cho phép. Một nghiên cứu với ít hệ thống rất dễ không phát hiện ra tác động, nên chỉ nói ``không có khác biệt đáng kể'' thì sẽ nói lên rất ít. Cận trên của khoảng tin cậy cho người kiểm thử biết nhiều nhất có thể thu được lợi tới đâu.

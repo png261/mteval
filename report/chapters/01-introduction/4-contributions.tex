@@ -1,42 +1,23 @@
 % Section 1.4 of chapter 1.
-\subsection{Contributions}
+\subsection{Đóng góp}
 \label{sec:intro-contributions}
 
-The study makes two contributions.
+Nghiên cứu có hai đóng góp.
 \begin{enumerate}
-  \item \textbf{The \mteval{} benchmark and framework.}
-  A pair-level dataset for 11 C/C++ systems: 52,092 test pairs (49,604 valid), 44,403 mutants, and the line, branch and function coverage and execution counts of each side of each pair.
-  It also contains 132 seeded faults from SIR and 83 real bugs of SQLite.
-  It is built in six steps, checked automatically and published with the DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
-  The framework lets users add measures, compute meta-metrics and check new datasets.
-  \item \textbf{A controlled re-evaluation.}
-  Five published measures, one per original paper, are compared with branch coverage on the same ground truth and at the same suite size.
-  No measure is reliably better. Within single systems, 9 of 36 comparisons are significant: MC is better on three systems, and the other six results are all worse.
-  To our knowledge this is also the first independent re-evaluation of MC on the DBMSs used in its original paper.
+  \item \textbf{Benchmark và framework \mteval{}.}
+  Một bộ dữ liệu ở mức từng cặp test cho 11 hệ thống C/C++: 52.092 cặp test (49.604 cặp hợp lệ), 44.403 mutant, cùng độ phủ dòng, nhánh, hàm và số lần thực thi của từng bên của mỗi cặp.
+  Nó còn chứa 132 lỗi cài sẵn từ SIR và 83 lỗi thật của SQLite.
+  Nó được xây dựng qua sáu bước, được kiểm định tự động và công bố với DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
+  Framework cho phép người dùng thêm cách đo, tính meta-metric và kiểm định dataset mới.
+  \item \textbf{Một phép đánh giá lại có kiểm soát.}
+  Năm cách đo đã công bố, mỗi bài gốc một cách đo, được so sánh với độ phủ nhánh trên cùng đáp án và cùng kích thước bộ test.
+  Không cách đo nào tốt hơn một cách đáng tin. Trong từng hệ thống riêng lẻ, 9 trên 36 phép so sánh có ý nghĩa: MC tốt hơn ở ba hệ thống, và sáu kết quả còn lại đều là kém hơn.
+  Theo hiểu biết của chúng tôi, đây cũng là lần tái thẩm định độc lập đầu tiên của MC trên chính các DBMS được dùng trong bài báo gốc của nó.
 
-  The evaluation protocol itself changes the results. Not fixing suite size raises the $\tau_b$ of branch coverage from 0.13 to 0.51, that is, by +0.38 [+0.32; +0.44]. We also measure the effect of other choices, and propose a five-step protocol for later studies.
+  Chính giao thức đánh giá cũng làm thay đổi kết quả. Không cố định kích thước bộ test làm $\tau_b$ của độ phủ nhánh tăng từ 0,13 lên 0,51, tức là tăng +0.38 [+0.32; +0.44]. Chúng tôi cũng đo tác động của các lựa chọn khác, và đề xuất một giao thức gồm năm bước cho các nghiên cứu sau.
 
-  We repeat the comparison with faults that are not mutants, the seeded faults of seven programs. No measure beats branch coverage there either, though the faults are few. We also show that the metamorphic relations used for SQLite detect only 1 of 83 real bugs.
+  Chúng tôi lặp lại phép so sánh với các lỗi không phải mutant, là các lỗi cài sẵn của bảy chương trình. Ở đó cũng không có cách đo nào thắng độ phủ nhánh, dù số lỗi còn ít. Chúng tôi cũng cho thấy các quan hệ biến hình dùng cho SQLite chỉ phát hiện 1 trong 83 lỗi thật.
 \end{enumerate}
 
-The study proposes no new measure. Section~\ref{sec:framework-properties} proves only elementary properties of known measures, which the design needs.
-The closest work is that of Ba et al.~\cite{ba2026mc}. We reuse their measure, systems and MRs. We add a fixed suite size throughout, a stronger baseline, four measures from other papers and data for every single pair.
-
-Table~\ref{tab:contribution-evidence} shows where each contribution is described and which data support it.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Where each contribution is supported.}
-  \label{tab:contribution-evidence}
-  \small
-  \begin{tabularx}{\linewidth}{@{}L{0.9} L{0.8} L{1.3}@{}}
-    \toprule
-    Contribution & Section & Evidence \\
-    \midrule
-    Benchmark and framework & Chapters~\ref{ch:benchmark} and~\ref{ch:framework} & Zenodo record 24424157; source code of release v1.0 \\ \addlinespace
-    Re-evaluation & Section~\ref{sec:eval-rq1} & 300 test suites per system; Tables~\ref{tab:rq1-primary} and~\ref{tab:rq1} \\
-    \quad Protocol effects & Section~\ref{sec:eval-rq2} & 37,800 main suites and the suites per MR combination; Table~\ref{tab:rq2-factors} \\
-    \quad Non-mutant faults & Section~\ref{sec:eval-seeded} & 132 seeded faults of SIR, 83 SQLite bugs; Table~\ref{tab:rq1-seeded} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Nghiên cứu không đề xuất cách đo mới nào. Mục~\ref{sec:framework-properties} chỉ chứng minh những tính chất sơ cấp của các cách đo đã biết, những tính chất mà thiết kế cần đến.
+Công trình gần nhất là của Ba và cộng sự~\cite{ba2026mc}. Chúng tôi dùng lại cách đo, hệ thống và MR của họ. Chúng tôi bổ sung việc cố định kích thước bộ test xuyên suốt, một baseline mạnh hơn, bốn cách đo từ các bài báo khác và dữ liệu cho từng cặp riêng lẻ.

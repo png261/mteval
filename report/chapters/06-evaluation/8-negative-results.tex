@@ -1,63 +1,63 @@
 % Section of chapter 6: hypotheses, corrections, open problems (course notice 19/12/2026, 2.3).
 % Sources: presentations/1st_report.pdf, 2nd_report.pdf; REVIEW_RESPONSE.md; evidence/README.md; git history of 22/11/2026; results of chapter 6.
-\subsection{Negative results, corrections and open problems}
+\subsection{Kết quả âm, các sửa chữa và vấn đề còn mở}
 \label{sec:eval-negative}
 
-\subsubsection{Hypotheses and what became of them}
-Table~\ref{tab:hypotheses} lists the expectations we had during the project, including those that the data did not support.
+\subsubsection{Các giả thuyết và kết cục của chúng}
+Bảng~\ref{tab:hypotheses} liệt kê những kỳ vọng chúng tôi có trong dự án, gồm cả những kỳ vọng mà dữ liệu không ủng hộ.
 
 \begin{table}[htbp]
   \centering
-  \caption{Hypotheses of the project and their status.}
+  \caption{Các giả thuyết của dự án và trạng thái của chúng.}
   \label{tab:hypotheses}
   \small
   \begin{tabularx}{\linewidth}{@{}L{0.95} L{1.35} L{0.7}@{}}
     \toprule
-    Hypothesis (when stated) & Result & Status \\
+    Giả thuyết (khi nêu) & Kết quả & Trạng thái \\
     \midrule
-    With suite size fixed, MC still predicts better than coverage (first progress report) & \vDMC{} [\vLoMC; \vHiMC] against branch coverage; better on 3 systems, worse on 1 & Undecided \\ \addlinespace
-    Mutants in code that only one side executes are killed more often (first progress report) & Pooled odds ratio \tvMHor{} [\tvMHlo; \tvMHhi]; above 1 on \tvMHgt{} systems, below 1 on \tvMHlt{} & Not supported \\ \addlinespace
-    MC and \texttt{mc\_hit} follow fault detection best (second progress report, five systems, against line coverage) & With 11 systems against branch coverage: \vDMC{} and +0.06 [$-0.05$; +0.17] & Not confirmed \\ \addlinespace
-    BCMD, k-MR or TSDm gain at least 0.10 & Upper bounds \vHiBCMD{}, \vHiKMR{} and \vHiTSD{} & Rejected \\ \addlinespace
-    The share of pairs with identical sides predicts where MC helps & Slope \vRslopeMC{} [\vRslopeLoMC; \vRslopeHiMC] per 10 points & No evidence \\ \addlinespace
-    Without fixing suite size the correlation is inflated & +0.38 [+0.32; +0.44] for branch coverage, on all 11 systems & Supported \\ \addlinespace
-    The fuzzer guided by MC gains from restarting the database, not from MC (first progress report) & Not run; the plan was 80 campaigns of 24 hours & Open \\
+    Khi cố định kích thước bộ test, MC vẫn dự báo tốt hơn độ phủ (báo cáo tiến độ lần 1) & \vDMC{} [\vLoMC; \vHiMC] so với độ phủ nhánh; tốt hơn ở 3 hệ thống, kém hơn ở 1 & Chưa quyết định \\ \addlinespace
+    Mutant trong code mà chỉ một bên chạy qua thì bị kill thường xuyên hơn (báo cáo tiến độ lần 1) & Odds ratio gộp \tvMHor{} [\tvMHlo; \tvMHhi]; trên 1 ở \tvMHgt{} hệ thống, dưới 1 ở \tvMHlt{} & Không được ủng hộ \\ \addlinespace
+    MC và \texttt{mc\_hit} bám sát khả năng phát hiện lỗi nhất (báo cáo tiến độ lần 2, năm hệ thống, so với độ phủ dòng) & Với 11 hệ thống, so với độ phủ nhánh: \vDMC{} và +0.06 [$-0.05$; +0.17] & Không xác nhận \\ \addlinespace
+    BCMD, k-MR hoặc TSDm hơn ít nhất 0.10 & Cận trên \vHiBCMD{}, \vHiKMR{} và \vHiTSD{} & Bác bỏ \\ \addlinespace
+    Tỷ lệ cặp có hai bên giống hệt dự báo nơi MC giúp ích & Hệ số góc \vRslopeMC{} [\vRslopeLoMC; \vRslopeHiMC] cho mỗi 10 điểm & Không có bằng chứng \\ \addlinespace
+    Không cố định kích thước bộ test thì tương quan bị tăng ảo & +0.38 [+0.32; +0.44] cho độ phủ nhánh, trên cả 11 hệ thống & Được ủng hộ \\ \addlinespace
+    Fuzzer dẫn hướng bằng MC lợi từ việc khởi động lại cơ sở dữ liệu, không phải từ MC (báo cáo tiến độ lần 1) & Chưa chạy; kế hoạch là 80 chiến dịch 24 giờ & Bỏ ngỏ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-The second progress report said that MC and \texttt{mc\_hit} performed best. That statement rested on five systems and on line coverage, the weaker baseline, and we no longer make it.
+Báo cáo tiến độ lần 2 nói rằng MC và \texttt{mc\_hit} cho kết quả tốt nhất. Nhận định đó dựa trên năm hệ thống và trên độ phủ dòng, baseline yếu hơn, và chúng tôi không còn khẳng định nó nữa.
 
-\subsubsection{Corrections made during the study}
-Table~\ref{tab:corrections} lists errors we found in our own data or analysis, and how each one changed the results.
+\subsubsection{Các sửa chữa trong quá trình nghiên cứu}
+Bảng~\ref{tab:corrections} liệt kê những lỗi chúng tôi tìm thấy trong dữ liệu hoặc phân tích của mình, và mỗi lỗi đã làm thay đổi kết quả ra sao.
 
 \begin{table}[htbp]
   \centering
-  \caption{Errors found and corrected.}
+  \caption{Các lỗi được tìm thấy và sửa.}
   \label{tab:corrections}
   \small
   \begin{tabularx}{\linewidth}{@{}l L{1.1} L{0.9}@{}}
     \toprule
-    Date & Problem & Correction and effect \\
+    Ngày & Vấn đề & Cách sửa và ảnh hưởng \\
     \midrule
-    22 November & Scripts for the first packages filled in coverage or kills that had not been measured & Scripts disabled; packages rebuilt from gcov traces and executed mutants; a test compares kills with the measured input \\ \addlinespace
-    November & A crash on one side was counted as a violated MR & Crash and timeout cells are stored apart; killed mutants of DuckDB drop from 940 to 613 \\ \addlinespace
-    December & The DBMS packages used a sample of about 2,000 mutants & All mutants are run: 19,328 for SQLite and 14,328 for DuckDB \\ \addlinespace
-    December & 18,180 kill cells of SQLite from the fast runner could not be reproduced & Cells run again with plain Mull; the 5\% that differ are removed \\ \addlinespace
-    19 December & The tests within each system could not reach significance (Section~\ref{sec:resolution}) & Tests recomputed with 10,000 resamples and families of at most four \\ \addlinespace
-    19 to 20 December & Pooled and separated $\tau_b$ came from different suites & Both now use the same 150 suites per MR \\ \addlinespace
-    20 December & The text excluded the kills of the SAE pairs of Z3, but the scoring script counted them & Code corrected, 96 instead of 125 killed mutants; $\Delta\tau$ of BCMD on Z3 falls from +0.16 to +0.04 \\
+    22 tháng 11 & Script cho các gói đầu tiên điền vào độ phủ hoặc kill chưa được đo & Vô hiệu hoá script; dựng lại các gói từ trace gcov và các mutant đã chạy; một test đối chiếu kill với input đã đo \\ \addlinespace
+    Tháng 11 & Một crash ở một bên bị tính là vi phạm MR & Các ô crash và timeout được lưu riêng; mutant bị kill của DuckDB giảm từ 940 còn 613 \\ \addlinespace
+    Tháng 12 & Các gói DBMS dùng một mẫu khoảng 2.000 mutant & Chạy tất cả mutant: 19.328 cho SQLite và 14.328 cho DuckDB \\ \addlinespace
+    Tháng 12 & 18.180 ô kill của SQLite từ bộ chạy nhanh không tái hiện được & Chạy lại các ô bằng Mull thường; loại 5\% ô khác biệt \\ \addlinespace
+    19 tháng 12 & Các phép kiểm trong từng hệ thống không đạt được ý nghĩa (Mục~\ref{sec:resolution}) & Tính lại các phép kiểm với 10.000 lần lấy mẫu lại và các họ nhiều nhất bốn phép \\ \addlinespace
+    19 đến 20 tháng 12 & $\tau_b$ gộp và tách đến từ các bộ test khác nhau & Cả hai nay dùng cùng 150 bộ test cho mỗi MR \\ \addlinespace
+    20 tháng 12 & Phần chữ loại các kill của cặp SAE của Z3, nhưng script chấm điểm lại tính chúng & Sửa code, 96 thay vì 125 mutant bị kill; $\Delta\tau$ của BCMD trên Z3 giảm từ +0.16 còn +0.04 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-The last correction changed three statements. BCMD no longer helps on any system, 9 comparisons within systems are significant instead of 10, and the CI of the pooling effect on BCMD no longer contains 0. The answer to RQ1 stayed the same.
+Sửa chữa cuối làm thay đổi ba nhận định. BCMD không còn giúp ích ở hệ thống nào, 9 phép so sánh trong từng hệ thống có ý nghĩa thay vì 10, và CI của hiệu ứng gộp lên BCMD không còn chứa 0. Câu trả lời cho RQ1 giữ nguyên.
 
-\subsubsection{Problems that remain open}
+\subsubsection{Các vấn đề còn mở}
 \begin{itemize}
-  \item \textbf{Is MC better on average?} Eleven systems cannot tell (Section~\ref{sec:resolution}).
-  \item \textbf{Where does MC help?} The three characteristics we tried do not answer this, and 11 points allow only strong effects to be seen.
-  \item \textbf{Why do the NoREC pairs kill so few mutants?} Their mutation score is 0.6\% on both DBMSs, below the lowest value of Ba et al. We do not know the cause.
-  \item \textbf{Why does Z3 differ from the original study?} Its MC and mutation score are above our thresholds. The original pairs are not published, so the two sets of pairs cannot be compared.
-  \item \textbf{Would the ranking hold for real faults?} The check with seeded faults has too few faults to tell.
+  \item \textbf{MC có tốt hơn về trung bình không?} Mười một hệ thống không trả lời được (Mục~\ref{sec:resolution}).
+  \item \textbf{MC giúp ích ở đâu?} Ba đặc điểm chúng tôi đã thử không trả lời được điều này, và 11 điểm chỉ cho thấy được các ảnh hưởng mạnh.
+  \item \textbf{Vì sao các cặp NoREC kill được ít mutant đến vậy?} Mutation score của chúng là 0.6\% trên cả hai DBMS, thấp hơn giá trị thấp nhất của Ba và cộng sự. Chúng tôi chưa rõ nguyên nhân.
+  \item \textbf{Vì sao Z3 khác với nghiên cứu gốc?} MC và mutation score của nó vượt các ngưỡng của chúng tôi. Các cặp gốc không được công bố, nên không so được hai tập cặp.
+  \item \textbf{Thứ hạng có giữ được với lỗi thật không?} Phép kiểm với lỗi cài sẵn có quá ít lỗi để trả lời.
 \end{itemize}

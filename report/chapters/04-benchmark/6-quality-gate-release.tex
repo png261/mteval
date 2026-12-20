@@ -1,33 +1,33 @@
 % Section 4.6 of chapter 4.
-\subsection{Quality gate and release format}
+\subsection{Cổng kiểm định và định dạng công bố}
 \label{sec:benchmark-quality-gate-release}
 
-\subsubsection{Automatic checks}
-Every package passes the same checks before release: each file matches its hash in \texttt{MANIFEST.sha256}, each kill lies on a valid pair, and in the SIR packages the original program is not killed.
-All 11 packages pass.
+\subsubsection{Kiểm tra tự động}
+Mọi gói đều phải qua cùng các kiểm tra trước khi công bố: mỗi file khớp mã băm của nó trong \texttt{MANIFEST.sha256}, mỗi ô kill nằm trên một cặp hợp lệ, và ở các gói SIR chương trình gốc không bị kill.
+Cả 11 gói đều đạt.
 
-The check also prints warnings about properties that can bias a result: kills that come only from crashes in the DBMSs, a low share of reached mutants, and pairs of tcas whose two sides have the same coverage.
+Bước kiểm tra cũng in ra các cảnh báo về những đặc điểm có thể làm lệch kết quả: các ô kill chỉ đến từ crash ở các DBMS, tỷ lệ mutant được chạy tới thấp, và các cặp của tcas mà hai bên có cùng độ phủ.
 
-Passing means that the files agree with each other. It does not prove that the data were generated correctly.
-For that reason we re-ran part of the data in another way.
-The kill cells of SQLite were first produced with a faster method (a fork server) and then run again with plain Mull.
-Of the 387,407 cells that were run again, 18,180 (5\%) could not be reproduced and were removed.
+Đạt kiểm tra nghĩa là các file nhất quán với nhau. Nó không chứng minh rằng dữ liệu được sinh ra đúng.
+Vì lý do đó, chúng tôi chạy lại một phần dữ liệu theo một cách khác.
+Các ô kill của SQLite ban đầu được tạo bằng một phương pháp nhanh hơn (fork server), sau đó được chạy lại bằng Mull thường.
+Trong 387,407 ô được chạy lại, 18,180 ô (5\%) không tái hiện được và bị loại.
 
-\subsubsection{Validation criteria}
-No standard exists for data used to evaluate adequacy measures of MT.
-We defined four criteria, with thresholds modelled on fault datasets such as Defects4J~\cite{just2014defects4j} (Table~\ref{tab:checks}).
+\subsubsection{Tiêu chí kiểm chứng}
+Chưa có chuẩn nào cho dữ liệu dùng để đánh giá các cách đo độ đủ của MT.
+Chúng tôi đặt ra bốn tiêu chí, với các ngưỡng mô phỏng theo các bộ dữ liệu lỗi như Defects4J~\cite{just2014defects4j} (Bảng~\ref{tab:checks}).
 
 \input{tables/table-checks}
 
-Three results miss the third criterion, agreement with the original papers.
-MC and the mutation score of Z3 are above the thresholds, because the original pairs are not published and the two sides of a pair make Z3 run different engines.
-The mutation score of the NoREC pairs is 0.6\% on both DBMSs, below the lowest value of 1.6\% in Ba et al. We do not know the cause yet.
+Ba kết quả không đạt tiêu chí thứ ba, tức tiêu chí khớp với các bài báo gốc.
+MC và mutation score của Z3 vượt ngưỡng, vì các cặp gốc không được công bố và hai bên của một cặp khiến Z3 chạy các engine khác nhau.
+Mutation score của các cặp NoREC là 0,6\% trên cả hai DBMS, thấp hơn giá trị nhỏ nhất 1,6\% của Ba và cộng sự. Chúng tôi chưa rõ nguyên nhân.
 
-\subsubsection{Package content}
-A package contains the pairs with their MR labels and validity, the coverage of each side, and the result of each mutant.
-Its metadata record where the system came from, the tools, the deviations from published numbers and the known limits.
-The repository describes every field in a schema document and a datasheet.
+\subsubsection{Nội dung gói}
+Một gói gồm các cặp kèm nhãn MR và tính hợp lệ của chúng, độ phủ của từng bên, và kết quả của từng mutant.
+Metadata của gói ghi lại nguồn gốc của hệ thống, các công cụ, những chỗ lệch so với số đã công bố và các giới hạn đã biết.
+Kho mã nguồn mô tả từng trường trong một tài liệu schema và một datasheet.
 
-The packages do not include the source code of SIR and grep. A script downloads it and checks its SHA-256 hash.
-The code of \mteval{} is under the Apache-2.0 licence, and the data are released under CC-BY-4.0~\cite{mteval2026dataset}.
-Appendix~\hyperref[app:repro]{A} explains how to download and check them.
+Các gói không kèm mã nguồn của SIR và grep. Một script tải mã về và kiểm tra mã băm SHA-256 của nó.
+Mã nguồn của \mteval{} theo giấy phép Apache-2.0, còn dữ liệu được phát hành theo giấy phép CC-BY-4.0~\cite{mteval2026dataset}.
+Phụ lục~\hyperref[app:repro]{A} giải thích cách tải về và kiểm tra chúng.

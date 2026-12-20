@@ -1,29 +1,29 @@
 % Section 7.3 of chapter 7.
-\subsection{Future work}
+\subsection{Hướng phát triển}
 \label{sec:conclusion-future-work}
 
-\subsubsection{Open questions}
-\textbf{More systems.}
-To detect the mean advantage of MC measured here we would need about \vNeedMC{} systems. A more useful question needs far fewer: does MC gain at least 0.10 on average? With the spread we observed, about 28 systems suffice.
-New systems should come from other categories, such as compilers and numerical libraries.
+\subsubsection{Các câu hỏi còn mở}
+\textbf{Thêm hệ thống.}
+Để phát hiện lợi thế trung bình của MC đo được ở đây, chúng tôi cần khoảng \vNeedMC{} hệ thống. Một câu hỏi hữu ích hơn cần ít hơn nhiều: MC có hơn ít nhất 0.10 về trung bình không? Với độ lệch quan sát được, khoảng 28 hệ thống là đủ.
+Các hệ thống mới nên đến từ các thể loại khác, như trình biên dịch và thư viện số học.
 
-A hierarchical model can then account for systems that resemble each other, which the simple mean ignores:
+Khi đó một mô hình phân cấp có thể tính đến các hệ thống giống nhau, điều mà trung bình đơn giản bỏ qua:
 \begin{equation}
   \Delta\tau_s=\mu+a_{g(s)}+\beta x_s+u_s+e_s,
   \label{eq:hier}
 \end{equation}
-with $\mu$ the mean advantage, $a_{g(s)}$ the deviation of the category of system $s$, $x_s$ a characteristic of the system, $u_s$ the deviation of the system and $e_s$ the sampling error.
+với $\mu$ là lợi thế trung bình, $a_{g(s)}$ là độ lệch của thể loại của hệ thống $s$, $x_s$ là một đặc điểm của hệ thống, $u_s$ là độ lệch của hệ thống và $e_s$ là sai số lấy mẫu.
 
-\textbf{Combined measures.}
-MC and branch coverage look at different things, so a combination may rank suites better than either.
-Its weight must be chosen on some systems and tested on others, otherwise the result would be too optimistic.
+\textbf{Các cách đo kết hợp.}
+MC và độ phủ nhánh nhìn vào những thứ khác nhau, nên một cách kết hợp có thể xếp hạng các bộ test tốt hơn từng cách đo riêng.
+Trọng số của nó phải được chọn trên một số hệ thống và kiểm tra trên các hệ thống khác, nếu không kết quả sẽ quá lạc quan.
 
-\textbf{Real faults.}
-A dataset of real faults that MRs can detect would show whether the ranking found with mutants holds.
+\textbf{Lỗi thật.}
+Một bộ dữ liệu các lỗi thật mà MR có thể phát hiện sẽ cho thấy thứ hạng tìm được với mutant có giữ được hay không.
 
-Unlike in this study, the decision rules should be written down and published before the data are collected.
+Khác với nghiên cứu này, các quy tắc quyết định nên được ghi lại và công bố trước khi thu thập dữ liệu.
 
-\subsubsection{Publication}
-The paper is prepared in the formats of several publishers and will be submitted only after the supervisor agrees.
-The dataset can be described in a separate data paper.
-The folder \texttt{research/} of the repository contains the plan for continuing the work after the course.
+\subsubsection{Công bố}
+Bài báo được chuẩn bị theo định dạng của nhiều nhà xuất bản và sẽ chỉ được nộp sau khi giảng viên hướng dẫn đồng ý.
+Bộ dữ liệu có thể được mô tả trong một bài data paper riêng.
+Thư mục \texttt{research/} của kho mã chứa kế hoạch tiếp tục công việc sau khoá học.

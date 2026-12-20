@@ -1,27 +1,27 @@
 % Section 4.2 of chapter 4.
-\subsection{Subject systems}
+\subsection{Hệ thống}
 \label{sec:benchmark-subject-systems}
 \label{sec:subjects}
 
-\subsubsection{Selection}
-A system is selected if it has published MRs, builds with gcc and clang, and runs deterministically.
-The last condition matters because an MR compares two runs. If the program gives different answers for the same input, a violation says nothing about a fault.
+\subsubsection{Tiêu chí chọn}
+Một hệ thống được chọn khi nó đã có MR được công bố, build được bằng gcc và clang, và chạy tất định.
+Điều kiện cuối quan trọng vì MR so sánh hai lần chạy. Nếu chương trình cho đáp án khác nhau với cùng một input thì một vi phạm không nói lên điều gì về lỗi.
 
-Table~\ref{tab:subjects} lists the systems and their data.
+Bảng~\ref{tab:subjects} liệt kê các hệ thống và dữ liệu của chúng.
 
 \input{tables/table2-subjects}
 
-\subsubsection{Classification by category and size}
-A measure may work for one kind of program and not for another, so the systems are classified in two ways.
+\subsubsection{Phân loại theo thể loại và quy mô}
+Một cách đo có thể hiệu quả với loại chương trình này mà không hiệu quả với loại khác, nên các hệ thống được phân loại theo hai cách.
 
-The \emph{category} describes the input. DBMSs take SQL statements, SMT solvers logical formulas, and text processing programs take patterns and text.
-Scheduling programs take commands on process queues, numerical programs tables of numbers, and control programs vectors of numbers that pass through nested conditions.
+\emph{Thể loại} mô tả dạng input. DBMS nhận câu lệnh SQL, bộ giải SMT nhận công thức logic, còn chương trình xử lý văn bản nhận mẫu tìm kiếm và văn bản.
+Chương trình lập lịch nhận các lệnh trên hàng đợi tiến trình, chương trình tính toán số nhận bảng số, còn chương trình điều khiển nhận vector số đi qua nhiều điều kiện lồng nhau.
 
-The \emph{size} has three tiers: small (under 1,000 lines of code), medium (1,000 to 100,000) and large (above 100,000).
-The small tier holds the seven programs of the Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir}, the medium tier holds grep, and the large tier holds SQLite, DuckDB and Z3.
+\emph{Quy mô} gồm ba tầng: Nhỏ (dưới 1,000 dòng mã), Trung bình (1,000 đến 100,000) và Lớn (trên 100,000).
+Tầng Nhỏ gồm bảy chương trình của Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir}, tầng Trung bình gồm grep, còn tầng Lớn gồm SQLite, DuckDB và Z3.
 
-The large systems use the versions of Ba et al.~\cite{ba2026mc}, so that our results for MC can be set against theirs: SQLite check-in \texttt{c66c77} on the 3.40 branch, DuckDB~0.5.1 and Z3~4.13.0.
-The SIR programs use version~2.0, except replace at version~2.1. For grep we use version~2.4.2.
+Các hệ thống lớn dùng đúng các phiên bản của Ba và cộng sự~\cite{ba2026mc}, để kết quả MC của chúng tôi có thể đối chiếu với của họ: SQLite check-in \texttt{c66c77} trên nhánh 3.40, DuckDB~0.5.1 và Z3~4.13.0.
+Các chương trình SIR dùng bản~2.0, riêng replace dùng bản~2.1. Với grep, chúng tôi dùng bản~2.4.2.
 
-Eleven systems cannot represent all software, and the seven SIR programs are small and similar to each other.
-Section~\ref{sec:eval-discussion} returns to this limit.
+Mười một hệ thống không thể đại diện cho mọi phần mềm, và bảy chương trình SIR đều nhỏ và giống nhau.
+Mục~\ref{sec:eval-discussion} sẽ bàn lại về giới hạn này.

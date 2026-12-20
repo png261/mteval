@@ -1,27 +1,27 @@
 % Section 1.1 of chapter 1.
-\subsection{Context and motivation}
+\subsection{Bối cảnh và động cơ}
 \label{sec:intro-context-motivation}
 
-A test needs an oracle: some way to decide whether the output is correct.
-For many programs no practical oracle exists.
-Nobody can say by hand which rows a complex SQL query should return on a random database, or whether a solver is right that a large formula has no solution.
-This is the \emph{test oracle problem}.
+Một test cần có oracle: một cách nào đó để quyết định xem đầu ra có đúng hay không.
+Với nhiều chương trình thì không tồn tại một oracle khả thi.
+Không ai có thể xác định bằng tay rằng một truy vấn SQL phức tạp phải trả về những dòng nào trên một cơ sở dữ liệu ngẫu nhiên, hay liệu một solver có đúng khi kết luận rằng một công thức lớn là không thoả được hay không.
+Đây chính là \emph{bài toán test oracle}.
 
-Metamorphic testing (MT) avoids it by checking a relation between several outputs instead of each output on its own~\cite{chen1998metamorphic}.
-A \emph{metamorphic relation} (MR) states how the output must change, or stay the same, when the input is transformed in a given way.
-For example, a database can be asked for all rows of a table, and then for the rows where a condition is true, the rows where it is false and the rows where it is unknown.
-The three partial answers together must contain exactly the rows of the first answer~\cite{rigger2020tlp}.
-If they do not, the database has a fault, even though nobody knows the correct answer to either query.
-MT has found faults in database management systems (DBMSs)~\cite{rigger2020norec,rigger2020tlp}, compilers and SMT solvers~\cite{ba2026mc}.
+Kiểm thử biến hình (metamorphic testing, MT) tránh được bài toán này bằng cách kiểm tra một quan hệ giữa nhiều đầu ra thay vì kiểm tra từng đầu ra riêng lẻ~\cite{chen1998metamorphic}.
+Một \emph{quan hệ biến hình} (metamorphic relation, MR) phát biểu đầu ra phải thay đổi, hoặc giữ nguyên, như thế nào khi input được biến đổi theo một cách cho trước.
+Ví dụ, ta có thể yêu cầu cơ sở dữ liệu trả về tất cả các dòng của một bảng, rồi yêu cầu các dòng mà một điều kiện là đúng, các dòng mà nó sai và các dòng mà nó không xác định.
+Ba câu trả lời bộ phận ghép lại phải chứa đúng các dòng của câu trả lời đầu tiên~\cite{rigger2020tlp}.
+Nếu không như vậy thì cơ sở dữ liệu có lỗi, dù không ai biết đáp án đúng cho bất kỳ truy vấn nào trong số đó.
+MT đã tìm ra lỗi trong các hệ quản trị cơ sở dữ liệu (DBMS)~\cite{rigger2020norec,rigger2020tlp}, trình biên dịch và SMT solver~\cite{ba2026mc}.
 
-Once an MT test suite exists, a tester has to judge it: is it good enough, or does it need more tests?
-Two measures are normally used for this, and both have limits.
+Khi đã có một bộ test MT, người kiểm thử phải đánh giá nó: nó đã đủ tốt chưa, hay cần thêm test?
+Hai cách đo thường được dùng cho việc này, và cả hai đều có hạn chế.
 
-\textbf{Code coverage} is cheap, but it is only weakly to moderately correlated with fault detection once test suite size is controlled~\cite{inozemtseva2014coverage}.
-MT adds a problem of its own. An MR compares two executions. If both run the same code in the same way, the MR is unlikely to reveal a fault there, yet coverage still counts that code as covered~\cite{ba2026mc}.
+\textbf{Độ phủ mã} thì rẻ, nhưng chỉ tương quan thấp đến trung bình với khả năng phát hiện lỗi một khi kích thước bộ test được kiểm soát~\cite{inozemtseva2014coverage}.
+MT còn thêm một vấn đề riêng. Một MR so sánh hai lần thực thi. Nếu cả hai chạy qua cùng một đoạn mã theo cùng một cách thì MR khó lộ ra lỗi ở đó, nhưng độ phủ vẫn tính đoạn mã ấy là đã được phủ~\cite{ba2026mc}.
 
-\textbf{Mutation score} is the share of small artificial faults, called mutants, that the suite detects. It is closer to fault detection, but every test has to run on every mutant.
-Ba et al.\ report that their coverage measure is on average 359 times faster than mutation testing on the same systems~\cite{ba2026mc}.
+\textbf{Mutation score} là tỷ lệ các lỗi nhân tạo nhỏ, gọi là mutant, mà bộ test phát hiện được. Nó sát với khả năng phát hiện lỗi hơn, nhưng mọi test đều phải chạy trên mọi mutant.
+Ba và cộng sự báo cáo rằng cách đo độ phủ của họ nhanh hơn mutation testing trung bình 359 lần trên cùng các hệ thống~\cite{ba2026mc}.
 
-Researchers have therefore proposed adequacy measures made for MT. They look at the difference between the two executions of a pair~\cite{cao2013correlation,ba2026mc}, at coverage per MR~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy}, or at the diversity of the inputs~\cite{giramata2025fairness,feldt2016diameter}.
-A tester who wants to use one of them has to know which one works, and the published results do not answer that question.
+Vì vậy, các nhà nghiên cứu đã đề xuất những tiêu chí độ đủ được thiết kế riêng cho MT. Chúng xem xét độ khác biệt giữa hai lần thực thi của một cặp~\cite{cao2013correlation,ba2026mc}, độ phủ theo từng MR~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy}, hoặc độ đa dạng của các input~\cite{giramata2025fairness,feldt2016diameter}.
+Người kiểm thử muốn dùng một trong số đó phải biết cách đo nào hiệu quả, mà các kết quả đã công bố lại không trả lời được câu hỏi đó.

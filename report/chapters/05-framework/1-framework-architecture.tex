@@ -1,47 +1,47 @@
 % Section 5.1 of chapter 5.
-\subsection{Framework architecture}
+\subsection{Kiến trúc khung}
 \label{sec:framework-framework-architecture}
 
-\subsubsection{Protocol and modules}
-Figure~\ref{fig:protocol} shows the protocol. It starts from one data package and ends with one correlation per measure and system.
+\subsubsection{Giao thức và các module}
+Hình~\ref{fig:protocol} mô tả giao thức. Nó bắt đầu từ một gói dữ liệu và kết thúc với một tương quan cho mỗi cách đo và mỗi hệ thống.
 
 \input{figures/fig-protocol}
 
-The \texttt{mteval} Python package implements it.
-Table~\ref{tab:modules} lists its main modules.
+Gói Python \texttt{mteval} cài đặt giao thức này.
+Bảng~\ref{tab:modules} liệt kê các module chính của gói.
 
 \begin{table}[htbp]
   \centering
-  \caption{Main modules of the \texttt{mteval} package.}
+  \caption{Các module chính của gói \texttt{mteval}.}
   \label{tab:modules}
   \small
   \begin{tabularx}{\linewidth}{@{}L{0.7} L{1.3}@{}}
     \toprule
-    Module & Purpose \\
+    Module & Mục đích \\
     \midrule
-    \texttt{mteval.core} & Loads a package and provides pairs, coverage and kill matrix \\ \addlinespace
-    \texttt{mteval.dataset} & Downloads, validates and audits packages \\ \addlinespace
-    \texttt{mteval.metrics} & Adequacy measures and ground truths \\ \addlinespace
-    \texttt{mteval.meta\_metrics} & Scores that rate a measure, such as $\tau_b$ \\ \addlinespace
-    \texttt{mteval.cli} & Command line \\
+    \texttt{mteval.core} & Nạp một gói và cung cấp các cặp, độ phủ và kill matrix \\ \addlinespace
+    \texttt{mteval.dataset} & Tải về, kiểm tra tính hợp lệ và audit các gói \\ \addlinespace
+    \texttt{mteval.metrics} & Các cách đo độ đủ và các đáp án \\ \addlinespace
+    \texttt{mteval.meta\_metrics} & Các điểm đánh giá một cách đo, chẳng hạn $\tau_b$ \\ \addlinespace
+    \texttt{mteval.cli} & Dòng lệnh \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsubsection{Adding a measure}
-A measure is a class with one method that turns a set of pairs into a number.
-It is registered under a name, together with its source: the paper that defines it, and whether our code follows the paper or the authors' code, adapts it, or is our own variant.
-Registration without a source fails a test, so a reader can always see where a measure comes from.
+\subsubsection{Thêm một cách đo}
+Một cách đo là một lớp với một phương thức biến một tập các cặp thành một con số.
+Nó được đăng ký dưới một tên, kèm theo nguồn của nó: bài báo định nghĩa nó, và liệu mã của chúng tôi theo đúng bài báo hay mã của tác giả, là bản thích nghi, hay là biến thể riêng của chúng tôi.
+Đăng ký mà không có nguồn sẽ không qua được một test, nên người đọc luôn thấy được một cách đo đến từ đâu.
 
-After registration the measure runs under the same protocol as all others.
-The command below evaluates MC on tcas with suites of 100 pairs:
+Sau khi đăng ký, cách đo chạy theo cùng giao thức như mọi cách đo khác.
+Lệnh dưới đây đánh giá MC trên tcas với các bộ test gồm 100 cặp:
 \begin{center}
   \texttt{mteval evaluate -{}-subject tcas -{}-metric MC\_line -{}-suite-size 100}
 \end{center}
 
-\subsubsection{Verification and cost}
-Every measure has unit tests. Where the authors published code, our results are compared with it; for MC the function \texttt{diff\_cov()} of the artifact gives the same values.
+\subsubsection{Kiểm chứng và chi phí}
+Mỗi cách đo đều có unit test. Ở những chỗ tác giả công bố mã, kết quả của chúng tôi được đối chiếu với mã đó; với MC, hàm \texttt{diff\_cov()} của artifact cho cùng giá trị.
 
-We measured the computing time on 20 suites of 100 pairs per package.
-Measures based on sets (coverage, MC, \texttt{mc\_hit}, k-MR) usually need 10 to 75\,ms per suite, and at most 0.4\,s on the DBMSs.
-The distances between the two sides (BCMD, SCMD, SFHD, BFHD) need one preparation step per package, up to 77\,s and 230\,MB, after which a suite takes almost no time.
+Chúng tôi đo thời gian tính toán trên 20 bộ test gồm 100 cặp cho mỗi gói.
+Các cách đo dựa trên tập (độ phủ, MC, \texttt{mc\_hit}, k-MR) thường cần 10 đến 75\,ms cho một bộ test, và nhiều nhất 0.4\,s trên các DBMS.
+Các khoảng cách giữa hai bên (BCMD, SCMD, SFHD, BFHD) cần một bước chuẩn bị một lần cho mỗi gói, tới 77\,s và 230\,MB, sau đó mỗi bộ test gần như không mất thời gian.

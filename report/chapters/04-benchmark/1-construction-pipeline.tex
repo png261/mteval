@@ -1,23 +1,23 @@
 % Section 4.1 of chapter 4.
-\subsection{Construction pipeline}
+\subsection{Quy trình xây dựng}
 \label{sec:benchmark-construction-pipeline}
 
-\mteval{} covers 11 C/C++ systems. It contains 52,092 test pairs, 49,604 of them valid, and 44,403 mutants, and is published on Zenodo as 11 data packages, one per system~\cite{mteval2026dataset}.
+\mteval{} gồm 11 hệ thống C/C++. Bộ dữ liệu chứa 52,092 cặp test, trong đó 49,604 cặp hợp lệ, và 44,403 mutant, được công bố trên Zenodo dưới dạng 11 gói dữ liệu, mỗi hệ thống một gói~\cite{mteval2026dataset}.
 
-Every package goes through the same six steps (Figure~\ref{fig:overview}).
+Mọi gói đều đi qua cùng sáu bước (Hình~\ref{fig:overview}).
 \begin{enumerate}
-  \item Choose the system, its version and its published MRs.
-  \item Generate the test pairs and keep the valid ones.
-  \item Run both sides of every pair on an instrumented build and store their coverage.
-  \item Generate all mutants of the system.
-  \item Run every valid pair on every mutant and store the result in the kill matrix.
-  \item Check the package and publish it.
+  \item Chọn hệ thống, phiên bản của nó và các MR đã công bố.
+  \item Sinh các cặp test và giữ lại các cặp hợp lệ.
+  \item Chạy cả hai bên của mỗi cặp trên bản build có công cụ đo (instrumented) và lưu độ phủ của chúng.
+  \item Sinh toàn bộ mutant của hệ thống.
+  \item Chạy mỗi cặp hợp lệ trên từng mutant và lưu kết quả vào kill matrix.
+  \item Kiểm tra gói và công bố.
 \end{enumerate}
 
 \input{figures/fig1-overview}
 
-Only the first two steps depend on the system.
-The others use the same tools for all systems: gcc~11.4, gcovr~6.0, clang~15 and Mull~0.34, in Docker images with fixed versions.
-A difference between two systems in the results therefore cannot come from different coverage or mutation tools, with one exception: the set of mutation operators, described in Section~\ref{sec:benchmark-mutants-kill-matrix}.
+Chỉ hai bước đầu phụ thuộc vào từng hệ thống.
+Các bước còn lại dùng chung một bộ công cụ cho mọi hệ thống: gcc~11.4, gcovr~6.0, clang~15 và Mull~0.34, trong các ảnh Docker cố định phiên bản.
+Vì vậy, khác biệt trong kết quả giữa hai hệ thống không thể đến từ việc dùng công cụ đo độ phủ hay công cụ sinh mutant khác nhau, trừ một ngoại lệ: tập toán tử đột biến, được mô tả ở Mục~\ref{sec:benchmark-mutants-kill-matrix}.
 
-The three steps 2, 3 and 5 supply the three kinds of data listed as missing in Section~\ref{sec:related-benchmarks-testing-adequacy}: labelled pairs, coverage per side and a kill matrix.
+Ba bước 2, 3 và 5 cung cấp ba loại dữ liệu được nêu là còn thiếu ở Mục~\ref{sec:related-benchmarks-testing-adequacy}: cặp có nhãn, độ phủ từng bên và kill matrix.

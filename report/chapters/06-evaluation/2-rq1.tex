@@ -1,58 +1,58 @@
 % Section 6.2 of chapter 6.
-\subsection{RQ1: Effectiveness of the measures}
+\subsection{RQ1: Hiệu quả của các cách đo}
 \label{sec:eval-rq1}
 \label{sec:rq1}
 
-\textbf{Answer.} No. None of the five published measures is reliably better than branch coverage.
-BCMD and k-MR gain at most \vHiBCMD{} and \vHiKMR{}, so their confidence intervals (CIs) exclude a gain of 0.10 or more. MC is inconclusive, because it helps a lot on a few systems and not on the others.
-With seeded faults in place of mutants we again found no better measure, but that evidence is weak.
+\textbf{Trả lời.} Không. Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
+BCMD và k-MR nhiều nhất chỉ hơn \vHiBCMD{} và \vHiKMR{}, nên khoảng tin cậy (CI) của chúng loại lợi ích từ 0,10 trở lên. MC chưa kết luận được, vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.
+Khi dùng lỗi cài sẵn thay cho mutant, chúng tôi cũng không tìm thấy cách đo nào tốt hơn, nhưng bằng chứng đó yếu.
 
-\subsubsection{Main result}
+\subsubsection{Kết quả chính}
 \input{tables/table5-rq1-primary}
 
-Table~\ref{tab:rq1-primary} gives one verdict per measure.
+Bảng~\ref{tab:rq1-primary} cho một nhãn kết luận cho mỗi cách đo.
 
-\textbf{BCMD} has a mean $\Delta\tau$ of \vDBCMD{} and is positive on \vPosBCMD{} of \vNBCMD{} systems.
-\textbf{k-MR} has \vDKMR{} and is positive on \vPosKMR{} of \vNKMR{}.
-The upper bounds of both CIs are below 0.10, so the verdict is \emph{not better}.
+\textbf{BCMD} có $\Delta\tau$ trung bình là \vDBCMD{} và dương ở \vPosBCMD{} trên \vNBCMD{} hệ thống.
+\textbf{k-MR} có \vDKMR{} và dương ở \vPosKMR{} trên \vNKMR{}.
+Cận trên của cả hai CI đều dưới 0,10, nên nhãn là \emph{không tốt hơn}.
 
-\textbf{TSDm} is worse than branch coverage on five of six systems. After Holm this is not significant ($p_{\mathrm{Holm}}=\vPHTSD$), so it is also \emph{not better}.
+\textbf{TSDm} kém độ phủ nhánh trên 5/6 hệ thống. Sau Holm thì chưa có ý nghĩa ($p_{\mathrm{Holm}}=\vPHTSD$), nên nó cũng \emph{không tốt hơn}.
 
-\textbf{TD} can be computed only on replace, the one system whose inputs are text suitable for the two components we could reproduce. One system does not allow a test across systems.
+\textbf{TD} chỉ tính được trên replace, hệ thống duy nhất có input dạng văn bản phù hợp với hai thành phần chúng tôi tái hiện được. Một hệ thống thì không cho phép kiểm định qua các hệ thống.
 
-\textbf{MC} has a mean of \vDMC{} with CI [\vLoMC; \vHiMC] and is positive on \vPosMC{} of \vNMC{} systems.
-The interval contains both no gain and a gain above 0.10, hence \emph{inconclusive}.
+\textbf{MC} có trung bình \vDMC{} với CI [\vLoMC; \vHiMC] và dương ở \vPosMC{} trên \vNMC{} hệ thống.
+Khoảng này chứa cả mức không có lợi ích lẫn mức lợi ích trên 0,10, nên \emph{chưa kết luận được}.
 
-\subsubsection{Results per system}
-Table~\ref{tab:rq1} lists $\tau_b$ for each system and all measures, including the variants.
+\subsubsection{Kết quả trên từng hệ thống}
+Bảng~\ref{tab:rq1} liệt kê $\tau_b$ cho từng hệ thống và mọi cách đo, gồm cả các biến thể.
 
 \input{tables/table4-rq1}
 
-The average of MC hides large differences. MC is far better than branch coverage on replace (+0.45), DuckDB and grep (both +0.21), far worse on tot\_info ($-0.28$), and close to it on the seven other systems.
-On the two DBMSs used by Ba et al., it wins on DuckDB (0.39 against 0.18) and ties on SQLite (0.12 for both).
-Against line coverage, the weaker baseline, its mean advantage is \vDMCLine{} [\vLoMCLine; \vHiMCLine], which is still inconclusive.
+Giá trị trung bình của MC che giấu những khác biệt lớn. MC tốt hơn độ phủ nhánh rất nhiều trên replace (+0.45), DuckDB và grep (đều +0.21), kém hơn nhiều trên tot\_info ($-0.28$), và gần bằng nó trên bảy hệ thống còn lại.
+Trên hai DBMS mà Ba và cộng sự dùng, nó thắng trên DuckDB (0.39 so với 0.18) và bằng nhau trên SQLite (đều 0.12).
+So với độ phủ dòng, baseline yếu hơn, lợi thế trung bình của nó là \vDMCLine{} [\vLoMCLine; \vHiMCLine], vẫn chưa kết luận được.
 
-Are these differences due to chance in drawing the suites? A test within each system, with 10,000 bootstrap samples of its 300 suites, says no for the large ones.
-Of 36 comparisons (four measures, on the systems where each is defined), 9 remain significant after Holm.
-MC is better on replace, grep and DuckDB and worse on tot\_info.
-BCMD is worse on tot\_info, print\_tokens and grep, k-MR on print\_tokens2 and TSDm on print\_tokens. None of the three is better on any system.
-With Holm over all 36 comparisons together, the four results of MC remain significant.
-MC therefore has a real advantage on some systems, but 11 systems are too few to conclude about its average.
+Những khác biệt này có phải do ngẫu nhiên khi lấy mẫu bộ test không? Phép kiểm định trong từng hệ thống, với 10.000 lần lấy mẫu bootstrap trên 300 bộ test của nó, trả lời là không đối với các hệ thống lớn.
+Trong 36 phép so sánh (bốn cách đo, trên các hệ thống mà mỗi cách đo xác định được), 9 phép vẫn có ý nghĩa sau Holm.
+MC tốt hơn trên replace, grep và DuckDB, và kém hơn trên tot\_info.
+BCMD kém hơn trên tot\_info, print\_tokens và grep, k-MR kém hơn trên print\_tokens2 và TSDm kém hơn trên print\_tokens. Không cách đo nào trong ba cách đo này tốt hơn trên hệ thống nào.
+Khi hiệu chỉnh Holm chung cho cả 36 phép so sánh, bốn kết quả của MC vẫn có ý nghĩa.
+Như vậy MC có lợi thế thật trên một số hệ thống, nhưng 11 hệ thống là quá ít để kết luận về giá trị trung bình của nó.
 
-\subsubsection{Robustness}
-\textbf{Leaving out one system.} We removed each system in turn and repeated the analysis (Table~\ref{tab:loo}). All four verdicts stay the same, so none depends on a single system.
-The size of the MC advantage does change: it falls to +0.01 without replace and rises to +0.08 without tot\_info.
+\subsubsection{Độ bền}
+\textbf{Bỏ lần lượt từng hệ thống.} Chúng tôi bỏ lần lượt từng hệ thống rồi lặp lại phân tích (Bảng~\ref{tab:loo}). Cả bốn nhãn kết luận đều giữ nguyên, nên không nhãn nào phụ thuộc vào riêng một hệ thống.
+Độ lớn của lợi thế MC thì có thay đổi: nó giảm còn +0.01 khi bỏ replace và tăng lên +0.08 khi bỏ tot\_info.
 
 \begin{table}[htbp]
   \centering
-  \caption{Mean $\Delta\tau$ [95\% CI] against branch coverage after leaving out one system.}
+  \caption{$\Delta\tau$ trung bình [CI 95\%] so với độ phủ nhánh sau khi bỏ một hệ thống.}
   \label{tab:loo}
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{@{}lllll@{}}
     \toprule
-    Left out & MC & BCMD & k-MR & TSDm \\
+    Bỏ ra & MC & BCMD & k-MR & TSDm \\
     \midrule
     SQLite & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.02] & -- & -- \\
     DuckDB & +0.03 [$-$0.11; +0.17] & $-$0.05 [$-$0.14; +0.03] & -- & -- \\
@@ -67,39 +67,39 @@ The size of the MC advantage does change: it falls to +0.01 without replace and 
     tcas & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.03] & $-$0.05 [$-$0.13; +0.02] & -- \\
     \bottomrule
   \end{tabular}}
-  \par\smallskip\footnotesize --: the measure is not defined on the system, so leaving it out changes nothing.
+  \par\smallskip\footnotesize --: cách đo không xác định được trên hệ thống, nên bỏ nó ra không làm thay đổi gì.
 \end{table}
 
-\textbf{Same systems for all measures.} The measures are not defined on the same systems, so we repeated the comparison on shared ones.
-On the 8 systems where MC, BCMD and k-MR are all defined, the means are +0.04 [$-0.14$; +0.22], $-0.07$ [$-0.18$; +0.03] and $-0.06$ [$-0.12$; +0.01].
-On the 6 systems that also have TSDm, MC drops to +0.01 [$-0.24$; +0.26]. No verdict changes.
+\textbf{So trên cùng tập hệ thống cho mọi cách đo.} Các cách đo không xác định được trên cùng các hệ thống, nên chúng tôi lặp lại phép so sánh trên các hệ thống chung.
+Trên 8 hệ thống mà MC, BCMD và k-MR đều xác định được, các giá trị trung bình là +0.04 [$-0.14$; +0.22], $-0.07$ [$-0.18$; +0.03] và $-0.06$ [$-0.12$; +0.01].
+Trên 6 hệ thống có thêm TSDm, MC giảm còn +0.01 [$-0.24$; +0.26]. Không nhãn kết luận nào đổi.
 
-\textbf{Other ground truths.} With crash and timeout cells included, MC has a mean of +0.05 [$-0.07$; +0.17] and stays inconclusive.
-With minimal mutants only, it drops to $-0.01$ [$-0.09$; +0.07], so the verdict becomes \emph{not better}.
-TSDm becomes significantly \emph{worse} with minimal mutants ($p_{\mathrm{Holm}}=0.039$). BCMD and k-MR keep their verdict in both cases.
+\textbf{Các đáp án khác.} Khi tính cả các ô crash và timeout, MC có trung bình +0.05 [$-0.07$; +0.17] và vẫn chưa kết luận được.
+Khi chỉ dùng các mutant tối thiểu, nó giảm còn $-0.01$ [$-0.09$; +0.07], nên nhãn thành \emph{không tốt hơn}.
+TSDm trở thành \emph{kém hơn} một cách có ý nghĩa với các mutant tối thiểu ($p_{\mathrm{Holm}}=0.039$). BCMD và k-MR giữ nguyên nhãn trong cả hai trường hợp.
 
-\textbf{Smaller suites.} With $k=25$ the mean of MC is $-0.03$ [$-0.18$; +0.11], still inconclusive.
+\textbf{Bộ test nhỏ hơn.} Với $k=25$, trung bình của MC là $-0.03$ [$-0.18$; +0.11], vẫn chưa kết luận được.
 
-\textbf{Other meta-metrics.} We ranked the 17 measures with each alternative to $\tau_b$ (Table~\ref{tab:meta-robust}).
-The rankings agree only partly: against $\tau_b$, the correlation and pairwise meta-metrics reach a Spearman correlation between 0.56 and 0.99, the decision-oriented ones and mutual information between 0.05 and 0.59.
+\textbf{Các meta-metric khác.} Chúng tôi xếp hạng 17 cách đo theo mỗi meta-metric thay thế cho $\tau_b$ (Bảng~\ref{tab:meta-robust}).
+Các thứ hạng chỉ khớp một phần: so với $\tau_b$, các meta-metric theo tương quan và theo cặp đạt tương quan Spearman từ 0.56 đến 0.99, còn các meta-metric theo quyết định và mutual information từ 0.05 đến 0.59.
 
 \input{tables/table4b-meta-robust}
 
-\subsubsection{Additional check with seeded faults}
+\subsubsection{Kiểm tra thêm với lỗi cài sẵn}
 \label{sec:eval-seeded}
 % Numbers: code/experiments/full_v1/results/meta_v3/rq1_seeded.csv, rq1_seeded_pooled.csv (seeded_fault_check.py).
-The results above use mutants as the ground truth. The seven SIR programs also come with faults seeded by people, so we repeated the comparison with them (Table~\ref{tab:rq1-seeded}).
-A suite is scored by the share of faults it detects, out of the 75 of 132 faults that at least one valid pair detects.
-This check is exploratory: its rule was written on 20 December 2026, when the results were already known.
+Các kết quả trên lấy mutant làm đáp án. Bảy chương trình SIR cũng đi kèm các lỗi do con người cài sẵn, nên chúng tôi lặp lại phép so sánh với chúng (Bảng~\ref{tab:rq1-seeded}).
+Mỗi bộ test được chấm bằng tỷ lệ lỗi nó phát hiện, trong số 75 trên 132 lỗi mà ít nhất một cặp hợp lệ phát hiện được.
+Phép kiểm này là hậu nghiệm: quy tắc của nó được viết ngày 20 tháng 12 năm 2026, khi kết quả đã biết.
 
 \input{tables/table-rq1-seeded}
 
-We again found no measure better than branch coverage: all four CIs contain 0.
-MC has the highest mean, +0.04 [$-0.03$; +0.11], and only its upper bound is above 0.10.
+Chúng tôi lại không tìm thấy cách đo nào tốt hơn độ phủ nhánh: cả bốn CI đều chứa 0.
+MC có trung bình cao nhất, +0.04 [$-0.03$; +0.11], và chỉ cận trên của nó vượt 0.10.
 
-The evidence is weak, so it neither confirms nor refutes the result with mutants.
-Only 61 faults are detected by some suites and missed by others, and 35 of them belong to tcas.
-Branch coverage itself has almost no correlation with these faults: its $\tau_b$ lies between $-0.10$ and +0.07, depending on the program.
-The narrow intervals therefore do not show that the measures are equivalent. They show that nothing correlates much with so few faults.
+Bằng chứng này yếu, nên nó không xác nhận cũng không bác bỏ kết quả với mutant.
+Chỉ 61 lỗi được một số bộ test phát hiện còn số khác bỏ sót, và 35 trong số đó thuộc tcas.
+Bản thân độ phủ nhánh gần như không tương quan với các lỗi này: $\tau_b$ của nó nằm giữa $-0.10$ và +0.07 tuỳ chương trình.
+Vì vậy các khoảng hẹp này không cho thấy các cách đo là tương đương. Chúng chỉ cho thấy không gì tương quan nhiều với số lỗi ít như vậy.
 
-The real bugs of SQLite cannot be used in this way. The 6,000 pairs detect 1 of the 83 bugs, which is too few to rank suites.
+Lỗi thật của SQLite không dùng được theo cách này. 6.000 cặp chỉ phát hiện 1 trong 83 lỗi, quá ít để xếp hạng bộ test.

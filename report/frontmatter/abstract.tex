@@ -1,21 +1,18 @@
-\section*{ABSTRACT}
-\phantomsection\addcontentsline{toc}{section}{\numberline {}ABSTRACT}
+\section*{TÓM TẮT}
+\phantomsection\addcontentsline{toc}{section}{\numberline {}TÓM TẮT}
 
-Metamorphic testing checks a program by comparing the outputs of related inputs, so it works even when the correct output is unknown.
-Several measures have been proposed to judge how good such a test suite is, but each was evaluated on its own systems and with its own protocol, mostly without fixing the size of the test suites. It is therefore unclear which of them predicts fault detection.
+Kiểm thử biến hình (metamorphic testing, MT) kiểm tra một chương trình bằng cách so sánh output của các input có liên quan với nhau, nên vẫn dùng được ngay cả khi không biết trước output đúng.
+Đã có nhiều cách đo được đề xuất để đánh giá chất lượng của một bộ test như vậy, nhưng mỗi cách lại được đánh giá trên hệ thống riêng và theo quy trình riêng, phần lớn không cố định kích thước của bộ test. Vì vậy, chưa rõ cách đo nào dự báo được khả năng phát hiện lỗi.
 
-This report presents \mteval{}, a dataset and framework for comparing these measures under the same conditions.
-The dataset covers 11 C/C++ systems, from 135 to about 508,000 lines of code, with 52,092 test pairs (49,604 valid) and 44,403 mutants. For each pair it stores the coverage of both sides and the mutants the pair detects.
+Báo cáo này giới thiệu \mteval{}, một bộ dữ liệu và khung so sánh các cách đo đó trong cùng một điều kiện.
+Bộ dữ liệu gồm 11 hệ thống C/C++, từ 135 đến khoảng 508.000 dòng mã, với 52.092 cặp test (49.604 cặp hợp lệ) và 44.403 mutant. Với mỗi cặp, bộ dữ liệu lưu độ phủ của cả hai bên và các mutant mà cặp đó phát hiện.
 
-We compared five published measures with branch coverage, using suites of the same size and Kendall's rank correlation with the mutation score.
-None of them is reliably better than branch coverage. For two measures, BCMD and k-MR, the data exclude a mean gain of 0.10 or more. Metamorphic Coverage is inconclusive: its mean advantage is \vDMC{} with a 95\% confidence interval of [\vLoMC; \vHiMC], because it helps on three systems and is worse on one.
-The evaluation protocol itself matters: without fixing suite size, the correlation of branch coverage rises from 0.13 to 0.51.
-We found no evidence that any of the three system characteristics we tested predicts where a measure helps.
-With seeded faults instead of mutants we again found no measure better than branch coverage, but there are too few such faults for a firm conclusion.
+Chúng tôi so sánh năm cách đo đã công bố với độ phủ nhánh, dùng các bộ test cùng kích thước và hệ số tương quan hạng Kendall với mutation score.
+Không cách đo nào tốt hơn độ phủ nhánh một cách chắc chắn: với BCMD và k-MR, dữ liệu loại trừ mức lợi thế trung bình từ 0,10 trở lên; Metamorphic Coverage chưa có kết luận (lợi thế trung bình \vDMC{}, khoảng tin cậy 95\% [\vLoMC; \vHiMC]).
+Bản thân quy trình đánh giá cũng quan trọng: nếu không cố định kích thước bộ test, tương quan của độ phủ nhánh tăng từ 0,13 lên 0,51.
+Không đặc trưng hệ thống nào trong ba đặc trưng đã xét dự báo được nơi một cách đo có lợi; khi dùng lỗi gieo (seeded fault) thay cho mutant, kết quả vẫn vậy nhưng số lỗi quá ít để kết luận chắc chắn.
+Dữ liệu và mã nguồn đều công khai.
 
-The report also proves the properties the design relies on and lists the hypotheses that failed and the errors we corrected.
-The data and the code are public.
-
-\medskip\noindent\textbf{Keywords:} metamorphic testing, test adequacy, code coverage, mutation testing, benchmark.
+\medskip\noindent\textbf{Từ khóa:} kiểm thử biến hình, độ đủ của test, độ phủ mã nguồn, kiểm thử đột biến, benchmark.
 \newpage
 \cleardoublepage

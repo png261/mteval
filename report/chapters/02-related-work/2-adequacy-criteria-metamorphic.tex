@@ -1,41 +1,41 @@
 % Section 2.2 of chapter 2.
-\subsection{Adequacy criteria for metamorphic testing}
+\subsection{Các tiêu chí độ đủ cho kiểm thử biến hình}
 \label{sec:related-adequacy-criteria-metamorphic}
 \label{sec:bg-criteria}
 
-A \emph{criterion} is an idea, such as differential coverage. A \emph{measure} is one concrete way to compute it, such as differential coverage on lines.
-The criteria proposed for MT fall into five groups. Figure~\ref{fig:example} shows on one test pair what the groups based on execution count.
+Một \emph{tiêu chí} là một ý tưởng, chẳng hạn độ phủ vi sai. Một \emph{cách đo} là một cách tính cụ thể của nó, chẳng hạn độ phủ vi sai theo dòng.
+Các tiêu chí được đề xuất cho MT chia thành năm nhóm. Hình~\ref{fig:example} minh họa trên một cặp test những gì mà các nhóm dựa trên số lần thực thi tính tới.
 
 \input{figures/fig-example}
 
-\subsubsection{Groups based on the execution of a pair}
+\subsubsection{Các nhóm dựa trên việc thực thi một cặp}
 
-\textbf{Group 1, traditional coverage}, takes the union of the code executed by the two sides over the whole suite~\cite{asrafi2011testing}.
-Its weakness in MT is that it also counts code on which both sides follow the same path.
-We use it as the baseline.
+\textbf{Nhóm 1, độ phủ truyền thống}, lấy hợp của phần mã được thực thi bởi hai bên trên cả bộ test~\cite{asrafi2011testing}.
+Điểm yếu của nó trong MT là nó cũng tính cả phần mã mà hai bên đi theo cùng một đường.
+Chúng tôi dùng nó làm baseline.
 
-\textbf{Group 2, differential coverage}, counts only code that exactly one side executes.
-Cao et al.~\cite{cao2013correlation} studied seven C/C++ programs and found that MRs whose two executions differ more tend to detect more faults. They measured the difference with six distances over statements and branches.
-Ba et al.~\cite{ba2026mc} turned the idea into a coverage measure: MC is the union, over the suite, of the code that one side of a pair executes and the other does not.
+\textbf{Nhóm 2, độ phủ vi sai}, chỉ tính phần mã mà đúng một bên chạy qua.
+Cao và cộng sự~\cite{cao2013correlation} nghiên cứu bảy chương trình C/C++ và nhận thấy các MR mà hai lần thực thi khác nhau nhiều hơn thường phát hiện nhiều lỗi hơn. Họ đo mức khác biệt bằng sáu khoảng cách trên câu lệnh và nhánh.
+Ba và cộng sự~\cite{ba2026mc} biến ý tưởng này thành một cách đo độ phủ: MC là hợp, trên cả bộ test, của phần mã mà một bên của cặp chạy qua còn bên kia thì không.
 
-\textbf{Group 3, execution frequency}, also counts code that both sides execute a different number of times.
-No original paper makes a measure of this group its main one. The frequency distances are three of the six distances of Cao et al., and \texttt{mc\_hit} is an option in the MC artifact~\cite{ba2026mcartifact}.
+\textbf{Nhóm 3, tần suất thực thi}, còn tính thêm phần mã mà hai bên cùng chạy qua nhưng với số lần thực thi khác nhau.
+Không bài gốc nào lấy một cách đo của nhóm này làm cách đo chính. Các khoảng cách theo tần suất là ba trong sáu khoảng cách của Cao và cộng sự, còn \texttt{mc\_hit} là một tùy chọn trong artifact của MC~\cite{ba2026mcartifact}.
 
-\subsubsection{Groups based on relations and inputs}
+\subsubsection{Các nhóm dựa trên quan hệ và input}
 
-\textbf{Group 4, MR-aware criteria}, asks that code be covered under several MRs.
-Fu et al.~\cite{fu2024adequacy} define the k-MR criterion: a coverage requirement counts as satisfied only if a source input associated with at least $k$ MRs satisfies it. They validate it on seven programs.
-Liu et al.~\cite{liu2024mtcoverage} propose a coverage measure per MR. We could read only the abstract of that paper, which does not give the formula, so the measure is not evaluated here.
+\textbf{Nhóm 4, các tiêu chí gắn với MR}, đòi hỏi mã được phủ dưới nhiều MR.
+Fu và cộng sự~\cite{fu2024adequacy} định nghĩa tiêu chí k-MR: một yêu cầu độ phủ chỉ được coi là thỏa nếu một input nguồn gắn với ít nhất $k$ MR thỏa nó. Họ kiểm chứng trên bảy chương trình.
+Liu và cộng sự~\cite{liu2024mtcoverage} đề xuất một cách đo độ phủ theo từng MR. Chúng tôi chỉ đọc được phần tóm tắt của bài này, vốn không đưa ra công thức, nên cách đo đó không được đánh giá ở đây.
 
-\textbf{Group 5, input diversity}, does not run the program.
-Giramata et al.~\cite{giramata2025fairness} measure the textual diversity between a source input and its follow-up and use it to order MRs.
-Feldt et al.~\cite{feldt2016diameter} define the Test Set Diameter, the diversity of a whole suite computed with a compressor. It was not designed for MT, but it can be applied to an MT suite.
+\textbf{Nhóm 5, đa dạng input}, không chạy chương trình.
+Giramata và cộng sự~\cite{giramata2025fairness} đo độ đa dạng văn bản giữa một input nguồn và input follow-up của nó, và dùng nó để xếp thứ tự các MR.
+Feldt và cộng sự~\cite{feldt2016diameter} định nghĩa Test Set Diameter, độ đa dạng của cả một bộ test tính bằng một bộ nén. Nó không được thiết kế cho MT, nhưng có thể áp dụng cho một bộ test MT.
 
-\subsubsection{Comparison of the original studies}
-Table~\ref{tab:criteria} summarizes the paper behind each group, the measure each recommends and how it was evaluated.
-Most of the studies worked per MR and did not fix suite size.
+\subsubsection{So sánh các nghiên cứu gốc}
+Bảng~\ref{tab:criteria} tóm tắt bài báo đứng sau mỗi nhóm, cách đo mà mỗi bài khuyến nghị và cách nó được đánh giá.
+Phần lớn các nghiên cứu làm việc theo từng MR và không cố định kích thước bộ test.
 
 \input{tables/table3-criteria}
 
-Other works propose or survey criteria without comparing them empirically with one another~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen}.
-Srinivasan~\cite{srinivasan2022thesis} compares five criteria for ordering MRs on machine learning programs, but not how well they predict the fault detection of a test suite.
+Các công trình khác đề xuất hoặc tổng quan các tiêu chí mà không so sánh thực nghiệm chúng với nhau~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen}.
+Srinivasan~\cite{srinivasan2022thesis} so sánh năm tiêu chí để xếp thứ tự MR trên các chương trình học máy, nhưng không so sánh chúng dự đoán khả năng phát hiện lỗi của một bộ test tốt đến đâu.

@@ -1,38 +1,38 @@
 % Section 3.1 of chapter 3.
-\subsection{Metamorphic testing}
+\subsection{Kiểm thử biến hình}
 \label{sec:theory-metamorphic-testing}
 
-\subsubsection{Metamorphic relations and test pairs}
-Let $P$ be a program and $R$ an MR.
-A \emph{test pair} $t=(t_a,t_b)$ consists of a \emph{source input} $t_a$ and a \emph{follow-up input} $t_b$ built from $t_a$ as $R$ prescribes.
-The pair detects a fault when the results $P(t_a)$ and $P(t_b)$ violate $R$~\cite{chen1998metamorphic}.
-An MT test suite $T$ is a set of test pairs, from one or several MRs.
+\subsubsection{Quan hệ biến hình và cặp test}
+Xét chương trình $P$ và một MR $R$.
+Một \emph{cặp test} $t=(t_a,t_b)$ gồm một \emph{input nguồn} $t_a$ và một \emph{input follow-up} $t_b$ được sinh từ $t_a$ theo quy định của $R$.
+Cặp test phát hiện một lỗi khi các kết quả $P(t_a)$ và $P(t_b)$ vi phạm $R$~\cite{chen1998metamorphic}.
+Một bộ test MT $T$ là một tập các cặp test, thuộc một hoặc nhiều MR.
 
-Take a program that computes the sum of a list, and the relation ``reversing the list does not change the sum''.
+Lấy một chương trình tính tổng của một danh sách, và quan hệ ``đảo ngược danh sách không làm thay đổi tổng''.
 \begin{enumerate}
-  \item The source input is $t_a = [3, 5, 2]$ and the program returns 10.
-  \item The follow-up input is $t_b = [2, 5, 3]$.
-  \item If the program returns 10 again, the pair passes. A faulty version that skips the last element returns 8 for $t_a$ and 7 for $t_b$, so the relation is violated and the fault is detected.
+  \item Input nguồn là $t_a = [3, 5, 2]$ và chương trình trả về 10.
+  \item Input follow-up là $t_b = [2, 5, 3]$.
+  \item Nếu chương trình lại trả về 10, cặp test đạt. Một phiên bản lỗi bỏ qua phần tử cuối trả về 8 cho $t_a$ và 7 cho $t_b$, nên quan hệ bị vi phạm và lỗi được phát hiện.
 \end{enumerate}
-Nobody had to know that the correct sum is 10.
+Không ai cần biết trước rằng tổng đúng là 10.
 
-The example also shows a limit.
-If the fault makes the program skip the largest element, both runs return 5, the relation holds and the fault stays hidden.
-An MR detects only faults that affect the two executions differently, which is the idea behind the differential measures of Section~\ref{sec:related-adequacy-criteria-metamorphic}.
+Ví dụ này cũng cho thấy một hạn chế.
+Nếu lỗi khiến chương trình bỏ qua phần tử lớn nhất, cả hai lần chạy đều trả về 5, quan hệ vẫn đúng và lỗi vẫn bị che giấu.
+Một MR chỉ phát hiện được những lỗi ảnh hưởng tới hai lần thực thi một cách khác nhau, và đó chính là ý tưởng đứng sau các cách đo vi sai ở Mục~\ref{sec:related-adequacy-criteria-metamorphic}.
 
-A violation on the original program needs care. It can mean a real fault, but also a relation that does not hold for that input.
-The dataset therefore keeps only pairs whose relation holds on the original program (Section~\ref{sec:benchmark-metamorphic-relations-test}).
+Một vi phạm trên chương trình gốc cần được xử lý cẩn thận. Nó có thể là một lỗi thực, nhưng cũng có thể là một quan hệ không đúng với input đó.
+Vì vậy bộ dữ liệu chỉ giữ lại những cặp mà quan hệ đúng trên chương trình gốc (Mục~\ref{sec:benchmark-metamorphic-relations-test}).
 
-\subsubsection{Metamorphic testing of database systems}
-Two relations are used for the DBMSs in this study.
+\subsubsection{Kiểm thử biến hình cho hệ cơ sở dữ liệu}
+Hai quan hệ được dùng cho các hệ quản trị cơ sở dữ liệu (DBMS) trong nghiên cứu này.
 
-\textbf{Non-optimizing Reference Engine Construction (NoREC)}~\cite{rigger2020norec} compares a query that the DBMS can optimize with an equivalent one that it cannot.
-The source query is \texttt{SELECT COUNT(*) FROM t WHERE p}. The follow-up evaluates \texttt{p} for every row and counts the true values.
-Both must give the same number. A difference points to a fault in the optimizer.
+\textbf{Non-optimizing Reference Engine Construction (NoREC)}~\cite{rigger2020norec} so sánh một truy vấn mà DBMS có thể tối ưu với một truy vấn tương đương mà nó không thể.
+Truy vấn nguồn là \texttt{SELECT COUNT(*) FROM t WHERE p}. Truy vấn follow-up tính \texttt{p} cho mọi dòng rồi đếm số giá trị đúng.
+Cả hai phải cho cùng một con số. Một khác biệt chỉ ra lỗi trong trình tối ưu.
 
-\textbf{Ternary Logic Partitioning (TLP)}~\cite{rigger2020tlp} uses the fact that a condition \texttt{p} in SQL is true, false or unknown.
-Every row falls into exactly one of three parts: \texttt{p}, \texttt{NOT p} and \texttt{p IS NULL}.
-Putting the three partial results together must give the result without the condition.
-With a table holding the values 1, 5 and \texttt{NULL} and the condition \texttt{x > 3}, the parts are $\{5\}$, $\{1\}$ and $\{\texttt{NULL}\}$, and together they are the whole table.
+\textbf{Ternary Logic Partitioning (TLP)}~\cite{rigger2020tlp} dựa vào việc một điều kiện \texttt{p} trong SQL là đúng, sai hoặc không xác định.
+Mỗi dòng rơi vào đúng một trong ba phần: \texttt{p}, \texttt{NOT p} và \texttt{p IS NULL}.
+Ghép ba kết quả bộ phận lại phải cho ra kết quả khi không có điều kiện.
+Với một bảng chứa các giá trị 1, 5 và \texttt{NULL} và điều kiện \texttt{x > 3}, các phần là $\{5\}$, $\{1\}$ và $\{\texttt{NULL}\}$, và ghép lại chúng tạo thành toàn bộ bảng.
 
-For SMT solvers, \emph{semantic fusion}~\cite{winterer2020yinyang} joins two formulas whose answers are known. Fusing two satisfiable formulas must give a satisfiable one, and fusing two unsatisfiable formulas an unsatisfiable one.
+Với các bộ giải SMT, \emph{semantic fusion}~\cite{winterer2020yinyang} ghép hai công thức đã biết đáp án. Ghép hai công thức thỏa được phải cho một công thức thỏa được, và ghép hai công thức không thỏa được cho một công thức không thỏa được.

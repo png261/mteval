@@ -1,74 +1,74 @@
 % Section 3.3 of chapter 3.
 % Owner: Nguyễn Đình Quang Anh (TV2). Methods as implemented in code/experiments/analyze_tv2_rq1_rq2.py, analyze_tv2_rq3_mh.py and
 % analyze_tv2_followup.py (statsmodels / scipy); the same tools are used by the main analysis in code/experiments/full_v1/.
-\subsection{Statistical methods}
+\subsection{Các phương pháp thống kê}
 \label{sec:theory-statistical-methods}
 \owner{Nguyễn Đình Quang Anh (TV2)}
 
-\subsubsection{Rank correlation}
-A measure is useful for test suites of a fixed size $k$ if the suites it scores higher also detect more faults.
-For $n$ suites with measure values $x_i$ and mutation scores $y_i$, the Kendall rank correlation counts concordant pairs $n_c$ (both values ordered the same way) and discordant pairs $n_d$.
-Because many suites share the same mutation score, we use the tie-corrected form
+\subsubsection{Tương quan hạng}
+Một cách đo là hữu ích cho các bộ test có kích thước cố định $k$ nếu các bộ mà nó cho điểm cao hơn cũng phát hiện nhiều lỗi hơn.
+Với $n$ bộ test có giá trị cách đo $x_i$ và mutation score $y_i$, tương quan hạng Kendall đếm số cặp đồng thuận $n_c$ (cả hai giá trị được sắp cùng chiều) và số cặp nghịch thuận $n_d$.
+Vì nhiều bộ test có cùng mutation score, chúng tôi dùng dạng hiệu chỉnh cho trường hợp đồng hạng (tie)
 \begin{equation}
   \tau_b=\frac{n_c-n_d}{\sqrt{(n_0-n_x)(n_0-n_y)}},\qquad n_0=\tfrac12 n(n-1),
   \label{eq:taub}
 \end{equation}
-where $n_x$ and $n_y$ count the pairs tied in $x$ and in $y$.
-$\tau_b=1$ means the measure orders the suites exactly as the mutation score, $\tau_b=0$ means no association.
-When the measure is constant over the suites (for example \covline{} on tcas, where almost every pair covers the same lines), $\tau_b$ is undefined; the cross-check analysis then sets it to 0 and reports the case.
+trong đó $n_x$ và $n_y$ đếm số cặp đồng hạng ở $x$ và ở $y$.
+$\tau_b=1$ nghĩa là cách đo sắp các bộ test đúng y như mutation score, $\tau_b=0$ nghĩa là không có liên hệ.
+Khi cách đo không đổi trên các bộ test (ví dụ \covline{} trên tcas, nơi gần như mọi cặp phủ cùng các dòng), $\tau_b$ không xác định; phân tích cross-check khi đó đặt nó bằng 0 và báo cáo trường hợp này.
 
-The question of the study is not whether a measure correlates with the mutation score, but whether it does so \emph{better than traditional coverage}.
-For each system and setting we therefore compute the paired difference
+Câu hỏi của nghiên cứu không phải là một cách đo có tương quan với mutation score hay không, mà là nó có làm được điều đó \emph{tốt hơn độ phủ truyền thống} hay không.
+Vì vậy, với mỗi hệ thống và mỗi cấu hình, chúng tôi tính hiệu theo cặp
 \begin{equation}
   \Delta\tau=\tau_b(\text{measure},\mathrm{MS})-\tau_b(\text{baseline},\mathrm{MS})
   \label{eq:dtau}
 \end{equation}
-on the same suites.
-The baseline is \covbranch{} in the main analysis and \covline{} in the cross-check analysis.
-The uncertainty of $\Delta\tau$ within one system is estimated with a paired percentile bootstrap: the suites are resampled with replacement (\tvBoot{} times in the cross-check, 10,000 times in the tests within each system of the main analysis), both correlations are recomputed on the same resample, and the 2.5\% and 97.5\% quantiles of $\Delta\tau$ give the 95\% confidence interval (CI).
-Resampling the same suites for both measures keeps their correlation, so the CI of the difference is much narrower than the two separate CIs would suggest.
+trên cùng các bộ test.
+Baseline là \covbranch{} trong phân tích chính và \covline{} trong phân tích cross-check.
+Độ bất định của $\Delta\tau$ trong một hệ thống được ước lượng bằng bootstrap phân vị theo cặp: các bộ test được lấy mẫu lại có hoàn lại (\tvBoot{} lần trong cross-check, 10.000 lần trong các kiểm định bên trong mỗi hệ thống của phân tích chính), cả hai tương quan được tính lại trên cùng mẫu lấy lại, và các phân vị 2,5\% và 97,5\% của $\Delta\tau$ cho khoảng tin cậy (CI) 95\%.
+Việc lấy mẫu lại cùng các bộ test cho cả hai cách đo giữ nguyên tương quan giữa chúng, nên CI của hiệu hẹp hơn nhiều so với hai CI riêng rẽ gợi ý.
 
-\subsubsection{Hypothesis testing and pooling}
-\paragraph{Pooling across systems}
-A result on one system says little about another, so the conclusions rest on the spread between systems.
-The main analysis takes the unweighted mean of $\Delta\tau_s$ over the $K$ systems, with a CI and a p-value from the $t$ distribution with $K-1$ degrees of freedom.
+\subsubsection{Kiểm định giả thuyết và gộp}
+\paragraph{Gộp qua các hệ thống}
+Một kết quả trên một hệ thống nói lên rất ít về một hệ thống khác, nên các kết luận dựa trên mức phân tán giữa các hệ thống.
+Phân tích chính lấy trung bình không trọng số của $\Delta\tau_s$ trên $K$ hệ thống, cùng với một CI và một p-value từ phân phối $t$ với $K-1$ bậc tự do.
 
-The cross-check analysis uses a second method. There, the per-system estimates $\Delta\tau_s$ with variances $v_s$ are pooled with a random-effects model: $\Delta\tau_s=\mu+u_s+e_s$, where $u_s\sim N(0,\tau^2)$ is the true difference between systems and $e_s\sim N(0,v_s)$ the sampling error.
-The between-system variance $\tau^2$ is estimated by DerSimonian and Laird~\cite{dersimonian1986meta}, and $\mu$ is the weighted mean with weights $1/(v_s+\hat\tau^2)$.
-The share of the total variation that is due to real differences between systems is
+Phân tích cross-check dùng một phương pháp thứ hai. Ở đó, các ước lượng theo từng hệ thống $\Delta\tau_s$ với phương sai $v_s$ được gộp bằng một mô hình hiệu ứng ngẫu nhiên: $\Delta\tau_s=\mu+u_s+e_s$, trong đó $u_s\sim N(0,\tau^2)$ là hiệu thực giữa các hệ thống và $e_s\sim N(0,v_s)$ là sai số lấy mẫu.
+Phương sai giữa các hệ thống $\tau^2$ được ước lượng bằng DerSimonian và Laird~\cite{dersimonian1986meta}, còn $\mu$ là trung bình có trọng số với trọng số $1/(v_s+\hat\tau^2)$.
+Tỷ lệ của toàn bộ biến thiên do khác biệt thực giữa các hệ thống gây ra là
 \begin{equation}
   I^2=\max\!\left(0,\frac{Q-(K-1)}{Q}\right),
   \label{eq:i2}
 \end{equation}
-where $Q$ is Cochran's heterogeneity statistic and $K$ the number of systems; $I^2$ above 75\% is usually read as large heterogeneity.
-With only $K=11$ systems the normal-approximation CI of DerSimonian--Laird is too narrow, so the CI and the test use the Hartung--Knapp--Sidik--Jonkman correction~\cite{inthout2014hksj}: a weighted residual variance and a $t$ distribution with $K-1$ degrees of freedom.
-The computation uses \texttt{statsmodels} (\texttt{combine\_effects}).
+trong đó $Q$ là thống kê bất đồng nhất Cochran và $K$ là số hệ thống; $I^2$ trên 75\% thường được đọc là bất đồng nhất lớn.
+Với chỉ $K=11$ hệ thống, CI theo xấp xỉ chuẩn của DerSimonian--Laird quá hẹp, nên CI và kiểm định dùng hiệu chỉnh Hartung--Knapp--Sidik--Jonkman~\cite{inthout2014hksj}: một phương sai phần dư có trọng số và một phân phối $t$ với $K-1$ bậc tự do.
+Việc tính toán dùng \texttt{statsmodels} (\texttt{combine\_effects}).
 
-\paragraph{Multiple comparisons}
-The main analysis tests four measures and the cross-check seventeen in each setting, so some comparisons would be ``significant'' by chance.
-The Holm procedure~\cite{holm1979simple} sorts the $m$ p-values $p_{(1)}\le\dots\le p_{(m)}$ and rejects $H_{(j)}$ while $p_{(j)}\le\alpha/(m-j+1)$; it controls the family-wise error rate without the independence assumption of other procedures.
-The RQ1 rule of the study counts a measure as better than \covbranch{} only if its $\Delta\tau$ is significant after Holm.
-The cross-check analysis (Section~\ref{sec:eval-cross-check}) uses its own rule against \covline: better if the CI of the pooled $\Delta\tau$ lies above $+0.05$ and the Holm-adjusted p-value is below $0.05$, equivalent if the CI lies inside $[-0.05;+0.05]$, and inconclusive otherwise.
+\paragraph{So sánh bội}
+Phân tích chính kiểm định bốn cách đo và cross-check mười bảy cách đo trong mỗi cấu hình, nên một số phép so sánh sẽ ``có ý nghĩa'' do ngẫu nhiên.
+Thủ tục Holm~\cite{holm1979simple} sắp $m$ p-value $p_{(1)}\le\dots\le p_{(m)}$ và bác bỏ $H_{(j)}$ chừng nào $p_{(j)}\le\alpha/(m-j+1)$; nó kiểm soát sai số theo họ (family-wise error rate) mà không cần giả định độc lập như các thủ tục khác.
+Quy tắc RQ1 của nghiên cứu chỉ coi một cách đo là tốt hơn \covbranch{} nếu $\Delta\tau$ của nó có ý nghĩa sau Holm.
+Phân tích cross-check (Mục~\ref{sec:eval-cross-check}) dùng quy tắc riêng của mình đối chiếu với \covline: tốt hơn nếu CI của $\Delta\tau$ đã gộp nằm trên $+0.05$ và p-value hiệu chỉnh Holm dưới $0.05$, tương đương nếu CI nằm trong $[-0.05;+0.05]$, và chưa kết luận được trong các trường hợp còn lại.
 
-\paragraph{Power}
-A non-significant result is only informative if the test could have detected a relevant effect.
-For the Hartung--Knapp $t$ test with standard error $\mathit{SE}$ and $K-1$ degrees of freedom, the power at a true effect $\delta$ follows from the non-central $t$ distribution with non-centrality $\delta/\mathit{SE}$.
-The minimum detectable effect (MDE) is the $\delta$ that gives 80\% power; we report it at $\alpha=0.05$ and at the first Holm step, $\alpha=0.05/17$.
+\paragraph{Lực kiểm định}
+Một kết quả không có ý nghĩa chỉ cung cấp thông tin nếu kiểm định có khả năng phát hiện được một hiệu ứng đáng kể.
+Với kiểm định $t$ Hartung--Knapp có sai số chuẩn $\mathit{SE}$ và $K-1$ bậc tự do, lực kiểm định tại một hiệu ứng thực $\delta$ suy ra từ phân phối $t$ phi tâm với tham số phi tâm $\delta/\mathit{SE}$.
+Hiệu ứng nhỏ nhất phát hiện được (MDE) là giá trị $\delta$ cho lực 80\%; chúng tôi báo cáo nó tại $\alpha=0.05$ và tại bước Holm đầu tiên, $\alpha=0.05/17$.
 
-\paragraph{Mechanism test: Mantel--Haenszel odds ratio}
-The differential measures assume that a pair kills a mutant more often when the mutant lies in code that only one side of the pair executes (the \emph{differential region}) than in code both sides execute (the \emph{common region}).
-For every mutant and MR the pairs form a $2\times2$ table (region $\times$ killed or not).
-The Mantel--Haenszel estimator~\cite{mantel1959statistical} pools these tables into one odds ratio,
+\paragraph{Kiểm định cơ chế: tỷ số odds Mantel--Haenszel}
+Các cách đo vi sai giả định rằng một cặp kill một mutant thường xuyên hơn khi mutant nằm trong phần mã mà chỉ một bên của cặp chạy qua (\emph{vùng vi sai}) so với phần mã mà cả hai bên cùng chạy qua (\emph{vùng chung}).
+Với mỗi mutant và mỗi MR, các cặp tạo thành một bảng $2\times2$ (vùng $\times$ bị kill hay không).
+Ước lượng Mantel--Haenszel~\cite{mantel1959statistical} gộp các bảng này thành một tỷ số odds,
 \begin{equation}
   \mathrm{OR}_{\mathrm{MH}}=\frac{\sum_t a_t d_t/n_t}{\sum_t b_t c_t/n_t},
   \label{eq:mh}
 \end{equation}
-where $a_t, b_t$ are killed / not killed pairs in the differential region of stratum $t$, $c_t, d_t$ the same in the common region and $n_t$ the stratum size.
-Because each mutant is compared only with itself, the estimate is not confounded by how hard a mutant is to kill.
-Pairs of one mutant are not independent, so the CI is obtained by resampling mutants (cluster bootstrap); the per-system $\log\mathrm{OR}$ are then pooled with random effects as above.
-The hypothesis ``the differential region kills more'' is rejected when the CI of the pooled OR contains 1.
+trong đó $a_t, b_t$ là số cặp bị kill / không bị kill trong vùng vi sai của tầng $t$, $c_t, d_t$ là như vậy trong vùng chung và $n_t$ là cỡ của tầng.
+Vì mỗi mutant chỉ được so với chính nó, ước lượng không bị nhiễu bởi việc một mutant khó kill đến đâu.
+Các cặp của cùng một mutant không độc lập, nên CI thu được bằng cách lấy mẫu lại các mutant (cluster bootstrap); sau đó các $\log\mathrm{OR}$ theo từng hệ thống được gộp bằng hiệu ứng ngẫu nhiên như trên.
+Giả thuyết ``vùng vi sai kill nhiều hơn'' bị bác bỏ khi CI của OR đã gộp chứa 1.
 
-\paragraph{Explaining differences between systems}
-To test whether a system characteristic $z_s$ explains the spread of $\Delta\tau_s$, a random-effects meta-regression $\Delta\tau_s=\beta_0+\beta_1 z_s+u_s+e_s$ is fitted by weighted least squares with weights $1/(v_s+\hat\tau^2_{\mathrm{res}})$, with the residual $\tau^2$ estimated by the method of moments and the Knapp--Hartung $t$ test with $K-2$ degrees of freedom.
-One characteristic is tested at a time, because eleven systems cannot support more, and the p-values are corrected with Holm.
-A characteristic whose CI for $\beta_1$ contains 0 is reported as ``not explained by that variable'', which is weaker than ``no effect''.
+\paragraph{Giải thích khác biệt giữa các hệ thống}
+Để kiểm tra xem một đặc trưng $z_s$ của hệ thống có giải thích mức phân tán của $\Delta\tau_s$ hay không, một hồi quy meta hiệu ứng ngẫu nhiên $\Delta\tau_s=\beta_0+\beta_1 z_s+u_s+e_s$ được khớp bằng bình phương tối thiểu có trọng số với trọng số $1/(v_s+\hat\tau^2_{\mathrm{res}})$, với $\tau^2$ phần dư được ước lượng bằng phương pháp mô-men và kiểm định $t$ Knapp--Hartung với $K-2$ bậc tự do.
+Chỉ kiểm định một đặc trưng mỗi lần, vì mười một hệ thống không đủ để kiểm định nhiều hơn, và các p-value được hiệu chỉnh bằng Holm.
+Một đặc trưng mà CI của $\beta_1$ chứa 0 được báo cáo là ``không được giải thích bởi biến đó'', một kết luận yếu hơn ``không có hiệu ứng''.

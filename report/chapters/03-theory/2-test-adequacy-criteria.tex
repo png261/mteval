@@ -1,38 +1,38 @@
 % Section 3.2 of chapter 3.
-\subsection{Test adequacy criteria}
+\subsection{Tiêu chí độ đủ của bộ test}
 \label{sec:theory-test-adequacy-criteria}
 \label{sec:bg-adequacy}
 
-An \emph{adequacy criterion} $C$ gives each test suite $T$ a score $C(T)$.
-The criterion is valid if suites with higher scores tend to detect more faults.
-The usual check draws many suites, computes the score and the number of detected faults of each, and correlates the two.
+Một \emph{tiêu chí độ đủ} $C$ gán cho mỗi bộ test $T$ một điểm $C(T)$.
+Tiêu chí hợp lệ nếu các bộ test có điểm cao hơn thường phát hiện nhiều lỗi hơn.
+Cách kiểm tra thông thường là lấy mẫu nhiều bộ test, tính điểm và số lỗi phát hiện được của mỗi bộ, rồi tính tương quan giữa hai đại lượng.
 
-\subsubsection{Code coverage}
-Let $\mathrm{Cov}(t)$ be the set of code elements that input $t$ executes. An element can be a line, a branch or a function.
+\subsubsection{Độ phủ mã}
+Gọi $\mathrm{Cov}(t)$ là tập các phần tử mã mà input $t$ chạy qua. Một phần tử có thể là một dòng, một nhánh hoặc một hàm.
 \begin{itemize}
-  \item \emph{Line coverage} is the share of lines that are executed at least once.
-  \item \emph{Branch coverage} is the share of branch outcomes taken. An \texttt{if} has two, so a test that only takes the true side covers half of them. Branch coverage is stricter than line coverage.
-  \item \emph{Function coverage} is the share of functions that are called.
+  \item \emph{Độ phủ dòng} là tỷ lệ các dòng được thực thi ít nhất một lần.
+  \item \emph{Độ phủ nhánh} là tỷ lệ các kết cục nhánh được đi qua. Một lệnh \texttt{if} có hai kết cục, nên một test chỉ đi theo nhánh đúng phủ được một nửa trong số đó. Độ phủ nhánh chặt hơn độ phủ dòng.
+  \item \emph{Độ phủ hàm} là tỷ lệ các hàm được gọi.
 \end{itemize}
-For a test pair, traditional coverage uses the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ and differential coverage the symmetric difference
+Với một cặp test, độ phủ truyền thống dùng hợp $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, còn độ phủ vi sai dùng hiệu đối xứng
 \begin{equation}
   \mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b) = \bigl(\mathrm{Cov}(t_a)\setminus\mathrm{Cov}(t_b)\bigr)\cup\bigl(\mathrm{Cov}(t_b)\setminus\mathrm{Cov}(t_a)\bigr).
   \label{eq:symdiff}
 \end{equation}
-If the source side executes lines $\{1,2,4\}$ and the follow-up side lines $\{1,2,5\}$ of a 10-line program, the union has 4 lines, so line coverage is 0.4. The symmetric difference is $\{4,5\}$, so the differential score is 0.2.
+Nếu bên nguồn chạy qua các dòng $\{1,2,4\}$ và bên follow-up các dòng $\{1,2,5\}$ của một chương trình 10 dòng, hợp có 4 dòng, nên độ phủ dòng là 0,4. Hiệu đối xứng là $\{4,5\}$, nên điểm vi sai là 0,2.
 
-\subsubsection{Mutation analysis}
-A \emph{mutant} is a copy of the program with one small change, such as \texttt{<} replaced by \texttt{<=}.
-A test \emph{kills} a mutant if it detects the change. In MT, a pair kills a mutant if the MR holds on the original program and is violated on the mutant.
+\subsubsection{Phân tích đột biến}
+Một \emph{mutant} là một bản sao của chương trình với một thay đổi nhỏ, chẳng hạn \texttt{<} được thay bằng \texttt{<=}.
+Một test \emph{kill} một mutant nếu nó phát hiện được thay đổi đó. Trong MT, một cặp kill một mutant nếu MR đúng trên chương trình gốc và bị vi phạm trên mutant.
 
-The results form a \emph{kill matrix} with one row per mutant and one column per pair.
-Table~\ref{tab:kill-example} shows a small example with three mutants and four pairs.
-The suite $\{p_1,p_2\}$ kills $\mu_1$ and $\mu_2$, so it detects two of the three mutants and its mutation score is $2/3$.
-The suite $\{p_1,p_4\}$ kills only $\mu_1$ and scores $1/3$.
+Kết quả tạo thành một \emph{kill matrix} với một dòng cho mỗi mutant và một cột cho mỗi cặp.
+Bảng~\ref{tab:kill-example} cho một ví dụ nhỏ với ba mutant và bốn cặp.
+Bộ test $\{p_1,p_2\}$ kill $\mu_1$ và $\mu_2$, nên nó phát hiện hai trong ba mutant và mutation score của nó là $2/3$.
+Bộ test $\{p_1,p_4\}$ chỉ kill $\mu_1$ và đạt điểm $1/3$.
 
 \begin{table}[htbp]
   \centering
-  \caption{Example of a kill matrix: 1 means that the pair kills the mutant.}
+  \caption{Ví dụ một kill matrix: 1 nghĩa là cặp đó kill mutant.}
   \label{tab:kill-example}
   \small
   \begin{tabular}{lcccc}
@@ -46,15 +46,15 @@ The suite $\{p_1,p_4\}$ kills only $\mu_1$ and scores $1/3$.
   \end{tabular}
 \end{table}
 
-Three properties of mutants matter later.
+Ba tính chất của mutant có vai trò về sau.
 \begin{itemize}
-  \item \emph{Equivalent mutants} behave exactly like the original program, so no test can kill them. They make the score look too low~\cite{kushigian2024equivalent}.
-  \item \emph{Redundant mutants} are killed whenever another mutant is killed. They count the same weakness several times. A set without them is called \emph{minimal}~\cite{papadakis2016threats}.
-  \item \emph{Mutants are not real faults.} Studies find that the two are related~\cite{just2014mutants,papadakis2018mutation}, but the strength of the relation depends on the kind of change~\cite{gay2023operators}.
+  \item \emph{Mutant tương đương} hành xử đúng y như chương trình gốc, nên không test nào có thể kill chúng. Chúng làm điểm trông thấp hơn thực tế~\cite{kushigian2024equivalent}.
+  \item \emph{Mutant dư thừa} luôn bị kill mỗi khi một mutant khác bị kill. Chúng tính cùng một điểm yếu nhiều lần. Một tập không có chúng được gọi là \emph{tối tiểu}~\cite{papadakis2016threats}.
+  \item \emph{Mutant không phải là lỗi thực.} Các nghiên cứu cho thấy hai thứ này có liên hệ với nhau~\cite{just2014mutants,papadakis2018mutation}, nhưng độ mạnh của liên hệ phụ thuộc vào loại thay đổi~\cite{gay2023operators}.
 \end{itemize}
 
-\subsubsection{Why suite size must be fixed}
-Both the score of a criterion and the number of detected faults grow when tests are added.
-Suppose suites of 10 and of 100 pairs are put in the same sample. The large ones have higher coverage and kill more mutants, so the two columns rise together even if coverage says nothing about which of two suites of equal size is better.
-Inozemtseva and Holmes showed this for traditional coverage~\cite{inozemtseva2014coverage}.
-In this study all suites in one comparison have the same number of pairs, and RQ2 measures what happens when they do not.
+\subsubsection{Vì sao kích thước bộ test phải được cố định}
+Cả điểm của một tiêu chí lẫn số lỗi phát hiện được đều tăng khi thêm test.
+Giả sử các bộ test gồm 10 và 100 cặp được đặt chung trong một mẫu. Các bộ lớn có độ phủ cao hơn và kill nhiều mutant hơn, nên hai cột cùng tăng ngay cả khi độ phủ chẳng nói gì về việc trong hai bộ test cùng kích thước thì bộ nào tốt hơn.
+Inozemtseva và Holmes đã chỉ ra điều này cho độ phủ truyền thống~\cite{inozemtseva2014coverage}.
+Trong nghiên cứu này, mọi bộ test trong một phép so sánh đều có cùng số cặp, và RQ2 đo xem điều gì xảy ra khi chúng không như vậy.
