@@ -349,6 +349,8 @@ mteval/
 - 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
 - 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.
 - 🔬 [**Reproducibility Guide (`docs/REPRODUCIBILITY.md`)**](docs/REPRODUCIBILITY.md): Complete guide to replicate all experimental figures and tables.
+- ⚙️ [**INSTALL.md**](INSTALL.md): Requirements, library versions and install steps.
+- ▶️ [**REPRODUCE.md**](REPRODUCE.md): Small example, recompute tables from stored results, and full rerun.
 
 ---
 
