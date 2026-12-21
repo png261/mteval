@@ -1,26 +1,41 @@
-% References and thank-you slide.
-\begin{frame}{Tài liệu tham khảo}
-\fB
-\begin{enumerate}\setlength{\itemsep}{3bp}
-  \item J. Ba, Y. Jiang, M. Rigger. Metamorphic coverage. \textit{Proc. ACM Softw. Eng.} 3 (ISSTA), 2026.
-  \item Y. Cao, Z. Q. Zhou, T. Y. Chen. On the correlation between the effectiveness of metamorphic relations and dissimilarities of test case executions. \textit{QSIC}, 2013.
-  \item A. Fu et al. Test adequacy for metamorphic testing: Criteria, measurement, and implication. arXiv:2412.20692, 2024.
-  \item S. Giramata et al. Efficient fairness testing in large language models: Prioritizing metamorphic relations for bias detection. \textit{IEEE AITest}, 2025.
-  \item R. Feldt et al. Test set diameter: Quantifying the diversity of sets of test cases. \textit{ICST}, 2016.
-  \item L. Inozemtseva, R. Holmes. Coverage is not strongly correlated with test suite effectiveness. \textit{ICSE}, 2014.
-  \item T. Y. Chen, S. C. Cheung, S. M. Yiu. Metamorphic testing: A new approach for generating next test cases. HKUST-CS98-01, 1998.
-  \item S. Holm. A simple sequentially rejective multiple test procedure. \textit{Scand. J. Statist.} 6(2), 1979.
-\end{enumerate}
+% References and thank-you slide. Only entries of paper/content/references.bib; \cite on the slides uses the same keys.
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\color{hblue}\mbox{doi:#1}}}
+\begin{frame}{\slidetitle{Các tài liệu được trích dẫn trong slide}{Tài liệu tham khảo}}
+\begin{canvas}
+\node[tx,text width=412bp] at (0,0) {\fontsize{6.2}{7.5}\selectfont\raggedright\setlength{\columnsep}{14bp}\setlength{\labelsep}{4bp}\setlength{\multicolsep}{0bp}
+\begin{multicols}{2}
+\begin{thebibliography}{14}\setlength{\parskip}{0bp}\setlength{\itemsep}{2.6bp}
+\bibitem{chen1998metamorphic} T. Y. Chen, S. C. Cheung, S. M. Yiu, ``Metamorphic testing: A new approach for generating next test cases,'' HKUST-CS98-01, 1998. \doi{10.48550/arXiv.2002.12543}
+\bibitem{ba2026mc} J. Ba, Y. Jiang, M. Rigger, ``Metamorphic coverage,'' \emph{Proc. ACM Softw. Eng.}, 3(ISSTA), 293--315, 2026. \doi{10.1145/3832104}
+\bibitem{wang2026namerts} Y. Wang, M. Pradel, Z. Liu, ``Names are all you need: Effective and safe regression test selection for Python,'' 2026. \doi{10.48550/arXiv.2605.25356}
+\bibitem{liang2026llmtestgen} Y. Liang và cộng sự, ``LLM-based test generation: Information sources, generation strategies, and quality evidence,'' 2026. \doi{10.48550/arXiv.2610.05001}
+\bibitem{cao2013correlation} Y. Cao, Z. Q. Zhou, T. Y. Chen, ``On the correlation between the effectiveness of metamorphic relations and dissimilarities of test case executions,'' \emph{QSIC}, 153--162, 2013. \doi{10.1109/QSIC.2013.43}
+\bibitem{fu2024adequacy} A. Fu và cộng sự, ``Test adequacy for metamorphic testing: Criteria, measurement, and implication,'' 2024. \doi{10.48550/arXiv.2412.20692}
+\bibitem{srinivasan2025aitest} M. Srinivasan, U. Kanewala, ``Prioritizing metamorphic relations via execution profile dissimilarity for improved fault detection,'' \emph{IEEE AITest}, 142--151, 2025. \doi{10.1109/AITest66680.2025.00025}
+\bibitem{inozemtseva2014coverage} L. Inozemtseva, R. Holmes, ``Coverage is not strongly correlated with test suite effectiveness,'' \emph{ICSE}, 435--445, 2014. \doi{10.1145/2568225.2568271}
+\bibitem{giramata2025fairness} S. Giramata và cộng sự, ``Efficient fairness testing in large language models: Prioritizing metamorphic relations for bias detection,'' \emph{IEEE AITest}, 191--200, 2025. \doi{10.1109/AITest66680.2025.00031}
+\bibitem{feldt2016diameter} R. Feldt và cộng sự, ``Test set diameter: Quantifying the diversity of sets of test cases,'' \emph{ICST}, 223--233, 2016. \doi{10.1109/ICST.2016.33}
+\bibitem{denisov2018mull} A. Denisov, S. Pankevich, ``Mull it over: Mutation testing based on LLVM,'' \emph{ICSTW}, 25--31, 2018. \doi{10.1109/ICSTW.2018.00024}
+\bibitem{do2005sir} H. Do, S. Elbaum, G. Rothermel, ``Supporting controlled experimentation with testing techniques: An infrastructure and its potential impact,'' \emph{Empir. Softw. Eng.}, 10(4), 405--435, 2005. \doi{10.1007/s10664-005-3861-2}
+\bibitem{mteval2026dataset} Nguyễn Hữu Phương và cộng sự, ``MTEval v1: Metamorphic test pairs, coverage and mutant kill matrices,'' Zenodo, 2026. \doi{10.5281/zenodo.24424157}
+\bibitem{holm1979simple} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, 6(2), 65--70, 1979. \doi{10.2307/4615733}
+\end{thebibliography}
+\end{multicols}};
+\end{canvas}
 \end{frame}
 
 {\setbeamertemplate{background}{\HUSTtitlebg}
 \begin{frame}[plain]
 \HUSTtitledecor
 \begin{tikzpicture}[remember picture,overlay]
-\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-100bp)$)
-  {{\color{hustred}\bfseries\fontsize{24}{28}\selectfont Cảm ơn thầy và các bạn!}};
-\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-135bp)$)
-  {{\bfseries\fontsize{14}{16}\selectfont Hỏi \& đáp}};
+\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-92bp)$)
+  {{\color{hustred}\bfseries\fontsize{20.7}{24}\selectfont Cảm ơn thầy và các bạn!}};
+\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-122bp)$)
+  {{\bfseries\fontsize{13}{15}\selectfont Hỏi \& đáp}};
+\node[anchor=north west,inner sep=0,align=flush left,font=\fF,text=hustink] at ($(current page.north west)+(17bp,-153bp)$)
+  {\textbf{Nhóm KHMT 05 \textperiodcentered{} Đề tài KH-01 MTEval}\\[2bp]
+   Hồ sơ môn học: \href{https://github.com/png261/mteval}{\color{hblue}github.com/png261/mteval}\\
+   Công cụ: \href{https://github.com/mteval-bench/mteval}{\color{hblue}github.com/mteval-bench/mteval}\\
+   Dữ liệu: \href{https://doi.org/10.5281/zenodo.24424157}{\color{hblue}doi.org/10.5281/zenodo.24424157}};
 \end{tikzpicture}
 \end{frame}}
-
