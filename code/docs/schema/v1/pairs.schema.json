@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/pairs.schema.json",
+ "title": "pairs.json",
+ "description": "Metamorphic test pairs; ids are 0..n-1 in order (checked by mteval dataset validate).",
+ "type": "array",
+ "minItems": 1,
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "mr",
+   "a",
+   "b"
+  ],
+  "properties": {
+   "id": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "name": {
+    "type": "string"
+   },
+   "mr": {
+    "type": "string"
+   },
+   "suite": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 10
+   },
+   "src_test": {
+    "type": [
+     "integer",
+     "string"
+    ]
+   },
+   "a": {
+    "$ref": "#/$defs/input"
+   },
+   "b": {
+    "$ref": "#/$defs/input"
+   }
+  }
+ },
+ "$defs": {
+  "input": {
+   "type": "object",
+   "required": [
+    "argv",
+    "stdin",
+    "file"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "argv": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stdin": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

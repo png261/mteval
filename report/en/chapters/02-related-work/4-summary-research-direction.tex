@@ -1,0 +1,18 @@
+% Section 2.4 of chapter 2.
+\subsection{Summary and Research Direction}
+\label{sec:related-summary-research-direction}
+
+The review reveals a gap: MT has no shared benchmark and framework for comparing adequacy metrics. This shows in three ways.
+\begin{enumerate}
+  \item No study compares several MT criteria on the same test pairs with a controlled test-suite size. The search round of 20 December 2026 found no such work among 95 distinct records (Section~\ref{sec:related-literature-review-method}).
+  \item The effect of the evaluation protocol on the reported correlations has not been measured for MT.
+  \item No public dataset contains the per-pair data that such a comparison needs.
+\end{enumerate}
+
+These points guide this study.
+We first build the missing dataset (Chapter~\ref{ch:benchmark}), then fix one protocol shared by all metrics (Chapter~\ref{ch:framework}), and only after that compare the metrics (Chapter~\ref{ch:eval}).
+For each original paper, we evaluate one main metric, the one that the authors use by default or recommend: line-based MC for Ba et al., the Manhattan distance over branch coverage (BCMD) for Cao et al., k-MR for Fu et al., text diversity (TD) for Giramata et al., and Test Set Diameter (TSDm) for Feldt et al.
+Choosing the metric by paper, not by our results, keeps us from picking the variant that happens to look best.
+
+The baseline is branch coverage.
+Existing MT studies mostly compare against line or statement coverage, which is easier to beat.

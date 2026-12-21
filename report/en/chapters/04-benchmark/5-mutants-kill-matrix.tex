@@ -1,0 +1,53 @@
+% Section 4.5 of chapter 4.
+\subsection{Mutants and the kill matrix}
+\label{sec:benchmark-mutants-kill-matrix}
+\label{sec:kills}
+
+\subsubsection{Mutant generation}
+Mutants are generated with Mull~\cite{denisov2018mull}, a tool that changes the program at the level of compiled LLVM code.
+We use every mutant that Mull generates, with no sampling.
+The large systems use the default operator set \texttt{cxx\_default}, as in Ba et al.~\cite{ba2026mc}; the SIR programs and grep use the full set \texttt{cxx\_all}.
+So a comparison across scale tiers is also a comparison between two operator sets.
+We remove 68 mutants of SQLite and DuckDB because they hang the program, run out of memory or run longer than six hours.
+
+\subsubsection{Deciding a kill cell}
+Each valid pair is run on every mutant.
+A cell (mutant, pair) is a \emph{kill} cell when the MR is violated. Crashes and timeouts are stored separately, because when one side crashes the two results differ even though the MR was not really checked.
+The primary answer does not count these cells.
+
+This choice matters for the DBMSs. Table~\ref{tab:crash-kills} shows its effect.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Number of mutants killed with and without the crash and timeout cells.}
+  \label{tab:crash-kills}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    System & All cells & Killed only by crash cells & Primary answer \\
+    \midrule
+    SQLite & 960 & 225 (23\%) & 732 \\
+    DuckDB & 940 & 325 (35\%) & 613 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Another 3 SQLite mutants and 2 DuckDB mutants are killed only by timeout cells.
+\end{table}
+
+For Z3, the answer also does not count the kill cells of SAE pairs, as in Ba et al.~\cite{ba2026mc}.
+Of the 125 killed mutants of Z3, 29 are killed only by SAE pairs, which leaves 96. The SAE pairs are still counted when we score the metrics and in the test suite size.
+
+\subsubsection{Limits of the mutants}
+\textbf{Mutants that are not reached.}
+On the large systems, only 20 to 32\% of the mutants lie on code that some pair executes. This rate is 53\% for grep and 92 to 100\% for the SIR programs.
+So the mutation score is computed over the mutants that at least one valid pair can kill.
+
+\textbf{Redundant mutants.}
+Only 14 to 73\% of the killed mutants belong to the minimal set~\cite{papadakis2016threats}, for example 53 of 368 in grep and 36 of 49 in tcas.
+Hence the same fault may be counted many times, so RQ1 is repeated with only the minimal mutants.
+
+\textbf{Other faults.}
+The packages also contain faults that are not mutants.
+The SIR programs come with 132 seeded faults, and the pairs detect 75 of them.
+grep has one seeded fault, and no pair detects it.
+For SQLite, we add 83 real faults, and the pairs detect only one.
+The additional check of RQ1 uses the seeded faults of SIR (Section~\ref{sec:eval-seeded}).

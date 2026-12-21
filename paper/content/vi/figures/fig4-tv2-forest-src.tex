@@ -1,0 +1,94 @@
+% Sinh tự động bởi code/experiments/make_tv2_paper_assets.py từ experiments\tv2_v5\results; KHÔNG sửa tay (chạy lại script).
+% Nguồn TikZ của figures/fig4-tv2-forest.pdf (TV2).
+% Build: pdflatex fig4-tv2-forest-src.tex && mv fig4-tv2-forest-src.pdf fig4-tv2-forest.pdf  (chạy trong figures/)
+\documentclass[border=2pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, NFSSFamily=ptm]
+\fi
+\usepackage[vietnamese]{babel}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=0.36cm]
+  \fill[gray!18] (-0.300,-0.7) rectangle (0.300,11.7);
+  \draw[gray] (0,-0.7) -- (0,11.7);
+  \draw (-2.400,-0.7) -- (-2.400,-1.1) node[below,font=\scriptsize,inner sep=1pt] {-0,4};
+  \draw (-1.200,-0.7) -- (-1.200,-1.1) node[below,font=\scriptsize,inner sep=1pt] {-0,2};
+  \draw (0.000,-0.7) -- (0.000,-1.1) node[below,font=\scriptsize,inner sep=1pt] {0};
+  \draw (1.200,-0.7) -- (1.200,-1.1) node[below,font=\scriptsize,inner sep=1pt] {0,2};
+  \draw (2.400,-0.7) -- (2.400,-1.1) node[below,font=\scriptsize,inner sep=1pt] {0,4};
+  \draw (3.600,-0.7) -- (3.600,-1.1) node[below,font=\scriptsize,inner sep=1pt] {0,6};
+  \draw (-2.700,-0.7) -- (3.900,-0.7);
+  \node[anchor=east,font=\scriptsize] at (-2.760,11) {tcas};
+  \node[anchor=east,font=\scriptsize] at (-2.760,10) {tot\_info};
+  \node[anchor=east,font=\scriptsize] at (-2.760,9) {replace};
+  \node[anchor=east,font=\scriptsize] at (-2.760,8) {schedule};
+  \node[anchor=east,font=\scriptsize] at (-2.760,7) {schedule2};
+  \node[anchor=east,font=\scriptsize] at (-2.760,6) {print\_tokens};
+  \node[anchor=east,font=\scriptsize] at (-2.760,5) {print\_tokens2};
+  \node[anchor=east,font=\scriptsize] at (-2.760,4) {grep};
+  \node[anchor=east,font=\scriptsize] at (-2.760,3) {SQLite};
+  \node[anchor=east,font=\scriptsize] at (-2.760,2) {DuckDB};
+  \node[anchor=east,font=\scriptsize] at (-2.760,1) {Z3};
+  \node[anchor=east,font=\scriptsize] at (-2.760,0) {\textbf{Gộp (random effects)}};
+  \draw[orange!85!black,line width=0.5pt] (2.664,11.17) -- (3.742,11.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (3.216,11.17) {};
+  \draw[blue!70!black,line width=0.5pt] (1.850,10.83) -- (2.759,10.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (2.296,10.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-2.354,10.17) -- (-1.176,10.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (-1.777,10.17) {};
+  \draw[blue!70!black,line width=0.5pt] (-1.409,9.83) -- (-0.160,9.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (-0.793,9.83) {};
+  \draw[orange!85!black,line width=0.5pt] (1.463,9.17) -- (2.522,9.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (2.008,9.17) {};
+  \draw[blue!70!black,line width=0.5pt] (1.952,8.83) -- (3.178,8.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (2.580,8.83) {};
+  \draw[orange!85!black,line width=0.5pt] (0.829,8.17) -- (2.079,8.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (1.462,8.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.163,7.83) -- (1.402,7.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (0.776,7.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-0.033,7.17) -- (1.249,7.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (0.572,7.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.190,6.83) -- (1.506,6.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (0.860,6.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-1.349,6.17) -- (-0.397,6.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (-0.884,6.17) {};
+  \draw[blue!70!black,line width=0.5pt] (-0.373,5.83) -- (0.763,5.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (0.201,5.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-0.523,5.17) -- (0.660,5.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (0.072,5.17) {};
+  \draw[blue!70!black,line width=0.5pt] (-0.235,4.83) -- (0.890,4.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (0.348,4.83) {};
+  \draw[orange!85!black,line width=0.5pt] (0.453,4.17) -- (1.376,4.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (0.932,4.17) {};
+  \draw[blue!70!black,line width=0.5pt] (1.948,3.83) -- (2.913,3.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (2.438,3.83) {};
+  \draw[orange!85!black,line width=0.5pt] (0.365,3.17) -- (0.832,3.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (0.591,3.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.812,2.83) -- (1.442,2.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (1.115,2.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-0.279,2.17) -- (0.560,2.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (0.143,2.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.866,1.83) -- (1.781,1.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (1.318,1.83) {};
+  \draw[orange!85!black,line width=0.5pt] (0.718,1.17) -- (1.450,1.17);
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (1.074,1.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.484,0.83) -- (1.123,0.83);
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (0.785,0.83) {};
+  \draw[orange!85!black,line width=0.5pt] (-0.226,0.17) -- (1.579,0.17);
+  \node[diamond,fill=orange!85!black,inner sep=1.6pt] at (0.676,0.17) {};
+  \draw[blue!70!black,line width=0.5pt] (0.407,-0.17) -- (1.783,-0.17);
+  \node[diamond,fill=blue!70!black,inner sep=1.6pt] at (1.095,-0.17) {};
+  \node[font=\scriptsize] at (0.600,-3.4) {$\Delta\tau$ của \texttt{MC\_line} so với \texttt{cov\_line} (Cross-MR)};
+  \node[circle,draw=orange!85!black,fill=white,inner sep=1.1pt] at (-2.400,12.8) {}; \node[anchor=west,font=\scriptsize] at (-2.280,12.8) {$k=25$};
+  \node[circle,fill=blue!70!black,inner sep=1.1pt] at (-1.200,12.8) {}; \node[anchor=west,font=\scriptsize] at (-1.080,12.8) {$k=100$};
+  \node[diamond,fill=black,inner sep=1.6pt] at (0.300,12.8) {}; \node[anchor=west,font=\scriptsize] at (0.420,12.8) {gộp};
+  \fill[gray!18] (1.800,12.5) rectangle (2.040,13.1); \node[anchor=west,font=\scriptsize] at (2.100,12.8) {$\pm0{,}05$};
+\end{tikzpicture}
+\end{document}

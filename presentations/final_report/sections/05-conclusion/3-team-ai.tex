@@ -1,0 +1,22 @@
+% One slide. Jobs drafted on 20/12/2026 from the commit history; every member must confirm the own row (same content as report/vi/frontmatter/duty-roster.tex).
+\begin{frame}{5.4. Phân công và sử dụng công cụ AI}
+\fB
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}@{}}
+\hline
+\textbf{Thành viên} & \textbf{Việc chính} \\
+\hline
+Nguyễn Hữu Phương & Bản đầu của framework và các gói; phát hành, Docker, script tái lập; cấu trúc, RQ và bản cuối của bài báo \\
+Nguyễn Đức Huy & Đánh giá nhóm cách đo theo lỗi và theo đa dạng đầu vào, các meta-metric bổ sung \\
+Vũ Thị Hạnh Trang & Phần mutant và ma trận kill trong bài; chạy print\_tokens (print\_tokens2 dừng vì lỗi gcov); tính lại số liệu 10 gói, chấm lại theo sáu cách chọn mutant, kiểm chứng độc lập trên 11 gói Zenodo; mutant dư thừa \\
+Dương Minh Đức & Độ phủ, k-MR, các mốc so sánh; quy trình chấm chính trên 11 hệ thống \\
+Nguyễn Khánh Chi & Rà soát, loại dữ liệu không đo thật; chạy toàn bộ mutant của SQLite, DuckDB, Z3, grep và lỗi cài sẵn SIR; sửa tập kill của Z3, lọc mutant tương đương; phần benchmark; kiểm định từng hệ thống, kiểm tra độ bền; báo cáo, slide \\
+Nguyễn Nho Quốc Việt & Dựng lại sáu chương trình SIR từ mã nguồn để đối chiếu; độ ổn định của kill; lỗi cài sẵn và lỗi thật \\
+Nguyễn Đình Quang Anh & Cách đo vi sai và khoảng cách; meta-metric; phân tích kiểm tra chéo \\
+\hline
+\end{tabular}
+
+\medskip
+\textbf{Công cụ AI:} Claude (Anthropic), dùng để viết mã, tìm tài liệu, soạn và sửa văn bản, đối chiếu số liệu. Cách kiểm: unit test, so với mã của tác giả gốc, đối chiếu DOI với Crossref và DataCite, bảng sinh từ tệp kết quả.
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} AI không tạo dữ liệu và không chấm kết quả; mọi con số đến từ chạy chương trình.}
+\end{frame}

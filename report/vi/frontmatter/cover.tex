@@ -1,0 +1,57 @@
+% Cover page (outer and inner cover, as in the template).
+\newcommand{\coverpage}{\begingroup\linespread{1}\selectfont
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay,remember picture]
+\draw [line width=3pt]
+    ($ (current page.north west) + (2.0cm,-2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.0cm,2.5cm) $);
+\draw [line width=0.5pt]
+    ($ (current page.north west) + (2.1cm,-2.1cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.1cm,2.6cm) $);
+\end{tikzpicture}
+\begin{center}
+\vspace{-12pt} ĐẠI HỌC BÁCH KHOA HÀ NỘI \\
+\textbf{\fontsize{14pt}{0pt}\selectfont TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+\vspace{0.3cm}
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=0.13\textwidth]{Figures/logoBK.png}
+ \end{figure}
+\vspace{0.4cm}
+\textbf{\fontsize{25pt}{0pt}\selectfont BÁO CÁO TIỂU LUẬN}\\[10pt]
+{\fontsize{14pt}{0pt}\selectfont IT5440 -- Nguyên lý và kỹ thuật phân tích chương trình}
+\vspace{0.8cm}
+\end{center}
+\begin{center}
+    \textbf{\fontsize{20pt}{24pt}\selectfont MTEval: Bộ benchmark và đánh giá thực nghiệm\\ các tiêu chí đủ của kiểm thử biến hình}
+\vspace{7pt}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l}
+    \textbf{NGUYỄN HỮU PHƯƠNG (Leader)} & 20262224M \\
+    \textbf{NGUYỄN ĐỨC HUY} & 20252582M \\
+    \textbf{VŨ THỊ HẠNH TRANG} & 20262095M \\
+    \textbf{DƯƠNG MINH ĐỨC} & 20262087M \\
+    \textbf{NGUYỄN KHÁNH CHI} & 20262089M \\
+    \textbf{NGUYỄN NHO QUỐC VIỆT} & 20262096M \\
+    \textbf{NGUYỄN ĐÌNH QUANG ANH} & 20262437M \\
+    \multicolumn{2}{c}{}\\
+    \multicolumn{2}{c}{\textbf{Nhóm: KHMT-05 \quad Đề tài: KH-01}}\\
+    \end{tabular}
+\end{table}
+\vspace{0.5cm}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l l}
+\fontsize{14pt}{0pt}\selectfont Giảng viên hướng dẫn: & \fontsize{14pt}{0pt}\selectfont PGS.\ TS.\ Huỳnh Quyết Thắng \hspace{0.5cm} \rule{3cm}{0.1mm}\\
+\end{tabular}
+\end{table}
+\vspace{0.8cm}
+ \fontsize{14pt}{0pt}\selectfont Hà Nội, ngày 20/12/2026
+\end{center}
+\clearpage\endgroup
+}
+\coverpage
+\coverpage

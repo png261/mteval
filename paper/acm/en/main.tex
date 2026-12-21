@@ -1,0 +1,103 @@
+% =====================================================================
+% MTEval — ACM format (acmart, sigconf), English.
+% Shared content: ../../content/en/ (sections, tables, figures, macros) and ../../content/references.bib;
+% figure PDFs without text are read from ../../content/vi/. This file holds only what is specific
+% to the format: class, fonts, packages, title, authors.
+% "nonacm" hides the ACM rights block and reference format; replace it with the venue's
+% \acmConference/\setcopyright lines when submitting.
+% Build: pdfLaTeX + BibTeX (CI, make pdf) or tectonic main.tex.
+% =====================================================================
+\PassOptionsToPackage{table}{xcolor}   % the shared tables use \rowcolor
+\documentclass[sigconf,nonacm]{acmart}
+
+% ---------- Fonts: acmart sets Libertine; T5 only for the Vietnamese names ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5,T1]{fontenc}
+  \newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+\else
+  \newcommand{\vn}[1]{#1}
+\fi
+
+% ---------- Packages the shared content needs (acmart already loads graphicx, booktabs, xcolor, hyperref, amsmath) ----------
+\usepackage{multirow,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usepackage{fontawesome5} % icons in the figures (paper/content/*/figures)
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{comment}
+\usepackage[normalem]{ulem}
+\usepackage{cleveref}
+\usepackage{environ}
+
+% ---------- Shared content (../../content/en) ----------
+\makeatletter
+\def\input@path{{../../content/en/}}
+\makeatother
+\graphicspath{{../../content/en/}{../../content/vi/}}
+\input{macros}
+
+% IEEEtran keywords environment of the shared abstract -> ACM \keywords
+\NewEnviron{IEEEkeywords}{\expandafter\keywords\expandafter{\BODY}}
+
+% ---------- Title and authors ----------
+\title{\mteval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing}
+
+\author{\vn{Nguyễn Hữu Phương}}
+\email{Phuong.NH262224M@sis.hust.edu.vn}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Nguyễn Khánh Chi}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Dương Minh Đức}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Vũ Thị Hạnh Trang}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Nguyễn Đình Quang Anh}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Nguyễn Đức Huy}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Nguyễn Nho Quốc Việt}}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\author{\vn{Huỳnh Quyết Thắng}}
+\email{thanghq@soict.hust.edu.vn}
+\affiliation{%
+  \institution{Hanoi University of Science and Technology}
+  \city{Hanoi}
+  \country{Vietnam}}
+\renewcommand{\shortauthors}{Nguyen et al.}
+
+\begin{document}
+
+% acmart wants the abstract and keywords before \maketitle
+\input{sections/00-abstract}
+\maketitle
+
+\input{body}
+
+\bibliographystyle{ACM-Reference-Format}
+{\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
+\bibliography{../../content/references}}
+
+\end{document}

@@ -1,0 +1,8 @@
+{
+ "subject": "print_tokens",
+ "load_s": 0.40409065410494804,
+ "max_rss_mb": 249.8125,
+ "n_suites": 20,
+ "k": 100,
+ "m": 3
+}

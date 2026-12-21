@@ -1,0 +1,49 @@
+% Backup slides after \appendix (not counted in the total).
+\appendix
+\begin{frame}{Dự phòng 1. Công thức các cách đo}
+\fF
+Bộ test $T$ gồm $k$ cặp $t=(t_a,t_b)$; $E$ là tập phần tử mã (dòng hoặc nhánh).
+\[\text{Độ phủ}=\frac{\bigl|\bigcup_{t}\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)\bigr|}{|E|}\qquad
+\mathrm{MC}=\frac{\bigl|\bigcup_{t}\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)\bigr|}{|E|}\]
+\[\mathrm{BCMD}=\frac1{|T|}\sum_{t}\bigl|\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)\bigr|\qquad
+\text{k-MR}=\frac1{|E|}\sum_{e\in E}\max_{t:\,e\in\mathrm{Cov}(t_a)}\min\Bigl(\frac{n_T(t_a)}{q},1\Bigr)\]
+\[\mathrm{MS}(T)=\frac{|\{\mu\in M^{*}:\exists p\in T,\ \mathrm{kill}(\mu,p)\}|}{|M^{*}|}\qquad
+\tau_b=\frac{n_c-n_d}{\sqrt{(n_0-n_x)(n_0-n_y)}}\]
+$n_T(t_a)$: số MR dùng với đầu vào $t_a$; $q=3$. $M^{*}$: các mutant mà ít nhất một cặp hợp lệ kill được.
+\end{frame}
+
+\begin{frame}{Dự phòng 2. Bootstrap và Holm}
+\small
+\textbf{Bootstrap trong một hệ thống:} MC hơn độ phủ nhánh 0,21 trên DuckDB, có phải do may mắn khi bốc 300 bộ test không?
+\begin{enumerate}
+  \item Bốc lại 300 bộ test từ chính 300 bộ đó, được phép lặp.
+  \item Tính lại $\Delta\tau$. Làm 10.000 lần.
+  \item Nếu gần như mọi lần $\Delta\tau$ đều dương thì khó là do may mắn.
+\end{enumerate}
+\medskip
+\textbf{Holm:} kiểm 4 cách đo thì dễ có một kết quả đạt $p<0{,}05$ do ngẫu nhiên, nên phải siết ngưỡng. Ví dụ bốn giá trị $p$ xếp tăng dần:
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+$p$ & 0,001 & 0,02 & 0,03 & 0,40 \\
+Nhân với & 4 & 3 & 2 & 1 \\
+$p$ sau Holm & 0,004 & 0,06 & 0,06 & 0,40 \\
+\hline
+\end{tabular}
+\end{center}
+Chỉ kết quả đầu còn có ý nghĩa ở mức 0,05.
+\end{frame}
+
+\begin{frame}{Dự phòng 3. $\tau_b$ theo số MR trong bộ test}
+\centering
+\includegraphics[height=0.72\textheight]{../../paper/content/vi/figures/fig3-rq2-trend.pdf}\\
+{\fN\color{hmuted}$k=100$; mỗi ô một hệ thống; đường: trung vị theo tổ hợp MR, dải: khoảng tứ phân vị.}
+\end{frame}
+
+\input{sections/03-method/5-tv2-cross-check}
+
+\input{sections/04-results/6-tv2-delta}
+
+\input{sections/04-results/8-tv2-meta-metrics}
+
+\input{sections/05-conclusion/2-deliverables}

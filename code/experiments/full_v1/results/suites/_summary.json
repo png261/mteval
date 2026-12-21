@@ -1,0 +1,112 @@
+{
+  "seeds": [
+    42,
+    1337,
+    2026
+  ],
+  "ks": [
+    25,
+    50,
+    100
+  ],
+  "n_suites": 100,
+  "subjects": {
+    "tcas": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 1555,
+        "xie_mr2": 1471,
+        "xie_mr3": 1056
+      }
+    },
+    "totinfo": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 517,
+        "xie_mr2": 430,
+        "xie_mr3": 512
+      }
+    },
+    "replace": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 1308,
+        "xie_mr2": 1140,
+        "xie_mr3": 549
+      }
+    },
+    "schedule": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 1919,
+        "xie_mr2": 1751,
+        "xie_mr3": 1881
+      }
+    },
+    "schedule2": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 2030,
+        "xie_mr2": 1972,
+        "xie_mr3": 1934
+      }
+    },
+    "print_tokens": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 2291,
+        "xie_mr2": 1182,
+        "xie_mr3": 2911
+      }
+    },
+    "print_tokens2": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "xie_mr1": 2316,
+        "xie_mr2": 1182,
+        "xie_mr3": 2569
+      }
+    },
+    "grep": {
+      "suites": 5400,
+      "valid_pairs_per_mr": {
+        "cao_mr1": 500,
+        "cao_mr3": 500,
+        "cao_mr6": 500,
+        "xie_mr1": 500,
+        "xie_mr2": 500,
+        "xie_mr3": 500
+      }
+    },
+    "sqlite": {
+      "suites": 5400,
+      "valid_pairs_per_mr": {
+        "aggregate": 1000,
+        "distinct": 1000,
+        "groupby": 1000,
+        "having": 1000,
+        "norec": 1000,
+        "where": 1000
+      }
+    },
+    "duckdb": {
+      "suites": 5400,
+      "valid_pairs_per_mr": {
+        "aggregate": 990,
+        "distinct": 1000,
+        "groupby": 1000,
+        "having": 1000,
+        "norec": 1000,
+        "where": 1000
+      }
+    },
+    "z3": {
+      "suites": 2700,
+      "valid_pairs_per_mr": {
+        "fusion_sat": 910,
+        "fusion_unsat": 963,
+        "sae": 265
+      }
+    }
+  }
+}

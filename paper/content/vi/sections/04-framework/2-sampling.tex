@@ -1,0 +1,24 @@
+% 04-framework / 2-sampling
+% Code: code/experiments/full_v1/make_suites.py, common.py (SEEDS, KS, N_SUITES).
+% Đã chốt: 11 gói v1 (Bảng III); k ∈ {25, 50, 100} (k = 100 trong Bảng IV, k = 25 ở cột phụ), N = 100, seed {42, 1337, 2026}, chia đều ⌊k/m⌋ (không dùng Dirichlet).
+\subsection{Giao thức lấy mẫu có kiểm soát kích thước}
+\label{sec:sampling}
+\textbf{Kích thước.}
+Mọi bộ test có đúng $k$ cặp, với $k \in \{25, 50, 100\}$; kết quả chính dùng $k=100$.
+Mỗi cấu hình có $N = 100$ bộ test, lặp với ba seed $\{42, 1337, 2026\}$.
+Chỉ cặp hợp lệ (Mục~\ref{sec:mrs}) được lấy.
+Ở Z3, cặp SAE vẫn được lấy và tính vào $k$, nhưng kill của chúng không tính vào MS (Mục~\ref{sec:kills}).
+
+\textbf{Số MR.}
+Gói $s$ có $M_s$ MR: $M_s = 6$ cho SQLite, DuckDB và grep, và $M_s = 3$ cho 8 gói còn lại.
+Chúng tôi xét $m = 1, \ldots, M_s$.
+Mỗi bộ test ở mức $m$ được ghép từ một tổ hợp $m$ MR, xoay vòng qua cả $\binom{M_s}{m}$ tổ hợp.
+Mỗi MR góp $\lfloor k/m \rfloor$ cặp, phần dư chia cho các MR chọn ngẫu nhiên trong tổ hợp.
+Với $m = 1$, bộ test lấy từ một MR; với $m = M_s$, bộ test trộn đủ MR.
+Tách theo $m$ tránh việc gộp mọi MR che khuất xu hướng trong từng MR, tức nghịch lý Simpson.
+Tổng cộng có 37.800 bộ test cho 11 gói.
+Để so sánh theo $m$ (Mục~\ref{sec:rq2}), mỗi tổ hợp $m < M_s$ MR có thêm 50 bộ test $k = 100$ cho mỗi seed, tổng cộng 35.100.
+Khi đó, $\tau_b$ được tính riêng trong từng tổ hợp.
+Phân tích kích thước ở RQ2 gộp các bộ test của cả ba kích thước tại $m = M_s$, chỉ từ seed 42.
+% Quy ước thích nghi: MTcoverage (bản suite, MTcov_suite) = trung bình nhân trên các MR có mặt trong bộ test, nên xác định cả khi m = 1;
+% bản gốc MTcov chỉ có giá trị khi m = M_s. Đa dạng text: TD_* chỉ tính được trên gói có input dạng văn bản (xem "--" ở Bảng IV).

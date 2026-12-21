@@ -1,0 +1,6 @@
+step,label,n,delta,ci_lo,ci_hi
+a,"Table V: Dirichlet, 11 systems, pooled paired delta (HKSJ)",11,0.18253732705384276,0.06785717910317476,0.2972174750045108
+b,  without tcas (C_line constant there),10,0.16215855396361434,0.043841663595812,0.2804754443314167
+c,  all-MR suites drawn uniformly instead of Dirichlet shares,10,0.10457530920406222,-0.02096247498163889,0.23011309338976332
+d,"  difference of two pooled tau (Fisher z, DL) as Table IV",10,0.10655561262969504,,
+e,Table IV (Team 2): pooled tau(MC_line) - pooled tau(C_line),11,0.07242610844031595,,

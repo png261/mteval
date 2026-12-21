@@ -1,0 +1,24 @@
+% One slide.
+\begin{frame}{Dự phòng 7. Sản phẩm bàn giao}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.67\textwidth}@{}}
+\hline
+\textbf{Sản phẩm} & \textbf{Vị trí} \\
+\hline
+Báo cáo đầy đủ & \texttt{report/} \\
+Bài báo & \texttt{paper/}: bản tiếng Việt và tiếng Anh, nhiều định dạng \\
+Slide & \texttt{presentations/final\_report/}, bản PDF \texttt{presentations/final\_report.pdf} \\
+Tài liệu hướng dẫn & \texttt{code/README.md}, \texttt{code/docs/REPRODUCIBILITY.md} \\
+Mã nguồn & github.com/mteval-bench/mteval, giấy phép Apache-2.0 \\
+Dữ liệu & doi.org/10.5281/zenodo.24424157, 11 gói, 2,2 GB, CC-BY-4.0 \\
+\hline
+\end{tabular}
+
+\bigskip
+\textbf{Chạy thử một hệ thống:}\\[3pt]
+{\fC mteval dataset download tcas\\
+mteval dataset validate tcas -{}-verify-hashes\\
+mteval evaluate -{}-subject tcas -{}-metric MC\_line -{}-suite-size 100}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} dữ liệu và mã nguồn đều công khai và có hướng dẫn chạy lại.}
+\end{frame}

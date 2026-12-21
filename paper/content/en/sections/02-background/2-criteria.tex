@@ -1,0 +1,42 @@
+% 02-background / 2-criteria. English version of ../vi; 18/12: one original measure per paper.
+% Code names: MC_line (Ba), BCMD (Cao), A_kMR3_branch (Fu, k = 3 for branch coverage: references/Fu_kMR_arXiv2024.pdf Section V-A),
+%   TD_lexical + TD_tfidf (Giramata, 2 of 6 FDS components), TSDm (Feldt). Variants: MC_branch, MC_func, SCMD, SFHD, BFHD, A_kMR1/2_branch, TD_levenshtein; mc_hit = C_hit_diff.
+\subsection{Evaluated Criteria}
+\label{sec:bg-criteria}
+We evaluate five measures, each taken from one published paper, against traditional coverage as the baseline (Table~\ref{tab:criteria}).
+A \emph{criterion} is an idea, such as differential coverage; a \emph{measure} is one concrete way to compute it, such as MC$_{line}$.
+$\mathrm{Cov}(t)$ denotes the set of code elements, that is lines, branches or functions, executed by input $t$.
+Fig.~\ref{fig:example} shows, on one test pair, the code that the execution-based groups count.
+\input{figures/fig-example}
+\begin{itemize}
+  \item \textit{Traditional coverage}, group 1 and the baseline, takes the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite~\cite{asrafi2011testing}.
+        Its weakness: it still counts code on which both sides follow the same path, although the two executions do not differ there.
+  \item \textit{Differential coverage}, group 2, counts only the code executed by exactly one side.
+        MC takes the symmetric difference $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$ and then the union over the test suite~\cite{ba2026mc}.
+        The coverage Manhattan distance (CMD) counts the differing elements in each pair and then averages~\cite{cao2013correlation}.
+        BCMD computes it on branches and SCMD on statements, which we measure as lines.
+  \item \textit{Execution frequency}, group 3, also counts elements that both sides execute with different execution counts.
+        No original paper makes a measure of this group its primary measure, so we report these measures as variants.
+        The frequency-based Hamming distance (FHD) is one of the six distances of Cao et al.~\cite{cao2013correlation}, and \textit{mc\_hit} is only an option in the MC artifact~\cite{ba2026mcartifact}.
+  \item \textit{MR-aware}, group 4: the k-MR criterion~\cite{fu2024adequacy} requires each coverage requirement to be satisfied by a source input associated with at least $q$ MRs.
+        The original paper calls this parameter $k$; we use $q = 3$ on branch coverage, as it recommends.
+        For $q \ge 2$, k-MR can only be computed when one source input is used for several MRs.
+  \item \textit{Input diversity}, group 5, does not need to run the program.
+        TD is the textual diversity between the source and follow-up inputs~\cite{giramata2025fairness}.
+        Test Set Diameter (TSDm) is the diversity of the whole test suite, computed with a compression distance~\cite{feldt2016diameter}.
+        Both need the text of the pair inputs, which not every package contains, so they are defined on fewer systems.
+        For TD, we could reproduce only two of the six original components, TF-IDF and lexical diversity; the others need language models.
+\end{itemize}
+Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
+Each original paper has one primary measure, chosen by its default or recommendation: MC$_{line}$, BCMD, k-MR, TD and TSDm.
+All other variants serve only as robustness checks.
+They are the line, branch and function units, mc\_hit, TD$_{lev}$ and the other distances of Cao et al., including the statement and branch frequency Hamming distances SFHD and BFHD.
+MTcoverage of Liu et al.~\cite{liu2024mtcoverage} is not a primary measure, because our implementation has not yet been checked against the original definition.
+We therefore do not report its results.
+Cao et al.\ and Giramata et al.\ evaluated their measures per MR or per pair; the aggregation to the test suite level is ours.
+The original papers in Table~\ref{tab:criteria} drew their conclusions on different systems, ground truths and protocols.
+Most worked per MR and did not fix test suite size, so their conclusions cannot be compared directly with one another.
+
+Two properties follow from the definitions of the measures. First, \covbranch, MC and k-MR never decrease when a pair is added to $T$, even if that pair detects no fault. They therefore grow with test suite size, which is why we fix it. BCMD and TD are averages over pairs, so a new pair can also lower them. Second, $\mathrm{MC}_{line}(T) \le \covline(T)$ always holds, because the symmetric difference is a subset of the union. A pair whose two sides execute the same lines adds nothing to MC but can still raise \covline.
+
+\input{tables/table3-criteria}

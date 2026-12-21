@@ -1,0 +1,46 @@
+% Section 6.1 of chapter 6.
+\subsection{Experimental setup}
+\label{sec:eval-experimental-setup}
+
+\subsubsection{Data and configuration}
+The experiments use the 11 packages of release v1.0.
+Table~\ref{tab:setup} gives the configuration.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Configuration of the main experiment.}
+  \label{tab:setup}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.7} L{1.3}@{}}
+    \toprule
+    Item & Value \\
+    \midrule
+    Systems & 11 (Table~\ref{tab:subjects}) \\ \addlinespace
+    Test suite size & $k=100$ for the main result; 25 and 50 as checks \\ \addlinespace
+    MRs per test suite & All MRs of the system ($m=M_s$) \\ \addlinespace
+    Test suites & 100 per seed, seeds 42, 1337 and 2026: 300 per system \\ \addlinespace
+    Baseline & Branch coverage; line coverage is also reported \\ \addlinespace
+    Ground truth & Mutation score, excluding crash and timeout cells \\ \addlinespace
+    Statistic & $\Delta\tau$ against branch coverage, averaged over systems \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Organisation of the experiments}
+The evaluation runs in separate stages, and each stage writes files that the next stage reads:
+\begin{enumerate}
+  \item \texttt{make\_suites.py} draws the test suites from fixed seeds;
+  \item \texttt{score\_metrics.py} computes every metric and the ground truth for every test suite, one process per system;
+  \item \texttt{meta\_eval.py} computes $\tau_b$ for each system;
+  \item \texttt{paper\_v3.py} computes the averages, confidence intervals and verdict labels, then writes the tables of the paper and of this report.
+\end{enumerate}
+The results of stages 3 and 4 are stored in the repository. Hence the main numbers can be recomputed in a few seconds, without the data packages and without any mutation run.
+No language model takes part in the experiments, so there is no prompt or API cost to report.
+
+\subsubsection{Environment}
+The analysis runs on Python~3.12 on Linux, and the version of every package is recorded with the results.
+Scoring all test suites of the published run took 17.3 CPU hours, or about 5.8 hours on 16 cores, and at most 3.2\,GB of memory.
+Z3, DuckDB and SQLite take most of the time.
+
+The test suites are drawn from fixed seeds, so a second run must give the same numbers.
+Appendix~\hyperref[app:repro]{A} lists the commands.

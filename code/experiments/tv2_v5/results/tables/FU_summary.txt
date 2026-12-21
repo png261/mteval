@@ -1,0 +1,106 @@
+== 1. Table IV vs Table V, MC_line - C_line, k = 100
+step                                                       label  n  delta  ci_lo  ci_hi
+   a  Table V: Dirichlet, 11 systems, pooled paired delta (HKSJ) 11  0.183  0.068  0.297
+   b                        without tcas (C_line constant there) 10  0.162  0.044  0.280
+   c   all-MR suites drawn uniformly instead of Dirichlet shares 10  0.105 -0.021  0.230
+   d     difference of two pooled tau (Fisher z, DL) as Table IV 10  0.107    NaN    NaN
+   e Table IV (Team 2): pooled tau(MC_line) - pooled tau(C_line) 11  0.072    NaN    NaN
+mean per-system gap (Table V - Table IV) on 10 common systems: tau(MC_line) +0.075, tau(C_line) -0.011
+
+== 2a. power (HKSJ t test, df = n - 1; MDE at 80% power)
+  k design    metric  n_subjects  pooled  se_hk  mde_alpha05  mde_holm  power_at_estimate_holm
+ 25      W      BCMD          11   0.213  0.079        0.245     0.387                   0.203
+ 25      W      BFHD          11   0.312  0.114        0.354     0.560                   0.211
+ 25      W      BFMD          11   0.224  0.096        0.300     0.474                   0.129
+ 25      W MC_branch          11   0.223  0.082        0.254     0.401                   0.209
+ 25      W   MC_func          11   0.232  0.098        0.306     0.483                   0.136
+ 25      W   MC_line          11   0.240  0.083        0.257     0.406                   0.248
+ 25      W      SCMD          11   0.233  0.075        0.232     0.366                   0.305
+ 25      W      SFHD          11   0.300  0.119        0.369     0.583                   0.167
+ 25      W      SFMD          11   0.228  0.093        0.289     0.457                   0.152
+ 25    WMR      BCMD          11  -0.109  0.049        0.154     0.243                   0.113
+ 25    WMR      BFHD          11  -0.034  0.042        0.131     0.207                   0.010
+ 25    WMR      BFMD          11  -0.061  0.051        0.157     0.248                   0.023
+ 25    WMR MC_branch          11  -0.020  0.036        0.111     0.176                   0.006
+ 25    WMR   MC_func          11  -0.075  0.041        0.129     0.204                   0.064
+ 25    WMR   MC_line          11  -0.038  0.040        0.124     0.196                   0.014
+ 25    WMR      SCMD          11  -0.115  0.050        0.156     0.247                   0.122
+ 25    WMR      SFHD          11  -0.047  0.047        0.146     0.231                   0.015
+ 25    WMR      SFMD          11  -0.061  0.049        0.153     0.242                   0.024
+ 25      X      BCMD          11   0.092  0.087        0.271     0.428                   0.017
+ 25      X      BFHD          11   0.157  0.082        0.256     0.405                   0.073
+ 25      X      BFMD          11   0.089  0.065        0.203     0.321                   0.030
+ 25      X MC_branch          11   0.119  0.073        0.228     0.360                   0.047
+ 25      X   MC_func          11   0.070  0.063        0.195     0.309                   0.019
+ 25      X   MC_line          11   0.113  0.067        0.210     0.332                   0.051
+ 25      X      SCMD          11   0.092  0.085        0.266     0.420                   0.017
+ 25      X      SFHD          11   0.147  0.081        0.253     0.400                   0.063
+ 25      X      SFMD          11   0.091  0.063        0.197     0.311                   0.035
+100      W      BCMD          11   0.213  0.117        0.363     0.573                   0.065
+100      W      BFHD          11   0.302  0.131        0.408     0.644                   0.126
+100      W      BFMD          11   0.284  0.114        0.355     0.561                   0.158
+100      W MC_branch          11   0.243  0.120        0.374     0.591                   0.086
+100      W   MC_func          11   0.223  0.123        0.384     0.606                   0.063
+100      W   MC_line          11   0.231  0.113        0.350     0.554                   0.090
+100      W      SCMD          11   0.229  0.111        0.345     0.545                   0.092
+100      W      SFHD          11   0.285  0.145        0.451     0.712                   0.080
+100      W      SFMD          11   0.258  0.118        0.367     0.579                   0.109
+100    WMR      BCMD          11  -0.056  0.034        0.105     0.166                   0.049
+100    WMR      BFHD          11  -0.025  0.030        0.093     0.148                   0.011
+100    WMR      BFMD          11  -0.030  0.036        0.113     0.178                   0.011
+100    WMR MC_branch          11   0.042  0.038        0.118     0.186                   0.019
+100    WMR   MC_func          11   0.005  0.038        0.117     0.185                   0.003
+100    WMR   MC_line          11   0.044  0.041        0.129     0.204                   0.017
+100    WMR      SCMD          11  -0.056  0.034        0.107     0.168                   0.047
+100    WMR      SFHD          11  -0.030  0.031        0.097     0.154                   0.013
+100    WMR      SFMD          11  -0.032  0.036        0.111     0.176                   0.012
+100      X      BCMD          11   0.137  0.093        0.288     0.455                   0.037
+100      X      BFHD          11   0.174  0.086        0.266     0.421                   0.088
+100      X      BFMD          11   0.119  0.056        0.173     0.273                   0.101
+100      X MC_branch          11   0.191  0.059        0.185     0.292                   0.331
+100      X   MC_func          11   0.146  0.049        0.153     0.241                   0.266
+100      X   MC_line          11   0.183  0.051        0.160     0.253                   0.426
+100      X      SCMD          11   0.136  0.093        0.290     0.458                   0.036
+100      X      SFHD          11   0.169  0.085        0.265     0.419                   0.081
+100      X      SFMD          11   0.116  0.056        0.175     0.277                   0.090
+
+== 2b. MC_line, Cross-MR, k = 100: pooled CI when the within-system SE is inflated
+ se_factor  pooled  ci_lo  ci_hi     I2
+         1   0.183  0.068  0.297  0.924
+         2   0.187  0.076  0.299  0.697
+         3   0.192  0.087  0.297  0.319
+         5   0.131    NaN    NaN -0.891
+
+== 3. moderators (outcome: delta tau of MC_line, Cross-MR); LARGE packages share one Mull operator set: True
+             moderator                                             label   coef  ci_lo  ci_hi     p  tau2_resid  q_resid  n  p_holm  explains   k      variant
+ share_identical_sides share of pairs whose two sides run the same lines -0.107 -0.434  0.219 0.476       0.023  132.032 11   1.000     False 100          all
+         share_reached                    share of valid mutants reached -0.084 -0.467  0.299 0.632       0.023  132.211 11   1.000     False 100          all
+share_crash_only_kills  share of killed mutants killed only with a crash  0.094 -0.957  1.146 0.844       0.024  132.067 11   1.000     False 100          all
+                 n_mrs                                     number of MRs  0.040 -0.046  0.126 0.317       0.022  121.265 11   1.000     False 100          all
+             log10_loc                                         log10 LOC  0.011 -0.084  0.107 0.794       0.024  131.512 11   1.000     False 100          all
+            tier_large                   LARGE tier (SQLite, DuckDB, Z3) -0.006 -0.278  0.267 0.964       0.023  129.201 11   1.000     False 100          all
+ share_identical_sides share of pairs whose two sides run the same lines  0.043 -0.397  0.482 0.832       0.038  238.087 11   1.000     False  25          all
+         share_reached                    share of valid mutants reached -0.006 -0.517  0.504 0.978       0.040  242.732 11   1.000     False  25          all
+share_crash_only_kills  share of killed mutants killed only with a crash -0.234 -1.608  1.140 0.708       0.040  234.377 11   1.000     False  25          all
+                 n_mrs                                     number of MRs -0.009 -0.129  0.110 0.864       0.041  239.067 11   1.000     False  25          all
+             log10_loc                                         log10 LOC -0.010 -0.136  0.115 0.857       0.040  241.314 11   1.000     False  25          all
+            tier_large                   LARGE tier (SQLite, DuckDB, Z3) -0.017 -0.375  0.342 0.918       0.041  241.724 11   1.000     False  25          all
+ share_identical_sides share of pairs whose two sides run the same lines -0.256 -0.579  0.067 0.105       0.015   82.458 10   0.628     False 100 without tcas
+         share_reached                    share of valid mutants reached -0.128 -0.506  0.250 0.458       0.020  101.559 10   1.000     False 100 without tcas
+share_crash_only_kills  share of killed mutants killed only with a crash  0.181 -0.866  1.228 0.701       0.021  103.078 10   1.000     False 100 without tcas
+                 n_mrs                                     number of MRs  0.052 -0.030  0.133 0.183       0.017   82.125 10   0.915     False 100 without tcas
+             log10_loc                                         log10 LOC  0.031 -0.066  0.128 0.482       0.021  102.668 10   1.000     False 100 without tcas
+            tier_large                   LARGE tier (SQLite, DuckDB, Z3)  0.024 -0.251  0.299 0.847       0.021  105.378 10   1.000     False 100 without tcas
+
+      subject  share_identical_sides  share_reached  share_crash_only_kills  n_mrs  log10_loc  tier_large  n_operators
+         tcas                  0.928          0.920                   0.000      3      2.130           0           13
+      totinfo                  0.963          0.959                   0.000      3      2.539           0           22
+      replace                  0.283          0.964                   0.000      3      2.709           0           17
+     schedule                  0.706          1.000                   0.000      3      2.465           0           15
+    schedule2                  0.700          1.000                   0.000      3      2.473           0           18
+ print_tokens                  0.227          0.943                   0.000      3      2.677           0           19
+print_tokens2                  0.257          0.962                   0.000      3      2.603           0           10
+         grep                  0.007          0.531                   0.000      6      4.003           0           34
+       sqlite                  0.000          0.316                   0.238      6      5.184           1           18
+       duckdb                  0.000          0.283                   0.348      6      5.184           1           18
+           z3                  0.000          0.197                   0.000      3      5.706           1           18

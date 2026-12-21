@@ -1,0 +1,35 @@
+% One slide.
+\begin{frame}{2.1. Độ phủ, mutant và mutation score}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}\small
+\textbf{Độ phủ:} phần mã được bộ test chạy tới (dòng, nhánh, hàm).
+
+\medskip
+\textbf{Mutant:} bản sao của chương trình có một thay đổi nhỏ, ví dụ \texttt{<} thành \texttt{<=}.
+
+\medskip
+\textbf{Kill:} cặp test \emph{kill} mutant nếu MR đúng trên chương trình gốc và sai trên mutant.
+
+\medskip
+\textbf{Mutation score (MS):} tỷ lệ mutant bị bộ test kill. Đây là đáp án để chấm các cách đo.
+\end{column}
+\begin{column}{0.44\textwidth}\small
+\centering
+\textbf{Ví dụ: 3 mutant, 4 cặp test}\\[4pt]
+\begin{tabular}{l|cccc}
+ & $p_1$ & $p_2$ & $p_3$ & $p_4$\\ \hline
+$\mu_1$ & 1 & 0 & 0 & 1\\
+$\mu_2$ & 0 & 1 & 0 & 0\\
+$\mu_3$ & 0 & 0 & 1 & 0\\
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+Bộ $\{p_1,p_2\}$: & MS = 2/3\\
+Bộ $\{p_1,p_4\}$: & MS = 1/3\\
+\end{tabular}
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} cách đo tốt là cách đo cho điểm cao với bộ test có MS cao, mà không phải chạy mutant.}
+\end{frame}

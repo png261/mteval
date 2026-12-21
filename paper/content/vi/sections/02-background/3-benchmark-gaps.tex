@@ -1,0 +1,22 @@
+% 02-background / 3-benchmark-gaps
+% Đã mở từng artifact (2026-12-09/10) để xác nhận thành phần:
+%   Ba 2026 (github.com/nus-test/metamorphic_coverage @5d52863): Code/ + Data/Q.1–Q.5 chỉ có bảng tổng hợp .xlsx; không có độ phủ hay kill từng cặp.
+%   MR-Scout (github.com/MR-Scout/MR-Scout.github.io): 11.350 test có mã hoá MR từ dự án Java (MTC_Dataset.json); không có độ phủ từng bên, không có kill matrix.
+%   Srinivasan (zenodo 10936377): một file "MR Prioritize.zip" (< 0,1 MB), gói tái lập việc xếp thứ tự MR.
+%   Li et al. (zenodo 20250665): mã nguồn thí nghiệm SMS (16 MB) trên 12 chương trình tính toán số, kết quả theo MR.
+%   Defect4MR (zenodo 21203937, v1.0.1; concept DOI 21203424): 34 cặp lỗi/sửa kèm MR; không có độ phủ.
+%   MT x regression (zenodo 7601725): mã nguồn SWMM, 40 test, bảng kết quả 760 ca (19 MR x 40 input) và bảng mutation .xlsx; không có độ phủ.
+% Chưa mở kho dữ liệu của Defects4J/Pearson 2017 và FaRM: mô tả theo bài báo tương ứng.
+\subsection{Hạn chế của các benchmark hiện có}
+\label{sec:bg-benchmarks}
+Để so sánh năm nhóm tiêu chí, mỗi cặp test cần ba thứ: (a) input nguồn và input follow-up gắn nhãn MR, (b) độ phủ của \emph{từng bên} và (c) kill matrix giữa cặp test và mutant.
+Thiếu (b) thì không tính được nhóm 2 và nhóm 3; thiếu (c) thì không có đáp án.
+
+Với kiểm thử thông thường, dữ liệu loại này đã có.
+Defects4J~\cite{just2014defects4j} kèm kill matrix và độ phủ của từng test từ một nghiên cứu định vị lỗi~\cite{pearson2017fl}.
+FaRM công bố kill matrix cho CoREBench và Codeflaws~\cite{chekam2020selecting}.
+Với MT, các artifact hiện có chỉ đáp ứng từng phần.
+Artifact của MC gồm mã và bảng tổng hợp, nhưng không có pool cặp, độ phủ từng bên hay kill matrix~\cite{ba2026mcartifact}.
+MR-Scout công bố hơn 11.000 test có mã hoá MR, nhưng không có độ phủ từng bên hay kill matrix~\cite{xu2024mrscout}.
+Các artifact còn lại chỉ có kết quả theo MR hoặc theo bộ test, không có độ phủ~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact}.
+Theo hiểu biết của chúng tôi, \mteval{} là bộ dữ liệu đầu tiên có đủ (a)--(c) cho các hệ thống C/C++.

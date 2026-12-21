@@ -1,0 +1,22 @@
+% 02-background / 3-benchmark-gaps
+% Each artifact was opened to confirm its contents:
+%   Ba 2026 (github.com/nus-test/metamorphic_coverage @5d52863): Code/ + Data/Q.1–Q.5 hold only summary .xlsx tables; no per-pair coverage or kills.
+%   MR-Scout (github.com/MR-Scout/MR-Scout.github.io): 11,350 MR-encoded tests from Java projects (MTC_Dataset.json); no per-side coverage, no kill matrix.
+%   Srinivasan (zenodo 10936377): one file "MR Prioritize.zip" (< 0.1 MB), a replication package for MR prioritization.
+%   Li et al. (zenodo 20250665): source code of the SMS experiments (16 MB) on 12 numerical programs, results per MR.
+%   Defect4MR (zenodo 21203937, v1.0.1; concept DOI 21203424): 34 bug/fix pairs with MRs; no coverage.
+%   MT x regression (zenodo 7601725): SWMM source code, 40 tests, a results table of 760 cases (19 MRs x 40 inputs) and a mutation .xlsx table; no coverage.
+% The data repositories of Defects4J/Pearson 2017 and FaRM were not opened: described according to the corresponding papers.
+\subsection{Limitations of Existing Benchmarks}
+\label{sec:bg-benchmarks}
+To compare the five groups of criteria, each test pair needs three things: (a) MR-labeled source and follow-up inputs, (b) the coverage of \emph{each side}, and (c) a kill matrix between test pairs and mutants.
+Without (b), groups 2 and 3 cannot be computed; without (c), there is no ground truth.
+
+Such data already exist for conventional testing.
+Defects4J~\cite{just2014defects4j} comes with a kill matrix and per-test coverage from a fault localization study~\cite{pearson2017fl}.
+FaRM releases kill matrices for CoREBench and Codeflaws~\cite{chekam2020selecting}.
+For MT, the existing artifacts meet these needs only in part.
+The MC artifact contains code and summary tables, but no pair pool, per-side coverage or kill matrix~\cite{ba2026mcartifact}.
+MR-Scout releases more than 11,000 MR-encoded tests, but no per-side coverage or kill matrix~\cite{xu2024mrscout}.
+The remaining artifacts contain only per-MR or per-test-suite results, without coverage~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact}.
+To the best of our knowledge, \mteval{} is the first dataset that provides all of (a)--(c) for C/C++ systems.

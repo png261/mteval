@@ -1,0 +1,1 @@
+{"dir": "/w/pairs/replace_xie", "cells_killed": 34384, "cells_survived": 426791, "rerun": {"killed->killed": 96, "killed->timeout": 1, "killed->crash": 2, "killed->survived": 1, "survived->survived": 100}}

@@ -1,0 +1,66 @@
+% Section 5.2 of chapter 5.
+% Differential and execution-distance families: Nguyễn Đình Quang Anh (TV2); source code/mteval/metrics/{metamorphic,differential,distance}/,
+% definitions checked by code/experiments/verify_tv2_implementations.py (44/44 checks) and against the MC artifact (diff_cov()).
+% The other families (traditional coverage, k-MR, MR-aware MTcoverage, input diversity) are owned by other members.
+\subsection{Compared metrics}
+\label{sec:framework-compared-measures}
+\owner{Nguyễn Đình Quang Anh (TV2): differential and execution-distance families}
+We evaluate one main metric for each source paper, five metrics in all, against branch coverage (Table~\ref{tab:formulas} in Appendix~\hyperref[app:results]{B} lists the formulas).
+The other metrics described below are variants, reported for completeness.
+Each metric maps a test suite $S$ of $k$ test pairs to a number.
+For a pair $p=(t_a,t_b)$, let $A_p$ and $B_p$ be the sets of code elements (lines, branches or functions) executed by the source side and the follow-up side, and let $\mathcal{L}$ be all elements of the program, including those that no pair executes.
+
+\subsubsection{Differential metrics}
+Metamorphic Coverage (MC)~\cite{ba2026mc} counts the elements that one side of a pair executes and the other does not, united over the whole test suite:
+\begin{equation}
+  \mathrm{MC}(S)=\frac{\bigl|\bigcup_{p\in S}(A_p\,\triangle\,B_p)\bigr|}{|\mathcal{L}|}.
+  \label{eq:mc-report}
+\end{equation}
+The idea is that a fault can make the two outputs differ only if the two executions differ near that fault; code that both sides run in the same way cannot reveal a fault through the MR (``common-path blindness'').
+The paper by Ba et al. evaluates MC on lines, branches and functions, so all three are registered (\texttt{MC\_line}, \texttt{MC\_branch}, \texttt{MC\_func}).
+The implementation follows the authors' artifact (\texttt{diff\_cov()}), including the denominator: elements that no pair ever executes are also counted, so the value is a ratio over the whole program and is small on large systems (1--2\% on SQLite).
+An older entry in the registry, \texttt{C\_diff}, computes the same quantity and is excluded from the comparison.
+The variant \texttt{mc\_hit} (MC by execution count) is owned by another member and is described with the main results.
+
+Five other differential variants were defined by our group and are kept in the registry for completeness; they are \emph{not} reported in the tables of the paper, because there is no source paper to compare with:
+\texttt{MC\_perMR} (MC computed within each MR of the test suite and then averaged), \texttt{MC\_pairmean} (the mean over pairs of $|A_p\triangle B_p|/|\mathcal{L}|$, which does not grow with $k$), \texttt{C\_pair} $=|\bigcup_p(A_p\cap B_p)|/|\mathcal{L}|$ (code that both sides run), \texttt{C\_sub} $=\tfrac12(\mathrm{MC}+\texttt{C\_pair})$, and \texttt{C\_diff\_entropy}, which multiplies MC by $0.6+0.4\,H/\log_2|\mathcal{L}|$, where $H$ is the entropy of the execution counts; the two constants 0.6 and 0.4 were chosen by hand.
+
+\subsubsection{Execution-distance metrics}
+Cao et al.~\cite{cao2013correlation} relate the effectiveness of an MR to how much the behavior differs between the source execution and the follow-up execution.
+Let $x_i$ and $x'_i$ be the execution counts of element $i$ on the two sides. They define three distances,
+\begin{equation}
+  \mathrm{CMD}=\sum_i\bigl|\mathbb{1}[x_i>0]-\mathbb{1}[x'_i>0]\bigr|,\quad
+  \mathrm{FMD}=\sum_i|x_i-x'_i|,\quad
+  \mathrm{FHD}=\sum_i\mathbb{1}[x_i\neq x'_i],
+  \label{eq:cao}
+\end{equation}
+each computed on statements (prefix S) or branches (prefix B): SCMD, BCMD, SFMD, BFMD, SFHD and BFHD.
+The formulas were checked against the accepted manuscript of the source paper.
+Cao et al. average the distance over the pairs of one MR; here the average is taken over the pairs of one test suite, so these metrics are an adaptation from the MR level to the test-suite level.
+The frequency distances need raw execution counts; the data packages store them (\texttt{line\_counts}, \texttt{branch\_counts}), and without them BFMD and BFHD would degenerate to BCMD.
+Three normalized variants in $[0,1]$ (\texttt{ED\_jaccard}, \texttt{ED\_cosine}, \texttt{ED\_weighted}) were defined by our group and, like the variants above, are not reported in the paper; \texttt{ED\_edit} needs an execution trace, which the packages do not contain.
+
+\subsubsection{Other families}
+\label{sec:baselines}
+
+\textbf{Baseline.}
+Traditional coverage is the union of the elements executed by both sides of all pairs, divided by the number of program elements:
+\begin{equation}
+  \mathrm{Cov}(S)=\frac{\bigl|\bigcup_{p\in S}(A_p\cup B_p)\bigr|}{|\mathcal{L}|}.
+  \label{eq:cov-report}
+\end{equation}
+The main baseline is branch coverage. On our data it is stronger than line coverage and varies on every system, while line coverage is the same for all test suites of tcas.
+Results against line coverage are also reported.
+
+\textbf{k-MR}~\cite{fu2024adequacy} asks whether an element is executed by a source input that is used with many MRs.
+An element counts as fully covered if a source input that executes it is used with at least $q$ MRs of the test suite, and it counts proportionally below that level. The score is the mean over all elements.
+We use branches and $q=3$. With $q=1$ the metric is exactly the coverage of the source inputs alone.
+For example, if a source input is used with only one MR, the branches that only this input executes contribute $1/3$ each; with three MRs they contribute 1.
+
+\textbf{Textual diversity (TD)}~\cite{giramata2025fairness} compares the text of the two inputs of a pair.
+The original adds up six components. We could reproduce two of them, the cosine distance and the lexical diversity, and then average their sum over the pairs.
+
+\textbf{Test Set Diameter (TSDm)}~\cite{feldt2016diameter} measures how different the inputs of the whole test suite are.
+It compresses the inputs together. If they are similar, the compressed file is small and the diversity is low. No execution is needed.
+
+\textbf{Random} gives each test suite a number between 0 and 1 that depends only on the seed and the pairs. Its correlation should be close to 0. It only checks that the pipeline runs correctly.

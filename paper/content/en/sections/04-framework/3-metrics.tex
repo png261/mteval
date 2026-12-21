@@ -1,0 +1,66 @@
+% 04-framework / 3-metrics
+% Code: mteval/metrics/fault/ms_mt_rel_strict.py; experiments/full_v1/meta_eval.py (per-system tau_b); experiments/full_v1/paper_v3.py (inference, 18/12).
+\subsection{Ground Truth, Meta-Metrics and Inference}
+\label{sec:metrics}
+
+\textbf{Ground truth.}
+The fault-detection effectiveness of a test suite $T$ is its MT mutation score.
+A mutant $\mu$ is \emph{killed} by a pair $p$ when running $p$ on $\mu$ violates the MR of $p$.
+Kill cells that also have a crash or a timeout are excluded, because a crash on one side changes the output and looks like an MR violation.
+The denominator contains only the mutants that at least one valid pair in the pool $P$ can kill \cite{inozemtseva2014coverage}:
+\begin{gather*}
+\mathrm{MS}(T) = \frac{\left|\{\mu \in M^{*} : \exists p \in T,\ \mathrm{kill}^{s}(\mu,p)\}\right|}{|M^{*}|},\\
+M^{*} = \{\mu : \exists p \in P,\ \mathrm{kill}^{s}(\mu,p)\},
+\end{gather*}
+where $\mathrm{kill}^{s}$ is the kill matrix without the crash and timeout cells; the code calls this ground truth \texttt{MS\_mt\_rel\_strict}.
+To check sensitivity to the ground truth, we recompute the results with two other versions.
+MS$_{crash}$ (\texttt{MS\_mt\_rel}) keeps the crash and timeout cells, and MS$_{min}$ (\texttt{MS\_mt\_min}) uses only the minimal mutants \cite{papadakis2016threats}.
+
+\textbf{Meta-metrics.}
+For each configuration of package, $m$ and $k$, each test suite gets one score of the measure $X$ and one MS value.
+The quality of $X$ is Kendall's $\tau_b$ between the two.
+$\tau_b$ corrects for ties, which are frequent because MS takes only a few distinct values.
+Without ties, $\tau_b = 0.15$ means that of two random test suites, the one with the higher $X$ also has the higher MS with probability about 58\%.
+To compare with traditional coverage, we use, on each system,
+\[
+\Delta\tau(X) = \tau_b(X, \mathrm{MS}) - \tau_b(\covbranch, \mathrm{MS}),
+\]
+so $\Delta\tau > 0$ means that $X$ ranks test suites by MS better than \covbranch{} on that system.
+When test suite size varies (Section~\ref{sec:rq2}), we remove its effect with partial Kendall:
+\[
+\tau_{XY\cdot Z} = \frac{\tau_{XY} - \tau_{XZ}\,\tau_{YZ}}{\sqrt{(1-\tau_{XZ}^{2})(1-\tau_{YZ}^{2})}},
+\]
+where $Y = \mathrm{MS}$ and $Z$ is the test suite size.
+
+\textbf{Inference.}
+The unit of analysis is the system.
+For each measure, we average $\Delta\tau$ over the systems where it is defined (Table~\ref{tab:rq1-primary}).
+We report a 95\% confidence interval (CI) from the $t$ distribution with $n - 1$ degrees of freedom, where $n$ is the number of systems on which the measure is defined, and the $p$-value of the $t$ test.
+This suits our data, because differences between systems are much larger than the error within a system.
+For the differential measures, $I^2$, the share of the variance due to differences between systems, is 75--88\%.
+More test suites per system therefore barely narrow the CI; only more systems do.
+The $p$-values are adjusted with the Holm correction~\cite{holm1979simple} at $\alpha = 0.05$ over the four measures defined on at least three systems.
+TD is defined on fewer systems, so it is reported but not tested.
+The RE mean columns of Table~\ref{tab:rq1} average $\tau_b$ across systems with DerSimonian--Laird random effects on the Fisher $z$ scale~\cite{dersimonian1986meta}; this pooling is descriptive only. The supplementary analysis of fault regions in Section~\ref{sec:discussion} uses Mantel--Haenszel odds ratios stratified by mutant, with bootstrap CIs over mutants; its resampling unit is therefore the mutant, not the system.
+% Per-system test: code/experiments/full_v1/per_system_test.py -> results/meta_v3/per_system_test.csv (added 19/12).
+After the main results were available, we added a test within each system. It resamples the 300 test suites of the system in pairs 10,000 times (bootstrap) and applies Holm over the measures defined on that system, at most four. The smallest possible $p$-value is 0.0002, or 0.0008 after Holm with four measures, so the test can resolve the 0.05 level. It only tells whether a result on one system is due to chance in sampling test suites, not whether the result holds on other systems.
+
+\textbf{Implementation and cost.}
+We measured the computation cost on 20 test suites with $k = 100$ per package.
+The set-based measures (coverage, MC, mc\_hit, k-MR) typically need 10--75\,ms per test suite, and at most 0.4\,s on the DBMSs.
+The pairwise distance measures (BCMD, SCMD, SFHD, BFHD) need a one-time setup per package, up to 77\,s and 230\,MB, and then score each test suite almost instantly. % results_combo/COMBO_SUMMARY.md §1; peak = tracemalloc (Python/numpy allocations only)
+Each measure has unit tests and is checked against the original paper, or against the original code when available, e.g., MC against the artifact of Ba et al.
+The framework's registry records the source and fidelity of each measure. % source: code/docs/REGISTRY.md (columns Source, Fidelity, Checked against)
+
+\textbf{Decision rules.}
+Each research question has one decision rule:
+\begin{itemize}
+  \item RQ1: each measure defined on at least three systems gets one verdict from the 95\% CI of its mean $\Delta\tau$. It is \emph{better} or \emph{worse} if significant after Holm, and \emph{equivalent} if the whole CI lies within $\pm 0.05$. Otherwise it is \emph{not better} if the upper CI bound is below $0.10$, and \emph{inconclusive} if not. A measure defined on fewer systems is \emph{not testable}. The upper CI bound is reported as the largest benefit the data still allow. A system counts as \emph{positive} if $\Delta\tau > 0$ before rounding. In the additional check with seeded faults, a measure counts as better than branch coverage if the whole 95\% CI of its mean $\Delta\tau$ lies above 0. Because there are few faults, we do not use the verdicts above for this check, and its CIs are not adjusted for multiple comparisons.
+  \item RQ2: a protocol choice changes the results considerably if the point estimate of the mean change of $\tau_b$ over the systems exceeds 0.1 in absolute value; its CI is reported too. A smaller change whose CI excludes 0 is reported separately. These CIs are not adjusted for multiple comparisons.
+  \item RQ3: for each measure defined on at least five systems, the share of pairs whose two sides execute identically, that is, run the same set of lines, predicts its advantage if the 95\% CI of the slope excludes 0. The slope comes from a least-squares regression of the per-system $\Delta\tau$ of the measure on this share; the CIs are not adjusted for multiple comparisons. Two other characteristics, the share of mutants reached and the share of mutants killed only through crashes or timeouts, are tested in the same way. Descriptively, a measure \emph{helps} on a system when its $\Delta\tau$ is at least +0.10 and is \emph{worse} when it is at most $-0.10$; its advantage depends on the system if it helps on at least one system and is worse on at least one.
+\end{itemize}
+A non-significant result is not evidence of equivalence, so \emph{equivalent} requires the whole CI to lie within the margin.
+% Scientific philosophy (course guide IT5440, I.3). Dates: Holm in code/docs/PROTOCOL.md (2026-11-28); the v3 design (baseline, five measures, verdicts, RQ3 test) recorded on 2026-12-18.
+This is a controlled, falsifiable experiment, but it was not pre-registered.
+We fixed the main rules above on 18 December 2026, after preliminary results were available; the check with seeded faults and the two additional characteristics of RQ3 were added later.
+To limit bias, the measure of each paper is the one chosen by that paper, not by us, and the baseline is the stronger one, which works against the new measures.

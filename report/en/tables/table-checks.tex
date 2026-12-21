@@ -1,0 +1,20 @@
+% Table: the four validation criteria of the data packages (Section III-F). Created 17/12 from the former text of 03-benchmark/6-quality-and-format.tex;
+% source of every number: header comment of that file.
+\begin{table}[t]
+  \centering
+  \caption{The four criteria for validating the data packages, the thresholds we set, and the results on the 11 packages. For criterion (1), 66/66 and 33/33 are the checks where the original test runner gave the correct result. The cases not met (MC and MS of Z3, MS of the NoREC pairs) fall under the criterion of matching the original paper.}
+  \label{tab:checks}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{>{\raggedright}p{1.6cm} >{\raggedright}X >{\raggedright\arraybackslash}X}
+    \toprule
+    Criterion & Threshold & Result \\
+    \midrule
+    (1) Correct kill labels & The test-runner script matches the expectation of the original artifact; the SIR fault matrix matches; no kill cell on an invalid pair or on a pair that does not run through the mutant's line; rerun 200 random cells per package, $\ge$190 cells match & 66/66 (each DBMS), 33/33 (Z3); SIR 99.85--100\%; 75/132 SIR seeded faults detected; 2,185/2,200 cells match, each package $\ge$195 \\
+    (2) Ground truth separates test suites & Full population or $\ge$1,000 mutants; $\ge$30 killed mutants; no test suite with MS 0 or 100\%; $\ge$3 distinct MS values among the 10 test suites drawn per MR for checking & 11/11 packages pass; the package with the fewest has 42 killed mutants \\
+    (3) Matches the original paper & Line coverage differs by $\le$15 percentage points, MC $\le$50\%, MS within a factor of 2, or the difference has a clear cause & Number of SIR source tests matches~\cite{xie2013slice}; line coverage of the large systems differs by 2--4 percentage points~\cite{ba2026mc}; not met: MC and MS of Z3, MS of the NoREC pairs \\
+    % 19/12: print_tokens 135/158 and print_tokens2 153/157 killed mutants with the old runner; no cell-level rebuild yet, so no rate is reported.
+    (4) Reproducible & All files present per the schema, pass the validation step, and can be recomputed on another machine & Reference metrics recompute to exactly the same values; on the checked test suites, rebuilt coverage matches on SIR and grep and differs by at most 9 lines on the large systems; rebuilt kills match 97.75--100\% of cells on tcas, tot\_info, replace, schedule and schedule2; SQLite was rerun with plain Mull; the other systems were only spot-checked \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

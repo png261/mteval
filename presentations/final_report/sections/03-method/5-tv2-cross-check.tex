@@ -1,0 +1,15 @@
+% One slide. Owner: Nguyễn Đình Quang Anh (TV2). Numbers: \tv... macros from ../../paper/content/vi/tables/tv2-numbers.tex
+% (generated from code/experiments/tv2_v5/results by code/experiments/make_tv2_paper_assets.py).
+\begin{frame}{Dự phòng 4. Phân tích kiểm tra chéo: cách làm}
+\fB
+\begin{itemize}
+  \item \textbf{Mục tiêu:} kết luận RQ1--RQ3 có phụ thuộc cách phân tích không? Một quy trình thứ hai, cài đặt riêng (\texttt{experiments/*tv2*.py}).
+  \item \textbf{Khác bản chính:} Cross-MR chia $k$ cặp theo Dirichlet$(1,\dots,1)$; đáp án chỉ tính mutant được chạy tới; \tvNsubj{} hệ thống, \tvNcells{} ô, \tvNsuitesCell{} bộ test mỗi ô, $k\in\{25,100\}$.
+  \item \textbf{So với \texttt{cov\_line}:} $\Delta\tau=\tau_b(\text{cách đo})-\tau_b(\texttt{cov\_line})$ trên cùng bộ test; bootstrap ghép cặp \tvBoot{} lần.
+  \item \textbf{Gộp qua hệ thống:} random effects (DerSimonian--Laird), CI Hartung--Knapp ($t$, $K-1$ bậc tự do); Holm trên 17 cách đo; lực: MDE với lực 80\%.
+  \item \textbf{Cơ chế (RQ3):} odds ratio Mantel--Haenszel, strata = (mutant, MR): kill ở vùng vi sai (đúng một bên chạy tới) so với vùng chung; CI bootstrap theo mutant.
+  \item \textbf{Đặc trưng hệ thống:} hồi quy meta (Knapp--Hartung), mỗi lần một đặc trưng.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} mọi số trong bài sinh từ \texttt{code/experiments/tv2\_v5/results}; chạy lại tcas cho kết quả trùng khớp hoàn toàn.}
+\end{frame}

@@ -1,0 +1,8 @@
+% 01-introduction / 3-approach: introduces \mteval{} (benchmark + framework) before the research questions, as in RCAEval Section 1.
+% Numbers: 11 C/C++ systems (Table tab:subjects); details in Section III (benchmark) and Section IV (framework).
+To close this gap, we build \mteval{}, a benchmark together with an evaluation framework.
+The benchmark covers 11 C/C++ systems, from small programs of the Software-artifact Infrastructure Repository (SIR)~\cite{do2005sir} to large DBMSs and an SMT solver. For every test pair it provides the MR-labeled inputs, the coverage of each side and a kill matrix against mutants: enough to compute every group of criteria against the same ground truth.
+The framework samples test suites of equal size from these data, scores each criterion and measures how well it correlates with the mutation score, so that all criteria are compared under one protocol.
+Fig.~\ref{fig:pipeline} gives an overview of the benchmark and the framework.
+
+\input{figures/fig0-pipeline}

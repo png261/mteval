@@ -1,0 +1,31 @@
+% One slide. Owner: Nguyễn Đình Quang Anh (TV2). Numbers: \tv... macros (tv2-numbers.tex), Table V of the paper.
+\begin{frame}{Dự phòng 5. Kiểm tra chéo: so với độ phủ dòng}
+\fB
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tabular}{lcc}
+\hline
+Cách đo & $\Delta\tau$, $k{=}100$ [CI 95\%] & MDE \\
+\hline
+\texttt{MC\_line} & \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] & \tvMClineXHdMde \\
+\texttt{MC\_branch} & \tvMCbranchXHdD{} [\tvMCbranchXHdLo; \tvMCbranchXHdHi] & \tvMCbranchXHdMde \\
+\texttt{SFHD} & \tvSFHDXHdD{} [\tvSFHDXHdLo; \tvSFHDXHdHi] & \tvSFHDXHdMde \\
+\texttt{BFHD} & \tvBFHDXHdD{} [\tvBFHDXHdLo; \tvBFHDXHdHi] & \tvBFHDXHdMde \\
+\texttt{BCMD} & \tvBCMDXHdD{} [\tvBCMDXHdLo; \tvBCMDXHdHi] & \tvBCMDXHdMde \\
+\hline
+\end{tabular}\\[2pt]
+{\fN\color{hmuted}Cross-MR, gộp \tvNsubj{} hệ thống; MDE: hiệu ứng nhỏ nhất phát hiện được (lực 80\%, sau Holm).}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item \textbf{\tvNholm{}/\tvNcmp{}} phép so sánh qua Holm: \texttt{C\_diff\_entropy}, biến thể do nhóm tự đặt ($p_{\text{Holm}}=0{,}046$, ở $k=25$ không qua).
+  \item \texttt{MC\_line} dương ở \tvMClineXHdNp{}/\tvMClineXHdNs{} hệ thống, nhưng trong từng MR lợi thế gần như mất (\tvMCwmrMin{} đến \tvMCwmrMax).
+  \item \textbf{Thiếu lực:} cần $\Delta\tau\gtrsim$ \tvMClineXHdMde{} mới qua Holm; ước lượng \tvMClineXHdD{} (lực \tvMClineXHdPow).
+  \item Bảng IV (\tvDecE) khác Bảng V (\tvDecA): chủ yếu do tỷ lệ Dirichlet (chia đều còn \tvDecC) và tcas.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} không cách đo đã công bố nào hơn \texttt{cov\_line} sau Holm; kết quả âm là do 11 hệ thống chưa đủ lực, không phải bằng chứng tương đương.}
+\end{frame}

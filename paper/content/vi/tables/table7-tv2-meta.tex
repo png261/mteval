@@ -1,0 +1,27 @@
+% Sinh tự động bởi code/experiments/make_tv2_paper_assets.py từ experiments\tv2_v5\results; KHÔNG sửa tay (chạy lại script).
+\begin{table}[t]
+  \centering
+  \caption{Kiểm tra các meta-metric của TV2 bằng ba cách đo đối chứng (oracle, nhiễu, đảo ngược). Mỗi ô: Within\,/\,Cross. ``Xác định'': \% ô có giá trị;
+           ``Oracle$>$nhiễu'': \% ô mà meta-metric đánh giá oracle tốt hơn nhiễu; ``Tin cậy'': tương quan thứ hạng giữa hai seed.}
+  \label{tab:tv2-meta}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccll}
+    \toprule
+    Meta-metric & Xác định (\%) & Oracle$>$nhiễu (\%) & Tin cậy & Khuyến nghị \\
+    \midrule
+    $\tau_b$ & 100/100 & 100/100 & 0,95/0,82 & giữ (chính) \\
+    concordance\_ratio & 100/100 & 100/100 & 0,95/0,82 & gộp với $\tau_b$ \\
+    auc\_roc & 100/100 & 100/100 & 0,91/0,73 & giữ \\
+    a12\_median\_split & 100/100 & 100/100 & 0,96/0,68 & bỏ (trùng AUC) \\
+    top10\_precision & 100/100 & 100/100 & 0,86/0,39 & cần $\ge 10^3$ bộ test \\
+    selection\_regret & 100/100 & 100/100 & 0,66/0,19 & bỏ (nhiễu) \\
+    lift\_per\_mutant & --/100 & --/100 & --/0,60 & dùng thay fault\_revelation \\
+    false\_alarm\_rate & 92/99 & 59/66 & 0,66/0,20 & sửa định nghĩa \\
+    coeff\_of\_variation & 100/100 & 5/0 & 0,98/0,98 & chỉ ở mức MR \\
+    fault\_revelation\_lift & 100/100 & 0/0 & --/-- & suy biến ($=0$) \\
+    false\_security\_rate & 39/39 & --/-- & --/-- & suy biến \\
+    saturation\_rate & 36/35 & --/-- & --/-- & suy biến \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

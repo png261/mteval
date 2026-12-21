@@ -1,0 +1,44 @@
+% 03-benchmark / 5-mutants-and-kills — Bước 4–5: mutant và kill matrix
+% Nguồn: subject_meta.json (mutants, ground_truth, seeded_faults), mutants_all.json (kills, crashes, reached) của 5 gói;
+%   độ ổn định: subject_meta.json kill_stability (200 ô mỗi gói, 11 gói): agree 2.185/2.200 (gói SQLite 07/12 giữ nguyên 195/200).
+%   DuckDB (06/12 tối) = gói toàn quần thể ~/chi/fullpop/pkg_0612 (14.328 = 14.363 - 35 loại: treo/OOM/quá 6 giờ); cùng script đếm gói cũ
+%   ra đúng 574/82/43/30. Bị kill chỉ nhờ ô crash: SQLite 225/960 (23%), DuckDB 325/940 (35%), các gói khác 0. Được chạy tới (reached > 0):
+%   SQLite 6.112/19.328 (32%), DuckDB 4.053/14.328 (28%), Z3 1.306/6.628 (20%), SIR 92-100%, grep 1.586/2.986 (53%, toàn quần thể từ 06/12 tối).
+%   SQLite (07/12) = gói toàn quần thể ~/chi/fullpop/pkg_0712 (19.328 = 19.361 - 33 chạy quá 6 giờ); cùng script đếm gói cũ ra đúng 118/88/39.
+%   Verify (Mull thường): 18.180/387.407 ô bỏ (28/11 cho k<2000, 07/12 cho phần còn lại), 960/968 mutant vẫn bị kill.
+%   CVC4 bỏ 07/12: mẫu libcvc4 599/2.000 mutant được chạy tới tốn 298,6 giờ-worker -> ~6.300 mutant, ~2.800 giờ-worker cho toàn quần thể 21.181.
+% Xanh lá = phần Trang bổ sung (review 06/12), đã kiểm 06/12 trên 12 gói server: quần thể 19.361/14.363, 5 mutant DuckDB treo,
+%   cxx_default (4 hệ lớn) / cxx_all (SIR, grep); SQLite 960->735 (mẫu cũ 118->88), DuckDB 940->615, Z3 125->96; bỏ thêm ô timeout (12/12): SQLite 732, DuckDB 613, Z3 96; SQLite kill_cells_not_reproduced 18.180 (mẫu cũ 2.869).
+%   DuckDB "2.015" của bản review là kill_cells_removed (lọc theo cặp hợp lệ, 291->125), KHÔNG phải chạy lại fork-server: đã bỏ.
+%   Mutant tối thiểu (một mutant mỗi kill set không bị kill set khác chứa thực sự; kill bỏ crash, bỏ SAE): SQLite 135/735, DuckDB 87/615; bỏ thêm ô timeout (12/12): SQLite 133/732, DuckDB 88/613,
+%   Z3 37/96, grep 53/368, replace 58/121, print_tokens 34/72, print_tokens2 16/64, schedule 22/49, schedule2 19/42, tot_info 15/89, tcas 36/49.
+% 08/12: tách thành tiểu mục riêng; thứ tự: sinh mutant -> kill -> đáp án -> mutant dư thừa/tương đương.
+%   CVC4 chuyển sang 1-subjects; chạy lại fork-server và 2.185/2.200 chuyển sang 6-quality-and-format;
+%   bỏ câu "đề xuất báo cáo trên cả tập mutant tối thiểu" (thuộc Mục V) và câu "tập mutant chỉ đại diện cho lỗi toán tử mô tả được" (Mục VI đã nêu).
+\subsection{Mutant và kill matrix (Bước 4--5)}
+\label{sec:kills}
+Bước 4--5 tạo ra điều kiện (c): kill matrix làm đáp án.
+Mutant được sinh bằng Mull~\cite{denisov2018mull} cho toàn bộ quần thể của mọi hệ thống.
+Ba hệ thống lớn dùng tập toán tử mặc định của Mull, \texttt{cxx\_default}, như Ba và cộng sự~\cite{ba2026mc}.
+Chúng tôi loại 68 mutant của SQLite và DuckDB vì làm treo chương trình, hết bộ nhớ hoặc chạy quá 6 giờ.
+SIR và grep dùng tập toán tử đầy đủ, \texttt{cxx\_all}, nên khi so sánh giữa các tầng quy mô cần lưu ý hai tập toán tử khác nhau.
+Mỗi cặp hợp lệ được chạy trên từng mutant.
+Ô (mutant, cặp) là \emph{kill} khi MR bị vi phạm; crash và timeout được ghi riêng.
+Đáp án mặc định không tính ô có crash hoặc timeout.
+Khi một bên crash hoặc chạy quá thời gian, kết quả hai bên khác nhau dù MR chưa thực sự được kiểm tra.
+Ở SQLite và DuckDB, lần lượt 23\% và 35\% số mutant bị kill chỉ nhờ ô crash (225 trên 960 và 325 trên 940); thêm 3 và 2 mutant chỉ bị kill nhờ ô timeout.
+Khi bỏ các ô crash và timeout, số mutant bị kill giảm từ 960 xuống 732 ở SQLite và từ 940 xuống 613 ở DuckDB.
+Ở Z3, đáp án cũng không tính kill của cặp SAE, như ở Ba và cộng sự~\cite{ba2026mc}; các cặp này vẫn được dùng khi chấm các cách đo.
+Trong 125 mutant bị kill của Z3, 29 mutant chỉ bị kill trên cặp SAE, nên còn 96.
+Trên hệ thống lớn chỉ 20--32\% mutant được cặp nào đó chạy tới, so với 92--100\% ở SIR và 53\% ở grep.
+Vì vậy mutation score được tính trên các mutant mà ít nhất một cặp hợp lệ trong pool kill được (Mục~\ref{sec:metrics}).
+
+\emph{Mutant dư thừa.} Nhiều mutant bị kill là dư thừa: kill set của chúng trùng hoặc chứa kill set của một mutant khác.
+Chỉ 14--73\% mutant bị kill là mutant tối thiểu~\cite{papadakis2016threats}, ví dụ 53 trên 368 ở grep và 36 trên 49 ở tcas.
+Do đó một lỗi có thể bị đếm nhiều lần, và thứ hạng các tiêu chí có thể đổi.
+Vì vậy RQ1 kiểm tra lại kết quả với đáp án chỉ gồm mutant tối thiểu (Mục~\ref{sec:metrics}).
+% 14/12 (nhận xét lần 2 của thầy, mục 11): số lỗi cài sẵn và lỗi thật lấy từ code/experiments/full_v1/results/SUMMARY.md mục 1 (faults, faults detectable):
+%   SIR 41+23+32+9+10+7+10 = 132, phát hiện 38+11+7+5+5+3+6 = 75; grep 1/0; SQLite (realbugs.json, status ok) 83/1.
+Gói của bảy chương trình SIR còn kèm 132 lỗi cài sẵn của SIR, trong đó 75 lỗi bị ít nhất một cặp hợp lệ phát hiện.
+Gói grep có thêm một lỗi cài sẵn, không cặp nào phát hiện.
+Gói SQLite kèm 83 lỗi thật, các cặp hợp lệ chỉ phát hiện được một lỗi.

@@ -1,0 +1,17 @@
+% 09-appendix-search: quy trình tìm tài liệu (nhận xét lần 4, Kịch bản 1, P0). Nguồn: references/README.md, references/literature_search_2026-12-20.csv.
+\section*{Phụ lục: Quy trình tìm tài liệu}
+Chúng tôi tìm tài liệu để kiểm tra nhận định ở Mục~\ref{sec:related}: chưa có công trình nào so sánh nhiều tiêu chí MT trên cùng dữ liệu từng cặp với kích thước bộ test được kiểm soát.
+
+\textit{Nguồn và ngày tìm.} OpenAlex và arXiv, ngày 20/12/2026.
+
+\textit{Từ khoá và truy vấn.} Cả hai truy vấn đều yêu cầu tiêu đề có ``metamorphic''.
+\begin{itemize}
+  \item OpenAlex (86 kết quả): tiêu đề có thêm ít nhất một trong các từ ``adequacy'', ``coverage'', ``diversity'', ``prioritization'' (hoặc ``prioritizing'', ``prioritisation''), ``effectiveness'', ``mutation analysis'', ``fault detection'', ``relation selection''.
+  \item arXiv (20 kết quả): tiêu đề có thêm ít nhất một trong các từ ``testing'', ``relation'', ``relations'', ``coverage'', ``test'', và tóm tắt có ít nhất một trong các từ ``adequacy'', ``mutation score'', ``prioritization'', ``coverage criteria'', ``fault detection''.
+\end{itemize}
+
+\textit{Tiêu chí chọn.} Một công trình được chọn nếu so sánh ít nhất hai tiêu chí đủ cho MT theo khả năng phát hiện lỗi hoặc mutation score, trên cùng các cặp test và với kích thước bộ test cố định.
+
+\textit{Sàng lọc.} Sau khi bỏ các tiêu đề trùng, còn 95 kết quả. Chúng tôi loại 20 kết quả không về kiểm thử metamorphic và 45 kết quả mà tiêu đề cho thấy không so sánh tiêu chí đủ. Trong 30 kết quả còn lại, 22 được xét theo tóm tắt, 7 chỉ theo tiêu đề vì không có tóm tắt, và một là bộ dữ liệu của chính chúng tôi. Không có công trình nào khác đạt tiêu chí.
+
+\textit{Giới hạn.} Chúng tôi chưa tìm trực tiếp trên IEEE Xplore, ACM Digital Library, Scopus và Google Scholar. Công cụ AI đề xuất quyết định sàng lọc, và chưa có người thứ hai sàng lọc độc lập. Quyết định cho từng kết quả nằm trong thư mục \texttt{references/} của kho mã.

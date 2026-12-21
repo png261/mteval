@@ -1,0 +1,13 @@
+system,mutants,compared,reached,equivalent,equivalent_reached,killed,strict_killed,equivalent_killed,equivalent_strict_killed,errors
+sqlite,19328,19328,6112,124,40,960,732,0,0,0
+duckdb,14328,14328,4053,42,10,940,613,0,0,0
+z3,6628,6628,1306,20,3,125,96,0,0,0
+grep,2986,2986,1586,17,13,368,368,0,0,0
+replace,303,303,292,23,23,121,121,0,0,0
+print_tokens,158,158,149,0,0,72,72,0,0,0
+print_tokens2,157,157,151,2,2,64,64,0,0,0
+schedule,83,83,83,0,0,49,49,0,0,0
+schedule2,124,124,124,2,2,42,42,0,0,0
+totinfo,221,221,212,0,0,89,89,0,0,0
+tcas,87,87,80,0,0,49,49,0,0,0
+total,44403,44403,14148,230,93,2879,2295,0,0,0

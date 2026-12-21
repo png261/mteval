@@ -1,0 +1,16 @@
+% 07-conclusion / 1-summary
+% Không có thông tin mới ngoài các mục trước.
+Bài báo giới thiệu \mteval{}, một benchmark ở mức từng cặp test cho 11 hệ thống C/C++.
+Framework của nó so sánh các tiêu chí đủ của MT trên cùng đáp án và cùng kích thước bộ test.
+Chúng tôi dùng nó để so sánh năm cách đo đã công bố với độ phủ nhánh.
+Không cách đo nào trong số đó được kiểm định tốt hơn độ phủ nhánh một cách đáng tin, nên độ phủ nhánh vẫn là lựa chọn mặc định hợp lý.
+BCMD, k-MR và TSDm không tốt hơn nó.
+Lợi thế của MC chưa kết luận được, và MC không tốt hơn khi dùng mutant tối thiểu.
+Lợi thế của MC phụ thuộc nhiều vào hệ thống, và chưa thấy bằng chứng là tỷ lệ cặp giống hệt dự báo được lợi thế của cách đo nào.
+Khi lấy lỗi cài sẵn của SIR làm đáp án, cũng chưa thấy cách đo nào tốt hơn độ phủ nhánh, nhưng có ít lỗi nên bằng chứng còn yếu.
+Quan trọng nhất, không cố định kích thước bộ test làm tương quan của độ phủ nhánh thay đổi rất nhiều, tới +0{,}38 [+0{,}32; +0{,}44].
+Việc gộp các tổ hợp MR cũng làm thay đổi kết quả theo ước lượng điểm, dù chỉ CI của BCMD không chứa 0.
+Hai lựa chọn này có thể góp phần giải thích vì sao các bài gốc báo kết quả mạnh hơn.
+Chúng tôi đề xuất một giao thức năm bước nhằm tránh các ảnh hưởng này.
+Tiếp theo, chúng tôi sẽ mở rộng benchmark lên đủ số hệ thống để kết luận về MC, ước tính khoảng \vNeedMC{} hệ thống (Mục~\ref{sec:threats}).
+Nó sẽ thêm nhiều hệ thống hơn cho mỗi thể loại, trình biên dịch và lỗi thật.

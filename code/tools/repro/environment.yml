@@ -1,0 +1,10 @@
+# Conda environment with the package versions of the paper run (see requirements-frozen.txt).
+#   conda env create -f tools/repro/environment.yml   (from code/)
+name: mteval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements-frozen.txt

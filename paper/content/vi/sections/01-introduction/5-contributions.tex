@@ -1,0 +1,15 @@
+% 01-introduction / 5-contributions — Đoạn 4: danh sách đóng góp
+% Số liệu dataset: Bảng tab:subjects (tables/table2-subjects.tex) = Zenodo v1.0 10.5281/zenodo.24424157 (11 hệ thống, 52.092 cặp, 49.604 hợp lệ, 44.403 mutant).
+Bài báo này có hai đóng góp.
+\begin{itemize}
+  \item \textbf{Benchmark và framework \mteval.}
+        Bộ dữ liệu ở mức từng cặp test cho 11 hệ thống C/C++, gồm 52.092 cặp test (49.604 cặp hợp lệ), 44.403 mutant cùng độ phủ dòng, nhánh, hàm và số lần thực thi của từng bên, được tạo bằng một quy trình sáu bước và kiểm định tự động.
+        Bộ dữ liệu còn có 132 lỗi cài sẵn của SIR và 83 lỗi thật của SQLite, và được công bố với DOI 10.5281/zenodo.24424157~\cite{mteval2026dataset}.
+        Framework đi kèm cho phép đăng ký cách đo mới, tính meta-metric và kiểm định dataset.
+  \item \textbf{Đánh giá lại có kiểm soát.}
+        Chúng tôi so sánh năm cách đo đã công bố, mỗi bài gốc một cách đo, với độ phủ nhánh trên cùng đáp án và cùng kích thước bộ test, và báo cáo lợi ích lớn nhất mà dữ liệu còn cho phép. Bốn trong số đó kiểm định được qua các hệ thống; cách đo đa dạng văn bản TD chỉ tính được trên một hệ thống.
+        Không cách đo nào tốt hơn độ phủ nhánh một cách đáng tin. Tuy vậy, trong từng hệ thống, 9 trên 36 phép so sánh có ý nghĩa: MC tốt hơn ở ba hệ thống, sáu phép còn lại đều là kém hơn.
+        Theo hiểu biết của chúng tôi, đây cũng là lần tái thẩm định độc lập đầu tiên của Metamorphic Coverage trên chính các DBMS mà bài gốc sử dụng.
+        Không cố định kích thước bộ test làm $\tau_b$ của độ phủ nhánh tăng từ 0{,}13 lên 0{,}51, tức +0{,}38 [+0{,}32; +0{,}44]. Từ kết quả này và các lựa chọn khác được đo ở RQ2, chúng tôi đề xuất một giao thức đánh giá gồm năm bước.
+        Với các lỗi cài sẵn của bảy chương trình SIR, cũng chưa thấy cách đo nào hơn độ phủ nhánh, dù bằng chứng còn yếu vì có ít lỗi (Mục~\ref{sec:rq1}). Trên SQLite, 6.000 cặp test sinh từ các MR của SQLancer chỉ phát hiện 1 trong 83 lỗi thật, quá ít để dùng lỗi thật làm đáp án.
+\end{itemize}

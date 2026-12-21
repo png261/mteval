@@ -1,0 +1,41 @@
+% Table I — Đối chiếu MTEval với công trình trước (Mục I).
+% Đã đối chiếu PDF trong references/:
+%   Inozemtseva 2014: kiểm thử thường (Java); statement, decision, modified condition coverage; 5 hệ thống tới 724k LOC;
+%                     kiểm soát kích thước bộ test; dữ liệu đầy đủ công bố online.
+%   Fu 2024: MT; tiêu chí đề xuất + 5 tiêu chí độ phủ; 7 chương trình (PHONE, BAGGAGE, EXPENSE, MEAL, print_tokens,
+%            print_tokens2, grep), 101–10.068 LOC; không tìm thấy artifact (REGISTRY: "no original code found").
+%   Ba 2026: MT; MC vs line coverage vs mutation score; SQLite, DuckDB, TVM, Z3, CVC4; bộ test cố định 100 input chỉ dùng
+%            khi đo độ nhạy (CV); artifact trên GitHub. "Không có dữ liệu từng cặp" theo đề cương: kiểm tra lại artifact.
+%   Ba 2026 (tiếp): artifact github.com/nus-test/metamorphic_coverage chỉ có Code/ và bảng tổng hợp .xlsx theo từng câu hỏi
+%            (Data/Q.1–Q.5), không có độ phủ hay kill từng cặp; bài nói gcov sinh ~1 GB mỗi cặp nên không lưu (Mục 6).
+%            Quy mô 15.543–51.974 LOC theo Bảng 9 của chính bài. Bộ test 100 cặp (và 50/200) chỉ ở Q2/Q3/Q5 → "một phần".
+%   Fu 2024 (tiếp): bộ test sinh theo 10 mức độ đủ (greedy, 100 bộ mỗi mức), không cố định kích thước → ×.
+%   Cao 2013: đọc bản accepted manuscript (Swinburne, doi 10.25916/sut.26215733); 6 khoảng cách (SCMD, SFHD, SFMD,
+%            BCMD, BFHD, BFMD) so với tỉ lệ phát hiện lỗi từng MR (Pearson); 7 gói C/C++ (spWiki 95 ... bash 59.846 LOC),
+%            khớp Bảng 9 của Ba 2026; khoảng cách lấy trung bình theo MR (không phân tích ở mức cặp); mọi MR dùng chung tập
+%            test ban đầu, không kiểm soát kích thước; không thấy dữ liệu công bố.
+%   Srinivasan 2025: đọc bản arXiv 2411.09171 (abstract trùng với bản AITest trên Semantic Scholar; bản IEEE chưa đối chiếu);
+%            xếp hạng MR: đề xuất (statement centrality) + 3 baseline (ngẫu nhiên, theo lỗi, theo độ phủ);
+%            4 chương trình Java (Weka LinearRegression/NaiveBayes ~500, LingPipe ~50.000, BBMap ~100.000 LOC);
+%            điểm theo MR, so theo số MR chứ không theo kích thước bộ test; không thấy artifact.
+%   Chưa có PDF của Cao 2013 và Srinivasan 2025 trong references/.
+\begin{table*}[t]
+  \centering
+  \caption{So sánh \mteval{} với các nghiên cứu trước ($\checkmark$: có; $\times$: không; “một phần”: chỉ ở một phần thực nghiệm; --: không áp dụng (không phải MT); $\ddagger$: mã và bảng tổng hợp, không có dữ liệu từng cặp; $\dagger$: số dòng mã (LOC) theo cách đếm của bài gốc, khác cách đếm ở Bảng~\ref{tab:subjects}). Chỉ \mteval{} vừa có dữ liệu từng cặp, vừa kiểm soát kích thước bộ test và công bố dữ liệu.}
+  \label{tab:related}
+  \small
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    Công trình & Đối tượng MT & Số cách đo so sánh & Quy mô hệ thống & Dữ liệu từng cặp & Kiểm soát kích thước & Công bố dữ liệu \\
+    \midrule
+    Inozemtseva \& Holmes 2014 \cite{inozemtseva2014coverage} & $\times$ & 3 độ phủ & 5 hệ thống Java, $\le$724k LOC & -- & $\checkmark$ & $\checkmark$ \\
+    Cao và cộng sự 2013 \cite{cao2013correlation}                 & $\checkmark$ & 6 khoảng cách thực thi & 7 chương trình C/C++, 95--59.846 LOC & $\times$ & $\times$ & $\times$ \\
+    Fu và cộng sự 2024 \cite{fu2024adequacy}                      & $\checkmark$ & đề xuất + 5 độ phủ & 7 chương trình, 101--10.068 LOC & $\times$ & $\times$ & $\times$ \\
+    Srinivasan \& Kanewala 2025 \cite{srinivasan2025aitest}    & $\checkmark$ & đề xuất + 3 baseline & 4 chương trình Java, $\sim$500--100.000 LOC & $\times$ & $\times$ & $\times$ \\
+    Ba và cộng sự 2026 \cite{ba2026mc}                            & $\checkmark$ & 5 (MC, 3 độ phủ, MS) & 5 hệ thống (DBMS, SMT, trình biên dịch), 15.543--51.974 LOC$^{\dagger}$ & $\times$ & một phần & một phần$^{\ddagger}$ \\
+    \midrule
+    \mteval{} (bài này)                                        & $\checkmark$ & 5 (+2 baseline) & 11 hệ thống, 135--507.768 LOC & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}

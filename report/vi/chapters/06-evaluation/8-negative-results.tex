@@ -1,0 +1,63 @@
+% Section of chapter 6: hypotheses, corrections, open problems (course notice 19/12/2026, 2.3).
+% Sources: presentations/1st_report.pdf, 2nd_report.pdf; REVIEW_RESPONSE.md; evidence/README.md; git history of 22/11/2026; results of chapter 6.
+\subsection{Kết quả âm, các sửa chữa và vấn đề còn mở}
+\label{sec:eval-negative}
+
+\subsubsection{Các giả thuyết và kết cục của chúng}
+Bảng~\ref{tab:hypotheses} liệt kê những kỳ vọng chúng tôi có trong dự án, gồm cả những kỳ vọng mà dữ liệu không ủng hộ.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các giả thuyết của dự án và trạng thái của chúng.}
+  \label{tab:hypotheses}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{0.95} L{1.35} L{0.7}@{}}
+    \toprule
+    Giả thuyết (khi nêu) & Kết quả & Trạng thái \\
+    \midrule
+    Khi cố định kích thước bộ kiểm thử, MC vẫn dự báo tốt hơn độ phủ (báo cáo tiến độ lần 1) & \vDMC{} [\vLoMC; \vHiMC] so với độ phủ nhánh; tốt hơn ở 3 hệ thống, kém hơn ở 1 & Chưa quyết định \\ \addlinespace
+    Đột biến trong code mà chỉ một bên chạy qua thì bị diệt thường xuyên hơn (báo cáo tiến độ lần 1) & Odds ratio gộp \tvMHor{} [\tvMHlo; \tvMHhi]; trên 1 ở \tvMHgt{} hệ thống, dưới 1 ở \tvMHlt{} & Không được ủng hộ \\ \addlinespace
+    MC và \texttt{mc\_hit} bám sát khả năng phát hiện lỗi nhất (báo cáo tiến độ lần 2, năm hệ thống, so với độ phủ dòng) & Với 11 hệ thống, so với độ phủ nhánh: \vDMC{} và +0.06 [$-0.05$; +0.17] & Không xác nhận \\ \addlinespace
+    BCMD, k-MR hoặc TSDm hơn ít nhất 0.10 & Cận trên \vHiBCMD{}, \vHiKMR{} và \vHiTSD{} & Bác bỏ \\ \addlinespace
+    Tỷ lệ cặp có hai bên giống hệt dự báo nơi MC giúp ích & Hệ số góc \vRslopeMC{} [\vRslopeLoMC; \vRslopeHiMC] cho mỗi 10 điểm & Không có bằng chứng \\ \addlinespace
+    Không cố định kích thước bộ kiểm thử thì tương quan bị tăng ảo & +0.38 [+0.32; +0.44] cho độ phủ nhánh, trên cả 11 hệ thống & Được ủng hộ \\ \addlinespace
+    Fuzzer dẫn hướng bằng MC lợi từ việc khởi động lại cơ sở dữ liệu, không phải từ MC (báo cáo tiến độ lần 1) & Chưa chạy; kế hoạch là 80 chiến dịch 24 giờ & Bỏ ngỏ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Báo cáo tiến độ lần 2 nói rằng MC và \texttt{mc\_hit} cho kết quả tốt nhất. Nhận định đó dựa trên năm hệ thống và trên độ phủ dòng, mốc so sánh yếu hơn, và chúng tôi không còn khẳng định nó nữa.
+
+\subsubsection{Các sửa chữa trong quá trình nghiên cứu}
+Bảng~\ref{tab:corrections} liệt kê những lỗi chúng tôi tìm thấy trong dữ liệu hoặc phân tích của mình, và mỗi lỗi đã làm thay đổi kết quả ra sao.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các lỗi được tìm thấy và sửa.}
+  \label{tab:corrections}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l L{1.1} L{0.9}@{}}
+    \toprule
+    Ngày & Vấn đề & Cách sửa và ảnh hưởng \\
+    \midrule
+    22 tháng 11 & Script cho các gói đầu tiên điền vào độ phủ hoặc diệt chưa được đo & Vô hiệu hoá script; dựng lại các gói từ trace gcov và các đột biến đã chạy; một test đối chiếu diệt với đầu vào đã đo \\ \addlinespace
+    Tháng 11 & Một crash ở một bên bị tính là vi phạm MR & Các ô crash và timeout được lưu riêng; đột biến bị diệt của DuckDB giảm từ 940 còn 613 \\ \addlinespace
+    Tháng 12 & Các gói DBMS dùng một mẫu khoảng 2.000 đột biến & Chạy tất cả đột biến: 19.328 cho SQLite và 14.328 cho DuckDB \\ \addlinespace
+    Tháng 12 & 18.180 ô diệt của SQLite từ bộ chạy nhanh không tái hiện được & Chạy lại các ô bằng Mull thường; loại 5\% ô khác biệt \\ \addlinespace
+    19 tháng 12 & Các phép kiểm trong từng hệ thống không đạt được ý nghĩa (Mục~\ref{sec:resolution}) & Tính lại các phép kiểm với 10.000 lần lấy mẫu lại và các họ nhiều nhất bốn phép \\ \addlinespace
+    19 đến 20 tháng 12 & $\tau_b$ gộp và tách đến từ các bộ kiểm thử khác nhau & Cả hai nay dùng cùng 150 bộ kiểm thử cho mỗi MR \\ \addlinespace
+    20 tháng 12 & Phần chữ loại các diệt của cặp SAE của Z3, nhưng script chấm điểm lại tính chúng & Sửa code, 96 thay vì 125 đột biến bị diệt; $\Delta\tau$ của BCMD trên Z3 giảm từ +0.16 còn +0.04 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Sửa chữa cuối làm thay đổi ba nhận định. BCMD không còn giúp ích ở hệ thống nào, 9 phép so sánh trong từng hệ thống có ý nghĩa thay vì 10, và CI của hiệu ứng gộp lên BCMD không còn chứa 0. Câu trả lời cho RQ1 giữ nguyên.
+
+\subsubsection{Các vấn đề còn mở}
+\begin{itemize}
+  \item \textbf{MC có tốt hơn về trung bình không?} Mười một hệ thống không trả lời được (Mục~\ref{sec:resolution}).
+  \item \textbf{MC giúp ích ở đâu?} Ba đặc điểm chúng tôi đã thử không trả lời được điều này, và 11 điểm chỉ cho thấy được các ảnh hưởng mạnh.
+  \item \textbf{Vì sao các cặp NoREC diệt được ít đột biến đến vậy?} Điểm đột biến của chúng là 0.6\% trên cả hai DBMS, thấp hơn giá trị thấp nhất của Ba và cộng sự. Chúng tôi chưa rõ nguyên nhân.
+  \item \textbf{Vì sao Z3 khác với nghiên cứu gốc?} MC và điểm đột biến của nó vượt các ngưỡng của chúng tôi. Các cặp gốc không được công bố, nên không so được hai tập cặp.
+  \item \textbf{Thứ hạng có giữ được với lỗi thật không?} Phép kiểm với lỗi cài sẵn có quá ít lỗi để trả lời.
+\end{itemize}

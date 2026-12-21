@@ -1,0 +1,355 @@
+== dataset Zenodo 24424157 (v1-preview draft) | params {'k': [25, 100], 'seeds': [0, 1], 'suites': 200, 'max_combos': 6, 'gt': 'strict-reached', 'out': 'experiments/outputs/tv2_eval_v5', 'metrics': None}
+== subjects {'tcas': {'md5': '8d79ab3b', 'gt': 'strict-reached', 'gt_mutants': 80, 'valid_pairs': 4082, 'mrs': 3}, 'totinfo': {'md5': '05871b25', 'gt': 'strict-reached', 'gt_mutants': 212, 'valid_pairs': 1459, 'mrs': 3}, 'replace': {'md5': 'bdb32579', 'gt': 'strict-reached', 'gt_mutants': 292, 'valid_pairs': 2997, 'mrs': 3}, 'schedule': {'md5': 'b21f1221', 'gt': 'strict-reached', 'gt_mutants': 83, 'valid_pairs': 5551, 'mrs': 3}, 'schedule2': {'md5': '1f239dc2', 'gt': 'strict-reached', 'gt_mutants': 124, 'valid_pairs': 5936, 'mrs': 3}, 'print_tokens': {'md5': '42fbfcf9', 'gt': 'strict-reached', 'gt_mutants': 149, 'valid_pairs': 6384, 'mrs': 3}, 'print_tokens2': {'md5': '9da2a578', 'gt': 'strict-reached', 'gt_mutants': 151, 'valid_pairs': 6067, 'mrs': 3}, 'sqlite': {'md5': '449a31c2', 'gt': 'strict-reached', 'gt_mutants': 6112, 'valid_pairs': 6000, 'mrs': 6}, 'duckdb': {'md5': '7634b767', 'gt': 'strict-reached', 'gt_mutants': 4053, 'valid_pairs': 5990, 'mrs': 6}, 'grep': {'md5': '78c8cf3a', 'gt': 'strict-reached', 'gt_mutants': 1586, 'valid_pairs': 3000, 'mrs': 6}, 'z3': {'md5': 'a6a79fbb', 'gt': 'strict-reached', 'gt_mutants': 1306, 'valid_pairs': 2138, 'mrs': 3}}
+== ground truth (mean over cells)
+              gt_mean        gt_std        gt_distinct         share_killed_by_every_suite       
+typ                 W      X      W      X           W       X                           W      X
+subject                                                                                          
+tcas            0.248  0.328  0.043  0.083      17.500   30.00                       0.095  0.010
+totinfo         0.335  0.391  0.010  0.012      11.083   15.25                       0.823  0.669
+replace         0.186  0.254  0.016  0.024      23.083   34.75                       0.358  0.168
+schedule        0.254  0.369  0.033  0.060      15.000   23.50                       0.284  0.062
+schedule2       0.147  0.200  0.018  0.029      11.750   19.25                       0.292  0.110
+print_tokens    0.245  0.329  0.022  0.034      17.083   26.25                       0.420  0.198
+print_tokens2   0.214  0.315  0.017  0.034      13.667   23.75                       0.489  0.285
+grep            0.071  0.115  0.006  0.021      37.500  100.00                       0.367  0.109
+sqlite          0.030  0.053  0.003  0.005      65.958   91.25                       0.239  0.068
+duckdb          0.026  0.036  0.007  0.010      81.625  111.50                       0.100  0.011
+z3              0.021  0.023  0.003  0.008      19.000   42.50                       0.171  0.000
+
+== W: τ per metric x subject (mean k, seed)
+subject         tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb    z3    TB
+metric                                                                                                                    
+MC_line         0.64     0.43     0.68     -0.30       0.42          0.31           0.31  0.68   -0.03    0.34  0.20  0.33
+MC_branch       0.69     0.41     0.68     -0.35       0.41          0.33           0.30  0.67   -0.01    0.39  0.11  0.33
+MC_func         0.65     0.28     0.69     -0.34       0.45          0.32           0.37  0.78   -0.11    0.36  0.11  0.32
+MC_perMR        0.64     0.43     0.68     -0.30       0.42          0.31           0.31  0.68   -0.03    0.34  0.20  0.33
+C_diff_entropy  0.58     0.41     0.63     -0.28       0.39          0.31           0.30  0.67   -0.03    0.34  0.23  0.32
+C_sub           0.60     0.38     0.62     -0.31       0.41          0.36           0.27  0.67    0.06    0.31  0.33  0.34
+MC_pairmean     0.62     0.27     0.36      0.31       0.07          0.39           0.25  0.63    0.12   -0.01  0.58  0.33
+BCMD            0.62     0.27     0.36      0.35      -0.09          0.41           0.25  0.63    0.01    0.02  0.58  0.31
+SCMD            0.62     0.27     0.36      0.32       0.07          0.39           0.25  0.63    0.12   -0.01  0.58  0.33
+SFHD            0.62    -0.24     0.47      0.16      -0.02          0.40           0.72  0.65    0.62    0.37  0.54  0.39
+SFMD            0.62    -0.24     0.38      0.06       0.32          0.50           0.39  0.46    0.50    0.34  0.41  0.34
+BFHD            0.62    -0.21     0.43      0.56      -0.02          0.40           0.49  0.65    0.61    0.37  0.53  0.40
+BFMD            0.62    -0.24     0.37      0.44       0.22          0.50           0.30  0.40    0.50    0.34  0.38  0.35
+ED_cosine       0.46     0.31     0.35      0.23      -0.01          0.41           0.24  0.42   -0.05    0.47  0.59  0.31
+ED_jaccard      0.62     0.27     0.35      0.29       0.07          0.39           0.25  0.63    0.12   -0.01  0.50  0.32
+ED_weighted     0.62    -0.23     0.35      0.20       0.09          0.40           0.24  0.65    0.15    0.39  0.59  0.31
+C_pair          0.04     0.21     0.06     -0.10       0.03          0.43          -0.29 -0.17   -0.01    0.19  0.33  0.06
+== W: share of cells significant after Holm (τ > 0)
+subject         tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb   z3
+metric                                                                                                             
+MC_line         1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.0    1.00  0.5
+MC_branch       1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.0    1.00  0.5
+MC_func         1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.0    1.00  0.5
+MC_perMR        1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.0    1.00  0.5
+C_diff_entropy  1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.0    1.00  0.5
+C_sub           1.00      1.0      1.0       0.0       1.00           1.0            1.0   1.0     0.5    1.00  1.0
+MC_pairmean     1.00      1.0      1.0       1.0       0.50           1.0            1.0   1.0     1.0    0.25  1.0
+BCMD            1.00      1.0      1.0       1.0       0.00           1.0            1.0   1.0     0.0    0.50  1.0
+SCMD            1.00      1.0      1.0       1.0       0.50           1.0            1.0   1.0     1.0    0.25  1.0
+SFHD            1.00      0.0      1.0       0.5       0.50           1.0            1.0   1.0     1.0    1.00  1.0
+SFMD            1.00      0.0      1.0       0.5       1.00           1.0            1.0   1.0     1.0    1.00  1.0
+BFHD            1.00      0.0      1.0       1.0       0.50           1.0            1.0   1.0     1.0    1.00  1.0
+BFMD            1.00      0.0      1.0       1.0       1.00           1.0            1.0   1.0     1.0    1.00  1.0
+ED_cosine       1.00      1.0      1.0       1.0       0.00           1.0            1.0   1.0     0.0    1.00  1.0
+ED_jaccard      1.00      1.0      1.0       1.0       0.50           1.0            1.0   1.0     1.0    0.25  1.0
+ED_weighted     1.00      0.0      1.0       1.0       0.50           1.0            1.0   1.0     1.0    1.00  1.0
+C_pair          0.25      1.0      0.5       0.0       0.25           1.0            0.0   0.0     0.0    1.00  1.0
+== W: share sig by subject (all metrics) {'tcas': 0.96, 'totinfo': 0.71, 'replace': 0.97, 'schedule': 0.53, 'schedule2': 0.66, 'print_tokens': 1.0, 'print_tokens2': 0.94, 'grep': 0.94, 'sqlite': 0.5, 'duckdb': 0.84, 'z3': 0.85}
+== W: τ by tier x group
+group  C_pair  C_sub  MC (hợp)  khoảng cách theo cặp
+tier                                                
+LARGE   0.168  0.232     0.160                 0.341
+SIR     0.054  0.332     0.347                 0.304
+grep   -0.169  0.668     0.697                 0.576
+== W: τ by tier x k x group
+group      C_pair  C_sub  MC (hợp)  khoảng cách theo cặp
+tier  k                                                 
+LARGE 25    0.176  0.250     0.216                 0.328
+      100   0.159  0.214     0.104                 0.354
+SIR   25    0.024  0.322     0.339                 0.312
+      100   0.084  0.343     0.356                 0.296
+grep  25   -0.196  0.651     0.666                 0.541
+      100  -0.142  0.684     0.728                 0.611
+== W: best metric per subject
+                    metric  kendall_tau
+subject                                
+tcas             MC_branch        0.687
+totinfo            MC_line        0.426
+replace            MC_func        0.689
+schedule              BFHD        0.559
+schedule2          MC_func        0.449
+print_tokens          BFMD        0.502
+print_tokens2         SFHD        0.723
+grep               MC_func        0.785
+sqlite                SFHD        0.618
+duckdb           ED_cosine        0.470
+z3             ED_weighted        0.586
+== W: Kendall W across subjects 0.09 | across k 0.71 | across tier 0.30
+
+== X: τ per metric x subject (mean k, seed)
+subject         tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb    z3    TB
+metric                                                                                                                    
+MC_line         0.48    -0.01     0.40      0.14       0.12          0.12           0.16  0.40    0.29    0.32  0.02  0.22
+MC_branch       0.59    -0.02     0.42      0.11       0.10          0.12           0.12  0.41    0.29    0.32  0.04  0.23
+MC_func         0.49    -0.04     0.28      0.08       0.09          0.12           0.22  0.30    0.19    0.34 -0.07  0.18
+MC_perMR        0.47    -0.08     0.23      0.04       0.15          0.16           0.14  0.36    0.14    0.22  0.04  0.17
+C_diff_entropy  0.39     0.02     0.37      0.14       0.11          0.12           0.16  0.40    0.29    0.32  0.03  0.21
+C_sub           0.45     0.06     0.30      0.13       0.12          0.18           0.18  0.36    0.25    0.26 -0.09  0.20
+MC_pairmean     0.55    -0.07     0.09      0.15       0.05          0.05           0.09  0.40    0.06    0.15  0.55  0.19
+BCMD            0.55    -0.07     0.11      0.17       0.03          0.03           0.08  0.39    0.07    0.17  0.55  0.19
+SCMD            0.55    -0.07     0.09      0.15       0.05          0.05           0.09  0.40    0.06    0.15  0.55  0.19
+SFHD            0.55     0.11     0.07      0.16      -0.00          0.10           0.25  0.36    0.27    0.10  0.60  0.23
+SFMD            0.55     0.08     0.09      0.11       0.13          0.13           0.19  0.40    0.19    0.05  0.03  0.18
+BFHD            0.55     0.11     0.10      0.24      -0.02          0.10           0.20  0.38    0.28    0.10  0.58  0.24
+BFMD            0.55     0.08     0.09      0.20       0.13          0.13           0.15  0.38    0.19    0.06 -0.00  0.18
+ED_cosine       0.51    -0.05     0.07      0.11       0.01          0.03           0.12  0.32    0.03    0.20  0.48  0.17
+ED_jaccard      0.55    -0.07     0.08      0.14       0.04          0.04           0.09  0.39    0.06    0.14  0.35  0.16
+ED_weighted     0.55     0.08     0.08      0.12       0.03          0.04           0.13  0.40    0.14    0.21  0.45  0.20
+C_pair          0.02     0.20     0.02     -0.05       0.00          0.14           0.04 -0.01    0.14    0.08 -0.19  0.04
+== X: share of cells significant after Holm (τ > 0)
+subject         tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb    z3
+metric                                                                                                              
+MC_line          1.0     0.00     1.00      0.50       0.25          0.50           0.50   1.0    1.00    1.00  0.25
+MC_branch        1.0     0.00     1.00      0.25       0.25          0.25           0.25   1.0    1.00    1.00  0.25
+MC_func          1.0     0.00     0.50      0.00       0.00          0.50           1.00   1.0    1.00    1.00  0.00
+MC_perMR         1.0     0.00     1.00      0.00       0.50          0.50           0.50   1.0    0.50    1.00  0.25
+C_diff_entropy   1.0     0.00     1.00      0.50       0.00          0.50           0.50   1.0    1.00    1.00  0.25
+C_sub            1.0     0.00     1.00      0.50       0.25          0.75           0.75   1.0    1.00    1.00  0.00
+MC_pairmean      1.0     0.00     0.00      0.75       0.00          0.00           0.25   1.0    0.00    0.75  1.00
+BCMD             1.0     0.00     0.00      0.75       0.00          0.00           0.25   1.0    0.00    1.00  1.00
+SCMD             1.0     0.00     0.00      0.75       0.00          0.00           0.25   1.0    0.00    0.75  1.00
+SFHD             1.0     0.00     0.00      0.50       0.00          0.25           1.00   1.0    1.00    0.25  1.00
+SFMD             1.0     0.00     0.00      0.25       0.50          0.25           0.50   1.0    1.00    0.00  0.00
+BFHD             1.0     0.00     0.25      1.00       0.00          0.25           0.75   1.0    1.00    0.25  1.00
+BFMD             1.0     0.00     0.25      1.00       0.25          0.25           0.25   1.0    1.00    0.00  0.00
+ED_cosine        1.0     0.00     0.00      0.50       0.00          0.00           0.25   1.0    0.00    1.00  1.00
+ED_jaccard       1.0     0.00     0.00      0.75       0.00          0.00           0.25   1.0    0.00    0.75  1.00
+ED_weighted      1.0     0.00     0.00      0.25       0.00          0.00           0.25   1.0    0.75    1.00  1.00
+C_pair           0.0     0.75     0.00      0.00       0.00          0.50           0.00   0.0    0.50    0.25  0.00
+== X: share sig by subject (all metrics) {'tcas': 0.94, 'totinfo': 0.04, 'replace': 0.35, 'schedule': 0.49, 'schedule2': 0.12, 'print_tokens': 0.26, 'print_tokens2': 0.44, 'grep': 0.94, 'sqlite': 0.63, 'duckdb': 0.71, 'z3': 0.53}
+== X: τ by tier x group
+group  C_pair  C_sub  MC (hợp)  khoảng cách theo cặp
+tier                                                
+LARGE   0.008  0.138     0.185                 0.227
+SIR     0.055  0.203     0.186                 0.150
+grep   -0.011  0.357     0.374                 0.383
+== X: τ by tier x k x group
+group      C_pair  C_sub  MC (hợp)  khoảng cách theo cặp
+tier  k                                                 
+LARGE 25    0.039  0.149     0.167                 0.212
+      100  -0.023  0.128     0.202                 0.242
+SIR   25    0.084  0.204     0.173                 0.163
+      100   0.026  0.203     0.199                 0.137
+grep  25   -0.018  0.305     0.331                 0.341
+      100  -0.004  0.408     0.416                 0.425
+== X: best metric per subject
+                  metric  kendall_tau
+subject                              
+tcas           MC_branch        0.589
+totinfo           C_pair        0.204
+replace        MC_branch        0.417
+schedule            BFHD        0.244
+schedule2       MC_perMR        0.149
+print_tokens       C_sub        0.179
+print_tokens2       SFHD        0.246
+grep           MC_branch        0.410
+sqlite         MC_branch        0.294
+duckdb           MC_func        0.337
+z3                  SFHD        0.595
+== X: Kendall W across subjects 0.17 | across k 0.89 | across tier 0.45
+
+== agreement of the W and X rankings (Spearman over metrics): 0.48
+== W pooled vs W per-MR average (sensitivity), MC_line / BCMD / C_pair
+                       W_pooled  W_perMR  X_dirichlet  X_uniform
+metric  subject                                                 
+BCMD    duckdb             0.02     0.13         0.17       0.11
+C_pair  duckdb             0.19     0.13         0.08       0.13
+MC_line duckdb             0.34     0.26         0.32       0.30
+BCMD    grep               0.63    -0.02         0.39       0.11
+C_pair  grep              -0.17     0.10        -0.01       0.06
+MC_line grep               0.68     0.17         0.40       0.21
+BCMD    print_tokens       0.41    -0.06         0.03      -0.07
+C_pair  print_tokens       0.43     0.26         0.14       0.20
+MC_line print_tokens       0.31     0.08         0.12       0.07
+BCMD    print_tokens2      0.25     0.02         0.08       0.04
+C_pair  print_tokens2     -0.29     0.19         0.04       0.09
+MC_line print_tokens2      0.31     0.12         0.16       0.12
+BCMD    replace            0.36    -0.02         0.11       0.06
+C_pair  replace            0.06     0.08         0.02       0.02
+MC_line replace            0.68     0.23         0.40       0.29
+BCMD    schedule           0.35     0.07         0.17       0.07
+C_pair  schedule          -0.10    -0.04        -0.05      -0.03
+MC_line schedule          -0.30     0.03         0.14       0.06
+BCMD    schedule2         -0.09    -0.01         0.03      -0.02
+C_pair  schedule2          0.03    -0.01         0.00      -0.03
+MC_line schedule2          0.42     0.05         0.12      -0.06
+BCMD    sqlite             0.01     0.20         0.07       0.12
+C_pair  sqlite            -0.01     0.01         0.14       0.02
+MC_line sqlite            -0.03     0.28         0.29       0.28
+BCMD    tcas               0.62     0.10         0.55       0.17
+C_pair  tcas               0.04     0.03         0.02      -0.00
+MC_line tcas               0.64     0.12         0.48       0.20
+BCMD    totinfo            0.27    -0.02        -0.07       0.03
+C_pair  totinfo            0.21     0.23         0.20       0.27
+MC_line totinfo            0.43    -0.03        -0.01       0.07
+BCMD    z3                 0.58     0.15         0.55       0.22
+C_pair  z3                 0.33     0.04        -0.19      -0.03
+MC_line z3                 0.20     0.14         0.02       0.06
+
+== meta-metric health, W (pooled)
+                 meta  defined  oracle>noise  noise>anti  oracle  noise  anti  distinct  agree_tau  seed_rel
+          kendall_tau     1.00          1.00         1.0    1.00  -0.00 -1.00     15.57       1.00      0.95
+    concordance_ratio     1.00          1.00         1.0    1.00   0.50  0.00     15.59       0.96      0.95
+     a12_median_split     1.00          1.00         1.0    1.00   0.50  0.00     12.30       0.75      0.96
+              auc_roc     1.00          1.00         1.0    1.00   0.50  0.00     14.34       0.89      0.91
+      top10_precision     1.00          1.00         1.0    1.00   0.13  0.00      9.73       0.57      0.86
+     selection_regret     1.00          1.00         1.0    0.00   0.10  0.19      7.55       0.35      0.66
+fault_revelation_lift     1.00          0.00         0.0    0.00   0.00  0.00      1.00        NaN       NaN
+  false_security_rate     0.39           NaN         NaN     NaN   0.00  0.00      1.00        NaN       NaN
+      saturation_rate     0.36           NaN         NaN     NaN   1.00  1.00      1.00        NaN       NaN
+     false_alarm_rate     0.92          0.59         1.0    0.00   0.00  0.01      3.91       0.45      0.66
+   coeff_of_variation     1.00          0.05         1.0    0.35   0.58  0.06     14.73       0.03      0.98
+== meta-metric health, X (Dirichlet)
+                 meta  defined  oracle>noise  noise>anti  oracle  noise  anti  distinct  agree_tau  seed_rel
+          kendall_tau     1.00          1.00        1.00    1.00   0.00 -1.00     16.32       1.00      0.82
+    concordance_ratio     1.00          1.00        1.00    1.00   0.50  0.00     16.32       0.94      0.82
+     a12_median_split     1.00          1.00        1.00    1.00   0.50  0.00     14.75       0.82      0.68
+              auc_roc     1.00          1.00        1.00    1.00   0.51  0.00     16.02       0.89      0.73
+      top10_precision     1.00          1.00        0.93    1.00   0.13  0.00      7.98       0.50      0.39
+     selection_regret     1.00          1.00        1.00    0.00   0.06  0.16      7.86       0.36      0.19
+fault_revelation_lift     1.00          0.00        0.05    0.00   0.00 -0.00      1.05       0.37       NaN
+      lift_per_mutant     1.00          1.00        1.00    0.12   0.01 -0.15     13.68       0.67      0.60
+  false_security_rate     0.39           NaN         NaN     NaN   0.00  0.00      1.00        NaN       NaN
+      saturation_rate     0.35           NaN         NaN     NaN   1.00  1.00      1.00        NaN       NaN
+     false_alarm_rate     0.99          0.66        0.93    0.00   0.01  0.02      3.50       0.35      0.20
+   coeff_of_variation     1.00          0.00        1.00    0.18   0.58  0.04     15.68      -0.11      0.98
+== X: τ seed reliability by ground-truth saturation band
+   <10%: reliability 0.86 over 11 subject x k, subjects ['duckdb', 'grep', 'print_tokens', 'print_tokens2', 'replace', 'schedule', 'schedule2', 'sqlite', 'tcas', 'z3']
+   10-50%: reliability 0.83 over 6 subject x k, subjects ['grep', 'print_tokens', 'print_tokens2', 'replace', 'schedule', 'schedule2', 'sqlite']
+   >50%: reliability 0.84 over 2 subject x k, subjects ['totinfo']
+
+== seeded faults: τ(MS_mt, SF) on X {'print_tokens': 0.35, 'print_tokens2': 0.6, 'replace': 0.26, 'schedule': 0.35, 'schedule2': 0.4, 'tcas': 0.45, 'totinfo': 0.36}
+== seeded faults: SF mean / distinct on X {'sf_mean': {'print_tokens': 0.25, 'print_tokens2': 0.33, 'replace': 0.12, 'schedule': 0.18, 'schedule2': 0.17, 'tcas': 0.43, 'totinfo': 0.33}, 'sf_distinct': {'print_tokens': 3.5, 'print_tokens2': 7.0, 'replace': 5.75, 'schedule': 5.25, 'schedule2': 4.75, 'tcas': 19.75, 'totinfo': 9.0}}
+== seeded faults: τ(metric, SF) on X
+subject         print_tokens  print_tokens2  replace  schedule  schedule2  tcas  totinfo
+metric                                                                                  
+MC_line                -0.02           0.12     0.23      0.02       0.14  0.30    -0.00
+MC_branch              -0.02           0.08     0.24     -0.01       0.05  0.32    -0.01
+MC_func                -0.00           0.20     0.17     -0.03       0.16  0.30     0.03
+MC_perMR                0.08           0.12     0.05     -0.07       0.16  0.28    -0.02
+C_diff_entropy         -0.01           0.13     0.21      0.03       0.13  0.25    -0.01
+C_sub                   0.01           0.13     0.17      0.01       0.14  0.28     0.02
+MC_pairmean            -0.06           0.08     0.02      0.10       0.20  0.27    -0.00
+BCMD                   -0.08           0.07     0.03      0.11       0.14  0.27    -0.01
+SCMD                   -0.06           0.08     0.02      0.10       0.20  0.27    -0.00
+SFHD                   -0.02           0.32    -0.02      0.14       0.27  0.27    -0.06
+SFMD                   -0.01           0.25     0.05      0.03       0.12  0.27    -0.08
+BFHD                   -0.01           0.26    -0.01      0.27       0.20  0.27    -0.06
+BFMD                   -0.01           0.19     0.05      0.16       0.00  0.27    -0.08
+ED_cosine              -0.08           0.13     0.01      0.04       0.09  0.25    -0.02
+ED_jaccard             -0.07           0.08     0.01      0.08       0.18  0.27    -0.00
+ED_weighted            -0.07           0.14     0.01      0.03       0.16  0.27    -0.08
+C_pair                  0.02          -0.02    -0.00     -0.07       0.04  0.03     0.06
+
+== RQ3 mechanism
+      subject           mr  n_pairs  share_identical_arms  mc_per_pair  share_pairs_killing_any  mutants_killed_by_mr  kills_on_identical_arm_pairs
+       duckdb    aggregate      990                0.0000       0.0081                   0.8970                0.0436                           NaN
+       duckdb     distinct     1000                0.0000       0.0070                   0.4390                0.0273                           NaN
+       duckdb      groupby     1000                0.0000       0.0084                   0.7690                0.0307                           NaN
+       duckdb       having     1000                0.0000       0.0044                   0.6980                0.0253                           NaN
+       duckdb        norec     1000                0.0000       0.0095                   1.0000                0.0133                           NaN
+       duckdb        where     1000                0.0000       0.0059                   0.4710                0.0292                           NaN
+         grep      cao_mr1      500                0.0220       0.0057                   1.0000                0.0221                        1.0000
+         grep      cao_mr3      500                0.0140       0.0194                   1.0000                0.0298                        1.0000
+         grep      cao_mr6      500                0.0080       0.0145                   1.0000                0.0322                        1.0000
+         grep      xie_mr1      500                0.0000       0.0563                   1.0000                0.0844                           NaN
+         grep      xie_mr2      500                0.0000       0.0390                   1.0000                0.0646                           NaN
+         grep      xie_mr3      500                0.0000       0.1013                   1.0000                0.0844                           NaN
+ print_tokens      xie_mr1     2291                0.5600       0.0386                   0.9515                0.3165                        0.9135
+ print_tokens      xie_mr2     1182                0.0017       0.0499                   1.0000                0.2911                        1.0000
+ print_tokens      xie_mr3     2911                0.0574       0.1809                   1.0000                0.3291                        1.0000
+print_tokens2      xie_mr1     2316                0.5993       0.0084                   1.0000                0.1529                        1.0000
+print_tokens2      xie_mr2     1182                0.0042       0.0341                   1.0000                0.3822                        1.0000
+print_tokens2      xie_mr3     2569                0.0642       0.0749                   1.0000                0.3312                        1.0000
+      replace      xie_mr1     1308                0.4067       0.0132                   0.9213                0.1716                        0.8252
+      replace      xie_mr2     1140                0.1956       0.0878                   0.9579                0.3168                        0.8834
+      replace      xie_mr3      549                0.1694       0.0533                   0.9526                0.3234                        0.9355
+     schedule      xie_mr1     1919                0.6884       0.0289                   0.5221                0.4940                        0.4958
+     schedule      xie_mr2     1751                0.6025       0.0303                   0.8018                0.4699                        0.7422
+     schedule      xie_mr3     1881                0.8203       0.0157                   0.2828                0.4217                        0.2378
+    schedule2      xie_mr1     2030                0.6232       0.0223                   0.4626                0.2903                        0.4727
+    schedule2      xie_mr2     1972                0.6957       0.0119                   0.5842                0.0968                        0.5853
+    schedule2      xie_mr3     1934                0.7849       0.0101                   0.3469                0.3065                        0.3142
+       sqlite    aggregate     1000                0.0000       0.0053                   1.0000                0.0328                           NaN
+       sqlite     distinct     1000                0.0000       0.0036                   1.0000                0.0214                           NaN
+       sqlite      groupby     1000                0.0000       0.0040                   1.0000                0.0292                           NaN
+       sqlite       having     1000                0.0000       0.0030                   1.0000                0.0295                           NaN
+       sqlite        norec     1000                0.0000       0.0077                   0.9810                0.0097                           NaN
+       sqlite        where     1000                0.0000       0.0011                   1.0000                0.0219                           NaN
+         tcas      xie_mr1     1555                0.8122       0.0092                   0.4791                0.5172                        0.3587
+         tcas      xie_mr2     1471                0.9986       0.0002                   0.2427                0.5057                        0.2417
+         tcas      xie_mr3     1056                1.0000       0.0000                   0.2898                0.3448                        0.2898
+      totinfo      xie_mr1      517                0.9923       0.0011                   1.0000                0.3213                        1.0000
+      totinfo      xie_mr2      430                0.9302       0.0045                   1.0000                0.3620                        1.0000
+      totinfo      xie_mr3      512                0.9609       0.0073                   1.0000                0.3439                        1.0000
+           z3   fusion_sat      910                0.0000       0.0363                   0.6352                0.0101                           NaN
+           z3 fusion_unsat      963                0.0000       0.0263                   0.9990                0.0057                           NaN
+           z3          sae      265                0.0000       0.0227                   0.4226                0.0104                           NaN
+== mechanism by subject (mean over MRs)
+               share_identical_arms  mc_per_pair  kills_on_identical_arm_pairs  mutants_killed_by_mr
+subject                                                                                             
+tcas                          0.937        0.003                         0.297                 0.456
+totinfo                       0.961        0.004                         1.000                 0.342
+replace                       0.257        0.051                         0.881                 0.271
+schedule                      0.704        0.025                         0.492                 0.462
+schedule2                     0.701        0.015                         0.457                 0.231
+print_tokens                  0.206        0.090                         0.971                 0.312
+print_tokens2                 0.223        0.039                         1.000                 0.289
+grep                          0.007        0.039                         1.000                 0.053
+sqlite                        0.000        0.004                           NaN                 0.024
+duckdb                        0.000        0.007                           NaN                 0.028
+z3                            0.000        0.028                           NaN                 0.009
+== RQ3 τ vs τ|cov (all scenarios)
+               kendall_tau               tau_given_cov              
+tier                 LARGE    SIR   grep         LARGE    SIR   grep
+metric                                                              
+BCMD                 0.134  0.042  0.059         0.099  0.033  0.059
+BFHD                 0.116  0.115  0.132         0.083  0.107  0.131
+BFMD                 0.072  0.115  0.161         0.051  0.107  0.156
+C_diff               0.247  0.113  0.223         0.154  0.100  0.215
+C_diff_entropy       0.248  0.127  0.241         0.154  0.110  0.220
+C_pair               0.064  0.084  0.070        -0.013  0.048 -0.012
+C_sub                0.226  0.142  0.147         0.097  0.105  0.096
+ED_cosine            0.141  0.022 -0.011         0.101  0.018 -0.007
+ED_jaccard           0.123  0.033  0.049         0.090  0.023  0.053
+ED_weighted          0.131  0.042  0.052         0.095  0.035  0.056
+MC_branch            0.248  0.130  0.198         0.160  0.117  0.182
+MC_func              0.226  0.081  0.073         0.142  0.084  0.072
+MC_line              0.247  0.113  0.223         0.154  0.100  0.215
+MC_pairmean          0.131  0.041  0.067         0.097  0.031  0.069
+MC_perMR             0.228  0.108  0.207         0.142  0.095  0.200
+SCMD                 0.131  0.041  0.067         0.097  0.031  0.069
+SFHD                 0.113  0.102  0.132         0.083  0.094  0.131
+SFMD                 0.074  0.113  0.162         0.055  0.105  0.157
+== CV across MRs (Ba Table 5 style)
+subject      tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb    z3
+metric                                                                                                           
+BCMD         1.72     0.71     0.52      0.28       0.25          0.86           0.87  0.86    0.50    0.23  0.18
+CTRL_oracle  0.59     0.07     0.33      0.36       0.41          0.08           0.61  0.51    0.35    0.34  0.59
+C_pair       0.00     0.00     0.00      0.00       0.00          0.04           0.03  0.09    0.03    0.05  0.09
+C_sub        0.04     0.06     0.10      0.04       0.05          0.26           0.17  0.08    0.05    0.04  0.07
+MC_line      1.40     0.53     0.73      0.19       0.37          1.00           0.97  0.93    0.45    0.14  0.07
+SFMD         1.68     0.96     1.10      0.14       0.13          1.20           0.85  1.49    0.38    0.49  0.83
+== MR-level Spearman (Cao style; 3 MRs SIR and Z3, 6 grep and DBMS)
+subject      tcas  totinfo  replace  schedule  schedule2  print_tokens  print_tokens2  grep  sqlite  duckdb  z3
+metric                                                                                                         
+BCMD          0.5     0.50      0.5      1.00       0.00          1.00           0.50  0.89   -0.09   -0.01 NaN
+CTRL_oracle   1.0     1.00      1.0      1.00       1.00          1.00           1.00  1.00    1.00    1.00 NaN
+C_pair        0.0     0.12      0.5     -0.88       0.38          0.75          -0.75 -0.41   -0.11    0.30 NaN
+C_sub         0.5     0.50      1.0     -0.75       0.75          0.50           0.50  0.94   -0.06    0.43 NaN
+MC_line       0.5     0.50      1.0     -0.75       0.75          0.50           0.50  0.89   -0.04    0.64 NaN
+SFMD          0.5    -0.50      0.5      0.50       0.75          1.00           0.50  0.83    0.70    0.79 NaN
+== what pooled W measures (170 subject x metric): Spearman with MR-level rho 0.74, with per-MR tau 0.10, with X 0.59
+== share of cells with constant score {'tcas': 0.15, 'totinfo': 0.0, 'replace': 0.03, 'schedule': 0.0, 'schedule2': 0.01, 'print_tokens': 0.03, 'print_tokens2': 0.02, 'grep': 0.02, 'sqlite': 0.0, 'duckdb': 0.0, 'z3': 0.0}

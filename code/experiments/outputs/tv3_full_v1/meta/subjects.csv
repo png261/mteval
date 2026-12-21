@@ -1,0 +1,12 @@
+subject,n_pairs,n_valid,Ms,n_mutants_valid,n_line,n_suites,inputs,killable_strict,has_mutant_line
+tcas,4089,4082,3,87,65,2700,ok,49,True
+totinfo,1463,1459,3,221,125,2700,ok,89,True
+replace,3007,2997,3,303,255,2700,ok,121,True
+schedule,6033,5551,3,83,159,2700,ok,49,True
+schedule2,6176,5936,3,124,140,2700,ok,42,True
+print_tokens,6673,6384,3,158,199,2700,ok,72,True
+print_tokens2,6651,6067,3,157,200,2700,ok,64,True
+grep,3000,3000,6,2986,3680,5400,ok,368,True
+sqlite,6000,6000,6,19328,76248,5400,ok,732,True
+duckdb,6000,5990,6,14328,88626,5400,ok,613,True
+z3,3000,2138,3,6628,306700,2700,ok,125,True

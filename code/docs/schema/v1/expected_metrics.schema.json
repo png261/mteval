@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/expected_metrics.schema.json",
+ "title": "expected_metrics.json",
+ "description": "Reference values a reader must reproduce from the package.",
+ "type": "object",
+ "required": [
+  "rows"
+ ],
+ "properties": {
+  "formulas": {
+   "type": "object"
+  },
+  "n": {
+   "type": "object"
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "mr",
+     "suite",
+     "valid_pairs",
+     "line",
+     "branch",
+     "func",
+     "mc_line",
+     "killed",
+     "crashed",
+     "ms"
+    ],
+    "properties": {
+     "mr": {
+      "type": "string"
+     },
+     "suite": {
+      "type": "integer"
+     },
+     "valid_pairs": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "line": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "branch": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "func": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "mc_line": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "ms": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "killed": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "crashed": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  }
+ }
+}

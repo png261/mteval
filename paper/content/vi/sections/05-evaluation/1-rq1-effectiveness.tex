@@ -1,0 +1,71 @@
+% 05-evaluation / 1-rq1-effectiveness — RQ1
+% 18/12: viết lại theo một phân tích chính (hệ thống là đơn vị, baseline C_branch, năm cách đo gốc).
+% Số liệu: tables/v3-numbers.tex, tables/table5-rq1-primary.tex (paper_v3.py -> results/meta_v3/rq1_primary.csv, rq1_primary_cline.csv, rq1_robustness.csv);
+%   Bảng IV: results/meta/table4_rq1.csv, table4_pooled.csv. Phân tích kiểm tra chéo cũ (TV2, Dirichlet, Bảng V cũ) không còn trong thân bài; xem code/experiments/tv2_v5.
+% Độ bền (rq1_robustness.csv): MS_crash MC +0,05 [-0,07; +0,17]; MS_min MC -0,01 [-0,09; +0,07]; k = 25 MC -0,03 [-0,18; +0,12]; biến thể so với C_branch:
+%   MC_branch +0,05, mc_hit +0,06 [-0,05; +0,17], BFHD -0,01, SFHD -0,02, SCMD -0,05, k-MR k=1 -0,02 [-0,06; +0,02], TD_lev -0,12 (6 hệ thống), MTcoverage +0,03 [-0,01; +0,08].
+\subsection{RQ1: Hiệu quả khi cố định kích thước bộ test}
+\label{sec:rq1}
+\rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ tính được trên một hệ thống. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
+\input{tables/table5-rq1-primary}
+Ba cách đo có kết luận rõ (Bảng~\ref{tab:rq1-primary}).
+Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống.
+Cách đo k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
+Cả hai cận trên CI, tức lợi ích lớn nhất mà dữ liệu cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
+TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
+TD~\cite{giramata2025fairness} chỉ tính được trên replace.
+Đây là hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên TD không kiểm định được qua các hệ thống.
+
+MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình là \vDMC{}, dương ở \vPosMC/\vNMC{} hệ thống.
+CI rộng vì kết quả rất khác nhau giữa các hệ thống (Bảng~\ref{tab:rq1}).
+MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{,}21).
+Nó nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác và kém hơn nhiều trên tot\_info ($-0{,}28$).
+Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB, 0{,}39 so với 0{,}18, nhưng bằng nhau trên SQLite ở mức 0{,}12.
+So với baseline yếu hơn \covline, lợi thế trung bình của MC trên 10 hệ thống mà \covline{} thay đổi (nó không đổi trên tcas) lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
+
+% 9/36 và các hệ thống: results/meta_v3/per_system_test.csv (p_holm); Holm chung cho cả 36 phép: p_holm_all.
+Kiểm định trong từng hệ thống cho thấy những khác biệt lớn này khó có thể chỉ do ngẫu nhiên khi lấy mẫu bộ test (dấu $^{\dagger}$ ở Bảng~\ref{tab:rq3-identical}). Trong 36 phép so sánh của bốn cách đo với \covbranch, 9 phép có ý nghĩa sau Holm. MC tốt hơn trên replace, grep và DuckDB, và kém hơn trên tot\_info. BCMD kém hơn trên tot\_info, print\_tokens và grep, k-MR kém hơn trên print\_tokens2, còn TSDm kém hơn trên print\_tokens; ba cách đo này không tốt hơn trên hệ thống nào. Khi hiệu chỉnh Holm chung cho cả 36 phép, cả bốn kết quả của MC vẫn có ý nghĩa. Như vậy MC có lợi thế thật trên một số hệ thống, nhưng 11 hệ thống chưa đủ để kết luận về lợi thế trung bình của nó.
+
+% Bỏ từng hệ thống: results/meta_v3/rq1_leave_one_out.csv (paper_v3.py, leave_one_out).
+Không kết luận nào ở Bảng~\ref{tab:rq1-primary} phụ thuộc vào riêng một hệ thống. Chúng tôi bỏ lần lượt từng hệ thống rồi tính lại, và nhãn của cả bốn cách đo được kiểm định đều giữ nguyên. Riêng độ lớn của lợi thế thì có phụ thuộc: $\Delta\tau$ trung bình của MC giảm từ \vDMC{} còn +0{,}01 [$-0{,}09$; +0{,}11] khi bỏ replace, và tăng lên +0{,}08 [$-0{,}04$; +0{,}19] khi bỏ tot\_info. Với TSDm, CI chứa 0 trong 4 trên 6 lần bỏ, nên xu hướng kém hơn của nó chưa chắc chắn.
+
+% So trên cùng tập hệ thống: results/meta_v3/rq1_common_systems.csv (paper_v3.py, common_systems).
+Các nhãn cũng không đổi khi các cách đo được so trên cùng các hệ thống. Trên 8 hệ thống mà cả MC, BCMD và k-MR đều xác định, $\Delta\tau$ trung bình lần lượt là +0{,}04 [$-0{,}14$; +0{,}22], $-0{,}07$ [$-0{,}18$; +0{,}03] và $-0{,}06$ [$-0{,}12$; +0{,}01]. Trên 6 hệ thống có thêm TSDm, MC còn +0{,}01 [$-0{,}24$; +0{,}26], còn BCMD, k-MR và TSDm là $-0{,}07$, $-0{,}06$ và $-0{,}08$. Cả hai tập này đều không có SQLite, DuckDB và Z3.
+
+Hầu hết kết luận vẫn giữ với các đáp án khác trong kho mã nguồn (xem phần Tính sẵn có của dữ liệu).
+BCMD và k-MR vẫn có cận trên CI dưới 0{,}10, nhiều nhất +0{,}04, và TSDm vẫn có CI dưới 0.
+% Holm với MS_min: p = 0,0097 (rq1_robustness.csv, gt=MS_mt_min) nhân 4 cách đo = 0,039.
+Riêng với MS$_{min}$, khác biệt của TSDm có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = 0{,}039$), nên nhãn của nó thành \emph{kém hơn}.
+MC vẫn chưa kết luận được với MS$_{crash}$, ở +0{,}05 [$-0{,}07$; +0{,}17].
+Tuy nhiên, với MS$_{min}$, MC giảm còn $-0{,}01$ [$-0{,}09$; +0{,}07], nên nhãn của nó thành \emph{không tốt hơn}.
+Với $k = 25$, $\Delta\tau$ trung bình của MC giảm còn $-0{,}03$ [$-0{,}18$; $+0{,}11$], vẫn chưa kết luận được.
+Các biến thể cho cùng kết luận: MC$_{branch}$ (+0{,}05), MC$_{func}$ (+0{,}01) và mc\_hit (+0{,}06 [$-0{,}05$; +0{,}17]) giống MC$_{line}$.
+Các khoảng cách khác của Cao ở Bảng~\ref{tab:rq1}, gồm SCMD, SFHD và BFHD, từ $-0{,}06$ đến $-0{,}03$.
+k-MR với $q = 1$ ($-0{,}01$ [$-0{,}05$; +0{,}03]) thực chất là độ phủ của riêng các input nguồn.
+% Meta-metric khác: code/experiments/full_v1/results/meta/rank_agreement.csv, pooled_meta_report.md (pool_meta.py; trung vị qua gói, k = 100, m = M_s).
+Thứ hạng của các cách đo phụ thuộc một phần vào việc chọn $\tau_b$ (Bảng~\ref{tab:meta-robust}).
+Xếp 17 cách đo của Bảng~\ref{tab:rq1} theo từng meta-metric khác, các meta-metric tương quan và so sánh theo cặp cho thứ hạng giống một phần đến gần trùng với thứ hạng theo $\tau_b$ (Spearman giữa hai thứ hạng 0{,}56--0{,}99).
+Các meta-metric theo quyết định và mutual information khớp kém hơn (0{,}05--0{,}59).
+Phép kiểm tra này so thứ hạng của $\tau_b$, không so $\Delta\tau$ với \covbranch.
+\input{tables/table4b-meta-robust}
+\input{tables/table4-rq1}
+
+% Kiểm tra thêm với lỗi cài sẵn (20/12: nhóm chốt 3 RQ, nên phần này nằm ở cuối RQ1; thầy yêu cầu có bảng hoặc đoạn trong Mục V).
+% Số liệu: results/meta_v3/rq1_seeded.csv, rq1_seeded_pooled.csv (seeded_fault_check.py; 7 SIR, k = 100, m = M_s).
+\textbf{Kiểm tra thêm với lỗi cài sẵn.}
+Các kết quả trên lấy mutant làm đáp án, nên chúng tôi lặp lại phép so sánh trên bảy chương trình SIR với các lỗi cài sẵn đi kèm (Bảng~\ref{tab:rq1-seeded}).
+Mỗi bộ test được chấm bằng tỷ lệ lỗi nó phát hiện, trong số 75 trên 132 lỗi mà ít nhất một cặp hợp lệ phát hiện được.
+Cũng chưa thấy cách đo nào tốt hơn \covbranch: cả bốn CI 95\% của $\Delta\tau$ đều chứa 0.
+MC có $\Delta\tau$ trung bình cao nhất, +0{,}04 [$-0{,}03$; +0{,}11], và chỉ cận trên của nó vượt 0{,}10.
+\input{tables/table-rq1-seeded}
+
+Bằng chứng này yếu, nên nó chưa đủ để xác nhận hay bác bỏ kết luận với mutant.
+Thứ nhất, chỉ 61 lỗi được một số bộ test phát hiện còn số khác bỏ sót, và 35 trong số đó thuộc tcas.
+Thứ hai, $\tau_b$ của chính \covbranch{} với lỗi cài sẵn cũng gần 0, từ $-0{,}10$ đến +0{,}07 tuỳ chương trình, nên CI hẹp ở đây không có nghĩa là các cách đo tương đương.
+Phép kiểm này cũng là hậu nghiệm (Mục~\ref{sec:threats}).
+Lỗi thật của SQLite không dùng được theo cách này: 6.000 cặp test sinh từ các MR của SQLancer chỉ phát hiện 1 trong 83 lỗi, quá ít để xếp hạng bộ test.
+
+Từ đây có hai câu hỏi.
+RQ2 hỏi giao thức đánh giá làm thay đổi các tương quan với mutation score bao nhiêu, điều có thể giải thích một phần khoảng cách với kết quả mạnh hơn nhiều của các bài gốc (Bảng~\ref{tab:criteria}).
+RQ3 hỏi lợi thế của từng cách đo có phụ thuộc vào hệ thống không, và điều gì dự báo được nó.
+

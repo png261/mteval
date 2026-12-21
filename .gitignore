@@ -37,3 +37,13 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# PDFs built locally with tectonic. Committed: the IEEE and arXiv papers and the report
+# (course notice 2.2, 2.3); the slide PDF is copied to presentations/final_report.pdf.
+paper/*/*/main.pdf
+!paper/ieee/vi/main.pdf
+!paper/ieee/en/main.pdf
+!paper/arxiv/en/main.pdf
+paper/ieee/vi/main-final.pdf
+presentations/final_report/main.pdf
+build.log

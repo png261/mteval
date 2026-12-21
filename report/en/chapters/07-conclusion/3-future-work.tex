@@ -1,0 +1,23 @@
+% Section 7.3 of chapter 7.
+\subsection{Future work}
+\label{sec:conclusion-future-work}
+
+\textbf{More systems.}
+To detect the mean advantage of MC measured here, we would need about \vNeedMC{} systems. A more useful question needs far fewer: does MC beat branch coverage by at least 0.10 on average? With the observed spread, about 28 systems are enough.
+The new systems should come from other genres, such as compilers and arithmetic libraries.
+
+A hierarchical model can then account for similar systems, which a simple mean ignores:
+\begin{equation}
+  \Delta\tau_s=\mu+a_{g(s)}+\beta x_s+u_s+e_s,
+  \label{eq:hier}
+\end{equation}
+where $\mu$ is the mean advantage, $a_{g(s)}$ is the offset of the genre of system $s$, $x_s$ is a characteristic of the system, $u_s$ is the offset of the system and $e_s$ is the sampling error.
+
+\textbf{Combined metrics.}
+MC and branch coverage look at different things, so a combination may rank test suites better than either metric alone.
+Its weights must be chosen on some systems and checked on others, otherwise the result will be too optimistic.
+
+\textbf{Real bugs.}
+A dataset of real bugs that MRs can detect would show whether the ranking found with mutants holds.
+
+Unlike this study, the decision rules should be recorded and published before data collection.

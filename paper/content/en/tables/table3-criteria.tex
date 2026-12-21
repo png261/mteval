@@ -1,0 +1,33 @@
+% Table: 5 groups / 7 measures. Sources checked for the "Conclusion of the original paper" column:
+%   Asrafi 2011: the SSIRI paper was not accessible; read Asrafi's MSc thesis (Swinburne, doi 10.25916/sut.26257475,
+%     Appendix C lists the SSIRI paper): "a certain degree of correlation"; Pearson r (line/branch) TCAS 0.68/0.56,
+%     KNAPSACK 0.93/0.92; "do not show a strong correlation for TCAS and QAP".
+%   Ba 2026: references/Ba_..._ISSTA2026.pdf, Abstract (50/64 bugs, stronger correlation with the number of bugs than line coverage, 4 times more sensitive).
+%   Cao 2013: accepted manuscript (doi 10.25916/sut.26215733), Table II(a): mean r BCMD 0.75, BFMD 0.75, BFHD 0.52.
+%   mc_hit: option metric_method=1 in Ba's artifact (code/docs/REGISTRY.md), not in the paper; the code
+%     (metrics/baselines/c_hit_diff.py) compares raw hit counts, without log2 bucketing. Ankou (Euclidean on hit-count vectors) is not the source.
+%   Fu 2024 (group 4, replacing Liu 2024): references/Fu_kMR_arXiv2024.pdf, Definitions 3-5, Formulas 3-5; conclusion: Abstract.
+%   Liu 2024 (MTcoverage): paywalled, only the abstract was read, the "geometric mean" definition is not checked (REGISTRY: UNVERIFIED), so
+%     it is not one of the seven measures; its results are reported only as one measure of the group (Table tab:rq1).
+%   Giramata 2025: arXiv 2505.07870, Abstract: +22% over random, +12% over distance-based.
+%   Feldt 2016: references/Feldt_TestSetDiameter_ICST2016.pdf, Section IV-D: Spearman 0.40--0.82 (one lower exception).
+\begin{table*}[t]
+  \centering
+  \caption{Adequacy criteria evaluated in \mteval. Bold: the primary measure of each original paper. The original conclusions were drawn on different systems and protocols, so they cannot be compared directly.}
+  \label{tab:criteria}
+  \small
+  \sbox0{\begin{tabularx}{\textwidth}{>{\raggedright}p{0.13\textwidth} >{\raggedright}p{0.14\textwidth} >{\raggedright}p{0.24\textwidth} l >{\raggedright\arraybackslash}X}
+    \toprule
+    Group & Measure & What it measures & Source & Conclusion of the original paper \\
+    \midrule
+    1. Traditional & \covline, \covbranch & $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{asrafi2011testing} & The coverage of an MR has a certain degree of correlation with fault detection, but the correlation is not strong for every program \\
+    2. Differential coverage & \textbf{MC}$_{line}$ & $\mathrm{Cov}(t_a)\,\triangle\,\mathrm{Cov}(t_b)$, union over the whole test suite & \cite{ba2026mc} & The code measured by MC overlaps the fix locations of 50/64 bugs; stronger correlation with the number of bugs than line coverage; 4 times more sensitive than line coverage \\
+                     & CMD (\textbf{BCMD}) & Per-pair difference (lines, branches), averaged & \cite{cao2013correlation} & BCMD is the best of the six distances: mean Pearson correlation of 0.75 with the fault detection rate of an MR \\
+    3. Execution frequency & \textit{mc\_hit}, FHD (variants) & Elements whose hit count differs between the two sides & \cite{ba2026mcartifact,cao2013correlation} & mc\_hit is only an option in Ba's artifact, not evaluated; FHD is one of Cao's six distances, mean correlation 0.52 (BFHD) \\
+    4. MR-aware & \textbf{k-MR} ($q=3$, branch) & Degree to which each coverage requirement (lines, branches) is satisfied by a source input associated with at least $q$ MRs, averaged over all requirements & \cite{fu2024adequacy} & Test suites with higher k-MR adequacy tend to detect faults better (seven programs, five coverage criteria) \\
+    5. Input diversity & \textbf{TD} (2 of 6 components) & Sum of text diversity metrics between the source and follow-up inputs & \cite{giramata2025fairness} & Prioritizing MRs by diversity improves the fault detection rate by 22\% over random order and 12\% over distance-based order \\
+                     & \textbf{TSDm} & Input diversity of the whole test suite & \cite{feldt2016diameter} & Spearman correlation of 0.40--0.82 with coverage; test suites selected by TSDm have higher coverage and fault detection than randomly selected ones \\
+    \bottomrule
+  \end{tabularx}}%
+  \ifdim\dimexpr\ht0+\dp0\relax>0.8\textheight\resizebox*{!}{0.8\textheight}{\usebox0}\else\usebox0\fi
+\end{table*}

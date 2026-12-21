@@ -1,0 +1,105 @@
+% Section 6.2 of chapter 6.
+\subsection{RQ1: Effectiveness of the metrics}
+\label{sec:eval-rq1}
+\label{sec:rq1}
+
+\textbf{Answer.} No. None of the five published metrics is reliably better than branch coverage.
+BCMD and k-MR are better by at most \vHiBCMD{} and \vHiKMR{}, so their confidence intervals (CIs) rule out a gain of 0.10 or more. MC is inconclusive, because it helps a lot on a few systems but not on the others.
+When we use seeded faults instead of mutants, we also find no metric that is better, but this evidence is weak.
+
+\subsubsection{Main results}
+\input{tables/table5-rq1-primary}
+
+Table~\ref{tab:rq1-primary} gives one verdict label for each metric.
+
+\textbf{BCMD} has a mean $\Delta\tau$ of \vDBCMD{} and is positive on \vPosBCMD{} of \vNBCMD{} systems.
+\textbf{k-MR} has \vDKMR{} and is positive on \vPosKMR{} of \vNKMR{}.
+The upper bounds of both CIs are below 0.10, so the label is \emph{not better}.
+
+\textbf{TSDm} is worse than branch coverage on 5/6 systems. After Holm correction it is not yet significant ($p_{\mathrm{Holm}}=\vPHTSD$), so it is also \emph{not better}.
+
+\textbf{TD} can be computed only on replace, the only system whose inputs are text that fits the two components we could reproduce. One system does not allow a test across systems.
+
+\textbf{MC} has a mean of \vDMC{} with CI [\vLoMC; \vHiMC] and is positive on \vPosMC{} of \vNMC{} systems.
+This interval contains both no gain and a gain above 0.10, so it is \emph{inconclusive}.
+
+\subsubsection{Results on each system}
+Table~\ref{tab:rq1} lists $\tau_b$ for each system and every metric, including the variants.
+
+\input{tables/table4-rq1}
+
+The mean of MC hides large differences. MC is much better than branch coverage on replace (+0.45), DuckDB and grep (both +0.21), much worse on tot\_info ($-0.28$), and close to it on the other seven systems.
+On the two DBMSs used by Ba et al., it wins on DuckDB (0.39 vs. 0.18) and ties on SQLite (both 0.12).
+Against line coverage, a weaker baseline, its mean advantage is \vDMCLine{} [\vLoMCLine; \vHiMCLine], still inconclusive.
+
+Are these differences due to chance when we sample test suites? The test within each system, with 10,000 bootstrap resamples over its 300 test suites, answers no for the large systems.
+Among 36 comparisons (four metrics, on the systems where each metric is defined), 9 remain significant after Holm correction.
+MC is better on replace, grep and DuckDB, and worse on tot\_info.
+BCMD is worse on tot\_info, print\_tokens and grep, k-MR is worse on print\_tokens2 and TSDm is worse on print\_tokens. None of these three metrics is better on any system.
+With a joint Holm correction over all 36 comparisons, four results of MC are still significant.
+So MC has a real advantage on some systems, but 11 systems are too few to conclude about its mean value.
+
+\subsubsection{Robustness}
+\textbf{Leave-one-system-out.} We remove each system in turn and repeat the analysis (Table~\ref{tab:loo}). All four verdict labels stay the same, so no label depends on a single system.
+The size of the MC advantage does change: it falls to +0.01 when replace is removed and rises to +0.08 when tot\_info is removed.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mean $\Delta\tau$ [95\% CI] against branch coverage after removing one system.}
+  \label{tab:loo}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Removed & MC & BCMD & k-MR & TSDm \\
+    \midrule
+    SQLite & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.02] & -- & -- \\
+    DuckDB & +0.03 [$-$0.11; +0.17] & $-$0.05 [$-$0.14; +0.03] & -- & -- \\
+    Z3 & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.02] & -- & -- \\
+    grep & +0.03 [$-$0.11; +0.16] & $-$0.04 [$-$0.13; +0.04] & $-$0.06 [$-$0.13; +0.02] & -- \\
+    replace & +0.01 [$-$0.09; +0.11] & $-$0.06 [$-$0.14; +0.02] & $-$0.06 [$-$0.14; +0.01] & $-$0.09 [$-$0.16; $-$0.02] \\
+    print\_tokens & +0.06 [$-$0.08; +0.20] & $-$0.04 [$-$0.12; +0.04] & $-$0.05 [$-$0.13; +0.02] & $-$0.06 [$-$0.14; +0.01] \\
+    print\_tokens2 & +0.06 [$-$0.08; +0.20] & $-$0.05 [$-$0.14; +0.04] & $-$0.04 [$-$0.08; +0.01] & $-$0.07 [$-$0.16; +0.01] \\
+    schedule & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.03] & $-$0.06 [$-$0.13; +0.02] & $-$0.07 [$-$0.16; +0.02] \\
+    schedule2 & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.02] & $-$0.07 [$-$0.13; $-$0.02] & $-$0.09 [$-$0.16; $-$0.02] \\
+    tot\_info & +0.08 [$-$0.04; +0.19] & $-$0.03 [$-$0.09; +0.03] & $-$0.06 [$-$0.13; +0.02] & $-$0.07 [$-$0.15; +0.02] \\
+    tcas & +0.05 [$-$0.09; +0.19] & $-$0.06 [$-$0.14; +0.03] & $-$0.05 [$-$0.13; +0.02] & -- \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip\footnotesize --: the metric is not defined on the system, so removing it changes nothing.
+\end{table}
+
+\textbf{Same set of systems for every metric.} The metrics are not defined on the same systems, so we repeat the comparison on the shared systems.
+On the 8 systems where MC, BCMD and k-MR are all defined, the mean values are +0.04 [$-0.14$; +0.22], $-0.07$ [$-0.18$; +0.03] and $-0.06$ [$-0.12$; +0.01].
+On the 6 systems that also include TSDm, MC falls to +0.01 [$-0.24$; +0.26]. No verdict label changes.
+
+\textbf{Other ground truths.} When crash and timeout cells are counted, MC has a mean of +0.05 [$-0.07$; +0.17] and is still inconclusive.
+With only minimal mutants, it falls to $-0.01$ [$-0.09$; +0.07], so the label becomes \emph{not better}.
+TSDm becomes significantly \emph{worse} with minimal mutants ($p_{\mathrm{Holm}}=0.039$). BCMD and k-MR keep their labels in both cases.
+
+\textbf{Smaller test suites.} With $k=25$, the mean of MC is $-0.03$ [$-0.18$; +0.11], still inconclusive.
+
+\textbf{Other meta-metrics.} We rank 17 metrics under each meta-metric that replaces $\tau_b$ (Table~\ref{tab:meta-robust}).
+The rankings agree only in part: compared with $\tau_b$, the correlation-based and pairwise meta-metrics reach Spearman correlations from 0.56 to 0.99, while the decision-based and mutual-information meta-metrics reach 0.05 to 0.59.
+
+\input{tables/table4b-meta-robust}
+
+\subsubsection{Extra check with seeded faults}
+\label{sec:eval-seeded}
+% Numbers: code/experiments/full_v1/results/meta_v3/rq1_seeded.csv, rq1_seeded_pooled.csv (seeded_fault_check.py).
+The results above use mutants as the ground truth. Seven SIR programs also come with human-seeded faults, so we repeat the comparison with them (Table~\ref{tab:rq1-seeded}).
+Each test suite is scored by the fraction of faults it detects, among the 75 of 132 faults that at least one valid pair detects.
+This check is post hoc: its rule was written on 20 December 2026, when the results were already known.
+
+\input{tables/table-rq1-seeded}
+
+Again we find no metric that is better than branch coverage: all four CIs contain 0.
+MC has the highest mean, +0.04 [$-0.03$; +0.11], and only its upper bound exceeds 0.10.
+
+This evidence is weak, so it neither confirms nor rejects the result with mutants.
+Only 61 faults are detected by some test suites and missed by others, and 35 of them belong to tcas.
+Branch coverage itself is almost uncorrelated with these faults: its $\tau_b$ lies between $-0.10$ and +0.07 depending on the program.
+So these narrow intervals do not show that the metrics are equivalent. They only show that nothing correlates much with so few faults.
+
+The real SQLite faults cannot be used this way. 6,000 pairs detect only 1 of 83 faults, which is too few to rank test suites.

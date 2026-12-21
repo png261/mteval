@@ -1,0 +1,32 @@
+% One slide.
+\begin{frame}{4.5. RQ2: Cách đánh giá làm kết quả đổi bao nhiêu}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\fF
+\textbf{Không cố định cỡ bộ test} ảnh hưởng lớn nhất.
+\begin{center}
+\begin{tikzpicture}[x=1bp,y=1bp]
+\foreach \y/\l/\v/\w/\c in {0/{Không cố định}/{0,51}/102/hustred,-24/{Đã khử cỡ}/{0,13}/26/hmuted}
+ {\node[anchor=east,font=\fB] at (0,\y) {\l}; \fill[\c] (4,\y-7) rectangle (4+\w,\y+7); \node[anchor=west,font=\fH] at (6+\w,\y) {\v};}
+\end{tikzpicture}\\
+{\fN\color{hmuted}$\tau_b$ của độ phủ nhánh với MS, trung bình 11 hệ thống}
+\end{center}
+\begin{itemize}
+  \item Riêng số cặp trong bộ test đã đạt $\tau_b=0{,}67$, dù không nhìn gì tới nội dung test.
+  \item Mức giảm của độ phủ nhánh là 0,38, CI [0,32; 0,44], thấy ở cả 11 hệ thống.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}\fF
+\textbf{Các lựa chọn khác}
+\begin{itemize}
+  \item Gộp các MR: MC \vPoolMC, BCMD \vPoolBCMD, TSDm \vPoolTSD; chỉ CI của BCMD không chứa 0
+  \item Tỷ lệ MR ngẫu nhiên: MC \vAllocMC{} [\vAllocMClo; \vAllocMChi], BCMD \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi]
+  \item Số MR trong bộ test: gần như không đổi
+  \item $k$ từ 25 lên 100: đáng kể với k-MR (\vSizeKMR) và độ phủ dòng (\vSizeCli)
+\end{itemize}
+\medskip
+Hình theo số MR ở phần dự phòng.
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Trả lời RQ2:} không cố định cỡ bộ test làm tương quan cao lên gần bốn lần, nên kết quả kiểu đó không nói lên chất lượng cách đo.}
+\end{frame}

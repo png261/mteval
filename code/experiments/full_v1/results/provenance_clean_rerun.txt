@@ -1,0 +1,8 @@
+commit: d3ff6a979478ff843cdefff31ef8075e30b1d3fc
+repository: https://github.com/mteval-bench/mteval
+dirty files: none
+data: Zenodo 10.5281/zenodo.24424157, MD5 of all 11 packages checked
+python: Python 3.13.9
+host: <host>  cpus: 1
+compared with: the committed files in results/ as they were before the Z3 ground-truth fix of 2026-12-20
+result: tau_all.csv 90,720 tau_b values matched, largest difference 0.0005, 68 values differ by more than 1e-6; not covered: results_combo/

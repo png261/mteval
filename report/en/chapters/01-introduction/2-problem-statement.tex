@@ -1,0 +1,25 @@
+% Section 1.2 of chapter 1.
+\subsection{Problem statement}
+\label{sec:intro-problem-statement}
+
+Each metric is evaluated in its own paper, on its own systems, with its own MRs, its own idea of what counts as a detected fault, and its own protocol.
+The gap behind this is that MT has no shared benchmark and evaluation framework for adequacy criteria.
+This has three consequences.
+
+\begin{enumerate}
+  \item \textbf{Results cannot be compared.} A correlation of 0.6 in one paper and 0.3 in another may come from different systems or different test suites, not from a better metric.
+  Studies that compare several metrics~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs, not test suites.
+  \item \textbf{Test suite size is often not controlled.} A larger test suite covers more code and detects more faults. So a metric that only grows with the number of tests also looks good, even though it says nothing about quality~\cite{inozemtseva2014coverage}.
+  \item \textbf{The comparison cannot be made from existing data.} It needs, for each test pair, the inputs together with their MRs, the coverage of each side separately, and a record of the mutants that the pair detects. No public artifact contains all three (Section~\ref{sec:related-benchmarks-testing-adequacy}).
+\end{enumerate}
+
+Metamorphic Coverage (MC), the metric of the paper assigned to our group, shows why this matters.
+Ba et al. evaluated it on large industrial systems and compared it with line coverage and mutation score~\cite{ba2026mc}.
+They give the full mutation score only for SQLite and DuckDB, compare sensitivity only against branch coverage, and do not publish per-pair data.
+MC is now used to evaluate new testing methods~\cite{mang2026argus}, although no one has re-evaluated it independently.
+
+\textbf{The problem.} Given an MT test suite for a program, which published metric best predicts its fault detection ability when the system, the ground truth and the test suite size are the same for every metric, and does any of these metrics beat plain branch coverage?
+
+Table~\ref{tab:related} compares this study with earlier work.
+
+\input{tables/table1-related}

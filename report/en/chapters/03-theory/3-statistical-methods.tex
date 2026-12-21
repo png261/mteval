@@ -1,0 +1,74 @@
+% Section 3.3 of chapter 3.
+% Owner: Nguyễn Đình Quang Anh (TV2). Methods as implemented in code/experiments/analyze_tv2_rq1_rq2.py, analyze_tv2_rq3_mh.py and
+% analyze_tv2_followup.py (statsmodels / scipy); the same tools are used by the main analysis in code/experiments/full_v1/.
+\subsection{Statistical Methods}
+\label{sec:theory-statistical-methods}
+\owner{Nguyễn Đình Quang Anh (TV2)}
+
+\subsubsection{Rank Correlation}
+A metric is useful for test suites of a fixed size $k$ if the suites to which it gives higher scores also detect more bugs.
+For $n$ test suites with metric values $x_i$ and mutation scores $y_i$, the Kendall rank correlation counts the number of concordant pairs $n_c$ (both values ordered in the same direction) and discordant pairs $n_d$.
+Because many test suites have the same mutation score, we use the form corrected for ties
+\begin{equation}
+  \tau_b=\frac{n_c-n_d}{\sqrt{(n_0-n_x)(n_0-n_y)}},\qquad n_0=\tfrac12 n(n-1),
+  \label{eq:taub}
+\end{equation}
+where $n_x$ and $n_y$ count the tied pairs in $x$ and in $y$.
+$\tau_b=1$ means the metric orders the test suites exactly like the mutation score, and $\tau_b=0$ means there is no relation.
+When the metric is constant over the test suites (for example \covline{} on tcas, where almost every pair covers the same lines), $\tau_b$ is undefined; the cross-check analysis then sets it to 0 and reports the case.
+
+The question of the study is not whether a metric correlates with the mutation score, but whether it does so \emph{better than traditional coverage}.
+So, for each system and each configuration, we compute the paired difference
+\begin{equation}
+  \Delta\tau=\tau_b(\text{measure},\mathrm{MS})-\tau_b(\text{baseline},\mathrm{MS})
+  \label{eq:dtau}
+\end{equation}
+on the same test suites.
+The baseline is \covbranch{} in the main analysis and \covline{} in the cross-check analysis.
+The uncertainty of $\Delta\tau$ within one system is estimated with a paired percentile bootstrap: the test suites are resampled with replacement (\tvBoot{} times in the cross-check, 10,000 times in the within-system tests of the main analysis), both correlations are recomputed on the same resample, and the 2.5\% and 97.5\% percentiles of $\Delta\tau$ give the 95\% confidence interval (CI).
+Resampling the same test suites for both metrics preserves the correlation between them, so the CI of the difference is much narrower than the two separate CIs suggest.
+
+\subsubsection{Hypothesis Testing and Pooling}
+\paragraph{Pooling across systems}
+A result on one system says very little about another system, so the conclusions rely on the spread between systems.
+The main analysis takes the unweighted mean of $\Delta\tau_s$ over $K$ systems, with a CI and a p-value from the $t$ distribution with $K-1$ degrees of freedom.
+
+The cross-check analysis uses a second method. There, the per-system estimates $\Delta\tau_s$ with variance $v_s$ are pooled with a random-effects model: $\Delta\tau_s=\mu+u_s+e_s$, where $u_s\sim N(0,\tau^2)$ is the true difference between systems and $e_s\sim N(0,v_s)$ is the sampling error.
+The between-system variance $\tau^2$ is estimated with DerSimonian and Laird~\cite{dersimonian1986meta}, and $\mu$ is the weighted mean with weights $1/(v_s+\hat\tau^2)$.
+The proportion of the total variation caused by real differences between systems is
+\begin{equation}
+  I^2=\max\!\left(0,\frac{Q-(K-1)}{Q}\right),
+  \label{eq:i2}
+\end{equation}
+where $Q$ is the Cochran heterogeneity statistic and $K$ is the number of systems; an $I^2$ above 75\% is usually read as large heterogeneity.
+With only $K=11$ systems, the CI from the DerSimonian--Laird normal approximation is too narrow, so the CI and the test use the Hartung--Knapp--Sidik--Jonkman correction~\cite{inthout2014hksj}: a weighted residual variance and a $t$ distribution with $K-1$ degrees of freedom.
+The computation uses \texttt{statsmodels} (\texttt{combine\_effects}).
+
+\paragraph{Multiple comparisons}
+The main analysis tests four metrics and the cross-check seventeen metrics in each configuration, so some comparisons will be ``significant'' by chance.
+The Holm procedure~\cite{holm1979simple} sorts $m$ p-values $p_{(1)}\le\dots\le p_{(m)}$ and rejects $H_{(j)}$ as long as $p_{(j)}\le\alpha/(m-j+1)$; it controls the family-wise error rate without the independence assumption that other procedures need.
+The RQ1 rule of the study counts a metric as better than \covbranch{} only if its $\Delta\tau$ is significant after Holm.
+The cross-check analysis (Section~\ref{sec:eval-cross-check}) uses its own rule against \covline: better if the CI of the pooled $\Delta\tau$ lies above $+0.05$ and the Holm-adjusted p-value is below $0.05$, equivalent if the CI lies within $[-0.05;+0.05]$, and inconclusive in the remaining cases.
+
+\paragraph{Power}
+A non-significant result is informative only if the test is able to detect a meaningful effect.
+For the Hartung--Knapp $t$ test with standard error $\mathit{SE}$ and $K-1$ degrees of freedom, the power at a true effect $\delta$ follows from the noncentral $t$ distribution with noncentrality parameter $\delta/\mathit{SE}$.
+The minimum detectable effect (MDE) is the value of $\delta$ that gives 80\% power; we report it at $\alpha=0.05$ and at the first Holm step, $\alpha=0.05/17$.
+
+\paragraph{Mechanism test: Mantel--Haenszel odds ratio}
+Differential metrics assume that a pair kills a mutant more often when the mutant lies in code that only one side of the pair runs through (the \emph{differential region}) than in code that both sides run through (the \emph{shared region}).
+For each mutant and each MR, the pairs form a $2\times2$ table (region $\times$ killed or not).
+The Mantel--Haenszel estimator~\cite{mantel1959statistical} pools these tables into one odds ratio,
+\begin{equation}
+  \mathrm{OR}_{\mathrm{MH}}=\frac{\sum_t a_t d_t/n_t}{\sum_t b_t c_t/n_t},
+  \label{eq:mh}
+\end{equation}
+where $a_t, b_t$ are the numbers of killed / not killed pairs in the differential region of stratum $t$, $c_t, d_t$ are the same in the shared region and $n_t$ is the size of the stratum.
+Because each mutant is compared only with itself, the estimate is not confounded by how hard a mutant is to kill.
+The pairs of the same mutant are not independent, so the CI is obtained by resampling the mutants (cluster bootstrap); the per-system $\log\mathrm{OR}$ values are then pooled with random effects as above.
+The hypothesis ``the differential region kills more'' is rejected when the CI of the pooled OR contains 1.
+
+\paragraph{Explaining differences between systems}
+To check whether a system feature $z_s$ explains the spread of $\Delta\tau_s$, a random-effects meta-regression $\Delta\tau_s=\beta_0+\beta_1 z_s+u_s+e_s$ is fitted by weighted least squares with weights $1/(v_s+\hat\tau^2_{\mathrm{res}})$, with the residual $\tau^2$ estimated by the method of moments and a Knapp--Hartung $t$ test with $K-2$ degrees of freedom.
+Only one feature is tested at a time, because eleven systems are not enough to test more, and the p-values are adjusted with Holm.
+A feature whose $\beta_1$ CI contains 0 is reported as ``not explained by this variable'', a weaker conclusion than ``no effect''.

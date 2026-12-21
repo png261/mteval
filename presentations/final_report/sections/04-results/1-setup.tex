@@ -1,0 +1,28 @@
+% One slide.
+\begin{frame}{4.1. Thiết lập thực nghiệm}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Cấu hình}
+\begin{itemize}
+  \item 11 hệ thống, $k=100$, đủ các MR trong mỗi bộ test
+  \item 37.800 bộ test chính và 35.100 bộ test theo tổ hợp MR
+  \item Đáp án: MS không tính crash và timeout
+  \item Quy tắc kết luận chính chốt ngày 18/12/2026
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Tái lập}
+\begin{itemize}
+  \item Seed cố định 42, 1337, 2026
+  \item Lần chạy đã công bố: 17,3 giờ CPU, khoảng 5,8 giờ trên 16 nhân
+  \item Bảng chính sinh bằng script từ tệp kết quả
+  \item Docker cố định phiên bản thư viện
+\end{itemize}
+\end{column}
+\end{columns}
+\bigskip
+\textbf{Điểm yếu nhóm nêu rõ:} quy tắc được chốt sau khi đã thấy kết quả sơ bộ, không phải đăng ký trước. Để giảm thiên lệch, cách đo lấy theo bài gốc, mốc so sánh chọn loại mạnh hơn, và báo cáo cả các biến thể.
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} ai cũng có thể tải dữ liệu và chạy lại với cùng seed.}
+\end{frame}

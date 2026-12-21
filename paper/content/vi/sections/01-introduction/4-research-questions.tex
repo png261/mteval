@@ -1,0 +1,14 @@
+% 01-introduction / 4-research-questions
+% 18/12: RQ viết lại để mỗi câu hỏi có câu trả lời dứt khoát. Bằng chứng: RQ1 Mục V-A (Bảng tab:rq1-primary), RQ2 Mục V-B, RQ3 Mục V-C (Bảng tab:rq3-identical).
+Trên benchmark này, chúng tôi trả lời ba câu hỏi nghiên cứu, mỗi câu ứng với một hạn chế ở trên.
+\begin{itemize}
+  \item \RQ{1} (Hiệu quả): Khi kích thước bộ test được cố định, năm cách đo độ đủ đã công bố có xếp hạng bộ test theo mutation score tốt hơn độ phủ nhánh không, và tốt hơn nhiều nhất bao nhiêu?
+  \item \RQ{2} (Giao thức đánh giá): Các lựa chọn khi đánh giá, như gộp các tổ hợp MR, tỷ lệ MR ngẫu nhiên hay không cố định kích thước bộ test, làm thay đổi hiệu quả đo được của một tiêu chí đến mức nào?
+  \item \RQ{3} (Hữu ích ở đâu, khám phá): Lợi thế của từng cách đo có phụ thuộc vào hệ thống không, và một đặc điểm đo được mà không cần mutant, tỷ lệ cặp có hai bên chạy giống hệt nhau, có dự báo được nó không?
+\end{itemize}
+Mục~\ref{sec:metrics} nêu quy tắc kết luận cho từng câu hỏi. Kết quả chính như sau.
+\begin{itemize}
+  \item \textit{RQ1.} Không. Không cách đo nào trong năm cách đo tốt hơn độ phủ nhánh một cách đáng tin. Khoảng cách Manhattan theo độ phủ nhánh (BCMD) và cách đo gắn với MR k-MR hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, Test Set Diameter (TSDm) có xu hướng kém hơn, còn MC chưa kết luận được: mức lợi trung bình là \vDMC{}, nhưng chưa loại được mức lợi tới \vHiMC{}. Với lỗi cài sẵn của bảy chương trình SIR làm đáp án, cũng chưa thấy cách đo nào tốt hơn, nhưng bằng chứng còn yếu vì có ít lỗi.
+  \item \textit{RQ2.} Tuỳ lựa chọn. Không cố định kích thước có ảnh hưởng lớn nhất: tương quan của độ phủ nhánh tăng từ 0{,}13 lên 0{,}51. Gộp các tổ hợp MR làm $\tau_b$ trung bình của MC và BCMD tăng \vPoolMC{} và \vPoolBCMD{}, còn của TSDm giảm 0{,}13; chỉ CI 95\% của BCMD không chứa 0. Tỷ lệ MR ngẫu nhiên làm $\tau_b$ của BCMD tăng \vAllocBCMD{}, còn của MC chỉ tăng \vAllocMC{}.
+  \item \textit{RQ3.} Chỉ với MC: nó giúp ích ở ba hệ thống và kém hơn ở một. BCMD không giúp ích ở hệ thống nào và kém hơn ở ba. Chưa thấy bằng chứng là tỷ lệ cặp giống hệt dự báo được lợi thế của cách đo nào trong bốn cách đo được kiểm tra.
+\end{itemize}

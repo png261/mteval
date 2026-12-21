@@ -1,0 +1,28 @@
+% One slide. Priority of the course notice for 01KH. Formula: report, Section 5.5; p-value: mteval.meta_metrics.paired_delta_tau.
+\begin{frame}{3.6. Rà soát độ phân giải của bootstrap và Holm}
+\fF
+Lấy mẫu lại $B$ lần thì giá trị $p$ nhỏ nhất có thể là $2/(B+1)$. Holm nhân giá trị nhỏ nhất với số phép kiểm $m$. Muốn đạt mức 0,05 phải có
+$\frac{2m}{B+1}<0{,}05$.
+
+\medskip
+\centering
+\begin{tabular}{@{}lrrrl@{}}
+\hline
+\textbf{Phân tích} & \textbf{$m$} & \textbf{$B$} & \textbf{$p$ nhỏ nhất sau Holm} & \textbf{Đạt được 0,05?} \\
+\hline
+Bản cũ, ít phép kiểm nhất & 46 & 1.000 & 0,092 & không \\
+Bản cũ, nhiều phép kiểm nhất & 122 & 1.000 & 0,244 & không \\
+Bản hiện tại, trong một hệ thống & 4 & 10.000 & 0,0008 & có \\
+Bản hiện tại, gộp cả 36 phép kiểm & 36 & 10.000 & 0,0072 & có \\
+\hline
+\end{tabular}
+
+\medskip\raggedright
+\begin{itemize}
+  \item Bản cũ không có kết quả nào có ý nghĩa, vì thiết kế đó không thể cho ra kết quả khác.
+  \item Tính lại: \textbf{9/36} phép so sánh có ý nghĩa, gồm cả bốn kết quả của MC.
+  \item Kiểm định giữa các hệ thống dùng phân phối $t$ nên không bị giới hạn này. Điểm yếu ở đó là chỉ có 11 hệ thống.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} trước khi đọc ``không có ý nghĩa'', phải kiểm xem phép kiểm có thể cho ra ``có ý nghĩa'' không.}
+\end{frame}

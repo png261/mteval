@@ -1,0 +1,40 @@
+% 05-evaluation / 2-rq2-composition — RQ2. Viết lại 19/12: mọi yếu tố đo bằng mức thay đổi của tau_b, trung bình qua hệ thống + CI t (cùng suy luận RQ1).
+% Số liệu: tables/table-rq2-factors.tex, v3-numbers.tex (\vPool*, \vAlloc*, \vNmr*, \vSize*) do code/experiments/full_v1/paper_v3.py sinh (results/meta_v3/rq2_factors.csv).
+%   Nguồn: gộp tổ hợp = results_combo/meta/pooling_m1.csv (pooling_m1.py: gộp và tách trên cùng tập bộ test, 20/12); phân bổ MR = tv2_v5/results/meta.csv
+%   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
+\subsection{RQ2: Giao thức đánh giá}
+\label{sec:rq2}
+\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: tương quan của \covbranch{} là 0{,}51, nhưng chỉ 0{,}13 khi đã loại kích thước, và mức giảm này có trên cả 11 hệ thống. Gộp các tổ hợp MR làm $\tau_b$ trung bình của MC (\vPoolMC), BCMD (\vPoolBCMD) và TSDm (\vPoolTSD) thay đổi vượt ngưỡng, và chỉ CI của BCMD không chứa 0. Tỷ lệ MR ngẫu nhiên làm $\tau_b$ của BCMD tăng \vAllocBCMD{}, cũng vượt ngưỡng, còn của MC chỉ tăng \vAllocMC{}. Số MR thay đổi $\tau_b$ ít, $k$ cũng vậy, trừ k-MR và độ phủ dòng.}
+\input{tables/table-rq2-factors}
+
+\textit{Không cố định kích thước.}
+% size CI: code/experiments/full_v1/size_ci.py -> results/meta_v3/size_ci.csv (C_branch 0.505 -> 0.126, change 0.379 [0.317; 0.441], 11/11)
+Không cố định kích thước có ảnh hưởng lớn nhất.
+Khi gộp các bộ test của ba kích thước (Mục~\ref{sec:sampling}), riêng kích thước đã cho $\tau_b = 0{,}67$ với MS.
+Sau khi kiểm soát kích thước bằng partial Kendall, $\tau_b$ của \covbranch{} giảm từ 0{,}51 xuống 0{,}13, và của \covline{} từ 0{,}43 xuống 0{,}11.
+Mức thay đổi 0{,}38 này, với CI $t$ 95\% [+0{,}32; +0{,}44], vượt xa 0{,}1.
+Bảng~\ref{tab:rq2-factors} cho các lựa chọn còn lại dưới dạng mức thay đổi $\tau_b$ trên từng hệ thống.
+
+\textit{Gộp các tổ hợp MR.}
+Gộp làm $\tau_b$ của MC tăng trung bình \vPoolMC{} và của BCMD tăng \vPoolBCMD.
+Chúng tôi lấy các bộ test trong một MR ($m = 1$) và tính $\tau_b$ trên tất cả chúng, thay vì trong từng MR.
+Hai cách tính dùng cùng một tập bộ test, gồm 150 bộ cho mỗi MR, nên chênh lệch chỉ do cách gộp.
+Khi đó $\tau_b$ gộp một phần đo khác biệt giữa các MR, một trường hợp của nghịch lý Simpson.
+Độ phủ nhánh chỉ tăng \vPoolCbr.
+CI của BCMD là [\vPoolBCMDlo; \vPoolBCMDhi], không chứa 0. Các CI khác chứa 0 vì mức thay đổi rất khác nhau giữa các hệ thống; với MC, nó trải từ $-0{,}46$ (schedule) đến +0{,}60 (grep).
+Trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}30 khi gộp so với 0{,}13 khi tách.
+Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}), nhưng chúng tôi chưa kiểm chứng trên dữ liệu của họ.
+
+\textit{Tỷ lệ MR ngẫu nhiên.}
+Tỷ lệ MR ngẫu nhiên làm $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi], dưới ngưỡng 0{,}1.
+Phân tích phụ này, với cài đặt riêng, lấy bộ test $k = 100$ từ tất cả MR, với tỷ lệ MR rút từ phân phối Dirichlet$(1,\ldots,1)$ hoặc lấy cặp đều.
+Với Dirichlet, MC tăng ở \vAllocMCpos/\vAllocMCn{} hệ thống, và BCMD tăng \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi], vượt ngưỡng.
+Độ phủ dòng gần như không đổi (\vAllocCli).
+Vì vậy, khi tỷ lệ MR thay đổi, BCMD có thể trông tốt hơn so với độ phủ dòng, dù điều này chưa được kiểm định trực tiếp. Với MC, CI chứa 0 nên chưa kết luận được.
+
+\textit{Số MR và kích thước $k$.}
+Cả hai đều thay đổi $\tau_b$ ít.
+Trong từng tổ hợp MR, chuyển từ $m = 1$ lên $m = M_s$ thay đổi $\tau_b$ trung bình của từng cách đo ở Bảng~\ref{tab:rq2-factors} không quá 0{,}02 (Hình~\ref{fig:rq2}).
+Tăng $k$ từ 25 lên 100 thay đổi ít, trừ k-MR ($-0{,}09$ [$-0{,}21$; $+0{,}03$]) và độ phủ dòng, vốn bão hoà (\vSizeCli).
+Vì vậy, lợi thế so với độ phủ dòng phụ thuộc vào $k$.
+\input{figures/fig3-rq2-trend}

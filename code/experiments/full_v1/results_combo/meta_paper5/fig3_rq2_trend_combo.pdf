@@ -1,0 +1,15 @@
+                  sqlite            duckdb       replace                     totinfo      tcas
+
+            0.4
+
+Kendall τb  0.2
+
+            0.0
+
+            −0.2
+
+                  123456 123456 1                2           31              2        31  2     3
+
+                          Random    cov_branch   SCMD (2)    BFHD (3)           TSDm (5)
+                          cov_line  MC_line (2)  mc_hit (3)  MTcoverage (4)
+

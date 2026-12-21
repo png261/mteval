@@ -1,0 +1,25 @@
+% One slide.
+\begin{frame}{3.3. Khung đánh giá}
+\fF
+\begin{enumerate}
+  \item \textbf{Lấy bộ test cùng cỡ:} mỗi bộ đúng $k=100$ cặp, chia đều cho các MR; 300 bộ mỗi hệ thống.
+  \item \textbf{Chấm:} mỗi bộ test có một điểm của cách đo và một MS.
+  \item \textbf{Đo tương quan hạng:} Kendall $\tau_b$ giữa hai cột điểm. $\tau_b=1$ là xếp hạng giống hệt, $0$ là không liên quan.
+  \item \textbf{So với mốc:} $\Delta\tau=\tau_b(\text{cách đo})-\tau_b(\text{độ phủ nhánh})$ trên từng hệ thống.
+  \item \textbf{Kết luận trên 11 hệ thống:} trung bình $\Delta\tau$, khoảng tin cậy (CI) 95\%, chỉnh Holm vì kiểm nhiều cách đo cùng lúc.
+\end{enumerate}
+\medskip
+\centering
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Nhãn RQ1} & \textbf{Điều kiện} \\
+\hline
+tốt hơn / kém hơn & có ý nghĩa sau Holm \\
+tương đương & cả CI nằm trong $\pm0{,}05$ \\
+không tốt hơn & cận trên CI dưới 0,10 \\
+chưa kết luận được & các trường hợp còn lại \\
+\hline
+\end{tabular}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} đơn vị phân tích là hệ thống, nên chạy thêm bộ test không làm kết luận chắc hơn, chỉ thêm hệ thống mới làm được.}
+\end{frame}

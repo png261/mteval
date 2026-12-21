@@ -1,0 +1,35 @@
+Provenance of results/ (TV2 analysis, Table V, Table VIII, OR Mantel-Haenszel of the paper)
+
+Runs: 08-09/12/2026 on branch anhndq262437m of github.com/png261/mteval-course (Python 3.12.13, 12 CPUs). results/pip_freeze.txt is the environment of the tcas re-run below (15/12).
+The git state of the working tree was not recorded at run time. Evidence that the committed code gives the same numbers:
+  15/12/2026: python experiments/run_tv2_meta_eval.py --subjects tcas (committed run_tv2_meta_eval.py, unchanged since commit 1914fbb)
+  reproduced all 704 meta.csv rows and all 140,800 per-suite scores of tcas exactly (max abs difference 0.0).
+  python experiments/tv2_v5/check_tables.py recomputes every pooled number from the per-system CSV files (all checks pass).
+
+Update 20/12/2026: the ground truth of Z3 no longer counts kills on SAE pairs, as the paper states. All Z3 rows and every pooled table were
+recomputed with the same seeds. The 88 rows of the single-MR scenario M1:sae were dropped, because SAE pairs alone have no ground truth left.
+Control: the same procedure with the old ground truth gives the committed tables exactly, except RQ2_regression (optimizer noise, p-values
+differ by up to 0.06) and FU_moderators (the new run takes the program size from Table II of the paper).
+
+Parameters: {"k": [25, 100], "seeds": [0, 1], "suites": 200, "max_combos": 6, "gt": "strict-reached", "subjects": ["tcas", "totinfo", "replace", "schedule", "schedule2", "print_tokens", "print_tokens2", "sqlite", "duckdb", "grep", "z3"], "out": "experiments/outputs/tv2_eval_v5", "metrics": null}
+
+Data packages (Zenodo 10.5281/zenodo.24424157, v1.0); MANIFEST.sha256 md5 and catalog archive md5:
+  tcas           manifest 8d79ab3b0074ad3bea512e525a638694  archive ffc8ec699c4b2d7501faaf983df42241  ground-truth mutants 80  valid pairs 4082
+  totinfo        manifest 05871b2582c704e951efd08411df2951  archive 58d3348e5501e936f7eb34e9eb459564  ground-truth mutants 212  valid pairs 1459
+  replace        manifest bdb32579802804cf6701a625160b8509  archive a902c3ed51afd9f71227e3b64dd2f5f8  ground-truth mutants 292  valid pairs 2997
+  schedule       manifest b21f122188205c30b343df0d8ac1bb75  archive 0c48004ee33e6b4ab308176b20b66971  ground-truth mutants 83  valid pairs 5551
+  schedule2      manifest 1f239dc2a90f49d355c5c0ec7ae84990  archive 337737d49094d234786b2237e348462d  ground-truth mutants 124  valid pairs 5936
+  print_tokens   manifest 42fbfcf906ed3e35f1a2c170536d3ae0  archive e893788a81f2f85bc401af6d446c2611  ground-truth mutants 149  valid pairs 6384
+  print_tokens2  manifest 9da2a57885860d8dd6628f6cfb66c695  archive 413060584b1433d375ddd9bb42163049  ground-truth mutants 151  valid pairs 6067
+  sqlite         manifest 449a31c23c3fd6c821e416d74694ee97  archive f3cf7317c465cc5f6986eb0f35bd70b0  ground-truth mutants 6112  valid pairs 6000
+  duckdb         manifest 7634b767457098b6dc0e823cb1b79963  archive c21a34e136829bd69d7672dbd08fe158  ground-truth mutants 4053  valid pairs 5990
+  grep           manifest 78c8cf3aa8dabbf0c28e9b0e270dcd9a  archive cc2ef52f9298a7174369ad2858dac6b2  ground-truth mutants 1586  valid pairs 3000
+  z3             manifest a6a79fbb80b6c1b1acede9116d855b31  archive 535a116ff5afd8010fe06d2e66d6e620  ground-truth mutants 1306  valid pairs 2138
+
+Steps (from code/; the first writes experiments/outputs/, which is git-ignored, and is copied here):
+  run_tv2_meta_eval.py (+ --metrics C_line patch, merge_tv2_runs.py) -> meta.csv, suites.csv.gz, run_info.json
+  analyze_tv2_meta_eval.py, summarize_tv2_eval.py -> tables/A_*, B_*, RQ1_tau, RQ2_factors, RQ3_*, W2_*, summary.txt
+  analyze_tv2_rq1_rq2.py --boot 1000 -> tables/RQ1_delta_*, RQ2_regression*, RQ1_RQ2_summary.txt
+  analyze_tv2_rq3_mh.py --boot 300 -> tables/RQ3_mh_*
+  analyze_tv2_followup.py --boot 1000 -> tables/FU_* (power, Table IV vs V, moderators)
+suites.csv.gz (19 MB, per-suite scores) is not committed; it is regenerated deterministically by run_tv2_meta_eval.py (fixed seeds).

@@ -1,0 +1,70 @@
+% Fig. fig1-overview: overview + construction pipeline.
+% Content: the 6 dataset construction steps (MR -> test pairs -> per-side coverage -> mutants -> kill matrix -> audit/packaging),
+%   with output files mr_spec.json, pairs.json, elements.npz, mutants_all.json, kill matrix, MANIFEST.sha256,
+%   followed by the evaluation framework (7 measures x meta-metrics -> result tables and figures).
+% Drawn with TikZ inline (17/12/2026: moved from fig1-overview-src.tex + PDF so that it builds with the paper; fontawesome5 icons).
+\begin{figure}[t]
+  \centering
+  {%
+\definecolor{bF}{HTML}{DAE8FC}\definecolor{bD}{HTML}{6C8EBF}
+\definecolor{gF}{HTML}{D5E8D4}\definecolor{gD}{HTML}{82B366}
+\definecolor{yF}{HTML}{FFF2CC}\definecolor{yD}{HTML}{D6B656}
+\definecolor{rF}{HTML}{F8CECC}\definecolor{rD}{HTML}{B85450}
+\definecolor{oF}{HTML}{FFE6CC}\definecolor{oD}{HTML}{D79B00}
+\definecolor{pF}{HTML}{E1D5E7}\definecolor{pD}{HTML}{9673A6}
+\tikzset{
+  base/.style={rounded corners=2pt, align=center, inner sep=1.8pt, font=\scriptsize, line width=0.5pt},
+  proc/.style={base, draw=bD, fill=bF, minimum height=6mm},
+  grn/.style={base, draw=gD, fill=gF, minimum height=9mm},
+  dec/.style={diamond, aspect=2.2, draw=yD, fill=yF, align=center, font=\scriptsize,
+              inner sep=0.3pt, line width=0.5pt},
+  bad/.style={base, draw=rD, fill=rF, minimum height=6mm},
+  skip/.style={base, draw=black!40, fill=black!5, minimum height=6mm},
+  note/.style={base, draw=oD, fill=oF, align=left, font=\tiny},
+  fin/.style={base, draw=pD, fill=pF, minimum height=8mm},
+  start/.style={base, draw=bD, fill=bF, rounded corners=3mm, minimum height=6mm, inner xsep=3mm},
+  arr/.style={-{Stealth[length=1.6mm]}, draw=bD!70!black, line width=0.5pt},
+  yl/.style={font=\tiny, text=black!70, inner sep=1pt},
+  grp/.style={draw=black!45, dashed, rounded corners=3pt, inner sep=2mm},
+  glab/.style={font=\tiny\bfseries, text=bD!60!black, anchor=north west, inner sep=1.5pt}
+}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1mm, y=1mm]
+\tikzset{s/.style={text width=17.5mm, minimum height=8.5mm}}
+% row 1
+\node[start, text width=17mm, inner xsep=1mm, minimum height=8.5mm] (st) at (0,0) {\faServer\ C/C++ system with MRs};
+\node[dec, aspect=1.6] (d0) at (22,0) {Size?};
+\node[grn, text width=22mm, minimum height=5mm] (g1) at (45.5,5) {SIR, grep};
+\node[grn, text width=22mm, minimum height=5mm] (g2) at (45.5,-5) {SQLite, DuckDB, Z3};
+\node[grn, s] (s12) at (74,0) {\faRetweet\ 1--2. MRs,\\test pairs};
+\draw[arr] (st) -- (d0);
+\draw[arr] (d0.north) |- node[yl, above, pos=0.75] {small, medium} (g1.west);
+\draw[arr] (d0.south) |- node[yl, below, pos=0.75] {large} (g2.west);
+\coordinate (mx) at ($(g1.east |- s12.west)!0.5!(s12.west)$);
+\draw[draw=bD!70!black, line width=0.5pt] (g1.east) -| (mx);
+\draw[draw=bD!70!black, line width=0.5pt] (g2.east) -| (mx);
+\draw[arr] (mx) -- (s12.west);
+% row 2 (right to left)
+\node[dec, aspect=1.6] (d1) at (74,-17) {Valid?};
+\node[proc, s] (s3) at (44,-17) {\faCode\ 3. Per-side\\coverage};
+\node[proc, s] (s4) at (22,-17) {\faBug\ 4. Mutant\\generation};
+\node[proc, s] (s5) at (0,-17) {\faTh\ 5. Kill\\matrix};
+\draw[arr] (s12) -- (d1);
+\draw[arr] (d1) -- node[yl, above] {yes} (s3);
+\draw[arr] (s3) -- (s4); \draw[arr] (s4) -- (s5);
+\node[bad, text width=12mm] (rj) at (74,-31) {\faTimesCircle\ Discard pair};
+\draw[arr] (d1.south) -- node[yl, right] {no} (rj.north);
+% row 3
+\node[proc, s] (s6) at (0,-31) {\faCheckCircle\ 6. Validation,\\packaging};
+\draw[arr] (s5) -- (s6);
+\node[fin, text width=29mm, minimum height=8.5mm] (fn) at (35,-31) {\faCogs\ \textbf{Evaluation framework}\\(Section~\ref{sec:framework})};
+\draw[arr] (s6) -- node[yl, above] {11 packages} (fn);
+% color legend
+\node[grn, minimum width=3mm, minimum height=2mm, inner sep=0pt] (k1) at (-8,-40) {};
+\node[font=\tiny, anchor=west, inner sep=0pt] (k1t) at ([xshift=1mm]k1.east) {system-specific};
+\node[proc, minimum width=3mm, minimum height=2mm, inner sep=0pt, anchor=west] (k2) at ([xshift=4mm]k1t.east) {};
+\node[font=\tiny, anchor=west, inner sep=0pt] at ([xshift=1mm]k2.east) {shared tooling, pinned \faDocker\ Docker};
+\end{tikzpicture}}}
+  \caption{Construction pipeline of each \mteval{} data package (Steps 1--6) and the evaluation framework.}
+  \label{fig:overview}
+\end{figure}

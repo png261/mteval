@@ -1,0 +1,33 @@
+% One slide.
+\begin{frame}{3.2. Hệ thống được kiểm thử}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\centering\fB
+\begin{tabular}{@{}llrrrr@{}}
+\hline
+\textbf{Hệ thống} & \textbf{Loại} & \textbf{Dòng mã} & \textbf{MR} & \textbf{Cặp} & \textbf{Mutant} \\
+\hline
+SQLite & CSDL & 152.866 & 6 & 6.000 & 19.328 \\
+DuckDB & CSDL & 152.908 & 6 & 5.990 & 14.328 \\
+Z3 & SMT solver & 507.768 & 3 & 2.138 & 6.628 \\
+\hline
+grep & văn bản & 10.072 & 6 & 3.000 & 2.986 \\
+\hline
+7 chương trình SIR & nhiều loại & 135--512 & 3 & 32.476 & 1.133 \\
+\hline
+\textbf{Tổng} & & & & \textbf{49.604} & \textbf{44.403} \\
+\hline
+\end{tabular}
+\end{column}
+\begin{column}{0.35\textwidth}\fF
+\begin{itemize}
+  \item Ba hệ thống lớn dùng đúng phiên bản của bài MC, để đối chiếu được.
+  \item Mọi MR lấy từ công trình đã công bố.
+  \item Thêm lỗi không phải mutant: 132 lỗi cài sẵn của SIR, 83 lỗi thật của SQLite.
+  \item Dữ liệu: Zenodo 10.5281/zenodo.24424157.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} 11 hệ thống C/C++ từ 135 tới khoảng 508.000 dòng mã.}
+\end{frame}

@@ -1,0 +1,27 @@
+% Section 1.1 of chapter 1.
+\subsection{Context and motivation}
+\label{sec:intro-context-motivation}
+
+A test needs an oracle: a way to decide whether an output is correct.
+For many programs no practical oracle exists.
+No one can work out by hand which rows a complex SQL query must return on a random database, or whether a solver is right to conclude that a large formula is unsatisfiable.
+This is the \emph{test oracle problem}.
+
+Metamorphic testing (MT) avoids this problem by checking a relation between several outputs instead of checking each output on its own~\cite{chen1998metamorphic}.
+A \emph{metamorphic relation} (MR) states how the output must change, or stay the same, when the input is transformed in a given way.
+For example, we can ask a database for all rows of a table, then for the rows where a condition is true, the rows where it is false, and the rows where it is unknown.
+The three partial answers together must contain exactly the rows of the first answer~\cite{rigger2020tlp}.
+If they do not, the database has a bug, even though no one knows the correct answer to any of these queries.
+MT has found bugs in database management systems (DBMSs)~\cite{rigger2020norec,rigger2020tlp}, compilers and SMT solvers~\cite{ba2026mc}.
+
+Once an MT test suite exists, the tester must evaluate it: is it good enough, or are more tests needed?
+Two metrics are commonly used for this, and both have limits.
+
+\textbf{Code coverage} is cheap, but it has only a low to moderate correlation with fault detection once the test suite size is controlled~\cite{inozemtseva2014coverage}.
+MT adds a problem of its own. An MR compares two executions. If both run through the same code in the same way, the MR can hardly expose a bug there, but coverage still counts that code as covered~\cite{ba2026mc}.
+
+The \textbf{mutation score} is the fraction of small artificial faults, called mutants, that the test suite detects. It is closer to fault detection, but every test must run on every mutant.
+Ba et al. report that their coverage metric is 359 times faster than mutation testing on average on the same systems~\cite{ba2026mc}.
+
+For this reason, researchers have proposed adequacy criteria designed specifically for MT. They look at how much the two executions of a pair differ~\cite{cao2013correlation,ba2026mc}, at coverage per MR~\cite{asrafi2011testing,liu2024mtcoverage,fu2024adequacy}, or at the diversity of the inputs~\cite{giramata2025fairness,feldt2016diameter}.
+A tester who wants to use one of them needs to know which metric works, and the published results do not answer that question.

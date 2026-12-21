@@ -1,0 +1,23 @@
+% 05-evaluation / 3-rq3-systems. English version of ../vi; 18/12: one characteristic measurable without mutants; post hoc.
+% Numbers: tables/table6-rq3-identical.tex, v3-numbers.tex (paper_v3.py -> results/meta_v3/rq3_identical.csv, rq3_regression.csv);
+%   identical-arm share and Mantel–Haenszel OR: code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv; pooled OR: tables/tv2-numbers.tex.
+% 19/12: RQ3 generalised to the four measures defined on several systems (user request: no RQ about one measure); the MC odds-ratio analysis moved to Section VI-A.
+\subsection{RQ3 (Exploratory): Where the Measures Help}
+\label{sec:rq3}
+\rqanswer{3}{ For MC only: it helps on three systems and is worse on one. BCMD is worse on three systems and never helps. k-MR and TSDm vary less: they never help either, and are worse on \vRworseKMR{} and \vRworseTSD{} systems. We found no evidence that the share of identical pairs predicts the advantage of any of the four measures: every slope CI contains 0, but each CI rests on only 6 to 11 systems. The same holds for two other characteristics, the share of mutants reached and the share of mutants killed only through crashes or timeouts.}
+\input{tables/table6-rq3-identical}
+RQ3 asks whether the mean advantages of RQ1 hide large differences between systems, and whether users could tell beforehand where a measure helps.
+We test one characteristic that users can measure from traces, without mutants: the share of pairs whose two sides execute exactly the same lines. The test is post hoc (Section~\ref{sec:threats}).
+
+In Table~\ref{tab:rq3-identical}, MC ranges from \vRminMC{} to \vRmaxMC{}: it helps on \vRhelpsMC{} systems (replace, grep and DuckDB) and is worse on \vRworseMC{} (tot\_info).
+BCMD helps on no system and is worse on \vRworseBCMD{} (grep, print\_tokens and tot\_info).
+The same system can favour one measure and not another: on grep, MC gains +0.21 while BCMD loses 0.15.
+
+The least-squares slope of $\Delta\tau$ on the share of identical pairs is \vRslopeMC{} per 10 percentage points for MC, with 95\% CI [\vRslopeLoMC; \vRslopeHiMC], and \vRslopeBCMD{} [\vRslopeLoBCMD; \vRslopeHiBCMD] for BCMD.
+For k-MR and TSDm it is close to 0: \vRslopeKMR{} [\vRslopeLoKMR; \vRslopeHiKMR] and \vRslopeTSD{} [\vRslopeLoTSD; \vRslopeHiTSD]. All four CIs contain 0.
+With 11 systems, this share also coincides with the size tier and the source of the MRs: all three large systems have 0\%, so their effects cannot be separated.
+
+% Slopes: results/meta_v3/rq3_moderators.csv (paper_v3.py); data: code/experiments/tv2_v5/results/tables/FU_moderator_data.csv.
+We also test two characteristics that need mutant data: the share of mutants that at least one pair reaches, and the share of killed mutants that are killed only through crash or timeout runs.
+Every CI that can be computed contains 0, so we found no evidence that either predicts the advantage of any measure.
+This evidence is weak: the second characteristic differs from 0 only on SQLite and DuckDB, and for TSDm the share of mutants reached varies only between 94\% and 100\%.

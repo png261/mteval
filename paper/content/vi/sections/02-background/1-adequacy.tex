@@ -1,0 +1,15 @@
+% 02-background / 1-adequacy
+% Đã đối chiếu PDF: Chen 1998, Inozemtseva 2014, Fu 2024. Theo đề cương: Chen 2020, Srinivasan 2022, Xie 2024, Sun 2026, Li 2026, Elgendy 2025, Li 2025.
+\subsection{Độ đủ của bộ test trong kiểm thử biến hình}
+\label{sec:bg-adequacy}
+
+Xét chương trình $P$ và một MR $R$.
+Một \emph{cặp test} $t = (t_a, t_b)$ gồm input nguồn $t_a$ và input follow-up $t_b$ được sinh từ $t_a$ theo $R$.
+Cặp test \emph{phát hiện lỗi} khi kết quả $P(t_a)$ và $P(t_b)$ vi phạm $R$~\cite{chen1998metamorphic}.
+Một bộ test MT $T$ là một tập cặp test thuộc một hay nhiều MR.
+Một \emph{tiêu chí đủ} $C$ gán cho mỗi bộ test một điểm $C(T)$.
+Tiêu chí hợp lệ nếu bộ test có điểm cao hơn thường phát hiện được nhiều lỗi hơn.
+
+Cách chuẩn để kiểm định tính hợp lệ là lấy mẫu nhiều bộ test rồi đo tương quan giữa $C(T)$ và khả năng phát hiện lỗi, thường tính bằng mutation score.
+Các bộ test này phải có \emph{cùng kích thước}.
+Cả điểm của tiêu chí lẫn số lỗi phát hiện được đều tăng theo số test, nên nếu không, tương quan chủ yếu phản ánh kích thước bộ test~\cite{inozemtseva2014coverage}.

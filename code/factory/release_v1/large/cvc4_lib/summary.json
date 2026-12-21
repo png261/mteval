@@ -1,0 +1,68 @@
+{
+ "population": 21181,
+ "sample": 2000,
+ "covered": 599,
+ "ran": 599,
+ "valid_pairs": 2029,
+ "pairs": 3000,
+ "killed_raw": 356,
+ "killed_valid": 28,
+ "killed_only_on_invalid": 328,
+ "kill_cells_valid": 1399,
+ "mutants_kill_and_crash_same_pair": 1,
+ "mutants_with_crash_on_valid": 304,
+ "mutants_with_timeout_on_valid": 381,
+ "ms_suite_min_max_pct": [
+  0.0,
+  0.55
+ ],
+ "ms_mr_pct": {
+  "fusion_sat": 0.6,
+  "fusion_unsat": 0.2,
+  "sae": 0.85
+ },
+ "killed_per_suite_by_mr": {
+  "fusion_sat": [
+   8,
+   9,
+   7,
+   8,
+   9,
+   8,
+   7,
+   9,
+   8,
+   11
+  ],
+  "fusion_unsat": [
+   0,
+   1,
+   2,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   2
+  ],
+  "sae": [
+   1,
+   1,
+   5,
+   6,
+   4,
+   2,
+   7,
+   4,
+   10,
+   4
+  ]
+ },
+ "distinct_ms_min_over_mr": 3,
+ "suites_per_mr": {
+  "fusion_sat": 10,
+  "fusion_unsat": 10,
+  "sae": 10
+ }
+}

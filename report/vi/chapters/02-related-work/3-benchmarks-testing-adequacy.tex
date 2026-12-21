@@ -1,0 +1,38 @@
+% Section 2.3 of chapter 2.
+\subsection{Benchmark cho kiểm thử và đánh giá độ đủ}
+\label{sec:related-benchmarks-testing-adequacy}
+\label{sec:bg-benchmarks}
+
+Để so sánh năm nhóm, mỗi cặp kiểm thử cần có ba thứ:
+\begin{enumerate}
+  \item[(a)] đầu vào nguồn và đầu vào tiếp theo, kèm nhãn MR của chúng;
+  \item[(b)] độ phủ của \emph{từng bên} riêng rẽ;
+  \item[(c)] một ma trận diệt, tức là cặp nào phát hiện lỗi nào.
+\end{enumerate}
+Không có (b) thì không tính được nhóm 2 và 3. Không có (c) thì không có gì để đối chiếu một cách đo với.
+Bảng~\ref{tab:benchmark-gaps} cho thấy các artifact sẵn có chứa những gì.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Những gì các artifact hiện có cung cấp.}
+  \label{tab:benchmark-gaps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.5} L{0.8} L{0.8} L{0.9}@{}}
+    \toprule
+    Artifact & (a) Cặp có nhãn & (b) Độ phủ từng bên & (c) Ma trận diệt \\
+    \midrule
+    Defects4J~\cite{just2014defects4j} với dữ liệu định vị lỗi~\cite{pearson2017fl} & không & theo từng test, không theo từng cặp & có \\ \addlinespace
+    Dữ liệu FaRM cho CoREBench và Codeflaws~\cite{chekam2020selecting} & không & không & có \\ \addlinespace
+    Artifact MC~\cite{ba2026mcartifact} & chỉ bộ sinh & không & bảng tổng hợp \\ \addlinespace
+    MR-Scout~\cite{xu2024mrscout} & hơn 11.000 test & không & không \\ \addlinespace
+    Các artifact MT khác~\cite{srinivasan2024artifact,li2026artifact,defect4mr2026artifact,mtregression2023artifact} & một phần & không & kết quả theo từng MR hoặc từng bộ kiểm thử \\ \addlinespace
+    \mteval{} (nghiên cứu này) & có & có & có \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Các bộ dữ liệu cho kiểm thử truyền thống đã cho thấy dữ liệu như vậy có thể chia sẻ và tái sử dụng.
+Defects4J đi kèm một ma trận diệt và độ phủ theo từng test từ một nghiên cứu sau đó, còn FaRM công bố ma trận diệt cho hai benchmark C.
+Các test của chúng có oracle thông thường, nên chúng không chứa cặp và không có MR.
+Các artifact cho MT có chứa MR, nhưng nhiều nhất chỉ là kết quả theo từng MR hoặc từng bộ kiểm thử.
+Theo hiểu biết của chúng tôi, \mteval{} là bộ dữ liệu đầu tiên cung cấp đủ cả (a) đến (c) cho các hệ thống C/C++.

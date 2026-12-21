@@ -1,0 +1,12 @@
+% One slide. Owner: Nguyễn Đình Quang Anh (TV2). Numbers: \tv... macros (tv2-numbers.tex), Tables VI and VIII of the paper.
+\begin{frame}{4.7. Kiểm tra chéo: cơ chế và đặc trưng hệ thống}
+\fB
+\begin{itemize}
+  \item \textbf{Vùng vi sai có kill nhiều hơn?} OR Mantel--Haenszel $>1$ ở \tvMHgt{}/\tvMHn{} hệ thống (replace \tvMHorreplace, DuckDB \tvMHorduckdb, grep \tvMHorgrep, SQLite \tvMHorsqlite), $<1$ ở \tvMHlt{} (print\_tokens, print\_tokens2, Z3: \tvMHorMin--\tvMHorMax); tot\_info không xác định (\tvMHidentTot{} cặp hai bên y hệt).
+  \item \textbf{Gộp:} OR = \tvMHor{} [\tvMHlo; \tvMHhi], $I^2$ = \tvMHIsq{} $\Rightarrow$ CI chứa 1: chưa ủng hộ giả thuyết ở mức chung, vì các hệ thống ngược chiều nhau.
+  \item \textbf{Thiết kế bộ test:} Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo (\texttt{MC\_line} \tvCrossTMCline); $\tau_b$ gộp Within-MR tương quan \tvRhoMR{} với thứ hạng MR nhưng chỉ \tvRhoPerMR{} với $\tau_b$ trong từng MR.
+  \item \textbf{Đặc trưng hệ thống} (cặp hai bên y hệt, mutant được chạy tới \tvReachedMin--\tvReachedMax, kill kèm crash, số MR, LOC, tầng): \tvModNexpl{}/\tvModN{} giải thích được, cả ở $k{=}25$ và khi bỏ tcas.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} lợi ích của cách đo vi sai phụ thuộc từng hệ thống; với 11 hệ thống, chưa đặc trưng nào giải thích được vì sao.}
+\end{frame}

@@ -1,0 +1,19 @@
+% One slide.
+\begin{frame}{3.1. Benchmark MTEval: quy trình sáu bước}
+\centering
+\begin{tikzpicture}[D]
+\foreach \i/\x/\y/\s/\t in {1/0/0/soft/{Chọn hệ thống\\và MR đã công bố},2/135/0/soft/{Sinh cặp test,\\giữ cặp hợp lệ},3/270/0/hot/{Đo độ phủ\\từng bên},4/270/-50/box/{Sinh toàn bộ\\mutant (Mull)},5/135/-50/hot/{Chạy cặp test\\trên mutant},6/0/-50/box/{Kiểm tra,\\công bố}}
+  {\node[\s,text width=88bp,minimum height=28bp] (n\i) at (\x,\y) {\t}; \node[chip,inner xsep=3.5bp,inner ysep=1.5bp] at ($(n\i.north west)+(4,0)$) {\i};}
+\draw[arr] (n1)--(n2); \draw[arr] (n2)--(n3); \draw[arr] (n3)--(n4); \draw[arr] (n4)--(n5); \draw[arr] (n5)--(n6);
+\end{tikzpicture}
+
+\medskip\raggedright\fB
+\begin{itemize}
+  \item Chỉ bước 1 và 2 phụ thuộc hệ thống; các bước sau dùng chung công cụ trong Docker cố định phiên bản.
+  \item Bỏ cặp vi phạm MR trên chương trình gốc, cặp chạy mỗi lần một khác và cặp thiếu độ phủ: 52.092 cặp còn 49.604.
+  \item Không tính kill do crash hay timeout, vì khi đó MR chưa thật sự được kiểm.
+  \item Mỗi gói được kiểm tự động: mã băm từng tệp, kill chỉ nằm trên cặp hợp lệ. 11/11 gói đạt.
+\end{itemize}
+\vfill
+{\fB\color{hmuted}\textbf{Ý chính:} độ phủ lưu riêng từng bên của từng cặp, nên tính được mọi cách đo mà không phải chạy lại chương trình.}
+\end{frame}

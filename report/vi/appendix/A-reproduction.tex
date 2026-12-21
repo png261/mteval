@@ -1,0 +1,54 @@
+\subsection*{Phụ lục A. Cài đặt và tái lập}\label{app:repro}
+
+\paragraph*{Liên kết}
+Mã nguồn đặt tại \url{https://github.com/mteval-bench/mteval} và dữ liệu tại \url{https://doi.org/10.5281/zenodo.24424157}.
+
+\paragraph*{Cài đặt}
+Cần Python 3.10 đến 3.12.
+\begin{verbatim}
+git clone https://github.com/mteval-bench/mteval.git
+cd mteval/code
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q
+\end{verbatim}
+
+\paragraph*{Dữ liệu}
+11 gói dữ liệu chiếm 2.2\,GB. Mỗi gói được kiểm tra sau khi tải về.
+\begin{verbatim}
+export MTEVAL_DATA_DIR=$HOME/mteval-data
+mteval dataset download tcas
+mteval dataset validate tcas --verify-hashes
+mteval dataset audit tcas
+\end{verbatim}
+Các tên còn lại là totinfo, replace, schedule, schedule2, print\_tokens, print\_tokens2, grep, sqlite, duckdb và z3.
+
+\paragraph*{Kết quả chính từ các tệp đã lưu}
+Bước này mất vài giây và không cần đến các gói dữ liệu hay các mutant.
+\begin{verbatim}
+cd experiments/full_v1
+python size_ci.py             # RQ2: 0.51 -> 0.13, change 0.38
+python seeded_fault_check.py  # RQ1, seeded faults
+python paper_v3.py --paper ../../../paper/content   # RQ1, RQ2, RQ3
+\end{verbatim}
+Lệnh cuối cùng ghi lại các bảng. Chúng phải trùng với các bảng đã commit.
+
+\paragraph*{Thí nghiệm}
+Thư mục output được đặt trước, để các kết quả đã commit không bị ghi đè.
+\begin{verbatim}
+export MTEVAL_OUT_DIR=$PWD/experiments/outputs/rerun
+cd experiments/full_v1
+python make_suites.py
+python score_metrics.py --subject tcas   # once per system
+python meta_eval.py
+python summarize.py
+\end{verbatim}
+tcas mất khoảng 15 phút. Cả 11 hệ thống mất khoảng 6 giờ trên 16 lõi.
+
+\paragraph*{Docker}
+Một image với đúng phiên bản các gói sẽ tải về tcas và tot\_info, kiểm tra chúng và chạy lại tcas.
+\begin{verbatim}
+docker build -t mteval -f Dockerfile .
+docker run --rm -v mteval-data:/data mteval
+\end{verbatim}
+Tệp \path{code/docs/REPRODUCIBILITY.md} mô tả từng bước, kể cả cách dựng lại một gói dữ liệu từ mã nguồn.

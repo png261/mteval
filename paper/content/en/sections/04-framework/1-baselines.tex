@@ -1,0 +1,13 @@
+% 04-framework / 1-baselines. English version of ../vi; 18/12: the main baseline is C_branch.
+% Code: C_random = mteval/metrics/baselines/c_random.py; C_line, C_branch = mteval/metrics/coverage/.
+\subsection{Baseline}
+\label{sec:baselines}
+Every measure is compared with traditional coverage, the union $\mathrm{Cov}(t_a)\cup\mathrm{Cov}(t_b)$ over the whole test suite.
+Both are computed on the same test suites under the same protocol (Section~\ref{sec:sampling}).
+The main baseline is \covbranch.
+It is stronger than \covline{} and is defined on every system, whereas \covline{} is constant on tcas.
+Results against \covline{} are reported alongside.
+An MT-specific measure is worth using only if it beats this baseline.
+A random score, \emph{Random}, gives the floor $\tau_b \approx 0$.
+It is uniform on $[0,1]$ and generated deterministically from the seed and the pair indices of the test suite.
+It only checks the pipeline and is not used for comparison.

@@ -1,0 +1,397 @@
+== RQ1 k=25 design=X: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2      decision
+          BFHD   0.157 -0.026  0.341 0.085     1.0      8          11 0.971 chưa kết luận
+          SFHD   0.147 -0.034  0.328 0.101     1.0      8          11 0.971 chưa kết luận
+     MC_branch   0.119 -0.045  0.282 0.137     1.0      8          11 0.965 chưa kết luận
+       MC_line   0.113 -0.038  0.263 0.126     1.0      9          11 0.959 chưa kết luận
+C_diff_entropy   0.108 -0.031  0.246 0.114     1.0      9          11 0.954 chưa kết luận
+         C_sub   0.103 -0.015  0.220 0.079     1.0      9          11 0.958 chưa kết luận
+   ED_weighted   0.095 -0.067  0.257 0.221     1.0      8          11 0.964 chưa kết luận
+          BCMD   0.092 -0.102  0.286 0.316     1.0      6          11 0.975 chưa kết luận
+          SCMD   0.092 -0.099  0.282 0.308     1.0      6          11 0.974 chưa kết luận
+   MC_pairmean   0.092 -0.099  0.282 0.308     1.0      6          11 0.974 chưa kết luận
+          SFMD   0.091 -0.050  0.232 0.180     1.0      8          11 0.951 chưa kết luận
+          BFMD   0.089 -0.056  0.235 0.201     1.0      8          11 0.953 chưa kết luận
+       MC_func   0.070 -0.070  0.210 0.291     1.0      9          11 0.948 chưa kết luận
+    ED_jaccard   0.063 -0.108  0.234 0.433     1.0      6          11 0.967 chưa kết luận
+     ED_cosine   0.061 -0.110  0.233 0.446     1.0      6          11 0.969 chưa kết luận
+      MC_perMR   0.048 -0.104  0.199 0.500     1.0      6          11 0.959 chưa kết luận
+        C_pair  -0.024 -0.072  0.025 0.292     1.0      2           9 0.923 chưa kết luận
+
+== RQ1 k=25 design=W: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2                                        decision
+          BFHD   0.312  0.058  0.566 0.021   0.187     10          11 0.997 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+          SFHD   0.300  0.036  0.564 0.030   0.187     10          11 0.997                                   chưa kết luận
+       MC_line   0.240  0.056  0.424 0.016   0.183      8          11 0.996 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+      MC_perMR   0.240  0.056  0.424 0.016   0.183      8          11 0.996 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+C_diff_entropy   0.234  0.060  0.408 0.013   0.183      8          11 0.996 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+          SCMD   0.233  0.067  0.399 0.011   0.183     10          11 0.992 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+   MC_pairmean   0.233  0.067  0.399 0.011   0.183     10          11 0.992 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+       MC_func   0.232  0.013  0.451 0.040   0.187      6          11 0.997                                   chưa kết luận
+         C_sub   0.231  0.066  0.395 0.011   0.183      7          11 0.997 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+          SFMD   0.228  0.021  0.435 0.034   0.187     10          11 0.994                                   chưa kết luận
+          BFMD   0.224  0.009  0.438 0.043   0.187     10          11 0.994                                   chưa kết luận
+     MC_branch   0.223  0.041  0.404 0.021   0.187      8          11 0.995                                   chưa kết luận
+          BCMD   0.213  0.038  0.389 0.022   0.187      7          11 0.994                                   chưa kết luận
+    ED_jaccard   0.212  0.051  0.372 0.015   0.183     10          11 0.991 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+   ED_weighted   0.211  0.017  0.404 0.036   0.187     10          11 0.994                                   chưa kết luận
+     ED_cosine   0.191  0.051  0.331 0.012   0.183      8          11 0.991 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+        C_pair  -0.069 -0.196  0.057 0.246   0.246      2          10 0.997                                   chưa kết luận
+
+== RQ1 k=25 design=WMR: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2      decision
+         C_sub   0.014 -0.032  0.060 0.518   1.000      8          11 0.942 chưa kết luận
+C_diff_entropy  -0.007 -0.084  0.070 0.841   1.000      8          11 0.959 chưa kết luận
+     MC_branch  -0.020 -0.100  0.059 0.581   1.000      6          11 0.951 chưa kết luận
+          BFHD  -0.034 -0.128  0.060 0.438   1.000      4          11 0.965 chưa kết luận
+        C_pair  -0.037 -0.099  0.025 0.203   1.000      3           9 0.974 chưa kết luận
+      MC_perMR  -0.038 -0.127  0.050 0.358   1.000      6          11 0.960 chưa kết luận
+       MC_line  -0.038 -0.127  0.050 0.358   1.000      6          11 0.960 chưa kết luận
+          SFHD  -0.047 -0.151  0.058 0.342   1.000      2          11 0.970 chưa kết luận
+          SFMD  -0.061 -0.171  0.049 0.242   1.000      3          11 0.972 chưa kết luận
+          BFMD  -0.061 -0.174  0.051 0.253   1.000      3          11 0.974 chưa kết luận
+       MC_func  -0.075 -0.168  0.017 0.100   1.000      4          11 0.962 chưa kết luận
+          BCMD  -0.109 -0.219  0.001 0.051   0.641      4          11 0.973 chưa kết luận
+   MC_pairmean  -0.114 -0.226 -0.003 0.046   0.641      3          11 0.973 chưa kết luận
+          SCMD  -0.115 -0.227 -0.003 0.046   0.641      3          11 0.973 chưa kết luận
+   ED_weighted  -0.119 -0.230 -0.008 0.038   0.578      4          11 0.972 chưa kết luận
+    ED_jaccard  -0.122 -0.235 -0.010 0.036   0.578      4          11 0.973 chưa kết luận
+     ED_cosine  -0.139 -0.247 -0.030 0.017   0.295      2          11 0.970 chưa kết luận
+
+== RQ1 k=100 design=X: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2                                        decision
+     MC_branch   0.191  0.059  0.324 0.009   0.129     10          11 0.963 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+       MC_line   0.183  0.068  0.297 0.005   0.085     10          11 0.924 chưa kết luận (CI > +0.05 nhưng không qua Holm)
+          BFHD   0.174 -0.017  0.365 0.069   0.606      7          11 0.979                                   chưa kết luận
+C_diff_entropy   0.171  0.075  0.267 0.003   0.046     10          11 0.895                                      hơn C_line
+          SFHD   0.169 -0.021  0.359 0.076   0.606      7          11 0.979                                   chưa kết luận
+   ED_weighted   0.159 -0.020  0.338 0.075   0.606      7          11 0.977                                   chưa kết luận
+         C_sub   0.146  0.048  0.244 0.008   0.116     10          11 0.939                                   chưa kết luận
+       MC_func   0.146  0.037  0.255 0.014   0.168     10          11 0.929                                   chưa kết luận
+      MC_perMR   0.145  0.041  0.250 0.011   0.148     10          11 0.908                                   chưa kết luận
+          BCMD   0.137 -0.069  0.344 0.169   0.846      6          11 0.983                                   chưa kết luận
+          SCMD   0.136 -0.071  0.344 0.174   0.846      6          11 0.984                                   chưa kết luận
+   MC_pairmean   0.136 -0.071  0.344 0.174   0.846      6          11 0.984                                   chưa kết luận
+     ED_cosine   0.127 -0.068  0.322 0.177   0.846      7          11 0.982                                   chưa kết luận
+          BFMD   0.119 -0.005  0.243 0.059   0.587      8          11 0.961                                   chưa kết luận
+    ED_jaccard   0.117 -0.066  0.301 0.185   0.846      6          11 0.979                                   chưa kết luận
+          SFMD   0.116 -0.010  0.241 0.067   0.606      8          11 0.960                                   chưa kết luận
+        C_pair  -0.051 -0.100 -0.003 0.041   0.451      2           8 0.889                                   chưa kết luận
+
+== RQ1 k=100 design=W: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2      decision
+          BFHD   0.302  0.009  0.594 0.044   0.619      9          11 0.998 chưa kết luận
+          SFHD   0.285 -0.038  0.608 0.077   0.785      9          11 0.998 chưa kết luận
+          BFMD   0.284  0.029  0.538 0.032   0.517     10          11 0.997 chưa kết luận
+          SFMD   0.258 -0.005  0.520 0.054   0.697     10          11 0.998 chưa kết luận
+         C_sub   0.247  0.014  0.480 0.040   0.602      8          11 0.998 chưa kết luận
+     MC_branch   0.243 -0.025  0.511 0.071   0.785      7          11 0.999 chưa kết luận
+     ED_cosine   0.235  0.028  0.442 0.030   0.504      9          11 0.997 chưa kết luận
+      MC_perMR   0.231 -0.020  0.482 0.068   0.785      8          11 0.998 chưa kết luận
+       MC_line   0.231 -0.020  0.482 0.068   0.785      8          11 0.998 chưa kết luận
+          SCMD   0.229 -0.018  0.476 0.066   0.785      7          11 0.998 chưa kết luận
+   MC_pairmean   0.228 -0.019  0.476 0.066   0.785      7          11 0.998 chưa kết luận
+    ED_jaccard   0.226 -0.020  0.471 0.067   0.785      7          11 0.998 chưa kết luận
+   ED_weighted   0.224 -0.036  0.485 0.084   0.785      9          11 0.998 chưa kết luận
+       MC_func   0.223 -0.052  0.498 0.101   0.785      7          11 0.998 chưa kết luận
+C_diff_entropy   0.219 -0.017  0.455 0.065   0.785      8          11 0.998 chưa kết luận
+          BCMD   0.213 -0.047  0.473 0.097   0.785      7          11 0.998 chưa kết luận
+        C_pair  -0.012 -0.232  0.209 0.901   0.901      4           8 0.998 chưa kết luận
+
+== RQ1 k=100 design=WMR: pooled delta_tau vs C_line (11 subjects, random effects, HKSJ CI)
+        metric  pooled  ci_lo  ci_hi     p  p_holm  n_pos  n_subjects    I2      decision
+C_diff_entropy   0.066 -0.006  0.138 0.067   1.000      9          11 0.956 chưa kết luận
+      MC_perMR   0.044 -0.048  0.136 0.315   1.000      7          11 0.972 chưa kết luận
+       MC_line   0.044 -0.048  0.136 0.315   1.000      7          11 0.972 chưa kết luận
+         C_sub   0.043 -0.011  0.098 0.107   1.000      8          11 0.977 chưa kết luận
+     MC_branch   0.042 -0.042  0.127 0.288   1.000      7          11 0.967 chưa kết luận
+       MC_func   0.005 -0.079  0.089 0.893   1.000      5          11 0.968 chưa kết luận
+          BFHD  -0.025 -0.092  0.042 0.419   1.000      5          11 0.961 chưa kết luận
+          SFHD  -0.030 -0.099  0.040 0.368   1.000      5          11 0.961 chưa kết luận
+          BFMD  -0.030 -0.111  0.050 0.422   1.000      5          11 0.973 chưa kết luận
+          SFMD  -0.032 -0.112  0.048 0.391   1.000      6          11 0.973 chưa kết luận
+   MC_pairmean  -0.056 -0.132  0.021 0.136   1.000      3          11 0.957 chưa kết luận
+          SCMD  -0.056 -0.132  0.021 0.136   1.000      3          11 0.957 chưa kết luận
+          BCMD  -0.056 -0.131  0.020 0.131   1.000      3          11 0.958 chưa kết luận
+   ED_weighted  -0.056 -0.132  0.020 0.131   1.000      3          11 0.961 chưa kết luận
+        C_pair  -0.058 -0.146  0.031 0.169   1.000      3           8 0.987 chưa kết luận
+    ED_jaccard  -0.060 -0.138  0.018 0.118   1.000      3          11 0.960 chưa kết luận
+     ED_cosine  -0.075 -0.143 -0.007 0.033   0.567      3          11 0.924 chưa kết luận
+
+== RQ2 mixed-effects (tau, delta_tau ~ m + k100 + log10 LOC, random intercept per subject)
+        metric target   term   coef  ci_lo  ci_hi     p  n_cells  n_subjects  stable
+       MC_line    tau      m  0.011  0.000  0.023 0.048      448          11   False
+       MC_line    tau   k100  0.024  0.002  0.046 0.030      448          11   False
+       MC_line    tau logloc  0.037 -0.007  0.082 0.101      448          11    True
+       MC_line   dtau      m  0.020  0.008  0.031 0.001      448          11   False
+       MC_line   dtau   k100  0.073  0.051  0.095 0.000      448          11   False
+       MC_line   dtau logloc  0.005 -0.056  0.067 0.861      448          11    True
+     MC_branch    tau      m  0.011 -0.000  0.022 0.053      448          11    True
+     MC_branch    tau   k100  0.012 -0.010  0.034 0.304      448          11    True
+     MC_branch    tau logloc  0.029 -0.020  0.077 0.244      448          11    True
+     MC_branch   dtau      m  0.019  0.008  0.031 0.001      448          11   False
+     MC_branch   dtau   k100  0.060  0.038  0.082 0.000      448          11   False
+     MC_branch   dtau logloc -0.003 -0.063  0.057 0.925      448          11    True
+       MC_func    tau      m  0.005 -0.006  0.015 0.362      448          11    True
+       MC_func    tau   k100  0.027  0.006  0.047 0.010      448          11   False
+       MC_func    tau logloc  0.037 -0.005  0.079 0.083      448          11    True
+       MC_func   dtau      m  0.013  0.003  0.023 0.011      448          11   False
+       MC_func   dtau   k100  0.075  0.055  0.095 0.000      448          11   False
+       MC_func   dtau logloc  0.005 -0.057  0.068 0.864      448          11    True
+      MC_perMR    tau      m  0.004 -0.007  0.015 0.440      448          11    True
+      MC_perMR    tau   k100  0.025  0.004  0.046 0.020      448          11   False
+      MC_perMR    tau logloc  0.033 -0.009  0.075 0.128      448          11    True
+      MC_perMR   dtau      m  0.013  0.001  0.024 0.027      448          11   False
+      MC_perMR   dtau   k100  0.074  0.052  0.096 0.000      448          11   False
+      MC_perMR   dtau logloc  0.001 -0.059  0.061 0.971      448          11    True
+   MC_pairmean    tau      m  0.006 -0.005  0.016 0.283      448          11    True
+   MC_pairmean    tau   k100 -0.020 -0.041  0.000 0.053      448          11    True
+   MC_pairmean    tau logloc  0.032  0.007  0.057 0.011      448          11   False
+   MC_pairmean   dtau      m  0.014  0.002  0.027 0.023      448          11   False
+   MC_pairmean   dtau   k100  0.028  0.004  0.052 0.023      448          11   False
+   MC_pairmean   dtau logloc  0.001 -0.065  0.067 0.976      448          11    True
+C_diff_entropy    tau      m  0.004 -0.007  0.014 0.490      448          11    True
+C_diff_entropy    tau   k100  0.020 -0.000  0.039 0.051      448          11    True
+C_diff_entropy    tau logloc  0.033 -0.006  0.073 0.101      448          11    True
+C_diff_entropy   dtau      m  0.012  0.002  0.022 0.019      448          11   False
+C_diff_entropy   dtau   k100  0.068  0.049  0.088 0.000      448          11   False
+C_diff_entropy   dtau logloc  0.001 -0.050  0.053 0.957      448          11    True
+        C_pair    tau      m -0.010 -0.017 -0.003 0.006      448          11   False
+        C_pair    tau   k100 -0.059 -0.073 -0.045 0.000      448          11   False
+        C_pair    tau logloc -0.007 -0.053  0.039 0.766      448          11    True
+        C_pair   dtau      m -0.002 -0.010  0.007 0.708      448          11    True
+        C_pair   dtau   k100 -0.010 -0.026  0.006 0.203      448          11    True
+        C_pair   dtau logloc -0.039 -0.065 -0.013 0.003      448          11   False
+         C_sub    tau      m -0.001 -0.011  0.009 0.883      448          11    True
+         C_sub    tau   k100 -0.023 -0.043 -0.004 0.021      448          11   False
+         C_sub    tau logloc  0.020 -0.020  0.059 0.326      448          11    True
+         C_sub   dtau      m  0.008 -0.000  0.015 0.051      448          11    True
+         C_sub   dtau   k100  0.025  0.010  0.040 0.001      448          11   False
+         C_sub   dtau logloc -0.012 -0.047  0.023 0.500      448          11    True
+          BCMD    tau      m  0.004 -0.006  0.014 0.418      448          11    True
+          BCMD    tau   k100 -0.022 -0.042 -0.002 0.030      448          11   False
+          BCMD    tau logloc  0.033  0.008  0.058 0.010      448          11   False
+          BCMD   dtau      m  0.013  0.001  0.025 0.037      448          11   False
+          BCMD   dtau   k100  0.027  0.003  0.050 0.027      448          11   False
+          BCMD   dtau logloc  0.001 -0.064  0.067 0.966      448          11    True
+          SCMD    tau      m  0.006 -0.005  0.016 0.279      448          11    True
+          SCMD    tau   k100 -0.020 -0.041  0.000 0.055      448          11    True
+          SCMD    tau logloc  0.032  0.007  0.057 0.011      448          11   False
+          SCMD   dtau      m  0.014  0.002  0.027 0.022      448          11   False
+          SCMD   dtau   k100  0.028  0.004  0.052 0.023      448          11   False
+          SCMD   dtau logloc  0.001 -0.065  0.067 0.975      448          11    True
+          SFHD    tau      m  0.001 -0.010  0.011 0.911      448          11    True
+          SFHD    tau   k100 -0.044 -0.064 -0.023 0.000      448          11   False
+          SFHD    tau logloc  0.004 -0.021  0.029 0.757      448          11    True
+          SFHD   dtau      m  0.009 -0.005  0.023 0.204      448          11    True
+          SFHD   dtau   k100  0.005 -0.022  0.032 0.721      448          11    True
+          SFHD   dtau logloc -0.028 -0.086  0.031 0.354      448          11    True
+          SFMD    tau      m  0.009  0.001  0.017 0.031      448          11   False
+          SFMD    tau   k100 -0.035 -0.051 -0.019 0.000      448          11   False
+          SFMD    tau logloc -0.012 -0.042  0.019 0.454      448          11    True
+          SFMD   dtau      m  0.017  0.005  0.030 0.007      448          11   False
+          SFMD   dtau   k100  0.013 -0.011  0.038 0.285      448          11    True
+          SFMD   dtau logloc -0.043 -0.101  0.015 0.147      448          11    True
+          BFHD    tau      m  0.002 -0.008  0.012 0.693      448          11    True
+          BFHD    tau   k100 -0.048 -0.068 -0.028 0.000      448          11   False
+          BFHD    tau logloc -0.001 -0.024  0.022 0.920      448          11    True
+          BFHD   dtau      m  0.010 -0.003  0.024 0.141      448          11    True
+          BFHD   dtau   k100  0.001 -0.026  0.028 0.958      448          11    True
+          BFHD   dtau logloc -0.033 -0.088  0.023 0.245      448          11    True
+          BFMD    tau      m  0.009  0.001  0.017 0.035      448          11   False
+          BFMD    tau   k100 -0.033 -0.049 -0.017 0.000      448          11   False
+          BFMD    tau logloc -0.013 -0.043  0.017 0.402      448          11    True
+          BFMD   dtau      m  0.017  0.004  0.029 0.008      448          11   False
+          BFMD   dtau   k100  0.016 -0.009  0.040 0.214      448          11    True
+          BFMD   dtau logloc -0.045 -0.103  0.014 0.138      448          11    True
+     ED_cosine    tau      m  0.013  0.005  0.022 0.002      448          11   False
+     ED_cosine    tau   k100 -0.011 -0.028  0.005 0.182      448          11    True
+     ED_cosine    tau logloc  0.040  0.016  0.065 0.001      448          11   False
+     ED_cosine   dtau      m  0.022  0.011  0.033 0.000      448          11   False
+     ED_cosine   dtau   k100  0.037  0.015  0.059 0.001      448          11   False
+     ED_cosine   dtau logloc  0.009 -0.052  0.069 0.772      448          11    True
+    ED_jaccard    tau      m  0.006 -0.005  0.016 0.279      448          11    True
+    ED_jaccard    tau   k100 -0.017 -0.038  0.003 0.095      448          11    True
+    ED_jaccard    tau logloc  0.031  0.004  0.057 0.022      448          11   False
+    ED_jaccard   dtau      m  0.014  0.002  0.026 0.021      448          11   False
+    ED_jaccard   dtau   k100  0.031  0.007  0.055 0.010      448          11   False
+    ED_jaccard   dtau logloc -0.001 -0.067  0.065 0.981      448          11    True
+   ED_weighted    tau      m  0.012  0.002  0.021 0.018      448          11   False
+   ED_weighted    tau   k100 -0.019 -0.038  0.001 0.058      448          11    True
+   ED_weighted    tau logloc  0.030  0.003  0.057 0.027      448          11   False
+   ED_weighted   dtau      m  0.020  0.008  0.033 0.001      448          11   False
+   ED_weighted   dtau   k100  0.030  0.006  0.054 0.015      448          11   False
+   ED_weighted   dtau logloc -0.001 -0.066  0.064 0.974      448          11    True
+
+== RQ2 mixed-effects, design / tier / number of MRs / k (tau, delta_tau ~ Cross + tier + m + k100, random intercept per subject)
+        metric target                            term   coef  ci_lo  ci_hi     p  n_rows  n_subjects  stable
+       MC_line    tau           Cross (so với Within) -0.111 -0.180 -0.041 0.002      88          11   False
+       MC_line    tau          tier grep (so với SIR)  0.142 -0.526  0.809 0.677      88          11    True
+       MC_line    tau         tier LARGE (so với SIR) -0.168 -0.607  0.271 0.452      88          11    True
+       MC_line    tau số MR của subject (mỗi MR thêm)  0.040 -0.128  0.207 0.643      88          11    True
+       MC_line    tau             k = 100 (so với 25)  0.005 -0.065  0.075 0.884      88          11    True
+       MC_line   dtau           Cross (so với Within) -0.089 -0.164 -0.014 0.020      88          11   False
+       MC_line   dtau          tier grep (so với SIR)  0.198 -0.564  0.961 0.610      88          11    True
+       MC_line   dtau         tier LARGE (so với SIR) -0.069 -0.571  0.432 0.787      88          11    True
+       MC_line   dtau số MR của subject (mỗi MR thêm) -0.036 -0.228  0.155 0.712      88          11    True
+       MC_line   dtau             k = 100 (so với 25)  0.029 -0.046  0.105 0.442      88          11    True
+     MC_branch    tau           Cross (so với Within) -0.101 -0.172 -0.030 0.005      88          11   False
+     MC_branch    tau          tier grep (so với SIR)  0.090 -0.671  0.850 0.817      88          11    True
+     MC_branch    tau         tier LARGE (so với SIR) -0.202 -0.702  0.298 0.429      88          11    True
+     MC_branch    tau số MR của subject (mỗi MR thêm)  0.057 -0.134  0.248 0.556      88          11    True
+     MC_branch    tau             k = 100 (so với 25)  0.020 -0.051  0.091 0.572      88          11    True
+     MC_branch   dtau           Cross (so với Within) -0.079 -0.157 -0.002 0.045      88          11   False
+     MC_branch   dtau          tier grep (so với SIR)  0.146 -0.683  0.976 0.730      88          11    True
+     MC_branch   dtau         tier LARGE (so với SIR) -0.103 -0.648  0.443 0.712      88          11    True
+     MC_branch   dtau số MR của subject (mỗi MR thêm) -0.018 -0.227  0.190 0.864      88          11    True
+     MC_branch   dtau             k = 100 (so với 25)  0.045 -0.033  0.122 0.257      88          11    True
+       MC_func    tau           Cross (so với Within) -0.142 -0.217 -0.067 0.000      88          11   False
+       MC_func    tau          tier grep (so với SIR)  0.107 -0.626  0.839 0.776      88          11    True
+       MC_func    tau         tier LARGE (so với SIR) -0.243 -0.725  0.239 0.323      88          11    True
+       MC_func    tau số MR của subject (mỗi MR thêm)  0.059 -0.125  0.243 0.531      88          11    True
+       MC_func    tau             k = 100 (so với 25)  0.008 -0.067  0.083 0.833      88          11    True
+       MC_func   dtau           Cross (so với Within) -0.121 -0.196 -0.045 0.002      88          11   False
+       MC_func   dtau          tier grep (so với SIR)  0.163 -0.681  1.007 0.705      88          11    True
+       MC_func   dtau         tier LARGE (so với SIR) -0.143 -0.699  0.412 0.613      88          11    True
+       MC_func   dtau số MR của subject (mỗi MR thêm) -0.017 -0.229  0.195 0.877      88          11    True
+       MC_func   dtau             k = 100 (so với 25)  0.032 -0.043  0.108 0.403      88          11    True
+      MC_perMR    tau           Cross (so với Within) -0.162 -0.228 -0.097 0.000      88          11   False
+      MC_perMR    tau          tier grep (so với SIR)  0.214 -0.457  0.885 0.531      88          11    True
+      MC_perMR    tau         tier LARGE (so với SIR) -0.138 -0.579  0.303 0.540      88          11    True
+      MC_perMR    tau số MR của subject (mỗi MR thêm)  0.016 -0.152  0.185 0.850      88          11    True
+      MC_perMR    tau             k = 100 (so với 25)  0.018 -0.048  0.084 0.585      88          11    True
+      MC_perMR   dtau           Cross (so với Within) -0.141 -0.214 -0.068 0.000      88          11   False
+      MC_perMR   dtau          tier grep (so với SIR)  0.271 -0.476  1.018 0.477      88          11    True
+      MC_perMR   dtau         tier LARGE (so với SIR) -0.039 -0.530  0.452 0.877      88          11    True
+      MC_perMR   dtau số MR của subject (mỗi MR thêm) -0.059 -0.247  0.128 0.535      88          11    True
+      MC_perMR   dtau             k = 100 (so với 25)  0.043 -0.030  0.115 0.250      88          11    True
+   MC_pairmean    tau           Cross (so với Within) -0.140 -0.180 -0.101 0.000      88          11   False
+   MC_pairmean    tau          tier grep (so với SIR)  0.772  0.268  1.277 0.003      88          11   False
+   MC_pairmean    tau         tier LARGE (so với SIR)  0.337  0.006  0.669 0.046      88          11   False
+   MC_pairmean    tau số MR của subject (mỗi MR thêm) -0.162 -0.289 -0.035 0.012      88          11   False
+   MC_pairmean    tau             k = 100 (so với 25) -0.005 -0.045  0.034 0.793      88          11    True
+   MC_pairmean   dtau           Cross (so với Within) -0.119 -0.184 -0.053 0.000      88          11   False
+   MC_pairmean   dtau          tier grep (so với SIR)  0.829  0.097  1.561 0.026      88          11   False
+   MC_pairmean   dtau         tier LARGE (so với SIR)  0.437 -0.044  0.918 0.075      88          11    True
+   MC_pairmean   dtau số MR của subject (mỗi MR thêm) -0.238 -0.421 -0.054 0.011      88          11   False
+   MC_pairmean   dtau             k = 100 (so với 25)  0.019 -0.046  0.084 0.570      88          11    True
+C_diff_entropy    tau           Cross (so với Within) -0.111 -0.178 -0.044 0.001      88          11   False
+C_diff_entropy    tau          tier grep (so với SIR)  0.175 -0.413  0.764 0.559      88          11    True
+C_diff_entropy    tau         tier LARGE (so với SIR) -0.129 -0.516  0.258 0.512      88          11    True
+C_diff_entropy    tau số MR của subject (mỗi MR thêm)  0.033 -0.115  0.180 0.666      88          11    True
+C_diff_entropy    tau             k = 100 (so với 25) -0.002 -0.069  0.066 0.963      88          11    True
+C_diff_entropy   dtau           Cross (so với Within) -0.089 -0.162 -0.016 0.016      88          11   False
+C_diff_entropy   dtau          tier grep (so với SIR)  0.232 -0.452  0.916 0.507      88          11    True
+C_diff_entropy   dtau         tier LARGE (so với SIR) -0.030 -0.480  0.420 0.896      88          11    True
+C_diff_entropy   dtau số MR của subject (mỗi MR thêm) -0.043 -0.215  0.129 0.623      88          11    True
+C_diff_entropy   dtau             k = 100 (so với 25)  0.023 -0.050  0.095 0.542      88          11    True
+        C_pair    tau           Cross (so với Within) -0.029 -0.086  0.028 0.321      88          11    True
+        C_pair    tau          tier grep (so với SIR) -0.175 -0.607  0.257 0.428      88          11    True
+        C_pair    tau         tier LARGE (so với SIR)  0.013 -0.271  0.297 0.929      88          11    True
+        C_pair    tau số MR của subject (mỗi MR thêm)  0.010 -0.098  0.119 0.854      88          11    True
+        C_pair    tau             k = 100 (so với 25) -0.007 -0.064  0.050 0.814      88          11    True
+        C_pair   dtau           Cross (so với Within) -0.007 -0.051  0.037 0.747      88          11    True
+        C_pair   dtau          tier grep (so với SIR) -0.118 -0.239  0.003 0.056      88          11    True
+        C_pair   dtau         tier LARGE (so với SIR)  0.112  0.033  0.192 0.006      88          11   False
+        C_pair   dtau số MR của subject (mỗi MR thêm) -0.066 -0.096 -0.035 0.000      88          11   False
+        C_pair   dtau             k = 100 (so với 25)  0.017 -0.027  0.062 0.440      88          11    True
+         C_sub    tau           Cross (so với Within) -0.136 -0.199 -0.073 0.000      88          11   False
+         C_sub    tau          tier grep (so với SIR)  0.141 -0.450  0.733 0.639      88          11    True
+         C_sub    tau         tier LARGE (so với SIR) -0.151 -0.540  0.238 0.446      88          11    True
+         C_sub    tau số MR của subject (mỗi MR thêm)  0.034 -0.114  0.183 0.651      88          11    True
+         C_sub    tau             k = 100 (so với 25)  0.005 -0.058  0.068 0.878      88          11    True
+         C_sub   dtau           Cross (so với Within) -0.114 -0.180 -0.048 0.001      88          11   False
+         C_sub   dtau          tier grep (so với SIR)  0.198 -0.468  0.864 0.560      88          11    True
+         C_sub   dtau         tier LARGE (so với SIR) -0.052 -0.490  0.386 0.817      88          11    True
+         C_sub   dtau số MR của subject (mỗi MR thêm) -0.041 -0.209  0.126 0.628      88          11    True
+         C_sub   dtau             k = 100 (so với 25)  0.029 -0.037  0.095 0.386      88          11    True
+          BCMD    tau           Cross (so với Within) -0.123 -0.167 -0.079 0.000      88          11   False
+          BCMD    tau          tier grep (so với SIR)  0.790  0.226  1.353 0.006      88          11   False
+          BCMD    tau         tier LARGE (so với SIR)  0.346 -0.024  0.717 0.067      88          11    True
+          BCMD    tau số MR của subject (mỗi MR thêm) -0.166 -0.307 -0.024 0.022      88          11   False
+          BCMD    tau             k = 100 (so với 25) -0.003 -0.047  0.041 0.896      88          11    True
+          BCMD   dtau           Cross (so với Within) -0.101 -0.168 -0.034 0.003      88          11   False
+          BCMD   dtau          tier grep (so với SIR)  0.846  0.081  1.612 0.030      88          11   False
+          BCMD   dtau         tier LARGE (so với SIR)  0.445 -0.058  0.949 0.083      88          11    True
+          BCMD   dtau số MR của subject (mỗi MR thêm) -0.241 -0.434 -0.049 0.014      88          11   False
+          BCMD   dtau             k = 100 (so với 25)  0.021 -0.046  0.088 0.533      88          11    True
+          SCMD    tau           Cross (so với Within) -0.140 -0.180 -0.101 0.000      88          11   False
+          SCMD    tau          tier grep (so với SIR)  0.772  0.268  1.277 0.003      88          11   False
+          SCMD    tau         tier LARGE (so với SIR)  0.337  0.006  0.669 0.046      88          11   False
+          SCMD    tau số MR của subject (mỗi MR thêm) -0.162 -0.289 -0.035 0.012      88          11   False
+          SCMD    tau             k = 100 (so với 25) -0.005 -0.045  0.034 0.793      88          11    True
+          SCMD   dtau           Cross (so với Within) -0.119 -0.184 -0.053 0.000      88          11   False
+          SCMD   dtau          tier grep (so với SIR)  0.829  0.098  1.560 0.026      88          11   False
+          SCMD   dtau         tier LARGE (so với SIR)  0.437 -0.044  0.918 0.075      88          11    True
+          SCMD   dtau số MR của subject (mỗi MR thêm) -0.238 -0.421 -0.054 0.011      88          11   False
+          SCMD   dtau             k = 100 (so với 25)  0.019 -0.047  0.084 0.570      88          11    True
+          SFHD    tau           Cross (so với Within) -0.158 -0.218 -0.098 0.000      88          11   False
+          SFHD    tau          tier grep (so với SIR)  0.498 -0.230  1.226 0.180      88          11    True
+          SFHD    tau         tier LARGE (so với SIR)  0.329 -0.150  0.807 0.178      88          11    True
+          SFHD    tau số MR của subject (mỗi MR thêm) -0.076 -0.258  0.107 0.418      88          11    True
+          SFHD    tau             k = 100 (so với 25) -0.022 -0.082  0.038 0.469      88          11    True
+          SFHD   dtau           Cross (so với Within) -0.136 -0.227 -0.045 0.003      88          11   False
+          SFHD   dtau          tier grep (so với SIR)  0.555 -0.483  1.592 0.295      88          11    True
+          SFHD   dtau         tier LARGE (so với SIR)  0.428 -0.254  1.110 0.219      88          11    True
+          SFHD   dtau số MR của subject (mỗi MR thêm) -0.151 -0.412  0.109 0.255      88          11    True
+          SFHD   dtau             k = 100 (so với 25)  0.002 -0.089  0.093 0.965      88          11    True
+          SFMD    tau           Cross (so với Within) -0.162 -0.211 -0.113 0.000      88          11   False
+          SFMD    tau          tier grep (so với SIR)  0.140 -0.479  0.759 0.657      88          11    True
+          SFMD    tau         tier LARGE (so với SIR) -0.017 -0.424  0.390 0.934      88          11    True
+          SFMD    tau số MR của subject (mỗi MR thêm)  0.017 -0.138  0.173 0.827      88          11    True
+          SFMD    tau             k = 100 (so với 25)  0.001 -0.048  0.050 0.969      88          11    True
+          SFMD   dtau           Cross (so với Within) -0.140 -0.213 -0.068 0.000      88          11   False
+          SFMD   dtau          tier grep (so với SIR)  0.197 -0.677  1.070 0.659      88          11    True
+          SFMD   dtau         tier LARGE (so với SIR)  0.082 -0.492  0.656 0.779      88          11    True
+          SFMD   dtau số MR của subject (mỗi MR thêm) -0.058 -0.278  0.161 0.602      88          11    True
+          SFMD   dtau             k = 100 (so với 25)  0.025 -0.047  0.098 0.496      88          11    True
+          BFHD    tau           Cross (so với Within) -0.164 -0.217 -0.111 0.000      88          11   False
+          BFHD    tau          tier grep (so với SIR)  0.483 -0.213  1.179 0.174      88          11    True
+          BFHD    tau         tier LARGE (so với SIR)  0.304 -0.154  0.762 0.193      88          11    True
+          BFHD    tau số MR của subject (mỗi MR thêm) -0.073 -0.248  0.102 0.414      88          11    True
+          BFHD    tau             k = 100 (so với 25) -0.022 -0.075  0.031 0.409      88          11    True
+          BFHD   dtau           Cross (so với Within) -0.142 -0.225 -0.060 0.001      88          11   False
+          BFHD   dtau          tier grep (so với SIR)  0.539 -0.477  1.555 0.298      88          11    True
+          BFHD   dtau         tier LARGE (so với SIR)  0.403 -0.265  1.071 0.237      88          11    True
+          BFHD   dtau số MR của subject (mỗi MR thêm) -0.149 -0.404  0.107 0.254      88          11    True
+          BFHD   dtau             k = 100 (so với 25)  0.002 -0.080  0.084 0.963      88          11    True
+          BFMD    tau           Cross (so với Within) -0.172 -0.219 -0.125 0.000      88          11   False
+          BFMD    tau          tier grep (so với SIR)  0.052 -0.548  0.651 0.865      88          11    True
+          BFMD    tau         tier LARGE (so với SIR) -0.067 -0.461  0.327 0.740      88          11    True
+          BFMD    tau số MR của subject (mỗi MR thêm)  0.028 -0.122  0.179 0.712      88          11    True
+          BFMD    tau             k = 100 (so với 25)  0.019 -0.028  0.066 0.423      88          11    True
+          BFMD   dtau           Cross (so với Within) -0.151 -0.222 -0.080 0.000      88          11   False
+          BFMD   dtau          tier grep (so với SIR)  0.108 -0.778  0.995 0.811      88          11    True
+          BFMD   dtau         tier LARGE (so với SIR)  0.032 -0.551  0.615 0.913      88          11    True
+          BFMD   dtau số MR của subject (mỗi MR thêm) -0.047 -0.270  0.175 0.677      88          11    True
+          BFMD   dtau             k = 100 (so với 25)  0.044 -0.028  0.115 0.230      88          11    True
+     ED_cosine    tau           Cross (so với Within) -0.142 -0.183 -0.102 0.000      88          11   False
+     ED_cosine    tau          tier grep (so với SIR)  0.546  0.024  1.067 0.040      88          11   False
+     ED_cosine    tau         tier LARGE (so với SIR)  0.335 -0.008  0.678 0.056      88          11    True
+     ED_cosine    tau số MR của subject (mỗi MR thêm) -0.125 -0.256  0.006 0.062      88          11    True
+     ED_cosine    tau             k = 100 (so với 25)  0.029 -0.012  0.070 0.160      88          11    True
+     ED_cosine   dtau           Cross (so với Within) -0.121 -0.181 -0.060 0.000      88          11   False
+     ED_cosine   dtau          tier grep (so với SIR)  0.602 -0.063  1.267 0.076      88          11    True
+     ED_cosine   dtau         tier LARGE (so với SIR)  0.434 -0.003  0.872 0.051      88          11    True
+     ED_cosine   dtau số MR của subject (mỗi MR thêm) -0.200 -0.367 -0.033 0.019      88          11   False
+     ED_cosine   dtau             k = 100 (so với 25)  0.053 -0.007  0.114 0.084      88          11    True
+    ED_jaccard    tau           Cross (so với Within) -0.152 -0.191 -0.112 0.000      88          11   False
+    ED_jaccard    tau          tier grep (so với SIR)  0.637  0.129  1.145 0.014      88          11   False
+    ED_jaccard    tau         tier LARGE (so với SIR)  0.204 -0.130  0.538 0.232      88          11    True
+    ED_jaccard    tau số MR của subject (mỗi MR thêm) -0.116 -0.244  0.011 0.074      88          11    True
+    ED_jaccard    tau             k = 100 (so với 25)  0.008 -0.031  0.048 0.675      88          11    True
+    ED_jaccard   dtau           Cross (so với Within) -0.130 -0.195 -0.065 0.000      88          11   False
+    ED_jaccard   dtau          tier grep (so với SIR)  0.694 -0.037  1.425 0.063      88          11    True
+    ED_jaccard   dtau         tier LARGE (so với SIR)  0.303 -0.178  0.784 0.217      88          11    True
+    ED_jaccard   dtau số MR của subject (mỗi MR thêm) -0.192 -0.376 -0.008 0.040      88          11   False
+    ED_jaccard   dtau             k = 100 (so với 25)  0.033 -0.032  0.098 0.325      88          11    True
+   ED_weighted    tau           Cross (so với Within) -0.114 -0.157 -0.070 0.000      88          11   False
+   ED_weighted    tau          tier grep (so với SIR)  0.630  0.018  1.242 0.044      88          11   False
+   ED_weighted    tau         tier LARGE (so với SIR)  0.326 -0.077  0.728 0.113      88          11    True
+   ED_weighted    tau số MR của subject (mỗi MR thêm) -0.099 -0.253  0.054 0.206      88          11    True
+   ED_weighted    tau             k = 100 (so với 25)  0.013 -0.030  0.057 0.551      88          11    True
+   ED_weighted   dtau           Cross (so với Within) -0.092 -0.157 -0.027 0.006      88          11   False
+   ED_weighted   dtau          tier grep (so với SIR)  0.687 -0.154  1.527 0.109      88          11    True
+   ED_weighted   dtau         tier LARGE (so với SIR)  0.425 -0.128  0.978 0.132      88          11    True
+   ED_weighted   dtau số MR của subject (mỗi MR thêm) -0.175 -0.386  0.036 0.105      88          11    True
+   ED_weighted   dtau             k = 100 (so với 25)  0.037 -0.028  0.103 0.259      88          11    True

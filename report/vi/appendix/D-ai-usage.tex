@@ -1,0 +1,27 @@
+\subsection*{Phụ lục D. Việc sử dụng công cụ AI}\label{app:ai}
+
+Chúng tôi đã dùng Claude (Anthropic) làm trợ lý cho mã nguồn và văn bản. Bảng~\ref{tab:ai} liệt kê các công việc và cách kiểm tra đầu ra.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Việc sử dụng công cụ AI và cách kiểm tra.}
+  \label{tab:ai}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1} L{1}@{}}
+    \toprule
+    Công việc & Cách kiểm tra \\
+    \midrule
+    Viết và tái cấu trúc một số phần của khung, phần đóng gói và các script phân tích & Kiểm thử đơn vị, so sánh với mã của nhóm tác giả gốc, nhóm rà soát \\ \addlinespace
+    Tìm kiếm và sàng lọc tài liệu & Tiêu đề các tài liệu tham khảo có DOI được đối chiếu với Crossref và DataCite; quyết định cho từng bản ghi được lưu trong \texttt{references/} \\ \addlinespace
+    Soạn thảo và biên tập bài báo, báo cáo này và slide & Nhóm đọc và sửa \\ \addlinespace
+    So sánh các con số trong văn bản với các tệp kết quả & Các bảng được script sinh ra từ kết quả đã commit \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph*{Các kiểm tra đã phát hiện điều gì}
+Chính các kiểm tra này đã tìm ra lỗi trong công việc của chúng tôi. Việc so sánh văn bản với mã cho thấy các đột biến bị diệt của các cặp SAE thuộc Z3 đã bị tính vào, mặc dù văn bản nói rằng chúng không được tính. Việc kiểm tra độ phân giải của bootstrap cho thấy các kiểm định đầu tiên trong mỗi hệ thống không thể đạt mức có ý nghĩa thống kê. Bảng~\ref{tab:corrections} liệt kê những điều chỉnh này cùng các điều chỉnh khác.
+
+\paragraph*{AI không được dùng cho điều gì}
+Không có mô hình ngôn ngữ nào tạo ra, gán nhãn hay chấm điểm bất kỳ dữ liệu nào của các thí nghiệm. Độ phủ đến từ gcov, các đột biến bị diệt đến từ việc chạy các đột biến, và các số liệu thống kê đến từ các script trong kho mã nguồn.
+Các câu hỏi nghiên cứu, thiết kế thí nghiệm và các kết luận là của chính chúng tôi, và chúng tôi chịu trách nhiệm về toàn bộ nội dung.
