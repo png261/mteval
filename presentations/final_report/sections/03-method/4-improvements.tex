@@ -1,21 +1,16 @@
-% One slide.
-\begin{frame}{3.4. Cải tiến so với nghiên cứu trước}
-\fF\centering
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
-\hline
- & \textbf{Nghiên cứu trước} & \textbf{MTEval} \\
-\hline
-Dữ liệu & Kết quả tổng theo MR hoặc bộ test & Từng cặp test, độ phủ từng bên, từng mutant \\
-Cỡ bộ test & Phần lớn không cố định & Cố định $k$, thử 25, 50, 100 \\
-Mốc so sánh & Phần lớn là độ phủ dòng & Độ phủ nhánh, mốc mạnh hơn trên dữ liệu này \\
-Đáp án & Mỗi bài một kiểu & Một đáp án chung, bỏ kill do crash \\
-Kết luận & ``Có tương quan'' & Cận trên của lợi thế, có Holm \\
-Kiểm chứng công cụ & Ít nêu & Đối chứng bằng điểm ngẫu nhiên: $\tau_b=-0{,}02$ \\
-\hline
-\end{tabular}
-
-\medskip\raggedright
-Hàm tính MC cho kết quả trùng với mã của tác giả gốc. Mỗi cách đo trong framework đều ghi nguồn và mức độ bám sát bài gốc.
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} các lựa chọn này làm cách đo mới khó thắng hơn, nên kết quả thắng nếu có sẽ đáng tin hơn.}
+% One slide. Mean tau_b on the 10 common systems: code/experiments/full_v1/results/meta/table4_rq1.csv (k = 100; C_line is constant on tcas).
+\begin{frame}{\slidetitle{3.4. Cải tiến so với nghiên cứu trước}{Sáu cải tiến để kết quả so sánh đáng tin hơn}}
+\begin{canvas}
+\node[tx,font=\fT] at (0,0) {\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{4bp}%
+\begin{tabular}{L{58bp}L{88bp}>{\columncolor{htint}}L{114bp}L{120bp}}
+\textbf{Khía cạnh} & \textbf{Nghiên cứu trước} & \textbf{MTEval} & \textbf{Bằng chứng trong thực nghiệm} \\ \hline
+\textbf{Dữ liệu} & \textcolor{hmuted}{Kết quả tổng theo MR hoặc theo bộ test} & Từng cặp test, độ phủ từng bên, từng mutant & 49.604 cặp test, 11/11 gói đạt kiểm tra \\ \rowrule
+\textbf{Cỡ bộ test} & \textcolor{hmuted}{Phần lớn không cố định} & Cố định $k$, thử 25, 50 và 100 & $\tau_b$ của độ phủ nhánh: 0,51 khi thả cỡ, 0,13 khi đã khử cỡ \\ \rowrule
+\textbf{Mốc so sánh} & \textcolor{hmuted}{Phần lớn là độ phủ dòng} & Độ phủ nhánh, mốc mạnh hơn trên dữ liệu này & $\tau_b$ trung bình trên 10 hệ thống chung: nhánh 0,10, dòng 0,07 \\ \rowrule
+\textbf{Đáp án} & \textcolor{hmuted}{Mỗi bài một kiểu} & Một đáp án chung, bỏ kill do crash và timeout & DuckDB: từ 940 còn 613 mutant bị kill \\ \rowrule
+\textbf{Kết luận} & \textcolor{hmuted}{``Có tương quan''} & Cận trên của lợi thế, có hiệu chỉnh Holm & Kiểm định cũ 0/887, tính lại 9/36 có ý nghĩa \\ \rowrule
+\textbf{Kiểm chứng\newline công cụ} & \textcolor{hmuted}{Ít nêu} & Đối chứng bằng điểm ngẫu nhiên, so với mã gốc, ghi nguồn từng cách đo & Điểm ngẫu nhiên: $\tau_b=-0{,}02$; hàm MC trùng mã của tác giả \\ \rowrule
+\end{tabular}};
+\bottombar{Các lựa chọn này khiến một cách đo mới khó thắng hơn, nên nếu có kết quả thắng thì kết quả đó đáng tin hơn.}
+\end{canvas}
 \end{frame}

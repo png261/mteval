@@ -1,25 +1,31 @@
-% One slide.
-\begin{frame}{3.3. Khung đánh giá}
-\fF
-\begin{enumerate}
-  \item \textbf{Lấy bộ test cùng cỡ:} mỗi bộ đúng $k=100$ cặp, chia đều cho các MR; 300 bộ mỗi hệ thống.
-  \item \textbf{Chấm:} mỗi bộ test có một điểm của cách đo và một MS.
-  \item \textbf{Đo tương quan hạng:} Kendall $\tau_b$ giữa hai cột điểm. $\tau_b=1$ là xếp hạng giống hệt, $0$ là không liên quan.
-  \item \textbf{So với mốc:} $\Delta\tau=\tau_b(\text{cách đo})-\tau_b(\text{độ phủ nhánh})$ trên từng hệ thống.
-  \item \textbf{Kết luận trên 11 hệ thống:} trung bình $\Delta\tau$, khoảng tin cậy (CI) 95\%, chỉnh Holm vì kiểm nhiều cách đo cùng lúc.
-\end{enumerate}
-\medskip
-\centering
-\begin{tabular}{@{}ll@{}}
-\hline
-\textbf{Nhãn RQ1} & \textbf{Điều kiện} \\
-\hline
-tốt hơn / kém hơn & có ý nghĩa sau Holm \\
-tương đương & cả CI nằm trong $\pm0{,}05$ \\
-không tốt hơn & cận trên CI dưới 0,10 \\
-chưa kết luận được & các trường hợp còn lại \\
-\hline
-\end{tabular}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} đơn vị phân tích là hệ thống, nên chạy thêm bộ test không làm kết luận chắc hơn, chỉ thêm hệ thống mới làm được.}
+% One slide. The intervals on the right only illustrate the rule, they are not data.
+\begin{frame}{\slidetitle{3.3. Khung đánh giá}{Năm bước, từ bộ test cùng cỡ đến kết luận}}
+\begin{canvas}
+\draw[hline,line width=0.8bp] (6.5,-8) -- (6.5,-160);
+\foreach \i/\y/\h/\t in {1/0/{Lấy bộ test cùng cỡ}/{Mỗi bộ đúng $k=100$ cặp, chia đều cho các MR; 300 bộ mỗi hệ thống.},
+                         2/-38/{Chấm điểm}/{Mỗi bộ test có một điểm của cách đo và một MS.},
+                         3/-76/{Đo tương quan hạng}/{Kendall $\tau_b$ giữa hai cột điểm: 1 là xếp hạng giống hệt, 0 là không liên quan.},
+                         4/-114/{So với mốc}/{$\Delta\tau=\tau_b(\text{cách đo})-\tau_b(\text{độ phủ nhánh})$, tính trên từng hệ thống.},
+                         5/-152/{Kết luận}/{Trung bình $\Delta\tau$ qua các hệ thống, khoảng tin cậy (CI) 95\%, hiệu chỉnh Holm~\cite{holm1979simple} vì kiểm nhiều cách đo.}} {
+  \badge{6.5}{\y-6}{\i}
+  \node[tx,font=\fB\bfseries,text=hustink] at (21,\y) {\strut\h};
+  \node[tx,text width=183bp,font=\fT] at (21,\y-10.5) {\strut\t};
+}
+% right: labels of RQ1
+\setaxis{342}{250}
+\node[tx,font=\fB\bfseries,text=hustink] at (222,0) {\strut Quy tắc đặt nhãn cho RQ1};
+\guide[hmuted]{0}{-13}{-146} \guide[hustred,dashed,line width=0.7bp]{0.1}{-13}{-146}
+\foreach \y/\n/\d/\m/\l/\h in {-25/Tốt hơn/có ý nghĩa sau Holm/{0,12}/{0,05}/{0,19},
+                               -52/Không tốt hơn/{cận trên của CI dưới 0,10}/{$-$0,03}/{$-$0,10}/{0,04},
+                               -79/Tương đương/{cả CI nằm trong $\pm$0,05}/{0,00}/{$-$0,035}/{0,035},
+                               -106/Chưa kết luận được/các trường hợp còn lại/{0,045}/{$-$0,08}/{0,17},
+                               -133/Kém hơn/có ý nghĩa sau Holm/{$-$0,12}/{$-$0,19}/{$-$0,05}} {
+  \node[cw,font=\fB\bfseries,text=hustink] at (222,\y+4.5) {\n}; \node[cw,note] at (222,\y-5) {\d};
+  \cibar{\y}{\m}{\l}{\h}
+  \ifnum\y>-133 \sep{222}{412}{\y-13.5}\fi
+}
+\node[note] at (342,-151) {0}; \node[note] at (367,-151) {0,10};
+\node[ce,note] at (412,-160) {Vị trí $\Delta\tau$ và CI 95\%; hình minh họa, không phải số liệu.};
+\node[tx,font=\fT,text width=190bp] at (222,-170) {\strut\textbf{Đơn vị phân tích là hệ thống.} Chạy thêm bộ test không làm kết luận chắc hơn, chỉ thêm hệ thống mới làm được.};
+\end{canvas}
 \end{frame}

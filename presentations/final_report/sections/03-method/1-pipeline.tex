@@ -1,19 +1,34 @@
-% One slide.
-\begin{frame}{3.1. Benchmark MTEval: quy trình sáu bước}
-\centering
-\begin{tikzpicture}[D]
-\foreach \i/\x/\y/\s/\t in {1/0/0/soft/{Chọn hệ thống\\và MR đã công bố},2/135/0/soft/{Sinh cặp test,\\giữ cặp hợp lệ},3/270/0/hot/{Đo độ phủ\\từng bên},4/270/-50/box/{Sinh toàn bộ\\mutant (Mull)},5/135/-50/hot/{Chạy cặp test\\trên mutant},6/0/-50/box/{Kiểm tra,\\công bố}}
-  {\node[\s,text width=88bp,minimum height=28bp] (n\i) at (\x,\y) {\t}; \node[chip,inner xsep=3.5bp,inner ysep=1.5bp] at ($(n\i.north west)+(4,0)$) {\i};}
-\draw[arr] (n1)--(n2); \draw[arr] (n2)--(n3); \draw[arr] (n3)--(n4); \draw[arr] (n4)--(n5); \draw[arr] (n5)--(n6);
-\end{tikzpicture}
-
-\medskip\raggedright\fB
-\begin{itemize}
-  \item Chỉ bước 1 và 2 phụ thuộc hệ thống; các bước sau dùng chung công cụ trong Docker cố định phiên bản.
-  \item Bỏ cặp vi phạm MR trên chương trình gốc, cặp chạy mỗi lần một khác và cặp thiếu độ phủ: 52.092 cặp còn 49.604.
-  \item Không tính kill do crash hay timeout, vì khi đó MR chưa thật sự được kiểm.
-  \item Mỗi gói được kiểm tự động: mã băm từng tệp, kill chỉ nằm trên cặp hợp lệ. 11/11 gói đạt.
-\end{itemize}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} độ phủ lưu riêng từng bên của từng cặp, nên tính được mọi cách đo mà không phải chạy lại chương trình.}
+% One slide. Sources: paper Section III; 940 -> 613: code/experiments/full_v1/results/SUMMARY.md.
+\begin{frame}{\slidetitle{3.1. Benchmark MTEval: quy trình sáu bước}{Dữ liệu xây qua sáu bước, được kiểm tra tự động}}
+\begin{canvas}
+\node[tx,font=\fN\bfseries,text=hustred] at (0,0) {\strut Riêng cho từng hệ thống};
+\node[tx,font=\fN\bfseries,text=hmuted] at (140,0) {\strut Dùng chung công cụ, Docker cố định phiên bản};
+\foreach \i/\c/\b/\h/\t in {1/htint/hustred/{Chọn\\hệ thống}/{cùng các MR\\đã công bố},
+                            2/htint/hustred/{Sinh\\cặp test}/{chỉ giữ\\cặp hợp lệ},
+                            3/hsoft/hmuted/{Đo\\độ phủ}/{riêng từng bên\\của mỗi cặp},
+                            4/hsoft/hmuted/{Sinh\\mutant}/{toàn bộ, bằng\\Mull~\cite{denisov2018mull}},
+                            5/hsoft/hmuted/{Chạy cặp test\\trên mutant}/{lập ma trận kill},
+                            6/hsoft/hmuted/{Kiểm tra\\và công bố}/{11 gói\\trên Zenodo}} {
+  \pgfmathsetmacro\x{70*(\i-1)}
+  \card[\c]{\x}{-11}{\x+62}{-78}
+  \badge[\b]{\x+11}{-21}{\i}
+  \node[tx,font=\fH,text=hustink] at (\x+5,-30) {\strut\h};
+  \node[tx,font=\fN] at (\x+5,-50) {\strut\t};
+  \ifnum\i<6 \draw[arr] (\x+63,-44) -- (\x+69.5,-44);\fi
+}
+% bars: 180bp for the 52.092 pairs generated
+\node[tx,font=\fB\bfseries,text=hustink] at (0,-92) {\strut Từ cặp sinh ra đến cặp hợp lệ};
+\card[hline]{0}{-105}{180}{-122}       \node[cw,font=\fB] at (7,-113.5) {\textbf{52.092} cặp sinh ra};
+\card[hustred]{0}{-126}{171.4}{-143}   \node[cw,font=\fB,text=white] at (7,-134.5) {\textbf{49.604} cặp hợp lệ};
+\node[tx,note,text width=182bp] at (0,-148) {Loại 2.488 cặp: vi phạm MR ngay trên chương trình gốc, chạy mỗi lần một khác, hoặc thiếu độ phủ.};
+\stackat{206}{-92}{206}
+\shead{Không tính kill do crash hoặc timeout}
+\stext{Khi đó MR chưa thật sự được kiểm. Riêng DuckDB, số mutant bị kill giảm từ 940 còn 613.}
+\skipdown{5}
+\shead{Độ phủ lưu riêng từng bên của mỗi cặp}
+\stext{Thêm cách đo mới thì không phải chạy lại chương trình.}
+\skipdown{5}
+\shead{11/11 gói đạt kiểm tra tự động}
+\stext{Mỗi tệp khớp mã băm SHA-256, mọi kill nằm trên cặp hợp lệ.}
+\end{canvas}
 \end{frame}

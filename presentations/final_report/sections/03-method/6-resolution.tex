@@ -1,28 +1,33 @@
 % One slide. Priority of the course notice for 01KH. Formula: report, Section 5.5; p-value: mteval.meta_metrics.paired_delta_tau.
-\begin{frame}{3.6. Rà soát độ phân giải của bootstrap và Holm}
-\fF
-Lấy mẫu lại $B$ lần thì giá trị $p$ nhỏ nhất có thể là $2/(B+1)$. Holm nhân giá trị nhỏ nhất với số phép kiểm $m$. Muốn đạt mức 0,05 phải có
-$\frac{2m}{B+1}<0{,}05$.
-
-\medskip
-\centering
-\begin{tabular}{@{}lrrrl@{}}
-\hline
-\textbf{Phân tích} & \textbf{$m$} & \textbf{$B$} & \textbf{$p$ nhỏ nhất sau Holm} & \textbf{Đạt được 0,05?} \\
-\hline
-Bản cũ, ít phép kiểm nhất & 46 & 1.000 & 0,092 & không \\
-Bản cũ, nhiều phép kiểm nhất & 122 & 1.000 & 0,244 & không \\
-Bản hiện tại, trong một hệ thống & 4 & 10.000 & 0,0008 & có \\
-Bản hiện tại, gộp cả 36 phép kiểm & 36 & 10.000 & 0,0072 & có \\
-\hline
-\end{tabular}
-
-\medskip\raggedright
-\begin{itemize}
-  \item Bản cũ không có kết quả nào có ý nghĩa, vì thiết kế đó không thể cho ra kết quả khác.
-  \item Tính lại: \textbf{9/36} phép so sánh có ý nghĩa, gồm cả bốn kết quả của MC.
-  \item Kiểm định giữa các hệ thống dùng phân phối $t$ nên không bị giới hạn này. Điểm yếu ở đó là chỉ có 11 hệ thống.
-\end{itemize}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} trước khi đọc ``không có ý nghĩa'', phải kiểm xem phép kiểm có thể cho ra ``có ý nghĩa'' không.}
+\begin{frame}{\slidetitle{3.6. Rà soát độ phân giải của bootstrap và Holm}{Thiết kế cũ không thể cho ra $p<0{,}05$}}
+\begin{canvas}
+\foreach \x/\c/\h/\f in {0/hsoft/{Bootstrap $B$ lần}/{$p$ nhỏ nhất $=2/(B+1)$},
+                         141/hsoft/{Holm nhân với số phép so $m$}/{$p$ nhỏ nhất $=2m/(B+1)$},
+                         282/htint/{Muốn đạt mức 0,05}/{$2m/(B+1)<0{,}05$}} {
+  \card[\c]{\x}{0}{\x+130}{-34}
+  \node[cw,note] at (\x+8,-10) {\h}; \node[cw,font=\fF\bfseries,text=hustink] at (\x+8,-23) {\f};
+  \ifnum\x<282 \draw[arr] (\x+131,-17) -- (\x+140,-17);\fi
+}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,-46) {\strut $p$ nhỏ nhất mà mỗi thiết kế có thể đạt sau Holm};
+\setlogaxis{282}{50}
+\fill[htint] ({\plotx{0.05}},-60) rectangle (282,-152);
+\foreach \v/\t in {0.001/{0,001},0.01/{0,01},0.1/{0,1}} {\guide{\v}{-60}{-152} \node[note] at ({\plotx{\v}},-158) {\t};}
+\guide[hustred,dashed,line width=0.7bp]{0.05}{-60}{-152} \node[ce,font=\fN\bfseries,text=hustred] at ({\plotx{0.05}-2},-65) {0,05};
+\foreach \y/\n/\m/\b/\v/\c in {-73/{Bản cũ, ít phép so nhất}/46/1.000/{0,092}/hustred,
+                               -95/{Bản cũ, nhiều phép so nhất}/122/1.000/{0,244}/hustred,
+                               -117/{Hiện tại, trong một hệ thống}/4/10.000/{0,0008}/hblue,
+                               -139/{Hiện tại, gộp cả 36 phép so}/36/10.000/{0,0072}/hblue} {
+  \node[cw,font=\fT\bfseries,text=hustink] at (0,\y+4) {\n}; \node[cw,note] at (0,\y-5) {$m=\m$, $B=\b$};
+  \plotnum{\v}{\plotM}
+  \fill[\c] ({\plotx{\plotM}},\y) circle[radius=2.6bp]; \node[cw,font=\fT\bfseries,text=hustink] at ({\plotx{\plotM}+5},\y) {\v};
+}
+\draw[hline,line width=0.4bp] (118,-152) -- (282,-152);
+\card{300}{-46}{412}{-152}
+\stackat{309}{-52}{96}
+\shead{Phép so có ý nghĩa sau Holm}
+\node[cw,note] at (309,-87) {Bản cũ};   \node[anchor=west,inner sep=0,font=\fS,text=hmuted] at (342,-87) {0/887};
+\node[cw,note] at (309,-107) {Tính lại}; \node[anchor=west,inner sep=0,font=\fS,text=hustred] at (342,-107) {9/36};
+\node[tx,font=\fN,text width=98bp] at (309,-119) {gồm cả bốn kết quả của MC. Con số 0/887 cũ không phải là bằng chứng.};
+\bottombar{Kiểm định giữa các hệ thống dùng phân phối $t$ nên không bị giới hạn này. Điểm yếu ở đó là chỉ có 11 hệ thống.}
+\end{canvas}
 \end{frame}
