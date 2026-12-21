@@ -59,6 +59,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Dựng lại tcas, tot_info, replace, schedule, schedule2, print_tokens và đối chiếu với các gói trên Zenodo.
 - Chạy lại để đo độ ổn định của kill.
 - Phân tích lỗi cài sẵn, lỗi thật và độ lệch của mutant; viết báo cáo kiểm chứng và bản sửa Mục III.
+- *Bằng chứng:* [nhánh `vietnnq-tcas-repro`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/runs), thư mục `runs/2026-11-28_tcas_repro`, `runs/2026-11-28_totinfo_replace_repro`, `runs/2026-11-28_schedule_schedule2_printtokens_repro`, `runs/2026-11-28_kill_stability` và `runs/2026-12-01_seeded_faults_mutant_bias`; báo cáo kiểm chứng và bản sửa Mục III trong thư mục [`vietnnq/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/vietnnq).
 
 **Dương Minh Đức** — trưởng nhóm nhỏ 2 (TV1)
 - *Kết quả:* pipeline phân tích chính và lời giải đầu tiên cho ba RQ.
