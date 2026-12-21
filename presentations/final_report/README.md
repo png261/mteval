@@ -10,6 +10,7 @@ Complete for submission round 3; the PDF is [`../final_report.pdf`](../final_rep
 | Title slide and agenda | `sections/00-title.tex` |
 | Part N (heading, slide order) | `sections/0N-name.tex` |
 | One slide | `sections/0N-name/K-name.tex` |
+| Shared canvas, text blocks, tables, plots | `components.tex` |
 | References, thank-you | `sections/90-closing.tex` |
 | Backup slides | `sections/99-backup.tex` |
 

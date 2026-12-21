@@ -1,23 +1,22 @@
 % One slide.
-\begin{frame}{1.2. Khoảng trống nghiên cứu}
-\fF
-\textbf{Khoảng trống:} MT chưa có bộ benchmark và khung đánh giá chung cho các cách đo độ đủ. Mỗi công trình tự đánh giá trên hệ thống riêng, nên:
-\medskip
-\begin{enumerate}
-  \item \textbf{Không so sánh được:} khác hệ thống, khác MR, khác cách tính lỗi.
-  \item \textbf{Không cố định cỡ bộ test:} bộ test lớn vừa phủ nhiều mã vừa bắt nhiều lỗi, nên cách đo nào cũng trông có vẻ tốt.
-  \item \textbf{Thiếu dữ liệu:} chưa có bộ dữ liệu công khai nào gồm đủ cặp test có nhãn MR, độ phủ từng bên và ma trận kill.
-\end{enumerate}
-\medskip
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
-\hline
-\textbf{Bài được giao} & \textbf{Liên quan tới đề tài} \\
-\hline
-Metamorphic Coverage (MC) & Cách đo mới cho MT, chưa ai đánh giá lại độc lập \\
-NameRTS & Chọn test hồi quy; chạy tới mã thay đổi chưa phải là phát hiện lỗi \\
-Sinh test bằng LLM & Phân loại bằng chứng cho một bộ test tốt \\
-\hline
-\end{tabular}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} chưa có nghiên cứu nào so sánh các cách đo của MT trên cùng cặp test với cỡ bộ test cố định.}
+\begin{frame}{\slidetitle{1.2. Khoảng trống nghiên cứu}{Chưa có phép so sánh công bằng giữa các cách đo}}
+\begin{canvas}
+\node[tx,text width=412bp] at (0,0) {MT chưa có bộ benchmark và khung đánh giá chung cho các cách đo độ đủ. Mỗi công trình tự đánh giá, nên:};
+\foreach \x/\i/\h/\t in {0/1/Không so sánh được/{Mỗi công trình dùng hệ thống, MR và cách tính lỗi riêng.},
+                         141/2/Không cố định cỡ bộ test/{Bộ lớn phủ nhiều mã và phát hiện nhiều lỗi, nên cách đo nào cũng trông tốt.},
+                         282/3/Thiếu dữ liệu từng cặp/{Chưa bộ công khai nào đủ nhãn MR, độ phủ từng bên và ma trận kill.}} {
+  \card{\x}{-18}{\x+130}{-74}
+  \badge{\x+13}{-30}{\i}
+  \node[cw,font=\fB\bfseries,text=hustink] at (\x+24,-30) {\h};
+  \node[tx,text width=120bp] at (\x+7,-41) {\t};
+}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,-91) {Ba bài báo được giao cùng hỏi: bằng chứng nào cho thấy kiểm thử đã đủ tốt?};
+\node[tx,font=\fT] at (0,-107) {\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{110bp}@{\hspace{8bp}}L{148bp}@{\hspace{8bp}}L{138bp}}
+\textbf{Bài báo} & \textbf{Nội dung} & \textbf{Điều nhóm rút ra} \\ \hline
+\textbf{Metamorphic Coverage (MC)}~\cite{ba2026mc} & Đếm phần mã mà đúng một trong hai bên của cặp test chạy qua & Cách đo mới cho MT; theo tìm hiểu của nhóm, chưa ai đánh giá lại độc lập \\ \rowrule
+\textbf{NameRTS}~\cite{wang2026namerts} & Chọn test hồi quy cho Python dựa vào tên & Chạy tới mã thay đổi chưa phải là phát hiện lỗi \\ \rowrule
+\textbf{Sinh test bằng LLM}~\cite{liang2026llmtestgen} & Tổng quan 95 nguồn, phân loại bằng chứng về một bộ test tốt & Báo cáo riêng kết quả với mutant và với lỗi cài sẵn \\ \rowrule
+\end{tabular}};
+\end{canvas}
 \end{frame}

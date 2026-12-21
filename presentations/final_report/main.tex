@@ -10,7 +10,7 @@
 % =====================================================================
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[no-math]{fontspec}
-\usepackage{array}
+\usepackage{array,colortbl,multicol}
 \usetheme{HUST}
 \HUSTfootleft{Nhóm KHMT 05 \textperiodcentered{} Đề tài KH-01}
 \HUSTfootcenter{ĐẠI HỌC BÁCH KHOA HÀ NỘI \textperiodcentered{} MTEval}
@@ -21,6 +21,9 @@
 \definecolor{hteal}{HTML}{0F766E}
 \definecolor{hamberline}{HTML}{B45309}
 \definecolor{hgreen}{HTML}{15803D}
+\setbeamertemplate{bibliography item}[text]
+\setbeamercolor{bibliography entry author}{fg=hink}
+\input{components} % canvas, text blocks, tables and plots shared by the slides
 
 \newif\ifshownotes
 \shownotesfalse  % \shownotestrue để hiện ghi chú khi tập nói

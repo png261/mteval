@@ -1,0 +1,88 @@
+% Drawing components shared by the slides, loaded by main.tex on top of beamerthemeHUST.sty (the theme itself is unchanged).
+% Unit: 1bp. A content slide draws in a canvas of 412 x 196 bp: the origin is the top left corner, y goes down (negative).
+% Example of a complete slide: sections/01-problem/1-context.tex.
+
+% ---------- Colours and font sizes added to those of the theme ----------
+\definecolor{hblue}{HTML}{2563A8}   % plots: better than the baseline
+\definecolor{hslate}{HTML}{94A3B8}  % plots: not significant, second series
+\newcommand{\fT}{\fontsize{7.2}{8.8}\selectfont}             % tables
+\newcommand{\fM}{\fontsize{10.5}{12.5}\selectfont\bfseries}  % medium number, RQ label
+\newcommand{\fS}{\fontsize{15}{17}\selectfont\bfseries}      % large number
+\newcommand{\hot}[1]{\textcolor{hustred}{\textbf{#1}}}       % term or number to look at first
+
+% ---------- Frame title in two lines ----------
+% \begin{frame}{\slidetitle{1.1. Topic}{Message of the slide}}
+\newcommand{\slidetitle}[2]{\lineskiplimit=-\maxdimen{\mdseries\fontsize{6.8}{6.8}\selectfont\color{white!82!hustred}#1}\\[-2.2bp]#2\strut}
+
+% ---------- Canvas ----------
+\newenvironment{canvas}
+  {\begin{slidebody}\begin{tikzpicture}[D]\useasboundingbox (0,0) rectangle (412,-196);}
+  {\end{tikzpicture}\end{slidebody}}
+
+\tikzset{
+  tx/.style={anchor=north west,inner sep=0,outer sep=0,font=\fB,text=hink,align=flush left}, % free text
+  note/.style={font=\fN,text=hmuted},                                                        % secondary text
+  cw/.style={anchor=mid west,inner sep=0,outer sep=0,font=\fT,text=hink},                    % table cell, left
+  cc/.style={cw,anchor=mid},                                                                 % table cell, centred
+  ce/.style={cw,anchor=mid east},                                                            % table cell, right
+  thead/.style={font=\fT\bfseries,text=hustink},                                             % table head
+  pill/.style={fill=#1,text=white,font=\fH,rounded corners=5bp,inner xsep=6bp,inner ysep=2.4bp},
+  term/.style={anchor=north west,fill=hustink,text=white,font=\fC,rounded corners=2.5bp,inner xsep=6bp,inner ysep=5bp,align=flush left},
+}
+
+% \card[colour]{x1}{y1}{x2}{y2}: background of a block; \sep{x1}{x2}{y}: thin separator; \headrule{x1}{x2}{y}: rule under a table head
+\newcommand{\card}[5][hsoft]{\fill[#1,rounded corners=2.5bp] (#2,#3) rectangle (#4,#5);}
+\newcommand{\sep}[3]{\draw[hline,line width=0.4bp] (#1,#3) -- (#2,#3);}
+\newcommand{\headrule}[3]{\draw[hustink,line width=0.7bp] (#1,#3) -- (#2,#3);}
+% \bottombar{text}: conclusion bar of the theme, at the bottom of the canvas
+\newcommand{\bottombar}[2][]{\node[takeaway,anchor=south west,text width=394bp,#1] at (0,-194) {#2};}
+% \badge[colour]{x}{y}{number}
+\newcommand{\badge}[4][hustred]{\node[circle,fill=#1,text=white,font=\fH,inner sep=0,minimum size=12.5bp] at (#2,#3) {#4};}
+
+% ---------- Text blocks placed under each other: no coordinates to recompute when a text changes ----------
+% \stackat{x}{y}{width} starts a stack; \shead, \stext and \sitem add a heading, a paragraph, a bullet; \skipdown adds space;
+% \sbadge{n} puts a number on the left of the next line.
+\newcommand{\stackat}[3]{\coordinate (cur) at (#1,#2);\def\stackw{#3}}
+\newcommand{\skipdown}[1]{\coordinate (cur) at ([yshift=-#1bp]cur);}
+\newcommand{\stext}[2][]{\node[tx,text width=\stackw bp,#1] (last) at (cur) {\strut#2\strut};\coordinate (cur) at (last.south west);}
+\newcommand{\shead}[2][]{\stext[font=\fB\bfseries,text=hustink,#1]{#2}}
+\newcommand{\sitem}[2][]{%
+  \node[tx,#1] at (cur) {\strut\raisebox{0.6bp}{\fontsize{5}{5}\selectfont\tri}};%
+  \node[tx,text width=\stackw bp-8bp,#1] (last) at ([xshift=8bp]cur) {\strut#2\strut};%
+  \coordinate (cur) at ([xshift=-8bp]last.south west);}
+\newcommand{\sbadge}[2][hustred]{\node[circle,fill=#1,text=white,font=\fH,inner sep=0,minimum size=12.5bp] at ([xshift=-14bp,yshift=-5bp]cur) {#2};}
+
+% ---------- Tables ----------
+% \rowrule: light rule between two rows of a tabular (\hline stays the dark rule under the head)
+\newcommand{\rowrule}{\arrayrulecolor{hline}\hline\arrayrulecolor{hustink}}
+% \better{+0,45} and \worse{$-$0,28}: coloured cells, significant after Holm
+\newcommand{\better}[1]{\cellcolor{hblue}\textcolor{white}{\textbf{#1}}}
+\newcommand{\worse}[1]{\cellcolor{hustred}\textcolor{white}{\textbf{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ---------- Plots: each number is written once, the label and the mark both read it ----------
+% \plotnum{printed number}{\cmd}: $-$0{,}08 or 1,59 or 1.504 as printed on the slide -> -0.08, 1.59, 1504 for the drawing
+\ExplSyntaxOn
+\NewDocumentCommand{\plotnum}{mm}{
+  \str_set:Nx \l_tmpa_str {#1}
+  \str_remove_all:Nn \l_tmpa_str {$}
+  \str_remove_all:Nn \l_tmpa_str {+}
+  \str_remove_all:Nn \l_tmpa_str {.}
+  \str_replace_all:Nnn \l_tmpa_str {{,}} {.}
+  \str_replace_all:Nnn \l_tmpa_str {,} {.}
+  \tl_set_eq:NN #2 \l_tmpa_str
+}
+\ExplSyntaxOff
+% \setaxis{x of 0}{bp per unit} or \setlogaxis{x of 1}{bp per factor 10} sets the scale of a plot; \plotx{value} is then the x position
+\newcommand{\setaxis}[2]{\def\plotx##1{#1+(#2)*(##1)}}
+\newcommand{\setlogaxis}[2]{\def\plotx##1{#1+(#2)*log10(##1)}}
+% \cibar[colour]{y}{estimate}{low}{high}: point estimate with its confidence interval; \cibar* draws a diamond instead of a dot
+\NewDocumentCommand{\cibar}{sO{hustink}mmmm}{%
+  \plotnum{#4}{\plotM}\plotnum{#5}{\plotL}\plotnum{#6}{\plotH}%
+  \draw[#2,line width=1.1bp] ({\plotx{\plotL}},#3) -- ({\plotx{\plotH}},#3);%
+  \IfBooleanTF{#1}{\fill[#2,shift={({\plotx{\plotM}},#3)}] (0,2.9) -- (2.9,0) -- (0,-2.9) -- (-2.9,0) -- cycle;}
+    {\fill[#2] ({\plotx{\plotM}},#3) circle[radius=2.2bp];}}
+% \guide[style]{value}{y1}{y2}: vertical guide at a value of the axis
+\newcommand{\guide}[4][]{\draw[hline,line width=0.4bp,#1] ({\plotx{#2}},#3) -- ({\plotx{#2}},#4);}

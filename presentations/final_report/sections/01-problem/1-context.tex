@@ -1,34 +1,28 @@
 % One slide.
-\begin{frame}{1.1. Bối cảnh: kiểm thử biến hình}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}\small
-\textbf{Vấn đề oracle:} với nhiều chương trình, không ai biết trước kết quả đúng.
-
-\medskip
-\textbf{Kiểm thử biến hình (MT)} không kiểm từng kết quả mà kiểm \emph{quan hệ} giữa các kết quả (MR).
-
-\medskip
-Ví dụ: chương trình tính tổng một dãy, MR là ``đảo thứ tự thì tổng không đổi''.
-\begin{itemize}
-  \item Bản đúng: $[3,5,2]$ và $[2,5,3]$ đều ra 10
-  \item Bản lỗi bỏ sót phần tử cuối: ra 8 và 7, vi phạm MR, phát hiện lỗi
-\end{itemize}
-Không cần biết trước tổng đúng là bao nhiêu.
-\end{column}
-\begin{column}{0.46\textwidth}
-\centering
-\begin{tikzpicture}[D]
-\node[chipgray] (p) at (0,0) {Một cặp test};
-\node[box,text width=62bp] (a) at (-46,-40) {Đầu vào nguồn $t_a$};
-\node[box,text width=62bp] (b) at (46,-40) {Đầu vào biến đổi $t_b$};
-\node[soft,text width=62bp] (pa) at (-46,-82) {Chạy chương trình};
-\node[soft,text width=62bp] (pb) at (46,-82) {Chạy chương trình};
-\node[hot,text width=150bp] (r) at (0,-124) {Hai kết quả có thỏa MR không?};
-\draw[arr] (p) -- (a); \draw[arr] (p) -- (b); \draw[arr] (a) -- (b);
-\draw[arr] (a) -- (pa); \draw[arr] (b) -- (pb); \draw[arr] (pa) -- (r); \draw[arr] (pb) -- (r);
-\end{tikzpicture}
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} có bộ test MT rồi, người kiểm thử vẫn cần biết bộ test đó đã đủ tốt chưa.}
+\begin{frame}{\slidetitle{1.1. Bối cảnh: kiểm thử biến hình (MT)}{MT tìm lỗi mà không cần biết trước đáp án đúng}}
+\begin{canvas}
+\stackat{0}{-3}{160}
+\shead{Vấn đề oracle}
+\stext{Với nhiều chương trình, không ai biết trước kết quả nào là đúng.}
+\skipdown{11}
+\shead{Kiểm thử biến hình~\cite{chen1998metamorphic}}
+\stext{Không kiểm từng kết quả, mà kiểm \textbf{quan hệ} giữa các kết quả. Quan hệ đó gọi là quan hệ biến hình (MR).}
+\skipdown{11}
+\shead{Ví dụ: hàm tính tổng một dãy}
+\stext{MR: đảo thứ tự dãy thì tổng không đổi. Không cần biết tổng đúng là bao nhiêu.}
+% right: the same pair of inputs on the correct and on the faulty version
+\node[tx,note,text width=50bp] at (180,-8) {Kết quả của hàm với mỗi đầu vào};
+\card{234}{-4}{304}{-40} \card{342}{-4}{412}{-40}
+\node[note] at (269,-13) {Đầu vào nguồn $t_a$};    \node[font=\fM,text=hustink] at (269,-28) {[3, 5, 2]};
+\node[note] at (377,-13) {Đầu vào biến đổi $t_b$}; \node[font=\fM,text=hustink] at (377,-28) {[2, 5, 3]};
+\draw[arr] (306,-26) -- node[lab,above] {đảo thứ tự} (340,-26);
+\foreach \y/\n/\d/\a/\r/\b/\c/\t in {-73/Bản đúng/cộng đủ mọi phần tử/10/{10 = 10}/10/hblue/{thỏa MR},
+                                     -125/Bản lỗi/bỏ sót phần tử cuối/8/{8 $\neq$ 7}/7/hustred/{vi phạm MR, lộ lỗi}} {
+  \sep{180}{412}{\y+25}
+  \node[tx,anchor=west,text width=48bp] at (180,\y) {\textbf{\n}\\{\fN\color{hmuted}\d}};
+  \node[font=\fS,text=hustink] at (269,\y) {\a}; \node[font=\fS,text=hustink] at (377,\y) {\b};
+  \node[font=\fB\bfseries,text=hustink] at (323,\y+9) {\r}; \node[pill=\c] at (323,\y-6) {\t};
+}
+\bottombar[font=\fF]{\textbf{Câu hỏi của đề tài:} đã có một bộ test MT, làm sao biết bộ test đó đủ tốt?}
+\end{canvas}
 \end{frame}

@@ -1,19 +1,43 @@
-% Title slide and agenda (agenda is generated from the \section titles).
+% Title slide and agenda.
 % ============================== Trang bìa ==============================
 {\setbeamertemplate{background}{\HUSTtitlebg}
 \begin{frame}[plain]
 \HUSTtitledecor
 \begin{tikzpicture}[remember picture,overlay]
-\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-75bp)$) {\parbox[t]{330bp}{\raggedright
+\node[anchor=north west,inner sep=0] at ($(current page.north west)+(17bp,-71bp)$) {\parbox[t]{232bp}{\raggedright
   {\color{hustred}\bfseries\fontsize{8}{10}\selectfont BÁO CÁO TIỂU LUẬN (BẢO VỆ)}\\[3bp]
   {\color{hustred}\bfseries\fontsize{20.7}{24}\selectfont MTEval}\\[2bp]
-  {\color{hustred}\bfseries\fontsize{14.3}{18}\selectfont Bộ benchmark và đánh giá thực nghiệm\\các tiêu chí đủ của kiểm thử biến hình}\\[10bp]
-  {\bfseries\fontsize{12}{14}\selectfont Nhóm KHMT 05\\Đề tài: KH-01}\\[3bp]
-  {\fontsize{9}{11}\selectfont IT5440 \textperiodcentered{} GVHD: PGS.TS. Huỳnh Quyết Thắng \textperiodcentered{} 12/2026}}};
+  {\color{hustred}\bfseries\fontsize{11.6}{14.6}\selectfont Bộ benchmark và đánh giá thực nghiệm\\các tiêu chí đủ của kiểm thử biến hình}\\[4bp]
+  {\itshape\color{hustgray}\fontsize{6.8}{8.4}\selectfont MTEval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing\par}\vspace{9bp}
+  {\bfseries\fontsize{11}{13}\selectfont Nhóm KHMT 05 \textperiodcentered{} Đề tài KH-01}\\[3bp]
+  {\fontsize{8.4}{10.4}\selectfont IT5440 \textperiodcentered{} GVHD: PGS.TS. Huỳnh Quyết Thắng \textperiodcentered{} 12/2026}}};
+\begin{scope}[shift={($(current page.north west)+(252bp,-71bp)$)},x=1bp,y=1bp]
+  \node[tx,font=\fB\bfseries,text=hustred] at (0,0) {Thành viên};
+  \foreach \i/\m/\n/\r in {0/20262224M/Nguyễn Hữu Phương/{(nhóm trưởng)},1/20252582M/Nguyễn Đức Huy/,2/20262095M/Vũ Thị Hạnh Trang/,
+                           3/20262087M/Dương Minh Đức/,4/20262089M/Nguyễn Khánh Chi/,5/20262096M/Nguyễn Nho Quốc Việt/,6/20262437M/Nguyễn Đình Quang Anh/}
+    {\node[cw,font=\fN,text=hmuted] at (0,-19-13.6*\i) {\m}; \node[cw,text=hustink] at (38,-19-13.6*\i) {\n{} {\fN\color{hmuted}\r}};}
+\end{scope}
 \end{tikzpicture}
 \end{frame}}
 
-\begin{frame}{Nội dung}
-\tableofcontents
+% Agenda. Each \section stores the number of the first slide of its part (labels part1 ... part5), so the slide ranges follow the deck.
+\makeatletter
+\AtBeginSection{\immediate\write\@auxout{\string\newlabel{part\thesection}{{\the\numexpr\value{framenumber}+1\relax}{}{}{}{}}}}
+\makeatother
+\newcommand{\partslides}[2]{\getrefnumber{#1}--\the\numexpr\getrefnumber{#2}-1\relax}
+\begin{frame}{\slidetitle{Cấu trúc báo cáo}{Nội dung}}
+\begin{canvas}
+\foreach \i/\h/\d/\s in {1/{Đặt vấn đề}/{Bối cảnh MT, khoảng trống nghiên cứu, câu hỏi nghiên cứu và đóng góp, tính mới}/{\partslides{part1}{part2}},
+                         2/{Cơ sở lý thuyết}/{Độ phủ, mutant, mutation score; năm nhóm cách đo}/{\partslides{part2}{part3}},
+                         3/{Phương pháp}/{Benchmark sáu bước, các hệ thống, khung đánh giá, cải tiến, tính chất và phản ví dụ, bootstrap và Holm}/{\partslides{part3}{part4}},
+                         4/{Thực nghiệm và kết quả}/{Thiết lập, RQ1 (kể cả lỗi cài sẵn), RQ2, RQ3, kiểm tra chéo, kết quả âm, thảo luận}/{\partslides{part4}{part5}},
+                         5/{Kết luận}/{Kết luận, tái lập kết quả (trình diễn công cụ), tài liệu tham khảo, hỏi đáp}/{\getrefnumber{part5}--\insertmainframenumber}} {
+  \pgfmathsetmacro\y{-20-38.5*(\i-1)}
+  \node[circle,fill=hustred,text=white,font=\fM,inner sep=0,minimum size=23bp] at (12,\y) {\i};
+  \node[cw,font=\fM,text=hustink] at (34,\y+6) {\h};
+  \node[cw,font=\fT,text=hmuted] at (34,\y-8) {\d};
+  \node[ce,font=\fB\bfseries,text=hustink] at (412,\y+6) {Slide \s};
+  \ifnum\i<5 \sep{34}{412}{\y-19}\fi
+}
+\end{canvas}
 \end{frame}
-
