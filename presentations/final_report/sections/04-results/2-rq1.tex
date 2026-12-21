@@ -1,26 +1,33 @@
-% One slide.
-\begin{frame}{4.2. RQ1: Hiệu quả các cách đo}
-\fB\centering
-\begin{tabular}{@{}lrlrl@{}}
-\hline
-\textbf{Cách đo} & \textbf{Số hệ thống} & \textbf{$\Delta\tau$ trung bình [CI 95\%]} & \textbf{Dương} & \textbf{Kết luận} \\
-\hline
-MC & \vNMC & \vDMC{} [\vLoMC; \vHiMC] & \vPosMC/\vNMC & chưa kết luận được \\
-BCMD & \vNBCMD & \vDBCMD{} [\vLoBCMD; \vHiBCMD] & \vPosBCMD/\vNBCMD & không tốt hơn \\
-k-MR & \vNKMR & \vDKMR{} [\vLoKMR; \vHiKMR] & \vPosKMR/\vNKMR & không tốt hơn \\
-TD & \vNTD & \vDTD{} (chỉ replace) & \vPosTD/\vNTD & không kiểm định được \\
-TSDm & \vNTSD & \vDTSD{} [\vLoTSD; \vHiTSD] & \vPosTSD/\vNTSD & không tốt hơn \\
-\hline
-\end{tabular}
-
-\medskip\raggedright
-\begin{itemize}
-  \item Không cách đo nào chắc chắn hơn độ phủ nhánh.
-  \item BCMD và k-MR: dữ liệu loại trừ lợi thế từ 0,10 trở lên.
-  \item TSDm có xu hướng kém hơn: CI nằm dưới 0 nhưng chưa có ý nghĩa sau Holm ($p=\vPHTSD$).
-  \item TD chỉ tính được trên replace, hệ thống duy nhất có đầu vào dạng văn bản phù hợp.
-  \item Trên hai CSDL của bài MC gốc: MC hơn ở DuckDB (0,39 so với 0,18), ngang nhau ở SQLite (0,12).
-\end{itemize}
-\vfill
-{\fB\color{hmuted}\textbf{Trả lời RQ1:} không. MC còn bỏ ngỏ vì hơn hẳn ở vài hệ thống nhưng không hơn ở các hệ thống còn lại.}
+% One slide. Numbers: \v... macros (paper/content/vi/tables/v3-numbers.tex); the plot reads the same macros.
+\begin{frame}{\slidetitle{4.2. RQ1: Hiệu quả các cách đo}{RQ1: chưa cách đo nào chắc chắn hơn độ phủ nhánh}}
+\begin{canvas}
+\setaxis{124}{265}
+\foreach \x/\a/\t in {0/west/{Cách đo},124/center/{Kém hơn $\leftarrow\Delta\tau\rightarrow$ tốt hơn},188/west/{$\Delta\tau$ trung bình [CI 95\%]},335/west/{Kết luận}}
+  \node[thead,anchor=\a,inner sep=0] at (\x,-8) {\t};
+\foreach \x/\t in {50/{Số hệ\\thống},286/{Dương\\ở},315/{$p$\\(Holm)}} \node[thead,inner sep=0,align=center] at (\x,-8) {\t};
+\headrule{0}{412}{-19}
+\guide{-0.1}{-19}{-114} \guide[hmuted]{0}{-19}{-114} \guide[hustred,dashed,line width=0.7bp]{0.1}{-19}{-114}
+\foreach \y/\n/\k/\m/\l/\h/\p/\q/\v in {-28.5/MC/\vNMC/\vDMC/\vLoMC/\vHiMC/\vPosMC/\vPHMC/{chưa kết luận được},
+                                        -47.5/BCMD/\vNBCMD/\vDBCMD/\vLoBCMD/\vHiBCMD/\vPosBCMD/\vPHBCMD/{không tốt hơn},
+                                        -66.5/k-MR/\vNKMR/\vDKMR/\vLoKMR/\vHiKMR/\vPosKMR/\vPHKMR/{không tốt hơn},
+                                        -85.5/TSDm/\vNTSD/\vDTSD/\vLoTSD/\vHiTSD/\vPosTSD/\vPHTSD/{không tốt hơn}} {
+  \node[cw,font=\fB\bfseries] at (0,\y) {\n}; \node[cc,font=\fB] at (50,\y) {\k};
+  \cibar{\y}{\m}{\l}{\h}
+  \node[cw,font=\fB] at (188,\y) {\m{} [\l; \h]}; \node[cc,font=\fB] at (286,\y) {\p/\k}; \node[cc,font=\fB] at (315,\y) {\q};
+  \node[cw,font=\fT\bfseries,text=hustink] at (335,\y) {\v}; \sep{0}{412}{\y-9.5}
+}
+\node[cw,font=\fB\bfseries] at (0,-104.5) {TD}; \node[cc,font=\fB] at (50,-104.5) {\vNTD};
+\plotnum{\vDTD}{\plotM}\draw[hmuted,line width=1bp,fill=white] ({\plotx{\plotM}},-104.5) circle[radius=2.2bp];
+\node[cw,font=\fB] at (188,-104.5) {\vDTD{} (chỉ replace)}; \node[cc,font=\fB] at (286,-104.5) {\vPosTD/\vNTD}; \node[cc,font=\fB] at (315,-104.5) {--};
+\node[cw,font=\fT,text=hmuted] at (335,-104.5) {không kiểm định được}; \sep{0}{412}{-114}
+\foreach \v/\t in {-0.1/{$-$0,1},0/0,0.1/{+0,1}} \node[note] at ({\plotx{\v}},-120) {\t};
+\node[ce,note] at (412,-120) {Đường đứt: ngưỡng 0,10. Mỗi hệ thống 300 bộ test, $k=100$.};
+\foreach \a/\b/\c/\h/\t in {0/112/hsoft/{BCMD, k-MR}/{Dữ liệu loại trừ lợi thế từ 0,10 trở lên.},
+                            120/250/hsoft/{TSDm}/{Có xu hướng kém hơn: CI nằm dưới 0, nhưng chưa có ý nghĩa sau Holm.},
+                            258/412/htint/{MC}/{Còn bỏ ngỏ: hơn hẳn ở vài hệ thống. Trên hai CSDL của bài gốc~\cite{ba2026mc}: DuckDB 0,39 so với 0,18; SQLite ngang nhau 0,12.}} {
+  \card[\c]{\a}{-133}{\b}{-194}
+  \node[tx,font=\fB\bfseries,text=hustink] at (\a+8,-138) {\strut\h};
+  \pgfmathsetmacro\w{\b-\a-15}\node[tx,text width=\w bp] at (\a+8,-149) {\strut\t};
+}
+\end{canvas}
 \end{frame}

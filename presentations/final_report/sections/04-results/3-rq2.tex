@@ -1,32 +1,33 @@
-% One slide.
-\begin{frame}{4.5. RQ2: Cách đánh giá làm kết quả đổi bao nhiêu}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}\fF
-\textbf{Không cố định cỡ bộ test} ảnh hưởng lớn nhất.
-\begin{center}
-\begin{tikzpicture}[x=1bp,y=1bp]
-\foreach \y/\l/\v/\w/\c in {0/{Không cố định}/{0,51}/102/hustred,-24/{Đã khử cỡ}/{0,13}/26/hmuted}
- {\node[anchor=east,font=\fB] at (0,\y) {\l}; \fill[\c] (4,\y-7) rectangle (4+\w,\y+7); \node[anchor=west,font=\fH] at (6+\w,\y) {\v};}
-\end{tikzpicture}\\
-{\fN\color{hmuted}$\tau_b$ của độ phủ nhánh với MS, trung bình 11 hệ thống}
-\end{center}
-\begin{itemize}
-  \item Riêng số cặp trong bộ test đã đạt $\tau_b=0{,}67$, dù không nhìn gì tới nội dung test.
-  \item Mức giảm của độ phủ nhánh là 0,38, CI [0,32; 0,44], thấy ở cả 11 hệ thống.
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}\fF
-\textbf{Các lựa chọn khác}
-\begin{itemize}
-  \item Gộp các MR: MC \vPoolMC, BCMD \vPoolBCMD, TSDm \vPoolTSD; chỉ CI của BCMD không chứa 0
-  \item Tỷ lệ MR ngẫu nhiên: MC \vAllocMC{} [\vAllocMClo; \vAllocMChi], BCMD \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi]
-  \item Số MR trong bộ test: gần như không đổi
-  \item $k$ từ 25 lên 100: đáng kể với k-MR (\vSizeKMR) và độ phủ dòng (\vSizeCli)
-\end{itemize}
-\medskip
-Hình theo số MR ở phần dự phòng.
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Trả lời RQ2:} không cố định cỡ bộ test làm tương quan cao lên gần bốn lần, nên kết quả kiểu đó không nói lên chất lượng cách đo.}
+% One slide. Left: code/experiments/full_v1/results/meta_v3/size_ci.csv; right: \v... macros.
+\begin{frame}{\slidetitle{4.5. RQ2: Cách đánh giá làm kết quả đổi bao nhiêu}{RQ2: không cố định cỡ, tương quan tăng gần bốn lần}}
+\begin{canvas}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,0) {\strut $\tau_b$ với mutation score, trung bình 11 hệ thống};
+\fill[hustred] (0,-15) rectangle (9,-22); \node[cw] at (13,-18.5) {không cố định cỡ};
+\fill[hblue] (80,-15) rectangle (89,-22); \node[cw] at (93,-18.5) {đã khử ảnh hưởng của cỡ};
+% bars: 140bp per 1.0
+\foreach \x/\n/\a/\b in {4/{Độ phủ nhánh}/{0,51}/{0,13},65/{Độ phủ dòng}/{0,43}/{0,11},126/MC/{0,46}/{0,13}} {
+  \plotnum{\a}{\plotL}\plotnum{\b}{\plotH}
+  \fill[hustred] (\x,-107) rectangle ++(24,{140*\plotL}); \node[font=\fF\bfseries,text=hustink] at (\x+12,{-101+140*\plotL}) {\a};
+  \fill[hblue] (\x+25,-107) rectangle ++(24,{140*\plotH}); \node[font=\fF\bfseries,text=hustink] at (\x+37,{-101+140*\plotH}) {\b};
+  \node[font=\fB,text=hink] at (\x+24.5,-114) {\n};
+}
+\draw[hmuted,line width=0.5bp] (0,-107) -- (179,-107);
+\node[tx,font=\fS,text=hustred] at (0,-124) {0,38}; \node[tx,font=\fT,text width=86bp] at (0,-141) {mức giảm của độ phủ nhánh, CI [0,32; 0,44], thấy ở cả 11 hệ thống};
+\node[tx,font=\fS,text=hustred] at (98,-124) {0,67}; \node[tx,font=\fT,text width=82bp] at (98,-141) {$\tau_b$ khi chỉ đếm số cặp test, không nhìn tới nội dung};
+% the other choices
+\node[tx,font=\fB\bfseries,text=hustink] at (188,0) {\strut Các lựa chọn khác làm $\tau_b$ đổi bao nhiêu [CI 95\%]};
+\node[tx,font=\fT] at (188,-13) {\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{75bp}L{73.5bp}L{75.5bp}}
+\textbf{Lựa chọn} & \textbf{MC} & \textbf{BCMD} \\ \hline
+\textbf{Gộp các tổ hợp MR}\newline so với tách riêng & \vPoolMC{} [\vPoolMClo; \vPoolMChi] & \hot{\vPoolBCMD{} [\vPoolBCMDlo; \vPoolBCMDhi]} \\ \rowrule
+\textbf{Tỷ lệ MR ngẫu nhiên}\newline so với chia đều & \vAllocMC{} [\vAllocMClo; \vAllocMChi] & \hot{\vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi]} \\ \rowrule
+\textbf{Dùng tất cả các MR}\newline so với một MR & \vNmrMC{} [\vNmrMClo; \vNmrMChi] & \vNmrBCMD{} [\vNmrBCMDlo; \vNmrBCMDhi] \\ \rowrule
+\textbf{Cỡ $k=100$}\newline so với $k=25$ & \vSizeMC{} [\vSizeMClo; \vSizeMChi] & \vSizeBCMD{} [\vSizeBCMDlo; \vSizeBCMDhi] \\ \rowrule
+\end{tabular}};
+\stackat{188}{-116}{224}
+\sitem[font=\fT]{Chữ đỏ: CI không chứa 0. Khi gộp các tổ hợp MR, chỉ BCMD thay đổi chắc chắn; TSDm \vPoolTSD{} [\vPoolTSDlo; \vPoolTSDhi].}\skipdown{1.5}
+\sitem[font=\fT]{Phần gộp và phần tách tính trên \textbf{cùng một tập} bộ test (150 bộ mỗi MR), nên khác biệt chỉ do việc gộp.}\skipdown{1.5}
+\sitem[font=\fT]{Cỡ $k$ đáng chú ý ở độ phủ dòng: \vSizeCli{} [\vSizeClilo; \vSizeClihi].}
+\bottombar{Không cố định cỡ thì tương quan cao không nói lên chất lượng của cách đo.}
+\end{canvas}
 \end{frame}

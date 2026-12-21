@@ -1,44 +1,41 @@
 % One slide. Sources: code/experiments/full_v1/results/meta_v3/{per_system_test,rq1_leave_one_out,rq1_common_systems,rq1_robustness}.csv
-\begin{frame}{4.3. RQ1: Độ nhạy theo từng hệ thống}
-\begin{columns}[T]
-\begin{column}{0.46\textwidth}\fF
-\textbf{Kiểm định trong từng hệ thống}\\[3pt]
-\fB
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
-\hline
- & \textbf{Hơn độ phủ nhánh} & \textbf{Kém hơn} \\
-\hline
-MC & replace, grep, DuckDB & tot\_info \\
-BCMD & không có & tot\_info, print\_tokens, grep \\
-k-MR & không có & print\_tokens2 \\
-TSDm & không có & print\_tokens \\
-\hline
-\end{tabular}
-
-\fF\medskip
-9/36 phép so sánh có ý nghĩa sau Holm. Riêng bốn kết quả của MC vẫn có ý nghĩa khi gộp cả 36 phép so sánh để chỉnh.
-\end{column}
-\begin{column}{0.51\textwidth}\fF
-\textbf{Thay đổi dữ liệu, kết luận có đổi không?}\\[3pt]
-\fB
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}ll@{}}
-\hline
-\textbf{MC, $\Delta\tau$ trung bình} & \textbf{[CI 95\%]} \\
-\hline
-Cả 11 hệ thống & \vDMC{} [\vLoMC; \vHiMC] \\
-Bỏ replace & +0,01 [$-$0,09; +0,11] \\
-Bỏ tot\_info & +0,08 [$-$0,04; +0,19] \\
-8 hệ thống có đủ ba cách đo & +0,04 [$-$0,14; +0,22] \\
-Chỉ dùng mutant tối thiểu & $-$0,01 [$-$0,09; +0,07] \\
-\hline
-\end{tabular}
-
-\fF\medskip
-Bỏ bất kỳ hệ thống nào, cả bốn kết luận đều giữ nguyên. Với mutant tối thiểu, MC chuyển thành ``không tốt hơn'' và TSDm thành ``kém hơn''.
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} MC có lợi thế thật ở vài hệ thống, nhưng mức trung bình phụ thuộc nhiều vào replace và tot\_info.}
+\begin{frame}{\slidetitle{4.3. RQ1: Độ nhạy theo từng hệ thống}{MC hơn thật ở ba hệ thống, nhưng trung bình dễ đổi}}
+\begin{canvas}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,0) {\strut $\Delta\tau$ so với độ phủ nhánh, từng hệ thống};
+\node[tx,font=\fT] at (0,-13) {\renewcommand{\arraystretch}{1.42}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{64bp}*{4}{C{34bp}}}
+\textbf{Hệ thống} & \textbf{MC} & \textbf{BCMD} & \textbf{k-MR} & \textbf{TSDm} \\ \hline
+replace & \better{+0,45} & +0,04 & $-$0,02 & 0,00 \\ \rowrule
+grep & \better{+0,21} & \worse{$-$0,15} & $-$0,04 & -- \\ \rowrule
+DuckDB & \better{+0,21} & $-$0,03 & -- & -- \\ \rowrule
+tcas & +0,03 & $-$0,01 & $-$0,08 & -- \\ \rowrule
+schedule2 & +0,01 & +0,07 & +0,07 & +0,01 \\ \rowrule
+Z3 & +0,01 & +0,04 & -- & -- \\ \rowrule
+SQLite & 0,00 & +0,03 & -- & -- \\ \rowrule
+schedule & $-$0,02 & $-$0,01 & $-$0,05 & $-$0,10 \\ \rowrule
+print\_tokens & $-$0,05 & \worse{$-$0,18} & $-$0,09 & \worse{$-$0,14} \\ \rowrule
+print\_tokens2 & $-$0,08 & $-$0,07 & \worse{$-$0,20} & $-$0,10 \\ \rowrule
+tot\_info & \worse{$-$0,28} & \worse{$-$0,30} & $-$0,04 & $-$0,13 \\ \rowrule
+\end{tabular}};
+\fill[hblue] (0,-173) rectangle (9,-180); \node[cw] at (13,-176.5) {tốt hơn};
+\fill[hustred] (48,-173) rectangle (57,-180); \node[cw] at (61,-176.5) {kém hơn (đều có ý nghĩa sau Holm)};
+\node[cw,note] at (0,-188) {-- : cách đo không xác định trên hệ thống đó};
+% mean of MC when the data change
+\setaxis{308}{120}
+\node[tx,font=\fB\bfseries,text=hustink] at (222,0) {\strut $\Delta\tau$ trung bình của MC khi đổi dữ liệu};
+\guide[hmuted]{0}{-15}{-101} \guide[hustred,dashed,line width=0.7bp]{0.1}{-15}{-101}
+\foreach \y/\n/\m/\l/\h in {-23/{\textbf{Cả 11 hệ thống}}/\vDMC/\vLoMC/\vHiMC,
+                            -40.5/{Bỏ replace}/{+0,01}/{$-$0,09}/{+0,11},
+                            -58/{Bỏ tot\_info}/{+0,08}/{$-$0,04}/{+0,19},
+                            -75.5/{8 hệ thống có k-MR}/{+0,04}/{$-$0,14}/{+0,22},
+                            -93/{Mutant tối thiểu}/{$-$0,01}/{$-$0,09}/{+0,07}} {
+  \node[cw] at (222,\y) {\n}; \cibar{\y}{\m}{\l}{\h} \node[ce] at (412,\y) {\m{} [\l; \h]};
+  \ifdim\y pt>-93pt \sep{222}{412}{\y-8.75}\fi
+}
+\node[note] at ({\plotx{0}},-107) {0}; \node[note] at ({\plotx{0.1}},-107) {0,10};
+\stackat{222}{-120}{190}
+\sitem{\textbf{9/36 phép so có ý nghĩa.} MC hơn ở ba hệ thống; sáu kết quả còn lại đều là kém hơn.}\skipdown{3}
+\sitem{\textbf{Bỏ bất kỳ hệ thống nào,} cả bốn nhãn kết luận vẫn giữ nguyên.}\skipdown{3}
+\sitem{\textbf{Chỉ dùng mutant tối thiểu,} MC chuyển thành ``không tốt hơn'', TSDm thành ``kém hơn''.}
+\end{canvas}
 \end{frame}

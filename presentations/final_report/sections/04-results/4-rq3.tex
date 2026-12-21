@@ -1,35 +1,33 @@
-% One slide.
-\begin{frame}{4.6. RQ3: Khác biệt giữa các hệ thống}
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\centering
-\begin{tikzpicture}[x=1bp,y=1bp]
-% per-system delta tau of MC_line, code/experiments/full_v1/results/meta_v3/rq3_identical.csv
-\draw[hline] (0,7)--(0,-126); 
-\foreach \i/\s/\v/\l in {0/replace/45/{+0,45},1/grep/21/{+0,21},2/DuckDB/21/{+0,21},3/tcas/3/{+0,03},4/Z3/1/{+0,01},5/schedule2/1/{+0,01},6/SQLite/0/{0,00},7/schedule/-2/{$-$0,02},8/print\_tokens/-5/{$-$0,05},9/print\_tokens2/-8/{$-$0,08},10/tot\_info/-28/{$-$0,28}}
- {\pgfmathsetmacro\y{-11.8*\i}\pgfmathsetmacro\w{1.6*\v}
-  \ifnum\v>9 \fill[hgreen] (0,\y-4) rectangle (\w,\y+4); \else\ifnum\v<-9 \fill[hustred] (0,\y-4) rectangle (\w,\y+4); \else \fill[hmuted] (0,\y-4) rectangle (\w,\y+4);\fi\fi
-  \ifnum\v<0 \node[anchor=east,font=\fB] at (\w-1,\y) {\l}; \else \node[anchor=west,font=\fB] at (\w+1,\y) {\l};\fi
-  \node[anchor=east,font=\fB] at (-72,\y) {\s};}
-\end{tikzpicture}\\
-{\fN\color{hmuted}$\Delta\tau$ của MC so với độ phủ nhánh}
-\end{column}
-\begin{column}{0.46\textwidth}\fF
-\begin{itemize}
-  \item MC có lợi ở 3 hệ thống, kém ở 1 hệ thống.
-  \item BCMD, k-MR, TSDm không có lợi ở hệ thống nào.
-  \item tot\_info: 96\% số cặp có hai bên chạy cùng các dòng, MC gần như không có gì để đếm.
-\end{itemize}
-\medskip
-\textbf{Có đoán trước được không?} Đã thử ba đặc trưng:
-\begin{itemize}
-  \item tỷ lệ cặp có hai bên chạy y hệt
-  \item tỷ lệ mutant được chạy tới
-  \item tỷ lệ mutant chỉ bị kill khi crash
-\end{itemize}
-Mọi CI của độ dốc đều chứa 0.
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Trả lời RQ3:} lợi thế của MC phụ thuộc hệ thống, và nhóm chưa tìm thấy đặc trưng nào đoán trước được.}
+% One slide. Sources: code/experiments/full_v1/results/meta_v3/{rq3_identical,rq3_moderators}.csv
+\begin{frame}{\slidetitle{4.6. RQ3: Khác biệt giữa các hệ thống}{RQ3: MC hơn hay kém tùy hệ thống, chưa đoán được}}
+\begin{canvas}
+\setaxis{112}{160}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,0) {\strut $\Delta\tau$ của MC so với độ phủ nhánh};
+\foreach \i/\s/\v/\c in {0/replace/{+0,45}/hblue,1/grep/{+0,21}/hblue,2/DuckDB/{+0,21}/hblue,3/tcas/{+0,03}/hslate,4/schedule2/{+0,01}/hslate,
+                         5/Z3/{+0,01}/hslate,6/SQLite/{0,00}/hslate,7/schedule/{$-$0,02}/hslate,8/print\_tokens/{$-$0,05}/hslate,
+                         9/print\_tokens2/{$-$0,08}/hslate,10/tot\_info/{$-$0,28}/hustred} {
+  \pgfmathsetmacro\y{-21-12.4*\i} \plotnum{\v}{\plotM}
+  \node[cw] at (0,\y) {\s};
+  \fill[\c] ({\plotx{0}},\y-4.4) rectangle ({\plotx{\plotM}},\y+4.4);
+  \ifdim\plotM pt<0pt \node[ce] at ({\plotx{\plotM}-3},\y) {\v}; \else \node[cw] at ({\plotx{\plotM}+3},\y) {\v};\fi
+}
+\draw[hmuted,line width=0.5bp] ({\plotx{0}},-14) -- ({\plotx{0}},-152);
+\foreach \x/\c/\t in {0/hblue/{tốt hơn},44/hustred/{kém hơn},91/hslate/{không có ý nghĩa sau Holm}} {\fill[\c] (\x,-159) rectangle (\x+9,-166); \node[cw] at (\x+13,-162.5) {\t};}
+\stackat{214}{0}{198}
+\sitem{MC hơn ở \vRhelpsMC{} hệ thống, kém ở \vRworseMC{} hệ thống.}\skipdown{2}
+\sitem{BCMD, k-MR, TSDm không hơn ở hệ thống nào.}\skipdown{2}
+\sitem{tot\_info: \tvMHidentTot{} số cặp có hai bên chạy cùng các dòng, nên MC gần như không có gì để đếm.}
+\skipdown{13}
+\shead{Có đoán trước được không? Đã thử ba đặc trưng}
+\skipdown{3}
+\stext[font=\fT]{\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{116bp}L{82bp}}
+\textbf{Đặc trưng của hệ thống} & \textbf{Hệ số góc [CI 95\%]} \\ \hline
+Tỷ lệ cặp hai bên chạy giống hệt & \vRslopeMC{} [\vRslopeLoMC; \vRslopeHiMC] \\ \rowrule
+Tỷ lệ mutant được chạy tới & $-$0,012 [$-$0,054; +0,031] \\ \rowrule
+Tỷ lệ mutant chỉ bị kill qua crash, timeout & +0,032 [$-$0,083; +0,146] \\ \rowrule
+\end{tabular}}
+\stext[note]{Mức đổi của $\Delta\tau$ khi đặc trưng tăng 10 điểm phần trăm, \vRnMC{} hệ thống.}
+\bottombar{\textbf{Cả ba CI đều chứa 0:} chưa đặc trưng nào cho biết trước MC sẽ hơn ở đâu.}
+\end{canvas}
 \end{frame}
