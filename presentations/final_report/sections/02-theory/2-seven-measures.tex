@@ -1,23 +1,33 @@
-% One slide.
-\begin{frame}{2.2. Năm nhóm cách đo}
-\fB\centering
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
-\hline
-\textbf{Nhóm} & \textbf{Cách đo chính} & \textbf{Đếm cái gì} & \textbf{Nguồn} \\
-\hline
-1. Truyền thống & độ phủ nhánh & Mã do ít nhất một bên chạy & mốc so sánh \\
-2. Vi sai & \textbf{MC} & Mã chỉ đúng một bên chạy, gộp cả bộ test & Ba và cộng sự 2026 \\
- & \textbf{BCMD} & Số nhánh khác nhau giữa hai bên, trung bình theo cặp & Cao và cộng sự 2013 \\
-3. Tần suất & (biến thể) & Mã hai bên chạy với số lần khác nhau & -- \\
-4. Theo MR & \textbf{k-MR} & Nhánh được chạy bởi đầu vào dùng với nhiều MR & Fu và cộng sự 2024 \\
-5. Đa dạng đầu vào & \textbf{TD} & Khác biệt văn bản giữa hai đầu vào & Giramata và cộng sự 2025 \\
- & \textbf{TSDm} & Độ đa dạng của cả bộ test, tính bằng nén & Feldt và cộng sự 2016 \\
-\hline
-\end{tabular}
-
-\medskip
-\raggedright
-\textbf{Ví dụ:} bên nguồn chạy dòng $\{1,2,4\}$, bên biến đổi chạy $\{1,2,5\}$, chương trình 10 dòng. Độ phủ dòng = 4/10. MC = 2/10, chỉ tính dòng 4 và 5.
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} mỗi bài gốc lấy đúng một cách đo do chính bài đó chọn, nhóm không chọn theo kết quả của mình.}
+% One slide. The example of 10 lines is made up for illustration.
+\begin{frame}{\slidetitle{2.2. Năm nhóm cách đo}{Mỗi nhóm cách đo nhìn bộ test từ một góc khác}}
+\begin{canvas}
+\node[tx,font=\fT] at (0,0) {\renewcommand{\arraystretch}{1.72}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{62bp}L{50bp}L{156bp}C{28bp}}
+\textbf{Nhóm} & \textbf{Cách đo} & \textbf{Đếm cái gì} & \textbf{Nguồn} \\ \hline
+1. Truyền thống & độ phủ nhánh & Mã ít nhất một bên chạy (mốc so sánh) & -- \\ \rowrule
+2. Vi sai & \hot{MC} & Mã chỉ đúng một bên chạy, gộp cả bộ test & \cite{ba2026mc} \\
+ & \hot{BCMD} & Số nhánh khác nhau, trung bình mỗi cặp & \cite{cao2013correlation} \\ \rowrule
+3. Tần suất & (biến thể) & Mã hai bên chạy với số lần khác nhau & \cite{ba2026mc,cao2013correlation} \\ \rowrule
+4. Theo MR & \hot{k-MR} & Nhánh do đầu vào dùng với $\ge3$ MR chạy & \cite{fu2024adequacy} \\ \rowrule
+5. Đa dạng & \hot{TD} & Khác biệt văn bản giữa hai đầu vào & \cite{giramata2025fairness} \\
+\phantom{5. }đầu vào & \hot{TSDm} & Đa dạng của cả bộ test, theo khoảng cách nén & \cite{feldt2016diameter} \\ \rowrule
+\end{tabular}};
+% example: the lines run by each arm of one pair, and what the two measures count
+\node[tx,font=\fB\bfseries,text=hustink] at (308,0) {\strut Ví dụ: 1 cặp, 10 dòng mã};
+\foreach \x/\t in {317/Dòng,340/{$t_a$},357/{$t_b$},378/Độ phủ,401/MC} \node[cc,font=\fN\bfseries,text=hustink] at (\x,-17) {\t};
+\headrule{308}{412}{-23}
+\foreach \l/\a/\b in {1/1/1,2/1/1,3/0/0,4/1/0,5/0/1,6/0/0,7/0/0,8/0/0,9/0/0,10/0/0} {
+  \pgfmathsetmacro\y{-17.5-11.6*\l}
+  \node[cc,font=\fN] at (317,\y) {\l};
+  \ifnum\a=1 \fill[hmuted] (332,\y-5.4) rectangle (348,\y+5.4);\fi
+  \ifnum\b=1 \fill[hmuted] (349,\y-5.4) rectangle (365,\y+5.4);\fi
+  \pgfmathtruncatemacro\u{max(\a,\b)}\pgfmathtruncatemacro\d{abs(\a-\b)}
+  \ifnum\u=1 \fill[hblue] (367,\y-5.4) rectangle (389,\y+5.4);\fi
+  \ifnum\d=1 \fill[hustred] (390,\y-5.4) rectangle (412,\y+5.4);\fi
+  \sep{308}{412}{\y-5.8}
+}
+\node[cc,font=\fN\bfseries,text=hustink] at (319,-146) {Điểm};
+\node[cc,font=\fT\bfseries,text=hblue] at (378,-146) {4/10}; \node[cc,font=\fT\bfseries,text=hustred] at (401,-146) {2/10};
+\bottombar{\hot{Chữ đỏ}: năm cách đo chính. Mỗi bài gốc lấy đúng một cách đo do chính bài đó chọn, nhóm không chọn theo kết quả của mình.}
+\end{canvas}
 \end{frame}
