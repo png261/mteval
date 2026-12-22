@@ -1,28 +1,33 @@
 % One slide. Source: code/experiments/full_v1/results/meta_v3/rq1_seeded_pooled.csv
-\begin{frame}{4.4. RQ1: Kiểm tra thêm với lỗi cài sẵn}
-\fF
-Lặp lại phép so sánh trên bảy chương trình SIR. Điểm của bộ test là tỷ lệ lỗi phát hiện được, tính trên 75 lỗi (trong 132) mà ít nhất một cặp hợp lệ phát hiện.
-
-\medskip
-\centering
-\begin{tabular}{@{}lrll@{}}
-\hline
-\textbf{Cách đo} & \textbf{Số hệ thống} & \textbf{$\Delta\tau$ với lỗi cài sẵn [CI 95\%]} & \textbf{$\Delta\tau$ với mutant [CI 95\%]} \\
-\hline
-MC & 7 & +0,04 [$-$0,03; +0,11] & +0,01 [$-$0,19; +0,21] \\
-BCMD & 7 & +0,01 [$-$0,05; +0,07] & $-$0,06 [$-$0,19; +0,06] \\
-k-MR & 7 & $-$0,01 [$-$0,07; +0,05] & $-$0,06 [$-$0,13; +0,02] \\
-TSDm & 6 & +0,01 [$-$0,04; +0,05] & $-$0,08 [$-$0,14; $-$0,01] \\
-\hline
-\end{tabular}
-
-\medskip\raggedright
-\textbf{Vì sao bằng chứng yếu}
-\begin{itemize}
-  \item Chỉ 61 lỗi phân biệt được các bộ test, trong đó 35 lỗi thuộc tcas.
-  \item Chính độ phủ nhánh cũng gần như không tương quan với các lỗi này ($\tau_b$ từ $-$0,10 đến +0,07).
-  \item Lỗi thật của SQLite không dùng được: 6.000 cặp test chỉ phát hiện 1/83 lỗi.
-\end{itemize}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} chưa thấy cách đo nào tốt hơn độ phủ nhánh. Số lỗi quá ít để xác nhận hay bác bỏ kết luận với mutant.}
+\begin{frame}{\slidetitle{4.4. RQ1: Kiểm tra thêm với lỗi cài sẵn}{Với lỗi cài sẵn, cũng chưa cách đo nào tốt hơn}}
+\begin{canvas}
+\setaxis{98}{150}
+\foreach \x/\a/\t in {0/west/{Cách đo},50/center/{Hệ thống},98/center/{$\Delta\tau$},136/west/{Lỗi cài sẵn [CI 95\%]},217/west/{Mutant [CI 95\%]}}
+  \node[thead,anchor=\a,inner sep=0] at (\x,-6) {\t};
+\headrule{0}{292}{-15}
+\guide{-0.1}{-15}{-119} \guide[hmuted]{0}{-15}{-119} \guide{0.1}{-15}{-119}
+\foreach \y/\n/\k/\m/\l/\h/\M/\L/\H in {-28/MC/7/{+0,04}/{$-$0,03}/{+0,11}/{+0,01}/{$-$0,19}/{+0,21},
+                                        -54/BCMD/7/{+0,01}/{$-$0,05}/{+0,07}/{$-$0,06}/{$-$0,19}/{+0,06},
+                                        -80/k-MR/7/{$-$0,01}/{$-$0,07}/{+0,05}/{$-$0,06}/{$-$0,13}/{+0,02},
+                                        -106/TSDm/6/{+0,01}/{$-$0,04}/{+0,05}/{$-$0,08}/{$-$0,14}/{$-$0,01}} {
+  \node[cw,font=\fB\bfseries] at (0,\y) {\n}; \node[cc,font=\fB] at (50,\y) {\k};
+  \cibar{\y+4.5}{\m}{\l}{\h} \cibar*[hslate]{\y-5}{\M}{\L}{\H}
+  \node[cw,font=\fT\bfseries] at (136,\y) {\m{} [\l; \h]}; \node[cw,text=hmuted] at (217,\y) {\M{} [\L; \H]};
+  \sep{0}{292}{\y-13}
+}
+\foreach \v/\t in {-0.1/{$-$0,1},0/0,0.1/{+0,1}} \node[note] at ({\plotx{\v}},-125) {\t};
+\fill[hustink] (4,-139) circle[radius=2.2bp]; \node[cw] at (11,-139) {đáp án là lỗi cài sẵn};
+\fill[hslate,shift={(104,-139)}] (0,2.9) -- (2.9,0) -- (0,-2.9) -- (-2.9,0) -- cycle; \node[cw] at (111,-139) {đáp án là mutant, cùng các hệ thống};
+\node[tx,text width=290bp] at (0,-148) {Lặp lại phép so trên bảy chương trình SIR~\cite{do2005sir}. Điểm của bộ test là tỷ lệ lỗi phát hiện được. Cả bốn CI với lỗi cài sẵn đều chứa 0.};
+% why the evidence is weak; bars: 110bp for the 132 faults
+\node[tx,font=\fB\bfseries,text=hustink] at (306,0) {\strut Vì sao bằng chứng còn yếu};
+\card[hline]{306}{-14}{412}{-29}      \node[cw,font=\fB] at (311,-21.5) {\textbf{132} lỗi cài sẵn};
+\card[hmuted]{306}{-32}{366.2}{-47}   \node[cw,font=\fB\bfseries,text=white] at (311,-39.5) {75}; \node[cw,note] at (369,-39.5) {được phát hiện};
+\card[hustred]{306}{-50}{355}{-65}    \node[cw,font=\fB\bfseries,text=white] at (311,-57.5) {61}; \node[cw,note] at (358,-57.5) {phân biệt được};
+\stackat{306}{-70}{106}
+\stext[note]{35 trong 61 lỗi phân biệt được các bộ test thuộc tcas.}\skipdown{4}
+\sitem[font=\fT]{Độ phủ nhánh cũng gần như không tương quan với các lỗi này: $\tau_b$ từ $-$0,10 đến +0,07.}\skipdown{3}
+\sitem[font=\fT]{Lỗi thật của SQLite không dùng được: 6.000 cặp test chỉ phát hiện \textbf{1/83} lỗi.}
+\bottombar{Số lỗi quá ít để xác nhận hay bác bỏ kết luận với mutant.}
+\end{canvas}
 \end{frame}

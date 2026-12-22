@@ -1,12 +1,38 @@
 % One slide. Owner: Nguyễn Đình Quang Anh (TV2). Numbers: \tv... macros (tv2-numbers.tex), Tables VI and VIII of the paper.
-\begin{frame}{4.7. Kiểm tra chéo: cơ chế và đặc trưng hệ thống}
-\fB
-\begin{itemize}
-  \item \textbf{Vùng vi sai có kill nhiều hơn?} OR Mantel--Haenszel $>1$ ở \tvMHgt{}/\tvMHn{} hệ thống (replace \tvMHorreplace, DuckDB \tvMHorduckdb, grep \tvMHorgrep, SQLite \tvMHorsqlite), $<1$ ở \tvMHlt{} (print\_tokens, print\_tokens2, Z3: \tvMHorMin--\tvMHorMax); tot\_info không xác định (\tvMHidentTot{} cặp hai bên y hệt).
-  \item \textbf{Gộp:} OR = \tvMHor{} [\tvMHlo; \tvMHhi], $I^2$ = \tvMHIsq{} $\Rightarrow$ CI chứa 1: chưa ủng hộ giả thuyết ở mức chung, vì các hệ thống ngược chiều nhau.
-  \item \textbf{Thiết kế bộ test:} Cross-MR thấp hơn Within-MR ở \tvCrossTN{}/17 cách đo (\texttt{MC\_line} \tvCrossTMCline); $\tau_b$ gộp Within-MR tương quan \tvRhoMR{} với thứ hạng MR nhưng chỉ \tvRhoPerMR{} với $\tau_b$ trong từng MR.
-  \item \textbf{Đặc trưng hệ thống} (cặp hai bên y hệt, mutant được chạy tới \tvReachedMin--\tvReachedMax, kill kèm crash, số MR, LOC, tầng): \tvModNexpl{}/\tvModN{} giải thích được, cả ở $k{=}25$ và khi bỏ tcas.
-\end{itemize}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} lợi ích của cách đo vi sai phụ thuộc từng hệ thống; với 11 hệ thống, chưa đặc trưng nào giải thích được vì sao.}
+% Confidence limits per system: boot_ci_lo and boot_ci_hi of code/experiments/tv2_v5/results/tables/RQ3_mh_subject.csv.
+\begin{frame}{\slidetitle{4.7. Kiểm tra chéo: cơ chế và đặc trưng hệ thống}{Kiểm tra chéo: các hệ thống ngược chiều nhau}}
+\begin{canvas}
+\setlogaxis{94}{32}
+\foreach \x/\a/\t in {0/west/{Hệ thống},94/center/{Kill ít hơn $\leftarrow$ OR $\rightarrow$ nhiều hơn},152/west/{OR [CI 95\%]}} \node[thead,anchor=\a,inner sep=0] at (\x,-6) {\t};
+\card[hsoft]{0}{-144.5}{220}{-157}
+\headrule{0}{220}{-13.5}
+\guide{0.1}{-13.5}{-157} \guide[hmuted]{1}{-13.5}{-157} \guide{10}{-13.5}{-157}
+\foreach \i/\s/\m/\l/\h/\c in {0/replace/\tvMHorreplace/{4,93}/{11,44}/hblue,1/DuckDB/\tvMHorduckdb/{3,35}/{9,27}/hblue,2/grep/\tvMHorgrep/{2,76}/{5,37}/hblue,
+                               3/SQLite/\tvMHorsqlite/{1,23}/{3,74}/hblue,4/schedule2/\tvMHorscheduleTwo/{1,29}/{2,76}/hblue,5/schedule/\tvMHorschedule/{1,01}/{2,37}/hblue,
+                               6/tcas/\tvMHortcas/{0,45}/{1.504}/hslate,7/print\_tokens2/\tvMHorprinttokensTwo/{0,20}/{0,95}/hustred,
+                               8/print\_tokens/\tvMHorprinttokens/{0,13}/{0,48}/hustred,9/Z3/\tvMHorzThree/{0,08}/{0,60}/hustred} {
+  \pgfmathsetmacro\y{-20-12.45*\i}
+  \begin{scope}\clip (48,\y-6) rectangle (144,\y+6); \cibar[\c]{\y}{\m}{\l}{\h}\end{scope}
+  \node[cw] at (0,\y) {\s}; \node[cw] at (152,\y) {\m{} [\l; \h]};
+  \ifnum\i=6 \draw[hslate,line width=1.1bp,-{Stealth[length=4bp,width=4bp]}] (142,\y) -- (148,\y);\fi
+  \sep{0}{220}{\y-6.2}
+}
+\node[cw,font=\fT\bfseries] at (3,-150.7) {Gộp \tvMHn{} hệ thống}; \cibar*{-150.7}{\tvMHor}{\tvMHlo}{\tvMHhi}
+\node[cw,font=\fT\bfseries] at (152,-150.7) {\tvMHor{} [\tvMHlo; \tvMHhi]};
+\foreach \v/\t in {0.1/{0,1},1/1,10/10} \node[note] at ({\plotx{\v}},-163) {\t};
+\node[tx,note,text width=220bp] at (0,-170) {tot\_info không xác định được: \tvMHidentTot{} số cặp có hai bên giống hệt nhau. Mũi tên ở tcas: CI kéo dài ra ngoài hình.};
+% right: the question and the results of the second pipeline
+\stackat{238}{0}{174}
+\shead{Câu hỏi}
+\stext[font=\fT]{Với cùng một mutant, cặp test có kill nhiều hơn khi dòng bị đổi chỉ do \textbf{một bên} chạy qua không? Đây là ý tưởng đằng sau MC.}
+\skipdown{5}
+\shead{Kết quả từ quy trình thứ hai, cài đặt riêng}
+\foreach \y/\v/\t in {-58/{\tvMHgt/\tvMHlt}/{hệ thống có CI của OR nằm trên 1 / dưới 1. Gộp lại, CI chứa 1 ($I^2$ = \tvMHIsq): chưa ủng hộ ý tưởng này ở mức chung.},
+                      -90/{\tvNholm/\tvNcmp}/{phép so với độ phủ dòng qua được Holm, lại là biến thể do nhóm tự đặt. Nhóm không khẳng định lợi thế.},
+                      -122/{\tvModNexpl/\tvModN}/{đặc trưng của hệ thống giải thích được khác biệt.},
+                      -144/{\tvCrossTN/17}/{cách đo có $\tau_b$ thấp hơn khi bộ test trộn nhiều MR so với bộ chỉ có một MR (MC \tvCrossTMCline).},
+                      -176/{\tvRhoMR}/{là tương quan của $\tau_b$ gộp với thứ hạng MR; với $\tau_b$ trong từng MR chỉ \tvRhoPerMR.}} {
+  \node[tx,font=\fM,text=hustred] at (238,\y) {\strut\v}; \node[tx,font=\fT,text width=134bp] at (278,\y-1.5) {\strut\t};
+}
+\end{canvas}
 \end{frame}

@@ -1,31 +1,26 @@
 % One slide.
-\begin{frame}{4.9. Thảo luận và mối đe doạ tính hợp lệ}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}\small
-\textbf{Khuyến nghị}
-\begin{itemize}
-  \item Mặc định dùng độ phủ nhánh.
-  \item Chỉ dùng MC làm cách đo bổ sung, sau khi đã so với độ phủ nhánh trên chính hệ thống đó.
-  \item Khi đánh giá cách đo mới:
-  \begin{enumerate}
-    \item cố định cỡ bộ test
-    \item tính tương quan trong từng tổ hợp MR
-    \item giữ nguyên tỷ lệ cặp của mỗi MR
-    \item so với độ phủ nhánh
-    \item lấy hệ thống làm đơn vị, báo cận trên
-  \end{enumerate}
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}\small
-\textbf{Mối đe doạ chính}
-\begin{itemize}
-  \item \textbf{Ít hệ thống:} cần khoảng \vNeedMC{} hệ thống để CI của MC loại được 0.
-  \item \textbf{Mutant thay cho lỗi thật:} các cặp test SQLite chỉ bắt được 1/83 lỗi thật.
-  \item \textbf{Quy tắc chốt muộn:} sau khi có kết quả sơ bộ; RQ3 và phần lỗi cài sẵn là thăm dò.
-  \item \textbf{Phạm vi:} chỉ C/C++; 7/11 hệ thống là chương trình nhỏ của SIR; chưa có trình biên dịch.
-\end{itemize}
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} kết luận áp dụng cho mutant và cho các MR đã công bố, chưa phải cho lỗi thật nói chung.}
+\begin{frame}{\slidetitle{4.9. Thảo luận và mối đe dọa tính hợp lệ}{Dùng kết quả này thế nào, và tin đến đâu}}
+\begin{canvas}
+\stackat{0}{0}{204}
+\shead{Khuyến nghị}
+\sitem{Mặc định dùng \textbf{độ phủ nhánh}.}
+\sitem{Chỉ dùng MC làm cách đo bổ sung, sau khi đã so với độ phủ nhánh trên chính hệ thống đó.}
+\skipdown{7}
+\shead{Quy trình năm bước khi đánh giá một cách đo mới}
+\foreach \i/\t in {1/{Cố định cỡ bộ test},2/{Tính tương quan trong từng tổ hợp MR},3/{Giữ nguyên tỷ lệ cặp của mỗi MR},4/{So với độ phủ nhánh},
+                   5/{Lấy hệ thống làm đơn vị, báo cận trên của lợi thế}} {
+  \pgfmathsetmacro\y{-51-20.5*\i}
+  \card{0}{\y+8.5}{204}{\y-8.5} \badge{11}{\y}{\i} \node[cw,font=\fB] at (24,\y) {\t};
+}
+\node[tx,font=\fB\bfseries,text=hustink] at (222,0) {\strut Mối đe dọa chính};
+\foreach \y/\v/\h/\t in {-17/{11}/{Ít hệ thống}/{Cần khoảng \textbf{\vNeedMC} hệ thống để CI của MC loại được 0.},
+                         -58/{1/83}/{Mutant thay cho lỗi thật}/{Các cặp test SQLite chỉ phát hiện 1 trong 83 lỗi thật.},
+                         -99/{18/12}/{Quy tắc chốt muộn}/{Chốt sau khi có kết quả sơ bộ. RQ3 và phần lỗi cài sẵn là thăm dò.},
+                         -140/{7/11}/{Phạm vi}/{7/11 là chương trình nhỏ của SIR. Chỉ C/C++, chưa có trình biên dịch.}} {
+  \node[anchor=west,inner sep=0,font=\fS,text=hustred] at (222,\y-15) {\v};
+  \node[tx,text width=142bp] at (270,\y) {\strut\textbf{\h}\\\t};
+  \ifnum\y>-140 \sep{222}{412}{\y-35.5}\fi
+}
+\bottombar{Kết luận đúng cho mutant và cho các MR đã công bố, chưa phải cho lỗi thật nói chung.}
+\end{canvas}
 \end{frame}

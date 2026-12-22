@@ -1,28 +1,30 @@
 % One slide.
-\begin{frame}{4.1. Thiết lập thực nghiệm}
-\small
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\textbf{Cấu hình}
-\begin{itemize}
-  \item 11 hệ thống, $k=100$, đủ các MR trong mỗi bộ test
-  \item 37.800 bộ test chính và 35.100 bộ test theo tổ hợp MR
-  \item Đáp án: MS không tính crash và timeout
-  \item Quy tắc kết luận chính chốt ngày 18/12/2026
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\textbf{Tái lập}
-\begin{itemize}
-  \item Seed cố định 42, 1337, 2026
-  \item Lần chạy đã công bố: 17,3 giờ CPU, khoảng 5,8 giờ trên 16 nhân
-  \item Bảng chính sinh bằng script từ tệp kết quả
-  \item Docker cố định phiên bản thư viện
-\end{itemize}
-\end{column}
-\end{columns}
-\bigskip
-\textbf{Điểm yếu nhóm nêu rõ:} quy tắc được chốt sau khi đã thấy kết quả sơ bộ, không phải đăng ký trước. Để giảm thiên lệch, cách đo lấy theo bài gốc, mốc so sánh chọn loại mạnh hơn, và báo cáo cả các biến thể.
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} ai cũng có thể tải dữ liệu và chạy lại với cùng seed.}
+\begin{frame}{\slidetitle{4.1. Thiết lập thực nghiệm}{Thiết lập cố định, công khai, chạy lại được}}
+\begin{canvas}
+\foreach \x/\v/\t in {0/{11}/{hệ thống, đủ các MR trong mỗi bộ test},
+                      105.3/{37.800}/{bộ test chính, thêm 35.100 theo tổ hợp MR},
+                      210.6/{$k=100$}/{cặp mỗi bộ test, thử thêm 25 và 50},
+                      316/{17,3 giờ}/{CPU, khoảng 5,8 giờ trên máy 16 nhân}} {
+  \card{\x}{0}{\x+96}{-54}
+  \node[anchor=west,inner sep=0,font=\fS,text=hustred] at (\x+8,-14) {\v};
+  \node[tx,font=\fT,text width=84bp] at (\x+8,-25) {\t};
+}
+\stackat{0}{-64}{190}
+\shead{Cách giữ cho chạy lại được}
+\skipdown{3}
+\sitem{Seed cố định: 42, 1337 và 2026}\skipdown{5}
+\sitem{Docker cố định phiên bản: gcc 11.4, gcovr 6.0, clang 15, Mull 0.34}\skipdown{5}
+\sitem{Các bảng chính sinh bằng script từ tệp kết quả}\skipdown{5}
+\sitem{Đáp án: MS không tính crash và timeout}
+\card[htint]{210}{-64}{412}{-167}
+\stackat{219}{-70}{185}
+\shead[text=hustred]{Điểm yếu nhóm nêu rõ}
+\stext{Quy tắc kết luận chính được chốt ngày 18/12/2026, \textbf{sau khi đã thấy kết quả sơ bộ}. Đây không phải nghiên cứu đăng ký trước.}
+\skipdown{4}
+\shead{Để giảm thiên lệch:}
+\sitem{cách đo lấy theo lựa chọn của bài gốc}
+\sitem{mốc so sánh chọn loại mạnh hơn}
+\sitem{báo cáo cả các biến thể}
+\bottombar{Ai cũng có thể tải dữ liệu và chạy lại với cùng seed.}
+\end{canvas}
 \end{frame}
