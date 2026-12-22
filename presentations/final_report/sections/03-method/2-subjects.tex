@@ -1,33 +1,33 @@
-% One slide.
-\begin{frame}{3.2. Hệ thống được kiểm thử}
-\begin{columns}[T]
-\begin{column}{0.62\textwidth}
-\centering\fB
-\begin{tabular}{@{}llrrrr@{}}
-\hline
-\textbf{Hệ thống} & \textbf{Loại} & \textbf{Dòng mã} & \textbf{MR} & \textbf{Cặp} & \textbf{Mutant} \\
-\hline
-SQLite & CSDL & 152.866 & 6 & 6.000 & 19.328 \\
-DuckDB & CSDL & 152.908 & 6 & 5.990 & 14.328 \\
-Z3 & SMT solver & 507.768 & 3 & 2.138 & 6.628 \\
-\hline
-grep & văn bản & 10.072 & 6 & 3.000 & 2.986 \\
-\hline
-7 chương trình SIR & nhiều loại & 135--512 & 3 & 32.476 & 1.133 \\
-\hline
-\textbf{Tổng} & & & & \textbf{49.604} & \textbf{44.403} \\
-\hline
-\end{tabular}
-\end{column}
-\begin{column}{0.35\textwidth}\fF
-\begin{itemize}
-  \item Ba hệ thống lớn dùng đúng phiên bản của bài MC, để đối chiếu được.
-  \item Mọi MR lấy từ công trình đã công bố.
-  \item Thêm lỗi không phải mutant: 132 lỗi cài sẵn của SIR, 83 lỗi thật của SQLite.
-  \item Dữ liệu: Zenodo 10.5281/zenodo.24424157.
-\end{itemize}
-\end{column}
-\end{columns}
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} 11 hệ thống C/C++ từ 135 tới khoảng 508.000 dòng mã.}
+% One slide. Same numbers as paper/content/vi/tables/table2-subjects.tex.
+\begin{frame}{\slidetitle{3.2. Hệ thống được kiểm thử}{11 hệ thống C/C++, từ 135 đến khoảng 508.000 dòng mã}}
+\begin{canvas}
+\node[tx,font=\fT] at (0,0) {\renewcommand{\arraystretch}{1.42}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{62bp}L{76bp}R{36bp}R{22bp}R{40bp}R{38bp}R{34bp}}
+\textbf{Hệ thống} & \textbf{Loại} & \textbf{Dòng mã} & \textbf{MR} & \textbf{Cặp test} & \textbf{Mutant} & \textbf{Bị kill} \\ \hline
+\textbf{SQLite} & Hệ quản trị CSDL & 152.866 & 6 & 6.000 & 19.328 & 732 \\ \rowrule
+\textbf{DuckDB} & Hệ quản trị CSDL & 152.908 & 6 & 5.990 & 14.328 & 613 \\ \rowrule
+\textbf{Z3} & Bộ giải SMT & 507.768 & 3 & 2.138 & 6.628 & 96 \\ \rowrule
+\textbf{grep} & Xử lý văn bản & 10.072 & 6 & 3.000 & 2.986 & 368 \\ \rowrule
+\textbf{replace} & Xử lý văn bản & 512 & 3 & 2.997 & 303 & 121 \\ \rowrule
+\textbf{print\_tokens} & Xử lý văn bản & 475 & 3 & 6.384 & 158 & 72 \\ \rowrule
+\textbf{print\_tokens2} & Xử lý văn bản & 401 & 3 & 6.067 & 157 & 64 \\ \rowrule
+\textbf{schedule} & Lập lịch & 292 & 3 & 5.551 & 83 & 49 \\ \rowrule
+\textbf{schedule2} & Lập lịch & 297 & 3 & 5.936 & 124 & 42 \\ \rowrule
+\textbf{tot\_info} & Tính toán số & 346 & 3 & 1.459 & 221 & 89 \\ \rowrule
+\textbf{tcas} & Logic điều khiển & 135 & 3 & 4.082 & 87 & 49 \\ \rowrule
+\rowcolor{hsoft}\textbf{Tổng} & & & & \textbf{49.604} & \textbf{44.403} & \textbf{2.295} \\ \rowrule
+\end{tabular}};
+\stackat{326}{0}{88}
+\shead{Ba hệ thống lớn}
+\stext[font=\fT]{dùng đúng phiên bản của bài MC gốc~\cite{ba2026mc}, để đối chiếu được.}
+\skipdown{8}
+\shead{Mọi MR}
+\stext[font=\fT]{lấy từ công trình\\đã công bố.}
+\skipdown{8}
+\shead{Lỗi không phải mutant}
+\stext[font=\fT]{132 lỗi cài sẵn SIR~\cite{do2005sir} và 83 lỗi thật của SQLite.}
+\skipdown{8}
+\shead{Dữ liệu công khai}
+\stext[font=\fT]{11 gói, 2,2 GB, CC-BY-4.0~\cite{mteval2026dataset}: \href{https://doi.org/10.5281/zenodo.24424157}{\color{hblue}10.5281/\allowbreak zenodo.24424157}}
+\end{canvas}
 \end{frame}
