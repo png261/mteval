@@ -1,20 +1,16 @@
 % One slide. Source: references/novelty_matrix.md
-\begin{frame}{1.4. Tính mới so với các công trình gần nhất}
-\fB\centering
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
-\hline
-\textbf{Công trình} & \textbf{Nhóm kế thừa} & \textbf{Còn thiếu cho câu hỏi này} & \textbf{MTEval làm thêm} \\
-\hline
-Ba và cộng sự 2026 (MC) & Cách đo MC, ba hệ thống lớn, các MR & Tương quan chỉ so với độ phủ dòng; không công bố dữ liệu từng cặp & So với độ phủ nhánh, cỡ cố định, công bố từng cặp \\[2pt]
-Cao và cộng sự 2013 & BCMD & Chấm từng MR, không chấm bộ test & Đưa lên mức bộ test, 11 hệ thống \\[2pt]
-Fu và cộng sự 2024 & k-MR & 7 chương trình, không cố định cỡ & 8 hệ thống, cỡ cố định \\[2pt]
-Srinivasan, Kanewala 2025 & Ý tưởng so nhiều cách đo & Xếp thứ tự MR, 4 chương trình Java & So ở mức bộ test, một đáp án chung \\[2pt]
-Inozemtseva, Holmes 2014 & Coi cỡ bộ test là biến gây nhiễu & Kiểm thử thông thường, không có MR & Đo mức gây nhiễu trong MT \\
-\hline
-\end{tabular}
-
-\medskip\raggedright
-Kiểm tra tính mới ngày 20/12/2026 trên OpenAlex và arXiv: 95 bài, không bài nào so nhiều tiêu chí của MT trên cùng cặp test với cỡ cố định. Nhóm chưa tìm trực tiếp trên IEEE Xplore, ACM DL và Scopus.
-\vfill
-{\fB\color{hmuted}\textbf{Ý chính:} nhóm không đề xuất cách đo mới. Cái mới là dữ liệu từng cặp test và phép so sánh công bằng giữa các cách đo.}
+\begin{frame}{\slidetitle{1.4. Tính mới so với các công trình gần nhất}{Điểm mới: dữ liệu từng cặp và phép so công bằng}}
+\begin{canvas}
+\node[tx,font=\fT] at (0,0) {\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4bp}%
+\begin{tabular}{L{100bp}L{84bp}L{102bp}L{94bp}}
+\textbf{Công trình} & \textbf{Nhóm kế thừa} & \textbf{Còn thiếu cho câu hỏi này} & \textbf{MTEval làm thêm} \\ \hline
+\rowcolor{htint}\textbf{Ba và cộng sự 2026}~\cite{ba2026mc}\newline\textcolor{hustred}{gần nhất} & Cách đo MC, ba hệ thống lớn, các MR & Tương quan chỉ so với độ phủ dòng; không công bố dữ liệu từng cặp & So với độ phủ nhánh, cỡ cố định, công bố từng cặp test \\ \rowrule
+\textbf{Cao và cộng sự 2013}~\cite{cao2013correlation} & Cách đo BCMD & Chấm từng MR, không chấm bộ test & Chấm bộ test, trên 11 hệ thống \\ \rowrule
+\textbf{Fu và cộng sự 2024}~\cite{fu2024adequacy} & Cách đo k-MR & 7 chương trình, không cố định cỡ & 8 hệ thống, cỡ cố định \\ \rowrule
+\textbf{Srinivasan, Kanewala 2025}~\cite{srinivasan2025aitest} & Ý tưởng so nhiều cách đo & Xếp thứ tự MR, 4 chương trình Java & Chấm bộ test, một đáp án chung \\ \rowrule
+\textbf{Inozemtseva, Holmes 2014}~\cite{inozemtseva2014coverage} & Coi cỡ bộ test là biến gây nhiễu & Kiểm thử thông thường, không có MR & Đo mức nhiễu trong MT: +0,38 \\ \rowrule
+\end{tabular}};
+\node[takeaway,anchor=south west,text width=394bp] at (0,-172) {\textbf{Đóng góp quan trọng nhất:} so năm cách đo trên cùng cặp test, cùng cỡ, cùng một đáp án, và công bố dữ liệu từng cặp để ai cũng kiểm tra lại được. Nhóm không đề xuất cách đo mới.};
+\node[tx,note,anchor=south west,text width=412bp] at (0,-196) {Kiểm tra tính mới ngày 20/12/2026 trên OpenAlex và arXiv: 95 bài, không bài nào so nhiều tiêu chí của MT trên cùng cặp test với cỡ cố định. Nhóm chưa tìm trực tiếp trên IEEE Xplore, ACM DL và Scopus.};
+\end{canvas}
 \end{frame}
