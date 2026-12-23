@@ -59,3 +59,19 @@ cd ../.. && python tools/repro/compare_results.py "$MTEVAL_OUT_DIR"   # compare 
 ```
 
 The published run took about 5.8 hours wall-clock on 16 cores. Suites use fixed seeds (42, 1337, 2026), so a rerun matches the committed values up to floating-point rounding.
+
+## 4. Rebuild a dataset package from source (Docker)
+
+The factory image holds the toolchain of the small and medium tier (gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2). It is published
+as `ghcr.io/png261/mteval-factory:v1.0` (the same image as `ghcr.io/mteval-bench/mteval-factory:v1.0`), so only Docker is needed.
+
+```bash
+# from code/
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test that it works (minutes)
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package (about 25 min)
+```
+
+The script downloads the SIR source and the published package, rebuilds the package in a container and compares the two cell by cell;
+it exits 0 only if they match. The first argument chooses the package: at present only `tcas`, the fastest one, is scripted.
+The other SIR programs and grep use the same image and scripts but need manual steps, and the large tier needs days of mutant runs
+([`factory/release_v1/README.md`](factory/release_v1/README.md)).
