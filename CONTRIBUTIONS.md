@@ -1,6 +1,6 @@
 # Đóng góp của các thành viên
 
-Nhóm KMHMT-05 · Đề tài KH-01 (MTEval) · Giảng viên hướng dẫn: Huỳnh Quyết Thắng
+Nhóm KHMT-05 · Đề tài KH-01 (MTEval) · Giảng viên hướng dẫn: Huỳnh Quyết Thắng
 
 ## Cơ cấu nhóm
 
@@ -21,7 +21,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 |:---|:---|:---|:---|
 | Nguyễn Hữu Phương | Nhóm trưởng | Định hướng nghiên cứu, phương pháp, phần mềm, viết bản thảo, review và chỉnh sửa, điều phối | Hướng nghiên cứu và thiết kế phân tích; framework `mteval` dùng chung; khung, lập luận và bản cuối của bài báo |
 | Nguyễn Khánh Chi | Trưởng nhóm nhỏ 1 | Xây dựng dữ liệu, thực nghiệm, phần mềm, phân tích, kiểm chứng, viết bản thảo, điều phối nhóm nhỏ 1 | Bộ dữ liệu MTEval gồm 11 hệ thống, công khai trên Zenodo |
-| Vũ Thị Hạnh Trang | Thành viên nhóm nhỏ 1 | Phân tích, kiểm chứng, trực quan hoá, viết bản thảo | Bằng chứng rằng thứ hạng các cách đo không phụ thuộc vào cách chọn mutant |
+| Vũ Thị Hạnh Trang | Thành viên nhóm nhỏ 1 | Phân tích, kiểm chứng, trực quan hoá, viết bản thảo | Kiểm tra độ bền của kết luận theo sáu cách chọn mutant: với mutant tối thiểu, nhãn của MC và TSDm đổi, các kết luận khác giữ nguyên |
 | Nguyễn Nho Quốc Việt | Thành viên nhóm nhỏ 1 | Kiểm chứng, thực nghiệm, xây dựng dữ liệu | Bằng chứng rằng bộ dữ liệu tái lập được độc lập |
 | Dương Minh Đức | Trưởng nhóm nhỏ 2 | Phương pháp, phần mềm, phân tích, trực quan hoá, viết bản thảo, điều phối nhóm nhỏ 2 | Pipeline phân tích chính và kết quả đầu tiên cho RQ1–RQ3 |
 | Nguyễn Đình Quang Anh | Thành viên nhóm nhỏ 2 | Kiểm chứng, phân tích, phần mềm, viết bản thảo | Phân tích kiểm tra chéo độc lập các kết luận |
@@ -36,6 +36,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Xây framework `mteval`: registry cách đo và meta-metric, bộ nạp và kiểm tra dữ liệu, CLI, test, CI.
 - Tạo khung bài báo (tiếng Việt và tiếng Anh, sáu định dạng), báo cáo và slide.
 - Thiết kế phân tích của bản v3 (hệ thống là đơn vị, baseline độ phủ nhánh, quy tắc kết luận); viết lại Mục IV–V cho bản v3; viết phần giới thiệu, tổng quan, thảo luận và kết luận.
+- *Bằng chứng:* [PR #50](https://github.com/png261/mteval/pull/50) (kết luận cho từng RQ, bản v3 của bài báo), [PR #40](https://github.com/png261/mteval/pull/40) (báo cáo, slide và các định dạng bài báo), [PR #72](https://github.com/png261/mteval/pull/72) (báo cáo tiếng Việt và tiếng Anh), thư mục [`code/mteval/`](https://github.com/png261/mteval/tree/main/code/mteval).
 
 **Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
@@ -44,22 +45,24 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Chạy toàn bộ mutant của SQLite, DuckDB, Z3 và grep, chạy lỗi cài sẵn của SIR; chạy lại các ô crash để kiểm tra độ ổn định.
 - Sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
 - Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm); kiểm tra độ bền bằng cách bỏ từng hệ thống và dùng lỗi cài sẵn; kiểm tra cách gộp cho RQ2.
+- *Bằng chứng:* [PR #16](https://github.com/png261/mteval/pull/16) (toàn bộ mutant của SQLite, bỏ CVC4), [PR #42](https://github.com/png261/mteval/pull/42) và [PR #43](https://github.com/png261/mteval/pull/43) (rà soát dữ liệu và catalog), [PR #62](https://github.com/png261/mteval/pull/62) (lỗi cài sẵn cho RQ1), bộ dữ liệu trên Zenodo ([10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157)).
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
-- *Kết quả:* kết luận của bài báo không phụ thuộc vào tập mutant được chọn.
+- *Kết quả:* với mutant tối thiểu, MC đổi sang không tốt hơn và TSDm đổi sang kém hơn; các kết luận khác giữ nguyên.
 - Chạy gói SIR print_tokens (158/158 mutant); print_tokens2 dừng giữa chừng vì gcov báo số đếm âm (lỗi GCC 68080).
 - Tính lại số liệu của 10 gói v1 (360/360 dòng khớp); chấm lại các cách đo theo sáu cách chọn mutant khác nhau (chỉ mutant kill được, mutant subsuming, bỏ toán tử Mull chiếm đa số, cân bằng toán tử, kill không do crash, lỗi cài sẵn của SIR) trên 10 bộ test công bố và 200 bộ lấy mẫu lại.
 - Kiểm chứng lại trên 11 gói tải từ Zenodo (10 gói trùng khớp hoàn toàn) bằng một script tính độc lập; phân tích độ lệch của tập mutant và mutant dư thừa.
 - Sửa kill matrix chặt để loại cả ô timeout.
 - Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1; script số liệu Mục III (PR #15).
-- *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`.
+- *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`; [PR #15](https://github.com/png261/mteval/pull/15) (script số liệu Mục III); commit [`b50a514`](https://github.com/png261/mteval/commit/b50a514) (kill matrix chặt loại cả ô timeout).
 
 **Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu được kiểm chứng tái lập độc lập từ mã nguồn.
-- Dựng lại tcas, tot_info, replace, schedule, schedule2, print_tokens và đối chiếu với các gói trên Zenodo.
+- Dựng lại tcas, tot_info, replace, schedule và schedule2 từ mã nguồn và đối chiếu từng ô kill với các gói trên Zenodo (năm chương trình mà bài báo nêu); dựng lại cả print_tokens, nhưng chưa đối chiếu từng ô, nên bài báo không tính chương trình này.
+- Thiết kế lại slide trình bày cuối kỳ (năm phần).
 - Chạy lại để đo độ ổn định của kill.
 - Phân tích lỗi cài sẵn, lỗi thật và độ lệch của mutant; viết báo cáo kiểm chứng và bản sửa Mục III.
-- *Bằng chứng:* [nhánh `vietnnq-tcas-repro`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/runs), thư mục `runs/2026-11-28_tcas_repro`, `runs/2026-11-28_totinfo_replace_repro`, `runs/2026-11-28_schedule_schedule2_printtokens_repro`, `runs/2026-11-28_kill_stability` và `runs/2026-12-01_seeded_faults_mutant_bias`; báo cáo kiểm chứng và bản sửa Mục III trong thư mục [`vietnnq/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/vietnnq).
+- *Bằng chứng:* [nhánh `vietnnq-tcas-repro`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/runs), thư mục `runs/2026-11-28_tcas_repro`, `runs/2026-11-28_totinfo_replace_repro`, `runs/2026-11-28_schedule_schedule2_printtokens_repro`, `runs/2026-11-28_kill_stability` và `runs/2026-12-01_seeded_faults_mutant_bias`; báo cáo kiểm chứng và bản sửa Mục III trong thư mục [`vietnnq/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/vietnnq); slide: [PR #77](https://github.com/png261/mteval/pull/77)–[PR #81](https://github.com/png261/mteval/pull/81).
 
 **Dương Minh Đức** — trưởng nhóm nhỏ 2 (TV1)
 - *Kết quả:* pipeline phân tích chính và lời giải đầu tiên cho ba RQ.
@@ -67,6 +70,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Cài đặt các cách đo độ phủ, phủ vi sai (MC), k-MR, khoảng cách thực thi, baseline ngẫu nhiên và điểm đột biến chặt.
 - Xây và chạy phân tích chính: lấy mẫu bộ test, chấm điểm, meta-metric, Hình 2, chi phí; kiểm tra meta-metric gộp và lỗi thật.
 - Sửa cách tính tập mutant tối thiểu; viết bản đầu Mục IV–V.
+- *Bằng chứng:* [nhánh `dmduc_20262087M`](https://github.com/png261/mteval/tree/dmduc_20262087M), [PR #26](https://github.com/png261/mteval/pull/26) (phân tích chính trên 11 hệ thống, Mục IV–V), commit [`a486c03`](https://github.com/png261/mteval/commit/a486c03) (script và kết quả full_v1), thư mục [`code/experiments/full_v1/`](https://github.com/png261/mteval/tree/main/code/experiments/full_v1).
 
 **Nguyễn Đình Quang Anh** — thành viên nhóm nhỏ 2 (TV2)
 - *Kết quả:* các kết luận được kiểm tra lại bằng một phân tích độc lập.
@@ -74,13 +78,29 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Xây phân tích kiểm tra chéo: so sánh với độ phủ dòng, bootstrap ghép cặp, hiệu chỉnh Holm, power, meta-regression cho RQ3.
 - Viết trong báo cáo: Mục 3.3 (phương pháp thống kê), 5.2 (hai họ cách đo vi sai và khoảng cách), 5.4 (meta-metric và kiểm tra bằng đối chứng), 6.6 (kiểm tra chéo); trong slide: slide RQ3 về cơ chế vùng vi sai và các slide dự phòng về kiểm tra chéo; đoạn kiểm tra chéo ở RQ1 và RQ3 của bài báo.
 - *Dùng AI:* dùng trợ lý AI (Kiro, mô hình Claude) để viết mã phân tích, soạn bản nháp văn bản và kiểm số; mọi số đều sinh từ script và được kiểm lại bằng `check_tables.py` và một lần chạy lại tcas.
-- *Bằng chứng:* [kết quả và script kiểm tra](https://github.com/png261/mteval/tree/main/code/experiments/tv2_v5) (`python experiments/tv2_v5/check_tables.py`); commit [`1914fbb`](https://github.com/png261/mteval/commit/1914fbb) (so với độ phủ dòng, bootstrap ghép cặp, random effects), [`2812e7c`](https://github.com/png261/mteval/commit/2812e7c) (Mantel–Haenszel), [`4074de5`](https://github.com/png261/mteval/commit/4074de5) (lực, so sánh Bảng IV–V, hồi quy meta), [`f55869a`](https://github.com/png261/mteval/commit/f55869a) (commit kết quả), [`81c7ede`](https://github.com/png261/mteval/commit/81c7ede) (các mục báo cáo).
+- *Bằng chứng:* [kết quả và script kiểm tra](https://github.com/png261/mteval/tree/main/code/experiments/tv2_v5) (`python experiments/tv2_v5/check_tables.py`); commit [`1914fbb`](https://github.com/png261/mteval/commit/1914fbb) (so với độ phủ dòng, bootstrap ghép cặp, random effects), [`2812e7c`](https://github.com/png261/mteval/commit/2812e7c) (Mantel–Haenszel), [`4074de5`](https://github.com/png261/mteval/commit/4074de5) (lực, so sánh Bảng IV–V, hồi quy meta), [`f55869a`](https://github.com/png261/mteval/commit/f55869a) (commit kết quả), [`81c7ede`](https://github.com/png261/mteval/commit/81c7ede) (các mục báo cáo).; [PR #27](https://github.com/png261/mteval/pull/27), [PR #44](https://github.com/png261/mteval/pull/44) và [PR #83](https://github.com/png261/mteval/pull/83).
 
 **Nguyễn Đức Huy** — thành viên nhóm nhỏ 2 (TV3)
 - *Kết quả:* meta-metric được đánh giá trên dữ liệu thật, không chỉ trên dữ liệu mẫu.
 - Phụ trách chạy và đánh giá các cách đo dựa trên lỗi và đa dạng.
 - Xây module phân tích gộp và bộ test cho meta-metric.
 - Chạy meta-metric trên dữ liệu thật và các gói Zenodo; chạy đánh giá TV3 trên bản full v1 và viết báo cáo.
+- *Bằng chứng:* [nhánh `meta_metric`](https://github.com/png261/mteval/tree/meta_metric) (commit [`93f7165`](https://github.com/png261/mteval/commit/93f7165) và [`77187a9`](https://github.com/png261/mteval/commit/77187a9)), script [`run_tv3_evaluation.py`](https://github.com/png261/mteval/blob/main/code/experiments/run_tv3_evaluation.py) và [`run_tv3_full_v1.py`](https://github.com/png261/mteval/blob/main/code/experiments/run_tv3_full_v1.py).
+
+## Báo cáo, slide và phần dùng AI
+
+Bảng dưới lấy từ lịch sử git của kho tính đến 23/12/2026 (`git log -- report presentations/final_report`) và từ các ghi chú `\owner{}` trong nguồn báo cáo.
+
+| Phần | Người viết | Bằng chứng |
+|:---|:---|:---|
+| Báo cáo, Chương 1–7 và phụ lục (bản đầu, bố cục, bản tiếng Anh) | Nguyễn Hữu Phương | [PR #40](https://github.com/png261/mteval/pull/40), [PR #72](https://github.com/png261/mteval/pull/72) |
+| Báo cáo, Mục 3.3, 5.2, 5.4 và 6.6 (phân tích kiểm tra chéo) | Nguyễn Đình Quang Anh | [PR #44](https://github.com/png261/mteval/pull/44), commit [`81c7ede`](https://github.com/png261/mteval/commit/81c7ede) |
+| Báo cáo, bản tiếng Việt, đồng bộ bảng và hình, Mục 7.3 | Nguyễn Khánh Chi | commit [`01b583c`](https://github.com/png261/mteval/commit/01b583c), [`1556dbf`](https://github.com/png261/mteval/commit/1556dbf) |
+| Slide cuối kỳ, bản đầu | Nguyễn Hữu Phương | [PR #40](https://github.com/png261/mteval/pull/40), [PR #66](https://github.com/png261/mteval/pull/66) |
+| Slide về kiểm tra chéo | Nguyễn Đình Quang Anh | commit [`4fe9775`](https://github.com/png261/mteval/commit/4fe9775) |
+| Slide cuối kỳ, thiết kế lại năm phần | Nguyễn Nho Quốc Việt | [PR #77](https://github.com/png261/mteval/pull/77)–[PR #81](https://github.com/png261/mteval/pull/81) |
+
+**Phần dùng AI.** Các commit làm bằng Claude Code mang dòng `Co-Authored-By: Claude`; phần kiểm tra chéo dùng Kiro và không có dòng này, nên các số đếm dưới đây là cận dưới. Trong lịch sử của nhánh `main` tại commit `bf01f2c`, số commit như vậy là 17/23 với `report/`, 6/15 với `presentations/final_report/` và 112/137 với `paper/`. AI hỗ trợ soạn thảo, dịch, định dạng LaTeX và viết script; phạm vi và cách kiểm tra nêu ở [AI_USAGE.md](AI_USAGE.md). Người đứng tên commit đọc lại và chịu trách nhiệm về nội dung.
 
 ## Quá trình
 
