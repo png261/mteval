@@ -11,7 +11,7 @@
 # Reference platform of the release: linux/amd64. linux/arm64 builds too (Mull publishes the same version for it);
 # see README.md "Rebuild check" for what was compared on arm64.
 #
-#   docker build -t mteval-factory -f code/factory/release_v1/Dockerfile code/factory/release_v1
+#   docker build -t mteval-dataset-builder -f code/factory/release_v1/Dockerfile code/factory/release_v1
 FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
 ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive

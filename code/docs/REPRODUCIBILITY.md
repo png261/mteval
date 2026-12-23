@@ -19,7 +19,7 @@ Two images, both pinned (base image digest, package versions):
 | Image | Dockerfile | For |
 |:--|:--|:--|
 | analysis | [`code/Dockerfile`](../Dockerfile) | levels 1-3: Python 3.12 and the exact package versions of the paper run |
-| factory (published as `ghcr.io/png261/mteval-factory:v1.0` and `ghcr.io/mteval-bench/mteval-factory:v1.0`) | [`code/factory/release_v1/Dockerfile`](../factory/release_v1/Dockerfile) | level 4: gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2 (the build will not succeed with other versions) |
+| factory (published as `ghcr.io/png261/mteval-dataset-builder:v1.0` and `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0`) | [`code/factory/release_v1/Dockerfile`](../factory/release_v1/Dockerfile) | level 4: gcc 11.4, gcovr 6.0, clang 15.0.7, Mull 0.34.2 (the build will not succeed with other versions) |
 
 ```bash
 # from code/
@@ -29,8 +29,8 @@ docker run --rm -v mteval-data:/data mteval
 docker run --rm -v mteval-data:/data mteval tools/repro/reproduce_all.sh --full    # all 11 subjects (hours)
 
 # level 4: rebuild tcas from the SIR source and compare it cell by cell with the published package
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test (minutes)
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package
+IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test (minutes)
+IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package
 bash factory/release_v1/sir/rebuild_check.sh tcas                                                    # build the image yourself
 ```
 
@@ -200,7 +200,7 @@ python experiments/run_dataset_controls.py --tarball defect4mr_scientific.tar.gz
 
 ## 4. Dataset rebuild
 
-`factory/release_v1/sir/rebuild_check.sh [SUBJECT] [--smoke|--full]` rebuilds a package inside the factory image. The subject is chosen on the command line; at present only `tcas`, the fastest package, is scripted. `--smoke` is a test of a few minutes (coverage and kills on the first 200 pairs); `--full` rebuilds everything. With `IMAGE=ghcr.io/png261/mteval-factory:v1.0` the published image is pulled instead of built.
+`factory/release_v1/sir/rebuild_check.sh [SUBJECT] [--smoke|--full]` rebuilds a package inside the factory image. The subject is chosen on the command line; at present only `tcas`, the fastest package, is scripted. `--smoke` is a test of a few minutes (coverage and kills on the first 200 pairs); `--full` rebuilds everything. With `IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0` the published image is pulled instead of built.
 
 The full run rebuilds tcas from the SIR source
 (SHA-256 checked) and compares the result with the published package: the 4,089 pairs, their validity, the coverage of

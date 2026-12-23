@@ -32,19 +32,21 @@ Mull apt repository replaced by the GitHub release deb (mc-validity @ 52e6642, `
 
 The versions found are written to `/etc/mteval-toolchain.txt` in the image.
 
-The built image is published, so the rebuild does not need a local build:
+The built image is published, so the rebuild does not need a local build. Its name says what it is for: it builds
+(rebuilds) the dataset packages of the small and medium tier. Until 23/12/2026 it was called `mteval-factory`; that name still
+resolves to the same digest.
 
 | Registry | Image | Note |
 |---|---|---|
-| official repository | `ghcr.io/mteval-bench/mteval-factory:v1.0` | digest `sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924` (linux/amd64 and linux/arm64), pushed 17/12/2026 |
-| development repository | `ghcr.io/png261/mteval-factory:v1.0` | the same image, copied by digest by the workflow `.github/workflows/factory-image.yml` |
+| official repository | `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` | digest `sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924` (linux/amd64 and linux/arm64), pushed 17/12/2026 |
+| development repository | `ghcr.io/png261/mteval-dataset-builder:v1.0` | the same image, copied by digest by the workflow `.github/workflows/factory-image.yml` |
 
 ## Rebuild check
 
 ```bash
 # from the repository root; needs Docker only
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test, a few minutes
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package, about 25 min
+IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test, a few minutes
+IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package, about 25 min
 bash code/factory/release_v1/sir/rebuild_check.sh tcas                                                    # build the image locally first
 ```
 

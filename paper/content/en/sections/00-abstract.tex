@@ -8,7 +8,7 @@ We present \mteval{}, a benchmark of 11 C/C++ systems with 52,092 test pairs (49
 Its framework compares criteria against the same ground truth at the same test suite size.
 None of five published measures is reliably better than branch coverage in Kendall $\tau_b$ with the mutation score (MS).
 For two of them, the 95\% confidence interval (CI) excludes a gain of 0.10 or more; Test Set Diameter tends to be worse; Metamorphic Coverage (MC) is inconclusive, because it helps a lot on three systems but not on the others.
-The evaluation protocol changes the correlations more than the choice of measure does: without fixing size, branch coverage reaches $\tau_b = 0.51$, but only 0.13 once size is partialled out.
+Whether test suite size is fixed changes the correlations more than the choice of measure does: without fixing size, branch coverage reaches $\tau_b = 0.51$, but only 0.13 once size is partialled out.
 The advantage of a measure varies widely across systems, and we found no evidence that the share of pairs whose two sides execute identically predicts it.
 These results use mutants as the ground truth and only 11 systems; a check with seeded faults agrees, but its evidence is weak because there are few faults.
 Code: \url{https://github.com/mteval-bench/mteval}.

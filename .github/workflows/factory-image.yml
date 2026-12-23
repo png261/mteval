@@ -2,7 +2,7 @@ name: factory-image
 
 # Publishes the factory image (the toolchain that rebuilds the small- and medium-tier packages) as a package of this
 # repository, and checks that it still rebuilds a published package.
-#   mirror         copies ghcr.io/mteval-bench/mteval-factory:v1.0 (pinned by digest) to ghcr.io/<owner>/mteval-factory:v1.0,
+#   mirror         copies ghcr.io/mteval-bench/mteval-dataset-builder (pinned by digest) to ghcr.io/<owner>/mteval-dataset-builder:v1.0,
 #                  so both repositories serve the same image.
 #   rebuild-check  runs the commands of code/REPRODUCE.md, section 4, in that image: the smoke test on every change of the
 #                  factory folder; the full rebuild (tcas, about 25 min) by hand or when the commit message has [full-rebuild].
@@ -29,8 +29,8 @@ permissions:
   packages: write
 
 env:
-  SOURCE: ghcr.io/mteval-bench/mteval-factory:v1.0@sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924
-  TARGET: ghcr.io/${{ github.repository_owner }}/mteval-factory:v1.0
+  SOURCE: ghcr.io/mteval-bench/mteval-dataset-builder@sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924
+  TARGET: ghcr.io/${{ github.repository_owner }}/mteval-dataset-builder:v1.0
 
 jobs:
   mirror:
@@ -49,6 +49,7 @@ jobs:
           got=$(docker buildx imagetools inspect "$TARGET" --format '{{json .Manifest}}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["digest"])')
           echo "digest: $got"
           test "$got" = "${SOURCE##*@}"
+      # The image was first published as mteval-factory (17/12/2026); mteval-dataset-builder is the same digest under a name that says what it is for.
 
   rebuild-check:
     needs: mirror

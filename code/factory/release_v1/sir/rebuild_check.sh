@@ -10,7 +10,7 @@
 #             coverage and kills on the first ${SMOKE_PAIRS:-200} pairs only, no seeded faults.
 #   --full    the whole package (default; about 25 min on a native machine).
 #
-#   IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash .../rebuild_check.sh --smoke     # pull the published image (no build)
+#   IMAGE=ghcr.io/png261/mteval-dataset-builder:v1.0 bash .../rebuild_check.sh --smoke     # pull the published image (no build)
 #   PLATFORM=linux/amd64 bash .../rebuild_check.sh                                 # the release platform (emulated on arm64)
 #
 # Without IMAGE the image is built from ../Dockerfile. The scripts of this checkout (sir/, release/) are mounted over
@@ -37,7 +37,7 @@ if [ -n "${IMAGE:-}" ]; then
   RUN_IMG=$IMAGE
   docker pull ${PLATFORM:+--platform "$PLATFORM"} "$RUN_IMG"
 else
-  RUN_IMG=${IMG:-mteval-factory}${PLATFORM:+-${PLATFORM##*/}}
+  RUN_IMG=${IMG:-mteval-dataset-builder}${PLATFORM:+-${PLATFORM##*/}}
   docker build ${PLATFORM:+--platform "$PLATFORM"} -t "$RUN_IMG" -f "$HERE/Dockerfile" "$HERE"
 fi
 docker volume create "$VOL" > /dev/null

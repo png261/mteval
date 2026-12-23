@@ -31,7 +31,7 @@ This may explain part of the higher correlations of the original papers, which c
 \textit{Random MR shares.}
 Random MR shares raise the $\tau_b$ of MC by \vAllocMC{} [\vAllocMClo; \vAllocMChi], below the 0.1 threshold.
 This secondary analysis, implemented separately, draws test suites of $k = 100$ from all MRs, with MR shares drawn from a Dirichlet$(1,\ldots,1)$ distribution or pairs drawn uniformly.
-With Dirichlet shares, MC rises on \vAllocMCpos/\vAllocMCn{} systems, and BCMD rises by \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi], above the threshold.
+With Dirichlet shares, MC rises on \vAllocMCpos/\vAllocMCn{} systems, and BCMD rises by \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi], above the threshold; this CI is unadjusted too ($p_{\mathrm{Holm}} = 0.67$), so the result is exploratory.
 Line coverage barely changes (\vAllocCli).
 BCMD may thus look better relative to line coverage when MR shares vary, though this is not tested directly. For MC, the CI contains 0, so the effect is inconclusive.
 
