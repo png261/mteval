@@ -30,6 +30,14 @@
 * `factory/release_v1/sir/rebuild_check.sh [SUBJECT] [--smoke|--full]`: the package is chosen on the command line (only tcas is
   scripted), `--smoke` tests the image and the pipeline in a few minutes, and `IMAGE=...` pulls the published image instead of
   building it. The workflow runs the smoke test on every change of the factory folder.
+### Changed (23/12/2026, image name and wording)
+* The image that rebuilds the dataset packages is now `ghcr.io/png261/mteval-dataset-builder:v1.0` and
+  `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` (was `mteval-factory`; same digest, the old name still resolves).
+* Paper and report, both languages: the RQ2 pooling and allocation results are labelled exploratory where they are first stated;
+  the criterion on MS of 0 or 100% in the table of checks is scoped to the suites sampled for the check (2 of 300 tot_info suites reach
+  100% in the main run); the SIR-as-one-unit check says it cannot be applied to k-MR and TSDm; the abstract says that fixing size, not
+  the protocol in general, changes the correlations most; the acknowledgment no longer says every number was regenerated;
+  `paper/content/en/abstract.txt` matches the current abstract.
 ### Fixed (23/12/2026, numbers in the text)
 * RQ1 (paper and report, both languages): the lowest mean $\tau_b$ at k = 100 is 0.01 (TSDm), not 0.02 (Table of RQ1: 0.01 [-0.03; 0.06]).
 * RQ2 (paper and report, both languages): the sentence "only the effect of size is certain; the other CIs contain 0" contradicted its

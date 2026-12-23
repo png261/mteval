@@ -22,7 +22,7 @@ This folder (`code/`) holds all source code the team implemented. Papers, report
 | `tests/` | Test suite (`pytest`) |
 | `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility |
 | `tools/` | Maintainer scripts (build, publish, repro, docs generation) |
-| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-factory:v1.0` (the same image in the development repository: `ghcr.io/png261/mteval-factory:v1.0`) |
+| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` (the same image in the development repository: `ghcr.io/png261/mteval-dataset-builder:v1.0`) |
 
 ---
 
