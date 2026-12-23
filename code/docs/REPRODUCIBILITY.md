@@ -47,7 +47,7 @@ cd mteval/code
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest -q                                              # 339 pass, 1 skipped (23/12/2026)
+pytest -q                                              # 350 passed on a fresh install (23/12/2026)
 ruff check mteval tests tools experiments
 mypy
 python tools/docs/generate_registry_reference.py --check

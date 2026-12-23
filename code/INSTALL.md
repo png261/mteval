@@ -25,7 +25,7 @@ pip install -e ".[dev]"
 The course notice asks each group to test the install on a second machine before submitting. These two commands confirm it:
 
 ```bash
-pytest -q                        # 339 pass, 1 skipped (23/12/2026)
+pytest -q                        # 350 passed on a fresh install (23/12/2026)
 mteval dataset list              # prints the 11 subjects from the catalog
 ```
 

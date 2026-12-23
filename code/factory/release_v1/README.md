@@ -71,6 +71,8 @@ faults plus the `orig` control.
 |---|---|
 | linux/arm64 (Apple M-series, Docker 29.5) | identical except 1 cell (below) |
 | linux/amd64 (emulated on the same Mac, about 4 h) | identical except the same 1 cell (below) |
+| 23/12/2026, linux/amd64 native (GitHub Actions runner, published image, `--full`, 37 min) | identical in every cell, that one included: 8,164 coverage sides, 9,316 kill, crash and timeout cells, 42 fault versions |
+| 23/12/2026, same runner, `--smoke` (about 1.5 min) | identical: 400 coverage sides, 300 cells |
 
 The one difference: mutant `cxx_remove_void_call` at tcas.c:172 removes `exit(0)` at the end of `main`. The package
 records a crash on all 4,082 valid pairs; the rebuild exits with status 1 and no signal on both platforms (amd64 as well, so this is not an arm64 effect). The

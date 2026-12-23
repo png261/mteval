@@ -41,6 +41,11 @@ were regenerated on 23/12/2026 from the Zenodo packages (`pack_scores.py`) and r
 The other files of `results_combo/` are those of the original run and have not been regenerated from a clean checkout.
 
 `git diff ../paper/content` should be empty: the generated tables equal the committed ones.
+`paper_v3.py` also rewrites seven files of `experiments/full_v1/results/meta_v3/`. With other library versions than the published run
+they differ in the last digits only (largest difference 1.6e-15 on 23/12/2026, Python 3.15); restore them with
+`git checkout experiments/full_v1/results/meta_v3`.
+
+Sections 1 and 2 and the install steps were run as written, in a fresh clone with a new virtual environment, on 23/12/2026 (macOS, arm64): every command ended without error.
 
 ## 3. Rerun the whole experiment (hours)
 
@@ -58,6 +63,9 @@ python meta_eval.py && python summarize.py
 cd ../.. && python tools/repro/compare_results.py "$MTEVAL_OUT_DIR"   # compare with the committed run
 ```
 
+On 23/12/2026 these commands were run for tcas alone in a fresh clone (`--subjects tcas` for `make_suites.py`, `meta_eval.py` and
+`compare_results.py`; about 15 minutes): 6,480 committed rows, 0 missing, 0 differing.
+
 The published run took about 5.8 hours wall-clock on 16 cores. Suites use fixed seeds (42, 1337, 2026), so a rerun matches the committed values up to floating-point rounding.
 
 ## 4. Rebuild a dataset package from source (Docker)
@@ -67,9 +75,12 @@ as `ghcr.io/png261/mteval-factory:v1.0` (the same image as `ghcr.io/mteval-bench
 
 ```bash
 # from code/
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test that it works (minutes)
-IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package (about 25 min)
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test that it works (about 2 min)
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package (25 to 40 min)
 ```
+
+Both commands were run as written on 23/12/2026 by the `factory-image` workflow (GitHub Actions, linux/amd64): the smoke test and the
+full rebuild were identical to the published package in every cell.
 
 The script downloads the SIR source and the published package, rebuilds the package in a container and compares the two cell by cell;
 it exits 0 only if they match. The first argument chooses the package: at present only `tcas`, the fastest one, is scripted.
