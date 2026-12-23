@@ -57,4 +57,7 @@ Three properties of mutants matter later.
 Both the score of a criterion and the number of bugs detected grow when tests are added.
 Suppose test suites of 10 and 100 pairs are put together in one sample. The larger suites have higher coverage and kill more mutants, so both columns rise even though coverage says nothing about which of two test suites of the same size is better.
 Inozemtseva and Holmes showed this for traditional coverage~\cite{inozemtseva2014coverage}.
+This practice is disputed. Chen et al.~\cite{chen2020revisiting} argue that size is not a confounding variable and that randomly selected test suites of a fixed size do not resemble how test suites are created in practice; they propose comparing criteria by the fault-detection probability of test suites selected with each criterion, against random test suites of the same size.
+Zhang et al.~\cite{zhang2019pseudo} show that pseudo test suites, random subsets of an existing test suite, give higher correlations than original test suites.
+Section~\ref{sec:threats} answers these two critiques.
 In this study, every test suite in a comparison has the same number of pairs, and RQ2 measures what happens when they do not.

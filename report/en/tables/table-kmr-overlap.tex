@@ -1,0 +1,21 @@
+% Source: code/experiments/full_v1/results/meta_v3/kmr_source_overlap.csv (kmr_source_overlap.py); k = 100, m = M_s, 300 test suites per system.
+\begin{table}[t]
+  \centering
+  \caption{Source inputs that occur with several MRs in a test suite of 100 pairs of the main analysis (mean over 300 test suites, [min--max]), and in the whole pool of valid pairs. ``Suites'': suites with at least one input that has three or more MRs. ``Pool'': inputs with three or more MRs over all source inputs.}
+  \label{tab:kmr-overlap}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    System & MRs & $\ge 2$ MRs & $\ge 3$ MRs & Suites & Pool \\
+    \midrule
+    tcas & 3 & 2.05 [0--9] & 0.02 & 6/300 & 973/1,576 \\
+    tot\_info & 3 & 6.03 [1--12] & 0.09 & 28/300 & 426/519 \\
+    replace & 3 & 0.78 [0--5] & 0.00 & 0/300 & 75/2,445 \\
+    schedule & 3 & 1.37 [0--5] & 0.01 & 2/300 & 1,215/2,376 \\
+    schedule2 & 3 & 1.38 [0--5] & 0.01 & 3/300 & 1,443/2,450 \\
+    print\_tokens & 3 & 1.16 [0--5] & 0.01 & 2/300 & 984/2,911 \\
+    print\_tokens2 & 3 & 1.16 [0--5] & 0.00 & 1/300 & 979/2,795 \\
+    grep & 6 & 4.32 [0--11] & 0.13 & 38/300 & 366/848 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

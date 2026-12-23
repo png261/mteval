@@ -4,4 +4,8 @@
 Closest to our work, Fu et al.~\cite{fu2024adequacy} propose an MT adequacy criterion based on necessary properties of the program and validate it on seven programs.
 Srinivasan~\cite{srinivasan2022thesis} compares five MR prioritization criteria on machine learning programs, but does not evaluate how well they predict the fault detection of a test suite.
 Other works propose or survey criteria~\cite{xie2024mut,sun2026cpmt,li2026same,elgendy2025diversity,li2025mrgen} but do not compare them empirically with one another.
+The size control of Inozemtseva and Holmes~\cite{inozemtseva2014coverage}, which we follow, is itself disputed.
+Chen et al.~\cite{chen2020revisiting} argue that size is not a confounding variable and that randomly selected test suites of a fixed size do not resemble how test suites are created in practice; they propose comparing criteria by the fault-detection probability of test suites selected with each criterion, against random test suites of the same size.
+Zhang et al.~\cite{zhang2019pseudo} show that pseudo test suites, random subsets of an existing test suite, give higher correlations between coverage and the mutation score than original test suites do.
+Section~\ref{sec:threats} discusses what these two critiques mean for our design.
 To the best of our knowledge, no prior work compares several MT criteria on the same per-pair data with test suite size controlled.

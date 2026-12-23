@@ -1,6 +1,32 @@
 # Changelog
 
 ## Unreleased
+### Added (23/12/2026, after the review of the third submission)
+* `experiments/full_v1/review3_checks.py` (`results/meta_v3/review3_checks.csv`): mean τ_b of branch coverage at k = 100
+  (0.09 [0.05; 0.14]), Holm over the 19 changes of RQ2 (BCMD pooling: p = 0.32), RQ1 with the seven SIR programs as one unit
+  (MC +0.09 [-0.05; +0.23]), Holm of the cross-check under several families, spread of the mutation score per system.
+* `experiments/full_v1/kmr_source_overlap.py` (`results/meta_v3/kmr_source_overlap.csv`): source inputs with ≥ 2 and ≥ 3 MRs in the
+  suites of the main analysis. A suite of 100 pairs has 0.8 to 6.0 such inputs with two MRs and fewer than 0.2 with three.
+* Per-suite scores in the repository: `results/scores_main_k100.csv.gz` and `results_combo/scores_pooling_m1.csv.gz`
+  (`pack_scores.py`). `per_system_test.py` and `pooling_m1.py` read them when no score chunks are present, so the 9 of 36 tests
+  and the pooling analysis can be recomputed from a clone (`REPRODUCE.md`, section 2).
+### Changed (23/12/2026, after the review of the third submission)
+* Paper: the verdict on k-MR is limited to suites that draw pairs independently per MR; RQ1 reports the cross-check result against
+  line coverage (+0.18, Holm 0.085 over 17 measures) and why it is not relied on; branch coverage is recommended as a cheap starting
+  point with its own τ_b of 0.09 stated; the pooling result of RQ2 is called exploratory (Holm p = 0.32); threats add SIR as one unit,
+  the replies to Chen et al. (ASE 2020) and Zhang et al. (ICST 2019), both system counts (133 and about 28) and the status of
+  `results_combo`; abstract cut to about 250 words; the search appendix says when the search was run and that all 30 close records
+  were judged by abstract.
+* Report (vi, en): the same changes; a new table of source inputs by number of MRs (Section 5.5); the cross-check summary no longer
+  says it "confirms" RQ1; final submission date 24 December; the Vietnamese report uses a decimal point and a thousands comma
+  throughout and one translation of "seeded fault" (lỗi cài sẵn).
+* Slides 3.5, 4.2, 4.9 and 5.1: k-MR scope, τ_b of branch coverage, both system counts.
+* Root files: group code KHMT-05 (as on the report cover and slides); `CONTRIBUTIONS.md` (links for every member, who wrote the
+  report and slides, minimal-mutant result, five SIR programs compared cell by cell); `references/` (search log, novelty matrix);
+  `README.md`; `REVIEW_RESPONSE.md` (section 6); `evidence/README.md` (rows 21-27); `code/INSTALL.md` (Python versions used).
+### Removed (23/12/2026)
+* The 12 PDFs of other authors' papers in `references/`: most may not be redistributed. `references/README.md` now links each paper
+  by its DOI. The files remain in the git history.
 ### Removed (20/12/2026)
 * `mteval.gatekeeper` (CLI `mteval gatekeeper`, SARIF summary) and `mteval.noether`: unvalidated default thresholds, not used by the
   paper or the experiments (review comment 24). The Defect4MR pattern labels in the data are kept.

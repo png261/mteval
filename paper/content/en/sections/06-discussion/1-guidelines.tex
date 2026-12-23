@@ -11,7 +11,8 @@ Each recommendation states how strong its evidence is.
     \item compare against branch coverage, not only line coverage;
     \item use the system as the unit of inference and report the upper CI bound rather than only ``not significant''.
   \end{enumerate}
-  \item \textit{Choosing a measure (fairly certain).} Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive (RQ1).  \item \textit{Checking a measure on one's own system (fairly certain).} The advantage of MC varies widely across systems, and we found no evidence that the share of identical pairs predicts it (RQ3). Check a measure against branch coverage on the target system before relying on it.
+  \item \textit{Choosing a measure (fairly certain for the comparison).} Branch coverage is a cheap starting point with tool support, since no measure was reliably better: BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive (RQ1). Its own mean $\tau_b$ at $k = 100$ is only 0.09 [0.05; 0.14], however, so it should not be used alone to rank test suites of equal size.
+  \item \textit{Checking a measure on one's own system (fairly certain).} The advantage of MC varies widely across systems, and we found no evidence that the share of identical pairs predicts it (RQ3). Check a measure against branch coverage on the target system before relying on it.
   \item \textit{Building benchmarks (descriptive).} Report two numbers separately: the share of kills that occur only with a crash, and the number of unreached mutants. Both change the ground truth (Section~\ref{sec:kills}).
 \end{itemize}
 

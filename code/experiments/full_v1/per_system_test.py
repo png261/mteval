@@ -4,10 +4,12 @@ The per-system tests in results/meta/table4_rq1.csv and results_combo cannot rea
 p >= 0.002 and Holm multiplies it by 46-122 tests per system. Here B = 10,000 and Holm covers only the main measures
 defined on the system (2-4), so the smallest adjusted p is 0.0004-0.0008.
 
-Needs the score files of k = 100, m = M_s (score_metrics.py), which are not committed.
+Reads the score files of k = 100, m = M_s (score_metrics.py) under MTEVAL_OUT_DIR; without them it reads the committed
+extract results/scores_main_k100.csv.gz (pack_scores.py), so it runs from a clone without the data packages.
 Writes results/meta_v3/per_system_test.csv (read by paper_v3.py).
 
-  MTEVAL_OUT_DIR=<dir with scores/> python per_system_test.py [--jobs 6]
+  python per_system_test.py [--jobs 6]                             # from the committed extract
+  MTEVAL_OUT_DIR=<dir with scores/> python per_system_test.py      # from a rerun
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ BASE, B = "C_branch", 10_000
 
 
 def scores(subject: str) -> pd.DataFrame:
-    d = pd.concat([pd.read_csv(f) for f in sorted(C.scores_dir(subject).glob(f"s*_k{C.MAIN_K}_m*.csv.gz"))])
+    d = C.chunk_scores(subject, f"s*_k{C.MAIN_K}_m*.csv.gz", C.MAIN_SCORES)
     d = d[d["m"] == d["m"].max()]
     if len(d) != len(C.SEEDS) * C.N_SUITES:
         raise SystemExit(f"{subject}: {len(d)} suites, expected {len(C.SEEDS) * C.N_SUITES}")

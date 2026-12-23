@@ -13,14 +13,14 @@ Năm nguyên tắc dẫn dắt thiết kế.
 
 \paragraph{Mọi mệnh đề đều có thể sai}
 Mỗi câu hỏi nghiên cứu có một quy tắc kết luận (Mục~\ref{sec:framework-evaluation-metrics}).
-Một cách đo được coi là tốt hơn độ phủ nhánh chỉ khi lợi thế trung bình $\Delta\tau$ của nó có ý nghĩa sau hiệu chỉnh Holm~\cite{holm1979simple}, và được coi là không tốt hơn nếu cận trên của khoảng tin cậy (CI) 95\% nhỏ hơn 0,10.
-Các quy tắc này đã thực sự bác bỏ một số mệnh đề: với BCMD và k-MR, cận trên lần lượt là \vHiBCMD{} và \vHiKMR{}, nên mức lợi từ 0,10 trở lên bị loại.
+Một cách đo được coi là tốt hơn độ phủ nhánh chỉ khi lợi thế trung bình $\Delta\tau$ của nó có ý nghĩa sau hiệu chỉnh Holm~\cite{holm1979simple}, và được coi là không tốt hơn nếu cận trên của khoảng tin cậy (CI) 95\% nhỏ hơn 0.10.
+Các quy tắc này đã thực sự bác bỏ một số mệnh đề: với BCMD và k-MR, cận trên lần lượt là \vHiBCMD{} và \vHiKMR{}, nên mức lợi từ 0.10 trở lên bị loại.
 Chúng cũng có thể không cho kết luận nào. Với Metamorphic Coverage (MC), trung bình là \vDMC{} với CI [\vLoMC; \vHiMC], nên dữ liệu không ủng hộ mà cũng không bác bỏ một lợi thế, và chúng tôi báo cáo nó là chưa kết luận được.
 
 \paragraph{Các biến gây nhiễu đã biết đều được kiểm soát}
 Một bộ kiểm thử lớn hơn thì phủ nhiều mã hơn và phát hiện nhiều lỗi hơn, nên một cách đo có thể trông tốt chỉ vì nó đi theo kích thước bộ kiểm thử~\cite{inozemtseva2014coverage}.
 Vì vậy chúng tôi so sánh các bộ kiểm thử cùng kích thước, trên cùng các hệ thống và trên cùng một đáp án.
-RQ2 đo xem điều gì xảy ra khi không có kiểm soát này: tương quan của độ phủ nhánh tăng từ 0,13 lên 0,51.
+RQ2 đo xem điều gì xảy ra khi không có kiểm soát này: tương quan của độ phủ nhánh tăng từ 0.13 lên 0.51.
 
 \paragraph{Công cụ đo được kiểm tra trước}
 Một điểm số ngẫu nhiên được đánh giá cùng với các cách đo thực như một đối chứng âm.
@@ -59,7 +59,7 @@ Báo cáo tiến độ lần hai so sánh với độ phủ dòng. Độ phủ d
 
 \paragraph{Những gì đã bị bỏ}
 Câu hỏi về fuzzing không được theo đuổi. Nó cần 80 chiến dịch mỗi chiến dịch 24 giờ và liên quan đến việc tìm kiếm lỗi, chứ không phải chất lượng của một bộ kiểm thử cho trước.
-Hai hệ thống lớn trong kế hoạch ban đầu bị thiếu: TVM chưa được đóng gói, và CVC4 sẽ cần khoảng 2.800 giờ trên một tiến trình.
+Hai hệ thống lớn trong kế hoạch ban đầu bị thiếu: TVM chưa được đóng gói, và CVC4 sẽ cần khoảng 2,800 giờ trên một tiến trình.
 
 \subsubsection{Quy trình nghiên cứu}
 Bảng~\ref{tab:research-process} liệt kê các bước. Phương pháp là một thí nghiệm có kiểm soát~\cite{wohlin2024experimentation}: cách đo là nhân tố mà chúng tôi thay đổi, kích thước bộ kiểm thử, hệ thống và đáp án được giữ cố định, còn kết quả đầu ra là tương quan hạng giữa cách đo và điểm đột biến.

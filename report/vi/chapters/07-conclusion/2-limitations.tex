@@ -2,10 +2,11 @@
 \subsection{Hạn chế}
 \label{sec:conclusion-limitations}
 
-Mục~\ref{sec:threats} bàn chi tiết về các mối đe doạ. Bốn hạn chế quan trọng nhất đối với việc sử dụng kết quả.
+Mục~\ref{sec:threats} bàn chi tiết về các mối đe doạ. Năm hạn chế quan trọng nhất đối với việc sử dụng kết quả.
 \begin{itemize}
   \item \textbf{Ít hệ thống.} Mười một hệ thống đủ để loại các lợi ích lớn cho BCMD và k-MR, nhưng chưa đủ để giải quyết trường hợp của MC.
   \item \textbf{Đột biến thay cho lỗi thật.} Các lỗi cài sẵn của SIR thì ít, và các cặp của SQLite chỉ phát hiện một lỗi thật.
   \item \textbf{Quy tắc chốt muộn.} Các quy tắc quyết định được chốt sau khi có kết quả sơ bộ, nên RQ1 và RQ2 không xác nhận một giả thuyết đăng ký trước, còn RQ3 và phép kiểm với lỗi cài sẵn là khám phá.
+  \item \textbf{Cách rút bộ kiểm thử.} Các cặp được rút độc lập trong từng MR và bộ kiểm thử có kích thước cố định. Vì vậy kết luận về k-MR chỉ áp dụng cho các bộ kiểm thử như vậy, và các kết quả nói về việc xếp hạng các bộ kiểm thử ngẫu nhiên cùng kích thước, chưa nói về việc chọn test theo tiêu chí~\cite{chen2020revisiting}.
   \item \textbf{Phạm vi.} Kết quả đúng cho các chương trình C/C++ và các MR đã công bố. Cách đo độ phủ theo từng MR của Liu và cộng sự~\cite{liu2024mtcoverage} không đánh giá được, vì chúng tôi không tiếp cận được công thức của nó.
 \end{itemize}

@@ -73,8 +73,7 @@ Vòng tìm kiếm ngày 20 tháng 11 cũng không tìm thấy công trình tái 
     Loại: không về kiểm thử biến hình & 20 \\
     Loại theo tiêu đề: không so sánh các tiêu chí độ đủ & 45 \\
     Xem xét kỹ hơn & 30 \\
-    \quad theo phần tóm tắt & 22 \\
-    \quad chỉ theo tiêu đề, không có tóm tắt & 7 \\
+    \quad theo phần tóm tắt (7 bài đọc bổ sung ngày 23 tháng 12) & 29 \\
     \quad bộ dữ liệu của chính chúng tôi & 1 \\
     Các nghiên cứu khác thực hiện cùng phép so sánh & 0 \\
     \bottomrule
@@ -84,6 +83,7 @@ Vòng tìm kiếm ngày 20 tháng 11 cũng không tìm thấy công trình tái 
 \paragraph{Hạn chế của việc tìm kiếm}
 Các truy vấn chính xác và số lượng kết quả của hai vòng đầu không được ghi lại, nên chỉ vòng thứ ba có thể lặp lại được.
 Chúng tôi không tìm trực tiếp trên IEEE Xplore, ACM Digital Library, Scopus và Google Scholar.
+Vòng tìm thứ ba được làm ngày 20 tháng 12, sau khi khẳng định về tính mới đã được viết, nên nó kiểm tra lại khẳng định này chứ không phải là cơ sở ban đầu của nó; 45 trong 95 bản ghi bị loại chỉ qua tiêu đề.
 Claude (Anthropic) được dùng để chạy các truy vấn và gom các bản ghi theo từ khóa, còn việc chọn ra những bài đáng đọc là do các thành viên trong nhóm quyết định; chưa có người đọc thứ hai sàng lọc các bản ghi một cách độc lập.
 Một số toàn văn nằm sau tường phí; khi cần, chúng tôi lấy bản đầy đủ qua quyền truy cập thư viện của trường hoặc nhờ đồng nghiệp có quyền truy cập tải hộ. Với Liu và cộng sự~\cite{liu2024mtcoverage}, chúng tôi chỉ đọc được phần tóm tắt, nên tiêu chí MTcoverage của họ không được đánh giá.
 Ngày 20 tháng 12, chúng tôi cũng đối chiếu tiêu đề của mỗi tài liệu tham khảo có DOI với Crossref hoặc DataCite, và tất cả đều khớp.
@@ -101,7 +101,7 @@ Ba hạn chế quan trọng với chúng tôi. Độ phủ nhánh và hàm chỉ
 
 \paragraph{NameRTS}
 Wang và cộng sự~\cite{wang2026namerts} chọn ra các regression test của một dự án Python mà một commit có thể ảnh hưởng tới, bằng cách lần theo các tên từ phần mã thay đổi đến các test.
-Trên 500 commit của mười dự án, công cụ bỏ qua 69,90\% số file test và chọn đủ mọi test bị ảnh hưởng trong 99,6\% số commit.
+Trên 500 commit của mười dự án, công cụ bỏ qua 69.90\% số file test và chọn đủ mọi test bị ảnh hưởng trong 99.6\% số commit.
 Điểm mạnh là một đáp án được xây bằng cách đo đạc (instrument) phần mã thay đổi, cùng với mã nguồn và dữ liệu công khai.
 Tính an toàn được đánh giá bằng việc một test có chạy qua phần mã thay đổi hay không. Bài báo không kiểm tra bằng đột biến hay lỗi xem các test bị bỏ qua liệu có phát hiện được vấn đề hay không.
 
@@ -113,4 +113,4 @@ Bài tổng quan hữu ích như một khung tham chiếu, nhưng nó không ch�
 \paragraph{Liên hệ với chủ đề này}
 Cả ba đều bàn về bằng chứng rằng mã đã được chạy tới, và không bài nào kiểm tra bằng chứng đó dự đoán khả năng phát hiện lỗi tốt đến đâu khi kích thước bộ kiểm thử được cố định.
 Nghiên cứu này xuất phát từ MC, công trình đề xuất một cách đo đúng cho mục đích này.
-Từ NameRTS, chúng tôi giữ lại cảnh báo rằng việc chạy qua mã thay đổi là bằng chứng yếu hơn so với việc phát hiện được một lỗi. Từ bài tổng quan, chúng tôi giữ lại sự phân biệt giữa các loại bằng chứng, và đó là lý do chúng tôi báo cáo riêng kết quả cho đột biến và cho các lỗi được gieo.
+Từ NameRTS, chúng tôi giữ lại cảnh báo rằng việc chạy qua mã thay đổi là bằng chứng yếu hơn so với việc phát hiện được một lỗi. Từ bài tổng quan, chúng tôi giữ lại sự phân biệt giữa các loại bằng chứng, và đó là lý do chúng tôi báo cáo riêng kết quả cho đột biến và cho lỗi cài sẵn.

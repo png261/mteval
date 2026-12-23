@@ -7,7 +7,7 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 
 ## Group information
 
-- **Group:** KMHMT-05
+- **Group:** KHMT-05
 - **Topic:** KH-01
 - **Leader:** Nguyễn Hữu Phương
 
@@ -25,8 +25,8 @@ A multi-scale benchmark and evaluation framework for metamorphic testing adequac
 
 MTEval is a benchmark of 11 C/C++ systems: 52,092 test pairs (49,604 valid) labeled by their metamorphic relation, with the coverage of each side and kill matrices over 44,403 mutants. Every measure is compared with branch coverage on the same ground truth (mutation score) and the same test suite size.
 
-- **RQ1 (effectiveness).** None of five published MT adequacy measures is reliably better than branch coverage. Metamorphic Coverage (MC) is inconclusive: mean gain in Kendall τ_b +0.05, 95% CI [-0.08; +0.17]. Test Set Diameter tends to be worse.
-- **RQ2 (protocol).** The protocol changes the correlations more than the choice of measure: without fixing size, branch coverage reaches τ_b = 0.51, but only 0.13 at fixed size. Pooling MR combinations raises MC by +0.16 and BCMD by +0.26 (only the CI of BCMD excludes 0).
+- **RQ1 (effectiveness).** At equal test suite size every measure correlates weakly with the mutation score: the mean τ_b of branch coverage at k = 100 is only 0.09 [0.05; 0.14]. None of five published MT adequacy measures is reliably better than branch coverage. Metamorphic Coverage (MC) is inconclusive: mean gain in Kendall τ_b +0.05, 95% CI [-0.08; +0.17]. Test Set Diameter tends to be worse.
+- **RQ2 (protocol).** The protocol changes the correlations more than the choice of measure: without fixing size, branch coverage reaches τ_b = 0.51, but only 0.13 once size is partialled out (partial Kendall τ_b; 0.12 when computed at fixed size). Pooling MR combinations raises MC by +0.16 and BCMD by +0.26 (only the CI of BCMD excludes 0, and it is unadjusted: after Holm over the 19 changes of RQ2, p = 0.32, so the pooling result is exploratory).
 - **RQ3 (across systems).** The gain of a measure varies widely across systems; the share of pairs whose two sides execute identically does not predict it (exploratory).
 
 Each claim, with its data, script and verification status: [`evidence/README.md`](evidence/README.md).
@@ -52,7 +52,7 @@ All PDFs are built with `tectonic main.tex` in the folder of each `main.tex`.
 
 | Folder | Contents (Nội dung) |
 |:---|:---|
-| [`references/`](references/) | **Reference** – PDFs of the papers the team collected, studied and used. |
+| [`references/`](references/) | **Reference** – the papers the team collected, studied and used, listed by DOI (no PDFs of other authors' papers). |
 | [`code/`](code/) | **Code** – Source code the team implemented (the `mteval` package, experiments, tests, docs). |
 | [`paper/`](paper/) | **Paper** – The research paper: shared content in `paper/content/`, one folder per format and language in `paper/<type>/<language>/` (IEEE vi/en, ACM, Springer LNCS, Elsevier, arXiv). |
 | [`report/`](report/) | **Report** – The full term-paper report required by the course guide (HUST thesis template): front matter, 7 chapters (one file per section), appendices. |
@@ -66,7 +66,7 @@ All PDFs are built with `tectonic main.tex` in the folder of each `main.tex`.
 
 ```
 mteval/
-├── references/      # Reference: PDFs of papers (Author_Venue_Year)
+├── references/      # Reference: papers used (by DOI), search log, novelty matrix
 ├── code/            # Code: mteval package, experiments, tests, docs
 ├── paper/           # Paper
 │   ├── content/     #   shared text, tables, figures, references (vi = source of truth, en)
