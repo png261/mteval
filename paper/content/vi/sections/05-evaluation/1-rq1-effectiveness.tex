@@ -31,8 +31,8 @@ Nó nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác
 Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB, 0{,}39 so với 0{,}18, nhưng bằng nhau trên SQLite ở mức 0{,}12.
 So với baseline yếu hơn \covline, lợi thế trung bình của MC trên 10 hệ thống mà \covline{} thay đổi (nó không đổi trên tcas) lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
 % Kiểm tra chéo (TV2): code/experiments/tv2_v5/results/tables/RQ1_delta_pooled.csv; macro trong tables/tv2-numbers.tex.
-Một phân tích kiểm tra chéo cài đặt riêng, so các cách đo với \covline{} trên bộ test Cross-MR có tỷ lệ MR theo phân phối Dirichlet, cho ước lượng lớn hơn với MC$_{line}$ ở $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] trên \tvNsubj{} hệ thống (CI Hartung--Knapp), $p=\tvMClineXHdPraw$ trước hiệu chỉnh.
-Họ phép thử của Holm quyết định kết quả này có ý nghĩa hay không: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ trên 17 cách đo của phân tích đó, \tvMClineXHdPholmPub{} trên \tvNpub{} cách đo đã công bố của nó, và \tvMClineXHdPholmFour{} trên một họ bốn cách đo như Bảng~\ref{tab:rq1-primary} (bốn lần $p$, vì MC$_{line}$ có $p$ nhỏ nhất).
+Một phân tích kiểm tra chéo cài đặt riêng, so các cách đo với \covline{} trên bộ test Cross-MR có tỷ lệ MR theo phân phối Dirichlet, cho ước lượng lớn hơn với MC$_{line}$ ở $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] trên \tvNsubj{} hệ thống (CI Hartung--Knapp), $p={}$\tvMClineXHdPraw{} trước hiệu chỉnh.
+Họ phép thử của Holm quyết định kết quả này có ý nghĩa hay không: $p_{\mathrm{Holm}}={}$\tvMClineXHdPholmThree{} trên 17 cách đo của phân tích đó, \tvMClineXHdPholmPub{} trên \tvNpub{} cách đo đã công bố của nó, và \tvMClineXHdPholmFour{} trên một họ bốn cách đo như Bảng~\ref{tab:rq1-primary} (bốn lần $p$, vì MC$_{line}$ có $p$ nhỏ nhất).
 Chúng tôi không dựa kết luận RQ1 vào số này, vì ba lý do.
 Họ phép thử không được chốt trước, nên hai giá trị $p$ nhỏ hơn là hậu kiểm.
 Mốc so sánh là \covline, yếu hơn \covbranch.
