@@ -10,12 +10,17 @@
 \textit{Tính hợp lệ của kết luận.}
 Với 11 hệ thống, các phép so sánh có power thấp.
 Với độ lệch giữa các hệ thống quan sát được, cần khoảng \vNeedMC{} hệ thống để CI của lợi thế trung bình của MC, \vDMC{}, loại được 0 với power 80\%.
+Với mức lợi 0{,}10, ngưỡng của quy tắc kết luận RQ1, chỉ cần khoảng 28 hệ thống.
 Vì vậy, ``chưa kết luận'' ở RQ1 chủ yếu là do thiếu hệ thống, không phải thiếu bộ test.
 Mỗi giá trị trung bình chỉ dùng các hệ thống mà cách đo xác định được: 8 với k-MR khi $q = 3$, 6 với TSDm và 1 với TD.
 Vì vậy, các cách đo không được so trên cùng các hệ thống.
 Khi chỉ tính trên các hệ thống chung, không nhãn kết luận nào đổi (Mục~\ref{sec:rq1}), nhưng số hệ thống còn ít hơn.
 Bảy trong 11 hệ thống là chương trình SIR có MR lấy từ cùng một bài~\cite{xie2013slice}.
 Chúng chiếm tỷ trọng lớn trong trung bình không trọng số và có thể không độc lập.
+% Gộp SIR thành một đơn vị: results/meta_v3/review3_checks.csv (sir_one_unit).
+Khi gộp bảy chương trình này thành một đơn vị, còn lại năm đơn vị; $\Delta\tau$ trung bình của MC khi đó là +0{,}09 [$-0{,}05$; +0{,}23] và của BCMD là $-0{,}04$ [$-0{,}13$; +0{,}06], nên nhãn của cả hai giữ nguyên.
+TSDm chỉ xác định được trên các chương trình SIR, còn k-MR chỉ trên SIR và grep, nên kết luận về hai cách đo này chỉ áp dụng cho các chương trình nhỏ đó.
+Kết luận về k-MR còn bị giới hạn bởi cách rút bộ test: các cặp được rút độc lập trong từng MR, nên hiếm input nguồn có đủ ba MR (Mục~\ref{sec:rq1}).
 Thiết kế của phân tích chính được chốt sau khi đã có kết quả sơ bộ.
 Thiết kế này gồm baseline, năm cách đo, ngưỡng của quy tắc kết luận RQ1 và RQ2, và phép kiểm của RQ3, vốn là hậu nghiệm (post hoc).
 Kiểm định trong từng hệ thống, phép kiểm với lỗi cài sẵn và hai đặc điểm thêm ở RQ3 được bổ sung sau khi đã có kết quả chính, nên cũng là hậu nghiệm.
@@ -24,7 +29,21 @@ Trạng thái tái lập khác nhau theo hệ thống (Bảng~\ref{tab:checks}).
 Trên các bộ test được kiểm tra, chỉ số tham chiếu được tính lại và độ phủ được dựng lại.
 Kill được dựng lại từ mã nguồn cho năm chương trình SIR và chạy lại bằng Mull thường cho SQLite, với 5\% ô bị loại.
 Năm hệ thống còn lại chỉ được kiểm tra mẫu.
+Kết quả theo tổ hợp MR (RQ2) lấy từ lần chạy gốc và chưa được sinh lại từ một bản mã sạch của kho mã.
 Phân tích tỷ lệ MR ngẫu nhiên dùng một cài đặt riêng không có \covbranch.
+
+\textit{Thiết kế cố định kích thước.}
+% Trả lời Chen et al. (ASE 2020) và Zhang et al. (ICST 2019). Độ trải của MS: results/meta_v3/review3_checks.csv (ms_spread), từ results/scores_main_k100.csv.gz.
+Thiết kế của chúng tôi thuộc loại mà Chen và cộng sự~\cite{chen2020revisiting} phê bình: các bộ test là mẫu ngẫu nhiên có kích thước cố định.
+Ba luận điểm của họ áp dụng cho chúng tôi.
+Thứ nhất, kích thước không phải mục tiêu kiểm thử thực tế và bộ test thật không được rút ngẫu nhiên; vì vậy kết quả của chúng tôi nói về việc xếp hạng các bộ test ngẫu nhiên cùng kích thước, chưa nói về việc chọn test theo một tiêu chí.
+Thứ hai, tương quan trong một tầng kích thước có miền giá trị hẹp hơn tương quan không phân tầng, và tương quan riêng phần khó diễn giải khi độ đủ và kích thước tương quan mạnh với nhau; vì vậy chúng tôi so các cách đo với nhau trong cùng một tầng qua $\Delta\tau$ thay vì dựa vào độ lớn tuyệt đối của $\tau_b$, và mức giảm 0{,}38 ở RQ2 chỉ cho thấy tương quan không phân tầng phần lớn đi theo kích thước, không chứng minh rằng kích thước là biến gây nhiễu.
+Thứ ba, họ đề xuất so các tiêu chí bằng xác suất phát hiện lỗi của các bộ test được chọn theo tiêu chí, đối chiếu với bộ test ngẫu nhiên cùng kích thước; chúng tôi chưa làm phép so này.
+Hai luận điểm còn lại của họ, cận trên của tương quan point-biserial và sự mất cân bằng khi một lỗi hầu như luôn hoặc không bao giờ bị phát hiện, dựa trên kết quả nhị phân của từng lỗi; đáp án của chúng tôi là MS, một tỷ lệ trên nhiều mutant.
+Một mối lo tương tự vẫn còn: ở kích thước cố định, MS có thể dồn về một đầu.
+Ở $k = 100$, không bộ test nào có MS dưới 0{,}1, và trên mười hệ thống trung vị của MS nằm trong khoảng 0{,}34--0{,}84; riêng tot\_info có mọi bộ test trong khoảng 0{,}91--1{,}00 với chỉ chín giá trị khác nhau, nên $\tau_b$ ở đó được tính trên nhiều giá trị trùng nhau.
+Theo Zhang và cộng sự~\cite{zhang2019pseudo}, các bộ test của chúng tôi là bộ test giả, nên độ lớn tuyệt đối của $\tau_b$ có thể không đúng với các bộ test do người viết.
+Họ khuyến nghị dùng nhiều kích thước cố định, như chúng tôi làm với $k \in \{25, 50, 100\}$, và trong dữ liệu của họ thứ tự của hai tiêu chí giống nhau ở cả hai loại bộ test.
 
 \textit{Tính hợp lệ nội tại.}
 Kết quả có thể phụ thuộc vào kích thước bộ test $k$ và seed lấy mẫu.

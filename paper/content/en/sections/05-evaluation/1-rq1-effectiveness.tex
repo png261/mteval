@@ -6,10 +6,18 @@
 \label{sec:rq1}
 \rqanswer{1}{No: none of the five published measures is reliably better than \covbranch. BCMD and k-MR gain at most \vHiBCMD{} and \vHiKMR{}, so their 95\% CIs exclude a gain of 0.10 or more. TSDm tends to be worse, but not significantly after Holm, so it is labeled not better. TD can be computed on one system only. MC is inconclusive, with a mean of \vDMC{} [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
 \input{tables/table5-rq1-primary}
+% Mean tau_b at k = 100: results/meta_v3/review3_checks.csv (branch_tau), results/meta/table4_rq1.csv.
+First, every absolute correlation is low when test suites have the same size.
+At $k = 100$, the mean $\tau_b$ of \covbranch{} itself with MS is only 0.09 [0.05; 0.14], and that of the five measures lies between 0.02 (TSDm) and 0.14 (MC).
+The rest of this section therefore compares the measures with one another, and no measure, branch coverage included, ranks test suites of equal size well.
 Three measures have a clear verdict (Table~\ref{tab:rq1-primary}).
 The BCMD distance of Cao et al.~\cite{cao2013correlation} has a mean $\Delta\tau$ of \vDBCMD{} and is positive on only \vPosBCMD/\vNBCMD{} systems.
 The k-MR measure of Fu et al.~\cite{fu2024adequacy} has \vDKMR{} and is positive on only \vPosKMR/\vNKMR{} systems.
 Both upper CI bounds, the largest gain the data allow, are below the 0.10 threshold of the decision rule.
+% Source inputs by number of MRs: results/meta_v3/kmr_source_overlap.csv (kmr_source_overlap.py; k = 100, m = M_s, 300 test suites per system).
+The verdict on k-MR holds only for the way we draw test suites.
+The pairs of each MR are drawn independently (Section~\ref{sec:sampling}), so few source inputs occur with several MRs: on these eight systems, a test suite of 100 pairs has on average between 0.8 (replace) and 6.0 (tot\_info) source inputs with at least two MRs, and fewer than 0.2 with at least three.
+k-MR with $q = 3$ then measures little more than the coverage of the source inputs, so we have not evaluated it on test suites in which every source input comes with all its valid MRs.
 TSDm~\cite{feldt2016diameter} is worse than \covbranch{} on 5 of 6 systems, but not significantly after Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
 TD~\cite{giramata2025fairness} can be computed only on replace.
 It is the only system whose inputs are text suitable for the two components we could reproduce, so TD cannot be tested across systems.
@@ -22,7 +30,7 @@ On the two DBMSs that Ba et al.\ used, MC beats \covbranch{} on DuckDB, 0.39 ver
 Against the weaker baseline \covline, MC has a larger mean advantage over the 10 systems where \covline{} varies (it is constant on tcas), \vDMCLine{} [\vLoMCLine; \vHiMCLine], but is still inconclusive.
 % Cross-check (TV2): code/experiments/tv2_v5/results/tables/RQ1_delta_pooled.csv; macros in tables/tv2-numbers.tex.
 A separately implemented cross-check, which compares the measures with \covline{} on Cross-MR suites whose MR shares follow a Dirichlet distribution, gives a larger estimate for MC$_{line}$ at $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] over \tvNsubj{} systems (Hartung--Knapp CI), $p=\tvMClineXHdPraw$ before correction.
-The family of the Holm correction decides whether this counts as significant: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ over the 17 measures of that analysis, \tvMClineXHdPholmPub{} over its \tvNpub{} published measures, and \tvMClineXHdPholmFour{} over a family of four measures as in Table~\ref{tab:rq1-primary}.
+The family of the Holm correction decides whether this counts as significant: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ over the 17 measures of that analysis, \tvMClineXHdPholmPub{} over its \tvNpub{} published measures, and \tvMClineXHdPholmFour{} over a family of four measures as in Table~\ref{tab:rq1-primary} (four times $p$, because MC$_{line}$ has the smallest $p$).
 We do not base the RQ1 verdict on it, for three reasons.
 The family was not fixed in advance, so the two smaller p-values are post hoc.
 The baseline is \covline, which is weaker than \covbranch.

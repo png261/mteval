@@ -2,15 +2,15 @@
 %   Asrafi 2011: the SSIRI paper was not accessible; read Asrafi's MSc thesis (Swinburne, doi 10.25916/sut.26257475,
 %     Appendix C lists the SSIRI paper): "a certain degree of correlation"; Pearson r (line/branch) TCAS 0.68/0.56,
 %     KNAPSACK 0.93/0.92; "do not show a strong correlation for TCAS and QAP".
-%   Ba 2026: references/Ba_..._ISSTA2026.pdf, Abstract (50/64 bugs, stronger correlation with the number of bugs than line coverage, 4 times more sensitive).
+%   Ba 2026: doi:10.1145/3832104, Abstract (50/64 bugs, stronger correlation with the number of bugs than line coverage, 4 times more sensitive).
 %   Cao 2013: accepted manuscript (doi 10.25916/sut.26215733), Table II(a): mean r BCMD 0.75, BFMD 0.75, BFHD 0.52.
 %   mc_hit: option metric_method=1 in Ba's artifact (code/docs/REGISTRY.md), not in the paper; the code
 %     (metrics/baselines/c_hit_diff.py) compares raw hit counts, without log2 bucketing. Ankou (Euclidean on hit-count vectors) is not the source.
-%   Fu 2024 (group 4, replacing Liu 2024): references/Fu_kMR_arXiv2024.pdf, Definitions 3-5, Formulas 3-5; conclusion: Abstract.
+%   Fu 2024 (group 4, replacing Liu 2024): arXiv:2412.20692, Definitions 3-5, Formulas 3-5; conclusion: Abstract.
 %   Liu 2024 (MTcoverage): paywalled, only the abstract was read, the "geometric mean" definition is not checked (REGISTRY: UNVERIFIED), so
 %     it is not one of the seven measures; its results are reported only as one measure of the group (Table tab:rq1).
 %   Giramata 2025: arXiv 2505.07870, Abstract: +22% over random, +12% over distance-based.
-%   Feldt 2016: references/Feldt_TestSetDiameter_ICST2016.pdf, Section IV-D: Spearman 0.40--0.82 (one lower exception).
+%   Feldt 2016: doi:10.1109/ICST.2016.33, Section IV-D: Spearman 0.40--0.82 (one lower exception).
 \begin{table*}[t]
   \centering
   \caption{Adequacy criteria evaluated in \mteval. Bold: the primary measure of each original paper. The original conclusions were drawn on different systems and protocols, so they cannot be compared directly.}

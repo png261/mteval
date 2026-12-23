@@ -4,7 +4,7 @@
 %   (X:dirichlet trừ X:all, k = 100; tv2 không chấm C_branch, k-MR, TSDm); kích thước = results/meta/table4_rq1.csv; kích thước không cố định: results/SUMMARY.md §10 (C_size 0,67; C_line 0,43 -> 0,11).
 \subsection{RQ2: Giao thức đánh giá}
 \label{sec:rq2}
-\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: tương quan của \covbranch{} là 0{,}51, nhưng chỉ 0{,}13 khi đã loại kích thước, và mức giảm này có trên cả 11 hệ thống. Gộp các tổ hợp MR làm $\tau_b$ trung bình của MC (\vPoolMC), BCMD (\vPoolBCMD) và TSDm (\vPoolTSD) thay đổi vượt ngưỡng, và chỉ CI của BCMD không chứa 0. Tỷ lệ MR ngẫu nhiên làm $\tau_b$ của BCMD tăng \vAllocBCMD{}, cũng vượt ngưỡng, còn của MC chỉ tăng \vAllocMC{}. Số MR thay đổi $\tau_b$ ít, $k$ cũng vậy, trừ k-MR và độ phủ dòng.}
+\rqanswer{2}{Không cố định kích thước làm thay đổi kết quả nhiều nhất: tương quan của \covbranch{} là 0{,}51, nhưng chỉ 0{,}13 khi đã loại kích thước, và mức giảm này có trên cả 11 hệ thống. Gộp các tổ hợp MR làm $\tau_b$ trung bình của MC (\vPoolMC), BCMD (\vPoolBCMD) và TSDm (\vPoolTSD) thay đổi vượt ngưỡng, và chỉ CI của BCMD không chứa 0, nhưng CI này chưa hiệu chỉnh cho nhiều phép so sánh, nên kết quả về gộp là thăm dò. Tỷ lệ MR ngẫu nhiên làm $\tau_b$ của BCMD tăng \vAllocBCMD{}, cũng vượt ngưỡng, còn của MC chỉ tăng \vAllocMC{}. Số MR thay đổi $\tau_b$ ít, $k$ cũng vậy, trừ k-MR và độ phủ dòng.}
 \input{tables/table-rq2-factors}
 
 \textit{Không cố định kích thước.}
@@ -21,7 +21,10 @@ Chúng tôi lấy các bộ test trong một MR ($m = 1$) và tính $\tau_b$ tr�
 Hai cách tính dùng cùng một tập bộ test, gồm 150 bộ cho mỗi MR, nên chênh lệch chỉ do cách gộp.
 Khi đó $\tau_b$ gộp một phần đo khác biệt giữa các MR, một trường hợp của nghịch lý Simpson.
 Độ phủ nhánh chỉ tăng \vPoolCbr.
-CI của BCMD là [\vPoolBCMDlo; \vPoolBCMDhi], không chứa 0. Các CI khác chứa 0 vì mức thay đổi rất khác nhau giữa các hệ thống; với MC, nó trải từ $-0{,}46$ (schedule) đến +0{,}60 (grep).
+CI của BCMD là [\vPoolBCMDlo; \vPoolBCMDhi], không chứa 0.
+% Holm trên 19 mức thay đổi của Bảng tab:rq2-factors: results/meta_v3/review3_checks.csv (rq2_holm): BCMD gộp p = 0,017, p_Holm = 0,32.
+CI này chưa hiệu chỉnh: với Holm trên 19 mức thay đổi của Bảng~\ref{tab:rq2-factors}, BCMD có $p_{\mathrm{Holm}} = 0{,}32$ ($p = 0{,}017$ trước hiệu chỉnh), nên chúng tôi coi kết quả về gộp là thăm dò.
+Ngưỡng 0{,}1 ở RQ2 mô tả độ lớn của mức thay đổi, không phải mức chắc chắn của nó; chỉ ảnh hưởng của kích thước là chắc chắn. Các CI khác chứa 0 vì mức thay đổi rất khác nhau giữa các hệ thống; với MC, nó trải từ $-0{,}46$ (schedule) đến +0{,}60 (grep).
 Trên các hệ thống 3 MR, MC$_{line}$ đạt 0{,}30 khi gộp so với 0{,}13 khi tách.
 Điều này có thể giải thích một phần tương quan cao hơn ở các bài gốc, vốn so sánh giữa các MR (Bảng~\ref{tab:criteria}), nhưng chúng tôi chưa kiểm chứng trên dữ liệu của họ.
 
