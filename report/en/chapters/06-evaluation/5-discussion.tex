@@ -6,7 +6,8 @@
 \subsubsection{Practical recommendations}
 
 \textbf{Choosing a metric.}
-Use branch coverage as the default. BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive.
+Start from branch coverage, because it is cheap, has tool support, and no metric was reliably better: BCMD and k-MR are not better, TSDm tends to be worse, and MC is inconclusive.
+Its own mean $\tau_b$ at $k=100$ is only 0.09 [0.05; 0.14], however, so it should not be used alone to rank test suites of the same size.
 
 \textbf{When to use MC.}
 The evidence is not enough to use MC instead of branch coverage. It can be an additional metric in two cases.
@@ -25,7 +26,7 @@ From RQ2 we draw five steps:
   \item compare with branch coverage, not only line coverage;
   \item use the system as the unit of inference and report the upper bound of the CI, not only ``not significant''.
 \end{enumerate}
-The evidence is strong for the first step and weaker for the rest. Pooling and random shares change BCMD by more than 0.1 with a CI above 0, but for the other metrics the change is small or the CI contains 0.
+The evidence is strong for the first step and weaker for the rest. Pooling and random shares change BCMD by more than 0.1 with an unadjusted CI above 0 (not significant after Holm), but for the other metrics the change is small or the CI contains 0.
 
 \textbf{Building a benchmark.}
 Report the kill rate only together with crashes and the number of mutants that are not reached. Both change the ground truth (Section~\ref{sec:benchmark-mutants-kill-matrix}).
@@ -44,11 +45,28 @@ Section~\ref{sec:eval-cross-check} gives the values on each system.
 \label{sec:threats}
 
 \textbf{Conclusion validity.}
-Eleven systems give low statistical power. With the observed spread, about \vNeedMC{} systems are needed for the CI of the mean advantage of MC to exclude 0 with 80\% power.
+Eleven systems give low statistical power. With the observed spread, about \vNeedMC{} systems are needed for the CI of the mean advantage of MC to exclude 0 with 80\% power. An advantage of 0.10 would need only about 28 systems (Section~\ref{sec:resolution}).
 The metrics are not all defined on the same systems: k-MR covers 8, TSDm 6 and TD 1.
 Seven systems are SIR programs whose MRs come from the same paper~\cite{xie2013slice}, so they may not be independent.
+With these seven programs pooled into one unit, five units remain; the mean $\Delta\tau$ of MC is then +0.09 [$-0.05$; +0.23] and that of BCMD $-0.04$ [$-0.13$; +0.06], so both labels stay the same.
+TSDm is defined only on SIR programs and k-MR only on SIR and grep, so the conclusions about these two metrics hold only for those small programs.
+The conclusion about k-MR is also limited by how the test suites are drawn (Table~\ref{tab:kmr-overlap}).
+The results by MR combination (RQ2) come from the original run and have not been regenerated from a clean checkout of the repository.
 No verdict label changes when only the shared systems are used, but then fewer systems remain.
 The main analysis was fixed after preliminary results were available, and the tests within each system, the seeded-fault check and the two extra characteristics of RQ3 came even later.
+
+\textbf{Fixed-size design.}
+% Reply to Chen et al. (ASE 2020) and Zhang et al. (ICST 2019). Spread of MS: results/meta_v3/review3_checks.csv (ms_spread), from results/scores_main_k100.csv.gz.
+Our design is of the kind that Chen et al.~\cite{chen2020revisiting} criticize: the test suites are random samples of a fixed size.
+Three of their arguments apply to us.
+First, size is not a realistic test objective and real test suites are not drawn at random; our results therefore concern the ranking of random test suites of equal size, not the selection of tests by a criterion.
+Second, a correlation within one size stratum has a narrower range than an unstratified one, and a partial correlation is hard to interpret when adequacy and size are strongly correlated; we therefore compare the metrics with one another within the same stratum through $\Delta\tau$ rather than rely on the absolute size of $\tau_b$, and the drop of 0.38 in RQ2 shows only that the unstratified correlation mostly follows size, not that size is a confounder.
+Third, they propose comparing criteria by the fault-detection probability of test suites selected with each criterion, against random test suites of the same size; we have not made this comparison.
+Their two other arguments, the upper bound of the point-biserial correlation and the imbalance when a fault is almost always or almost never detected, rest on the binary outcome of single faults; our ground truth is the mutation score, a ratio over many mutants.
+A similar concern remains: at a fixed size, the mutation score may pile up at one end.
+At $k = 100$, no test suite has a mutation score below 0.1, and on ten systems the median lies between 0.34 and 0.84; on tot\_info alone, every test suite lies between 0.91 and 1.00 with only nine distinct values, so $\tau_b$ there is computed over many ties.
+In the terms of Zhang et al.~\cite{zhang2019pseudo}, our test suites are pseudo test suites, so the absolute size of $\tau_b$ may not carry over to test suites written by developers.
+They recommend several fixed sizes, as we use with $k \in \{25, 50, 100\}$, and in their data the order of the two criteria was the same for both kinds of test suite.
 
 \textbf{Internal validity.}
 We implemented the metrics ourselves and checked each one against the original paper, or against the authors' code when available.

@@ -5,12 +5,12 @@ Kiểm thử biến hình (metamorphic testing, MT) kiểm tra một chương tr
 Đã có nhiều cách đo được đề xuất để đánh giá chất lượng của một bộ kiểm thử như vậy, nhưng mỗi cách lại được đánh giá trên hệ thống riêng và theo quy trình riêng, phần lớn không cố định kích thước của bộ kiểm thử. Vì vậy, chưa rõ cách đo nào dự báo được khả năng phát hiện lỗi.
 
 Báo cáo này giới thiệu \mteval{}, một bộ dữ liệu và khung so sánh các cách đo đó trong cùng một điều kiện.
-Bộ dữ liệu gồm 11 hệ thống C/C++, từ 135 đến khoảng 508.000 dòng mã, với 52.092 cặp kiểm thử (49.604 cặp hợp lệ) và 44.403 đột biến. Với mỗi cặp, bộ dữ liệu lưu độ phủ của cả hai bên và các đột biến mà cặp đó phát hiện.
+Bộ dữ liệu gồm 11 hệ thống C/C++, từ 135 đến khoảng 508,000 dòng mã, với 52,092 cặp kiểm thử (49,604 cặp hợp lệ) và 44,403 đột biến. Với mỗi cặp, bộ dữ liệu lưu độ phủ của cả hai bên và các đột biến mà cặp đó phát hiện.
 
 Chúng tôi so sánh năm cách đo đã công bố với độ phủ nhánh, dùng các bộ kiểm thử cùng kích thước và hệ số tương quan hạng Kendall với điểm đột biến.
-Không cách đo nào tốt hơn độ phủ nhánh một cách chắc chắn: với BCMD và k-MR, dữ liệu loại trừ mức lợi thế trung bình từ 0,10 trở lên; Metamorphic Coverage chưa có kết luận (lợi thế trung bình \vDMC{}, khoảng tin cậy 95\% [\vLoMC; \vHiMC]).
-Bản thân quy trình đánh giá cũng quan trọng: nếu không cố định kích thước bộ kiểm thử, tương quan của độ phủ nhánh tăng từ 0,13 lên 0,51.
-Không đặc trưng hệ thống nào trong ba đặc trưng đã xét dự báo được nơi một cách đo có lợi; khi dùng lỗi gieo (seeded fault) thay cho đột biến, kết quả vẫn vậy nhưng số lỗi quá ít để kết luận chắc chắn.
+Không cách đo nào tốt hơn độ phủ nhánh một cách chắc chắn: với BCMD và k-MR, dữ liệu loại trừ mức lợi thế trung bình từ 0.10 trở lên; Metamorphic Coverage chưa có kết luận (lợi thế trung bình \vDMC{}, khoảng tin cậy 95\% [\vLoMC; \vHiMC]).
+Bản thân quy trình đánh giá cũng quan trọng: nếu không cố định kích thước bộ kiểm thử, tương quan của độ phủ nhánh tăng từ 0.13 lên 0.51.
+Không đặc trưng hệ thống nào trong ba đặc trưng đã xét dự báo được nơi một cách đo có lợi; khi dùng lỗi cài sẵn (seeded fault) thay cho đột biến, kết quả vẫn vậy nhưng số lỗi quá ít để kết luận chắc chắn.
 Dữ liệu và mã nguồn đều công khai.
 
 \medskip\noindent\textbf{Từ khóa:} kiểm thử biến hình, độ đủ của test, độ phủ mã nguồn, kiểm thử đột biến, benchmark.
