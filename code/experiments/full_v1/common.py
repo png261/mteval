@@ -130,8 +130,9 @@ def chunk_scores(name: str, pattern: str, committed: Path):
     """Score rows of one subject: the chunks under MTEVAL_OUT_DIR when they exist, otherwise the committed extract."""
     import pandas as pd
 
+    # round_trip: the default parser may change the last digit, which splits ties and shifts tau_b.
     files = sorted(f for f in scores_dir(name).glob(pattern) if ".tmp." not in f.name)
     if files:
-        return pd.concat([pd.read_csv(f) for f in files])
-    d = pd.read_csv(committed)
+        return pd.concat([pd.read_csv(f, float_precision="round_trip") for f in files])
+    d = pd.read_csv(committed, float_precision="round_trip")
     return d[d["subject"] == name].reset_index(drop=True)
