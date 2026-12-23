@@ -4,10 +4,12 @@ Both sides use the combination suites (make_suites_combo.py --n-combo 50: 150 su
 side came from the main run (results/meta/fig2_tau_vs_m.csv), that is, from other suites. The suites of an MR whose kills
 the ground truth leaves out (Z3: SAE) are dropped from both sides: their MS is 0 by definition.
 
-Needs the score files of the combination run, which are not committed.
+Reads the score files of the combination run under MTEVAL_OUT_DIR; without them it reads the committed extract
+results_combo/scores_pooling_m1.csv.gz (pack_scores.py), so it runs from a clone without the data packages.
 Writes results_combo/meta/pooling_m1.csv (read by paper_v3.py).
 
-  MTEVAL_OUT_DIR=<dir with scores/> python pooling_m1.py
+  python pooling_m1.py                                    # from the committed extract
+  MTEVAL_OUT_DIR=<dir with scores/> python pooling_m1.py  # from a rerun
 """
 from pathlib import Path
 
@@ -23,7 +25,7 @@ MEASURES = ["MC_line", "BCMD", "TSDm", "C_branch", "C_line"]
 
 rows = []
 for s in C.SUBJECTS:
-    d = pd.concat([pd.read_csv(f) for f in sorted(C.scores_dir(s).glob(f"s*_k{C.MAIN_K}_m1.csv.gz"))])
+    d = C.chunk_scores(s, f"s*_k{C.MAIN_K}_m1.csv.gz", C.POOLING_SCORES)
     if d.groupby("mrs").size().ne(150).any() or d["seed"].nunique() != len(C.SEEDS):
         raise SystemExit(f"{s}: expected 150 suites per MR over {len(C.SEEDS)} seeds")
     d = d[~d["mrs"].isin(GROUND_TRUTH_EXCLUDED_MRS.get(s, ()))]

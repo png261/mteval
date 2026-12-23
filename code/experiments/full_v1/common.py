@@ -118,3 +118,20 @@ def suites_path(name: str) -> Path:
 
 def scores_dir(name: str) -> Path:
     return OUT_DIR / "scores" / name
+
+
+# Committed extracts of the score chunks (pack_scores.py), so the tests on single systems and the pooling analysis can be
+# recomputed from a clone without the data packages. Rows keep the order of the chunk files.
+MAIN_SCORES = HERE / "results" / "scores_main_k100.csv.gz"                # main run: k = 100, m = M_s, 300 suites per subject
+POOLING_SCORES = HERE / "results_combo" / "scores_pooling_m1.csv.gz"      # combination run: k = 100, m = 1, 150 suites per MR
+
+
+def chunk_scores(name: str, pattern: str, committed: Path):
+    """Score rows of one subject: the chunks under MTEVAL_OUT_DIR when they exist, otherwise the committed extract."""
+    import pandas as pd
+
+    files = sorted(f for f in scores_dir(name).glob(pattern) if ".tmp." not in f.name)
+    if files:
+        return pd.concat([pd.read_csv(f) for f in files])
+    d = pd.read_csv(committed)
+    return d[d["subject"] == name].reset_index(drop=True)

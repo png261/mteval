@@ -1,0 +1,41 @@
+check,metric,n,mean,lo,hi,p,p_holm,sd,pos,note
+branch_tau,C_branch,11,0.0932971,0.0496572,0.136937,0.000764498,,0.0649588,10,"k=100, m=M_s; min -0.022, max 0.179"
+rq2_holm,pooling:MC_line,11,0.155057,-0.0836773,0.393791,0.178461,1,,,Holm over 19 changes
+rq2_holm,allocation:MC_line,11,0.0670146,-0.0259814,0.160011,0.139434,1,,,Holm over 19 changes
+rq2_holm,n_mrs:MC_line,11,-0.0221435,-0.0963696,0.0520826,0.52127,1,,,Holm over 19 changes
+rq2_holm,size_k:MC_line,11,0.0245765,-0.0810485,0.130202,0.61543,1,,,Holm over 19 changes
+rq2_holm,pooling:BCMD,11,0.262504,0.0588067,0.466201,0.0166289,0.31595,,,Holm over 19 changes
+rq2_holm,allocation:BCMD,11,0.137314,0.00806008,0.266568,0.0394733,0.671047,,,Holm over 19 changes
+rq2_holm,n_mrs:BCMD,11,-0.000794748,-0.0506881,0.0490986,0.972386,1,,,Holm over 19 changes
+rq2_holm,size_k:BCMD,11,-0.0140235,-0.0832204,0.0551734,0.661224,1,,,Holm over 19 changes
+rq2_holm,size_k:A_kMR3_branch,8,-0.0927966,-0.213576,0.0279826,0.112096,1,,,Holm over 19 changes
+rq2_holm,pooling:TSDm,6,-0.130216,-0.385978,0.125546,0.247539,1,,,Holm over 19 changes
+rq2_holm,n_mrs:TSDm,6,0.0021962,-0.0184714,0.0228638,0.795656,1,,,Holm over 19 changes
+rq2_holm,size_k:TSDm,6,-0.00163242,-0.0367395,0.0334746,0.909511,1,,,Holm over 19 changes
+rq2_holm,pooling:C_branch,11,0.0394241,-0.0991784,0.178027,0.540454,1,,,Holm over 19 changes
+rq2_holm,n_mrs:C_branch,11,0.00923152,-0.043362,0.061825,0.703929,1,,,Holm over 19 changes
+rq2_holm,size_k:C_branch,11,-0.0557652,-0.127342,0.0158112,0.113224,1,,,Holm over 19 changes
+rq2_holm,pooling:C_line,10,0.0135593,-0.19722,0.224338,0.887505,1,,,Holm over 19 changes
+rq2_holm,allocation:C_line,11,-0.0206777,-0.0662208,0.0248654,0.335566,1,,,Holm over 19 changes
+rq2_holm,n_mrs:C_line,10,-0.00570718,-0.0588028,0.0473885,0.813336,1,,,Holm over 19 changes
+rq2_holm,size_k:C_line,10,-0.0820424,-0.148441,-0.0156443,0.0208773,0.375792,,,Holm over 19 changes
+sir_one_unit,MC_line,5,0.088674,-0.0491252,0.226473,0.14853,,0.110979,5,SIR = mean of 7 programs (+0.010); units: SIR=+0.010;duckdb=+0.207;grep=+0.214;sqlite=+0.005;z3=+0.008
+sir_one_unit,BCMD,5,-0.0355502,-0.128513,0.0574124,0.348201,,0.0748694,2,SIR = mean of 7 programs (-0.065); units: SIR=-0.065;duckdb=-0.034;grep=-0.145;sqlite=+0.031;z3=+0.035
+sir_one_unit,A_kMR3_branch,2,-0.0494139,-0.175147,0.0763195,0.125823,,0.0139943,0,SIR = mean of 7 programs (-0.059); units: SIR=-0.059;grep=-0.040
+sir_one_unit,TD_giramata,1,0.109222,,,,,,1,SIR = mean of 1 programs (+0.109); units: SIR=+0.109
+sir_one_unit,TSDm,1,-0.0768967,,,,,,0,SIR = mean of 6 programs (-0.077); units: SIR=-0.077
+cross_check,MC_line,11,0.182537,0.0678572,0.297217,0.00529864,0.0847782,,,Holm over the 17 measures of the cross-check (as committed)
+cross_check,MC_line,11,0.182537,0.0678572,0.297217,0.00529864,0.0476877,,,Holm over the 9 published measures of the cross-check table
+cross_check,MC_line,11,0.182537,0.0678572,0.297217,0.00529864,0.0105973,,,"Holm over MC_line and BCMD, the two main measures scored there"
+cross_check,MC_line,11,0.182537,0.0678572,0.297217,0.00529864,0.0211945,,,"4 x p: a family of four, the size of the main analysis (k-MR and TSDm are not scored in the cross-check)"
+ms_spread,tcas,300,0.765306,0.571429,0.938776,,,0.0721643,,"19 distinct values; most frequent value in 12% of suites; 0% of suites below 0.1, 2% above 0.9"
+ms_spread,totinfo,300,0.966292,0.910112,1,,,0.0135823,,"9 distinct values; most frequent value in 34% of suites; 0% of suites below 0.1, 100% above 0.9"
+ms_spread,replace,300,0.694215,0.61157,0.85124,,,0.0460592,,"28 distinct values; most frequent value in 12% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,schedule,300,0.755102,0.571429,0.857143,,,0.0432088,,"14 distinct values; most frequent value in 24% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,schedule2,300,0.714286,0.52381,0.833333,,,0.0489217,,"12 distinct values; most frequent value in 19% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,print_tokens,300,0.805556,0.708333,0.944444,,,0.0381755,,"17 distinct values; most frequent value in 15% of suites; 0% of suites below 0.1, 1% above 0.9"
+ms_spread,print_tokens2,300,0.84375,0.6875,0.984375,,,0.04862,,"19 distinct values; most frequent value in 26% of suites; 0% of suites below 0.1, 4% above 0.9"
+ms_spread,grep,300,0.630435,0.44837,0.798913,,,0.0794524,,"100 distinct values; most frequent value in 3% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,sqlite,300,0.530738,0.463115,0.651639,,,0.0315106,,"82 distinct values; most frequent value in 5% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,duckdb,300,0.340131,0.205546,0.499184,,,0.0566911,,"131 distinct values; most frequent value in 2% of suites; 0% of suites below 0.1, 0% above 0.9"
+ms_spread,z3,300,0.46875,0.3125,0.625,,,0.0542676,,"29 distinct values; most frequent value in 9% of suites; 0% of suites below 0.1, 0% above 0.9"
