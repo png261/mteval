@@ -20,12 +20,13 @@ Cách đo & $\Delta\tau$, $k{=}100$ [CI 95\%] & MDE \\
 \begin{column}{0.48\textwidth}
 \begin{itemize}
   \item \textbf{\tvNholm{}/\tvNcmp{}} phép so sánh qua Holm: \texttt{C\_diff\_entropy}, biến thể do nhóm tự đặt ($p_{\text{Holm}}=0{,}046$, ở $k=25$ không qua).
-  \item \texttt{MC\_line} dương ở \tvMClineXHdNp{}/\tvMClineXHdNs{} hệ thống, nhưng trong từng MR lợi thế gần như mất (\tvMCwmrMin{} đến \tvMCwmrMax).
-  \item \textbf{Thiếu lực:} cần $\Delta\tau\gtrsim$ \tvMClineXHdMde{} mới qua Holm; ước lượng \tvMClineXHdD{} (lực \tvMClineXHdPow).
+  \item \texttt{MC\_line}: $p=\tvMClineXHdPraw$ trước hiệu chỉnh; $p_{\text{Holm}}$ = \tvMClineXHdPholmThree{} (17 cách đo), \tvMClineXHdPholmPub{} (\tvNpub{} cách đo đã công bố), \tvMClineXHdPholmFour{} (4 cách đo). Họ phép thử không chốt trước, nên không dùng để kết luận.
+  \item Mốc là \texttt{cov\_line}, yếu hơn độ phủ nhánh; trong từng MR chỉ còn \tvMClineMHdD{} [\tvMClineMHdLo; \tvMClineMHdHi].
+  \item \textbf{Thiếu lực:} cần $\Delta\tau\gtrsim$ \tvMClineXHdMde{} mới qua Holm trên 17 cách đo (lực tại ước lượng \tvMClineXHdPow).
   \item Bảng IV (\tvDecE) khác Bảng V (\tvDecA): chủ yếu do tỷ lệ Dirichlet (chia đều còn \tvDecC) và tcas.
 \end{itemize}
 \end{column}
 \end{columns}
 \vfill
-{\fB\color{hmuted}\textbf{Ý chính:} không cách đo đã công bố nào hơn \texttt{cov\_line} sau Holm; kết quả âm là do 11 hệ thống chưa đủ lực, không phải bằng chứng tương đương.}
+{\fB\color{hmuted}\textbf{Ý chính:} MC hơn \texttt{cov\_line} \tvMClineXHdD{}, nhưng có ý nghĩa hay không tuỳ họ Holm; kiểm tra chéo không xác nhận cũng không bác bỏ RQ1.}
 \end{frame}

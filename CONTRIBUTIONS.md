@@ -72,7 +72,9 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - *Kết quả:* các kết luận được kiểm tra lại bằng một phân tích độc lập.
 - Phụ trách chạy và đánh giá các cách đo vi sai và khoảng cách; các meta-metric quyết định và chẩn đoán.
 - Xây phân tích kiểm tra chéo: so sánh với độ phủ dòng, bootstrap ghép cặp, hiệu chỉnh Holm, power, meta-regression cho RQ3.
-- Viết phần kiểm tra chéo trong báo cáo (Mục 3.3, 5.2, 5.4, 6.5) và slide.
+- Viết trong báo cáo: Mục 3.3 (phương pháp thống kê), 5.2 (hai họ cách đo vi sai và khoảng cách), 5.4 (meta-metric và kiểm tra bằng đối chứng), 6.6 (kiểm tra chéo); trong slide: slide RQ3 về cơ chế vùng vi sai và các slide dự phòng về kiểm tra chéo; đoạn kiểm tra chéo ở RQ1 và RQ3 của bài báo.
+- *Dùng AI:* dùng trợ lý AI (Kiro, mô hình Claude) để viết mã phân tích, soạn bản nháp văn bản và kiểm số; mọi số đều sinh từ script và được kiểm lại bằng `check_tables.py` và một lần chạy lại tcas.
+- *Bằng chứng:* [kết quả và script kiểm tra](https://github.com/png261/mteval/tree/main/code/experiments/tv2_v5) (`python experiments/tv2_v5/check_tables.py`); commit [`1914fbb`](https://github.com/png261/mteval/commit/1914fbb) (so với độ phủ dòng, bootstrap ghép cặp, random effects), [`2812e7c`](https://github.com/png261/mteval/commit/2812e7c) (Mantel–Haenszel), [`4074de5`](https://github.com/png261/mteval/commit/4074de5) (lực, so sánh Bảng IV–V, hồi quy meta), [`f55869a`](https://github.com/png261/mteval/commit/f55869a) (commit kết quả), [`81c7ede`](https://github.com/png261/mteval/commit/81c7ede) (các mục báo cáo).
 
 **Nguyễn Đức Huy** — thành viên nhóm nhỏ 2 (TV3)
 - *Kết quả:* meta-metric được đánh giá trên dữ liệu thật, không chỉ trên dữ liệu mẫu.

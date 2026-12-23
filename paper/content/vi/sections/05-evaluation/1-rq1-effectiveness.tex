@@ -22,6 +22,13 @@ MC hơn \covbranch{} rất nhiều trên replace (+0{,}45), DuckDB và grep (+0{
 Nó nằm trong khoảng $-0{,}08$ đến +0{,}03 trên bảy hệ thống khác và kém hơn nhiều trên tot\_info ($-0{,}28$).
 Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên DuckDB, 0{,}39 so với 0{,}18, nhưng bằng nhau trên SQLite ở mức 0{,}12.
 So với baseline yếu hơn \covline, lợi thế trung bình của MC trên 10 hệ thống mà \covline{} thay đổi (nó không đổi trên tcas) lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
+% Kiểm tra chéo (TV2): code/experiments/tv2_v5/results/tables/RQ1_delta_pooled.csv; macro trong tables/tv2-numbers.tex.
+Một phân tích kiểm tra chéo cài đặt riêng, so các cách đo với \covline{} trên bộ test Cross-MR có tỷ lệ MR theo phân phối Dirichlet, cho ước lượng lớn hơn với MC$_{line}$ ở $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] trên \tvNsubj{} hệ thống (CI Hartung--Knapp), $p=\tvMClineXHdPraw$ trước hiệu chỉnh.
+Họ phép thử của Holm quyết định kết quả này có ý nghĩa hay không: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ trên 17 cách đo của phân tích đó, \tvMClineXHdPholmPub{} trên \tvNpub{} cách đo đã công bố của nó, và \tvMClineXHdPholmFour{} trên một họ bốn cách đo như Bảng~\ref{tab:rq1-primary}.
+Chúng tôi không dựa kết luận RQ1 vào số này, vì ba lý do.
+Họ phép thử không được chốt trước, nên hai giá trị $p$ nhỏ hơn là hậu kiểm.
+Mốc so sánh là \covline, yếu hơn \covbranch.
+Trong từng MR, lợi thế giảm từ \tvMClineXHdD{} còn \tvMClineMHdD{} [\tvMClineMHdLo; \tvMClineMHdHi]; phần lớn lợi thế đến từ tỷ lệ Dirichlet, làm $\tau_b$ đo cả khác biệt giữa các MR (chia đều các MR thì ước lượng còn \tvDecC{}, và cách ước lượng của Bảng~\ref{tab:rq1} cho \tvDecE).
 
 % 9/36 và các hệ thống: results/meta_v3/per_system_test.csv (p_holm); Holm chung cho cả 36 phép: p_holm_all.
 Kiểm định trong từng hệ thống cho thấy những khác biệt lớn này khó có thể chỉ do ngẫu nhiên khi lấy mẫu bộ test (dấu $^{\dagger}$ ở Bảng~\ref{tab:rq3-identical}). Trong 36 phép so sánh của bốn cách đo với \covbranch, 9 phép có ý nghĩa sau Holm. MC tốt hơn trên replace, grep và DuckDB, và kém hơn trên tot\_info. BCMD kém hơn trên tot\_info, print\_tokens và grep, k-MR kém hơn trên print\_tokens2, còn TSDm kém hơn trên print\_tokens; ba cách đo này không tốt hơn trên hệ thống nào. Khi hiệu chỉnh Holm chung cho cả 36 phép, cả bốn kết quả của MC vẫn có ý nghĩa. Như vậy MC có lợi thế thật trên một số hệ thống, nhưng 11 hệ thống chưa đủ để kết luận về lợi thế trung bình của nó.

@@ -17,9 +17,11 @@ Among \tvNcmp{} comparisons (17 metrics $\times$ 3 designs $\times$ 2 values of 
 It belongs to a variant defined by our group, \texttt{C\_diff\_entropy}, for Cross-MR test suites with $k=100$ (+0.17 [0.08; 0.27], $p_{\text{Holm}}=0.046$). This variant has no original paper, the result is only just below the threshold, and it does not hold at $k=25$ (+0.11, CI contains 0, $p_{\text{Holm}}=1.00$), so we do not claim an advantage for it.
 No CI lies within the equivalence margin of $\pm0.05$ (Table~\ref{tab:tv2-delta}).
 The MC metrics have the best direction.
-For Cross-MR test suites at $k=100$, \texttt{MC\_line} is ahead of \covline{} by \tvMClineXHdD{} (95\% CI [\tvMClineXHdLo; \tvMClineXHdHi]) and leads on \tvMClineXHdNp{} of \tvMClineXHdNs{} systems, but $p_{\text{Holm}}=\tvMClineXHdP$; at $k=25$ the difference is \tvMClineXTfD{} with a CI that contains 0.
+For Cross-MR test suites at $k=100$, \texttt{MC\_line} is ahead of \covline{} by \tvMClineXHdD{} (95\% CI [\tvMClineXHdLo; \tvMClineXHdHi]) and leads on \tvMClineXHdNp{} of \tvMClineXHdNs{} systems; $p=\tvMClineXHdPraw$ before correction and $p_{\text{Holm}}=\tvMClineXHdPholmThree$ over the family of 17 metrics; at $k=25$ the difference is \tvMClineXTfD{} with a CI that contains 0.
 Within each MR, the advantage of the MC group almost disappears ($\Delta\tau$ from \tvMCwmrMin{} to \tvMCwmrMax{}), so what MC adds over \covline{} is mainly the ability to tell MRs apart, not to rank test suites of the same MR.
 Table~\ref{tab:tv2-delta-systems} shows how different the systems are ($I^2\ge\tvIsqMin$): the CI of \texttt{MC\_line} is above 0 on \tvMClineXHdNci{} systems (most clearly replace, grep and tcas) and below 0 on \tvMClineXHdNneg{}, tot\_info, where the two sides of a pair run through exactly the same lines in \tvMHidentTot{} of the pairs.
+This verdict depends on the Holm family: over the \tvNpub{} published metrics only, $p_{\text{Holm}}=\tvMClineXHdPholmPub$, and over a family of four metrics as in the main analysis, $p_{\text{Holm}}=\tvMClineXHdPholmFour$ (\texttt{MC\_line} has the smallest $p$ of the published metrics, so the first Holm step is the family size times $p$).
+We do not draw a conclusion from these two values: the family was not fixed in advance, the baseline is \covline{} rather than \covbranch{} as in RQ1, and within each MR the advantage is only \tvMClineMHdD{} [\tvMClineMHdLo; \tvMClineMHdHi].
 The tables of the paper keep only the metrics of published work; the eight variants defined by our group (Section~\ref{sec:framework-compared-measures}) remain in the Holm family of \tvNholmFamily{} metrics.
 
 \input{tables/table5-tv2-delta}
@@ -54,5 +56,6 @@ The pooled OR is \tvMHor{} (95\% CI [\tvMHlo; \tvMHhi], $I^2=\tvMHIsq$); the CI 
 
 \input{tables/table6-tv2-mh}
 
-\textbf{Summary.} The cross-check confirms the answers to RQ1--RQ3 of the main analysis: no published metric beats \covline{} after Holm correction, pooling MRs inflates the correlation, and no characteristic we tried explains the differences between systems.
+\textbf{Summary.} The cross-check points the same way as the main analysis for RQ2 and RQ3: pooling MRs inflates the correlation, and no characteristic we tried explains the differences between systems.
+For RQ1 it compares with line coverage, not branch coverage, and gives \texttt{MC\_line} \tvMClineXHdD{}, which is not significant after Holm over 17 metrics ($p_{\text{Holm}}=\tvMClineXHdPholmThree$); whether it is significant depends on the family, so it neither confirms nor refutes the answer to RQ1.
 It adds two points: the comparison lacks power (an advantage below about \tvMClineXHdMde{} cannot pass Holm with eleven systems), and the size of the MC advantage depends on how MRs are mixed in a test suite.
