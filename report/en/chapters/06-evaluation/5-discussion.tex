@@ -48,8 +48,8 @@ Section~\ref{sec:eval-cross-check} gives the values on each system.
 Eleven systems give low statistical power. With the observed spread, about \vNeedMC{} systems are needed for the CI of the mean advantage of MC to exclude 0 with 80\% power. An advantage of 0.10 would need only about 28 systems (Section~\ref{sec:resolution}).
 The metrics are not all defined on the same systems: k-MR covers 8, TSDm 6 and TD 1.
 Seven systems are SIR programs whose MRs come from the same paper~\cite{xie2013slice}, so they may not be independent.
-With these seven programs pooled into one unit, five units remain; the mean $\Delta\tau$ of MC is then +0.09 [$-0.05$; +0.23] and that of BCMD $-0.04$ [$-0.13$; +0.06], so both labels stay the same.
-TSDm is defined only on SIR programs and k-MR only on SIR and grep, so the conclusions about these two metrics hold only for those small programs.
+With these seven programs pooled into one unit, five units remain; the mean $\Delta\tau$ of MC is then +0.09 [$-0.05$; +0.23] and that of BCMD $-0.04$ [$-0.13$; +0.06], so both labels stay the same. For k-MR and TSDm this check leaves only two units and one unit, so it cannot be applied to them.
+TSDm is defined only on SIR programs and k-MR only on SIR and grep, so the conclusions about these two metrics hold only for those small and medium programs.
 The conclusion about k-MR is also limited by how the test suites are drawn (Table~\ref{tab:kmr-overlap}).
 The results by MR combination (RQ2) come from the original run and have not been regenerated from a clean checkout of the repository.
 No verdict label changes when only the shared systems are used, but then fewer systems remain.

@@ -8,7 +8,7 @@ Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ vớ
 Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
 Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin về Kendall $\tau_b$ với mutation score (MS).
 Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên; Test Set Diameter có xu hướng kém hơn; Metamorphic Coverage (MC) chưa kết luận được, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
-Giao thức đánh giá làm thay đổi tương quan nhiều hơn việc chọn cách đo: không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
+Việc có cố định kích thước bộ test hay không làm thay đổi tương quan nhiều hơn việc chọn cách đo: không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
 Lợi thế của một cách đo dao động mạnh giữa các hệ thống, và chưa thấy bằng chứng là tỷ lệ cặp có hai bên chạy giống hệt nhau dự báo được lợi thế này.
 Các kết quả này dùng mutant làm đáp án và chỉ có 11 hệ thống; phép kiểm với lỗi cài sẵn cho kết quả cùng hướng, nhưng có ít lỗi nên bằng chứng còn yếu.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
