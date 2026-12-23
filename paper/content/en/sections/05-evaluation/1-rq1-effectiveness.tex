@@ -20,6 +20,13 @@ MC beats \covbranch{} by far on replace (+0.45), DuckDB and grep (+0.21).
 It lies between $-0.08$ and +0.03 on seven other systems and is much worse on tot\_info ($-0.28$).
 On the two DBMSs that Ba et al.\ used, MC beats \covbranch{} on DuckDB, 0.39 versus 0.18, but ties on SQLite at 0.12.
 Against the weaker baseline \covline, MC has a larger mean advantage over the 10 systems where \covline{} varies (it is constant on tcas), \vDMCLine{} [\vLoMCLine; \vHiMCLine], but is still inconclusive.
+% Cross-check (TV2): code/experiments/tv2_v5/results/tables/RQ1_delta_pooled.csv; macros in tables/tv2-numbers.tex.
+A separately implemented cross-check, which compares the measures with \covline{} on Cross-MR suites whose MR shares follow a Dirichlet distribution, gives a larger estimate for MC$_{line}$ at $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] over \tvNsubj{} systems (Hartung--Knapp CI), $p=\tvMClineXHdPraw$ before correction.
+The family of the Holm correction decides whether this counts as significant: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ over the 17 measures of that analysis, \tvMClineXHdPholmPub{} over its \tvNpub{} published measures, and \tvMClineXHdPholmFour{} over a family of four measures as in Table~\ref{tab:rq1-primary}.
+We do not base the RQ1 verdict on it, for three reasons.
+The family was not fixed in advance, so the two smaller p-values are post hoc.
+The baseline is \covline, which is weaker than \covbranch.
+Within each MR, the advantage drops from \tvMClineXHdD{} to \tvMClineMHdD{} [\tvMClineMHdLo; \tvMClineMHdHi]; most of the gain comes from the Dirichlet shares, which make $\tau_b$ also measure differences between MRs (with even MR shares the estimate is \tvDecC{}, and the estimator of Table~\ref{tab:rq1} gives \tvDecE).
 
 % 9/36 and the systems: results/meta_v3/per_system_test.csv (p_holm); Holm over all 36 tests: p_holm_all.
 The test within each system shows that these large differences are unlikely to be due only to chance in sampling test suites (marked $^{\dagger}$ in Table~\ref{tab:rq3-identical}). Of the 36 comparisons of the four measures with \covbranch, 9 are significant after Holm. MC is better on replace, grep and DuckDB, and worse on tot\_info. BCMD is worse on tot\_info, print\_tokens and grep, k-MR is worse on print\_tokens2, and TSDm is worse on print\_tokens; none of these three is better on any system. With Holm applied over all 36 comparisons together, all four MC results remain significant. MC thus has a real advantage on some systems, but 11 systems are too few to conclude about its mean advantage.

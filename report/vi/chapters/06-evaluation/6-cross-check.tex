@@ -17,9 +17,11 @@ Trong \tvNcmp{} phép so sánh (17 cách đo $\times$ 3 thiết kế $\times$ 2 
 Nó thuộc một biến thể do nhóm chúng tôi định nghĩa, \texttt{C\_diff\_entropy}, cho các bộ kiểm thử Cross-MR với $k=100$ (+0.17 [0.08; 0.27], $p_{\text{Holm}}=0.046$). Biến thể này không có bài gốc, kết quả chỉ vừa dưới ngưỡng, và không giữ được với $k=25$ (+0.11, CI chứa 0, $p_{\text{Holm}}=1.00$), nên chúng tôi không khẳng định lợi thế cho nó.
 Không CI nào nằm trong lề tương đương $\pm0.05$ (Bảng~\ref{tab:tv2-delta}).
 Các cách đo MC có hướng tốt nhất.
-Với các bộ kiểm thử Cross-MR của $k=100$, \texttt{MC\_line} hơn \covline{} \tvMClineXHdD{} (CI 95\% [\tvMClineXHdLo; \tvMClineXHdHi]) và dẫn trước ở \tvMClineXHdNp{} trên \tvMClineXHdNs{} hệ thống, nhưng $p_{\text{Holm}}=\tvMClineXHdP$; với $k=25$ chênh lệch là \tvMClineXTfD{} với CI chứa 0.
+Với các bộ kiểm thử Cross-MR của $k=100$, \texttt{MC\_line} hơn \covline{} \tvMClineXHdD{} (CI 95\% [\tvMClineXHdLo; \tvMClineXHdHi]) và dẫn trước ở \tvMClineXHdNp{} trên \tvMClineXHdNs{} hệ thống; $p=\tvMClineXHdPraw$ trước hiệu chỉnh và $p_{\text{Holm}}=\tvMClineXHdPholmThree$ trên họ 17 cách đo; với $k=25$ chênh lệch là \tvMClineXTfD{} với CI chứa 0.
 Trong từng MR, lợi thế của nhóm MC gần như biến mất ($\Delta\tau$ từ \tvMCwmrMin{} đến \tvMCwmrMax{}), nên điều MC thêm được so với \covline{} chủ yếu là khả năng phân biệt các MR, không phải xếp hạng các bộ kiểm thử của cùng một MR.
 Bảng~\ref{tab:tv2-delta-systems} cho thấy các hệ thống khác nhau đến mức nào ($I^2\ge\tvIsqMin$): CI của \texttt{MC\_line} nằm trên 0 ở \tvMClineXHdNci{} hệ thống (nhiều nhất ở replace, grep và tcas) và dưới 0 ở \tvMClineXHdNneg{}, tot\_info, nơi hai bên của một cặp chạy qua đúng cùng các dòng ở \tvMHidentTot{} số cặp.
+Kết luận này phụ thuộc vào họ phép thử của Holm: chỉ trên \tvNpub{} cách đo đã công bố, $p_{\text{Holm}}=\tvMClineXHdPholmPub$, và trên một họ bốn cách đo như phân tích chính, $p_{\text{Holm}}=\tvMClineXHdPholmFour$ (\texttt{MC\_line} có $p$ nhỏ nhất trong các cách đo đã công bố, nên bước Holm đầu tiên là số cách đo nhân $p$).
+Chúng tôi không dùng hai giá trị này để kết luận: họ phép thử không được chốt trước, mốc so sánh là \covline{} chứ không phải \covbranch{} như RQ1, và trong từng MR lợi thế chỉ còn \tvMClineMHdD{} [\tvMClineMHdLo; \tvMClineMHdHi].
 Các bảng của bài báo chỉ giữ các cách đo của công trình đã công bố; tám biến thể do nhóm chúng tôi định nghĩa (Mục~\ref{sec:framework-compared-measures}) vẫn nằm trong họ Holm gồm \tvNholmFamily{} cách đo.
 
 \input{tables/table5-tv2-delta}
@@ -54,5 +56,6 @@ OR gộp là \tvMHor{} (CI 95\% [\tvMHlo; \tvMHhi], $I^2=\tvMHIsq$); CI chứa 1
 
 \input{tables/table6-tv2-mh}
 
-\textbf{Tóm tắt.} Kiểm tra chéo xác nhận các câu trả lời cho RQ1--RQ3 của phân tích chính: không cách đo đã công bố nào thắng \covline{} sau Holm, việc gộp các MR làm tương quan tăng ảo, và không đặc điểm nào đã thử giải thích được khác biệt giữa các hệ thống.
+\textbf{Tóm tắt.} Kiểm tra chéo cùng hướng với phân tích chính ở RQ2 và RQ3: việc gộp các MR làm tương quan tăng ảo, và không đặc điểm nào đã thử giải thích được khác biệt giữa các hệ thống.
+Với RQ1, nó so với độ phủ dòng chứ không phải độ phủ nhánh, cho \texttt{MC\_line} \tvMClineXHdD{} và không còn ý nghĩa sau Holm trên 17 cách đo ($p_{\text{Holm}}=\tvMClineXHdPholmThree$); kết quả có ý nghĩa hay không phụ thuộc vào họ phép thử, nên nó không xác nhận cũng không bác bỏ câu trả lời RQ1.
 Nó bổ sung hai điểm: phép so sánh thiếu lực (một lợi thế dưới khoảng \tvMClineXHdMde{} không thể vượt qua Holm với mười một hệ thống), và độ lớn của lợi thế MC phụ thuộc vào cách trộn các MR trong một bộ kiểm thử.

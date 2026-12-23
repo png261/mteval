@@ -35,6 +35,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scipy import stats  # noqa: E402
 from summarize_tv2_eval import R, health  # noqa: E402
+from mteval.inference.holm import holm_adjusted_pvalues  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ALIAS = {"MC_line": "MCline", "MC_branch": "MCbranch", "MC_func": "MCfunc", "MC_perMR": "MCpermr", "MC_pairmean": "MCpairmean",
@@ -144,6 +145,15 @@ def build(inp: Path, paper: Path, paper_en=None):
         put(b + "Np", str(int(r.n_pos)))
         put(b + "Ns", str(int(r.n_subjects)))
         put(b + "Psign", num(r.sign_p, 3))
+    # MC_line, Cross-MR, k = 100: unadjusted p and Holm p for three choices of the family (review of 22/12/2026)
+    xh = pooled[(pooled.k == 100) & (pooled.design == "X")].set_index("metric")
+    pub = xh.loc[PUBLISHED]
+    assert pub.p.idxmin() == "MC_line"  # so Holm's first step over any family of published measures is (family size) x p
+    put("tvMClineXHdPraw", num(xh.loc["MC_line", "p"], 4))
+    put("tvMClineXHdPholmThree", num(xh.loc["MC_line", "p_holm"], 3))
+    put("tvMClineXHdPholmPub", num(dict(zip(PUBLISHED, holm_adjusted_pvalues(pub.p.tolist())))["MC_line"], 3))
+    put("tvMClineXHdPholmFour", num(min(1.0, 4 * xh.loc["MC_line", "p"]), 3))
+    put("tvNpub", str(len(PUBLISHED)))
     for (m, d, k), g in dsub.groupby(["metric", "design", "k"]):
         if m not in ALIAS:
             continue
@@ -279,7 +289,7 @@ def build(inp: Path, paper: Path, paper_en=None):
                "false_alarm_rate": "redefine", "coeff_of_variation": "MR level only", "fault_revelation_lift": "degenerate ($=0$)",
                "false_security_rate": "degenerate", "saturation_rate": "degenerate"}
     lines_en = [to_en(ln.rsplit(" & ", 1)[0]) + " & " + RECO_EN[mm] + " \\\\" for ln, (mm, _, _) in zip(lines, rows)]
-    tables_en["table7-tv2-meta.tex"] = HEADER_EN.format(inp=inp) + r"""\begin{table}[t]
+    tables_en["table7-tv2-meta.tex"] = HEADER_EN.format(inp=inp.as_posix()) + r"""\begin{table}[t]
   \centering
   \caption{Check of the TV2 meta-metrics with three control measures (oracle, noise, inverted). Each cell: Within\,/\,Cross. ``Defined'': \% of cells with a value;
            ``Oracle$>$noise'': \% of cells where the meta-metric rates the oracle above the noise; ``Reliability'': rank correlation between the two seeds.}
@@ -295,7 +305,7 @@ def build(inp: Path, paper: Path, paper_en=None):
   \end{tabular}}
 \end{table}
 """
-    (paper / "tables/table7-tv2-meta.tex").write_text(HEADER.format(inp=inp) + r"""\begin{table}[t]
+    (paper / "tables/table7-tv2-meta.tex").write_text(HEADER.format(inp=inp.as_posix()) + r"""\begin{table}[t]
   \centering
   \caption{Kiểm tra các meta-metric của TV2 bằng ba cách đo đối chứng (oracle, nhiễu, đảo ngược). Mỗi ô: Within\,/\,Cross. ``Xác định'': \% ô có giá trị;
            ``Oracle$>$nhiễu'': \% ô mà meta-metric đánh giá oracle tốt hơn nhiễu; ``Tin cậy'': tương quan thứ hạng giữa hai seed.}
@@ -341,13 +351,13 @@ def build(inp: Path, paper: Path, paper_en=None):
   \caption{$\Delta\tau=\tau(\text{cách đo})-\tau(\covline)$ của các cách đo đã công bố, gộp """ + mac["tvNsubj"] + r""" hệ thống (random effects, CI Hartung--Knapp), Cross-MR.
            Holm trên """ + str(len(ALIAS)) + r""" cách đo; MDE: $\Delta\tau$ nhỏ nhất phát hiện được với lực 80\% ở bước Holm đầu tiên, $k=100$.}""")
     head_vi = r"Cách đo & $\Delta\tau$ ($k{=}25$) & $\Delta\tau$ ($k{=}100$) [CI 95\%] & $p_{\text{Holm}}$ & \#$\Delta\tau{>}0$ & MDE & $\Delta\tau$ trong MR \\"
-    (paper / "tables/table5-tv2-delta.tex").write_text(HEADER.format(inp=inp) + cap_vi + body5.replace("HEAD", head_vi), encoding="utf8")
+    (paper / "tables/table5-tv2-delta.tex").write_text(HEADER.format(inp=inp.as_posix()) + cap_vi + body5.replace("HEAD", head_vi), encoding="utf8")
     cap_en = (r"""\begin{table}[t]
   \centering
   \caption{$\Delta\tau=\tau(\text{measure})-\tau(\covline)$ of published measures, pooled over """ + mac["tvNsubj"] + r""" systems (random effects, Hartung--Knapp CI), Cross-MR.
            Holm over """ + str(len(ALIAS)) + r""" measures; MDE: smallest $\Delta\tau$ detectable with 80\% power at the first Holm step, $k=100$.}""")
     head_en = r"Measure & $\Delta\tau$ ($k{=}25$) & $\Delta\tau$ ($k{=}100$) [95\% CI] & $p_{\text{Holm}}$ & \#$\Delta\tau{>}0$ & MDE & $\Delta\tau$ within MR \\"
-    tables_en["table5-tv2-delta.tex"] = HEADER_EN.format(inp=inp) + cap_en + to_en(body5).replace("HEAD", head_en)
+    tables_en["table5-tv2-delta.tex"] = HEADER_EN.format(inp=inp.as_posix()) + cap_en + to_en(body5).replace("HEAD", head_en)
 
     # ---------------------------------------------------------------- table 8 (RQ3 moderators); Vietnamese and English
     LAB = {"share_identical_sides": ("Cặp hai bên chạy cùng các dòng", "Pairs with identical sides"),
@@ -380,9 +390,9 @@ ROWS
   \centering
   \caption{RQ3: meta-regression of the per-system $\Delta\tau$ of \texttt{MC\_line} (Cross-MR, $k=100$), one characteristic at a time.}""")
     (paper / "tables/table8-tv2-moderators.tex").write_text(
-        HEADER.format(inp=inp) + cap8_vi + body8.replace("HEAD", r"Đặc trưng & Hệ số [CI 95\%] & $p$ & $p_{\text{Holm}}$ \\").replace("ROWS", "\n".join(rows8["vi"])),
+        HEADER.format(inp=inp.as_posix()) + cap8_vi + body8.replace("HEAD", r"Đặc trưng & Hệ số [CI 95\%] & $p$ & $p_{\text{Holm}}$ \\").replace("ROWS", "\n".join(rows8["vi"])),
         encoding="utf8")
-    tables_en["table8-tv2-moderators.tex"] = HEADER_EN.format(inp=inp) + cap8_en + body8.replace(
+    tables_en["table8-tv2-moderators.tex"] = HEADER_EN.format(inp=inp.as_posix()) + cap8_en + body8.replace(
         "HEAD", r"Characteristic & Coefficient [95\% CI] & $p$ & $p_{\text{Holm}}$ \\").replace("ROWS", "\n".join(rows8["en"]))
 
     # ---------------------------------------------------------------- table 6 (Mantel-Haenszel)
@@ -397,7 +407,7 @@ ROWS
                          f"{num(r['or'], 2)} [{num(r.boot_ci_lo, 2)}; {num(r.boot_ci_hi, 2)}] & {kind} \\\\")
     rows6.append("    \\midrule")
     rows6.append(f"    Gộp ({int(mhp.n_subjects)} hệ thống) & & & {num(mhp['or'], 2)} [{num(mhp.ci_lo, 2)}; {num(mhp.ci_hi, 2)}] & CI chứa 1 \\\\")
-    (paper / "tables/table6-tv2-mh.tex").write_text(HEADER.format(inp=inp) + r"""\begin{table}[t]
+    (paper / "tables/table6-tv2-mh.tex").write_text(HEADER.format(inp=inp.as_posix()) + r"""\begin{table}[t]
   \centering
   \caption{Odds ratio Mantel--Haenszel (OR) của việc một cặp kill mutant khi dòng mã của mutant ở vùng vi sai (đúng một bên chạy tới) so với vùng chung (cả hai bên).
            Strata: (mutant, MR). CI: bootstrap theo mutant; hàng cuối: random effects. ``Cặp y hệt'': \% cặp mà hai bên chạy cùng các dòng.}
@@ -425,7 +435,7 @@ ROWS
             rows6_en.append(f"    {NAME_EN[s_]} & {pct(r.share_pairs_identical_arms)} & {num(100 * r.kill_rate_differential, 1)} / {num(100 * r.kill_rate_common, 1)} & "
                             f"{num(r['or'], 2)} [{num(r.boot_ci_lo, 2)}; {num(r.boot_ci_hi, 2)}] & {kind} \\\\")
     rows6_en += ["    \\midrule", f"    Pooled ({int(mhp.n_subjects)} systems) & & & {num(mhp['or'], 2)} [{num(mhp.ci_lo, 2)}; {num(mhp.ci_hi, 2)}] & CI contains 1 \\\\"]
-    tables_en["table6-tv2-mh.tex"] = HEADER_EN.format(inp=inp) + to_en(r"""\begin{table}[t]
+    tables_en["table6-tv2-mh.tex"] = HEADER_EN.format(inp=inp.as_posix()) + to_en(r"""\begin{table}[t]
   \centering
   \caption{Mantel--Haenszel odds ratio (OR) of a pair killing a mutant when the mutant's line is in the differential region (exactly one side runs it) versus the
            common region (both sides). Strata: (mutant, MR). CI: bootstrap over mutants; last row: random effects. ``Identical'': \% of pairs whose two sides run the same lines.}
@@ -451,7 +461,7 @@ ROWS
             cells.append(num(r.dtau, 2, True) + mark)
         rb = dsub[(dsub.subject == s_) & (dsub.k == 100) & (dsub.design == "X") & (dsub.metric == "MC_line")].iloc[0]
         rows9.append(f"    {NAME_EN[s_]} & {num(rb.tau_base, 2)} & " + " & ".join(cells) + " \\\\")
-    tables_en["table9-tv2-delta-systems.tex"] = HEADER_EN.format(inp=inp) + to_en(r"""\begin{table}[t]
+    tables_en["table9-tv2-delta-systems.tex"] = HEADER_EN.format(inp=inp.as_posix()) + to_en(r"""\begin{table}[t]
   \centering
   \caption{Per-system $\Delta\tau$ against \covline{} (Cross-MR, $k=100$; paired bootstrap, 1000 resamples). $^{\blacktriangle}$/$^{\blacktriangledown}$: 95\% CI above / below 0.
            Second column: $\tau_b$ of \covline{} itself.}
@@ -503,7 +513,7 @@ ROWS
     tik.append(f"\\node[circle,fill=blue!70!black,inner sep=1.1pt] at ({-0.20 * xs:.3f},{len(SUBJ) + 1.8}) {{}}; \\node[anchor=west,font=\\scriptsize] at ({-0.18 * xs:.3f},{len(SUBJ) + 1.8}) {{$k=100$}};")
     tik.append(f"\\node[diamond,fill=black,inner sep=1.6pt] at ({0.05 * xs:.3f},{len(SUBJ) + 1.8}) {{}}; \\node[anchor=west,font=\\scriptsize] at ({0.07 * xs:.3f},{len(SUBJ) + 1.8}) {{gộp}};")
     tik.append(f"\\fill[gray!18] ({0.30 * xs:.3f},{len(SUBJ) + 1.5}) rectangle ({0.34 * xs:.3f},{len(SUBJ) + 2.1}); \\node[anchor=west,font=\\scriptsize] at ({0.35 * xs:.3f},{len(SUBJ) + 1.8}) {{$\\pm0{{,}}05$}};")
-    src = HEADER.format(inp=inp) + r"""% Nguồn TikZ của figures/fig4-tv2-forest.pdf (TV2).
+    src = HEADER.format(inp=inp.as_posix()) + r"""% Nguồn TikZ của figures/fig4-tv2-forest.pdf (TV2).
 % Build: pdflatex fig4-tv2-forest-src.tex && mv fig4-tv2-forest-src.pdf fig4-tv2-forest.pdf  (chạy trong figures/)
 \documentclass[border=2pt]{standalone}
 \usepackage{iftex}
@@ -535,11 +545,11 @@ ROWS
         print("[!] no pdflatex/tectonic: compile figures/fig4-tv2-forest-src.tex by hand")
 
     body = "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(mac.items()))
-    (paper / "tables/tv2-numbers.tex").write_text(HEADER.format(inp=inp) + body, encoding="utf8")
+    (paper / "tables/tv2-numbers.tex").write_text(HEADER.format(inp=inp.as_posix()) + body, encoding="utf8")
     print(f"[+] {len(mac)} macros, 4 tables, 1 figure in {paper}")
     if paper_en is not None:
         en_body = "".join(f"\\newcommand{{\\{k}}}{{{to_en(v)}}}\n" for k, v in sorted(mac.items()))
-        (paper_en / "tables/tv2-numbers.tex").write_text(HEADER_EN.format(inp=inp) + en_body, encoding="utf8")
+        (paper_en / "tables/tv2-numbers.tex").write_text(HEADER_EN.format(inp=inp.as_posix()) + en_body, encoding="utf8")
         for name, text in tables_en.items():
             (paper_en / "tables" / name).write_text(text, encoding="utf8")
         print(f"[+] English numbers and {len(tables_en)} tables in {paper_en}")
@@ -547,8 +557,7 @@ ROWS
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--inp", type=Path, default=Path("experiments/outputs/tv2_eval_v5") if Path("experiments/outputs/tv2_eval_v5").exists()
-                    else Path("experiments/tv2_v5/results"))
+    ap.add_argument("--inp", type=Path, default=Path("experiments/tv2_v5/results"))  # committed results (experiments/outputs/ may be stale)
     ap.add_argument("--paper", type=Path, default=Path("../paper/content/vi"))
     ap.add_argument("--paper-en", type=Path, default=Path("../paper/content/en"))
     a = ap.parse_args()
