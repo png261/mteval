@@ -4,7 +4,8 @@ name: factory-image
 # repository, and checks that it still rebuilds a published package.
 #   mirror         copies ghcr.io/mteval-bench/mteval-factory:v1.0 (pinned by digest) to ghcr.io/<owner>/mteval-factory:v1.0,
 #                  so both repositories serve the same image.
-#   rebuild-check  runs code/factory/release_v1/sir/rebuild_check.sh in that image: "smoke" (a few minutes) or "full" (tcas, about 25 min).
+#   rebuild-check  runs the commands of code/REPRODUCE.md, section 4, in that image: the smoke test on every change of the
+#                  factory folder; the full rebuild (tcas, about 25 min) by hand or when the commit message has [full-rebuild].
 on:
   workflow_dispatch:
     inputs:
@@ -60,7 +61,13 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Rebuild and compare with the published package
-        env:
-          IMAGE: ${{ env.TARGET }}
-        run: bash code/factory/release_v1/sir/rebuild_check.sh "${{ inputs.subject || 'tcas' }}" "--${{ inputs.mode || 'smoke' }}"
+      # The commands below are the ones of code/REPRODUCE.md, section 4, run from code/ as documented.
+      - name: Smoke test (REPRODUCE.md, section 4, first command)
+        if: ${{ (inputs.mode || 'smoke') == 'smoke' }}
+        working-directory: code
+        run: IMAGE=$TARGET bash factory/release_v1/sir/rebuild_check.sh "${{ inputs.subject || 'tcas' }}" --smoke
+      # Full rebuild: started by hand with mode "full", or by a commit whose message contains [full-rebuild]
+      - name: Full rebuild (REPRODUCE.md, section 4, second command)
+        if: ${{ inputs.mode == 'full' || contains(github.event.head_commit.message, '[full-rebuild]') }}
+        working-directory: code
+        run: IMAGE=$TARGET bash factory/release_v1/sir/rebuild_check.sh "${{ inputs.subject || 'tcas' }}" --full
