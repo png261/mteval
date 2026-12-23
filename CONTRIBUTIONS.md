@@ -31,12 +31,13 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 
 **Nguyễn Hữu Phương** — nhóm trưởng
 - *Kết quả:* đề tài có hướng đi rõ ràng và một bài báo thống nhất từ phần việc của bảy người.
-- Tổ chức họp, chia việc cho hai nhóm nhỏ, theo dõi tiến độ; review và gộp mọi thay đổi.
-- Đề xuất chuyển từ kiểm chứng Metamorphic Coverage sang benchmark MTEval; chốt ba RQ.
-- Xây framework `mteval`: registry cách đo và meta-metric, bộ nạp và kiểm tra dữ liệu, CLI, test, CI.
-- Tạo khung bài báo (tiếng Việt và tiếng Anh, sáu định dạng), báo cáo và slide.
-- Thiết kế phân tích của bản v3 (hệ thống là đơn vị, baseline độ phủ nhánh, quy tắc kết luận); viết lại Mục IV–V cho bản v3; viết phần giới thiệu, tổng quan, thảo luận và kết luận.
-- *Bằng chứng:* [PR #50](https://github.com/png261/mteval/pull/50) (kết luận cho từng RQ, bản v3 của bài báo), [PR #40](https://github.com/png261/mteval/pull/40) (báo cáo, slide và các định dạng bài báo), [PR #72](https://github.com/png261/mteval/pull/72) (báo cáo tiếng Việt và tiếng Anh), thư mục [`code/mteval/`](https://github.com/png261/mteval/tree/main/code/mteval).
+- Tổ chức họp, chia việc cho hai nhóm nhỏ, theo dõi tiến độ; review và gộp mọi thay đổi ([danh sách PR đã gộp](https://github.com/png261/mteval/pulls?q=is%3Apr+is%3Amerged)).
+- Đề xuất chuyển từ kiểm chứng Metamorphic Coverage sang benchmark MTEval; chốt ba RQ ([PR #3](https://github.com/png261/mteval/pull/3), [PR #30](https://github.com/png261/mteval/pull/30)).
+- Xây framework `mteval`: registry cách đo và meta-metric, bộ nạp và kiểm tra dữ liệu, CLI, test, CI ([PR #1](https://github.com/png261/mteval/pull/1), [PR #2](https://github.com/png261/mteval/pull/2), [PR #5](https://github.com/png261/mteval/pull/5), [PR #10](https://github.com/png261/mteval/pull/10); thư mục [`code/mteval/`](https://github.com/png261/mteval/tree/main/code/mteval) và [`code/tests/`](https://github.com/png261/mteval/tree/main/code/tests)).
+- Tạo khung bài báo (tiếng Việt và tiếng Anh, sáu định dạng), báo cáo và slide ([PR #12](https://github.com/png261/mteval/pull/12), [PR #40](https://github.com/png261/mteval/pull/40), [PR #41](https://github.com/png261/mteval/pull/41), [PR #72](https://github.com/png261/mteval/pull/72)).
+- Thiết kế phân tích của bản v3 (hệ thống là đơn vị, baseline độ phủ nhánh, quy tắc kết luận); viết lại Mục IV–V cho bản v3; viết phần giới thiệu, tổng quan, thảo luận và kết luận ([PR #50](https://github.com/png261/mteval/pull/50), [PR #51](https://github.com/png261/mteval/pull/51), [PR #52](https://github.com/png261/mteval/pull/52)).
+- Lập hồ sơ kiểm chứng, giải trình tiếp thu nhận xét và sửa theo góp ý sau lần nộp thứ ba: phạm vi kết luận về k-MR, khuyến nghị về độ phủ nhánh, trả lời Chen và cộng sự, điểm từng bộ test trong kho ([PR #64](https://github.com/png261/mteval/pull/64), [PR #67](https://github.com/png261/mteval/pull/67), [PR #85](https://github.com/png261/mteval/pull/85)).
+- *Dùng AI:* dùng Claude Code để viết mã, soạn và dịch văn bản, định dạng LaTeX; các commit này có dòng `Co-Authored-By: Claude`. Số liệu sinh từ script trong `code/experiments/` và được kiểm lại trước khi đưa vào bài.
 
 **Nguyễn Khánh Chi** — trưởng nhóm nhỏ 1
 - *Kết quả:* bộ dữ liệu MTEval, nền tảng của mọi kết quả trong bài báo.
@@ -112,3 +113,4 @@ Bảng dưới lấy từ lịch sử git của kho tính đến 23/12/2026 (`gi
 | 4. Bộ dữ liệu và thực nghiệm | 30/11–10/12 | Kiểm chứng dữ liệu; thống nhất kill matrix chặt; chạy phân tích chính | 11 hệ thống; toàn bộ mutant của SQLite và DuckDB; bản nháp Mục III–V; review lần 2 |
 | 5. Hoàn thiện bài báo | 13/12–19/12 | Sắp xếp theo ba RQ; review kiểm tra chéo; rút gọn bài | Công khai dữ liệu trên Zenodo; bản v3 của bài báo |
 | 6. Báo cáo và slide | 20/12 | Viết báo cáo tiểu luận và slide trình bày cuối kỳ; nộp lần 3 | Báo cáo (PDF và nguồn), slide cuối kỳ, hồ sơ kiểm chứng và đề xuất nghiên cứu tiếp theo |
+| 7. Sửa theo góp ý lần 3 | 22/12–24/12 | Thiết kế lại slide; sửa bài báo, báo cáo và slide theo góp ý; đưa điểm từng bộ test vào kho | Bản cuối của bài báo, báo cáo và slide; bảng giải trình mục 6 |

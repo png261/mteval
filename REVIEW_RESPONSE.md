@@ -2,7 +2,7 @@
 
 Nhóm KHMT-05, đề tài KH-01 (MTEval). Cập nhật ngày 23/12/2026.
 
-Tài liệu này gộp các nhận xét của thầy ở bốn lần đánh giá (lần gần nhất ngày 15/12/2026) và yêu cầu riêng cho MTEval trong thông báo học phần. Góp ý lặp lại qua nhiều lần được gộp thành một dòng. Số bảng và số mục theo bản IEEE hiện tại. Bảng IV trong nhận xét lần bốn nay là Bảng VII.
+Tài liệu này gộp các nhận xét của thầy ở bốn lần đánh giá (đến ngày 15/12/2026), yêu cầu riêng cho MTEval trong thông báo học phần, và góp ý sau lần nộp thứ ba (nhận ngày 22/12/2026, mục 6). Góp ý lặp lại qua nhiều lần được gộp thành một dòng. Số bảng và số mục theo bản IEEE hiện tại. Bảng IV trong nhận xét lần bốn nay là Bảng VII.
 
 Trạng thái: **Xong**, **Một phần** (còn việc, ghi rõ ở cột giữa), **Chưa**.
 
@@ -46,7 +46,7 @@ Trạng thái: **Xong**, **Một phần** (còn việc, ghi rõ ở cột giữa
 | 19 | Câu về Ba và cộng sự ở Mục I chưa đúng | Đã sửa: bài gốc còn so với độ phủ nhánh và hàm, nhưng chỉ về độ nhạy. | Mục I, Bảng I | Xong |
 | 20 | MTcoverage chưa đối chiếu với bài gốc | Chưa đối chiếu được: nhóm chỉ đọc được phần tóm tắt, không có công thức. Vì vậy nhóm bỏ MTcoverage khỏi phần kết quả, và bài ghi rõ lý do. | Mục II-B | Xong |
 | 21 | Chưa tra được CPMT và SAME | Cả hai DOI đều có thật và khớp tên bài: 10.1016/j.infsof.2025.107975 và 10.1016/j.infsof.2026.108069. Danh mục tài liệu của mọi bản bài báo và của báo cáo nay in cả DOI. | [`references.bib`](paper/content/references.bib) | Xong |
-| 22 | Không có quy trình tìm tài liệu | Tìm trên OpenAlex và arXiv ngày 20/12/2026, 95 kết quả, có quyết định sàng lọc cho từng bài. Quy trình nằm ở Mục 2.1 của báo cáo, bài báo không nhắc tới. Phụ lục cho bản tạp chí đã soạn sẵn. Chưa tìm trực tiếp trên IEEE Xplore, ACM DL và Scopus. | [`references/`](references/README.md), Mục 2.1 của báo cáo | Một phần |
+| 22 | Không có quy trình tìm tài liệu | Tìm trên OpenAlex và arXiv ngày 20/12/2026, 95 kết quả, có quyết định sàng lọc cho từng bài. Việc tìm được làm sau khi khẳng định về tính mới đã được viết, và 45 bài bị loại chỉ qua tiêu đề; cả hai điều này nay được ghi rõ. 30 bài gần chủ đề đều đã được xét theo tóm tắt (7 bài đọc bổ sung ngày 23/12), không bài nào đạt tiêu chí. Quy trình nằm ở Mục 2.1 của báo cáo và phụ lục của bài báo. Chưa tìm trực tiếp trên IEEE Xplore, ACM DL và Scopus. | [`references/`](references/README.md), Mục 2.1 của báo cáo | Một phần |
 
 ## 5. Công bố và dọn kho
 
@@ -61,6 +61,8 @@ Trạng thái: **Xong**, **Một phần** (còn việc, ghi rõ ở cột giữa
 
 ## 6. Góp ý sau lần nộp thứ ba (bản nộp `b275989`, sửa ngày 23/12/2026)
 
+Các thay đổi của mục này nằm trong hai pull request: [PR #83](https://github.com/png261/mteval/pull/83) (phần kiểm tra chéo, Nguyễn Đình Quang Anh) và [PR #85](https://github.com/png261/mteval/pull/85) (các phần còn lại). Trong 12 góp ý, 9 đã xong, 2 xong một phần (32 và 37) và 1 chưa làm (38, làm sau khi gộp xong).
+
 | # | Góp ý | Nhóm đã làm | Xem ở | Trạng thái |
 |:-:|:---|:---|:---|:---|
 | 29 | k-MR: bộ test rút cặp độc lập theo MR, nên ít đầu vào nguồn đi với nhiều MR | Đếm trên 300 bộ test 100 cặp của tám hệ thống có k-MR: trung bình 0,8 đến 6,0 đầu vào có từ hai MR, dưới 0,2 đầu vào có từ ba MR. Kết luận về k-MR nay ghi rõ chỉ áp dụng cho các bộ test như vậy. | Bài: Mục V-A, VI-B, VII; báo cáo: Mục 5.5 (bảng mới), 6.2, 6.5, 7.2; slide 3.5 và 4.2; [`kmr_source_overlap.csv`](code/experiments/full_v1/results/meta_v3/kmr_source_overlap.csv) | Xong |
@@ -71,7 +73,7 @@ Trạng thái: **Xong**, **Một phần** (còn việc, ghi rõ ở cột giữa
 | 34 | RQ2: CI của BCMD chưa hiệu chỉnh | Ghi p sau Holm trên 19 mức thay đổi (0,32), gọi kết quả gộp là thăm dò, và tách ngưỡng độ lớn 0,1 khỏi mức chắc chắn. | Bài: Mục V-B, VII; báo cáo: Mục 6.3, 6.5 | Xong |
 | 35 | Bảy trong 11 hệ thống thuộc SIR | Thêm phân tích gộp SIR thành một đơn vị (MC +0,09 [-0,05; +0,23], BCMD -0,04 [-0,13; +0,06], nhãn giữ nguyên). Giới hạn kết luận về TSDm (chỉ SIR) và k-MR (SIR và grep). | Bài: Mục VI-B; báo cáo: Mục 6.5 | Xong |
 | 36 | Không có điểm từng bộ test trong kho | Tải lại 11 gói, chấm lại và đưa vào kho điểm ở k = 100, m = M_s (11 × 300 dòng) và điểm của phân tích gộp MR. `per_system_test.py` và `pooling_m1.py` đọc các tệp này khi không có dữ liệu, nên chạy được từ bản clone. Ghi rõ các tệp còn lại của `results_combo` chưa được sinh lại từ mã sạch. | [`REPRODUCE.md`](code/REPRODUCE.md) mục 2, [`scores_main_k100.csv.gz`](code/experiments/full_v1/results/scores_main_k100.csv.gz) | Xong |
-| 37 | `CONTRIBUTIONS.md` thiếu liên kết; chưa ghi ai viết báo cáo, slide, phần dùng AI; số chương trình SIR | Mỗi người có ít nhất hai liên kết tới PR, nhánh hoặc commit. Thêm bảng người viết từng phần báo cáo và slide theo lịch sử git, và số commit có AI hỗ trợ. Số chương trình SIR: năm chương trình được đối chiếu từng ô kill (như bài viết); print_tokens được dựng lại nhưng chưa đối chiếu từng ô. | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | Xong, chờ từng thành viên xác nhận |
-| 38 | Tag không thấy trong gói zip | Đặt tag bản cuối sau lần sửa cuối, tạo zip bằng `git archive` từ tag, gửi tên tag, mã commit và đường dẫn. | | Chưa |
+| 37 | `CONTRIBUTIONS.md` thiếu liên kết; chưa ghi ai viết báo cáo, slide, phần dùng AI; số chương trình SIR | Mỗi người có ít nhất hai liên kết tới PR, nhánh hoặc commit. Thêm bảng người viết từng phần báo cáo và slide theo lịch sử git, và số commit có AI hỗ trợ. Số chương trình SIR: năm chương trình được đối chiếu từng ô kill (như bài viết); print_tokens được dựng lại nhưng chưa đối chiếu từng ô. | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | Một phần: chờ từng thành viên xác nhận dòng của mình |
+| 38 | Tag không thấy trong gói zip | Chưa làm. Sau khi gộp các pull request còn mở, nhóm đặt tag có chú thích cho bản cuối (không dời tag `IT5440-R3-20261220`), tạo zip bằng `git archive` từ tag đó, rồi gửi thầy tên tag, mã commit và đường dẫn trước 23h ngày 24/12. | [`CHANGELOG.md`](CHANGELOG.md) | Chưa |
 | 39 | Câu chữ và số liệu (mục 3 của góp ý) | Sửa mã nhóm thành KHMT-05, ngày nộp 24/12, Mục 6.6, liên kết báo cáo, câu về mutant tối thiểu, CI khi gộp MR, 0,13 và 0,12 trong README, phiên bản Python. Báo cáo tiếng Việt dùng một kiểu số (dấu chấm thập phân, dấu phẩy phân nhóm) và một cách dịch "lỗi cài sẵn". | [`CHANGELOG.md`](CHANGELOG.md) | Xong |
 | 40 | Tóm tắt dài; nhật ký tìm kiếm; PDF toàn văn | Tóm tắt còn khoảng 250 từ. Nhật ký ghi rõ việc tìm làm sau khi viết khẳng định về tính mới và 45/95 bài loại qua tiêu đề; bảy bài gần nhất đã được đọc tóm tắt, không bài nào đạt tiêu chí. Đã gỡ 12 PDF của tác giả khác khỏi `references/`, thay bằng DOI (các tệp vẫn còn trong lịch sử git). | Bài: tóm tắt, phụ lục; [`references/`](references/README.md) | Xong |
