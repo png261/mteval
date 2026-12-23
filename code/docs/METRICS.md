@@ -1,5 +1,7 @@
 # MTEval Test Adequacy Metrics & Formulations
 
+> **Status.** This document describes the ten criteria of the first design. The registry now holds 64 measures; the full list, with the source paper and verification of each, is the generated [REGISTRY.md](REGISTRY.md). The measures the paper evaluates (MC, BCMD, k-MR, TSDm, TD and the coverage baselines) are defined in the paper, Section II-B.
+
 [![Metrics](https://img.shields.io/badge/Adequacy_Criteria-10_Standardized-blue.svg)](METRICS.md)
 [![Category](https://img.shields.io/badge/Category-Structural%20%7C%20Metamorphic%20%7C%20Diversity-orange.svg)](METRICS.md)
 

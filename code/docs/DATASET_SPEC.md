@@ -1,5 +1,7 @@
 # MTEval Common Dataset Specification (v1.2 Deep-Telemetry)
 
+> **Status.** This is the design document of an earlier package layout ("v1.2 deep-telemetry", with certification and signatures). The published v1.0 packages do not follow it: their layout is in [PACKAGE_SCHEMA_v1.md](PACKAGE_SCHEMA_v1.md), and the audit that replaced the certification is in [QUALITY_GATE.md](QUALITY_GATE.md). The file is kept for reference.
+
 [![Schema Version](https://img.shields.io/badge/Schema-v1.2--deep--telemetry-blue.svg)](DATASET_SPEC.md)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20warnings-blue.svg)](QUALITY_GATE.md)
 [![Standard](https://img.shields.io/badge/Defect4MR-Traceable-orange.svg)](LARGE_BENCHMARK.md)

@@ -48,4 +48,4 @@ pytest -q
 * Use scipy / statsmodels / rapidfuzz instead of hand-written statistics.
 * `tests/test_registry.py` enforces the template; CI also fails if `docs/REGISTRY.md` is stale.
 * Never commit credentials. Publishing scripts read `ZENODO_TOKEN` from the environment.
-* Experiment outputs are not committed (`experiments/outputs/` is git-ignored).
+* New experiment outputs are not committed (`code/experiments/outputs/` is git-ignored; a few result files of earlier runs are still tracked there, see its README). Results used by the paper are committed under `code/experiments/full_v1/results*/` and `code/experiments/tv2_v5/results/`.

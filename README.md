@@ -75,11 +75,10 @@ mteval/
 │   ├── lncs/        #   Springer LNCS: en/
 │   ├── elsevier/    #   Elsevier elsarticle: en/
 │   └── arxiv/       #   arXiv one-column preprint: en/
-├── report/          # Report: full term-paper report (course guide)
+├── report/          # Report: full term-paper report (course guide), vi/ and en/, each with:
 │   ├── frontmatter/ #   cover, topic, pledge, abbreviations, abstract, duty roster
 │   ├── chapters/    #   NN-name.tex + NN-name/K-section.tex
 │   └── appendix/    #   one appendix per file
-│   └── sections/    #   NN-part.tex + NN-part/K-slide.tex
 ├── presentations/   # Presentation: progress decks (PDF) and the final deck
 │   └── final_report/ #   source of final_report.pdf: sections/NN-part.tex + NN-part/K-slide.tex
 ├── LICENSE  CONTRIBUTING.md  CONTRIBUTIONS.md  AI_USAGE.md  CHANGELOG.md

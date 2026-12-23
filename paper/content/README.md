@@ -1,7 +1,7 @@
 # MTEval — paper content (shared by every format)
 
 The text, tables, figures and bibliography of the paper, written once and used by every format folder `../<type>/<language>/` (`ieee/vi`, `ieee/en`, `acm/en`, `lncs/en`, `elsevier/en`, `arxiv/en`).
-Short paper (≈4 pages in IEEEtran), modelled on RCAEval (Pham et al., WWW'25 Companion, arXiv:2412.17015) and following `paper_outline.pdf`.
+Full paper (15 pages in IEEEtran with references), modelled on RCAEval (Pham et al., WWW'25 Companion, arXiv:2412.17015). It started as a 4-page short paper; the page budget of that plan no longer applies.
 
 - `vi/` is the **source of truth**. After changing a number or a claim there, make the same change in the file with the same path in `en/` (see [en/README.md](en/README.md)).
 - A format folder (`../<type>/<language>/`) only holds `main.tex` (class, fonts, title, authors); it reads `macros.tex`, `sections/00-abstract.tex` and `body.tex` from here.
@@ -17,16 +17,19 @@ sections/
   00-abstract.tex
   01-introduction.tex        # wrapper: \section + \input of its parts
   01-introduction/           #   1-context, 2-limitations, 3-approach, 4-research-questions, 5-contributions
-  02-background(.tex|/)      #   1-adequacy, 2-criteria, 3-benchmark-gaps
-  03-benchmark(.tex|/)       #   0-overview, 1-subjects (thể loại × quy mô), 2-construction (quy trình 6 bước),
-                             #   3-mrs-and-pairs, 4-trace-collection, 5-mutants-and-kills, 6-quality-and-format, 7-extensibility-license
+  02-background(.tex|/)      #   1-adequacy, 2-criteria, 3-benchmark-gaps, 4-related
+  03-benchmark(.tex|/)       #   0-overview, 1-subjects, 3-mrs-and-pairs, 4-trace-collection, 5-mutants-and-kills, 6-quality-and-format
   04-framework(.tex|/)       #   1-baselines, 2-sampling, 3-metrics
   05-evaluation(.tex|/)      #   0-setup, 1-rq1-effectiveness, 2-rq2-composition, 3-rq3-systems  (one subsection per RQ)
   06-discussion(.tex|/)      #   1-guidelines, 2-threats
   07-conclusion(.tex|/)      #   1-summary, 2-availability
-tables/                      # table1-related, table2-subjects (quy mô + thể loại), table3-criteria, table4-rq1,
-                             #   table5-tv2-delta, table8-tv2-moderators, tv2-numbers (TV2, sinh tự động)
-figures/                     # fig1-overview (tổng quan + quy trình), fig3-rq2-trend; *.tex wrappers + *.pdf
+  08-acknowledgment.tex      # use of AI tools
+  09-appendix-search.tex     # literature search (not \input by body.tex at present)
+tables/                      # table1-related, table2-subjects, table3-criteria, table4-rq1, table4b-meta-robust, table5-rq1-primary,
+                             #   table6-rq3-identical, table-rq1-seeded, table-rq2-factors, table-checks; the table*-tv2-* files and
+                             #   table-formulas, table-rq3-moderators, alg-evaluate are kept but not all are \input;
+                             #   v3-numbers and tv2-numbers hold the number macros (generated, do not edit)
+figures/                     # fig1-overview, fig3-rq2-trend, fig4-tv2-forest; *.tex wrappers + *.pdf
 ```
 
 Each `sections/NN-name.tex` only holds the `\section` heading, its `\label` and the `\input` lines. The text lives in the small files inside the matching folder: one subsection (or one paragraph group) per file.
@@ -69,10 +72,11 @@ Dùng đúng một cách gọi cho mỗi khái niệm. Lần đầu xuất hiệ
 
 ## Writing
 
-- Each part has a `tomtat` block ("Nội dung cần trình bày") listing what to write. Replace it with prose as you go.
+- A new part starts with a `tomtat` block ("Nội dung cần trình bày") listing what to write; replace it with prose as you go. The current text has none left.
 - `\TODO{...}` marks facts to check. Set `\shownotesfalse` in `vi/macros.tex` to hide all notes.
-- Page budget (4 pages + references, notes hidden): abstract 150–200 words; §I 0.7; §II 0.7; §III ≤ 1.0; §IV + §V ≤ 1.0; §VI 0.3; §VII 0.2 — **all including tables and figures**. Check with `\shownotesfalse`: the PDF must stay at 4 pages before references.
-- Numbers must come from `code/experiments/outputs/`; do not type results by hand.
+- Length: the abstract is about 250 words; the IEEE format is 15 pages with references. Build with `\shownotesfalse` to check.
+- Number format: the Vietnamese paper and the slides use a decimal comma (`vi/tables/*-numbers.tex`); the Vietnamese report reads the English number macros, so it uses a decimal point and a thousands comma throughout.
+- Numbers must come from the committed results in `code/experiments/full_v1/results*/` and `code/experiments/tv2_v5/results/` (most reach the text through the generated `tables/v3-numbers.tex` and `tables/tv2-numbers.tex`); do not type results by hand.
 
 ## Build
 

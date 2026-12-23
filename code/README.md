@@ -22,7 +22,7 @@ This folder (`code/`) holds all source code the team implemented. Papers, report
 | `tests/` | Test suite (`pytest`) |
 | `docs/` | Protocol, metric registry, dataset spec, quality gate, reproducibility |
 | `tools/` | Maintainer scripts (build, publish, repro, docs generation) |
-| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-factory:v1.0` |
+| `factory/` | Build-server scripts that produced the released dataset packages (`release_v1/`); prebuilt toolchain image of the small and medium tier: `ghcr.io/mteval-bench/mteval-factory:v1.0` (the same image in the development repository: `ghcr.io/png261/mteval-factory:v1.0`) |
 
 ---
 
@@ -33,15 +33,15 @@ Metamorphic Testing (MT) is a widely used method for testing systems suffering f
 However, rigorously measuring the adequacy and fault-detection capabilities of metamorphic test suites has historically suffered from four foundational challenges:
 
 1. **Common Path Blindness (CPB)**: Standard structural coverage criteria ($C_{\text{stmt}}, C_{\text{branch}}$) register a line or branch as "covered" if either execution touches it. When both the source input $x$ and follow-up input $x'$ execute the exact same control-flow path, the test pair explores zero metamorphic diversity while falsely inflating traditional coverage scores.
-2. **Synthetic & Pseudo-Defect Bias**: Prior benchmarks frequently rely on arbitrary, randomly injected synthetic mutants that fail to reflect the subtle semantic invariants, compiler optimization regressions, and floating-point errors characteristic of real-world metamorphic defects.
+2. **Ground truth from mutants only**: Benchmarks, this one included, mostly use mutants as the ground truth. Mutants need not behave like real defects, so MTEval separates crash and timeout kills from oracle kills and adds seeded SIR faults, SQLite real bugs and the Defect4MR real defects as secondary checks.
 3. **High-Volume Telemetry & Scalability Collapse**: Production software generates gigabytes of raw execution traces. Without memory-mapped sparse representations, vectorized BLAS distance kernels, and standardized schema abstractions, evaluating multi-thousand test suites becomes computationally intractable.
-4. **Uncertified Ground-Truth Degradation**: Existing test collections frequently suffer from missing queries, unverified defect records, zero-variance telemetry, and corrupted manifests.
+4. **Unchecked ground truth**: Existing test collections frequently suffer from missing queries, unverified defect records, zero-variance telemetry, and corrupted manifests.
 
 **MTEval** is an open-source, reproducible evaluation framework and multi-scale benchmark suite that resolves these challenges through:
-- **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them 10 core criteria spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
+- **64 registered adequacy criteria** (`mteval metrics`; each lists its source paper and how it was verified in [docs/REGISTRY.md](docs/REGISTRY.md)), among them the criteria of the first design spanning structural coverage, differential arm execution ($C_{\text{diff}}$), joint execution ($C_{\text{pair}}$), dynamic mutant subsumption ($C_{\text{sub}}$), and multi-modal diversity ($D_{\text{exec}}, D_{\text{dist}}, D_{\text{info}}, A_{\text{comp}}$).
 - **Benchmark (v1.0)**: SQLite, DuckDB (6,000 SQLancer pairs each) and Z3 (large tier), grep (medium) and seven SIR programs (small), with measured kill/crash matrices and per-pair coverage. See the table below for what is and is not in the release.
 - **Dataset quality audit**: `mteval dataset audit` reports hard errors (integrity, structure, impossible kills) and measured ground-truth warnings (crash-contaminated kills, unreachable mutants, common-path blindness) instead of a pass/fail rating.
-- **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`, `sbfl_spectra.npz`).
+- **Decoupled, Memory-Mapped Telemetry**: High-performance $O(N \cdot K)$ streaming loaders backed by memory-mapped NumPy arrays (`elements.npz`, `distances.npz`; the v1.0 packages do not ship `sbfl_spectra.npz`).
 
 ---
 
@@ -163,7 +163,7 @@ mypy
 mteval dataset list
 
 # Download and unpack a benchmark subject
-mteval dataset download --subject tcas
+mteval dataset download tcas
 
 # Audit a subject directory (hard errors + measured ground-truth warnings)
 mteval dataset audit ~/.cache/mteval/subjects/tcas
@@ -189,7 +189,7 @@ mteval evaluate --subject duckdb --metric C_pair --suite-size 100
 
 ## 💡 Quickstart Python API
 
-### 1. Loading Certified Datasets & Computing Metrics
+### 1. Loading Datasets & Computing Metrics
 
 ```python
 import mteval
@@ -230,7 +230,7 @@ print(report.metrics["kill_rate"], report.metrics.get("reached_rate"))
 ```python
 import numpy as np
 
-# Load exact execution spectra for verified Defect4MR real defects
+# Load execution spectra of the Defect4MR real defects (separate Zenodo record; the MTEval v1.0 packages do not ship sbfl_spectra.npz)
 spectra = np.load("~/.cache/mteval/subjects/<subject>/sbfl_spectra.npz")
 ep, ef, np_, nf = spectra["ep"], spectra["ef"], spectra["np"], spectra["nf"]
 
@@ -245,9 +245,9 @@ print("Top-5 Suspected Fault Locations:", suspicious_lines)
 
 ---
 
-## 📐 The 10 Test Adequacy Criteria
+## 📐 Criteria of the First Design
 
-MTEval standardizes 10 mathematical adequacy criteria designed to evaluate metamorphic test suites:
+The table lists the 15 criteria of the first design of MTEval. The registry now holds 64 measures ([docs/REGISTRY.md](docs/REGISTRY.md)); the paper evaluates the published measures MC, BCMD, k-MR, TSDm and TD against the coverage baselines, and does not claim an advantage for any project-defined variant below.
 
 | Category | Metric | Formula Summary | Purpose / Intuition |
 |:---|:---:|:---|:---|
@@ -256,7 +256,7 @@ MTEval standardizes 10 mathematical adequacy criteria designed to evaluate metam
 | **Structural** | $C_{\text{func}}$ | $\frac{\vert\bigcup Functions(t)\vert}{N_{\text{functions}}}$ | Proportion of functions/procedures invoked. |
 | **Metamorphic** | $C_{\text{diff}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \oplus Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Differential XOR coverage: **mitigates Common Path Blindness**. |
 | **Metamorphic** | $C_{\text{pair}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | Joint co-execution of entities across both metamorphic arms. |
-| **Metamorphic** | $C_{\text{sub}}$ | $\frac{\vert\text{Killed}(T) \cap \mathcal{M}_{\text{min}}\vert}{\vert\mathcal{M}_{\text{min}}\vert}$ | Mutation kill ratio restricted to the dynamically minimal subsumption basis. |
+| **Metamorphic** | $C_{\text{sub}}$ | $\frac{\vert\text{Killed}(T) \cap \mathcal{M}_{\text{min}}\vert}{\vert\mathcal{M}_{\text{min}}\vert}$ | As implemented (`metrics/differential/c_sub.py`): the mean of $C_{\text{diff}}$ and $C_{\text{pair}}$; despite the name, no subsumption analysis is done, and the formula on the left is the original design. |
 | **Baselines** | $C_{\text{gain}}$ | $\frac{\vert\bigcup (Cov(t_{\text{fol}}) \setminus Cov(t_{\text{src}}))\vert}{N_{\text{entities}}}$ | **Follow-up Code Coverage Gain** (`followup_gain`). |
 | **Baselines** | $C_{\text{common}}$ | $\frac{\vert\bigcup (Cov(t_{\text{src}}) \cap Cov(t_{\text{fol}}))\vert}{N_{\text{entities}}}$ | **Common Path Coverage** (`cov_common`). |
 | **Baselines** | $C_{\text{hit\_diff}}$ | $\frac{\vert\{e \mid hits(t_{\text{src}}, e) \ne hits(t_{\text{fol}}, e)\}\vert}{N_{\text{entities}}}$ | **Hit-Count Differential Coverage** (`mc_hit`). |
@@ -265,7 +265,7 @@ MTEval standardizes 10 mathematical adequacy criteria designed to evaluate metam
 | **Diversity** | $D_{\text{dist}}$ | $\frac{2}{k(k-1)}\sum D_{\text{input}}(p_i, p_j)$ | Mean pairwise normalized edit/token distance over test inputs. |
 | **Diversity** | $D_{\text{info}}$ | $-\sum \pi(e) \log_2 \pi(e)$ | Shannon entropy of execution frequency across program entities. |
 | **Composite** | $A_{\text{comp}}$ | $w_1 C_{\text{diff}} + w_2 D_{\text{exec}} + w_3 C_{\text{sub}}$ | Multi-dimensional composite adequacy score. |
-| **Novel Method**| $C_{\text{diff\_entropy}}$ | $C_{\text{diff}} \times (0.6 + 0.4 H_{\text{freq}})$ | **Differential Entropy Coverage** [★ Proposed Method]. |
+| **Project-defined** | $C_{\text{diff\_entropy}}$ | $C_{\text{diff}} \times (0.6 + 0.4 H_{\text{freq}})$ | Differential entropy coverage, a variant defined by the project; the paper does not report it or claim an advantage for it. |
 
 For formal algebraic definitions and mathematical proofs, see [docs/METRICS.md](docs/METRICS.md).
 
@@ -316,7 +316,7 @@ mteval/
 │   ├── inference/                # DerSimonian-Laird pooling, paired bootstrap, Holm, LaTeX/terminal reports
 │   └── mutation/                 # Mutant killing, oracles
 ├── docs/                         # Detailed technical documentation (REGISTRY.md is generated)
-├── experiments/                  # Evaluation scripts (results are written to the git-ignored outputs/)
+├── experiments/                  # Evaluation scripts; committed results in full_v1/results*/ and tv2_v5/results/, working files in the git-ignored outputs/
 ├── tools/                        # Maintainer tooling
 │   ├── build/                    # Ingest and telemetry builders, server pipeline
 │   ├── publish/                  # Packaging and Zenodo upload (needs ZENODO_TOKEN)
@@ -336,8 +336,8 @@ mteval/
 
 - 📋 [**Dataset Specification (`docs/DATASET_SPEC.md`)**](docs/DATASET_SPEC.md): Full schema definitions, binary layout, and BLAS distance formulas.
 - 🛡️ [**Quality Gatekeeper (`docs/QUALITY_GATE.md`)**](docs/QUALITY_GATE.md): Specification of the dataset audit: errors, warnings and measured properties.
-- 🏛️ [**Large Systems Benchmark (`docs/LARGE_BENCHMARK.md`)**](docs/LARGE_BENCHMARK.md): Detailed profiles of SQLite, DuckDB, Z3, CVC4, and TVM with Defect4MR commits.
-- 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Complete census of 49 real scientific defects across 20 HPC/AI libraries and 5 Noether symmetries.
+- 🏛️ [**Large Systems Benchmark (`docs/LARGE_BENCHMARK.md`)**](docs/LARGE_BENCHMARK.md): Profiles of the three large systems of the release: SQLite, DuckDB and Z3 (CVC4 and TVM are not in v1.0).
+- 🔬 [**Defect4MR Benchmark (`docs/DEFECT4MR_BENCHMARK.md`)**](docs/DEFECT4MR_BENCHMARK.md): Census of 49 recorded scientific defects (34 verified, 15 candidates) across 22 HPC/AI libraries and 5 Noether symmetries.
 - 📐 [**Metrics & Formulations (`docs/METRICS.md`)**](docs/METRICS.md): Mathematical formulations and proofs for all adequacy criteria and baselines.
 - 🔬 [**Reproducibility Guide (`docs/REPRODUCIBILITY.md`)**](docs/REPRODUCIBILITY.md): Complete guide to replicate all experimental figures and tables.
 - ⚙️ [**INSTALL.md**](INSTALL.md): Requirements, library versions and install steps.
@@ -347,36 +347,29 @@ mteval/
 
 ## 🔬 Reproducing Paper Results
 
-To reproduce all evaluations and tables from the paper:
+The commands are in [REPRODUCE.md](REPRODUCE.md): a small example on tcas, recomputing the tables from the committed results (no data download needed), and the full rerun from the Zenodo packages. [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) gives the details of each step.
 
 ```bash
-# 1. Audit and certify all cached benchmark datasets
-mteval dataset audit ~/.cache/mteval/subjects/sqlite
-mteval dataset audit ~/.cache/mteval/subjects/duckdb
-mteval dataset audit ~/.cache/mteval/subjects/z3
-mteval dataset audit ~/.cache/mteval/subjects/grep
-
-# 2. Run cross-subject adequacy evaluation
-python experiments/run_full_evaluation.py
-
-# 3. Check reproducibility manual
-cat docs/REPRODUCIBILITY.md
+mteval dataset download tcas
+mteval dataset audit ~/.cache/mteval/subjects/tcas     # a report of errors and warnings, not a certificate
+( cd experiments/full_v1 && python paper_v3.py --paper ../../../paper/content )
 ```
 
 ---
 
 ## 📄 Citation
 
-If you use **MTEval** or the **Tier-1 Large Systems Benchmark** in your research, please cite our artifact:
+If you use the MTEval dataset, please cite the Zenodo record (authors and metadata as in [docs/release_v1/CITATION.cff](docs/release_v1/CITATION.cff)):
 
 ```bibtex
-@inproceedings{mteval2026,
-  author    = {Phan, Ngoc-Gia and Collaborators},
-  title     = {MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing Adequacy Criteria},
-  booktitle = {Proceedings of the ACM International Conference on the Foundations of Software Engineering (FSE)},
+@dataset{mteval2026,
+  author    = {Nguyễn, Hữu Phương and Nguyễn, Khánh Chi and Dương, Minh Đức and Vũ, Thị Hạnh Trang and Nguyễn, Đình Quang Anh and Nguyễn, Đức Huy and Nguyễn, Nho Quốc Việt and Huỳnh, Quyết Thắng},
+  title     = {MTEval v1: metamorphic test pairs, coverage and mutant kill matrices},
   year      = {2026},
+  version   = {v1.0},
+  publisher = {Zenodo},
   doi       = {10.5281/zenodo.24424157},
-  url       = {https://github.com/mteval-bench/mteval}
+  url       = {https://doi.org/10.5281/zenodo.24424157}
 }
 ```
 

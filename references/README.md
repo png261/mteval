@@ -6,15 +6,19 @@ The papers the team collected, read and used for the study. Each row links to th
 |:---|:---|:---|
 | [Chen, Cheung, Yiu 1998](https://doi.org/10.48550/arXiv.2002.12543) | *Metamorphic Testing: A New Approach for Generating Next Test Cases* (HKUST tech report; posted as arXiv:2002.12543) | Original definition of metamorphic testing and metamorphic relations. |
 | [Fu et al. 2024](https://doi.org/10.48550/arXiv.2412.20692) | *Test Adequacy for Metamorphic Testing: Criteria, Measurement, and Implication* (arXiv) | Adequacy criteria for MT (incl. k-MR coverage); closest prior work. |
-| [Ba, Jiang, Rigger 2026](https://doi.org/10.1145/3832104) | *Metamorphic Coverage* (ISSTA 2026) | Shows code coverage under-measures validated code in MT; motivates the C_diff / common-path-blindness idea. |
+| [Cao et al. 2013](https://doi.org/10.1109/QSIC.2013.43) | *On the Correlation between the Effectiveness of Metamorphic Relations and Dissimilarities of Test Case Executions* (QSIC 2013) | Source of the execution-distance measure BCMD. |
+| [Giramata et al. 2025](https://doi.org/10.1109/AITest66680.2025.00031) | *Efficient Fairness Testing in Large Language Models: Prioritizing Metamorphic Relations for Bias Detection* (IEEE AITest 2025) | Source of the text-diversity measure TD. |
+| [Ba, Jiang, Rigger 2026](https://doi.org/10.1145/3832104) | *Metamorphic Coverage* (ISSTA 2026) | Shows code coverage under-measures validated code in MT; motivates the differential measures (MC and its variants). |
 | [Rigger, Su 2020 (NoREC)](https://doi.org/10.1145/3368089.3409710) | *Detecting Optimization Bugs in Database Engines via Non-Optimizing Reference Engine Construction* (FSE 2020) | MR-style DBMS testing approach used for the SQLite / DuckDB subjects. |
 | [Rigger, Su 2020 (TLP)](https://doi.org/10.1145/3428279) | *Finding Bugs in Database Systems via Query Partitioning* (OOPSLA 2020) | Query-partitioning oracles (incl. TLP) for DBMS logic bugs; source of the SQLancer MRs. |
 | [Inozemtseva, Holmes 2014](https://doi.org/10.1145/2568225.2568271) | *Coverage Is Not Strongly Correlated with Test Suite Effectiveness* (ICSE 2014) | Motivates meta-evaluating coverage criteria against fault detection. |
+| [Chen et al. 2020](https://doi.org/10.1145/3324884.3416667) | *Revisiting the Relationship between Fault Detection, Test Adequacy Criteria, and Test Set Size* (ASE 2020) | Critique of stratifying by suite size; answered in the threats to validity. |
+| [Zhang et al. 2019](https://doi.org/10.1109/ICST.2019.00033) | *Do Pseudo Test Suites Lead to Inflated Correlation in Measuring Test Effectiveness?* (ICST 2019) | Sampled (pseudo) test suites can inflate correlations; a limit of our suite sampling. |
 | [Chekam et al. 2017](https://doi.org/10.1109/ICSE.2017.61) | *An Empirical Study on Mutation, Statement and Branch Coverage Fault Revelation that Avoids the Unreliable Clean Program Assumption* (ICSE 2017) | Compares mutation, statement and branch coverage as fault-revelation predictors. |
 | [Just et al. 2014](https://doi.org/10.1145/2635868.2635929) | *Are Mutants a Valid Substitute for Real Faults in Software Testing?* (FSE 2014) | Justifies mutants as ground truth and the need for real-defect data (Defect4MR). |
 | [Jia, Harman 2011](https://doi.org/10.1109/TSE.2010.62) | *An Analysis and Survey of the Development of Mutation Testing* (TSE) | Background survey on mutation testing. |
 | [Denisov, Pankevich 2018](https://doi.org/10.1109/ICSTW.2018.00024) | *Mull It Over: Mutation Testing Based on LLVM* (ICSTW 2018) | Mull, the tool used to generate mutants for the C/C++ subjects. |
-| [Feldt et al. 2016](https://doi.org/10.1109/ICST.2016.33) | *Test Set Diameter: Quantifying the Diversity of Sets of Test Cases* (ICST 2016) | Basis of the diversity metrics (D_exec, D_dist). |
+| [Feldt et al. 2016](https://doi.org/10.1109/ICST.2016.33) | *Test Set Diameter: Quantifying the Diversity of Sets of Test Cases* (ICST 2016) | Basis of the diversity measure TSDm. |
 | [Arcuri, Briand 2014](https://doi.org/10.1002/stvr.1486) | *A Hitchhiker's Guide to Statistical Tests for Assessing Randomized Algorithms in Software Engineering* (STVR 2014) | Statistical-testing guidance for the inference / significance analysis. |
 
 ## Literature search (2026-12-20)

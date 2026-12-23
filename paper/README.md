@@ -16,7 +16,7 @@ paper/
 
 | Type | Vietnamese | English | Typical venues |
 |:---|:---|:---|:---|
-| IEEE (IEEEtran conference) | [`ieee/vi`](ieee/vi/) | [`ieee/en`](ieee/en/) | IEEE conferences (ICST, QRS, AITest, ...); `ieee/vi` is the arXiv version |
+| IEEE (IEEEtran conference) | [`ieee/vi`](ieee/vi/) | [`ieee/en`](ieee/en/) | IEEE conferences (ICST, QRS, AITest, ...) |
 | ACM (acmart sigconf) | – | [`acm/en`](acm/en/) | ISSTA, FSE, ICSE companion, ... |
 | Springer LNCS (llncs) | – | [`lncs/en`](lncs/en/) | Springer conferences (LNCS, CCIS) |
 | Elsevier (elsarticle) | – | [`elsevier/en`](elsevier/en/) | Journals: JSS, IST, ... |
@@ -32,8 +32,8 @@ The course deliverables are elsewhere: the full report in [`../report/`](../repo
 
 | # | Deliverable | Location | Status |
 |:-:|:---|:---|:---|
-| 1 | Full report (Báo cáo đầy đủ) | [../report/](../report/) | outline |
-| 2 | Short report (Báo cáo tóm tắt, arXiv paper) | [ieee/vi/](ieee/vi/) and the other format folders | drafted |
-| 3 | Slides (Slide trình bày) | [../presentations/final_report/](../presentations/final_report/) → `../presentations/final_report.pdf` | outline |
+| 1 | Full report (Báo cáo đầy đủ) | [../report/](../report/) (`vi/`, `en/`) | final |
+| 2 | Short report (Báo cáo tóm tắt, arXiv paper) | [ieee/vi/](ieee/vi/) and the other format folders | final |
+| 3 | Slides (Slide trình bày) | [../presentations/final_report/](../presentations/final_report/) → `../presentations/final_report.pdf` | final |
 | 4 | Guides (Tài liệu hướng dẫn) | [../code/README.md](../code/README.md), [../code/docs/](../code/docs/) | exists |
 | 5 | Source code + data | [../code/](../code/), Zenodo 10.5281/zenodo.24424157 | exists |

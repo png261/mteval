@@ -7,4 +7,4 @@ latexmk -pdf main.tex        # pdfLaTeX + BibTeX, as on arXiv
 tectonic -X compile main.tex # also works
 ```
 
-For an arXiv upload, copy the content next to `main.tex` as in `../../ieee/vi/Makefile` (target `arxiv`). CI job `build-en` uploads `main.pdf` as `paper-pdf-en`.
+For an arXiv upload, copy the content next to `main.tex` as in `../../ieee/vi/Makefile` (target `arxiv`). There is no CI build; `main.pdf` is built locally and committed.

@@ -40,7 +40,7 @@ Trong đó μ là lợi thế trung bình, x_s là đặc điểm của hệ th�
 n ≈ (1,96 + 0,84)² · σ² / δ²
 ```
 
-Với độ lệch chuẩn quan sát được 0,188, cần khoảng 130 hệ thống cho δ = 0,046 (lợi thế hiện tại của MC), nhưng chỉ khoảng 28 hệ thống cho δ = 0,10. Vì vậy mục tiêu hợp lý là khoảng 30 hệ thống và câu hỏi "MC có hơn từ 0,10 trở lên không", thay vì chạy đủ 130 hệ thống.
+Với độ lệch chuẩn quan sát được 0,188, cần khoảng 133 hệ thống cho δ = 0,046 (lợi thế hiện tại của MC), nhưng chỉ khoảng 28 hệ thống cho δ = 0,10. Vì vậy mục tiêu hợp lý là khoảng 30 hệ thống và câu hỏi "MC có hơn từ 0,10 trở lên không", thay vì chạy đủ 133 hệ thống.
 
 **Cách đo kết hợp cho RQ B.** Điểm của bộ test T:
 
