@@ -46,7 +46,8 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Chạy toàn bộ mutant của SQLite, DuckDB, Z3 và grep, chạy lỗi cài sẵn của SIR; chạy lại các ô crash để kiểm tra độ ổn định.
 - Sửa tập mutant bị kill của Z3 và tính lại số liên quan; lọc mutant tương đương trên 11 hệ thống.
 - Tính lại kiểm định từng hệ thống cho RQ1 (bootstrap 10.000 lần, hiệu chỉnh Holm); kiểm tra độ bền bằng cách bỏ từng hệ thống và dùng lỗi cài sẵn; kiểm tra cách gộp cho RQ2.
-- *Bằng chứng:* [PR #16](https://github.com/png261/mteval/pull/16) (toàn bộ mutant của SQLite, bỏ CVC4), [PR #42](https://github.com/png261/mteval/pull/42) và [PR #43](https://github.com/png261/mteval/pull/43) (rà soát dữ liệu và catalog), [PR #62](https://github.com/png261/mteval/pull/62) (lỗi cài sẵn cho RQ1), bộ dữ liệu trên Zenodo ([10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157)).
+- *Dùng AI:* dùng Claude Code hỗ trợ viết mã, chạy kiểm tra và soạn văn bản. Số liệu sinh từ script và được kiểm lại trước khi đưa vào bài.
+- *Bằng chứng:* [PR #16](https://github.com/png261/mteval/pull/16) (toàn bộ mutant của SQLite, bỏ CVC4), [PR #42](https://github.com/png261/mteval/pull/42) và [PR #43](https://github.com/png261/mteval/pull/43) (rà soát dữ liệu và catalog), [PR #62](https://github.com/png261/mteval/pull/62) (lỗi cài sẵn cho RQ1), commit [`b56eca5`](https://github.com/png261/mteval/commit/b56eca5) (kiểm định từng hệ thống, gộp MR, mutant tương đương, sửa Z3), [PR #89](https://github.com/png261/mteval/pull/89) (sửa lỗi đọc điểm để tính lại được 9/36), bộ dữ liệu trên Zenodo ([10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157)).
 
 **Vũ Thị Hạnh Trang** — thành viên nhóm nhỏ 1
 - *Kết quả:* với mutant tối thiểu, MC đổi sang không tốt hơn, TSDm đổi sang kém hơn; các kết luận khác giữ nguyên.
