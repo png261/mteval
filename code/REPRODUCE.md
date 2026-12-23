@@ -26,7 +26,19 @@ Needs neither the data packages nor the mutants: it reads the committed `results
   python seeded_fault_check.py --paper ../../../paper/content  # Table VIII
 )
 python experiments/tv2_v5/check_tables.py                      # cross-check tables (report 6.6), MDE, pooled OR
+( unset MTEVAL_OUT_DIR MTEVAL_SUBSET
+  cd experiments/full_v1
+  python per_system_test.py --out /tmp/per_system_test.csv     # the 9 of 36 tests within single systems (B = 10,000; a few minutes)
+  python pooling_m1.py                                         # RQ2, pooling of MR combinations
+  python review3_checks.py                                     # branch-coverage tau_b, Holm for RQ2, SIR as one unit, MS spread
+)
 ```
+
+The last three commands read two committed extracts of the per-suite scores, `results/scores_main_k100.csv.gz` (11 × 300 suites,
+k = 100, m = M_s) and `results_combo/scores_pooling_m1.csv.gz` (150 suites per MR, m = 1), so they need no data package. The extracts
+were regenerated on 23/12/2026 from the Zenodo packages (`pack_scores.py`) and reproduce the committed τ_b values exactly.
+`per_system_test.csv` comes back with the same Δτ, CI and p; four Holm-adjusted p-values differ in the sixth digit.
+The other files of `results_combo/` are those of the original run and have not been regenerated from a clean checkout.
 
 `git diff ../paper/content` should be empty: the generated tables equal the committed ones.
 

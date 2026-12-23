@@ -6,7 +6,7 @@ This study asked which published metric best predicts the fault detection abilit
 We built a dataset of 11 C/C++ systems with 49,604 valid test pairs and 44,403 mutants, and compared five metrics with branch coverage on it.
 
 \begin{itemize}
-  \item \textbf{RQ1.} None of the five metrics is reliably better than branch coverage. The CIs of BCMD and k-MR rule out gains of 0.10 or more. The mean of MC is \vDMC{} [\vLoMC; \vHiMC], so the question stays open. On the SIR seeded faults, we again find no metric better than branch coverage, but there are too few faults for a firm answer.
+  \item \textbf{RQ1.} When test suites have the same size, every metric, branch coverage included (mean $\tau_b$ 0.09 at $k=100$), correlates weakly with the mutation score. None of the five metrics is reliably better than branch coverage. The CIs of BCMD and k-MR rule out gains of 0.10 or more. The mean of MC is \vDMC{} [\vLoMC; \vHiMC], so the question stays open. On the SIR seeded faults, we again find no metric better than branch coverage, but there are too few faults for a firm answer.
   \item \textbf{RQ2.} Test suite size matters most. When it is not fixed, the correlation of branch coverage rises from 0.13 to 0.51.
   \item \textbf{RQ3.} The advantage of MC depends on the system. We found no evidence that any of the three characteristics we tried predicts it.
 \end{itemize}

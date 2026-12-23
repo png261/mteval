@@ -8,10 +8,18 @@
 \label{sec:rq1}
 \rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ tính được trên một hệ thống. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
 \input{tables/table5-rq1-primary}
+% tau_b trung bình ở k = 100: results/meta_v3/review3_checks.csv (branch_tau), results/meta/table4_rq1.csv.
+Trước hết, mọi tương quan tuyệt đối đều thấp khi các bộ test có cùng kích thước.
+Ở $k = 100$, $\tau_b$ trung bình của chính \covbranch{} với MS chỉ là 0{,}09 [0{,}05; 0{,}14], và của năm cách đo nằm trong khoảng từ 0{,}02 (TSDm) đến 0{,}14 (MC).
+Vì vậy phần dưới đây so các cách đo với nhau, và không cách đo nào, kể cả độ phủ nhánh, xếp hạng tốt các bộ test cùng kích thước.
 Ba cách đo có kết luận rõ (Bảng~\ref{tab:rq1-primary}).
 Khoảng cách BCMD của Cao và cộng sự~\cite{cao2013correlation} có $\Delta\tau$ trung bình \vDBCMD{} và chỉ dương ở \vPosBCMD/\vNBCMD{} hệ thống.
 Cách đo k-MR của Fu và cộng sự~\cite{fu2024adequacy} có \vDKMR{} và chỉ dương ở \vPosKMR/\vNKMR{} hệ thống.
 Cả hai cận trên CI, tức lợi ích lớn nhất mà dữ liệu cho phép, đều dưới ngưỡng 0{,}10 của quy tắc kết luận.
+% Số input nguồn theo số MR: results/meta_v3/kmr_source_overlap.csv (kmr_source_overlap.py; k = 100, m = M_s, 300 bộ test mỗi hệ thống).
+Kết luận về k-MR chỉ áp dụng cho cách rút bộ test của chúng tôi.
+Các cặp của mỗi MR được rút độc lập (Mục~\ref{sec:sampling}), nên ít input nguồn đi kèm nhiều MR: trên tám hệ thống này, một bộ test 100 cặp trung bình chỉ có từ 0{,}8 (replace) đến 6{,}0 (tot\_info) input nguồn có từ hai MR, và chưa tới 0{,}2 input có từ ba MR.
+Khi đó k-MR với $q = 3$ gần như chỉ đo độ phủ của các input nguồn, nên chúng tôi chưa đánh giá được nó trên các bộ test mà mỗi input nguồn đi kèm mọi MR hợp lệ.
 TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
 TD~\cite{giramata2025fairness} chỉ tính được trên replace.
 Đây là hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên TD không kiểm định được qua các hệ thống.
@@ -24,7 +32,7 @@ Trên đúng hai DBMS mà Ba và cộng sự dùng, MC hơn \covbranch{} trên D
 So với baseline yếu hơn \covline, lợi thế trung bình của MC trên 10 hệ thống mà \covline{} thay đổi (nó không đổi trên tcas) lớn hơn, \vDMCLine{} [\vLoMCLine; \vHiMCLine], nhưng vẫn chưa kết luận được.
 % Kiểm tra chéo (TV2): code/experiments/tv2_v5/results/tables/RQ1_delta_pooled.csv; macro trong tables/tv2-numbers.tex.
 Một phân tích kiểm tra chéo cài đặt riêng, so các cách đo với \covline{} trên bộ test Cross-MR có tỷ lệ MR theo phân phối Dirichlet, cho ước lượng lớn hơn với MC$_{line}$ ở $k=100$: \tvMClineXHdD{} [\tvMClineXHdLo; \tvMClineXHdHi] trên \tvNsubj{} hệ thống (CI Hartung--Knapp), $p=\tvMClineXHdPraw$ trước hiệu chỉnh.
-Họ phép thử của Holm quyết định kết quả này có ý nghĩa hay không: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ trên 17 cách đo của phân tích đó, \tvMClineXHdPholmPub{} trên \tvNpub{} cách đo đã công bố của nó, và \tvMClineXHdPholmFour{} trên một họ bốn cách đo như Bảng~\ref{tab:rq1-primary}.
+Họ phép thử của Holm quyết định kết quả này có ý nghĩa hay không: $p_{\mathrm{Holm}}=\tvMClineXHdPholmThree$ trên 17 cách đo của phân tích đó, \tvMClineXHdPholmPub{} trên \tvNpub{} cách đo đã công bố của nó, và \tvMClineXHdPholmFour{} trên một họ bốn cách đo như Bảng~\ref{tab:rq1-primary} (bốn lần $p$, vì MC$_{line}$ có $p$ nhỏ nhất).
 Chúng tôi không dựa kết luận RQ1 vào số này, vì ba lý do.
 Họ phép thử không được chốt trước, nên hai giá trị $p$ nhỏ hơn là hậu kiểm.
 Mốc so sánh là \covline, yếu hơn \covbranch.

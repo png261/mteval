@@ -3,19 +3,14 @@
 % ---------------------------------------------------------------------
 \begin{abstract}
 Kiểm thử biến hình (MT) được dùng rộng rãi cho các hệ thống không có oracle, như hệ quản trị cơ sở dữ liệu, trình biên dịch và SMT solver.
-Để tin một bộ test MT, cần biết nó phát hiện lỗi tốt đến đâu.
-Nhiều tiêu chí đủ riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test.
-Vì vậy chưa rõ tiêu chí nào thực sự tốt hơn độ phủ mã thông thường.
+Nhiều tiêu chí đủ riêng cho MT đã được đề xuất, nhưng mỗi tiêu chí được đánh giá trên dữ liệu và giao thức riêng, thường không kiểm soát kích thước bộ test, nên chưa rõ tiêu chí nào thực sự tốt hơn độ phủ mã thông thường.
 Chúng tôi giới thiệu \mteval{}, benchmark gồm 11 hệ thống C/C++ với 52.092 cặp test (49.604 cặp hợp lệ) gắn nhãn quan hệ biến hình (MR), độ phủ của từng bên trong cặp và kill matrix với 44.403 mutant.
 Framework đi kèm so sánh các tiêu chí trên cùng đáp án và cùng kích thước bộ test.
-Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin.
-Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên về Kendall $\tau_b$ với mutation score (MS), còn Test Set Diameter có xu hướng kém hơn.
-Metamorphic Coverage (MC) chưa kết luận được: mức lợi trung bình là \vDMC{} và chưa loại được mức lợi tới \vHiMC{}, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
-Giao thức đánh giá làm thay đổi tương quan nhiều hơn việc chọn cách đo.
-Không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
-Gộp các tổ hợp MR làm $\tau_b$ của MC và BCMD tăng \vPoolMC{} và \vPoolBCMD{}, còn của Test Set Diameter giảm 0{,}13 (chỉ CI của BCMD loại được 0), điều này có thể giải thích một phần kết quả mạnh hơn của các bài gốc.
-Lợi thế của một cách đo dao động mạnh giữa các hệ thống, nhưng chưa thấy bằng chứng là tỷ lệ cặp có hai bên chạy giống hệt nhau dự báo được lợi thế này.
-Khi thay mutant bằng lỗi cài sẵn, cũng chưa thấy cách đo nào hơn độ phủ nhánh, nhưng có ít lỗi nên bằng chứng còn yếu.
+Không cách đo nào trong năm cách đo đã công bố tốt hơn độ phủ nhánh một cách đáng tin về Kendall $\tau_b$ với mutation score (MS).
+Với hai cách đo, khoảng tin cậy (CI) 95\% loại trừ mức lợi từ 0{,}10 trở lên; Test Set Diameter có xu hướng kém hơn; Metamorphic Coverage (MC) chưa kết luận được, vì nó giúp nhiều ở ba hệ thống nhưng không giúp ở các hệ thống khác.
+Giao thức đánh giá làm thay đổi tương quan nhiều hơn việc chọn cách đo: không cố định kích thước thì độ phủ nhánh đạt $\tau_b = 0{,}51$, nhưng chỉ còn 0{,}13 khi đã loại ảnh hưởng của kích thước.
+Lợi thế của một cách đo dao động mạnh giữa các hệ thống, và chưa thấy bằng chứng là tỷ lệ cặp có hai bên chạy giống hệt nhau dự báo được lợi thế này.
+Các kết quả này dùng mutant làm đáp án và chỉ có 11 hệ thống; phép kiểm với lỗi cài sẵn cho kết quả cùng hướng, nhưng có ít lỗi nên bằng chứng còn yếu.
 Mã nguồn: \url{https://github.com/mteval-bench/mteval}.
 Dữ liệu: \url{https://doi.org/10.5281/zenodo.24424157}.
 \end{abstract}

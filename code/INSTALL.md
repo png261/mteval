@@ -5,7 +5,7 @@ Run every command from `code/`.
 
 ## Requirements
 
-- Python 3.10, 3.11 or 3.12
+- Python 3.10, 3.11 or 3.12 (the versions CI tests). The published results were produced with Python 3.12.13 and the clean re-run with Python 3.13.9 (see `experiments/full_v1/results/provenance.txt` and `provenance_clean_rerun.txt`).
 - Linux (Ubuntu 20.04+) or macOS 12+ (Apple Silicon or Intel)
 - Git; C/C++ build tools only for the optional dataset rebuild
 

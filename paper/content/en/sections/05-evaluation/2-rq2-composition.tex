@@ -4,7 +4,7 @@
 %   (X:dirichlet minus X:all, k = 100; tv2 scored no C_branch, k-MR, TSDm); size = results/meta/table4_rq1.csv; size not fixed: results/SUMMARY.md §10 (C_size 0.67; C_line 0.43 -> 0.11).
 \subsection{RQ2: The Evaluation Protocol}
 \label{sec:rq2}
-\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51, but 0.13 with size partialled out, a drop seen on all 11 systems. Pooling MR combinations changes the mean $\tau_b$ of MC (\vPoolMC), BCMD (\vPoolBCMD) and TSDm (\vPoolTSD) above the threshold, and only the CI of BCMD excludes 0. Random MR shares raise the $\tau_b$ of BCMD by \vAllocBCMD{}, also above the threshold, and that of MC by only \vAllocMC{}. The number of MRs changes $\tau_b$ little, and so does $k$, except for k-MR and line coverage.}
+\rqanswer{2}{Not fixing size changes the results most: the correlation of \covbranch{} is 0.51, but 0.13 with size partialled out, a drop seen on all 11 systems. Pooling MR combinations changes the mean $\tau_b$ of MC (\vPoolMC), BCMD (\vPoolBCMD) and TSDm (\vPoolTSD) above the threshold, and only the CI of BCMD excludes 0; this CI is not adjusted for multiple comparisons, so the pooling result is exploratory. Random MR shares raise the $\tau_b$ of BCMD by \vAllocBCMD{}, also above the threshold, and that of MC by only \vAllocMC{}. The number of MRs changes $\tau_b$ little, and so does $k$, except for k-MR and line coverage.}
 \input{tables/table-rq2-factors}
 
 \textit{Not fixing size.}
@@ -21,7 +21,10 @@ We take test suites within one MR ($m = 1$) and compute $\tau_b$ over all of the
 Both use the same test suites, 150 per MR, so the difference comes only from pooling.
 Pooled $\tau_b$ then partly measures differences between MRs, a case of Simpson's paradox.
 Branch coverage rises by only \vPoolCbr.
-The CI of BCMD, [\vPoolBCMDlo; \vPoolBCMDhi], excludes 0. The other CIs contain 0 because the change differs greatly across systems; for MC it ranges from $-0.46$ (schedule) to +0.60 (grep).
+The CI of BCMD, [\vPoolBCMDlo; \vPoolBCMDhi], excludes 0.
+% Holm over the 19 changes of Table tab:rq2-factors: results/meta_v3/review3_checks.csv (rq2_holm): BCMD pooling p = 0.017, p_Holm = 0.32.
+This CI is unadjusted: with Holm over the 19 changes of Table~\ref{tab:rq2-factors}, BCMD has $p_{\mathrm{Holm}} = 0.32$ ($p = 0.017$ before adjustment), so we treat the pooling result as exploratory.
+The 0.1 threshold of RQ2 describes the size of a change, not its certainty; only the effect of size is certain. The other CIs contain 0 because the change differs greatly across systems; for MC it ranges from $-0.46$ (schedule) to +0.60 (grep).
 On the 3-MR systems, MC$_{line}$ reaches 0.30 pooled versus 0.13 separated.
 This may explain part of the higher correlations of the original papers, which compare across MRs (Table~\ref{tab:criteria}); we did not test this on their data.
 

@@ -47,6 +47,14 @@ If $q=1$ each such score equals 1, and if $n_T(t_a)=1$ for every input each such
 In the second case, k-MR orders the test suites exactly as the coverage of the source inputs does and adds no information.
 This is why k-MR with $q=3$ is reported only on the eight systems where a source input is used with several MRs.
 
+The test suites of the main analysis are very close to this second case.
+Section~\ref{sec:framework-test-suite-sampling} draws the pairs of each MR independently, so a source input has several MRs in a test suite only when the draws of the MRs happen to coincide.
+Table~\ref{tab:kmr-overlap} counts this over the 300 test suites of 100 pairs of each system: on average only 0.8 to 6.0 source inputs have at least two MRs, and fewer than 0.2 have at least three, although the pool of valid pairs holds hundreds of such inputs (except for replace).
+Almost every source input therefore has $n_T(t_a)=1$, and k-MR with $q=3$ is close to $\tfrac13\,\mathrm{SrcCov}(T)$.
+The conclusion about k-MR in RQ1 thus holds only for test suites that draw pairs independently per MR, not for test suites in which every source input comes with all its valid MRs.
+
+\input{tables/table-kmr-overlap}
+
 \begin{proposition}[Mutants that cannot matter]\label{prop:skip}
 Assume the program is deterministic. If neither side of a pair executes the mutated code, the pair does not kill the mutant.
 Removing the mutants that no valid pair kills, including the equivalent mutants among them, does not change $\mathrm{MS}(T)$ of any test suite.

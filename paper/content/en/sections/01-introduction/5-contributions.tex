@@ -8,7 +8,7 @@ This paper makes two contributions.
         The accompanying framework lets users register new measures, compute meta-metrics and check datasets.
   \item \textbf{A controlled re-evaluation.}
         We compare five published measures, one per original paper, with branch coverage on the same ground truth and test suite size, and report the largest benefit the data still allow. Four of them can be tested across systems; the textual diversity measure TD can be computed on one system only.
-        No measure is reliably better than branch coverage. Within single systems, however, 9 of the 36 comparisons are significant: MC is better on three systems, and the other six are all worse.
+        When test suites have the same size, every measure, branch coverage included, correlates weakly with the mutation score: the mean $\tau_b$ is at most 0.14, and 0.09 for branch coverage. No measure is reliably better than branch coverage. Within single systems, however, 9 of the 36 comparisons are significant: MC is better on three systems, and the other six are all worse.
         To our knowledge, this is also the first independent re-evaluation of Metamorphic Coverage on the very DBMSs used in the original paper.
         Not fixing test suite size raises the $\tau_b$ of branch coverage from 0.13 to 0.51, that is, by +0.38 [+0.32; +0.44]. From this result and the other choices measured in RQ2, we propose a five-step evaluation protocol.
         With the seeded faults of the seven SIR programs, we again see no measure that beats branch coverage, though the evidence is weak because there are few faults (Section~\ref{sec:rq1}). On SQLite, the 6,000 test pairs generated from the SQLancer MRs detect only 1 of 83 real bugs, too few to use real bugs as the ground truth.

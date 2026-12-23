@@ -2,14 +2,15 @@
 This paper presents \mteval{}, a pair-level benchmark of 11 C/C++ systems.
 Its framework compares MT adequacy criteria under one ground truth and test suite size.
 We used it to compare five published measures with branch coverage.
-None of them is reliably better than branch coverage, so branch coverage remains a sensible default.
-BCMD, k-MR and TSDm are not better.
+When test suites have the same size, every measure, branch coverage included (mean $\tau_b$ 0.09 at $k = 100$), correlates weakly with the mutation score.
+None of them is reliably better than branch coverage, so branch coverage remains a cheap starting point, but it should not be used alone to rank test suites of equal size.
+BCMD, k-MR and TSDm are not better; the verdict on k-MR holds only for test suites that draw pairs independently per MR.
 The advantage of MC is inconclusive, and MC is not better with minimal mutants.
 The advantage of MC depends strongly on the system, and we found no evidence that the share of identical pairs predicts the advantage of any measure.
 With the SIR seeded faults as the ground truth, we again found no measure better than branch coverage, but the evidence is weak because there are few faults.
 Most importantly, not fixing test suite size changes the correlation of branch coverage a lot, by +0.38 [+0.32; +0.44].
-Pooling MR combinations also changes them on the point estimate, though only the CI of BCMD excludes 0.
+Pooling MR combinations also changes them on the point estimate, though only the unadjusted CI of BCMD excludes 0.
 These two choices may help explain why the original papers report stronger results.
 We propose a five-step protocol intended to avoid these effects.
-Next, we will extend the benchmark to enough systems to settle the question for MC, about \vNeedMC{} by our estimate (Section~\ref{sec:threats}).
+Next, we will extend the benchmark to enough systems to settle the question for MC, about \vNeedMC{} by our estimate for the observed gain, or about 28 for a gain of 0.10 (Section~\ref{sec:threats}).
 It will add more systems per category, compilers and real faults.

@@ -6,6 +6,6 @@
 This question cannot yet be answered because MT has no \emph{shared benchmark and evaluation framework} for adequacy criteria. As Section~\ref{sec:bg-benchmarks} shows, existing artifacts provide neither the coverage of each side of a pair nor a kill matrix. Each criterion has therefore been evaluated on its own systems, MRs, ground truth and protocol, and the results cannot be compared.
 The studies that compare several measures~\cite{cao2013correlation,srinivasan2025aitest} score individual MRs rather than test suites.
 The only study on large industrial systems~\cite{ba2026mc} compares MC with line coverage and the mutation score (MS), and with branch and function coverage only in terms of sensitivity; it reports a complete MS only for SQLite and DuckDB and does not release per-pair data. Meanwhile, MC is already used to evaluate testing approaches~\cite{mang2026argus}, although no one has re-assessed it independently.
-Test suite size, a known confounding variable~\cite{inozemtseva2014coverage}, has been controlled only partly; Table~\ref{tab:related} compares \mteval{} with prior work.
+Test suite size is often treated as a confounder~\cite{inozemtseva2014coverage}, although this view is disputed~\cite{chen2020revisiting}, and it has been controlled only partly; Table~\ref{tab:related} compares \mteval{} with prior work.
 
 \input{tables/table1-related}

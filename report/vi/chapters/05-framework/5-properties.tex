@@ -47,6 +47,14 @@ Nếu $q=1$ mỗi điểm như vậy bằng 1, và nếu $n_T(t_a)=1$ với mọ
 Trong trường hợp thứ hai, k-MR sắp xếp các bộ kiểm thử đúng như độ phủ của các đầu vào nguồn và không thêm thông tin gì.
 Đây là lý do k-MR với $q=3$ chỉ được báo cáo trên tám hệ thống mà một đầu vào nguồn được dùng với nhiều MR.
 
+Các bộ kiểm thử của phân tích chính lại rất gần trường hợp thứ hai này.
+Mục~\ref{sec:framework-test-suite-sampling} rút các cặp của mỗi MR một cách độc lập, nên một đầu vào nguồn chỉ có nhiều MR trong một bộ kiểm thử khi các lần rút của các MR tình cờ trùng nhau.
+Bảng~\ref{tab:kmr-overlap} đếm điều này trên 300 bộ kiểm thử 100 cặp của mỗi hệ thống: trung bình chỉ có từ 0.8 đến 6.0 đầu vào nguồn có từ hai MR, và chưa tới 0.2 đầu vào có từ ba MR, dù trong toàn bộ các cặp hợp lệ có hàng trăm đầu vào như vậy (trừ replace).
+Gần như mọi đầu vào nguồn vì thế có $n_T(t_a)=1$, và k-MR với $q=3$ xấp xỉ $\tfrac13\,\mathrm{SrcCov}(T)$.
+Kết luận về k-MR ở RQ1 do đó chỉ áp dụng cho các bộ kiểm thử rút cặp độc lập trong từng MR, chưa áp dụng cho các bộ kiểm thử mà mỗi đầu vào nguồn đi kèm mọi MR hợp lệ của nó.
+
+\input{tables/table-kmr-overlap}
+
 \begin{proposition}[Các đột biến không thể có ý nghĩa]\label{prop:skip}
 Giả sử chương trình là tất định. Nếu không bên nào của một cặp thực thi mã bị đột biến, cặp đó không diệt đột biến.
 Loại bỏ các đột biến mà không cặp hợp lệ nào diệt, kể cả các đột biến tương đương trong số đó, không làm thay đổi $\mathrm{MS}(T)$ của bất kỳ bộ kiểm thử nào.

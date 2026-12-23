@@ -42,9 +42,9 @@ Bảng~\ref{tab:corrections} liệt kê những lỗi chúng tôi tìm thấy tr
     \midrule
     22 tháng 11 & Script cho các gói đầu tiên điền vào độ phủ hoặc diệt chưa được đo & Vô hiệu hoá script; dựng lại các gói từ trace gcov và các đột biến đã chạy; một test đối chiếu diệt với đầu vào đã đo \\ \addlinespace
     Tháng 11 & Một crash ở một bên bị tính là vi phạm MR & Các ô crash và timeout được lưu riêng; đột biến bị diệt của DuckDB giảm từ 940 còn 613 \\ \addlinespace
-    Tháng 12 & Các gói DBMS dùng một mẫu khoảng 2.000 đột biến & Chạy tất cả đột biến: 19.328 cho SQLite và 14.328 cho DuckDB \\ \addlinespace
-    Tháng 12 & 18.180 ô diệt của SQLite từ bộ chạy nhanh không tái hiện được & Chạy lại các ô bằng Mull thường; loại 5\% ô khác biệt \\ \addlinespace
-    19 tháng 12 & Các phép kiểm trong từng hệ thống không đạt được ý nghĩa (Mục~\ref{sec:resolution}) & Tính lại các phép kiểm với 10.000 lần lấy mẫu lại và các họ nhiều nhất bốn phép \\ \addlinespace
+    Tháng 12 & Các gói DBMS dùng một mẫu khoảng 2,000 đột biến & Chạy tất cả đột biến: 19,328 cho SQLite và 14,328 cho DuckDB \\ \addlinespace
+    Tháng 12 & 18,180 ô diệt của SQLite từ bộ chạy nhanh không tái hiện được & Chạy lại các ô bằng Mull thường; loại 5\% ô khác biệt \\ \addlinespace
+    19 tháng 12 & Các phép kiểm trong từng hệ thống không đạt được ý nghĩa (Mục~\ref{sec:resolution}) & Tính lại các phép kiểm với 10,000 lần lấy mẫu lại và các họ nhiều nhất bốn phép \\ \addlinespace
     19 đến 20 tháng 12 & $\tau_b$ gộp và tách đến từ các bộ kiểm thử khác nhau & Cả hai nay dùng cùng 150 bộ kiểm thử cho mỗi MR \\ \addlinespace
     20 tháng 12 & Phần chữ loại các diệt của cặp SAE của Z3, nhưng script chấm điểm lại tính chúng & Sửa code, 96 thay vì 125 đột biến bị diệt; $\Delta\tau$ của BCMD trên Z3 giảm từ +0.16 còn +0.04 \\
     \bottomrule

@@ -11,12 +11,17 @@
 \textit{Conclusion validity.}
 With 11 systems, the comparisons have low power.
 Given the observed spread across systems, about \vNeedMC{} systems would be needed for the CI of the mean MC advantage, \vDMC{}, to exclude 0 with 80\% power.
+A gain of 0.10, the threshold of the RQ1 decision rule, would need only about 28.
 The ``inconclusive'' verdict of RQ1 is thus mainly due to too few systems, not too few test suites.
 Each mean uses only the systems where the measure is defined: 8 for k-MR with $q = 3$, 6 for TSDm and 1 for TD.
 So the measures are not compared on the same systems.
 No verdict changes when only the shared systems are used (Section~\ref{sec:rq1}), but even fewer systems remain.
 Seven of the 11 systems are SIR programs whose MRs come from one paper~\cite{xie2013slice}.
 They weigh heavily in the unweighted mean and may not be independent.
+% SIR as one unit: results/meta_v3/review3_checks.csv (sir_one_unit).
+With these seven programs pooled into one unit, five units remain; the mean $\Delta\tau$ of MC is then +0.09 [$-0.05$; +0.23] and that of BCMD $-0.04$ [$-0.13$; +0.06], so both verdicts stay the same.
+TSDm is defined only on SIR programs, and k-MR only on SIR and grep, so the verdicts on these two measures hold only for those small programs.
+The verdict on k-MR is also limited by how we draw test suites: pairs are drawn independently per MR, so a source input rarely has three MRs (Section~\ref{sec:rq1}).
 The design of the main analysis was fixed after preliminary results were available.
 This design covers the baseline, the five measures, the thresholds of the RQ1 and RQ2 decision rules, and the RQ3 test, which is post hoc.
 The tests within single systems, the check with seeded faults and the two further characteristics in RQ3 were added after the main results, so they are post hoc too.
@@ -25,7 +30,21 @@ The reproduction status differs by system (Table~\ref{tab:checks}).
 On the checked test suites, reference metrics were recomputed and coverage rebuilt.
 Kills were rebuilt from source for five SIR programs and re-run with plain Mull for SQLite, which removed 5\% of cells.
 The other five systems were only spot-checked.
+The results by MR combination (RQ2) come from the original run and have not been regenerated from a clean checkout of the repository.
 The analysis of random MR shares uses a separate implementation without \covbranch.
+
+\textit{Fixed-size design.}
+% Reply to Chen et al. (ASE 2020) and Zhang et al. (ICST 2019). Spread of MS: results/meta_v3/review3_checks.csv (ms_spread), from results/scores_main_k100.csv.gz.
+Our design is of the kind that Chen et al.~\cite{chen2020revisiting} criticize: the test suites are random samples of a fixed size.
+Three of their arguments apply to us.
+First, size is not a realistic test objective and real test suites are not drawn at random; our results therefore concern the ranking of random test suites of equal size, not the selection of tests by a criterion.
+Second, a correlation within one size stratum has a narrower range than an unstratified one, and a partial correlation is hard to interpret when adequacy and size are strongly correlated; we therefore compare the measures with one another within the same stratum through $\Delta\tau$ rather than rely on the absolute size of $\tau_b$, and the drop of 0.38 in RQ2 shows only that the unstratified correlation mostly follows size, not that size is a confounder.
+Third, they propose comparing criteria by the fault-detection probability of test suites selected with each criterion, against random test suites of the same size; we have not made this comparison.
+Their two other arguments, the upper bound of the point-biserial correlation and the imbalance when a fault is almost always or almost never detected, rest on the binary outcome of single faults; our ground truth is MS, a ratio over many mutants.
+A similar concern remains: at a fixed size, MS may pile up at one end.
+At $k = 100$, no test suite has an MS below 0.1, and on ten systems the median lies between 0.34 and 0.84; on tot\_info alone, every test suite lies between 0.91 and 1.00 with only nine distinct values, so $\tau_b$ there is computed over many ties.
+In the terms of Zhang et al.~\cite{zhang2019pseudo}, our test suites are pseudo test suites, so the absolute size of $\tau_b$ may not carry over to test suites written by developers.
+They recommend several fixed sizes, as we use with $k \in \{25, 50, 100\}$, and in their data the order of the two criteria was the same for both kinds of test suite.
 
 \textit{Internal validity.}
 The results may depend on the test suite size $k$ and the sampling seed.
