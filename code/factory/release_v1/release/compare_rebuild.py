@@ -2,7 +2,11 @@
 published package, cell by cell: pairs, validity, per-side coverage, the mutant population and every kill, crash and
 timeout. Used by sir/rebuild_check.sh; independent of the packer (it reads the package with plain json/numpy).
 
-usage: python3 compare_rebuild.py RAW_DIR PACKAGE_DIR        exit 0 iff everything matches
+usage: python3 compare_rebuild.py RAW_DIR PACKAGE_DIR [--smoke]       exit 0 iff everything matches
+
+--smoke: the rebuild measured coverage for a subset of the pairs only (SMOKE_PAIRS). Pairs, validity, the coverage
+universe and the mutant population are still compared in full; coverage per side and the kill, crash and timeout cells
+are compared on that subset; seeded faults are compared only if the rebuild ran them.
 """
 import json
 import sys
@@ -11,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 raw, pkg = Path(sys.argv[1]), Path(sys.argv[2])
+smoke = "--smoke" in sys.argv[3:]
 
 
 def jl(p):
@@ -55,8 +60,11 @@ raw_lines = [f"{meta['name']}:{ln}" for ln in meta["lines"]]
 check("coverage universe", raw_lines == em["lines"], f"{len(em['lines'])} published lines, {len(raw_lines)} rebuilt")
 z = np.load(pkg / "elements.npz")
 cov = {json.loads(line)["id"]: json.loads(line) for line in open(raw / "cov.jsonl")}
+scope = pub_valid & set(cov) if smoke else pub_valid  # full check: every valid pair must have coverage (KeyError otherwise)
+if smoke:
+    check("smoke subset", len(scope) > 0, f"{len(scope)} of {len(pub_valid)} valid pairs measured")
 bad = {"line": 0, "count": 0, "branch": 0, "func": 0}
-for n in sorted(pub_valid):
+for n in sorted(scope):
     i = pid[n]
     for s in "ab":
         r = cov[n][s]
@@ -69,7 +77,7 @@ for n in sorted(pub_valid):
             bad["branch"] += 1
         if set(z[f"{i}_{s}_func"].tolist()) != set(np.flatnonzero(np.asarray(r["f"]) > 0).tolist()):
             bad["func"] += 1
-check("coverage per side", not any(bad.values()), f"{2 * len(pub_valid)} sides; sides differing: {bad}")
+check("coverage per side", not any(bad.values()), f"{2 * len(scope)} sides; sides differing: {bad}")
 
 # mutants: same population (Mull ids), same kills / crashes / timeouts on valid pairs
 M = {m["id"]: m for m in jl(pkg / "mutants_all.json")}
@@ -83,8 +91,8 @@ for m in RM:
     if pub is None:
         continue
     for key_pub, key_raw in (("kills", "killed"), ("crashes", "crashed"), ("timedout", "timedout")):
-        a = {names[i] for i in pub[key_pub]}
-        b = set(rec[key_raw]) & pub_valid
+        a = {names[i] for i in pub[key_pub]} & scope
+        b = set(rec[key_raw]) & scope
         cells += len(a | b)
         if a != b:
             differ.append((m["id"].split(":")[0] + ":" + str(m["line"]), key_pub, len(a - b), len(b - a)))
@@ -104,7 +112,9 @@ if arch_only:
                   f"{arch_only}")
 
 # seeded faults (optional: faults/ in both): every version's kills, crashes and timeouts
-if (raw / "faults").is_dir() or (pkg / "faults").is_dir():
+if smoke and not (raw / "faults").is_dir():
+    report.append("NOTE seeded faults not rebuilt in the smoke test")
+elif (raw / "faults").is_dir() or (pkg / "faults").is_dir():
     pub_f = {f.name for f in (pkg / "faults").glob("*.json")}
     raw_f = {f.name for f in (raw / "faults").glob("*.json")}
     fdiff = [(n[:-5], "only in package") for n in sorted(pub_f - raw_f)] + \
@@ -123,5 +133,6 @@ if (raw / "faults").is_dir() or (pkg / "faults").is_dir():
     check("seeded faults", not fdiff, f"{nver} versions compared, {len(fdiff)} differ {fdiff[:3]}")
 
 print("\n".join(report))
-print("REBUILD MATCHES THE PUBLISHED PACKAGE" if not failed else "REBUILD DIFFERS FROM THE PUBLISHED PACKAGE")
+what = f"SMOKE TEST ({len(scope)} pairs)" if smoke else "REBUILD"
+print(f"{what} MATCHES THE PUBLISHED PACKAGE" if not failed else f"{what} DIFFERS FROM THE PUBLISHED PACKAGE")
 sys.exit(1 if failed else 0)

@@ -1,4 +1,6 @@
 # MTEval Common Dataset Template Specification
+
+> **Status.** Template of the earlier "v1.2 deep-telemetry" layout. The published v1.0 packages follow [PACKAGE_SCHEMA_v1.md](PACKAGE_SCHEMA_v1.md) instead; this file is kept for reference.
 **Schema Version:** `mteval-v1.2-deep-telemetry`  
 **Purpose:** Standardizes all metamorphic testing evaluation datasets (small, medium, large, and scientific domains) into an identical, reproducible, and verifiable format.
 

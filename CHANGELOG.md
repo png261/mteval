@@ -24,6 +24,24 @@
 * Root files: group code KHMT-05 (as on the report cover and slides); `CONTRIBUTIONS.md` (links for every member, who wrote the
   report and slides, minimal-mutant result, five SIR programs compared cell by cell); `references/` (search log, novelty matrix);
   `README.md`; `REVIEW_RESPONSE.md` (section 6); `evidence/README.md` (rows 21-27); `code/INSTALL.md` (Python versions used).
+### Added (23/12/2026, factory image)
+* The factory image is published as a package of this repository (`ghcr.io/png261/mteval-factory:v1.0`, copied by digest from
+  `ghcr.io/mteval-bench/mteval-factory:v1.0`) by the workflow `.github/workflows/factory-image.yml`.
+* `factory/release_v1/sir/rebuild_check.sh [SUBJECT] [--smoke|--full]`: the package is chosen on the command line (only tcas is
+  scripted), `--smoke` tests the image and the pipeline in a few minutes, and `IMAGE=...` pulls the published image instead of
+  building it. The workflow runs the smoke test on every change of the factory folder.
+### Fixed (23/12/2026, numbers in the text)
+* RQ1 (paper and report, both languages): the lowest mean $\tau_b$ at k = 100 is 0.01 (TSDm), not 0.02 (Table of RQ1: 0.01 [-0.03; 0.06]).
+* RQ2 (paper and report, both languages): the sentence "only the effect of size is certain; the other CIs contain 0" contradicted its
+  table. It now says that three of the 19 unadjusted CIs exclude 0 and none remains after Holm (`results/meta_v3/review3_checks.csv`).
+### Fixed (23/12/2026, review of all Markdown files)
+* Stale or wrong statements in the documentation: `code/README.md` (a script that no longer exists, the citation entry, the CLI form of
+  `dataset download`, `C_sub` and `C_diff_entropy`, "certified" wording), the folder READMEs and `AGENTS.md` rules (where numbers come
+  from, no CI build of the PDFs, status of the deliverables, layout of `paper/content`), `references/README.md` (four cited papers
+  added), `research/README.md` (133 systems), `evidence/README.md` (which rows still need the data packages; mean τ_b of TSDm is 0.01),
+  test counts, and status notes on three design documents in `code/docs/`.
+* `.gitignore` now ignores `code/experiments/outputs/` (the old pattern did not match); `code/experiments/outputs/README.md` says which
+  tracked files there come from earlier runs.
 ### Removed (23/12/2026)
 * The 12 PDFs of other authors' papers in `references/`: most may not be redistributed. `references/README.md` now links each paper
   by its DOI. The files remain in the git history.
@@ -45,7 +63,7 @@
   code matched all 704 result rows exactly. `make_tv2_paper_assets.py` now runs from these results and writes English numbers with
   thousands commas.
 * Report: Sections 3.3 (statistical methods), 5.2 (differential and distance measures), 5.4 (meta-metrics and their audit) and 6.5
-  (cross-check analysis). Slides: 3.5 and 4.6-4.8 (cross-check method, results, mechanism, meta-metric audit).
+  (cross-check analysis; Section 6.6 since 20/12/2026). Slides: 3.5 and 4.6-4.8, as numbered then (cross-check method, results, mechanism, meta-metric audit).
 ### Changed (paper, TV2 part, after the second review of 10/12/2026)
 * Table V lists only measures of published work (Ba et al., Cao et al.); the eight project-defined measures stay in the Holm family but are not reported.
 * `experiments/analyze_tv2_followup.py`: power of the pooled Δτ (MDE at 80% power, column MDE in Table V), sensitivity of the pooled CI to the bootstrap SE,
@@ -127,9 +145,9 @@
   `mteval.meta_metrics`; pooling, bootstrap, Holm and reporting moved to `mteval.inference`.
   `mteval.data_loader` keeps the download side; template, quality audit and the Zenodo uploader moved
   to `mteval.dataset`; packaged JSON moved to `mteval/data/`. `mteval.cli` is a package.
-  `factory/` and `scripts/` became `tools/{build,publish,repro}`.
+  `factory/` and `scripts/` became `tools/{build,publish,repro}` (the present `code/factory/`, with the build-server scripts of the released packages, was added later).
 * Tests mirror the package layout.
-* `experiments/outputs/` is no longer tracked.
+* `experiments/outputs/` is no longer tracked (a few result files of earlier runs were added there again later; see its README).
 
 ### Security
 * Removed a hard-coded Zenodo API token from the maintenance scripts; they now read `ZENODO_TOKEN`.

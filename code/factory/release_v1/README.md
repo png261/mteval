@@ -32,7 +32,35 @@ Mull apt repository replaced by the GitHub release deb (mc-validity @ 52e6642, `
 
 The versions found are written to `/etc/mteval-toolchain.txt` in the image.
 
+The built image is published, so the rebuild does not need a local build:
+
+| Registry | Image | Note |
+|---|---|---|
+| official repository | `ghcr.io/mteval-bench/mteval-factory:v1.0` | digest `sha256:ae33fa33f19b90555b174e20ebba6f3d2a8cc67a093c96d0350eeccc4ce43924` (linux/amd64 and linux/arm64), pushed 17/12/2026 |
+| development repository | `ghcr.io/png261/mteval-factory:v1.0` | the same image, copied by digest by the workflow `.github/workflows/factory-image.yml` |
+
 ## Rebuild check
+
+```bash
+# from the repository root; needs Docker only
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --smoke   # test, a few minutes
+IMAGE=ghcr.io/png261/mteval-factory:v1.0 bash code/factory/release_v1/sir/rebuild_check.sh tcas --full    # whole package, about 25 min
+bash code/factory/release_v1/sir/rebuild_check.sh tcas                                                    # build the image locally first
+```
+
+| Choice | Values |
+|---|---|
+| package | `tcas` (the fastest package, and the only one with a scripted rebuild; see "Not covered yet") |
+| `--smoke` | test that the image and the pipeline work: all 4,089 pairs, their validity and the 87 mutants are rebuilt and compared; coverage and kills are compared on the first 200 pairs (`SMOKE_PAIRS`); the seeded faults are skipped |
+| `--full` (default) | everything, as described below |
+| `IMAGE` | pull this image instead of building `Dockerfile`; `PLATFORM=linux/amd64` selects the release platform |
+
+The scripts of the checkout (`sir/`, `release/`) are mounted over the copies inside the image, so the image only provides
+the toolchain. The same check runs on GitHub Actions (`factory-image` workflow: on every change of this folder as a smoke
+test, or by hand with the mode `full`).
+
+Changes to the scripts for the smoke test (23/12/2026; they do not change a full run or any package):
+`sir_tcas_pipeline.py` reads `SMOKE_PAIRS` in its `cov` phase, and `compare_rebuild.py` takes `--smoke`.
 
 `sir/rebuild_check.sh` rebuilds tcas from the SIR tarball in a fresh container and compares it, cell by cell, with the
 published `mteval_tcas_v1.tar.gz` (`release/compare_rebuild.py`): pairs, validity, the coverage of all 8,164 sides
@@ -43,6 +71,8 @@ faults plus the `orig` control.
 |---|---|
 | linux/arm64 (Apple M-series, Docker 29.5) | identical except 1 cell (below) |
 | linux/amd64 (emulated on the same Mac, about 4 h) | identical except the same 1 cell (below) |
+| 23/12/2026, linux/amd64 native (GitHub Actions runner, published image, `--full`, 37 min) | identical in every cell, that one included: 8,164 coverage sides, 9,316 kill, crash and timeout cells, 42 fault versions |
+| 23/12/2026, same runner, `--smoke` (about 1.5 min) | identical: 400 coverage sides, 300 cells |
 
 The one difference: mutant `cxx_remove_void_call` at tcas.c:172 removes `exit(0)` at the end of `main`. The package
 records a crash on all 4,082 valid pairs; the rebuild exits with status 1 and no signal on both platforms (amd64 as well, so this is not an arm64 effect). The

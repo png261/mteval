@@ -7,7 +7,8 @@ Phases (resumable):  build | cov | list | clean | kill        dirs: SRC (tcas.c)
   clean every pair twice on the Mull binary with no mutant active: keep pairs whose relation holds deterministically
   kill  every mutant x every clean pair whose a- or b-side executes the mutant's line: activate the mutant (env var
         named by its id = 1), run both sides; killed = relation O_b == O_a violated; crash (signal) / timeout kept apart
-Usage: sir_tcas_pipeline.py PHASE SRC OUT"""
+Usage: sir_tcas_pipeline.py PHASE SRC OUT
+SMOKE_PAIRS=N (rebuild_check.sh --smoke): cov measures only the first N pairs, so kill runs only on those pairs."""
 import json, os, re, shutil, sqlite3, subprocess, sys, tempfile, time
 
 PHASE, SRC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -51,7 +52,8 @@ def cov():
         done = {json.loads(l)["id"] for l in open(outp)}
     meta_p = os.path.join(OUT, "cov_meta.json"); meta = jl(meta_p) if os.path.exists(meta_p) else None
     f = open(outp, "a")
-    for n, p in enumerate(pairs()):
+    lim = int(os.environ.get("SMOKE_PAIRS", "0"))  # smoke test: coverage (and so kills) of the first N pairs only
+    for n, p in enumerate(pairs()[:lim] if lim else pairs()):
         if p["id"] in done: continue
         rec = {"id": p["id"]}
         for side in "ab":

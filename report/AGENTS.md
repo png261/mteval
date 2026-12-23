@@ -8,5 +8,5 @@ Guidance for AI coding agents working in `report/` (full term-paper report): `vi
 - Layout: `frontmatter/` (cover, topic, preface, pledge, abbreviations, abstract, duty roster); `chapters/NN-name.tex` holds only `\chapterhead`, `\label`, the chapter intro and `\input` lines; text goes in `chapters/NN-name/K-name.tex`, one subsection per file; `appendix.tex` + `appendix/`, one appendix per file. Add new parts as new files.
 - Keep the `tomtat` blocks and `\TODO{}` until a part is written. Each group of subsections needs at least two (course guide III.1.2).
 - Use the terms of `../../paper/content/README.md` "Thuật ngữ (glossary)" (English: `../../paper/content/en/README.md`).
-- Numbers come from `../../code/experiments/outputs/`; cite only entries in `../../paper/content/references.bib`. Do not invent results or citations; mark gaps with `\TODO{}`.
-- Build with pdfLaTeX (CI) or tectonic; keep the `iftex` font block working for both.
+- Numbers come from `../../code/experiments/full_v1/results*/` and `../../code/experiments/tv2_v5/results/` (committed results); cite only entries in `../../paper/content/references.bib`. Do not invent results or citations; mark gaps with `\TODO{}`.
+- Build with `tectonic main.tex` in `vi/` and `en/` (there is no CI build); keep the `iftex` font block working for pdfLaTeX too.
