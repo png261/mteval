@@ -33,8 +33,8 @@ Mull apt repository replaced by the GitHub release deb (mc-validity @ 52e6642, `
 The versions found are written to `/etc/mteval-toolchain.txt` in the image.
 
 The built image is published, so the rebuild does not need a local build. Its name says what it is for: it builds
-(rebuilds) the dataset packages of the small and medium tier. Until 23/12/2026 it was called `mteval-factory`; that name still
-resolves to the same digest.
+(rebuilds) the dataset packages of the small and medium tier. Until 23/12/2026 it was called `mteval-factory`; the packages
+with that name were removed on 23/12/2026, so only `mteval-dataset-builder` exists (same digest).
 
 | Registry | Image | Note |
 |---|---|---|

@@ -49,7 +49,6 @@ jobs:
           got=$(docker buildx imagetools inspect "$TARGET" --format '{{json .Manifest}}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["digest"])')
           echo "digest: $got"
           test "$got" = "${SOURCE##*@}"
-      # The image was first published as mteval-factory (17/12/2026); mteval-dataset-builder is the same digest under a name that says what it is for.
 
   rebuild-check:
     needs: mirror
