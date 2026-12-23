@@ -21,8 +21,8 @@
 \node[cw,font=\fB] at (188,-104.5) {\vDTD{} (chỉ replace)}; \node[cc,font=\fB] at (286,-104.5) {\vPosTD/\vNTD}; \node[cc,font=\fB] at (315,-104.5) {--};
 \node[cw,font=\fT,text=hmuted] at (335,-104.5) {không kiểm định được}; \sep{0}{412}{-114}
 \foreach \v/\t in {-0.1/{$-$0,1},0/0,0.1/{+0,1}} \node[note] at ({\plotx{\v}},-120) {\t};
-\node[ce,note] at (412,-120) {Đường đứt: ngưỡng 0,10. Mỗi hệ thống 300 bộ test, $k=100$.};
-\foreach \a/\b/\c/\h/\t in {0/112/hsoft/{BCMD, k-MR}/{Dữ liệu loại trừ lợi thế từ 0,10 trở lên.},
+\node[ce,note] at (412,-120) {Đường đứt: ngưỡng 0,10; $k=100$. $\tau_b$ của độ phủ nhánh chỉ 0,09.};
+\foreach \a/\b/\c/\h/\t in {0/112/hsoft/{BCMD, k-MR}/{Dữ liệu loại trừ lợi thế từ 0,10 trở lên. k-MR: chỉ đúng với bộ test rút cặp độc lập theo MR.},
                             120/250/hsoft/{TSDm}/{Có xu hướng kém hơn: CI nằm dưới 0, nhưng chưa có ý nghĩa sau Holm.},
                             258/412/htint/{MC}/{Còn bỏ ngỏ: hơn hẳn ở vài hệ thống. Trên hai CSDL của bài gốc~\cite{ba2026mc}: DuckDB 0,39 so với 0,18; SQLite ngang nhau 0,12.}} {
   \card[\c]{\a}{-133}{\b}{-194}
