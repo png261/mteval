@@ -30,7 +30,7 @@ Giá trị gộp một phần đo việc một MR phát hiện nhiều hơn MR k
 
 Ảnh hưởng không đồng đều. Với MC, nó trải từ $-0.46$ trên schedule đến +0.60 trên grep, nên CI của nó chứa 0. Chỉ BCMD có CI trên 0, [\vPoolBCMDlo; \vPoolBCMDhi].
 CI này chưa hiệu chỉnh cho nhiều phép so sánh: với Holm trên 19 mức thay đổi của Bảng~\ref{tab:rq2-factors}, BCMD có $p_{\mathrm{Holm}}=0.32$ ($p=0.017$ trước hiệu chỉnh), nên kết quả về gộp là thăm dò.
-Ngưỡng 0.1 mô tả độ lớn của một mức thay đổi, không phải mức chắc chắn của nó; chỉ ảnh hưởng của kích thước là chắc chắn.
+Ngưỡng 0.1 mô tả độ lớn của một mức thay đổi, không phải mức chắc chắn của nó; ba trong 19 CI chưa hiệu chỉnh của Bảng~\ref{tab:rq2-factors} không chứa 0 (BCMD khi gộp và khi phân bổ, độ phủ dòng theo kích thước bộ kiểm thử), và không CI nào còn lại sau Holm ($p_{\mathrm{Holm}} \ge 0.32$).
 
 \textbf{Tỷ lệ ngẫu nhiên.}
 Nếu mỗi bộ kiểm thử lấy tỷ lệ các MR một cách ngẫu nhiên thay vì lấy tỷ lệ bằng nhau, $\tau_b$ của MC tăng \vAllocMC{} [\vAllocMClo; \vAllocMChi] và của BCMD tăng \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi].

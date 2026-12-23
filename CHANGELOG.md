@@ -30,6 +30,10 @@
 * `factory/release_v1/sir/rebuild_check.sh [SUBJECT] [--smoke|--full]`: the package is chosen on the command line (only tcas is
   scripted), `--smoke` tests the image and the pipeline in a few minutes, and `IMAGE=...` pulls the published image instead of
   building it. The workflow runs the smoke test on every change of the factory folder.
+### Fixed (23/12/2026, numbers in the text)
+* RQ1 (paper and report, both languages): the lowest mean $\tau_b$ at k = 100 is 0.01 (TSDm), not 0.02 (Table of RQ1: 0.01 [-0.03; 0.06]).
+* RQ2 (paper and report, both languages): the sentence "only the effect of size is certain; the other CIs contain 0" contradicted its
+  table. It now says that three of the 19 unadjusted CIs exclude 0 and none remains after Holm (`results/meta_v3/review3_checks.csv`).
 ### Fixed (23/12/2026, review of all Markdown files)
 * Stale or wrong statements in the documentation: `code/README.md` (a script that no longer exists, the citation entry, the CLI form of
   `dataset download`, `C_sub` and `C_diff_entropy`, "certified" wording), the folder READMEs and `AGENTS.md` rules (where numbers come

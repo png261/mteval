@@ -24,7 +24,7 @@ Branch coverage rises by only \vPoolCbr.
 The CI of BCMD, [\vPoolBCMDlo; \vPoolBCMDhi], excludes 0.
 % Holm over the 19 changes of Table tab:rq2-factors: results/meta_v3/review3_checks.csv (rq2_holm): BCMD pooling p = 0.017, p_Holm = 0.32.
 This CI is unadjusted: with Holm over the 19 changes of Table~\ref{tab:rq2-factors}, BCMD has $p_{\mathrm{Holm}} = 0.32$ ($p = 0.017$ before adjustment), so we treat the pooling result as exploratory.
-The 0.1 threshold of RQ2 describes the size of a change, not its certainty; only the effect of size is certain. The other CIs contain 0 because the change differs greatly across systems; for MC it ranges from $-0.46$ (schedule) to +0.60 (grep).
+The 0.1 threshold of RQ2 describes the size of a change, not its certainty; three of the 19 unadjusted CIs of Table~\ref{tab:rq2-factors} exclude 0 (BCMD under pooling and under allocation, line coverage under suite size), and none remains after Holm ($p_{\mathrm{Holm}} \ge 0.32$). The other CIs contain 0 because the change differs greatly across systems; for MC it ranges from $-0.46$ (schedule) to +0.60 (grep).
 On the 3-MR systems, MC$_{line}$ reaches 0.30 pooled versus 0.13 separated.
 This may explain part of the higher correlations of the original papers, which compare across MRs (Table~\ref{tab:criteria}); we did not test this on their data.
 

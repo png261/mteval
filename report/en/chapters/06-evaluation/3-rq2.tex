@@ -30,7 +30,7 @@ The pooled value partly measures that one MR detects more than another, a case o
 
 The effect is not uniform. For MC, it ranges from $-0.46$ on schedule to +0.60 on grep, so its CI contains 0. Only BCMD has a CI above 0, [\vPoolBCMDlo; \vPoolBCMDhi].
 This CI is not adjusted for multiple comparisons: with Holm over the 19 changes of Table~\ref{tab:rq2-factors}, BCMD has $p_{\mathrm{Holm}}=0.32$ ($p=0.017$ before adjustment), so the pooling result is exploratory.
-The 0.1 threshold describes the size of a change, not its certainty; only the effect of size is certain.
+The 0.1 threshold describes the size of a change, not its certainty; three of the 19 unadjusted CIs of Table~\ref{tab:rq2-factors} exclude 0 (BCMD under pooling and under allocation, line coverage under suite size), and none remains after Holm ($p_{\mathrm{Holm}} \ge 0.32$).
 
 \textbf{Random shares.}
 If each test suite draws the shares of MRs at random instead of using equal shares, the $\tau_b$ of MC rises by \vAllocMC{} [\vAllocMClo; \vAllocMChi] and that of BCMD by \vAllocBCMD{} [\vAllocBCMDlo; \vAllocBCMDhi].
