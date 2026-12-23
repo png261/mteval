@@ -32,7 +32,7 @@
   building it. The workflow runs the smoke test on every change of the factory folder.
 ### Changed (23/12/2026, image name and wording)
 * The image that rebuilds the dataset packages is now `ghcr.io/png261/mteval-dataset-builder:v1.0` and
-  `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` (was `mteval-factory`; same digest, the old name still resolves).
+  `ghcr.io/mteval-bench/mteval-dataset-builder:v1.0` (was `mteval-factory`; same digest). The packages with the old name were removed on 23/12/2026.
 * Paper and report, both languages: the RQ2 pooling and allocation results are labelled exploratory where they are first stated;
   the criterion on MS of 0 or 100% in the table of checks is scoped to the suites sampled for the check (2 of 300 tot_info suites reach
   100% in the main run); the SIR-as-one-unit check says it cannot be applied to k-MR and TSDm; the abstract says that fixing size, not
