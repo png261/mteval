@@ -59,12 +59,22 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`; [PR #15](https://github.com/png261/mteval/pull/15) (Mục III, bảng các hệ thống, Hình 1 và script số liệu); commit [`b50a514`](https://github.com/png261/mteval/commit/b50a514) (kill matrix chặt loại ô timeout).
 
 **Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
-- *Kết quả:* bộ dữ liệu được kiểm chứng tái lập độc lập từ mã nguồn.
-- Dựng lại tcas, tot_info, replace, schedule và schedule2 từ mã nguồn và đối chiếu từng ô kill với các gói trên Zenodo (năm chương trình mà bài báo nêu); dựng lại cả print_tokens, nhưng chưa đối chiếu từng ô, nên bài báo không tính chương trình này.
-- Thiết kế lại slide trình bày cuối kỳ (năm phần).
-- Chạy lại để đo độ ổn định của kill.
-- Phân tích lỗi cài sẵn, lỗi thật và độ lệch của mutant; viết báo cáo kiểm chứng và bản sửa Mục III.
-- *Bằng chứng:* [nhánh `vietnnq-tcas-repro`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/runs), thư mục `runs/2026-11-28_tcas_repro`, `runs/2026-11-28_totinfo_replace_repro`, `runs/2026-11-28_schedule_schedule2_printtokens_repro`, `runs/2026-11-28_kill_stability` và `runs/2026-12-01_seeded_faults_mutant_bias`; báo cáo kiểm chứng và bản sửa Mục III trong thư mục [`vietnnq/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/vietnnq); slide: [PR #77](https://github.com/png261/mteval/pull/77)–[PR #81](https://github.com/png261/mteval/pull/81).
+- *Kết quả:* năm chương trình SIR được dựng lại từ mã nguồn, 97,75–100% ô kill trùng với gói trên Zenodo.
+- Dựng lại tcas, tot_info, replace, schedule và schedule2 từ mã nguồn rồi đối chiếu từng ô kill với gói trên Zenodo; đây là năm chương trình mà bài báo nêu. Riêng schedule2 phải sửa tỉ lệ sinh cặp test trong `sir_gen.py` từ 0,999 thành 1,00 mới khớp ([`6a6833d`](https://github.com/png261/mteval/commit/6a6833d), [`7dea829`](https://github.com/png261/mteval/commit/7dea829), [`f217864`](https://github.com/png261/mteval/commit/f217864)).
+- Chạy lại mỗi ô kill thêm bốn lần để tìm các ô không ổn định ([`dd5af8f`](https://github.com/png261/mteval/commit/dd5af8f), [`f217864`](https://github.com/png261/mteval/commit/f217864)).
+- Phân tích lỗi cài sẵn, lỗi thật và độ lệch của tập mutant ([`283f0f5`](https://github.com/png261/mteval/commit/283f0f5)).
+- *Viết:* báo cáo kiểm chứng và bản đề xuất sửa Mục III của bài báo ([`ffbc766`](https://github.com/png261/mteval/commit/ffbc766)); thiết kế lại slide cuối kỳ, cả năm phần ([PR #77](https://github.com/png261/mteval/pull/77), [#78](https://github.com/png261/mteval/pull/78), [#79](https://github.com/png261/mteval/pull/79), [#80](https://github.com/png261/mteval/pull/80), [#81](https://github.com/png261/mteval/pull/81)). Không viết chương nào của báo cáo tiểu luận.
+- *Phần định hướng và kiểm soát:* xác định mục tiêu, duyệt kế hoạch và phương án chạy, kiểm tra lại số liệu và chịu trách nhiệm về nội dung. Cụ thể:
+  - Mục tiêu: dựng lại năm chương trình SIR từ mã nguồn gốc rồi so với gói Zenodo theo từng tệp và từng ô kill.
+  - Kế hoạch được duyệt trước mỗi lần chạy trên máy chủ (chạy ở đâu, cách làm, thời gian). Phương án đã duyệt: chạy trên máy chủ của nhóm bằng Docker, dùng đúng image của bản phát hành (`dc_sqlite`), cố định nhân CPU cho từng chương trình; khi chạy lại ô kill thì chia thành 8 container song song, mỗi container 1 nhân và 2 GB RAM.
+  - Phương án đối chứng đã duyệt: dựng tcas thêm một lần trên image build độc lập, 141/141 tệp trùng từng byte; với schedule2, sửa tỉ lệ sinh cặp test từ 0,999 thành 1,00, số tệp trùng tăng từ 2.231 lên 6.316 trên 6.323.
+  - Số liệu đã kiểm tra lại từ tệp kết quả, tỉ lệ ô kill trùng: tcas 100%, tot_info 99,999%, replace 97,75%, schedule 100%, schedule2 99,98%. Phần lệch của replace chủ yếu do mutant lúc crash lúc không: 19.156 ô (3,893%) không ổn định, nằm trong 60 mutant.
+- *Phần dùng AI hỗ trợ:* Claude Code làm theo mục tiêu và kế hoạch đã duyệt ở trên. Cụ thể:
+  - Viết script: chạy pipeline và đóng gói, so sánh gói và từng ô kill, chạy lại ô kill (`kill_repeat.py`), chấm lại các cách đo theo tám đáp án (`gt_sensitivity.py`).
+  - Tìm và sửa lỗi: bộ sinh số ngẫu nhiên bị tạo lại ở mỗi bộ test nên mọi bộ giống nhau (phát hiện khi chạy thử, sửa trước khi chạy thật); script phân loại lỗi cài sẵn đọc nhầm chú thích thành mã.
+  - Đề xuất: chạy lại mỗi ô kill thêm bốn lần để đánh dấu ô không ổn định; sửa hai dòng trong `sir_gen.py` cho schedule2.
+  - Soạn bản nháp: báo cáo kiểm chứng, bản đề xuất sửa Mục III và slide cuối kỳ.
+- *Bằng chứng:* log, script và kết quả trong [`runs/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/runs), báo cáo trong [`vietnnq/`](https://github.com/png261/mteval/tree/vietnnq-tcas-repro/vietnnq) (nhánh `vietnnq-tcas-repro`).
 
 **Dương Minh Đức** — trưởng nhóm nhỏ 2 (TV1)
 - *Kết quả:* pipeline phân tích chính và lời giải đầu tiên cho ba RQ.
@@ -102,7 +112,7 @@ Bảng dưới lấy từ lịch sử git của kho tính đến 23/12/2026 (`gi
 | Slide về kiểm tra chéo | Nguyễn Đình Quang Anh | commit [`4fe9775`](https://github.com/png261/mteval/commit/4fe9775) |
 | Slide cuối kỳ, thiết kế lại năm phần | Nguyễn Nho Quốc Việt | [PR #77](https://github.com/png261/mteval/pull/77)–[PR #81](https://github.com/png261/mteval/pull/81) |
 
-**Phần dùng AI.** Các commit làm bằng Claude Code mang dòng `Co-Authored-By: Claude`; phần kiểm tra chéo dùng Kiro và không có dòng này, nên các số đếm dưới đây là cận dưới. Trong lịch sử của nhánh `main` tại commit `bf01f2c`, số commit như vậy là 17/23 với `report/`, 6/15 với `presentations/final_report/` và 112/137 với `paper/`. AI hỗ trợ soạn thảo, dịch, định dạng LaTeX và viết script; phạm vi và cách kiểm tra nêu ở [AI_USAGE.md](AI_USAGE.md). Người đứng tên commit đọc lại và chịu trách nhiệm về nội dung.
+**Phần dùng AI.** AI hỗ trợ soạn thảo, dịch, định dạng LaTeX và viết script; công cụ là Claude Code, riêng phần kiểm tra chéo dùng Kiro. Trong lịch sử của nhánh `main` tại commit `bf01f2c`, số commit mang dòng `Co-Authored-By: Claude` là 17/23 với `report/`, 6/15 với `presentations/final_report/` và 112/137 với `paper/`; đây là cận dưới. Phạm vi và cách kiểm tra nêu ở [AI_USAGE.md](AI_USAGE.md). Người đứng tên commit đọc lại và chịu trách nhiệm về nội dung.
 
 ## Quá trình
 
