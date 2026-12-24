@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+### Changed (24/12/2026, final submission)
+* Paper abstract, both languages: 249 words (the abbreviations MS, CI and MC are introduced in the body, not in the abstract).
+* Report, both languages: the cover, the pledge and the topic page carry the date of the final submission, 24/12/2026.
 ### Added (24/12/2026, supplementary literature search)
 * `references/literature_search_2026-12-24.csv`: the OpenAlex query repeated on IEEE Xplore (22 records, all already screened) and the
   ACM Digital Library (25 records, 7 new); none of the 7 new records meets the condition. Stated in `references/README.md`, the
