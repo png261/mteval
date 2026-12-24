@@ -23,7 +23,7 @@ The papers the team collected, read and used for the study. Each row links to th
 
 ## Literature search (2026-12-20)
 
-Run to check the claim that no prior work compares several MT criteria on the same per-pair data with suite size controlled (paper, Section II, Related Work). It was run after the claim had been written, so it checks the claim and was not its original basis. It does not cover IEEE Xplore, ACM DL or Google Scholar directly. Of the 95 records, 45 were excluded on their title alone.
+Run to check the claim that no prior work compares several MT criteria on the same per-pair data with suite size controlled (paper, Section II, Related Work). It was run after the claim had been written, so it checks the claim and was not its original basis. It did not cover IEEE Xplore or the ACM DL directly; these two were searched on 2026-12-24 (next section). Of the 95 records, 45 were excluded on their title alone.
 
 | Source | Query | Records |
 |:---|:---|:---|
@@ -31,6 +31,17 @@ Run to check the claim that no prior work compares several MT criteria on the sa
 | arXiv | title contains `metamorphic` and one of: testing, relation(s), coverage, test; abstract contains one of: adequacy, "mutation score", prioritization, "coverage criteria", "fault detection" | 20 |
 
 95 distinct records remain after removing duplicate titles. A record is relevant if it compares at least two adequacy criteria for MT against fault detection or mutation score on the same test pairs. Screening used the title and, for the closest records, the abstract; the seven closest records without an abstract in OpenAlex were read on 2026-12-23 (abstract from the publisher page; for Srinivasan and Kanewala, the full text of the preprint arXiv:2209.00162), and none meets the condition; the decision for each record is in [literature_search_2026-12-20.csv](literature_search_2026-12-20.csv). No record meets the condition, apart from the MTEval dataset itself.
+
+## Supplementary search (2026-12-24)
+
+The OpenAlex query was repeated, on titles, on the two publisher databases, with the access of the university library (IEEE Xplore) and the open ACM Digital Library.
+
+| Source | Query | Records | Already among the 95 | New |
+|:---|:---|:---|:---|:---|
+| IEEE Xplore | "Document Title" contains `metamorphic` and one of the ten terms of the OpenAlex query | 22 | 22 | 0 |
+| ACM Digital Library | `Title:(metamorphic) AND Title:(...)` with the same ten terms; the search also matches word variants such as "effective" and "metamorphosis" | 25 | 18 | 7 |
+
+Of the 7 new records, 3 are not about metamorphic testing. The abstracts of the other 4 were read: a doctoral thesis that compares ways to prioritize metamorphic relations (Srinivasan; its paper version is among the 95) and three papers that propose or present MT techniques. None meets the condition; the decision for each is in [literature_search_2026-12-24.csv](literature_search_2026-12-24.csv). Not searched: Scopus (the team has no access), Web of Science and Google Scholar.
 
 ## Conventions
 

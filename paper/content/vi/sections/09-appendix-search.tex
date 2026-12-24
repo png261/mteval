@@ -1,8 +1,8 @@
-% 09-appendix-search: quy trình tìm tài liệu (nhận xét lần 4, Kịch bản 1, P0). Nguồn: references/README.md, references/literature_search_2026-12-20.csv.
+% 09-appendix-search: quy trình tìm tài liệu (nhận xét lần 4, Kịch bản 1, P0). Nguồn: references/README.md, references/literature_search_2026-12-20.csv và literature_search_2026-12-24.csv.
 \section*{Phụ lục: Quy trình tìm tài liệu}
 Chúng tôi tìm tài liệu để kiểm tra nhận định ở Mục~\ref{sec:related}: chưa có công trình nào so sánh nhiều tiêu chí MT trên cùng dữ liệu từng cặp với kích thước bộ test được kiểm soát.
 
-\textit{Nguồn và ngày tìm.} OpenAlex và arXiv, ngày 20/12/2026.
+\textit{Nguồn và ngày tìm.} OpenAlex và arXiv, ngày 20/12/2026; IEEE Xplore và ACM Digital Library, ngày 24/12/2026.
 
 \textit{Từ khoá và truy vấn.} Cả hai truy vấn đều yêu cầu tiêu đề có ``metamorphic''.
 \begin{itemize}
@@ -14,4 +14,6 @@ Chúng tôi tìm tài liệu để kiểm tra nhận định ở Mục~\ref{sec:
 
 \textit{Sàng lọc.} Sau khi bỏ các tiêu đề trùng, còn 95 kết quả. Chúng tôi loại 20 kết quả không về kiểm thử metamorphic và 45 kết quả mà tiêu đề cho thấy không so sánh tiêu chí đủ. Trong 30 kết quả còn lại, 29 được xét theo tóm tắt (một trong số đó theo toàn văn bản preprint) và một là bộ dữ liệu của chính chúng tôi. Không có công trình nào khác đạt tiêu chí.
 
-\textit{Giới hạn.} Việc tìm kiếm được thực hiện sau khi khẳng định về tính mới đã được viết, nên nó kiểm tra lại khẳng định này chứ không phải là cơ sở ban đầu của nó. Chúng tôi chưa tìm trực tiếp trên IEEE Xplore, ACM Digital Library, Scopus và Google Scholar. Công cụ AI đề xuất quyết định sàng lọc, và chưa có người thứ hai sàng lọc độc lập. Quyết định cho từng kết quả nằm trong thư mục \texttt{references/} của kho mã.
+\textit{Tìm bổ sung.} Ngày 24/12/2026, chúng tôi lặp lại truy vấn của OpenAlex, theo tiêu đề, trên IEEE Xplore (22 kết quả) và ACM Digital Library (25 kết quả; công cụ tìm ở đây khớp cả biến thể của từ, như ``effective''). Cả 22 kết quả của IEEE và 18 kết quả của ACM đã nằm trong 95 kết quả trên. Trong 7 kết quả mới, 3 kết quả không về kiểm thử metamorphic, và 4 kết quả còn lại được xét theo tóm tắt. Không kết quả nào đạt tiêu chí.
+
+\textit{Giới hạn.} Việc tìm kiếm được thực hiện sau khi khẳng định về tính mới đã được viết, nên nó kiểm tra lại khẳng định này chứ không phải là cơ sở ban đầu của nó. Chúng tôi chưa tìm trên Scopus (không có quyền truy cập), Web of Science và Google Scholar. Công cụ AI đề xuất quyết định sàng lọc, và chưa có người thứ hai sàng lọc độc lập. Quyết định cho từng kết quả nằm trong thư mục \texttt{references/} của kho mã.

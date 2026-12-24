@@ -38,7 +38,8 @@ Table~\ref{tab:search-keywords} lists the keywords and Table~\ref{tab:search-rou
     \midrule
     9 to 10 November & The assigned papers and their reference lists, Crossref & Keywords and the first list of references \\ \addlinespace
     20 November & Web search, arXiv, Semantic Scholar, Crossref, publication pages of the MC authors & Five survey papers by topic; studies that cite, replicate or criticize MC \\ \addlinespace
-    20 December & OpenAlex, arXiv & Check, with logged queries, that no earlier study has made the same comparison \\
+    20 December & OpenAlex, arXiv & Check, with logged queries, that no earlier study has made the same comparison \\ \addlinespace
+    24 December & IEEE Xplore, ACM Digital Library & Repeat the OpenAlex query on two publisher databases \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -80,9 +81,17 @@ The search round of 20 November also found no replication or empirical critique 
   \end{tabular}
 \end{table}
 
+\paragraph{Supplementary search on publisher databases}
+On 24 December, we repeated the OpenAlex query, on titles, on IEEE Xplore, through the university library's access, and on the ACM Digital Library.
+IEEE Xplore returned 22 records, all of them already among the 95.
+The ACM Digital Library returned 25 records, 18 of them already among the 95; its search also matches word variants such as ``effective'' and ``metamorphosis''.
+Of the 7 new records, 3 are not about metamorphic testing.
+We read the abstracts of the other 4: a doctoral thesis that compares ways to prioritize metamorphic relations, and three papers that propose or present metamorphic testing techniques.
+None compares adequacy criteria on the same test pairs with a fixed test-suite size.
+
 \paragraph{Limitations of the search}
-The exact queries and result counts of the first two rounds were not recorded, so only the third round can be repeated.
-We did not search IEEE Xplore, the ACM Digital Library, Scopus or Google Scholar directly.
+The exact queries and result counts of the first two rounds were not recorded, so only the third round and the supplementary search can be repeated.
+We did not search Scopus, to which we have no access, Web of Science or Google Scholar.
 The third round was run on 20 December, after the novelty claim had been written, so it checks the claim and was not its original basis; 45 of the 95 records were excluded on their title alone.
 Claude (Anthropic) was used to run the queries and group the records by keyword, and group members decided which papers were worth reading; no second reader screened the records independently.
 Some full texts are behind paywalls; when needed, we obtained the full version through the university library or asked a colleague with access to download it. For Liu et al.~\cite{liu2024mtcoverage}, we could read only the abstract, so their MTcoverage criterion is not evaluated.

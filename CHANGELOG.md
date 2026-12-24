@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### Added (24/12/2026, supplementary literature search)
+* `references/literature_search_2026-12-24.csv`: the OpenAlex query repeated on IEEE Xplore (22 records, all already screened) and the
+  ACM Digital Library (25 records, 7 new); none of the 7 new records meets the condition. Stated in `references/README.md`, the
+  novelty matrix, Section 2.1 of the report, slide 1.4 and the source of the paper appendix (which the paper PDF does not include). Scopus is not searched (no access).
 ### Added (23/12/2026, after the review of the third submission)
 * `experiments/full_v1/review3_checks.py` (`results/meta_v3/review3_checks.csv`): mean τ_b of branch coverage at k = 100
   (0.09 [0.05; 0.14]), Holm over the 19 changes of RQ2 (BCMD pooling: p = 0.32), RQ1 with the seven SIR programs as one unit
