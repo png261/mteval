@@ -56,6 +56,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Kiểm chứng lại trên 11 gói tải từ Zenodo (10 gói trùng khớp hoàn toàn) bằng một script tính độc lập; phân tích độ lệch của tập mutant và mutant dư thừa.
 - Sửa kill matrix chặt để loại cả ô timeout.
 - Viết bản nháp Mục III (sinh mutant và kill matrix), bảng các hệ thống và Hình 1; script số liệu Mục III.
+- *Dùng AI:* lịch sử git không ghi công cụ AI ở commit nào của Trang (26 commit, không có dòng `Co-Authored-By` của công cụ AI). Dòng này do nhóm trưởng ghi theo lịch sử git ngày 24/12/2026; Trang chưa tự khai phần dùng AI.
 - *Bằng chứng:* [nhánh `Trang.VTH262095M-sir-printtokens-results`](https://github.com/png261/mteval/tree/Trang.VTH262095M-sir-printtokens-results/runs), thư mục `runs/2026-11-27_sir_printtokens` và `runs/2026-12-03_robustness_mutant_bias`; [PR #15](https://github.com/png261/mteval/pull/15) (Mục III, bảng các hệ thống, Hình 1 và script số liệu); commit [`b50a514`](https://github.com/png261/mteval/commit/b50a514) (kill matrix chặt loại ô timeout).
 
 **Nguyễn Nho Quốc Việt** — thành viên nhóm nhỏ 1
@@ -98,6 +99,7 @@ Nhóm gồm 7 thành viên, do nhóm trưởng điều phối chung và chia th�
 - Phụ trách chạy và đánh giá các cách đo dựa trên lỗi và đa dạng.
 - Xây module phân tích gộp và bộ test cho meta-metric.
 - Chạy meta-metric trên dữ liệu thật và các gói Zenodo; chạy đánh giá TV3 trên bản full v1 và viết báo cáo.
+- *Dùng AI:* theo lịch sử git, một trong 13 commit của Huy có dòng `Co-Authored-By: Claude` (commit [`ca660a2`](https://github.com/png261/mteval/commit/ca660a2), gộp `main` vào nhánh `meta_metric` và chuyển tệp vào `code/`). Dòng này do nhóm trưởng ghi theo lịch sử git ngày 24/12/2026; Huy chưa tự khai phần dùng AI.
 - *Bằng chứng:* [nhánh `meta_metric`](https://github.com/png261/mteval/tree/meta_metric) (commit [`93f7165`](https://github.com/png261/mteval/commit/93f7165) và [`77187a9`](https://github.com/png261/mteval/commit/77187a9)), script [`run_tv3_evaluation.py`](https://github.com/png261/mteval/blob/main/code/experiments/run_tv3_evaluation.py) và [`run_tv3_full_v1.py`](https://github.com/png261/mteval/blob/main/code/experiments/run_tv3_full_v1.py).
 
 ## Báo cáo, slide và phần dùng AI
