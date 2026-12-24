@@ -112,4 +112,5 @@ Số trang ghi theo PDF của bản nộp lần 3. Kiểm lại mọi con số b
 - [ ] So các cách đo ở cùng chi phí theo đề xuất của Chen và cộng sự
 - [ ] Mở rộng sang hệ thống ngoài SIR (trình biên dịch, thư viện số học); khoảng 28 hệ thống cho ngưỡng 0,10
 - [ ] Đăng ký trước quy tắc kết luận
-- [ ] Tìm bổ sung trên IEEE Xplore, ACM Digital Library, Scopus
+- [x] Tìm bổ sung trên IEEE Xplore và ACM Digital Library (24/12: 22 và 25 kết quả, 7 bài mới, không bài nào đạt tiêu chí)
+- [ ] Tìm bổ sung trên Scopus (nhóm chưa có quyền truy cập) hoặc Web of Science

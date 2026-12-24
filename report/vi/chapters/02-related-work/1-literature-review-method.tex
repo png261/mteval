@@ -38,7 +38,8 @@ Bảng~\ref{tab:search-keywords} liệt kê các từ khóa và Bảng~\ref{tab:
     \midrule
     9 đến 10 tháng 11 & Các bài báo được giao và danh mục tài liệu tham khảo của chúng, Crossref & Từ khóa và danh sách tài liệu tham khảo đầu tiên \\ \addlinespace
     20 tháng 11 & Tìm kiếm web, arXiv, Semantic Scholar, Crossref, trang công bố của các tác giả MC & Năm bài tổng quan theo chủ đề; các nghiên cứu trích dẫn, lặp lại hoặc phê bình MC \\ \addlinespace
-    20 tháng 12 & OpenAlex, arXiv & Kiểm tra, kèm truy vấn được ghi lại, rằng chưa nghiên cứu nào trước đây thực hiện cùng phép so sánh này \\
+    20 tháng 12 & OpenAlex, arXiv & Kiểm tra, kèm truy vấn được ghi lại, rằng chưa nghiên cứu nào trước đây thực hiện cùng phép so sánh này \\ \addlinespace
+    24 tháng 12 & IEEE Xplore, ACM Digital Library & Lặp lại truy vấn của OpenAlex trên hai cơ sở dữ liệu của nhà xuất bản \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -80,9 +81,17 @@ Vòng tìm kiếm ngày 20 tháng 11 cũng không tìm thấy công trình tái 
   \end{tabular}
 \end{table}
 
+\paragraph{Tìm bổ sung trên cơ sở dữ liệu của nhà xuất bản}
+Ngày 24 tháng 12, chúng tôi lặp lại truy vấn của OpenAlex, theo tiêu đề, trên IEEE Xplore, qua quyền truy cập của thư viện trường, và trên ACM Digital Library.
+IEEE Xplore trả về 22 bản ghi, tất cả đều đã nằm trong 95 bản ghi ở trên.
+ACM Digital Library trả về 25 bản ghi, trong đó 18 bản ghi đã nằm trong 95 bản ghi ở trên; công cụ tìm ở đây khớp cả biến thể của từ, như ``effective'' và ``metamorphosis''.
+Trong 7 bản ghi mới, 3 bản ghi không về kiểm thử biến hình.
+Chúng tôi đọc phần tóm tắt của 4 bản ghi còn lại: một luận án tiến sĩ so sánh các cách xếp thứ tự ưu tiên quan hệ biến hình, và ba bài đề xuất hoặc giới thiệu kỹ thuật kiểm thử biến hình.
+Không bản ghi nào so sánh các tiêu chí độ đủ trên cùng các cặp kiểm thử với kích thước bộ kiểm thử được cố định.
+
 \paragraph{Hạn chế của việc tìm kiếm}
-Các truy vấn chính xác và số lượng kết quả của hai vòng đầu không được ghi lại, nên chỉ vòng thứ ba có thể lặp lại được.
-Chúng tôi không tìm trực tiếp trên IEEE Xplore, ACM Digital Library, Scopus và Google Scholar.
+Các truy vấn chính xác và số lượng kết quả của hai vòng đầu không được ghi lại, nên chỉ vòng thứ ba và lần tìm bổ sung có thể lặp lại được.
+Chúng tôi không tìm trên Scopus (không có quyền truy cập), Web of Science và Google Scholar.
 Vòng tìm thứ ba được làm ngày 20 tháng 12, sau khi khẳng định về tính mới đã được viết, nên nó kiểm tra lại khẳng định này chứ không phải là cơ sở ban đầu của nó; 45 trong 95 bản ghi bị loại chỉ qua tiêu đề.
 Claude (Anthropic) được dùng để chạy các truy vấn và gom các bản ghi theo từ khóa, còn việc chọn ra những bài đáng đọc là do các thành viên trong nhóm quyết định; chưa có người đọc thứ hai sàng lọc các bản ghi một cách độc lập.
 Một số toàn văn nằm sau tường phí; khi cần, chúng tôi lấy bản đầy đủ qua quyền truy cập thư viện của trường hoặc nhờ đồng nghiệp có quyền truy cập tải hộ. Với Liu và cộng sự~\cite{liu2024mtcoverage}, chúng tôi chỉ đọc được phần tóm tắt, nên tiêu chí MTcoverage của họ không được đánh giá.
