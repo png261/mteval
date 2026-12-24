@@ -81,4 +81,4 @@ Nhóm chỉ nộp bài sau khi thầy đồng ý. Các hướng theo gợi ý �
 | Tháng 3 đến 5/2027 | Thêm hệ thống và MR, thu thập lỗi thật | Bộ dữ liệu phiên bản 2 |
 | Tháng 6 đến 7/2027 | Trả lời RQ A đến RQ C | Kết quả cho bài mở rộng |
 
-Thành viên có nguyện vọng tiếp tục nghiên cứu cùng thầy: *(chưa điền, chờ từng thành viên xác nhận)*.
+Thành viên có nguyện vọng tiếp tục nghiên cứu cùng thầy: Nguyễn Hữu Phương, Nguyễn Khánh Chi và Dương Minh Đức.
