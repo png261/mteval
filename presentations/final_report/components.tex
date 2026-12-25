@@ -10,9 +10,9 @@
 \newcommand{\fS}{\fontsize{15}{17}\selectfont\bfseries}      % large number
 \newcommand{\hot}[1]{\textcolor{hustred}{\textbf{#1}}}       % term or number to look at first
 
-% ---------- Frame title in two lines ----------
-% \begin{frame}{\slidetitle{1.1. Topic}{Message of the slide}}
-\newcommand{\slidetitle}[2]{\lineskiplimit=-\maxdimen{\mdseries\fontsize{6.8}{6.8}\selectfont\color{white!82!hustred}#1}\\[-2.2bp]#2\strut}
+% ---------- Frame title: the topic only, larger than the default of the theme ----------
+% \begin{frame}{\slidetitle{1.1. Topic}}
+\newcommand{\slidetitle}[1]{\fontsize{15}{17}\selectfont#1}
 
 % ---------- Canvas ----------
 \newenvironment{canvas}

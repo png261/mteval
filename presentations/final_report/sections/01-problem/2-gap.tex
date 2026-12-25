@@ -1,5 +1,5 @@
-% One slide.
-\begin{frame}{\slidetitle{1.2. Khoảng trống nghiên cứu}{Chưa có phép so sánh công bằng giữa các cách đo}}
+% One slide. Table: paper/content/vi/sections/02-background/3-benchmark-gaps.tex (contents of each artifact).
+\begin{frame}{\slidetitle{1.2. Khoảng trống nghiên cứu}}
 \begin{canvas}
 \node[tx,text width=412bp] at (0,0) {MT chưa có bộ benchmark và khung đánh giá chung cho các cách đo độ đủ. Mỗi công trình tự đánh giá, nên:};
 \foreach \x/\i/\h/\t in {0/1/Không so sánh được/{Mỗi công trình dùng hệ thống, MR và cách tính lỗi riêng.},
@@ -10,13 +10,17 @@
   \node[cw,font=\fB\bfseries,text=hustink] at (\x+24,-30) {\h};
   \node[tx,text width=120bp] at (\x+7,-41) {\t};
 }
-\node[tx,font=\fB\bfseries,text=hustink] at (0,-91) {Ba bài báo được giao cùng hỏi: bằng chứng nào cho thấy kiểm thử đã đủ tốt?};
-\node[tx,font=\fT] at (0,-107) {\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{0bp}%
-\begin{tabular}{L{110bp}@{\hspace{8bp}}L{148bp}@{\hspace{8bp}}L{138bp}}
-\textbf{Bài báo} & \textbf{Nội dung} & \textbf{Điều nhóm rút ra} \\ \hline
-\textbf{Metamorphic Coverage (MC)}~\cite{ba2026mc} & Đếm phần mã mà đúng một trong hai bên của cặp test chạy qua & Cách đo mới cho MT; theo tìm hiểu của nhóm, chưa ai đánh giá lại độc lập \\ \rowrule
-\textbf{NameRTS}~\cite{wang2026namerts} & Chọn test hồi quy cho Python dựa vào tên & Chạy tới mã thay đổi chưa phải là phát hiện lỗi \\ \rowrule
-\textbf{Sinh test bằng LLM}~\cite{liang2026llmtestgen} & Tổng quan 95 nguồn, phân loại bằng chứng về một bộ test tốt & Báo cáo riêng kết quả với mutant và với lỗi cài sẵn \\ \rowrule
+\newcommand{\ok}{\textcolor{hgreen}{$\checkmark$}}\newcommand{\no}{\textcolor{hustred}{$\times$}}
+\node[tx,font=\fB\bfseries,text=hustink] at (0,-80) {\strut Các bộ dữ liệu hiện có chưa đủ để so sánh các cách đo của MT};
+\node[tx,font=\fT] at (0,-93) {\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{0bp}%
+\begin{tabular}{L{130bp}L{150bp}C{66bp}C{66bp}}
+\textbf{Bộ dữ liệu} & \textbf{Công bố những gì} & \textbf{Độ phủ từng bên} & \textbf{Ma trận kill} \\ \hline
+Defects4J~\cite{just2014defects4j,pearson2017fl} & Kiểm thử thông thường, không có cặp test MT & -- & \ok \\ \rowrule
+Artifact của MC~\cite{ba2026mcartifact} & Mã nguồn và bảng tổng hợp & \no & \no \\ \rowrule
+MR-Scout~\cite{xu2024mrscout} & Hơn 11.000 test có mã hóa MR & \no & \no \\ \rowrule
+Defect4MR~\cite{defect4mr2026artifact} & 34 cặp lỗi/bản sửa kèm MR & \no & \no \\ \rowrule
+Ba artifact MT khác~\cite{srinivasan2024artifact,li2026artifact,mtregression2023artifact} & Kết quả theo MR hoặc theo bộ test & \no & \no \\ \rowrule
 \end{tabular}};
+\bottombar{\textbf{Khoảng trống:} chưa bộ dữ liệu MT nào có cả độ phủ từng bên và ma trận kill cho từng cặp test.}
 \end{canvas}
 \end{frame}

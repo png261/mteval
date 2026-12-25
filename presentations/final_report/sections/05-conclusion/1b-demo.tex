@@ -1,41 +1,50 @@
-% One slide. Commands rehearsed on 20/12/2026 in a copy of the repository: about 3 seconds each, tables identical to the paper.
-\begin{frame}{\slidetitle{5.2. Tái lập kết quả (trình diễn công cụ)}{Tính lại kết quả chính chỉ trong vài giây}}
+% One slide. Left: dataset rebuild with the published image (code/REPRODUCE.md, section 4; factory-image workflow, 23/12/2026).
+% Right: experiment results (code/REPRODUCE.md, sections 2 and 3). size_ci.py, paper_v3.py and
+% seeded_fault_check.py and the tcas rerun rehearsed on 25/12/2026 in a fresh clone; 6,480 of 6,480 rows identical.
+\begin{frame}{\slidetitle{5.3. Tái lập kết quả (trình diễn công cụ)}}
 \begin{canvas}
 \newcommand{\pr}{\textcolor{hustgold}{\$}}
-\stackat{0}{0}{236}
-\shead{1. Tính lại RQ2 từ dữ liệu đã lưu}
-\node[term,text width=224bp] (last) at (cur) {\strut\pr{} cd code/experiments/full\_v1\\\strut\pr{} python size\_ci.py\\
-  \color{hline}\setlength{\tabcolsep}{3.2bp}\begin{tabular}{@{}rrrrrrrr@{}}
-  metric & n & tau\_raw & partial & change & lo & hi & positive \\
-  C\_branch & 11 & 0.506 & 0.127 & 0.379 & 0.317 & 0.440 & 11 \\
-  C\_line & 11 & 0.433 & 0.112 & 0.321 & 0.254 & 0.389 & 11 \\
-  MC\_line & 11 & 0.464 & 0.128 & 0.336 & 0.267 & 0.406 & 11
-  \end{tabular}};
-\coordinate (cur) at (last.south west);\skipdown{11}
-\shead{2. Sinh lại các bảng của RQ1, RQ2, RQ3}
-\node[term,text width=224bp] (last) at (cur) {\strut\pr{} python paper\_v3.py -{}-paper ../../../paper/content};
-\coordinate (cur) at (last.south west);\skipdown{11}
-\shead{3. RQ1 với lỗi cài sẵn}
-\node[term,text width=224bp] (last) at (cur) {\strut\pr{} python seeded\_fault\_check.py};
-\coordinate (cur) at (last.south west);\skipdown{5}
-\stext[note]{Chạy trong kho môn học \href{https://github.com/png261/mteval}{\color{hblue}github.com/png261/mteval}. Hướng dẫn: {\ttfamily code/INSTALL.md}, {\ttfamily code/REPRODUCE.md}.}
-% right
-\stackat{252}{0}{160}
-\shead{Đối chiếu với slide 4.5 (RQ2)}
+% left: dataset
+\badge{6}{-6}{1} \node[cw,font=\fB\bfseries,text=hustink] at (18,-6) {Tái lập dữ liệu: \texttt{mteval-dataset-builder}};
+\stackat{0}{-17}{198}
+\stext[note]{Docker image có sẵn gcc, gcovr, clang, Mull đúng phiên bản. Dựng lại gói tcas từ mã nguồn, rồi so từng ô với bản trên Zenodo.}
+\skipdown{2}
+\node[term,text width=186bp] (last) at (cur) {\strut\pr{} cd code\\
+  \strut\pr{} export IMAGE=ghcr.io/png261/\textbackslash\\\strut mteval-dataset-builder:v1.0\\
+  \strut\pr{} bash factory/release\_v1/sir/\textbackslash\\\strut rebuild\_check.sh tcas -{}-smoke};
+\coordinate (cur) at (last.south west);\skipdown{6}
 \stext[font=\fT]{\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{0bp}%
-\begin{tabular}{L{67bp}*{3}{C{31bp}}}
-\textbf{$\tau_b$} & \textbf{Thả cỡ} & \textbf{Khử cỡ} & \textbf{Giảm} \\ \hline
-Độ phủ nhánh & \textbf{0,51} & \textbf{0,13} & \textbf{0,38} \\ \rowrule
-Độ phủ dòng & 0,43 & 0,11 & 0,32 \\ \rowrule
-MC & 0,46 & 0,13 & 0,34 \\ \rowrule
+\begin{tabular}{L{44bp}L{94bp}L{58bp}}
+\textbf{Chế độ} & \textbf{Dựng lại} & \textbf{Thời gian} \\ \hline
+{\ttfamily -{}-smoke} & 200 cặp test đầu & khoảng 2 phút \\ \rowrule
+{\ttfamily -{}-full} & toàn bộ gói tcas & 25--40 phút \\ \rowrule
 \end{tabular}}
-\skipdown{6}
-\shead{Chạy công cụ trên tcas (khoảng 15 phút)}
-\node[term,text width=148bp] (last) at (cur) {\strut\pr{} mteval dataset download tcas\\\strut\pr{} mteval dataset validate tcas \textbackslash\\
-  \strut\hspace*{12bp}\textcolor{hline}{-{}-verify-hashes}\\\strut\pr{} mteval evaluate -{}-subject tcas \textbackslash\\\strut\hspace*{12bp}\textcolor{hline}{-{}-metric MC\_line -{}-suite-size 100}};
-\coordinate (cur) at (last.south west);\skipdown{5}
-\sitem[font=\fT]{Công cụ: mteval 1.2.0, \href{https://github.com/mteval-bench/mteval}{\color{hblue}github.com/mteval-bench/mteval}}
-\sitem[font=\fT]{Chạy lại phân tích chính từ mã sạch: 90.720 giá trị $\tau_b$, lệch nhiều nhất 0,0005}
-\sitem[font=\fT]{Thư mục {\ttfamily evidence/} nối từng khẳng định với dữ liệu nguồn}
+\skipdown{4}
+\sitem[font=\fT]{Cả hai chế độ: \textbf{khớp 100\% số ô} (GitHub Actions, 23/12)}
+\sitem[font=\fT]{Hiện chỉ gói tcas có script tự động}
+\sitem[font=\fT]{Cần cài Docker. Hai cột đều bắt đầu từ thư mục gốc của kho mã}
+% right: experiments
+\draw[hline,line width=0.6bp] (206,0) -- (206,-194);
+\badge{220}{-6}{2} \node[cw,font=\fB\bfseries,text=hustink] at (232,-6) {Tái lập kết quả thí nghiệm};
+\stackat{214}{-17}{198}
+\shead[font=\fT\bfseries]{a. Cài đặt và tính lại các bảng (khoảng 1 phút)}
+\node[term,text width=186bp] (last) at (cur) {\strut\pr{} cd code \&\& python3 -m venv .venv\\
+  \strut\pr{} source .venv/bin/activate\\
+  \strut\pr{} pip install -e .\\
+  \strut\pr{} cd experiments/full\_v1\\
+  \strut\pr{} python size\_ci.py\hfill\textcolor{hline}{\# RQ2: 0.51 -> 0.13}\\
+  \strut\pr{} python paper\_v3.py\hfill\textcolor{hline}{\# RQ1, RQ3}\\
+  \strut\pr{} python seeded\_fault\_check.py\hfill\textcolor{hline}{\# RQ1}};
+\coordinate (cur) at (last.south west);\skipdown{4}
+\shead[font=\fT\bfseries]{b. Chạy tiếp thí nghiệm trên tcas (khoảng 15 phút)}
+\node[term,text width=186bp] (last) at (cur) {\strut\pr{} export MTEVAL\_DATA\_DIR=/tmp/mteval\\
+  \strut\pr{} export MTEVAL\_OUT\_DIR=/tmp/rerun\\
+  \strut\pr{} mteval dataset download tcas\\
+  \strut\pr{} python make\_suites.py -{}-subjects tcas\\
+  \strut\pr{} python score\_metrics.py -{}-subject tcas\\
+  \strut\pr{} python meta\_eval.py -{}-subjects tcas\\
+  \strut\pr{} python ../../tools/repro/compare\_results.py \textbackslash\\\strut\hspace*{10bp}/tmp/rerun -{}-subjects tcas};
+\coordinate (cur) at (last.south west);\skipdown{3}
+\sitem[font=\fT]{\textbf{6.480/6.480} giá trị $\tau_b$ khớp với bản đã công bố}
 \end{canvas}
 \end{frame}
