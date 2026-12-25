@@ -1,16 +1,8 @@
 % One slide.
-\begin{frame}{\slidetitle{1.3. Câu hỏi nghiên cứu và đóng góp}{Ba câu hỏi nghiên cứu, hai đóng góp}}
+\begin{frame}{\slidetitle{1.3. Đóng góp và câu hỏi nghiên cứu}}
 \begin{canvas}
-\node[tx,font=\fB\bfseries,text=hustink] at (0,0) {\strut Câu hỏi nghiên cứu};
-\foreach \y/\n/\s/\t in {-14/RQ1//{Với các bộ test \textbf{cùng cỡ}, có cách đo nào phản ánh khả năng phát hiện lỗi tốt hơn độ phủ nhánh không?},
-                         -66/RQ2//{Kết quả của một cách đo thay đổi bao nhiêu \textbf{theo cách đánh giá}?},
-                         -118/RQ3/thăm dò/{Lợi thế so với độ phủ nhánh có \textbf{khác nhau giữa các hệ thống} không, và có đoán trước được không?}} {
-  \card{0}{\y}{204}{\y-46}
-  \node[tx,anchor=west,text width=34bp] at (8,\y-23) {{\fM\color{hustred}\n}\ifx\s\empty\else\\[-1bp]{\fN\color{hmuted}\s}\fi};
-  \node[tx,anchor=west,text width=150bp] at (46,\y-23) {\t};
-}
-\node[tx,note,text width=204bp] at (0,-171) {Mỗi câu hỏi có quy tắc kết luận bằng số, nên có thể trả lời ``không''.};
-% contributions
+% left: contributions
+\begin{scope}[shift={(-222,0)}]
 \node[tx,font=\fB\bfseries,text=hustink] at (222,0) {\strut Đóng góp};
 \badge{228}{-22}{1} \node[cw,font=\fB\bfseries,text=hustink] at (240,-22) {Benchmark và framework MTEval};
 \foreach \x/\v/\l in {240/11/{hệ thống C/C++},300/49.604/{cặp test hợp lệ},362/44.403/{mutant}}
@@ -21,5 +13,18 @@
 \sitem{Đo ảnh hưởng của cách đánh giá: chỉ riêng cỡ bộ test làm $\tau_b$ lệch \textbf{+0,38}}\skipdown{2}
 \sitem{Đề xuất quy trình đánh giá năm bước}\skipdown{2}
 \sitem{Kiểm tra thêm với lỗi không phải mutant: 132 lỗi cài sẵn và 83 lỗi thật}
+\end{scope}
+% right: research questions
+\begin{scope}[shift={(208,0)}]
+\node[tx,font=\fB\bfseries,text=hustink] at (0,0) {\strut Câu hỏi nghiên cứu};
+\foreach \y/\n/\s/\t in {-14/RQ1//{Với các bộ test \textbf{cùng cỡ}, có cách đo nào phản ánh khả năng phát hiện lỗi tốt hơn độ phủ nhánh không?},
+                         -66/RQ2//{Kết quả của một cách đo thay đổi bao nhiêu \textbf{theo cách đánh giá}?},
+                         -118/RQ3/thăm dò/{Lợi thế so với độ phủ nhánh có \textbf{khác nhau giữa các hệ thống} không, và có đoán trước được không?}} {
+  \card{0}{\y}{204}{\y-46}
+  \node[tx,anchor=west,text width=34bp] at (8,\y-23) {{\fM\color{hustred}\n}\ifx\s\empty\else\\[-1bp]{\fN\color{hmuted}\s}\fi};
+  \node[tx,anchor=west,text width=150bp] at (46,\y-23) {\t};
+}
+\node[tx,note,text width=204bp] at (0,-171) {Mỗi câu hỏi có quy tắc kết luận bằng số, nên có thể trả lời ``không''.};
+\end{scope}
 \end{canvas}
 \end{frame}

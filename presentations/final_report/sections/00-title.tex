@@ -20,24 +20,36 @@
 \end{tikzpicture}
 \end{frame}}
 
-% Agenda. Each \section stores the number of the first slide of its part (labels part1 ... part5), so the slide ranges follow the deck.
-\makeatletter
-\AtBeginSection{\immediate\write\@auxout{\string\newlabel{part\thesection}{{\the\numexpr\value{framenumber}+1\relax}{}{}{}{}}}}
-\makeatother
+% \agenda{n}: the five parts; part n is highlighted, 0 highlights all of them and shows the slide ranges (agenda slide).
 \newcommand{\partslides}[2]{\getrefnumber{#1}--\the\numexpr\getrefnumber{#2}-1\relax}
-\begin{frame}{\slidetitle{Cấu trúc báo cáo}{Nội dung}}
-\begin{canvas}
-\foreach \i/\h/\d/\s in {1/{Đặt vấn đề}/{Bối cảnh MT, khoảng trống nghiên cứu, câu hỏi nghiên cứu và đóng góp, tính mới}/{\partslides{part1}{part2}},
+\newcommand{\agenda}[1]{%
+\foreach \i/\h/\d/\s in {1/{Đặt vấn đề}/{Bối cảnh MT, khoảng trống nghiên cứu, đóng góp và câu hỏi nghiên cứu, tính mới}/{\partslides{part1}{part2}},
                          2/{Cơ sở lý thuyết}/{Độ phủ, mutant, mutation score; năm nhóm cách đo}/{\partslides{part2}{part3}},
                          3/{Phương pháp}/{Benchmark sáu bước, các hệ thống, khung đánh giá, cải tiến, tính chất và phản ví dụ, bootstrap và Holm}/{\partslides{part3}{part4}},
                          4/{Thực nghiệm và kết quả}/{Thiết lập, RQ1 (kể cả lỗi cài sẵn), RQ2, RQ3, kiểm tra chéo, kết quả âm, thảo luận}/{\partslides{part4}{part5}},
-                         5/{Kết luận}/{Kết luận, tái lập kết quả (trình diễn công cụ), tài liệu tham khảo, hỏi đáp}/{\getrefnumber{part5}--\insertmainframenumber}} {
+                         5/{Kết luận}/{Kết luận, hạn chế, tái lập kết quả (trình diễn công cụ), tài liệu tham khảo, hỏi đáp}/{\getrefnumber{part5}--\insertmainframenumber}} {
   \pgfmathsetmacro\y{-20-38.5*(\i-1)}
-  \node[circle,fill=hustred,text=white,font=\fM,inner sep=0,minimum size=23bp] at (12,\y) {\i};
-  \node[cw,font=\fM,text=hustink] at (34,\y+6) {\h};
-  \node[cw,font=\fT,text=hmuted] at (34,\y-8) {\d};
-  \node[ce,font=\fB\bfseries,text=hustink] at (412,\y+6) {Slide \s};
-  \ifnum\i<5 \sep{34}{412}{\y-19}\fi
-}
+  \colorlet{agbadge}{hustred}\colorlet{aghead}{hustink}\colorlet{agtext}{hmuted}
+  \ifnum#1>0 \ifnum\i=#1 \card[htint]{-6}{\y+17}{418}{\y-17}\colorlet{aghead}{hustred}\colorlet{agtext}{hink}%
+    \else \colorlet{agbadge}{hline}\colorlet{aghead}{hslate}\colorlet{agtext}{hslate}\fi\fi
+  \node[circle,fill=agbadge,text=white,font=\fM,inner sep=0,minimum size=23bp] at (12,\y) {\i};
+  \node[cw,font=\fM,text=aghead] at (34,\y+6) {\h};
+  \node[cw,font=\fT,text=agtext] at (34,\y-8) {\d};
+  \ifnum#1=0 \node[ce,font=\fB\bfseries,text=aghead] at (412,\y+6) {Slide \s};
+    \ifnum\i<5 \sep{34}{412}{\y-19}\fi\fi
+}}
+% Each \section stores the number of its first slide (labels part1 ... part5), so the slide ranges follow the deck,
+% then adds a divider slide that shows the current part.
+\makeatletter
+\AtBeginSection{\immediate\write\@auxout{\string\newlabel{part\thesection}{{\the\numexpr\value{framenumber}+1\relax}{}{}{}{}}}%
+\begin{frame}{\slidetitle{Phần \thesection. \insertsectionhead}}
+\begin{canvas}
+\agenda{\value{section}}
+\end{canvas}
+\end{frame}}
+\makeatother
+\begin{frame}{\slidetitle{Nội dung}}
+\begin{canvas}
+\agenda{0}
 \end{canvas}
 \end{frame}

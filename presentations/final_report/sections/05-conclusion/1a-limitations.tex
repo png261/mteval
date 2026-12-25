@@ -1,0 +1,17 @@
+% One slide. The three main limitations; source: paper/content/vi/sections/06-discussion/2-threats.tex
+\begin{frame}{\slidetitle{5.2. Hạn chế}}
+\begin{canvas}
+\foreach \i/\h/\t/\c in {1/{Mutant thay cho lỗi thật}/{Các cặp test SQLite chỉ phát hiện 1 trong 83 lỗi thật, quá ít để làm đáp án.}/{Kết luận là về mutant, chưa phải về lỗi thật.},
+                         2/{Còn ít hệ thống}/{Có 11 hệ thống C/C++. Cần khoảng \vNeedMC{} hệ thống để thấy lợi thế 0,046 của MC.}/{MC chưa kết luận được.},
+                         3/{Bộ test ngẫu nhiên}/{Bộ test được rút ngẫu nhiên với cỡ cố định, không được chọn theo tiêu chí.}/{Chỉ nói về việc xếp hạng các bộ test ngẫu nhiên cùng cỡ.}} {
+  \pgfmathsetmacro\y{-66*(\i-1)}
+  \card{0}{\y}{412}{\y-58}
+  \node[circle,fill=hustred,text=white,font=\fM,inner sep=0,minimum size=23bp] at (22,\y-29) {\i};
+  \node[tx,font=\fM,text=hustink] at (46,\y-8) {\strut\h};
+  \node[tx,text width=200bp] at (46,\y-25) {\strut\t};
+  \draw[hline,line width=0.6bp] (262,\y-9) -- (262,\y-49);
+  \node[tx,font=\fH,text=hustred] at (274,\y-9) {\strut Ảnh hưởng tới kết luận};
+  \node[tx,text width=128bp] at (274,\y-25) {\strut\c};
+}
+\end{canvas}
+\end{frame}

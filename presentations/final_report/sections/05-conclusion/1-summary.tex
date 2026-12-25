@@ -1,25 +1,19 @@
-% One slide. Plan after the course: section 6 of the course notice for the final defense; progress: REVIEW_RESPONSE.md.
-\begin{frame}{\slidetitle{5.1. Kết luận và hướng phát triển}{Độ phủ nhánh là điểm khởi đầu rẻ, nhưng $\tau_b$ chỉ 0,09}}
+% One slide. Progress: REVIEW_RESPONSE.md.
+\begin{frame}{\slidetitle{5.1. Kết luận}}
 \begin{canvas}
-\foreach \x/\n/\t in {0/RQ1/{\textbf{Không cách đo nào} chắc chắn hơn độ phủ nhánh; MC chưa kết luận được. Cùng cỡ, mọi cách đo tương quan thấp với MS.},
-                      141/RQ2/{Không cố định cỡ bộ test đẩy $\tau_b$ của độ phủ nhánh từ \textbf{0,13 lên 0,51}.},
-                      282/RQ3/{Lợi thế của MC \textbf{thay đổi theo hệ thống}; chưa đặc trưng nào đoán trước được.}} {
-  \card{\x}{0}{\x+130}{-59}
-  \node[tx,font=\fM,text=hustred] at (\x+8,-4) {\strut\n}; \node[tx,text width=116bp] at (\x+8,-17) {\strut\t};
+\foreach \x/\n/\v/\c/\t in {0/RQ1/{0,09}/{$\tau_b$ của độ phủ nhánh, cùng cỡ}/{\textbf{Không cách đo nào} chắc chắn hơn độ phủ nhánh; MC chưa kết luận được. Cùng cỡ, mọi cách đo tương quan thấp với MS.},
+                      141/RQ2/{0,13 $\to$ 0,51}/{$\tau_b$ khi không cố định cỡ}/{Không cố định cỡ bộ test làm tương quan của độ phủ nhánh \textbf{tăng gần bốn lần}.},
+                      282/RQ3/{+0,45 / $-$0,28}/{$\Delta\tau$ của MC: replace / tot\_info}/{Lợi thế của MC \textbf{thay đổi theo hệ thống}; chưa đặc trưng nào đoán trước được.}} {
+  \card{\x}{0}{\x+130}{-98}
+  \node[tx,font=\fM,text=hustred] at (\x+8,-5) {\strut\n};
+  \node[tx,font=\fS,text=hustink] at (\x+8,-20) {\strut\v};
+  \node[tx,note,text width=118bp] at (\x+8,-40) {\strut\c};
+  \node[tx,text width=116bp] at (\x+8,-53) {\strut\t};
 }
-\node[tx,text width=412bp] at (0,-66) {\strut\textbf{Với người nghiên cứu:} hệ số tương quan cao chỉ có nghĩa khi cỡ bộ test được cố định và mốc so sánh đủ mạnh.};
-\node[tx,font=\fB\bfseries,text=hustink] at (0,-85) {\strut Phương án phát triển bài báo sau học phần (dự kiến)};
-\draw[hline,line width=1bp] (3,-103) -- (202,-103);
-\foreach \x/\d/\t in {0/{1/2027}/{Hoàn thiện bài theo góp ý cuối kỳ},52/{2/2027}/{Viết bài về bộ dữ liệu},104/{3--5/2027}/{Thêm khoảng 20 hệ thống, MR mới, lỗi thật},156/{6--7/2027}/{Trả lời ba câu hỏi mới}} {
-  \fill[hustred] (\x+3,-103) circle[radius=2.8bp];
-  \node[tx,font=\fT\bfseries,text=hustred] at (\x,-109) {\strut\d}; \node[tx,font=\fT,text width=49bp] at (\x,-119) {\strut\t};
-}
-\card[htint]{216}{-86}{412}{-160}
-\stackat{224}{-91}{182}
-\shead[font=\fT\bfseries]{Ba câu hỏi mới, chốt quy tắc trước khi chạy}\skipdown{1}
-\stext[font=\fT]{\hot{A.} MC có hơn độ phủ nhánh từ 0,10 trở lên không? (cần khoảng 30 hệ thống)}
-\stext[font=\fT]{\hot{B.} Kết hợp MC với độ phủ nhánh có tốt hơn từng cách đo không?}
-\stext[font=\fT]{\hot{C.} Thứ hạng trên mutant có giữ được trên lỗi thật không?}
+\stackat{0}{-111}{412}
+\sitem{\textbf{Với người kiểm thử:} bắt đầu từ độ phủ nhánh; chỉ dùng MC làm cách đo bổ sung, sau khi đã so với độ phủ nhánh trên chính hệ thống đó.}
+\skipdown{3}
+\sitem{\textbf{Với người nghiên cứu:} hệ số tương quan cao chỉ có nghĩa khi cỡ bộ test được cố định và mốc so sánh đủ mạnh.}
 \bottombar{\textbf{Tiến độ:} đã xử lý 26/28 góp ý của thầy (tính đến 20/12). Còn lại: tìm tài liệu trên Scopus, và chọn nơi nộp bài. Nhóm chỉ nộp bài sau khi thầy đồng ý.}
 \end{canvas}
 \end{frame}

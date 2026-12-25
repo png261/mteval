@@ -1,7 +1,7 @@
 # Final presentation (Slide bảo vệ)
 
 Deliverable 3 of section IV of the course guide, on the **HUST_Beamer** theme (same look as `../2nd_report.pdf`).
-Final deck (updated on 23/12/2026 after the review of the third submission); the PDF is [`../final_report.pdf`](../final_report.pdf).
+Final deck (updated on 25/12/2026 for the defence); the PDF is [`../final_report.pdf`](../final_report.pdf).
 
 ## Where to edit
 
