@@ -1,16 +1,22 @@
-% One slide. Mean tau_b on the 10 common systems: code/experiments/full_v1/results/meta/table4_rq1.csv (k = 100; C_line is constant on tcas).
+% One slide in two steps. Mean tau_b on the 10 common systems: code/experiments/full_v1/results/meta/table4_rq1.csv (k = 100; C_line is constant on tcas).
 \begin{frame}{\slidetitle{3.4. Cải tiến so với nghiên cứu trước}}
 \begin{canvas}
+% step 2: the three rows explained in the talk are framed, the other rows turn grey
+\only<1>{\colorlet{dimtext}{hink}\colorlet{dimsoft}{hmuted}}\only<2>{\colorlet{dimtext}{hslate!70}\colorlet{dimsoft}{hslate!70}}
 \node[tx,font=\fT] at (0,0) {\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{4bp}%
 \begin{tabular}{L{58bp}L{88bp}>{\columncolor{htint}}L{114bp}L{120bp}}
 \textbf{Khía cạnh} & \textbf{Nghiên cứu trước} & \textbf{MTEval} & \textbf{Bằng chứng trong thực nghiệm} \\ \hline
-\textbf{Dữ liệu} & \textcolor{hmuted}{Kết quả tổng theo MR hoặc theo bộ test} & Từng cặp test, độ phủ từng bên, từng mutant & 49.604 cặp test, 11/11 gói đạt kiểm tra \\ \rowrule
+\textcolor{dimtext}{\textbf{Dữ liệu}} & \textcolor{dimsoft}{Kết quả tổng theo MR hoặc theo bộ test} & \textcolor{dimtext}{Từng cặp test, độ phủ từng bên, từng mutant} & \textcolor{dimtext}{49.604 cặp test, 11/11 gói đạt kiểm tra} \\ \rowrule
 \textbf{Cỡ bộ test} & \textcolor{hmuted}{Phần lớn không cố định} & Cố định $k$, thử 25, 50 và 100 & $\tau_b$ của độ phủ nhánh: 0,51 khi thả cỡ, 0,13 khi đã khử cỡ \\ \rowrule
 \textbf{Mốc so sánh} & \textcolor{hmuted}{Phần lớn là độ phủ dòng} & Độ phủ nhánh, mốc mạnh hơn trên dữ liệu này & $\tau_b$ trung bình trên 10 hệ thống chung: nhánh 0,10, dòng 0,07 \\ \rowrule
 \textbf{Đáp án} & \textcolor{hmuted}{Mỗi bài một kiểu} & Một đáp án chung, bỏ kill do crash và timeout & DuckDB: từ 940 còn 613 mutant bị kill \\ \rowrule
-\textbf{Kết luận} & \textcolor{hmuted}{``Có tương quan''} & Cận trên của lợi thế, có hiệu chỉnh Holm & Kiểm định cũ 0/887, tính lại 9/36 có ý nghĩa \\ \rowrule
-\textbf{Kiểm chứng\newline công cụ} & \textcolor{hmuted}{Ít nêu} & Đối chứng bằng điểm ngẫu nhiên, so với mã gốc, ghi nguồn từng cách đo & Điểm ngẫu nhiên: $\tau_b=-0{,}02$; hàm MC trùng mã của tác giả \\ \rowrule
+\textcolor{dimtext}{\textbf{Kết luận}} & \textcolor{dimsoft}{``Có tương quan''} & \textcolor{dimtext}{Cận trên của lợi thế, có hiệu chỉnh Holm} & \textcolor{dimtext}{Kiểm định cũ 0/887, tính lại 9/36 có ý nghĩa} \\ \rowrule
+\textcolor{dimtext}{\textbf{Kiểm chứng\newline công cụ}} & \textcolor{dimsoft}{Ít nêu} & \textcolor{dimtext}{Đối chứng bằng điểm ngẫu nhiên, so với mã gốc, ghi nguồn từng cách đo} & \textcolor{dimtext}{Điểm ngẫu nhiên: $\tau_b=-0{,}02$; hàm MC trùng mã của tác giả} \\ \rowrule
 \end{tabular}};
+\only<2>{\foreach \i/\a/\b in {1/-33/-54,2/-54.5/-75.5,3/-76/-97} {
+  \draw[hustred,line width=1.3bp,rounded corners=4bp] (-3,\a) rectangle (415,\b);
+  \badge{-12}{{(\a+\b)/2}}{\i}
+}}
 \bottombar{Các lựa chọn này khiến một cách đo mới khó thắng hơn, nên nếu có kết quả thắng thì kết quả đó đáng tin hơn.}
 \end{canvas}
 \end{frame}
