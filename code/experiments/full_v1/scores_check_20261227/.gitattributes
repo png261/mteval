@@ -1,0 +1,2 @@
+# Keep the bytes exactly as on the server, so manifest.sha256 stays valid on every OS
+* -text
