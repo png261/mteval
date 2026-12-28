@@ -35,8 +35,10 @@ Table~\ref{tab:raw-score-check} compares $\tau_b$ recomputed from the files with
 \end{table}
 
 Reproducing the published Z3 numbers therefore needs the 9 corrected files.
-The check has three further limits.
-The MR lists were not compared with \path{mrs.csv} in the data packages.
+The MR column of every score file also matches \path{mr_spec.json} and \path{pairs.json} in the 11 data packages on Zenodo,
+and the SHA-256 values of the packages equal those in the catalog of the repository.
+
+The check has two further limits.
 Z3 with $m = 1$ and $2$ has no scores under the corrected ground truth.
 The column \path{MTcov} is a provisional implementation: its definition has not been verified against the paper of Liu et al.~\cite{liu2024mtcoverage},
 so this report draws no conclusion from it.

@@ -1,0 +1,12 @@
+subject,package,sha256,sha256_equals_catalog,M_s,mrs_in_mr_spec,pairs_json_same_mrs,score_files_checked,score_files_mismatch
+duckdb,mteval_duckdb_v1.tar.gz,4c50f1ca0c365a8e52af9796d2a8b3d0d63f73c634d2b4fa355e5add87a01674,True,6,aggregate+distinct+groupby+having+norec+where,True,54,0
+grep,mteval_grep_v1.tar.gz,1c6528d96cb43bcd35c24a4c3d5515a0a8554bb8c5eb675e53244aa97b2dd32d,True,6,cao_mr1+cao_mr3+cao_mr6+xie_mr1+xie_mr2+xie_mr3,True,54,0
+print_tokens,mteval_printtokens_v1.tar.gz,eda639a9e9cc6164d3b0c08359fbd6e60dbf6525768f8030151bb6ffd777d7cc,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+print_tokens2,mteval_printtokens2_v1.tar.gz,a5916432cad33f2ad73c69c9db32a845e9b23af41d78bad33216e2364bbc14e5,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+replace,mteval_replace_v1.tar.gz,438135f87480304764dee8b8e5d1870ddd77e10fd355c4d5f59bd0f744a8a29f,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+schedule,mteval_schedule_v1.tar.gz,0d627768517bb85d6e768ee38630a287e634bcf61894dece13ba5f5854e207c8,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+schedule2,mteval_schedule2_v1.tar.gz,29661cc994ddefd6430860ce9fbc447944c6555e0688b47d8f9fe5ee2ad47d91,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+sqlite,mteval_sqlite_v1.tar.gz,9d3a5ea4486b2c563908ffe2a964e5c8d022eb8e2cc6f67f35522918c443ea33,True,6,aggregate+distinct+groupby+having+norec+where,True,54,0
+tcas,mteval_tcas_v1.tar.gz,27c848b6ab317de80eba6ed2d0c477419f1c3c0e9ba5097edd850eafe1cc9c6b,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+totinfo,mteval_totinfo_v1.tar.gz,a0362a2eab44d9a6d9720532eaa015662ccbe26a2100c255a5d553eafbde61b4,True,3,xie_mr1+xie_mr2+xie_mr3,True,27,0
+z3,mteval_z3_v1.tar.gz,dff4a5782cddb5de4d6ebefc9e8e68828aad91ed03a5f5c5b33a3d206c8e3b30,True,3,fusion_sat+fusion_unsat+sae,True,36,0

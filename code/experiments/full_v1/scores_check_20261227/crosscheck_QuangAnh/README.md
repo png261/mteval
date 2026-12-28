@@ -10,6 +10,20 @@ Người kiểm tra: Nguyễn Đình Quang Anh. Người tìm và đẩy dữ li
 - **Cần:** ai có gói công cụ (email của thầy hoặc nhóm trưởng Phương) gửi cho người chạy việc 2 và việc 3.
 - Trước khi có gói này, mọi kiểm tra trong thư mục này không phải kết quả V1.1.
 
+## Danh sách MR (28/12/2026)
+
+Đối chiếu với 11 gói công khai của Zenodo 10.5281/zenodo.24424157 (`mr_check.csv`):
+
+| Kiểm tra | Kết quả |
+|---|---|
+| SHA-256 của gói so với `code/mteval/data/catalog.json` | 11/11 khớp |
+| MR trong `mr_spec.json` trùng MR trong `pairs.json` | 11/11 |
+| Cột `mrs` của 378 tệp máy chủ và 9 tệp Z3 sửa: đúng mọi tổ hợp m MR của gói, không có MR lạ | 387/387 tệp |
+| M_s | 6 với duckdb, grep, sqlite; 3 với tám hệ thống còn lại |
+
+Đối chiếu dùng `mr_spec.json` và `pairs.json`, không phải `mrs.csv` của công cụ V1.1. Phần này trùng việc 6, người phụ trách việc 6 có thể dùng lại.
+Chạy lại: `python -I mr_check.py <thư mục 11 gói> <thư mục chứa scores và z3_scores_96> <catalog.json> <tệp ra>`.
+
 ## Cập nhật: đã có bản Z3 sửa đáp án
 
 Sau lần kiểm đầu, thư mục chép từ Drive của nhóm có thêm `z3_scores_96/` (9 tệp, m = 3). Phần còn lại của thư mục giống hệt `scores/` trên git.
@@ -61,7 +75,7 @@ Cả 36 hệ số lệch đều thuộc Z3 (9 tệp × 2 tiêu chí × 2 đáp �
 ## Chưa làm được
 
 - Chạy công cụ V1.1 và đối chiếu `manifest.csv` của tôi với bản của việc 2 (việc 2 chưa có `manifest.csv`).
-- Đối chiếu cột `mrs` với `mrs.csv` trong gói dữ liệu Zenodo (tôi không có gói trên máy này).
+- Đối chiếu cột `mrs` với `mrs.csv` của gói công cụ V1.1 (chưa có). Đã đối chiếu với gói Zenodo, xem mục "Danh sách MR".
 
 ## Cần nhóm trưởng quyết định
 

@@ -65,6 +65,8 @@ Update: the corrected Z3 files (m = 3) are now in `z3_scores_96/`. With them all
 
 **V1.1 tool package: not obtained yet (28/12/2026).** It is a separate package from the advisor (`START.cmd`, `expected_files.csv`), not the code release: the `v1.1` and `v1.1.1` releases of mteval-bench/mteval have no attached files and the `v1.1.1` tree has neither file.
 
+MR lists (28/12/2026): the `mrs` column of all 387 score files matches `mr_spec.json` and `pairs.json` of the 11 Zenodo packages, and the package SHA-256 values equal the catalog (`crosscheck_QuangAnh/mr_check.csv`).
+
 ## Contents
 
 - `scores/`: 778 files (378 `*.csv.gz`, 378 `*.faults.npz`, and `columns.json` and `timing.json` for each system)
