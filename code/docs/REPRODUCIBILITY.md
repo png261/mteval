@@ -42,7 +42,7 @@ Without Docker, `tools/repro/reproduce_all.sh [--quick|--full]` runs the same st
 Python 3.10, 3.11 or 3.12.
 
 ```bash
-git clone https://github.com/png261/mteval.git
+git clone https://github.com/mteval-bench/mteval.git
 cd mteval/code
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
