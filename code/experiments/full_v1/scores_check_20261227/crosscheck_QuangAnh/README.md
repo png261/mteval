@@ -10,6 +10,14 @@ Người kiểm tra: Nguyễn Đình Quang Anh. Người tìm và đẩy dữ li
 - **Cần:** ai có gói công cụ (email của thầy hoặc nhóm trưởng Phương) gửi cho người chạy việc 2 và việc 3.
 - Trước khi có gói này, mọi kiểm tra trong thư mục này không phải kết quả V1.1.
 
+## Việc còn lại (28/12/2026)
+
+| Việc | Trạng thái | Cần gì |
+|---|---|---|
+| Chạy công cụ V1.1 (tự kiểm tra, kiểm dữ liệu, đối chiếu `manifest.csv` với việc 2) | Chưa làm. **Việc 3 vì vậy chưa hoàn tất theo hướng dẫn** | Gói công cụ từ nhóm trưởng Phương hoặc thầy |
+| Báo nhóm về gói V1.1 và cột `MTcov` | Cần làm | `MTcov` là cài đặt tạm, chưa đối chiếu được công thức với bài Liu và cộng sự; nói rõ với thầy trước khi dùng làm tiêu chí Liu |
+| Pull request | Mở từ nhánh `anhndq262437m-crosscheck99` vào `main` | Review; PR gồm cả commit dữ liệu của Đức (nhánh `data/full-v1-scores`) |
+
 ## Danh sách MR (28/12/2026)
 
 Đối chiếu với 11 gói công khai của Zenodo 10.5281/zenodo.24424157 (`mr_check.csv`):
