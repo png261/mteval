@@ -7,3 +7,5 @@
 *.out
 *.spl
 *.synctex.gz
+arxiv-src/
+mteval-arxiv.tar.gz
