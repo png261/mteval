@@ -2,6 +2,8 @@
 
 ## Unreleased
 ### Changed (28/12/2026)
+* Paper, both languages: the disclosure of AI tools has its own section, "AI Use Statement", in place of "Acknowledgment", with new
+  wording.
 * Paper, both languages: the data availability paragraph names the release v1.1.1 of the official repository (v1.0 has no scripts for the
   tables and counts the SAE kills of Z3) and its folder `experiments/`. No result changes.
 ### Changed (24/12/2026, final submission)

@@ -23,7 +23,7 @@ sections/
   05-evaluation(.tex|/)      #   0-setup, 1-rq1-effectiveness, 2-rq2-composition, 3-rq3-systems  (one subsection per RQ)
   06-discussion(.tex|/)      #   1-guidelines, 2-threats
   07-conclusion(.tex|/)      #   1-summary, 2-availability
-  08-acknowledgment.tex      # use of AI tools
+  08-ai-use.tex              # AI use statement
   09-appendix-search.tex     # literature search (not \input by body.tex at present)
 tables/                      # table1-related, table2-subjects, table3-criteria, table4-rq1, table4b-meta-robust, table5-rq1-primary,
                              #   table6-rq3-identical, table-rq1-seeded, table-rq2-factors, table-checks; the table*-tv2-* files and
