@@ -363,7 +363,7 @@ If you use the MTEval dataset, please cite the Zenodo record (authors and metada
 
 ```bibtex
 @dataset{mteval2026,
-  author    = {Nguyễn, Hữu Phương and Nguyễn, Khánh Chi and Dương, Minh Đức and Vũ, Thị Hạnh Trang and Nguyễn, Đình Quang Anh and Nguyễn, Đức Huy and Nguyễn, Nho Quốc Việt and Huỳnh, Quyết Thắng},
+  author    = {Nguyen, Huu-Phuong and Nguyen, Khanh-Chi and Duong, Minh-Duc and Vu, Thi-Hanh-Trang and Nguyen, Dinh-Quang-Anh and Nguyen, Duc-Huy and Nguyen, Nho-Quoc-Viet and Huynh, Quyet-Thang},
   title     = {MTEval v1: metamorphic test pairs, coverage and mutant kill matrices},
   year      = {2026},
   version   = {v1.0},

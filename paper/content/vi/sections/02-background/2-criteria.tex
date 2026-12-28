@@ -25,7 +25,7 @@ Hình~\ref{fig:example} minh họa trên một cặp test phần mã mà các nh
   \item \textit{Đa dạng input}, nhóm 5, không cần chạy chương trình.
         TD là độ đa dạng văn bản giữa input nguồn và input follow-up~\cite{giramata2025fairness}.
         Test Set Diameter (TSDm) là độ đa dạng của cả bộ test, tính bằng khoảng cách nén~\cite{feldt2016diameter}.
-        Cả hai cần văn bản của input trong cặp, vốn không gói nào cũng có, nên chúng xác định trên ít hệ thống hơn.
+        Cả hai cần văn bản của input trong cặp. Lần chạy chính của chúng tôi chưa đọc được tham chiếu input của các gói đã phát hành: TSDm được chấm trên tên tệp input (sáu hệ thống), TD trên các chuỗi gần như không đổi (replace), còn trên các hệ thống khác cả hai là hằng số nên không xác định. Vì vậy kết quả của lần chạy này về hai cách đo đó không phải bằng chứng về độ đa dạng input (Mục~\ref{sec:rq1}).
         Với TD, chúng tôi chỉ tái hiện được hai trong sáu thành phần gốc là TF-IDF và độ đa dạng từ vựng; các thành phần còn lại cần mô hình ngôn ngữ.
 \end{itemize}
 Nhóm 2 và 3 cùng dựa trên khác biệt giữa hai lần chạy của một cặp, nên chúng tôi gọi chung chúng là \emph{các cách đo vi sai}.
