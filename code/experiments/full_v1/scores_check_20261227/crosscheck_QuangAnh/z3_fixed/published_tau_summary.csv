@@ -1,0 +1,11 @@
+level,group,source,values,matching
+per_seed,other ten,scores,84240,84240
+per_seed,"z3 m=1,2",scores,4320,1476
+per_seed,z3 m=3,scores,2160,684
+per_seed,z3 m=3,z3_scores_96,2160,2160
+pooled_k100,other ten,scores,600,600
+pooled_k100,z3 m=3,scores,60,19
+pooled_k100,z3 m=3,z3_scores_96,60,60
+pooled_k25,other ten,scores,600,600
+pooled_k25,z3 m=3,scores,60,19
+pooled_k25,z3 m=3,z3_scores_96,60,60

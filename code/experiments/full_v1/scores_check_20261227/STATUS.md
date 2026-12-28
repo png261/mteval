@@ -61,6 +61,8 @@ The 99 primary files are 11 systems x k {25, 50, 100} x seed {42, 1337, 2026} at
 
 Done on a separate copy with an independent script, not the V1.1 tool: 99/99 files, 9,900 rows, no file-level issue; 360/396 tau_b values equal the published ones, the 36 that differ are all Z3. See `crosscheck_QuangAnh/README.md`.
 
+Update: the corrected Z3 files (m = 3) are now in `z3_scores_96/`. With them all 396 tau_b values equal the published ones. This answers the open point on the Z3 scores of 20/12/2026 for m = 3 only.
+
 ## Contents
 
 - `scores/`: 778 files (378 `*.csv.gz`, 378 `*.faults.npz`, and `columns.json` and `timing.json` for each system)

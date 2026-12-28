@@ -2,6 +2,22 @@
 
 Người kiểm tra: Nguyễn Đình Quang Anh. Người tìm và đẩy dữ liệu: Dương Minh Đức. Ngày 28/12/2026.
 
+## Cập nhật: đã có bản Z3 sửa đáp án
+
+Sau lần kiểm đầu, thư mục chép từ Drive của nhóm có thêm `z3_scores_96/` (9 tệp, m = 3). Phần còn lại của thư mục giống hệt `scores/` trên git.
+
+| Kiểm tra với 9 tệp Z3 sửa | Kết quả |
+|---|---|
+| 396 hệ số so với bản công bố | 396/396 |
+| Toàn bộ τ_b đã công bố, theo seed và gộp seed | xem `z3_fixed/published_tau_summary.csv`; Z3 m = 3 và 10 hệ thống còn lại khớp hết |
+| Khác bản máy chủ | 4 cột đáp án; `ED_weighted`, `ED_weighted_max` chỉ lệch nhiễu số thực (tối đa 1,2e-7), xem `z3_fixed/z3_fixed_vs_server.csv` |
+
+9 tệp này được tính lại rồi thay cột, không phải đầu ra trực tiếp của một lần chạy (`../z3_scores_96/DOC_TRUOC.txt`).
+Z3 với m = 1, 2 vẫn theo đáp án cũ. Chạy lại: `python -I full_tau.py <thư mục chứa scores và z3_scores_96> <results> <tệp ra>`,
+`python -I z3diff.py <cùng thư mục> <tệp ra>`.
+
+Phần dưới là kết quả lần kiểm đầu, trên tệp Z3 của máy chủ.
+
 **Kết luận: đủ tệp, đọc được, nhưng chưa thể ghi PASS.** 36/396 hệ số của Z3 lệch so với bản công bố vì tệp Z3 còn giữ đáp án cũ.
 Theo mục 03 của hướng dẫn V1.1, tình trạng này tương ứng REVIEW.
 
@@ -38,12 +54,11 @@ Cả 36 hệ số lệch đều thuộc Z3 (9 tệp × 2 tiêu chí × 2 đáp �
 
 - Chạy công cụ V1.1 và đối chiếu `manifest.csv` của tôi với bản của việc 2 (việc 2 chưa có `manifest.csv`).
 - Đối chiếu cột `mrs` với `mrs.csv` trong gói dữ liệu Zenodo (tôi không có gói trên máy này).
-- Tìm điểm của lượt chạy lại 20/12/2026 (commit `d3ff6a9`), nguồn số Z3 trong bài báo.
 
 ## Cần nhóm trưởng quyết định
 
-1. Tìm được bản 20/12 của Z3 (hỏi người chạy lượt đó), hoặc gửi thầy gói REVIEW kèm giải thích trên.
-2. Không ghép Z3 của lượt khác vào bộ này khi chưa ghi rõ xuất xứ.
+1. Gói gửi thầy dùng 9 tệp Z3 sửa (ghi rõ xuất xứ) hay tệp máy chủ kèm bản sửa riêng.
+2. Theo hướng dẫn V1.1, `MTcov` là tiêu chí Liu, nhưng trong mã cột này là cài đặt tạm, chưa đối chiếu được công thức. Cần nói rõ với thầy.
 
 ## Chạy lại
 

@@ -1,0 +1,43 @@
+\subsection*{Appendix E. Check of the raw score files}\label{app:raw-scores}
+
+After the report was submitted, we collected and re-checked the per-suite scores of the main run (28/12/2026).
+The set to check has 99 files: 11 systems, three seeds, $k \in \{25, 50, 100\}$ and $m$ equal to the total number of MRs, with 100 test suites per file.
+The check only reads the data, does not rerun any experiment, and uses its own scripts, not the V1.1 check tool.
+
+All 99 files are present, with all 9{,}900 test suites.
+The identifiers match the paths, every file uses all MRs, and the values of branch coverage, the column \path{MTcov} and the two mutation score variants
+(\path{MS_mt_rel_strict}, \path{MS_mt_min}) are finite, lie in $[0, 1]$ and are not constant.
+
+Z3 alone has two versions.
+The copy from the server still counts the SAE pairs in the ground truth (125 mutants killed).
+The corrected version has 9 files with 96 mutants killed; its four ground-truth columns were recomputed and put into the files of the rerun of 20/12,
+so it is not the direct output of one run.
+Table~\ref{tab:raw-score-check} compares $\tau_b$ recomputed from the files with the values published in the repository.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Number of recomputed $\tau_b$ values equal to the published ones (difference below $10^{-6}$; a cell undefined on both sides counts as equal).}
+  \label{tab:raw-score-check}
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Scope of the comparison & Equal \\
+    \midrule
+    The other ten systems, per seed, every $k$ and $m$ & 84{,}240 / 84{,}240 \\
+    The other ten systems, three seeds pooled, $k = 25$ and $100$ & 1{,}200 / 1{,}200 \\
+    Z3, $m = 3$, corrected files, per seed & 2{,}160 / 2{,}160 \\
+    Z3, $m = 3$, corrected files, three seeds pooled & 120 / 120 \\
+    Z3, $m = 3$, server files, per seed & 684 / 2{,}160 \\
+    Z3, $m = 3$, server files, three seeds pooled & 38 / 120 \\
+    Z3, $m = 1$ and $2$ (server files only) & 1{,}476 / 4{,}320 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Reproducing the published Z3 numbers therefore needs the 9 corrected files.
+The check has three further limits.
+The MR lists were not compared with \path{mrs.csv} in the data packages.
+Z3 with $m = 1$ and $2$ has no scores under the corrected ground truth.
+The column \path{MTcov} is a provisional implementation: its definition has not been verified against the paper of Liu et al.~\cite{liu2024mtcoverage},
+so this report draws no conclusion from it.
+Data and scripts are in \path{code/experiments/full_v1/scores_check_20261227/}.

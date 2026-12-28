@@ -1,0 +1,43 @@
+\subsection*{Phụ lục E. Kiểm tra các tệp điểm gốc}\label{app:raw-scores}
+
+Sau khi nộp báo cáo, chúng tôi thu thập và kiểm tra lại điểm của từng bộ kiểm thử trong đợt chạy chính (ngày 28/12/2026).
+Tập cần kiểm gồm 99 tệp: 11 hệ thống, ba seed, $k \in \{25, 50, 100\}$ và $m$ bằng toàn bộ số MR, mỗi tệp 100 bộ kiểm thử.
+Việc kiểm tra chỉ đọc dữ liệu, không chạy lại thí nghiệm, và dùng script riêng chứ không dùng công cụ kiểm tra V1.1.
+
+Cả 99 tệp đều có mặt, với đủ 9\,900 bộ kiểm thử.
+Định danh khớp đường dẫn, mỗi tệp dùng đủ các MR, và điểm của độ phủ nhánh, cột \path{MTcov} và hai biến thể mutation score
+(\path{MS_mt_rel_strict}, \path{MS_mt_min}) đều hữu hạn, nằm trong $[0, 1]$ và không hằng.
+
+Riêng Z3 có hai bản.
+Bản chép từ máy chủ còn tính cả các cặp SAE vào đáp án (125 mutant bị diệt).
+Bản sửa gồm 9 tệp với 96 mutant bị diệt; bốn cột đáp án của bản này được tính lại rồi thay vào tệp của lượt chạy lại ngày 20/12,
+nên nó không phải đầu ra trực tiếp của một lần chạy.
+Bảng~\ref{tab:raw-score-check} so $\tau_b$ tính lại từ các tệp với giá trị đã công bố trong kho mã.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Số giá trị $\tau_b$ tính lại khớp với giá trị đã công bố (sai số dưới $10^{-6}$; ô không xác định ở cả hai bên tính là khớp).}
+  \label{tab:raw-score-check}
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Phạm vi so sánh & Khớp \\
+    \midrule
+    Mười hệ thống còn lại, theo từng seed, mọi $k$ và $m$ & 84\,240 / 84\,240 \\
+    Mười hệ thống còn lại, gộp ba seed, $k = 25$ và $100$ & 1\,200 / 1\,200 \\
+    Z3, $m = 3$, bản sửa, theo từng seed & 2\,160 / 2\,160 \\
+    Z3, $m = 3$, bản sửa, gộp ba seed & 120 / 120 \\
+    Z3, $m = 3$, bản máy chủ, theo từng seed & 684 / 2\,160 \\
+    Z3, $m = 3$, bản máy chủ, gộp ba seed & 38 / 120 \\
+    Z3, $m = 1$ và $2$ (chỉ có bản máy chủ) & 1\,476 / 4\,320 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Như vậy, muốn tái lập số liệu Z3 đã công bố thì phải dùng 9 tệp đã sửa.
+Kiểm tra này còn ba giới hạn.
+Danh sách MR chưa được đối chiếu với \path{mrs.csv} trong các gói dữ liệu.
+Z3 với $m = 1$ và $2$ chưa có điểm theo đáp án đã sửa.
+Cột \path{MTcov} là một cài đặt tạm: định nghĩa của nó chưa được đối chiếu với bài của Liu và cộng sự~\cite{liu2024mtcoverage},
+nên báo cáo này không dùng cột đó để kết luận.
+Dữ liệu và script nằm trong \path{code/experiments/full_v1/scores_check_20261227/}.
