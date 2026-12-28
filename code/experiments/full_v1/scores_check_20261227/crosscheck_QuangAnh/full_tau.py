@@ -2,7 +2,7 @@
 
     python -I full_tau.py <drive folder> <full_v1/results dir of origin/main> <out csv>
 """
-import csv, math, sys, warnings
+import math, sys, warnings
 from pathlib import Path
 
 import numpy as np
