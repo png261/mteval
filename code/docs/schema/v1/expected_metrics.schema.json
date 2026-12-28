@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/expected_metrics.schema.json",
+ "$id": "https://github.com/png261/mteval/blob/main/code/docs/schema/v1/expected_metrics.schema.json",
  "title": "expected_metrics.json",
  "description": "Reference values a reader must reproduce from the package.",
  "type": "object",

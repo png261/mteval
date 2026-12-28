@@ -5,7 +5,7 @@ For reviewers of the MTEval paper. The full procedure, with every command, is in
 
 | | |
 |:--|:--|
-| Code | https://github.com/mteval-bench/mteval (this repository, `code/`) |
+| Code | https://github.com/png261/mteval (this repository, `code/`) |
 | Dataset | Zenodo, DOI [10.5281/zenodo.24424157](https://doi.org/10.5281/zenodo.24424157) (v1.0, CC-BY-4.0, 11 packages, 2.2 GB) |
 | Cite | [`release_v1/CITATION.cff`](release_v1/CITATION.cff); metadata: [`release_v1/croissant.json`](release_v1/croissant.json) (Croissant 1.0) |
 | Needs | Docker (or Python 3.12), about 10 GB disk; any OS that runs Linux containers (amd64 or arm64) |
@@ -22,7 +22,7 @@ For reviewers of the MTEval paper. The full procedure, with every command, is in
 ## Quick path (Docker)
 
 ```bash
-git clone https://github.com/mteval-bench/mteval.git && cd mteval
+git clone https://github.com/png261/mteval.git && cd mteval
 docker build -t mteval -f code/Dockerfile code
 docker run --rm -v mteval-data:/data mteval                       # steps 1-3 on tcas (+ tot_info for step 2)
 bash code/factory/release_v1/sir/rebuild_check.sh                 # step 4

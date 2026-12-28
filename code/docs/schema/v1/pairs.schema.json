@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/mteval-bench/mteval/blob/main/code/docs/schema/v1/pairs.schema.json",
+ "$id": "https://github.com/png261/mteval/blob/main/code/docs/schema/v1/pairs.schema.json",
  "title": "pairs.json",
  "description": "Metamorphic test pairs; ids are 0..n-1 in order (checked by mteval dataset validate).",
  "type": "array",
