@@ -8,16 +8,14 @@
 % =====================================================================
 \PassOptionsToPackage{table}{xcolor}   % the shared tables use \rowcolor
 \documentclass[11pt,a4paper]{article}
-% ---------- Fonts (T5 only for the Vietnamese names and bibliography) ----------
+% ---------- Fonts ----------
 \usepackage{iftex}
 \ifPDFTeX
-  \usepackage[T5,T1]{fontenc}
+  \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{mathptmx}
-  \newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
 \else
   \usepackage{fontspec}
-  \newcommand{\vn}[1]{#1}
 \fi
 \usepackage[margin=2.5cm]{geometry}
 % ---------- Packages the shared content needs ----------
@@ -47,9 +45,11 @@
 \newenvironment{IEEEkeywords}{\par\smallskip\noindent\textbf{Keywords:}\ }{\par}
 
 % ---------- Title and authors ----------
+% Names without diacritics, given names hyphenated; ORCID icon links to the author's record.
+\newcommand{\orcid}[1]{\,\href{https://orcid.org/#1}{\textcolor[HTML]{A6CE39}{\faOrcid}}}
 \title{\mteval: A Benchmark and Empirical Evaluation of Test Adequacy Criteria for Metamorphic Testing}
 \author{\parbox{\textwidth}{\centering
-  \vn{Nguyễn Hữu Phương}, \vn{Nguyễn Khánh Chi}, \vn{Dương Minh Đức}, \vn{Vũ Thị Hạnh Trang}, \vn{Nguyễn Đình Quang Anh}, \vn{Nguyễn Đức Huy}, \vn{Nguyễn Nho Quốc Việt}, \vn{Huỳnh Quyết Thắng}\\[6pt]
+  \mbox{Nguyen Huu-Phuong\orcid{0009-0007-6610-8726}}, \mbox{Nguyen Khanh-Chi\orcid{0009-0006-5860-6306}}, \mbox{Duong Minh-Duc\orcid{0009-0002-0053-9076}},\\ \mbox{Vu Thi-Hanh-Trang\orcid{0009-0000-0524-9815}}, \mbox{Nguyen Dinh-Quang-Anh}, \mbox{Nguyen Duc-Huy\orcid{0009-0004-4065-6087}},\\ \mbox{Nguyen Nho-Quoc-Viet\orcid{0009-0001-6076-2547}}, \mbox{Huynh Quyet-Thang\orcid{0000-0002-0788-6380}}\\[6pt]
   \small School of Information and Communication Technology,\\
   \small Hanoi University of Science and Technology, Hanoi, Vietnam\\[2pt]
   \small \texttt{Phuong.NH262224M@sis.hust.edu.vn}, \texttt{thanghq@soict.hust.edu.vn}}}
@@ -62,7 +62,6 @@
 \input{body}
 
 \bibliographystyle{../../content/IEEEtran-doi}
-{\ifPDFTeX\fontencoding{T5}\selectfont\fi  % the shared bibliography has Vietnamese author names
-\bibliography{../../content/references}}
+\bibliography{../../content/references}
 
 \end{document}
