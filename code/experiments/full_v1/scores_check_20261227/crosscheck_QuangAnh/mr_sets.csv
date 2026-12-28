@@ -1,0 +1,12 @@
+subject,m,mrs
+duckdb,6,aggregate+distinct+groupby+having+norec+where
+grep,6,cao_mr1+cao_mr3+cao_mr6+xie_mr1+xie_mr2+xie_mr3
+sqlite,6,aggregate+distinct+groupby+having+norec+where
+print_tokens,3,xie_mr1+xie_mr2+xie_mr3
+print_tokens2,3,xie_mr1+xie_mr2+xie_mr3
+replace,3,xie_mr1+xie_mr2+xie_mr3
+schedule,3,xie_mr1+xie_mr2+xie_mr3
+schedule2,3,xie_mr1+xie_mr2+xie_mr3
+tcas,3,xie_mr1+xie_mr2+xie_mr3
+totinfo,3,xie_mr1+xie_mr2+xie_mr3
+z3,3,fusion_sat+fusion_unsat+sae

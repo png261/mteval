@@ -1,0 +1,7 @@
+column,suites_different,suites,max_abs_diff
+MS_mt_rel_strict,900,900,0.264
+MS_mt_rel,900,900,0.269
+MS_mt,895,900,0.00604
+MS_mt_min,900,900,0.171
+ED_weighted,182,900,8.94e-08
+ED_weighted_max,83,900,1.19e-07

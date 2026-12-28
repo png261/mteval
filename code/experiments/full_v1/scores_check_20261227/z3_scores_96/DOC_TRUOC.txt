@@ -1,0 +1,8 @@
+9 tệp điểm Z3 đã sửa đáp án (96 mutant bị diệt), nhóm KHMT-05, MTEval
+
+- Gồm 3 seed (42, 1337, 2026) x 3 kích thước (k = 25, 50, 100), m = 3, mỗi tệp 100 bộ kiểm thử.
+- Tính lại ngày 20/12/2026. Các lần diệt mutant trên cặp SAE không được tính, nên còn 96 mutant bị diệt (bản cũ là 125).
+- Chỉ 4 cột MS_mt_rel_strict, MS_mt_rel, MS_mt, MS_mt_min được thay. Các cột khác giữ từ lần chạy lại ngày 20/12/2026 (commit d3ff6a9).
+- Dữ liệu: Zenodo 10.5281/zenodo.24424157, Z3 commit 3049f57.
+- Đã kiểm tra: MS_mt_rel_strict và MS_mt_min khớp khi tính lại từ ma trận gốc, cả 900 bộ kiểm thử.
+- Mã SHA-256 của từng tệp: SHA256.txt
