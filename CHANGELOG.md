@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### Added (28/12/2026, M4–M5 score files)
+* `experiments/full_v1/scores_check_20261227/crosscheck_QuangAnh/`: cross-check of the 99 primary score files on a separate copy
+  (not the V1.1 tool). No file-level issue; 36 of 396 tau_b values differ from the published ones, all for Z3, whose files hold the
+  ground truth from before the fix of 20/12/2026.
 ### Changed (24/12/2026, final submission)
 * Paper abstract, both languages: 249 words (the abbreviations MS, CI and MC are introduced in the body, not in the abstract).
 * Report, both languages: the cover, the pledge and the topic page carry the date of the final submission, 24/12/2026.

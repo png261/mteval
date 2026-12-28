@@ -57,6 +57,10 @@ The 99 primary files are 11 systems x k {25, 50, 100} x seed {42, 1337, 2026} at
 - [ ] `MTcov` is marked provisional in the code (`code/docs/REGISTRY.md`): its definition has not been verified against Liu et al. (2024).
 - [ ] Fill in the V1.1 `provenance.txt`, then package with the V1.1 tool.
 
+## Cross-check (28/12/2026)
+
+Done on a separate copy with an independent script, not the V1.1 tool: 99/99 files, 9,900 rows, no file-level issue; 360/396 tau_b values equal the published ones, the 36 that differ are all Z3. See `crosscheck_QuangAnh/README.md`.
+
 ## Contents
 
 - `scores/`: 778 files (378 `*.csv.gz`, 378 `*.faults.npz`, and `columns.json` and `timing.json` for each system)
