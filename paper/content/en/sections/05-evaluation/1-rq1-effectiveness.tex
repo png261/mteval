@@ -4,7 +4,7 @@
 %   MC_branch +0.05, mc_hit +0.06 [-0.05; +0.17], BFHD -0.01, SFHD -0.02, SCMD -0.05, k-MR k=1 -0.02 [-0.06; +0.02], TD_lev -0.12 (6 systems), MTcoverage +0.03 [-0.01; +0.08].
 \subsection{RQ1: Effectiveness at Fixed Test Suite Size}
 \label{sec:rq1}
-\rqanswer{1}{No: none of the five published measures is reliably better than \covbranch. BCMD and k-MR gain at most \vHiBCMD{} and \vHiKMR{}, so their 95\% CIs exclude a gain of 0.10 or more. TSDm tends to be worse, but not significantly after Holm, so it is labeled not better. TD can be computed on one system only. MC is inconclusive, with a mean of \vDMC{} [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
+\rqanswer{1}{No: none of the five published measures is reliably better than \covbranch. BCMD and k-MR gain at most \vHiBCMD{} and \vHiKMR{}, so their 95\% CIs exclude a gain of 0.10 or more. TSDm tends to be worse, but not significantly after Holm, so it is labeled not better. TD varies on one system only, because our main run did not read the input texts. MC is inconclusive, with a mean of \vDMC{} [\vLoMC; \vHiMC], because it helps a lot on a few systems but not on the others.}
 \input{tables/table5-rq1-primary}
 % Mean tau_b at k = 100: results/meta_v3/review3_checks.csv (branch_tau), results/meta/table4_rq1.csv.
 First, every absolute correlation is low when test suites have the same size.
@@ -17,10 +17,12 @@ Both upper CI bounds, the largest gain the data allow, are below the 0.10 thresh
 % Source inputs by number of MRs: results/meta_v3/kmr_source_overlap.csv (kmr_source_overlap.py; k = 100, m = M_s, 300 test suites per system).
 The verdict on k-MR holds only for the way we draw test suites.
 The pairs of each MR are drawn independently (Section~\ref{sec:sampling}), so few source inputs occur with several MRs: on these eight systems, a test suite of 100 pairs has on average between 0.8 (replace) and 6.0 (tot\_info) source inputs with at least two MRs, and fewer than 0.2 with at least three.
-k-MR with $q = 3$ then measures little more than the coverage of the source inputs, so we have not evaluated it on test suites in which every source input comes with all its valid MRs.
-TSDm~\cite{feldt2016diameter} is worse than \covbranch{} on 5 of 6 systems, but not significantly after Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
-TD~\cite{giramata2025fairness} can be computed only on replace.
-It is the only system whose inputs are text suitable for the two components we could reproduce, so TD cannot be tested across systems.
+Still, one source input drawn for two MRs raises every branch it covers from 1/3 to 2/3. The ranking by k-MR with $q = 3$ is therefore decided mainly by these few inputs that happen to be shared, not by coverage: its $\tau_b$ with \covbranch{} is only between $-0.06$ and +0.23 on the eight systems. We have not evaluated it on test suites in which every source input comes with all its valid MRs.
+TSDm~\cite{feldt2016diameter} is worse than \covbranch{} on 5 of 6 systems, but not significantly after Holm ($p_{\mathrm{Holm}} = \vPHTSD$); TD~\cite{giramata2025fairness} varies only on replace, so it cannot be tested across systems.
+% TSDm and TD read from the text: experiments/outputs/tv3_full_v1/meta/q2_per_subject.csv minus tau of C_branch in results/meta/tau_all.csv (k = 100, m = M_s, 3 seeds, without z3).
+However, for these two measures the main run read only the file names of the inputs, not their text, so these results say nothing about input diversity.
+A separate run on the same test suites that reads the text defines both on all 11 systems.
+On the 10 systems whose ground truth has not changed since (all but Z3), the mean $\Delta\tau$ against \covbranch{} is $-0.05$ [$-0.10$; $+0.00$] for TSDm, and $-0.10$ [$-0.16$; $-0.05$] and $-0.12$ [$-0.17$; $-0.07$] for the two components of TD, so neither is better than \covbranch{} there either.
 
 MC~\cite{ba2026mc} is the only inconclusive case: its mean $\Delta\tau$ is \vDMC{}, positive on \vPosMC/\vNMC{} systems.
 The CI is wide because the results differ greatly across systems (Table~\ref{tab:rq1}).

@@ -20,7 +20,7 @@ Seven of the 11 systems are SIR programs whose MRs come from one paper~\cite{xie
 They weigh heavily in the unweighted mean and may not be independent.
 % SIR as one unit: results/meta_v3/review3_checks.csv (sir_one_unit).
 With these seven programs pooled into one unit, five units remain; the mean $\Delta\tau$ of MC is then +0.09 [$-0.05$; +0.23] and that of BCMD $-0.04$ [$-0.13$; +0.06], so both verdicts stay the same. For k-MR and TSDm this check leaves only two units and one unit, so it cannot be applied to them.
-TSDm is defined only on SIR programs, and k-MR only on SIR and grep, so the verdicts on these two measures hold only for those small and medium programs.
+k-MR is defined only on SIR and grep, so its verdict holds only for those small and medium programs. TSDm and TD were scored on unresolved input references, so the main run alone supports no conclusion about them; the run that reads the text (Section~\ref{sec:rq1}) does not find them better than \covbranch{} either.
 The verdict on k-MR is also limited by how we draw test suites: pairs are drawn independently per MR, so a source input rarely has three MRs (Section~\ref{sec:rq1}).
 The design of the main analysis was fixed after preliminary results were available.
 This design covers the baseline, the five measures, the thresholds of the RQ1 and RQ2 decision rules, and the RQ3 test, which is post hoc.

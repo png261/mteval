@@ -6,7 +6,7 @@
 %   MC_branch +0,05, mc_hit +0,06 [-0,05; +0,17], BFHD -0,01, SFHD -0,02, SCMD -0,05, k-MR k=1 -0,02 [-0,06; +0,02], TD_lev -0,12 (6 hệ thống), MTcoverage +0,03 [-0,01; +0,08].
 \subsection{RQ1: Hiệu quả khi cố định kích thước bộ test}
 \label{sec:rq1}
-\rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ tính được trên một hệ thống. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
+\rqanswer{1}{Không: không cách đo nào trong năm cách đo đã công bố tốt hơn \covbranch{} một cách đáng tin. BCMD và k-MR tốt hơn nhiều nhất \vHiBCMD{} và \vHiKMR{}, nên CI 95\% của chúng loại lợi ích từ 0{,}10 trở lên. TSDm có xu hướng kém hơn, nhưng chưa có ý nghĩa sau Holm, nên được xếp là không tốt hơn. TD chỉ thay đổi trên một hệ thống, vì lần chạy chính chưa đọc được văn bản của input. MC chưa kết luận được, với trung bình \vDMC{} [\vLoMC; \vHiMC], vì nó giúp nhiều ở vài hệ thống nhưng không giúp ở các hệ thống khác.}
 \input{tables/table5-rq1-primary}
 % tau_b trung bình ở k = 100: results/meta_v3/review3_checks.csv (branch_tau), results/meta/table4_rq1.csv.
 Trước hết, mọi tương quan tuyệt đối đều thấp khi các bộ test có cùng kích thước.
@@ -19,10 +19,12 @@ Cả hai cận trên CI, tức lợi ích lớn nhất mà dữ liệu cho phép
 % Số input nguồn theo số MR: results/meta_v3/kmr_source_overlap.csv (kmr_source_overlap.py; k = 100, m = M_s, 300 bộ test mỗi hệ thống).
 Kết luận về k-MR chỉ áp dụng cho cách rút bộ test của chúng tôi.
 Các cặp của mỗi MR được rút độc lập (Mục~\ref{sec:sampling}), nên ít input nguồn đi kèm nhiều MR: trên tám hệ thống này, một bộ test 100 cặp trung bình chỉ có từ 0{,}8 (replace) đến 6{,}0 (tot\_info) input nguồn có từ hai MR, và chưa tới 0{,}2 input có từ ba MR.
-Khi đó k-MR với $q = 3$ gần như chỉ đo độ phủ của các input nguồn, nên chúng tôi chưa đánh giá được nó trên các bộ test mà mỗi input nguồn đi kèm mọi MR hợp lệ.
-TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$).
-TD~\cite{giramata2025fairness} chỉ tính được trên replace.
-Đây là hệ thống duy nhất có input dạng văn bản đủ cho hai thành phần chúng tôi tái hiện được, nên TD không kiểm định được qua các hệ thống.
+Tuy vậy, một input nguồn đi với hai MR nâng điểm của mọi nhánh mà nó phủ từ 1/3 lên 2/3. Do đó thứ hạng theo k-MR với $q = 3$ chủ yếu do vài input nguồn tình cờ dùng chung này quyết định, không phải do độ phủ: $\tau_b$ của nó với \covbranch{} chỉ từ $-0{,}06$ đến +0{,}23 trên tám hệ thống. Chúng tôi chưa đánh giá nó trên các bộ test mà mỗi input nguồn đi kèm mọi MR hợp lệ.
+TSDm~\cite{feldt2016diameter} kém \covbranch{} trên 5/6 hệ thống, nhưng chưa có ý nghĩa sau Holm ($p_{\mathrm{Holm}} = \vPHTSD$); TD~\cite{giramata2025fairness} chỉ thay đổi trên replace nên không kiểm định được qua các hệ thống.
+% TSDm and TD read from the text: experiments/outputs/tv3_full_v1/meta/q2_per_subject.csv minus tau of C_branch in results/meta/tau_all.csv (k = 100, m = M_s, 3 seeds, without z3).
+Tuy nhiên, với hai cách đo này, lần chạy chính chỉ đọc tên tệp input chứ không đọc nội dung, nên các kết quả trên không nói gì về độ đa dạng input.
+Một lần chạy riêng trên cùng các bộ test, có đọc nội dung, tính được cả hai trên 11 hệ thống.
+Trên 10 hệ thống có đáp án không đổi từ đó đến nay (trừ Z3), $\Delta\tau$ trung bình so với \covbranch{} là $-0{,}05$ [$-0{,}10$; $+0{,}00$] với TSDm, và $-0{,}10$ [$-0{,}16$; $-0{,}05$], $-0{,}12$ [$-0{,}17$; $-0{,}07$] với hai thành phần của TD, nên ở đó chúng cũng không tốt hơn \covbranch{}.
 
 MC~\cite{ba2026mc} là trường hợp duy nhất chưa kết luận: $\Delta\tau$ trung bình là \vDMC{}, dương ở \vPosMC/\vNMC{} hệ thống.
 CI rộng vì kết quả rất khác nhau giữa các hệ thống (Bảng~\ref{tab:rq1}).

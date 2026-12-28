@@ -24,7 +24,7 @@ Fig.~\ref{fig:example} shows, on one test pair, the code that the execution-base
   \item \textit{Input diversity}, group 5, does not need to run the program.
         TD is the textual diversity between the source and follow-up inputs~\cite{giramata2025fairness}.
         Test Set Diameter (TSDm) is the diversity of the whole test suite, computed with a compression distance~\cite{feldt2016diameter}.
-        Both need the text of the pair inputs, which not every package contains, so they are defined on fewer systems.
+        Both need the text of the pair inputs. Our main run did not resolve the input references of the released packages: it scored TSDm on input file names (six systems) and TD on almost constant strings (replace), and on the other systems both are constant and thus undefined. Its results for these two measures are therefore not evidence about input diversity (Section~\ref{sec:rq1}).
         For TD, we could reproduce only two of the six original components, TF-IDF and lexical diversity; the others need language models.
 \end{itemize}
 Groups 2 and 3 both rely on the difference between the two executions of a pair, so we call them together the \emph{differential measures}.
