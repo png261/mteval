@@ -1,5 +1,7 @@
 # ⚡ MTEval: A Multi-Scale Benchmark and Evaluation Framework for Metamorphic Testing
 
+> **Official repository:** [mteval-bench/mteval](https://github.com/mteval-bench/mteval). This folder is the copy kept in the course repository.
+
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://python.org)
 [![Dataset audit](https://img.shields.io/badge/Dataset_audit-errors%20%2B%20measured%20warnings-blue.svg)](docs/QUALITY_GATE.md)
 [![Benchmark](https://img.shields.io/badge/v1.0-11_subjects_%7C_52K_pairs-orange.svg)](#-benchmark-suite-v10-release)
