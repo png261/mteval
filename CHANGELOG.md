@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+### Changed (28/12/2026)
+* Paper, both languages: the data availability paragraph names the release v1.1.1 of the official repository (v1.0 has no scripts for the
+  tables and counts the SAE kills of Z3) and its folder `experiments/`. No result changes.
 ### Changed (24/12/2026, final submission)
 * Paper abstract, both languages: 249 words (the abbreviations MS, CI and MC are introduced in the body, not in the abstract).
 * Report, both languages: the cover, the pledge and the topic page carry the date of the final submission, 24/12/2026.
