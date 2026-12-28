@@ -2,6 +2,14 @@
 
 Người kiểm tra: Nguyễn Đình Quang Anh. Người tìm và đẩy dữ liệu: Dương Minh Đức. Ngày 28/12/2026.
 
+## Lưu ý cho cả nhóm: chưa có gói công cụ V1.1 (28/12/2026)
+
+- "V1.1" trong hướng dẫn của thầy là gói công cụ kiểm tra riêng (`START.cmd`, `expected_files.csv`), chỉ trùng số phiên bản với release của mã nguồn.
+- Release `v1.1` và `v1.1.1` trên <https://github.com/mteval-bench/mteval> là bản phát hành mã nguồn khớp với bài báo, không có tệp đính kèm.
+  Cây mã ở `v1.1.1` cũng không có `START.cmd` hay `expected_files.csv`.
+- **Cần:** ai có gói công cụ (email của thầy hoặc nhóm trưởng Phương) gửi cho người chạy việc 2 và việc 3.
+- Trước khi có gói này, mọi kiểm tra trong thư mục này không phải kết quả V1.1.
+
 ## Cập nhật: đã có bản Z3 sửa đáp án
 
 Sau lần kiểm đầu, thư mục chép từ Drive của nhóm có thêm `z3_scores_96/` (9 tệp, m = 3). Phần còn lại của thư mục giống hệt `scores/` trên git.
